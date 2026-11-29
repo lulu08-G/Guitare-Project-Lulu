@@ -13,7 +13,7 @@ function createAsk(e) {
   let m = $('create-ask');
   if (!m) {
     m = document.createElement('div'); m.id = 'create-ask'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Créer une fiche');
-    m.innerHTML = `<div class="ca-box" onclick="event.stopPropagation()"><div class="ca-grab"></div>
+    m.innerHTML = typeof caBetaHTML === 'function' && typeof fbOn === 'function' && fbOn() ? caBetaHTML() : `<div class="ca-box" onclick="event.stopPropagation()"><div class="ca-grab"></div>
       <div class="ca-medi">${mediSVG('contente', {size: 84, anim: 'jump'})}</div>
       <div class="ca-hd"><h3>On garde quel morceau ?</h3><p>Tu peux toujours ajouter un tuto plus tard.</p></div>
       <button type="button" onclick="createAskClose();newSheet()"><span class="ca-i"><svg viewBox="0 0 28 28"><rect x="6" y="3" width="16" height="22" rx="3.5"/><path d="M10 10 H18 M10 15 H18 M10 20 H14"/></svg></span><span><b>Une fiche</b><small>Tu sais déjà le jouer. Accords et rythme, c’est noté en une minute.</small></span></button>

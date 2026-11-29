@@ -24,6 +24,7 @@ function ceInlineAdd() {
   if (!c.name.trim()) c.name = 'Mon accord';
   draft.parts[ceState.pi].chords.push(c);
   ceState = {pi: ceState.pi, ci: -1, chord: newChord(''), arpMode: false, inline: true};
+  if (typeof fbOn === 'function' && fbOn()) { const pi = ceState.pi; cp.ed = false; cp.tab = cp.last || 'top'; renderParts(); edChordFly(pi); return; }   // bêta (Lucas, 29/11) : comme un accord de la grille : le panneau se ferme, l'accord vole
   toast('Accord ajouté'); renderParts();
 }
 function closeCE() { $('m-chord').classList.add('hide'); ceState = null; }
