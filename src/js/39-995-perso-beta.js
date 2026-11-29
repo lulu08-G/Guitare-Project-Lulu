@@ -182,10 +182,7 @@ function fpPopOpen(anchor, html, cls) {
   document.body.appendChild(p);
   FP.anchor = anchor; FP.adj = false;
   fpPlace();
-  if (fpCenter(anchor)) {   // la fiche défile d'abord, la bulle sort du bouton une fois arrivée (sinon elle « se téléporte » pendant le défilement)
-    p.classList.add('wait');
-    fpSettle(() => { if ($('fp-pop') !== p) return; fpPlace(); p.classList.remove('wait'); });
-  }
+  if (fpCenter(anchor, () => { if ($('fp-pop') === p) { p.classList.remove('wait'); fpPlace(); } })) p.classList.add('wait');   // la fiche glisse vite, la bulle sort du bouton juste avant l'arrivée
   return p;
 }
 // l'infobulle s'ouvre depuis le bouton touché (avec sa pointe), et la fiche défile pour amener le tout au milieu de l'écran
@@ -207,25 +204,24 @@ function fpPlace() {
   p.classList.toggle('up', above); p.classList.toggle('free', !below && !above);
   p.style.setProperty('--tail', Math.max(22, Math.min(W - 22, cx - left)) + 'px');
 }
-function fpCenter(a) {
-  const p = $('fp-pop'); if (!p || !a || !a.isConnected || a === document.body) return;
+// défilement maison, court (260 ms) : à 70 % du trajet la bulle sort du bouton et le suit jusqu'au bout (Lucas, 29/11 : « un petit temps, frustrant »)
+function fpCenter(a, show) {
+  const p = $('fp-pop'); if (!p || !a || !a.isConnected || a === document.body) return false;
   const r = a.getBoundingClientRect(), h = Math.min(p.offsetHeight, innerHeight - 24), blk = r.height + 12 + h;
-  const d = r.top - (blk <= innerHeight - 16 ? (innerHeight - blk) / 2 : 12);
-  if (Math.abs(d) < 8) return false;
   const sc = fpScroller(a); if (!sc) return false;
-  const y0 = sc.scrollTop; FP.sc = sc;
-  sc.scrollBy({top: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-  return true;
-}
-// attendre que le défilement soit fini (la position ne bouge plus pendant 3 images, 900 ms au plus)
-function fpSettle(fn) {
-  const sc = FP.sc, t0 = performance.now(); let last = -1, still = 0;
-  const tick = () => {
-    const y = sc ? sc.scrollTop : 0;
-    still = y === last ? still + 1 : 0; last = y;
-    if (still >= 3 || performance.now() - t0 > 900) fn(); else requestAnimationFrame(tick);
+  const want = r.top - (blk <= innerHeight - 16 ? (innerHeight - blk) / 2 : 12);
+  const y0 = sc.scrollTop, d = Math.max(-y0, Math.min(sc.scrollHeight - sc.clientHeight - y0, want));
+  if (Math.abs(d) < 8) return false;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { sc.scrollTop = y0 + d; show(); return true; }
+  const T = 260, t0 = performance.now(); let shown = false;
+  const step = t => {
+    const k = Math.min(1, (t - t0) / T), e = 1 - Math.pow(1 - k, 3);
+    sc.scrollTop = y0 + d * e;
+    if (!shown && k >= .7) { shown = true; show(); }
+    if (k < 1 && $('fp-pop') === p) requestAnimationFrame(step); else if (!shown) show();
   };
-  requestAnimationFrame(tick);
+  requestAnimationFrame(step);
+  return true;
 }
 function fpScroller(el) {
   for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) { const o = getComputedStyle(e).overflowY; if ((o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 4) return e; }

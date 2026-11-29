@@ -49,7 +49,7 @@ function ftList() {
   // la pilule « Chercher » seulement s'il y a déjà des tutos ; sinon la carte en pointillés reste (inchangée)
   if (sh) { const pl = sh.querySelector('.ft-find'); if (links.length && !pl) sh.insertAdjacentHTML('beforeend', `<button type="button" class="ft-find" onclick="ftOpen()">${FT_LOUPE}Chercher</button>`); else if (!links.length && pl) pl.remove(); }
   if (!links.length) { h.innerHTML = fpDash('Un tuto pour l’apprendre ? Il se lit ici, sans quitter l’appli.', 'ftOpen()', 'Chercher un tuto'); return; }
-  h.innerHTML = links.map(l => `<div class="ft-rowx" data-id="${l.id}"><button type="button" class="ft-x" onclick="ftRemove('${l.id}',this)" aria-label="Retirer ce tuto de la fiche"></button>${ftRow(ftLinkV(l), `ftOpenLink('${l.id}')`, true)}</div>`).join('');
+  h.innerHTML = links.map(l => `<div class="ft-rowx" data-id="${l.id}">${ftRow(ftLinkV(l), `ftOpenLink('${l.id}')`, true)}<button type="button" class="ft-x" onclick="ftRemove('${l.id}',this)" aria-label="Retirer ce tuto de la fiche"></button></div>`).join('');
   if (FT.fresh) { const e = h.querySelector(`[data-id="${FT.fresh}"] .ft-it`); if (e) e.classList.add('new'); FT.fresh = null; }
 }
 // retirer un tuto : il part, « Annuler » le remet à sa place
@@ -145,20 +145,20 @@ function ftHave(v) { return (cur.links || []).some(l => (v.link && l === v.link)
 function ftVidHTML(v) {
   const have = ftHave(v), lk = have && (cur.links || []).find(l => (v.link && l === v.link) || l.url === v.url && !v.demo || l.demoId === v.id);
   // la languette accrochée sous la vidéo (choix A3), Médi passe la tête par-dessus
-  // le bloc « Ajouter à ma fiche » (A3 revu, 29/11) : Médi dans le bloc, posé SOUS la vidéo (rien ne cache l'image ni la barre pour avancer / reculer)
-  const tab = `<div class="ft-tab${have ? ' done' : ''}"${have ? '' : ' role="button" tabindex="0" onclick="ftAdd()" onkeydown="if(event.key===\'Enter\')ftAdd()"'}><span class="md">${mediSVG(have ? 'contente' : 'curieuse', {size: 34})}</span>
-    <span class="tx"><b>${have ? 'Dans ta fiche' : 'Ajouter à ma fiche'}</b><small>${esc(cur.title || 'Ta fiche')} · ${have ? 'en bas, dans Tutos' : 'il ira en bas, dans Tutos'}</small></span>${have
+  // « Ajouter à ma fiche » : discret, EN HAUT de la bulle à côté de la croix (Lucas, 29/11 : la notif arrivait dessus en bas), Médi dedans ; rien ne cache la vidéo
+  const tab = `<div class="ft-tab${have ? ' done' : ''}"${have ? '' : ' role="button" tabindex="0" onclick="ftAdd()" onkeydown="if(event.key===\'Enter\')ftAdd()"'}><span class="md">${mediSVG(have ? 'contente' : 'curieuse', {size: 24})}</span>
+    <span class="tx"><b>${have ? 'Dans ta fiche' : 'Ajouter à ma fiche'}</b><small>${esc(cur.title || 'ta fiche')}</small></span>${have
     ? `<button type="button" class="rm" onclick="ftRemove('${lk.id}')">Retirer</button>`
-    : `<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>`}</div>`;
+    : `<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>`}</div>`;
   const back = `<button type="button" class="ft-back" onclick="ftBack()">‹ ${FT.from === 'fiche' ? 'Retour à la fiche' : 'Les autres vidéos'}</button>`;
   const meta = `<div class="ft-meta"><b>${esc(v.t)}</b><small>${esc(v.by || '')} · ${FT_SRC[v.k] || ''}</small></div>`;
-  if (v.k === 'tt' || v.k === 'ig') return `<div class="ft-full">` + ftBrowser(v.k, `<div class="ft-pv ft-c${v.c}" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span>
+  if (v.k === 'tt' || v.k === 'ig') return tab + `<div class="ft-full">` + ftBrowser(v.k, `<div class="ft-pv ft-c${v.c}" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span>
       <span class="side"><i></i>${esc(v.d || '')}<i></i>2,1 k<i></i>Partager</span><span class="cap"><b>${esc(v.by || '')}</b>${esc(v.t)} #guitare #tuto</span></div>`,
-    (v.k === 'tt' ? 'tiktok.com/' : 'instagram.com/reel/') + (v.by || '').replace(/^@/, '')) + `</div>` + tab + back;
+    (v.k === 'tt' ? 'tiktok.com/' : 'instagram.com/reel/') + (v.by || '').replace(/^@/, '')) + `</div>` + back;
   const player = v.yt && !v.demo
     ? `<div class="ft-vid${v.v ? ' v' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?playsinline=1&rel=0&modestbranding=1" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
     : `<div class="ft-vid${v.v ? ' v' : ''} ft-c${v.c} drawn" onclick="if(!event.target.closest('.ft-tab'))this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span><span class="bar"><i></i></span></div>`;
-  return player + tab + (v.v ? '' : meta) + back;
+  return tab + player + (v.v ? '' : meta) + back;
 }
 async function ftAdd() {
   const v = FT.vid, s = cur; if (!v || !s) return;

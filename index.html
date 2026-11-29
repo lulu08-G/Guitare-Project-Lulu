@@ -4307,20 +4307,19 @@ body.ft-on{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#ft,#ft-dim{transition:none}.ft-vid.ft-play .bar i{animation:none;width:40%}.ft-it.new{animation:none}}
 .ft-th.w{width:54px;aspect-ratio:1;background:var(--card3);display:flex;align-items:center;justify-content:center}.ft-th.w:after{display:none}.ft-th.w .fp-ic{width:22px;height:22px;stroke:var(--cream2)}
 /* v3 (choix de Lucas, 29/11) */
-#ft.vid{padding-top:0}#ft.vid .ft-grab{position:absolute;left:50%;top:6px;margin:0 0 0 -20px;z-index:3;background:rgba(255,255,255,.45)}
-#ft.vid .fp-px{background:rgba(0,0,0,.5);z-index:4}#ft.vid .fp-px svg{stroke:#fff}
+#ft.vid .ft-grab{margin-bottom:-2px}
 #ft.vid #ft-body{margin-top:0}
-/* le bloc « Ajouter à ma fiche » : Médi dedans, sous la vidéo (29/11) */
-.ft-tab{display:flex;align-items:center;gap:11px;background:var(--cream);color:var(--bg);border-radius:20px;padding:7px 8px 7px 7px;flex:none;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:ftTabIn .35s cubic-bezier(.2,.9,.3,1.2) both}
-@keyframes ftTabIn{from{transform:translateY(10px);opacity:0}}
-.ft-tab .md{width:46px;height:46px;border-radius:15px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none}
-.ft-tab .tx{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
-.ft-tab b{font:800 16px var(--display)}.ft-tab small{font-size:12px;font-weight:600;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ft-tab .pl{width:40px;height:40px;border-radius:20px;background:var(--gold);display:flex;align-items:center;justify-content:center;flex:none}
-.ft-tab .pl svg{width:18px;height:18px;stroke:var(--ink);stroke-width:2.8;fill:none;stroke-linecap:round}
-.ft-tab:not(.done):active{transform:scale(.98)}
-.ft-tab.done{background:var(--bulle);color:var(--bulle-ink);cursor:default}.ft-tab.done .md{background:rgba(0,0,0,.25)}.ft-tab.done small{opacity:.75}
-.ft-tab .rm{flex:none;border:1.5px solid rgba(255,226,198,.3);background:none;color:var(--bulle-ink);font:700 12.5px var(--sans);padding:8px 12px;border-radius:13px;cursor:pointer}
+/* « Ajouter à ma fiche » : une pilule discrète en haut, à côté de la croix ; Médi dedans */
+.ft-tab{display:flex;align-items:center;gap:9px;align-self:flex-start;max-width:calc(100% - 44px);background:var(--card3);color:var(--cream);border-radius:20px;padding:4px 6px 4px 4px;flex:none;cursor:pointer;margin:0 0 10px;animation:ftTabIn .3s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes ftTabIn{from{transform:translateY(-6px);opacity:0}}
+.ft-tab .md{width:32px;height:32px;border-radius:16px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none}
+.ft-tab .tx{display:flex;flex-direction:column;gap:0;min-width:0}
+.ft-tab b{font:800 14px/1.15 var(--display)}.ft-tab small{font-size:11px;font-weight:600;color:var(--cream3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft-tab .pl{width:28px;height:28px;border-radius:14px;background:var(--gold);display:flex;align-items:center;justify-content:center;flex:none;margin-left:4px}
+.ft-tab .pl svg{width:14px;height:14px;stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round}
+.ft-tab:not(.done):hover{background:#413c47}.ft-tab:not(.done):active{transform:scale(.97)}
+.ft-tab.done{background:var(--bulle);color:var(--bulle-ink);cursor:default}.ft-tab.done small{color:#d9b897}
+.ft-tab .rm{flex:none;border:0;border-left:1px solid rgba(255,226,198,.25);background:none;color:var(--bulle-ink);opacity:.8;font:700 12px var(--sans);padding:6px 8px 6px 10px;margin-left:4px;cursor:pointer}
 .ft-full{position:relative;display:flex;flex-direction:column;margin:0 -14px;flex:none}
 .ft-full .ft-br{border-radius:0;border-width:0}
 .ft-full .ft-pv{max-height:none;height:56vh;width:auto;aspect-ratio:auto}
@@ -4328,15 +4327,15 @@ body.ft-on{overflow:hidden}
 /* la pilule « Chercher » avec la loupe de Médi */
 .ft-find{display:flex;align-items:center;gap:6px;background:var(--cream);color:var(--bg);border:0;border-radius:18px;padding:7px 13px 7px 9px;font:800 13.5px var(--sans);cursor:pointer;flex:none}
 .ft-loupe{width:20px;height:20px;flex:none}.ft-loupe .b{fill:var(--gold)}.ft-loupe .e{fill:var(--bg)}.ft-loupe .v{fill:var(--bulle-ink);stroke:var(--bg);stroke-width:10}.ft-loupe .h{stroke:var(--bg);stroke-width:14;stroke-linecap:round;fill:none}
-/* la croix pour retirer, tout à gauche */
-.ft-rowx{display:flex;align-items:center;gap:8px;transition:opacity .22s,transform .22s}
-.ft-rowx.out{opacity:0;transform:translateX(-30px)}
-.ft-rowx .ft-it{flex:1;min-width:0}
-.ft-x{position:relative;flex:none;width:28px;height:28px;border-radius:14px;background:var(--card2);border:1px solid var(--card3);cursor:pointer;padding:0}
-.ft-x:before,.ft-x:after{content:"";position:absolute;left:8px;top:12.6px;width:10px;height:1.8px;border-radius:1px;background:var(--cream3);transform:rotate(45deg)}.ft-x:after{transform:rotate(-45deg)}
-.ft-x:hover{background:#5a2219;border-color:#8a3527}.ft-x:hover:before,.ft-x:hover:after{background:#ffb4a3}
+/* la croix pour retirer : petite, discrète, tout à droite DANS la carte du tuto (Lucas, 29/11) */
+.ft-rowx{position:relative;transition:opacity .22s,transform .22s}
+.ft-rowx.out{opacity:0;transform:translateX(30px)}
+.ft-rowx .ft-it{padding-right:34px}
+.ft-x{position:absolute;right:4px;top:50%;width:28px;height:28px;margin-top:-14px;border:0;border-radius:14px;background:none;cursor:pointer;padding:0;opacity:.55;transition:opacity .15s,background .15s}
+.ft-x:before,.ft-x:after{content:"";position:absolute;left:9px;top:13.2px;width:10px;height:1.6px;border-radius:1px;background:var(--cream3);transform:rotate(45deg)}.ft-x:after{transform:rotate(-45deg)}
+.ft-x:hover,.ft-x:focus-visible{opacity:.95;background:rgba(255,255,255,.06)}
 .ft-undo{border:0;background:none;color:var(--gold);font:800 13px var(--sans);margin-left:14px;cursor:pointer;pointer-events:auto}
-.ft-full .ft-url{padding:10px 48px 8px 12px}
+.ft-full .ft-url{padding:7px 12px}
 /* E1 : le rond qui enregistre */
 .ft-rec .r{fill:#ff5a1f}.fp-recb .ft-rec{width:20px;height:20px}
 /* N3 : la notif est la bulle de Médi */
@@ -15750,10 +15749,7 @@ function fpPopOpen(anchor, html, cls) {
   document.body.appendChild(p);
   FP.anchor = anchor; FP.adj = false;
   fpPlace();
-  if (fpCenter(anchor)) {   // la fiche défile d'abord, la bulle sort du bouton une fois arrivée (sinon elle « se téléporte » pendant le défilement)
-    p.classList.add('wait');
-    fpSettle(() => { if ($('fp-pop') !== p) return; fpPlace(); p.classList.remove('wait'); });
-  }
+  if (fpCenter(anchor, () => { if ($('fp-pop') === p) { p.classList.remove('wait'); fpPlace(); } })) p.classList.add('wait');   // la fiche glisse vite, la bulle sort du bouton juste avant l'arrivée
   return p;
 }
 // l'infobulle s'ouvre depuis le bouton touché (avec sa pointe), et la fiche défile pour amener le tout au milieu de l'écran
@@ -15775,25 +15771,24 @@ function fpPlace() {
   p.classList.toggle('up', above); p.classList.toggle('free', !below && !above);
   p.style.setProperty('--tail', Math.max(22, Math.min(W - 22, cx - left)) + 'px');
 }
-function fpCenter(a) {
-  const p = $('fp-pop'); if (!p || !a || !a.isConnected || a === document.body) return;
+// défilement maison, court (260 ms) : à 70 % du trajet la bulle sort du bouton et le suit jusqu'au bout (Lucas, 29/11 : « un petit temps, frustrant »)
+function fpCenter(a, show) {
+  const p = $('fp-pop'); if (!p || !a || !a.isConnected || a === document.body) return false;
   const r = a.getBoundingClientRect(), h = Math.min(p.offsetHeight, innerHeight - 24), blk = r.height + 12 + h;
-  const d = r.top - (blk <= innerHeight - 16 ? (innerHeight - blk) / 2 : 12);
-  if (Math.abs(d) < 8) return false;
   const sc = fpScroller(a); if (!sc) return false;
-  const y0 = sc.scrollTop; FP.sc = sc;
-  sc.scrollBy({top: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-  return true;
-}
-// attendre que le défilement soit fini (la position ne bouge plus pendant 3 images, 900 ms au plus)
-function fpSettle(fn) {
-  const sc = FP.sc, t0 = performance.now(); let last = -1, still = 0;
-  const tick = () => {
-    const y = sc ? sc.scrollTop : 0;
-    still = y === last ? still + 1 : 0; last = y;
-    if (still >= 3 || performance.now() - t0 > 900) fn(); else requestAnimationFrame(tick);
+  const want = r.top - (blk <= innerHeight - 16 ? (innerHeight - blk) / 2 : 12);
+  const y0 = sc.scrollTop, d = Math.max(-y0, Math.min(sc.scrollHeight - sc.clientHeight - y0, want));
+  if (Math.abs(d) < 8) return false;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { sc.scrollTop = y0 + d; show(); return true; }
+  const T = 260, t0 = performance.now(); let shown = false;
+  const step = t => {
+    const k = Math.min(1, (t - t0) / T), e = 1 - Math.pow(1 - k, 3);
+    sc.scrollTop = y0 + d * e;
+    if (!shown && k >= .7) { shown = true; show(); }
+    if (k < 1 && $('fp-pop') === p) requestAnimationFrame(step); else if (!shown) show();
   };
-  requestAnimationFrame(tick);
+  requestAnimationFrame(step);
+  return true;
 }
 function fpScroller(el) {
   for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) { const o = getComputedStyle(e).overflowY; if ((o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 4) return e; }
@@ -16410,7 +16405,7 @@ function ftList() {
   // la pilule « Chercher » seulement s'il y a déjà des tutos ; sinon la carte en pointillés reste (inchangée)
   if (sh) { const pl = sh.querySelector('.ft-find'); if (links.length && !pl) sh.insertAdjacentHTML('beforeend', `<button type="button" class="ft-find" onclick="ftOpen()">${FT_LOUPE}Chercher</button>`); else if (!links.length && pl) pl.remove(); }
   if (!links.length) { h.innerHTML = fpDash('Un tuto pour l’apprendre ? Il se lit ici, sans quitter l’appli.', 'ftOpen()', 'Chercher un tuto'); return; }
-  h.innerHTML = links.map(l => `<div class="ft-rowx" data-id="${l.id}"><button type="button" class="ft-x" onclick="ftRemove('${l.id}',this)" aria-label="Retirer ce tuto de la fiche"></button>${ftRow(ftLinkV(l), `ftOpenLink('${l.id}')`, true)}</div>`).join('');
+  h.innerHTML = links.map(l => `<div class="ft-rowx" data-id="${l.id}">${ftRow(ftLinkV(l), `ftOpenLink('${l.id}')`, true)}<button type="button" class="ft-x" onclick="ftRemove('${l.id}',this)" aria-label="Retirer ce tuto de la fiche"></button></div>`).join('');
   if (FT.fresh) { const e = h.querySelector(`[data-id="${FT.fresh}"] .ft-it`); if (e) e.classList.add('new'); FT.fresh = null; }
 }
 // retirer un tuto : il part, « Annuler » le remet à sa place
@@ -16506,20 +16501,20 @@ function ftHave(v) { return (cur.links || []).some(l => (v.link && l === v.link)
 function ftVidHTML(v) {
   const have = ftHave(v), lk = have && (cur.links || []).find(l => (v.link && l === v.link) || l.url === v.url && !v.demo || l.demoId === v.id);
   // la languette accrochée sous la vidéo (choix A3), Médi passe la tête par-dessus
-  // le bloc « Ajouter à ma fiche » (A3 revu, 29/11) : Médi dans le bloc, posé SOUS la vidéo (rien ne cache l'image ni la barre pour avancer / reculer)
-  const tab = `<div class="ft-tab${have ? ' done' : ''}"${have ? '' : ' role="button" tabindex="0" onclick="ftAdd()" onkeydown="if(event.key===\'Enter\')ftAdd()"'}><span class="md">${mediSVG(have ? 'contente' : 'curieuse', {size: 34})}</span>
-    <span class="tx"><b>${have ? 'Dans ta fiche' : 'Ajouter à ma fiche'}</b><small>${esc(cur.title || 'Ta fiche')} · ${have ? 'en bas, dans Tutos' : 'il ira en bas, dans Tutos'}</small></span>${have
+  // « Ajouter à ma fiche » : discret, EN HAUT de la bulle à côté de la croix (Lucas, 29/11 : la notif arrivait dessus en bas), Médi dedans ; rien ne cache la vidéo
+  const tab = `<div class="ft-tab${have ? ' done' : ''}"${have ? '' : ' role="button" tabindex="0" onclick="ftAdd()" onkeydown="if(event.key===\'Enter\')ftAdd()"'}><span class="md">${mediSVG(have ? 'contente' : 'curieuse', {size: 24})}</span>
+    <span class="tx"><b>${have ? 'Dans ta fiche' : 'Ajouter à ma fiche'}</b><small>${esc(cur.title || 'ta fiche')}</small></span>${have
     ? `<button type="button" class="rm" onclick="ftRemove('${lk.id}')">Retirer</button>`
-    : `<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>`}</div>`;
+    : `<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>`}</div>`;
   const back = `<button type="button" class="ft-back" onclick="ftBack()">‹ ${FT.from === 'fiche' ? 'Retour à la fiche' : 'Les autres vidéos'}</button>`;
   const meta = `<div class="ft-meta"><b>${esc(v.t)}</b><small>${esc(v.by || '')} · ${FT_SRC[v.k] || ''}</small></div>`;
-  if (v.k === 'tt' || v.k === 'ig') return `<div class="ft-full">` + ftBrowser(v.k, `<div class="ft-pv ft-c${v.c}" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span>
+  if (v.k === 'tt' || v.k === 'ig') return tab + `<div class="ft-full">` + ftBrowser(v.k, `<div class="ft-pv ft-c${v.c}" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span>
       <span class="side"><i></i>${esc(v.d || '')}<i></i>2,1 k<i></i>Partager</span><span class="cap"><b>${esc(v.by || '')}</b>${esc(v.t)} #guitare #tuto</span></div>`,
-    (v.k === 'tt' ? 'tiktok.com/' : 'instagram.com/reel/') + (v.by || '').replace(/^@/, '')) + `</div>` + tab + back;
+    (v.k === 'tt' ? 'tiktok.com/' : 'instagram.com/reel/') + (v.by || '').replace(/^@/, '')) + `</div>` + back;
   const player = v.yt && !v.demo
     ? `<div class="ft-vid${v.v ? ' v' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?playsinline=1&rel=0&modestbranding=1" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
     : `<div class="ft-vid${v.v ? ' v' : ''} ft-c${v.c} drawn" onclick="if(!event.target.closest('.ft-tab'))this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span><span class="bar"><i></i></span></div>`;
-  return player + tab + (v.v ? '' : meta) + back;
+  return tab + player + (v.v ? '' : meta) + back;
 }
 async function ftAdd() {
   const v = FT.vid, s = cur; if (!v || !s) return;

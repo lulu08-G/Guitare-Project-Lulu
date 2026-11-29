@@ -83,20 +83,19 @@ body.ft-on{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#ft,#ft-dim{transition:none}.ft-vid.ft-play .bar i{animation:none;width:40%}.ft-it.new{animation:none}}
 .ft-th.w{width:54px;aspect-ratio:1;background:var(--card3);display:flex;align-items:center;justify-content:center}.ft-th.w:after{display:none}.ft-th.w .fp-ic{width:22px;height:22px;stroke:var(--cream2)}
 /* v3 (choix de Lucas, 29/11) */
-#ft.vid{padding-top:0}#ft.vid .ft-grab{position:absolute;left:50%;top:6px;margin:0 0 0 -20px;z-index:3;background:rgba(255,255,255,.45)}
-#ft.vid .fp-px{background:rgba(0,0,0,.5);z-index:4}#ft.vid .fp-px svg{stroke:#fff}
+#ft.vid .ft-grab{margin-bottom:-2px}
 #ft.vid #ft-body{margin-top:0}
-/* le bloc « Ajouter à ma fiche » : Médi dedans, sous la vidéo (29/11) */
-.ft-tab{display:flex;align-items:center;gap:11px;background:var(--cream);color:var(--bg);border-radius:20px;padding:7px 8px 7px 7px;flex:none;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:ftTabIn .35s cubic-bezier(.2,.9,.3,1.2) both}
-@keyframes ftTabIn{from{transform:translateY(10px);opacity:0}}
-.ft-tab .md{width:46px;height:46px;border-radius:15px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none}
-.ft-tab .tx{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
-.ft-tab b{font:800 16px var(--display)}.ft-tab small{font-size:12px;font-weight:600;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ft-tab .pl{width:40px;height:40px;border-radius:20px;background:var(--gold);display:flex;align-items:center;justify-content:center;flex:none}
-.ft-tab .pl svg{width:18px;height:18px;stroke:var(--ink);stroke-width:2.8;fill:none;stroke-linecap:round}
-.ft-tab:not(.done):active{transform:scale(.98)}
-.ft-tab.done{background:var(--bulle);color:var(--bulle-ink);cursor:default}.ft-tab.done .md{background:rgba(0,0,0,.25)}.ft-tab.done small{opacity:.75}
-.ft-tab .rm{flex:none;border:1.5px solid rgba(255,226,198,.3);background:none;color:var(--bulle-ink);font:700 12.5px var(--sans);padding:8px 12px;border-radius:13px;cursor:pointer}
+/* « Ajouter à ma fiche » : une pilule discrète en haut, à côté de la croix ; Médi dedans */
+.ft-tab{display:flex;align-items:center;gap:9px;align-self:flex-start;max-width:calc(100% - 44px);background:var(--card3);color:var(--cream);border-radius:20px;padding:4px 6px 4px 4px;flex:none;cursor:pointer;margin:0 0 10px;animation:ftTabIn .3s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes ftTabIn{from{transform:translateY(-6px);opacity:0}}
+.ft-tab .md{width:32px;height:32px;border-radius:16px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none}
+.ft-tab .tx{display:flex;flex-direction:column;gap:0;min-width:0}
+.ft-tab b{font:800 14px/1.15 var(--display)}.ft-tab small{font-size:11px;font-weight:600;color:var(--cream3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft-tab .pl{width:28px;height:28px;border-radius:14px;background:var(--gold);display:flex;align-items:center;justify-content:center;flex:none;margin-left:4px}
+.ft-tab .pl svg{width:14px;height:14px;stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round}
+.ft-tab:not(.done):hover{background:#413c47}.ft-tab:not(.done):active{transform:scale(.97)}
+.ft-tab.done{background:var(--bulle);color:var(--bulle-ink);cursor:default}.ft-tab.done small{color:#d9b897}
+.ft-tab .rm{flex:none;border:0;border-left:1px solid rgba(255,226,198,.25);background:none;color:var(--bulle-ink);opacity:.8;font:700 12px var(--sans);padding:6px 8px 6px 10px;margin-left:4px;cursor:pointer}
 .ft-full{position:relative;display:flex;flex-direction:column;margin:0 -14px;flex:none}
 .ft-full .ft-br{border-radius:0;border-width:0}
 .ft-full .ft-pv{max-height:none;height:56vh;width:auto;aspect-ratio:auto}
@@ -104,15 +103,15 @@ body.ft-on{overflow:hidden}
 /* la pilule « Chercher » avec la loupe de Médi */
 .ft-find{display:flex;align-items:center;gap:6px;background:var(--cream);color:var(--bg);border:0;border-radius:18px;padding:7px 13px 7px 9px;font:800 13.5px var(--sans);cursor:pointer;flex:none}
 .ft-loupe{width:20px;height:20px;flex:none}.ft-loupe .b{fill:var(--gold)}.ft-loupe .e{fill:var(--bg)}.ft-loupe .v{fill:var(--bulle-ink);stroke:var(--bg);stroke-width:10}.ft-loupe .h{stroke:var(--bg);stroke-width:14;stroke-linecap:round;fill:none}
-/* la croix pour retirer, tout à gauche */
-.ft-rowx{display:flex;align-items:center;gap:8px;transition:opacity .22s,transform .22s}
-.ft-rowx.out{opacity:0;transform:translateX(-30px)}
-.ft-rowx .ft-it{flex:1;min-width:0}
-.ft-x{position:relative;flex:none;width:28px;height:28px;border-radius:14px;background:var(--card2);border:1px solid var(--card3);cursor:pointer;padding:0}
-.ft-x:before,.ft-x:after{content:"";position:absolute;left:8px;top:12.6px;width:10px;height:1.8px;border-radius:1px;background:var(--cream3);transform:rotate(45deg)}.ft-x:after{transform:rotate(-45deg)}
-.ft-x:hover{background:#5a2219;border-color:#8a3527}.ft-x:hover:before,.ft-x:hover:after{background:#ffb4a3}
+/* la croix pour retirer : petite, discrète, tout à droite DANS la carte du tuto (Lucas, 29/11) */
+.ft-rowx{position:relative;transition:opacity .22s,transform .22s}
+.ft-rowx.out{opacity:0;transform:translateX(30px)}
+.ft-rowx .ft-it{padding-right:34px}
+.ft-x{position:absolute;right:4px;top:50%;width:28px;height:28px;margin-top:-14px;border:0;border-radius:14px;background:none;cursor:pointer;padding:0;opacity:.55;transition:opacity .15s,background .15s}
+.ft-x:before,.ft-x:after{content:"";position:absolute;left:9px;top:13.2px;width:10px;height:1.6px;border-radius:1px;background:var(--cream3);transform:rotate(45deg)}.ft-x:after{transform:rotate(-45deg)}
+.ft-x:hover,.ft-x:focus-visible{opacity:.95;background:rgba(255,255,255,.06)}
 .ft-undo{border:0;background:none;color:var(--gold);font:800 13px var(--sans);margin-left:14px;cursor:pointer;pointer-events:auto}
-.ft-full .ft-url{padding:10px 48px 8px 12px}
+.ft-full .ft-url{padding:7px 12px}
 /* E1 : le rond qui enregistre */
 .ft-rec .r{fill:#ff5a1f}.fp-recb .ft-rec{width:20px;height:20px}
 /* N3 : la notif est la bulle de Médi */
