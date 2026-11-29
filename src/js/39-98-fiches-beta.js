@@ -30,6 +30,11 @@ function fsNudge(old, carnet) {
   const sl = [];
   if (old) sl.push(`<p>${esc(old.s.title)} t’attend depuis ${old.d} jours. Cinq minutes ce soir ?</p><button type="button" class="btn btn-primary btn-sm" onclick="viewSheet('${old.s.id}')">Le rejouer</button>`);
   if (carnet) sl.push(`<p>Tes morceaux dans un carnet : à imprimer, ou à garder sans internet.</p><button type="button" class="btn btn-primary btn-sm" onclick="startPrintPick()">Mon carnet</button>`);
+  // toujours plusieurs messages (Lucas, 29/11 : « le carrousel ne marche plus » : avec toutes les fiches ouvertes récemment, il n'en restait qu'un)
+  if (carnet || old) {
+    sl.push(`<p>Avant de jouer, un petit tour d’accordeur : ta fiche sonnera juste.</p><button type="button" class="btn btn-primary btn-sm" onclick="go('tuner')">Accordeur</button>`);
+    sl.push(`<p>Un passage te bloque ? Il y a sûrement un mur pour ça.</p><button type="button" class="btn btn-primary btn-sm" onclick="go('blocs')">Débloquer</button>`);
+  }
   if (!sl.length) { w.innerHTML = ''; return; }
   fsN.i = 0;
   w.innerHTML = `<section class="hm-nudge fs-nd">${mediSVG('neutre', {size: 52, anim: 'vivant', label: 'Médi'})}<div class="fs-vp">${sl.map((h, k) => `<div class="fs-sl${k ? '' : ' on'}"${k ? ' aria-hidden="true"' : ''}>${h}</div>`).join('')}</div></section>`;
