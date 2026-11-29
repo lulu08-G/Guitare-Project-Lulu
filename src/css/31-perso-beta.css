@@ -261,5 +261,3 @@ body.beta #sv-more,body.beta #v-sheet .pv-take{display:none}
 .fp-px{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:15px;border:0;background:var(--card3);color:var(--cream2);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;padding:0}
 .fp-px svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .fp-pop>:first-child{padding-right:34px}
-/* infobulle centrée (29/11) : plus de pointe, elle s'ouvre depuis son centre */
-.fp-pop{transform-origin:50% 50%}
