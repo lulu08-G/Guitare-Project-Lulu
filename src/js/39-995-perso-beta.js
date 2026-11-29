@@ -586,7 +586,7 @@ function fpCamFile() {
 (function fpInit() {
   if (!fsBeta()) return;
   const more = $('sv-more'); if (!more) return;
-  more.insertAdjacentHTML('afterend', '<div id="fp-perso" class="fp-perso"></div><section class="fp-sec fp-tutos" id="fp-tutos"><div class="fp-sh"><div><b>Tutos</b><small>pour l’apprendre</small></div><button type="button" class="ft-plus" onclick="ftOpen()" aria-label="Chercher un tuto">+</button></div><div id="fp-tplayer"></div><div id="fp-tlist" class="fp-tlist"></div></section>');
+  more.insertAdjacentHTML('afterend', '<div id="fp-perso" class="fp-perso"></div><section class="fp-sec fp-tutos" id="fp-tutos"><div class="fp-sh"><div><b>Tutos</b><small>pour l’apprendre</small></div></div><div id="fp-tplayer"></div><div id="fp-tlist" class="fp-tlist"></div></section>');
   const tu = $('sv-tuto'); if (tu) $('fp-tplayer').appendChild(tu);   // le tuto se lit en bas de la fiche, plus en haut
   const sv = viewSheet;
   viewSheet = async function (id, k) { if (!cur || cur.id !== id) { FP.f = 'all'; FP.all = false; } const r = await sv(id, k); fpPerso(); return r; };

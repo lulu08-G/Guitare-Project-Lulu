@@ -29,15 +29,29 @@ const ftLinkV = l => {   // un tuto de la fiche, au format d'une vidéo
 const ftTh = v => v.k === 'web' ? `<span class="ft-th w">${fpI('link')}</span>` : `<span class="ft-th ft-c${v.c || 0}${v.v ? ' v' : ''}"${v.yt || v.th ? ` style="background-image:url('${esc(v.th || 'https://i.ytimg.com/vi/' + v.yt + '/mqdefault.jpg')}')"` : ''}><span class="ft-gt"></span>${v.d ? `<em>${esc(v.d)}</em>` : ''}</span>`;
 const ftRow = (v, fn, src) => `<button type="button" class="ft-it" onclick="${fn}">${ftTh(v)}<span class="tx">${src ? `<span class="src">${FT_SRC[v.k] || 'Lien'}</span>` : ''}<b>${esc(v.t)}</b><small>${esc(v.by || '')}${v.n ? ' · ' + esc(v.n) : ''}</small></span></button>`;
 
+// la loupe façon Médi (choix 3 de Lucas, 29/11) : un œil de Médi devient la loupe
+const FT_LOUPE = `<svg class="ft-loupe" viewBox="0 0 210 210" aria-hidden="true"><g transform="translate(10 8) scale(.85)"><g transform="rotate(-14 100 111)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="62" y="64" width="19" height="40" rx="9.5"/><circle class="v" cx="128" cy="82" r="30"/><circle class="e" cx="128" cy="82" r="9"/><path class="h" d="M150 106l34 36"/></g></g></svg>`;
 /* ── dans la fiche ── */
 function ftList() {
   const h = $('fp-tlist'), s = cur; if (!h || !s) return;
-  const links = s.links || [];
+  const links = s.links || [], sh = document.querySelector('#fp-tutos .fp-sh');
+  // la pilule « Chercher » seulement s'il y a déjà des tutos ; sinon la carte en pointillés reste (inchangée)
+  if (sh) { const pl = sh.querySelector('.ft-find'); if (links.length && !pl) sh.insertAdjacentHTML('beforeend', `<button type="button" class="ft-find" onclick="ftOpen()">${FT_LOUPE}Chercher</button>`); else if (!links.length && pl) pl.remove(); }
   if (!links.length) { h.innerHTML = fpDash('Un tuto pour l’apprendre ? Il se lit ici, sans quitter l’appli.', 'ftOpen()', 'Chercher un tuto'); return; }
-  h.innerHTML = links.map(l => ftRow(ftLinkV(l), `ftOpenLink('${l.id}')`, true)).join('');
-  if (FT.fresh) { const e = h.querySelector(`[onclick="ftOpenLink('${FT.fresh}')"]`); if (e) e.classList.add('new'); FT.fresh = null; }
+  h.innerHTML = links.map(l => `<div class="ft-rowx" data-id="${l.id}"><button type="button" class="ft-x" onclick="ftRemove('${l.id}',this)" aria-label="Retirer ce tuto de la fiche"></button>${ftRow(ftLinkV(l), `ftOpenLink('${l.id}')`, true)}</div>`).join('');
+  if (FT.fresh) { const e = h.querySelector(`[data-id="${FT.fresh}"] .ft-it`); if (e) e.classList.add('new'); FT.fresh = null; }
 }
-
+// retirer un tuto : il part, « Annuler » le remet à sa place
+async function ftRemove(id, btn) {
+  const s = cur, ls = s && s.links || [], k = ls.findIndex(l => l.id === id); if (k < 0) return;
+  const l = ls[k], row = btn && btn.closest('.ft-rowx');
+  if (row) { row.classList.add('out'); await new Promise(r => setTimeout(r, 220)); }
+  ls.splice(k, 1); await fpSave(); ftList();
+  if ($('ft') && FT.vid && ftHave(FT.vid) === false) ftDraw();
+  toast('Tuto retiré');
+  const t = $('toast'); if (t) { t.insertAdjacentHTML('beforeend', '<button type="button" class="ft-undo">Annuler</button>'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 4000);
+    t.querySelector('.ft-undo').onclick = async () => { if (cur !== s) return; s.links = s.links || []; s.links.splice(Math.min(k, s.links.length), 0, l); await fpSave(); ftList(); if ($('ft')) ftDraw(); t.classList.remove('show'); }; }
+}
 /* ── la grande bulle ── */
 function ftOpen() {
   stopPlay(); fpPopClose(true);
@@ -66,6 +80,7 @@ function ftDraw() {
   top.innerHTML = FT.vid ? '' : `<label class="ft-sb">${fpI('find')}<input id="ft-q" aria-label="Recherche" value="${esc(FT.q)}" enterkeyhint="search" onkeydown="if(event.key==='Enter'){this.blur();ftGo()}" oninput="FT.q=this.value"></label>
     <div class="ft-tabs" role="tablist">${Object.keys(FT_SRC).map(k => `<button type="button" role="tab" aria-selected="${FT.tab === k}" class="${FT.tab === k ? 'on' : ''}" onclick="ftTab('${k}')">${FT_SRC[k]}</button>`).join('')}</div>`;
   b.innerHTML = FT.vid ? ftVidHTML(FT.vid) : ftResHTML();
+  $('ft').classList.toggle('vid', !!FT.vid);
   b.scrollTop = 0;
 }
 function ftTab(k) { FT.tab = k; ftDraw(); ftSearch(); }
@@ -119,18 +134,20 @@ function ftLogin(k) { FT.login[k] = true; LS.set('gms_ft_login', FT.login); ftDr
 // une vidéo : « Ajouter à la fiche » au-dessus, le lecteur dessous
 function ftHave(v) { return (cur.links || []).some(l => (v.link && l === v.link) || l.url === v.url && !v.demo || l.demoId === v.id); }
 function ftVidHTML(v) {
-  const have = ftHave(v);
-  const add = `<button type="button" class="ft-add${have ? ' done' : ''}"${have ? ' disabled' : ' onclick="ftAdd()"'}><span class="pl">${have ? '<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'}</span>
-    <span><b>${have ? 'Dans ta fiche' : 'Ajouter à la fiche'}</b><small>${have ? 'tout en bas, dans Tutos' : 'elle ira en bas, dans Tutos'}</small></span></button>`;
+  const have = ftHave(v), lk = have && (cur.links || []).find(l => (v.link && l === v.link) || l.url === v.url && !v.demo || l.demoId === v.id);
+  // la languette accrochée sous la vidéo (choix A3), Médi passe la tête par-dessus
+  const tab = `<div class="ft-tab${have ? ' done' : ''}"><span class="peek">${have ? mediSVG('contente', {size: 30}) : mediSVG('curieuse', {size: 30})}</span>${have
+    ? `<span class="ok">✓ Dans ta fiche</span><button type="button" class="rm" onclick="ftRemove('${lk.id}')">Retirer</button>`
+    : `<button type="button" class="go" onclick="ftAdd()">+ Ajouter à ma fiche</button>`}</div>`;
   const back = `<button type="button" class="ft-back" onclick="ftBack()">‹ ${FT.from === 'fiche' ? 'Retour à la fiche' : 'Les autres vidéos'}</button>`;
   const meta = `<div class="ft-meta"><b>${esc(v.t)}</b><small>${esc(v.by || '')} · ${FT_SRC[v.k] || ''}</small></div>`;
-  if (v.k === 'tt' || v.k === 'ig') return add + ftBrowser(v.k, `<div class="ft-pv ft-c${v.c}" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span>
+  if (v.k === 'tt' || v.k === 'ig') return `<div class="ft-full">` + ftBrowser(v.k, `<div class="ft-pv ft-c${v.c}" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span>
       <span class="side"><i></i>${esc(v.d || '')}<i></i>2,1 k<i></i>Partager</span><span class="cap"><b>${esc(v.by || '')}</b>${esc(v.t)} #guitare #tuto</span></div>`,
-    (v.k === 'tt' ? 'tiktok.com/' : 'instagram.com/reel/') + (v.by || '').replace(/^@/, '')) + back;
+    (v.k === 'tt' ? 'tiktok.com/' : 'instagram.com/reel/') + (v.by || '').replace(/^@/, '')) + tab + `</div>` + back;
   const player = v.yt && !v.demo
-    ? `<div class="ft-vid${v.v ? ' v' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?playsinline=1&rel=0&modestbranding=1" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
-    : `<div class="ft-vid${v.v ? ' v' : ''} ft-c${v.c} drawn" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span><span class="bar"><i></i></span></div>`;
-  return add + player + meta + back;
+    ? `<div class="ft-vid${v.v ? ' v' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?playsinline=1&rel=0&modestbranding=1" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>${tab}</div>`
+    : `<div class="ft-vid${v.v ? ' v' : ''} ft-c${v.c} drawn" onclick="if(!event.target.closest('.ft-tab'))this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span><span class="bar"><i></i></span>${tab}</div>`;
+  return player + (v.v ? '' : meta) + back;
 }
 async function ftAdd() {
   const v = FT.vid, s = cur; if (!v || !s) return;
@@ -140,7 +157,6 @@ async function ftAdd() {
   if (v.demo) { l.demo = true; l.demoId = v.id; }
   s.links.push(l); s.blocks = s.blocks || {}; s.blocks.coffre = true;
   await fpSave();
-  FT.fresh = l.id; ftClose(); ftList();
+  FT.fresh = l.id; ftList(); ftDraw();
   toast('Ajouté à ta fiche');
-  setTimeout(() => { const t = $('fp-tutos'); if (t) t.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 340);
 }
