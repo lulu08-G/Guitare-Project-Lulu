@@ -63,7 +63,7 @@ function fpPerso() {
   const list = ms.filter(m => FP.f === 'all' || m.kind === FP.f), shown = FP.all ? list : list.slice(0, 4), rest = list.length - shown.length;
   const cnt = [nv ? `${nv} vidéo${nv > 1 ? 's' : ''}` : '', na ? `${na} audio${na > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
   let out = s.memo ? `<div class="pv-note fp-memo">${esc(s.memo)}</div>` : '';
-  out += `<section class="fp-sec"><div class="fp-sh"><div><b>Mes prises</b><small>${cnt || 'pour toi, et pour ton profil'}</small></div><button type="button" class="fp-recb" id="fp-recb" onclick="fpRec(null,this)">${fpRecIco()}Enregistrer</button></div>`;
+  out += `<section class="fp-sec"><div class="fp-sh"><div><b>Mes prises</b><small>${cnt || 'pour toi, et pour ton profil'}</small></div><button type="button" class="fp-recb" id="fp-recb" onclick="fpRec(null,this)">${FT_REC}Enregistrer</button></div>`;
   if (nv && na) out += `<div class="fp-filt">${[['all', 'Tout'], ['video', 'Vidéos'], ['audio', 'Audios']].map(([k, l]) => `<button type="button" class="${FP.f === k ? 'on' : ''}" aria-pressed="${FP.f === k}" onclick="fpFilt('${k}')">${k === 'all' ? '' : fpI(k === 'video' ? 'cam' : 'mic')}${l}</button>`).join('')}</div>`;
   if (!ms.length) out += `<div class="fp-empty">${mediSVG('curieuse', {size: 40, anim: 'blink'})}<p>Filme-toi une fois. Dans trois mois, tu sauras exactement comment tu le jouais.</p></div>`;
   else out += `<div class="fp-grid">${shown.map(fpPoch).join('')}</div>` + (rest > 0 ? `<button type="button" class="fp-more" onclick="FP.all=true;fpPerso()">${rest > 1 ? `Voir les ${rest} autres prises` : 'Voir la dernière prise'}<span aria-hidden="true">›</span></button>` : '');

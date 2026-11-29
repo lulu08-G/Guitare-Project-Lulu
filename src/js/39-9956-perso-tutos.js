@@ -31,6 +31,17 @@ const ftRow = (v, fn, src) => `<button type="button" class="ft-it" onclick="${fn
 
 // la loupe façon Médi (choix 3 de Lucas, 29/11) : un œil de Médi devient la loupe
 const FT_LOUPE = `<svg class="ft-loupe" viewBox="0 0 210 210" aria-hidden="true"><g transform="translate(10 8) scale(.85)"><g transform="rotate(-14 100 111)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="62" y="64" width="19" height="40" rx="9.5"/><circle class="v" cx="128" cy="82" r="30"/><circle class="e" cx="128" cy="82" r="9"/><path class="h" d="M150 106l34 36"/></g></g></svg>`;
+// « Enregistrer » assorti à « Chercher » (choix E1, 29/11) : un œil de Médi devient le rond qui enregistre
+const FT_REC = `<svg class="ft-loupe ft-rec" viewBox="0 0 210 210" aria-hidden="true"><g transform="translate(10 8) scale(.85)"><g transform="rotate(-14 100 111)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="62" y="64" width="19" height="40" rx="9.5"/><circle class="e" cx="128" cy="82" r="30"/><circle class="r" cx="128" cy="82" r="17"/></g></g></svg>`;
+// la notif = la bulle de Médi (choix N3, 29/11), avec « Annuler » si besoin
+function ftToast(msg, joy, undo) {
+  let t = $('ft-toast'); if (t) t.remove();
+  document.body.insertAdjacentHTML('beforeend', `<div id="ft-toast" role="status">${mediSVG(joy ? 'contente' : 'neutre', {size: 30})}<p>${esc(msg)}${undo ? '<button type="button">Annuler</button>' : ''}</p></div>`);
+  t = $('ft-toast');
+  if (undo) t.querySelector('button').onclick = () => { undo(); t.remove(); };
+  requestAnimationFrame(() => t.classList.add('on'));
+  clearTimeout(FT.tt); FT.tt = setTimeout(() => { t.classList.remove('on'); setTimeout(() => t.remove(), 300); }, undo ? 4000 : 2200);
+}
 /* ── dans la fiche ── */
 function ftList() {
   const h = $('fp-tlist'), s = cur; if (!h || !s) return;
@@ -48,9 +59,7 @@ async function ftRemove(id, btn) {
   if (row) { row.classList.add('out'); await new Promise(r => setTimeout(r, 220)); }
   ls.splice(k, 1); await fpSave(); ftList();
   if ($('ft') && FT.vid && ftHave(FT.vid) === false) ftDraw();
-  toast('Tuto retiré');
-  const t = $('toast'); if (t) { t.insertAdjacentHTML('beforeend', '<button type="button" class="ft-undo">Annuler</button>'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 4000);
-    t.querySelector('.ft-undo').onclick = async () => { if (cur !== s) return; s.links = s.links || []; s.links.splice(Math.min(k, s.links.length), 0, l); await fpSave(); ftList(); if ($('ft')) ftDraw(); t.classList.remove('show'); }; }
+  ftToast('Tuto retiré', false, async () => { if (cur !== s) return; s.links = s.links || []; s.links.splice(Math.min(k, s.links.length), 0, l); await fpSave(); ftList(); if ($('ft')) ftDraw(); });
 }
 /* ── la grande bulle ── */
 function ftOpen() {
@@ -136,18 +145,20 @@ function ftHave(v) { return (cur.links || []).some(l => (v.link && l === v.link)
 function ftVidHTML(v) {
   const have = ftHave(v), lk = have && (cur.links || []).find(l => (v.link && l === v.link) || l.url === v.url && !v.demo || l.demoId === v.id);
   // la languette accrochée sous la vidéo (choix A3), Médi passe la tête par-dessus
-  const tab = `<div class="ft-tab${have ? ' done' : ''}"><span class="peek">${have ? mediSVG('contente', {size: 30}) : mediSVG('curieuse', {size: 30})}</span>${have
-    ? `<span class="ok">✓ Dans ta fiche</span><button type="button" class="rm" onclick="ftRemove('${lk.id}')">Retirer</button>`
-    : `<button type="button" class="go" onclick="ftAdd()">+ Ajouter à ma fiche</button>`}</div>`;
+  // le bloc « Ajouter à ma fiche » (A3 revu, 29/11) : Médi dans le bloc, posé SOUS la vidéo (rien ne cache l'image ni la barre pour avancer / reculer)
+  const tab = `<div class="ft-tab${have ? ' done' : ''}"${have ? '' : ' role="button" tabindex="0" onclick="ftAdd()" onkeydown="if(event.key===\'Enter\')ftAdd()"'}><span class="md">${mediSVG(have ? 'contente' : 'curieuse', {size: 34})}</span>
+    <span class="tx"><b>${have ? 'Dans ta fiche' : 'Ajouter à ma fiche'}</b><small>${esc(cur.title || 'Ta fiche')} · ${have ? 'en bas, dans Tutos' : 'il ira en bas, dans Tutos'}</small></span>${have
+    ? `<button type="button" class="rm" onclick="ftRemove('${lk.id}')">Retirer</button>`
+    : `<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>`}</div>`;
   const back = `<button type="button" class="ft-back" onclick="ftBack()">‹ ${FT.from === 'fiche' ? 'Retour à la fiche' : 'Les autres vidéos'}</button>`;
   const meta = `<div class="ft-meta"><b>${esc(v.t)}</b><small>${esc(v.by || '')} · ${FT_SRC[v.k] || ''}</small></div>`;
   if (v.k === 'tt' || v.k === 'ig') return `<div class="ft-full">` + ftBrowser(v.k, `<div class="ft-pv ft-c${v.c}" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span>
       <span class="side"><i></i>${esc(v.d || '')}<i></i>2,1 k<i></i>Partager</span><span class="cap"><b>${esc(v.by || '')}</b>${esc(v.t)} #guitare #tuto</span></div>`,
-    (v.k === 'tt' ? 'tiktok.com/' : 'instagram.com/reel/') + (v.by || '').replace(/^@/, '')) + tab + `</div>` + back;
+    (v.k === 'tt' ? 'tiktok.com/' : 'instagram.com/reel/') + (v.by || '').replace(/^@/, '')) + `</div>` + tab + back;
   const player = v.yt && !v.demo
-    ? `<div class="ft-vid${v.v ? ' v' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?playsinline=1&rel=0&modestbranding=1" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>${tab}</div>`
-    : `<div class="ft-vid${v.v ? ' v' : ''} ft-c${v.c} drawn" onclick="if(!event.target.closest('.ft-tab'))this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span><span class="bar"><i></i></span>${tab}</div>`;
-  return player + (v.v ? '' : meta) + back;
+    ? `<div class="ft-vid${v.v ? ' v' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?playsinline=1&rel=0&modestbranding=1" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
+    : `<div class="ft-vid${v.v ? ' v' : ''} ft-c${v.c} drawn" onclick="if(!event.target.closest('.ft-tab'))this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span><span class="bar"><i></i></span></div>`;
+  return player + tab + (v.v ? '' : meta) + back;
 }
 async function ftAdd() {
   const v = FT.vid, s = cur; if (!v || !s) return;
@@ -158,5 +169,5 @@ async function ftAdd() {
   s.links.push(l); s.blocks = s.blocks || {}; s.blocks.coffre = true;
   await fpSave();
   FT.fresh = l.id; ftList(); ftDraw();
-  toast('Ajouté à ta fiche');
+  ftToast('Rangé dans ta fiche !', true);
 }

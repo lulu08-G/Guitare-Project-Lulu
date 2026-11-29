@@ -47,10 +47,9 @@ body.ft-on #ft-dim{opacity:1}body.ft-on #ft{transform:none}
 .ft-add b{font:800 16px var(--display);display:block}.ft-add small{font-size:12px;font-weight:600;opacity:.75}
 .ft-add.done{background:var(--card3);color:var(--cream);cursor:default}.ft-add.done .pl{background:var(--gold);color:var(--ink)}
 .ft-add:not(.done):active{transform:scale(.98)}
-.ft-vid{position:relative;aspect-ratio:16/9;width:auto;margin:0 -14px 26px;flex:none;background-color:#000}
-.ft-vid.v{aspect-ratio:auto;flex:1 0 auto;min-height:62vh;margin-bottom:12px}
+.ft-vid{position:relative;aspect-ratio:16/9;width:auto;margin:0 -14px 2px;flex:none;background-color:#000}
+.ft-vid.v{aspect-ratio:auto;flex:1 0 auto;min-height:54vh}
 .ft-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.ft-vid.v .ft-tab{bottom:18px}
 .ft-vid.drawn{cursor:pointer}
 .ft-big{position:absolute;left:50%;top:48%;width:50px;height:50px;border-radius:25px;background:rgba(0,0,0,.5);transform:translate(-50%,-50%);transition:opacity .2s}
 .ft-big:after{content:"";position:absolute;left:19px;top:15px;border-left:15px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
@@ -87,20 +86,21 @@ body.ft-on{overflow:hidden}
 #ft.vid{padding-top:0}#ft.vid .ft-grab{position:absolute;left:50%;top:6px;margin:0 0 0 -20px;z-index:3;background:rgba(255,255,255,.45)}
 #ft.vid .fp-px{background:rgba(0,0,0,.5);z-index:4}#ft.vid .fp-px svg{stroke:#fff}
 #ft.vid #ft-body{margin-top:0}
-/* la languette sous la vidéo, Médi passe la tête */
-.ft-tab{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:var(--cream);color:var(--bg);border-radius:22px;padding:4px 6px 4px 40px;box-shadow:0 6px 18px rgba(0,0,0,.5);white-space:nowrap;z-index:2}
-.ft-tab .peek{position:absolute;left:8px;top:-22px;pointer-events:none}
-.ft-tab .peek svg.medi{animation:ftPeek .5s cubic-bezier(.2,.9,.3,1.3) both}
-@keyframes ftPeek{from{transform:translateY(14px);opacity:0}}
-.ft-tab .go{border:0;background:none;color:inherit;font:800 14.5px var(--display);padding:6px 10px 6px 0;cursor:pointer}
-.ft-tab.done{background:var(--bulle);color:var(--bulle-ink)}
-.ft-tab .ok{font:800 14px var(--display);padding:6px 0}
-.ft-tab .rm{border:0;background:none;color:var(--bulle-ink);opacity:.6;font:600 13px var(--sans);padding:6px 10px 6px 4px;cursor:pointer}.ft-tab .rm:before{content:"· "}
+/* le bloc « Ajouter à ma fiche » : Médi dedans, sous la vidéo (29/11) */
+.ft-tab{display:flex;align-items:center;gap:11px;background:var(--cream);color:var(--bg);border-radius:20px;padding:7px 8px 7px 7px;flex:none;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:ftTabIn .35s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes ftTabIn{from{transform:translateY(10px);opacity:0}}
+.ft-tab .md{width:46px;height:46px;border-radius:15px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none}
+.ft-tab .tx{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+.ft-tab b{font:800 16px var(--display)}.ft-tab small{font-size:12px;font-weight:600;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft-tab .pl{width:40px;height:40px;border-radius:20px;background:var(--gold);display:flex;align-items:center;justify-content:center;flex:none}
+.ft-tab .pl svg{width:18px;height:18px;stroke:var(--ink);stroke-width:2.8;fill:none;stroke-linecap:round}
+.ft-tab:not(.done):active{transform:scale(.98)}
+.ft-tab.done{background:var(--bulle);color:var(--bulle-ink);cursor:default}.ft-tab.done .md{background:rgba(0,0,0,.25)}.ft-tab.done small{opacity:.75}
+.ft-tab .rm{flex:none;border:1.5px solid rgba(255,226,198,.3);background:none;color:var(--bulle-ink);font:700 12.5px var(--sans);padding:8px 12px;border-radius:13px;cursor:pointer}
 .ft-full{position:relative;display:flex;flex-direction:column;margin:0 -14px;flex:none}
 .ft-full .ft-br{border-radius:0;border-width:0}
-.ft-full .ft-pv{max-height:none;height:64vh;width:auto;aspect-ratio:auto}
-.ft-full .ft-tab{bottom:16px}
-.ft-full .ft-pv .cap{bottom:70px}.ft-full .ft-pv .side{bottom:110px}
+.ft-full .ft-pv{max-height:none;height:56vh;width:auto;aspect-ratio:auto}
+.ft-full .ft-pv .cap{bottom:14px}.ft-full .ft-pv .side{bottom:60px}
 /* la pilule « Chercher » avec la loupe de Médi */
 .ft-find{display:flex;align-items:center;gap:6px;background:var(--cream);color:var(--bg);border:0;border-radius:18px;padding:7px 13px 7px 9px;font:800 13.5px var(--sans);cursor:pointer;flex:none}
 .ft-loupe{width:20px;height:20px;flex:none}.ft-loupe .b{fill:var(--gold)}.ft-loupe .e{fill:var(--bg)}.ft-loupe .v{fill:var(--bulle-ink);stroke:var(--bg);stroke-width:10}.ft-loupe .h{stroke:var(--bg);stroke-width:14;stroke-linecap:round;fill:none}
@@ -113,3 +113,10 @@ body.ft-on{overflow:hidden}
 .ft-x:hover{background:#5a2219;border-color:#8a3527}.ft-x:hover:before,.ft-x:hover:after{background:#ffb4a3}
 .ft-undo{border:0;background:none;color:var(--gold);font:800 13px var(--sans);margin-left:14px;cursor:pointer;pointer-events:auto}
 .ft-full .ft-url{padding:10px 48px 8px 12px}
+/* E1 : le rond qui enregistre */
+.ft-rec .r{fill:#ff5a1f}.fp-recb .ft-rec{width:20px;height:20px}
+/* N3 : la notif est la bulle de Médi */
+#ft-toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;align-items:flex-end;gap:6px;transform:translate(-50%,16px);opacity:0;transition:transform .3s cubic-bezier(.2,.9,.3,1.3),opacity .2s;pointer-events:none;max-width:calc(100vw - 32px)}
+#ft-toast.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#ft-toast p{margin:0;background:var(--bulle);color:var(--bulle-ink);border-radius:16px 16px 16px 5px;padding:10px 14px;font:700 14px var(--sans);display:flex;align-items:center;gap:12px;box-shadow:0 8px 24px rgba(0,0,0,.5);white-space:nowrap}
+#ft-toast button{border:0;background:none;color:var(--gold);font:800 14px var(--sans);padding:0;cursor:pointer}
