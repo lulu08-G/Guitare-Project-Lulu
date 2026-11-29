@@ -181,27 +181,20 @@ function fpPopOpen(anchor, html, cls) {
   const p = document.createElement('div'); p.id = 'fp-pop'; p.className = 'fp-pop ' + (cls || ''); p.setAttribute('role', 'dialog'); p.innerHTML = html;
   document.body.appendChild(p);
   FP.anchor = anchor; FP.adj = false;
-  const r = anchor.getBoundingClientRect();
-  if (r.bottom > innerHeight * .6 || r.top < 60) anchor.scrollIntoView({block: 'center'});
   fpPlace();
   return p;
 }
+// l'infobulle se pose au milieu de l'écran (Lucas, 29/11 : « il faut que ce soit centré », plus de bulle collée en bas)
 function fpPlace() {
-  const p = $('fp-pop'), a = FP.anchor; if (!p) return;
-  if (!a || !a.isConnected) { p.style.top = '50%'; p.style.left = '50%'; p.style.transform = 'translate(-50%,-50%)'; return; }
-  const r = a.getBoundingClientRect(), W = Math.min(innerWidth - 24, 400);
-  p.style.width = W + 'px';
-  const h = p.offsetHeight, cx = r.left + r.width / 2, left = Math.max(12, Math.min(innerWidth - W - 12, cx - W / 2));
-  const below = r.bottom + 12 + h <= innerHeight - 8 || r.top - 12 - h < 8;
-  p.style.left = left + 'px';
-  const y = Math.max(8, below ? r.bottom + 12 : r.top - 12 - h), y2 = Math.max(8, Math.min(y, innerHeight - 8 - h));   // en bas de la fiche : la bulle remonte sur son bouton (sans pointe)
-  p.style.top = (FP.adj ? y2 : y) + 'px';
-  p.classList.toggle('up', !below);
-  p.classList.toggle('free', FP.adj && y2 !== y);
-  p.style.setProperty('--tail', Math.max(22, Math.min(W - 22, cx - left)) + 'px');
-  // trop haute pour tenir dessous : on fait défiler la fiche juste ce qu'il faut (une fois), la bulle suit
-  const over = (below ? r.bottom + 12 + h : 0) - (innerHeight - 8);
-  if (below && over > 0 && !FP.adj) { FP.adj = true; const sc = fpScroller(a); if (sc) sc.scrollBy(0, Math.min(over + 8, Math.max(0, r.top - 70))); }
+  const p = $('fp-pop'); if (!p) return;
+  const W = Math.min(innerWidth - 24, 400), H = innerHeight - 24;
+  p.style.width = W + 'px'; p.style.transform = '';
+  p.style.maxHeight = ''; p.style.overflowY = '';
+  let h = p.offsetHeight;
+  if (h > H) { p.style.maxHeight = H + 'px'; p.style.overflowY = 'auto'; h = H; }
+  p.style.left = Math.round((innerWidth - W) / 2) + 'px';
+  p.style.top = Math.round(Math.max(12, (innerHeight - h) / 2)) + 'px';
+  p.classList.remove('up'); p.classList.add('free');
 }
 function fpScroller(el) {
   for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) { const o = getComputedStyle(e).overflowY; if ((o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 4) return e; }
@@ -209,7 +202,7 @@ function fpScroller(el) {
 }
 addEventListener('scroll', () => { if ($('fp-pop')) fpPlace(); }, true);
 // infobulle ouverte : l'écran ne défile plus (Lucas, 28/11 : sinon la bulle « bugge »)
-const fpNoScroll = e => { const p = $('fp-pop') || $('ft'); if (!p || $('fp-cam')) return; if (e.type !== 'keydown' && e.target.closest && e.target.closest('#ft-body')) return; if (e.type === 'keydown' && (!/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key) || /INPUT|TEXTAREA/.test(e.target.tagName))) return; e.preventDefault(); };
+const fpNoScroll = e => { const p = $('fp-pop') || $('ft'); if (!p || $('fp-cam')) return; if (e.type !== 'keydown' && e.target.closest && (e.target.closest('#ft-body') || e.target.closest('#fp-pop') && p.scrollHeight > p.clientHeight + 2)) return; if (e.type === 'keydown' && (!/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key) || /INPUT|TEXTAREA/.test(e.target.tagName))) return; e.preventDefault(); };
 addEventListener('touchmove', fpNoScroll, {passive: false}); addEventListener('wheel', fpNoScroll, {passive: false}); addEventListener('keydown', fpNoScroll);
 addEventListener('resize', () => { if ($('fp-pop')) fpPlace(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('fp-pop')) fpPopClose(); });
