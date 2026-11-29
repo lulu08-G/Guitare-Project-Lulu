@@ -4373,6 +4373,77 @@ body.playing #toast.toast.mt,body.ft-on #toast.toast.mt{bottom:calc(22px + env(s
 .ft-keep .cn{transform-box:view-box;transform-origin:108px 194px;animation:ftCn 4.2s ease-in-out 2s infinite}
 @keyframes ftCn{0%,60%,100%{transform:none}70%{transform:translateY(-12px) rotate(-4deg)}80%{transform:translateY(2px)}88%{transform:none}}
 @media(prefers-reduced-motion:reduce){.ft-ico *{animation:none!important}}
+/* ═══════ BILAN DES EXPERTS SUR LA FICHE (29/11, https://claude.ai/artifact/7r8cCLqptxsvsWeWoT9gx6) : bêta ═══════
+   Les numéros renvoient aux points du bilan. Deux courbes pour tout ce qui bouge ici : sortie douce (.2,.9,.3,1) et rebond (.3,1.3,.5,1) ;
+   trois durées : 150 ms (toucher), 250 ms (apparition), 400 ms (Médi qui change de pose). */
+
+/* A — lisibilité quand on joue */
+#v-sheet.fb .l26-lc{font:800 17px var(--display);fill:var(--cream)}                         /* 1 */
+#v-sheet.fb .l26-lc.now{fill:var(--gold);font-size:19px}
+#v-sheet.fb .l26-lc.nx{opacity:.55}
+#v-sheet.fb .fs-gc{font-size:14px;padding:0 7px;left:12px;color:var(--cream)}                  /* 2 */
+#v-sheet.fb .chords-row{display:flex;flex-wrap:nowrap;gap:6px}                                 /* 3 : tout sur une ligne (jusqu'à 6 accords) */
+#v-sheet.fb .parts-view .chord-cell{flex:1 1 0;min-width:0;max-width:76px}
+#v-sheet.fb .chord-cell svg{width:100%;max-width:56px}
+#v-sheet.fb .chord-cell .cn{font-size:clamp(18px,6vw,28px);white-space:nowrap}
+#v-sheet.fb .chords-row:has(.chord-cell:nth-child(7)){flex-wrap:wrap}
+@media(min-width:900px){                                                                       /* 4 : plus grands sur PC et tablette */
+  #v-sheet.fb .parts-view .chord-cell{max-width:112px}
+  #v-sheet.fb .chord-cell svg{max-width:86px}
+}
+#v-sheet.fb .l26-mb.odd{fill:rgba(255,255,255,.055)}                                           /* 5 : plus d'alternance, seule la mesure jouée est cerclée */
+#v-sheet.fb .l26-mb.now{stroke:rgba(255,138,42,.9)}
+
+/* B — espacements : 24 px entre les blocs, 12 px entre un titre et son contenu */
+#v-sheet.fb.fb-on .fb-draw{margin-top:-30px}                                                   /* 6 : le vide sous les doigtés */
+#v-sheet.fb .fs-live{margin-bottom:0}
+#v-sheet.fb #sv-parts{margin-top:-10px}                                                         /* 7 : 24 px sous « En rythme » */
+#v-sheet.fb #fp-perso{margin-top:-22px}                                                         /* la note colle à sa carte (12 px) */
+#v-sheet.fb #fp-perso .fp-sec{margin-top:12px}
+#v-sheet.fb #fp-tutos{margin-top:24px}
+#v-sheet.fb .fp-sh{margin-bottom:2px}
+#v-sheet.fb .pv-note.fp-memo{font-style:normal;font-size:13.5px;color:#c9c4cf;line-height:1.45;margin:0}   /* 8 */
+#v-sheet.fb .fp-sh small{font-size:13px;color:#b8b3bf}                                         /* 9 */
+@media(min-width:900px){#v-sheet.fb .sv-wrap{max-width:720px}}                                  /* 10 */
+
+/* C — boutons */
+.sv-carnet,.fp-recb,.ft-find{height:44px!important;padding:0 16px 0 11px!important;gap:7px;font:700 14.5px var(--sans)!important;border-radius:22px!important}   /* 11 */
+.fp-recm .mb{fill:#ff8a2a}.fp-recm .rd{fill:#e8370f}                                            /* 12 : enregistrer = médiator vif + rond rouge ; jouer = médiator brun + ▶ */
+.fp-rh0 small,.fp-three small{font-size:12px!important;color:#b8b3bf!important}                 /* 13 */
+.fp-three b{font-size:15px!important}
+.fp-empty.go{width:100%;border:0;text-align:left;cursor:pointer;color:inherit;font:inherit}      /* 14 */
+.fp-empty.go:active{transform:scale(.98)}
+.fp-empty.go .gk{margin-left:auto;flex:none;font:700 13px var(--sans);color:var(--gold);white-space:nowrap}
+.ft-x{width:44px!important;height:44px!important;margin-top:-22px!important;right:-4px!important}           /* 15 : 44 px de zone pour le doigt, la croix reste petite */
+.ft-x:before,.ft-x:after{left:17px!important;top:21.2px!important}
+.fb-bmini{min-height:30px;padding:6px 10px!important}.fb-bmini .bd .medi,.fb-bmini .bd .mt-pal.bd-m{width:16px;height:17px}   /* 16 */
+
+/* D — un seul geste d'appel à la fois (le « chef d'orchestre », 39-9957-gestes.js) : au repos, plus rien ne tourne en boucle */
+.ft-keep .cn,.ft-rec .tl,.ft-rec .lt,.ft-loupe .lp,.ft-loupe .gl{animation:none!important}                        /* 18 */
+.ft-rec .lt{opacity:.85}
+.ft-keep.gw .cn{animation:gwLift 1.1s cubic-bezier(.3,1.3,.5,1)!important}
+.ft-rec.gw .tl{animation:gwLift 1.1s cubic-bezier(.3,1.3,.5,1)!important}.ft-rec.gw .lt{animation:gwBlink 1.1s ease-in-out!important}
+.ft-loupe.gw .lp{animation:gwLook 1.2s ease-in-out!important}.ft-loupe.gw .gl{animation:gwGlint 1.2s ease-in-out!important}
+@keyframes gwLift{0%,100%{transform:none}35%{transform:translateY(-12px) rotate(-4deg)}65%{transform:translateY(2px)}}
+@keyframes gwBlink{0%,100%{opacity:.85}30%{opacity:.3}55%{opacity:1}}
+@keyframes gwLook{0%,100%{transform:none}30%{transform:translate(-7px,1px)}65%{transform:translate(6px,-1px)}}
+@keyframes gwGlint{0%,60%,100%{opacity:0}75%{opacity:.85}}
+#v-sheet.fb .fs-pl:not(.on) .fs-pm2 path.tri,.fs-pl:not(.on) .fs-pm path.tri,.fb-stage:not(.playing) .fb-hint .fs-pm path.tri,
+.fs-pl:not(.on) .fs-pm .pk,.fb-stage:not(.playing) .fb-hint .fs-pm .pk{animation:none!important}
+.fs-pm2.gw path.tri,.fs-pm.gw path.tri{animation:gwTri 1s cubic-bezier(.3,1.3,.5,1)!important}
+@keyframes gwTri{0%,100%{transform:none}35%{transform:translateX(7px) scale(1.08)}65%{transform:translateX(-2px)}}
+.fs-live-i rect{animation:none!important}.fs-live.on .fs-live-i rect{animation:fsBar .75s ease-in-out infinite!important}   /* 19 */
+.fs-live:not(.on) .fs-live-k .pk{animation:none!important}
+.fs-live-k.gw .pk{animation:fsPk 1.4s ease-in-out!important}
+.fp-rec .rd,.fp-recc .rd,.fp-recm .rd{animation:none!important}                                /* 20 : le rond ne bat que pendant l'enregistrement */
+.fp-recing.on .fp-recm .rd,#fp-cam.rec .fp-recm .rd{animation:fpRecDot 1s ease-in-out infinite!important}
+.fp-recm.gw .rd{animation:fpPulse .9s ease-in-out!important}
+/* E — le ▶ : le relevé, les yeux et la couleur ensemble en 0,4 s ; la danse est menée par l'horloge du son (fsDanceLoop) */
+.fs-pm2 .rot{transition:transform .4s cubic-bezier(.3,1.3,.5,1)!important}
+.fs-pm2 .mb{transition:fill .4s cubic-bezier(.2,.9,.3,1)!important}
+.fs-pl.on .fs-pm2 .eyes{transition:transform .4s cubic-bezier(.3,1.3,.5,1),opacity .25s!important;transition-delay:0s!important}
+.fs-pl.on .fs-pm2 .mv{animation:none!important}
+@media(prefers-reduced-motion:reduce){.gw *,.gw{animation:none!important}}
 </style>
 </head>
 <body>
@@ -4875,7 +4946,8 @@ document.addEventListener('click', e => {
 // la notif = la bulle de Médi (Lucas, 29/11 : « applique à toutes les notifs de l'appli ») ; undo : un « Annuler » dans la bulle
 function toast(msg, err, undo) {
   const el = $('toast'), sp = document.createElement('span'); sp.className = 'tb'; sp.textContent = msg;
-  el.innerHTML = typeof mediSVG === 'function' ? mediSVG(err ? 'neutre' : 'contente', {size: 30}) : '';
+  const solo = $('fp-pop') || $('fp-cam') || $('ft');   // un seul Médi à l'écran (bilan, point 27) : la notif sans Médi quand une bulle en montre déjà un
+  el.innerHTML = typeof mediSVG === 'function' && !solo ? mediSVG(err ? 'neutre' : 'contente', {size: 30}) : '';
   el.appendChild(sp);
   if (undo) { const b = document.createElement('button'); b.type = 'button'; b.className = 'tu'; b.textContent = 'Annuler'; b.onclick = () => { el.classList.remove('show'); undo(); }; sp.appendChild(b); }
   el.className = 'toast mt' + (err ? ' err' : '') + ' show';
@@ -11008,7 +11080,7 @@ function svSync() {
   document.querySelectorAll('#sv-parts .pv-pl').forEach(b => {   // ▶ de chaque carte
     const pn = (rhPlaying('v' + b.dataset.i) || (rp && +b.dataset.i === svPart)) && !recing; if (!pn && b._opt && Date.now() - b._opt < 1500) return; if (b.dataset.on === String(pn) && b.classList.contains('on') === pn) return;
     b.dataset.on = String(pn); b.classList.toggle('on', pn);
-    if (b.classList.contains('fs-pl')) { b.style.setProperty('--beat', (60 / ((cur && cur.bpm) || 90)).toFixed(3) + 's'); if (!b.querySelector('.fs-pm2')) b.innerHTML = FB_PLAYO; }   // Médi se relève / se recouche (CSS)
+    if (b.classList.contains('fs-pl')) { b.style.setProperty('--beat', (60 / ((cur && cur.bpm) || 90)).toFixed(3) + 's'); if (!b.querySelector('.fs-pm2')) b.innerHTML = FB_PLAYO; if (pn && typeof fsDanceLoop === 'function') { try { b._t0 = audio().currentTime + (rhP ? .08 : 0); } catch (e) {} fsDanceLoop(b); } }   // Médi se relève / se recouche (CSS)
     else b.innerHTML = pn ? RH_PAUSE_SVG : RH_PLAY_SVG;
   });
   $('sv-rec').innerHTML = REC_DOT_SVG;
@@ -15412,11 +15484,11 @@ function fsNext() {
     const nd = document.querySelector('#resume-wrap .fs-nd');
     if (!nd || nd.querySelectorAll('.fs-sl').length < 2) return;
     if (document.hidden || !$('v-home').classList.contains('on') || nd.matches(':hover')) return fsNext();
-    fsShow(nd, fsN.i + 1, 1);
-  }, 6000);
+    fsShow(nd, fsN.i + 1, 1, true);
+  }, 8000);   // 8 s (bilan des experts, point 22)
 }
 // le carrousel (Lucas, 27/11) : le message sort en fondu en glissant un peu (dir 1 = vers la gauche), le suivant arrive en fondu de l'autre côté
-function fsShow(nd, n, dir) {
+function fsShow(nd, n, dir, auto) {
   const sl = [...nd.querySelectorAll('.fs-sl')], old = sl[fsN.i];
   dir = dir || 1;
   fsN.i = (n + sl.length) % sl.length;
@@ -15427,7 +15499,7 @@ function fsShow(nd, n, dir) {
   old.classList.remove('on', 'drag'); old.style.transform = ''; old.style.opacity = ''; old.classList.add(dir > 0 ? 'out-l' : 'out-r'); old.setAttribute('aria-hidden', 'true');
   clearTimeout(old._t); old._t = setTimeout(() => old.classList.remove('out-l', 'out-r'), 500);
   const m = nd.querySelector('svg.medi');
-  if (m) { m.classList.remove('nod'); void m.getBoundingClientRect(); m.classList.add('nod', 'look');
+  if (m && !auto) { m.classList.remove('nod'); void m.getBoundingClientRect(); m.classList.add('nod', 'look');
     setTimeout(() => m.classList.remove('nod'), 950); setTimeout(() => m.classList.remove('look'), 1300); }
   fsNext();
 }
@@ -15673,7 +15745,7 @@ function fpPerso() {
   let out = s.memo ? `<div class="pv-note fp-memo">${esc(s.memo)}</div>` : '';
   out += `<section class="fp-sec"><div class="fp-sh"><div><b>Mes prises</b><small>${cnt || 'pour toi, et pour ton profil'}</small></div><button type="button" class="fp-recb" id="fp-recb" onclick="fpRec(null,this)">${FT_REC}Enregistrer</button></div>`;
   if (nv && na) out += `<div class="fp-filt">${[['all', 'Tout'], ['video', 'Vidéos'], ['audio', 'Audios']].map(([k, l]) => `<button type="button" class="${FP.f === k ? 'on' : ''}" aria-pressed="${FP.f === k}" onclick="fpFilt('${k}')">${k === 'all' ? '' : fpI(k === 'video' ? 'cam' : 'mic')}${l}</button>`).join('')}</div>`;
-  if (!ms.length) out += `<div class="fp-empty">${mediSVG('curieuse', {size: 40, anim: 'blink'})}<p>Filme-toi une fois. Dans trois mois, tu sauras exactement comment tu le jouais.</p></div>`;
+  if (!ms.length) out += `<button type="button" class="fp-empty go" onclick="fpRec(null,$('fp-recb'))">${mediSVG('curieuse', {size: 40})}<p>Filme-toi une fois. Dans trois mois, tu sauras exactement comment tu le jouais.</p><span class="gk">Enregistrer ›</span></button>`;
   else out += `<div class="fp-grid">${shown.map(fpPoch).join('')}</div>` + (rest > 0 ? `<button type="button" class="fp-more" onclick="FP.all=true;fpPerso()">${rest > 1 ? `Voir les ${rest} autres prises` : 'Voir la dernière prise'}<span aria-hidden="true">›</span></button>` : '');
   out += '</section>';
   h.innerHTML = out;
@@ -15817,6 +15889,7 @@ function fpCenter(a, show) {
   const p = $('fp-pop'); if (!p || !a || !a.isConnected || a === document.body) return false;
   const r = a.getBoundingClientRect(), h = Math.min(p.offsetHeight, innerHeight - 24), blk = r.height + 12 + h;
   const sc = fpScroller(a); if (!sc) return false;
+  if (r.top >= 70 && r.bottom + 12 + h <= innerHeight - 24) return false;   // le bouton et sa bulle tiennent déjà à l'écran : pas de défilement (bilan, point 26)
   const want = r.top - (blk <= innerHeight - 16 ? (innerHeight - blk) / 2 : 12);
   const y0 = sc.scrollTop, d = Math.max(-y0, Math.min(sc.scrollHeight - sc.clientHeight - y0, want));
   if (Math.abs(d) < 8) return false;
@@ -16215,7 +16288,7 @@ function fpCamFile() {
 (function fpInit() {
   if (!fsBeta()) return;
   const more = $('sv-more'); if (!more) return;
-  more.insertAdjacentHTML('afterend', '<div id="fp-perso" class="fp-perso"></div><section class="fp-sec fp-tutos" id="fp-tutos"><div class="fp-sh"><div><b>Tutos</b><small>pour l’apprendre</small></div></div><div id="fp-tplayer"></div><div id="fp-tlist" class="fp-tlist"></div></section>');
+  more.insertAdjacentHTML('afterend', '<div id="fp-perso" class="fp-perso"></div><section class="fp-sec fp-tutos" id="fp-tutos"><div class="fp-sh"><div><b>Tutos</b></div></div><div id="fp-tplayer"></div><div id="fp-tlist" class="fp-tlist"></div></section>');
   const tu = $('sv-tuto'); if (tu) $('fp-tplayer').appendChild(tu);   // le tuto se lit en bas de la fiche, plus en haut
   const sv = viewSheet;
   viewSheet = async function (id, k) { if (!cur || cur.id !== id) { FP.f = 'all'; FP.all = false; } const r = await sv(id, k); fpPerso(); return r; };
@@ -16574,6 +16647,38 @@ async function ftAdd() {
   await fpSave();
   FT.fresh = l.id; ftList(); ftDraw();
   ftToast('Rangé dans ta fiche !', true);
+}
+/* ═══════ UN SEUL GESTE D'APPEL À LA FOIS (bilan des experts, 29/11, points 18 à 21) : bêta ═══════
+   Au repos plus rien ne tourne en boucle sur la fiche : toutes les 4 s, un seul bouton visible fait son petit geste
+   (classe .gw pendant ~1,3 s), à tour de rôle. Rien hors de l'écran, rien quand une bulle est ouverte. */
+const GW_SEL = ['.sv-carnet .ft-keep', '#v-sheet .fs-pl:not(.on) .fs-pm2', '.fs-live:not(.on) .fs-live-k', '.fb-stage:not(.playing) .fb-hint .fs-pm', '.fp-rh0 .fp-recm', '.fp-recb .ft-rec', '.ft-find .ft-loupe'];
+const GW = {i: 0};
+setInterval(() => {
+  if (document.hidden || typeof fbOn !== 'function' || !fbOn() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if ($('fp-pop') || $('ft') || $('fp-cam')) return;
+  const sh = $('v-sheet'); if (!sh || !sh.classList.contains('on')) return;
+  const vis = GW_SEL.flatMap(s => [...document.querySelectorAll(s)]).filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.bottom > 40 && r.top < innerHeight - 40; });
+  if (!vis.length) return;
+  const el = vis[GW.i++ % vis.length];
+  el.classList.remove('gw'); void el.getBoundingClientRect(); el.classList.add('gw');
+  setTimeout(() => el.classList.remove('gw'), 1400);
+}, 4000);
+// la danse du ▶ debout suit l'horloge du son (point 23) : un saut par temps, à partir du premier temps
+function fsDanceLoop(b) {
+  let ac; try { ac = audio(); } catch (e) { return; }
+  const mv = b.querySelector('.fs-pm2 .mv'); if (!mv || b._dance) return;
+  b._dance = true;
+  const t0 = b._t0, beat = 60 / ((cur && cur.bpm) || 90);
+  const tick = () => {
+    if (!b.classList.contains('on') || !b.isConnected || matchMedia('(prefers-reduced-motion: reduce)').matches) { mv.style.transform = ''; b._dance = false; return; }
+    const t = ac.currentTime - t0;
+    if (t >= 0) {
+      const n = Math.floor(t / beat), ph = t / beat - n, up = ph < .38 ? Math.sin(ph / .38 * Math.PI) : 0, sq = ph > .9 || ph < .04 ? 1 : 0;
+      mv.style.transform = `translateY(${(-26 * up).toFixed(1)}px) rotate(${((n % 2 ? 4 : -4) * up).toFixed(1)}deg)` + (sq ? ' scale(1.06,.94)' : '');
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 }
 /* ═══════ LABO : LE SON DE TES PRISES (27/11, caché : ?beta) ═══════
    Lucas : « un son qui est bien sur les réseaux, sans abuser, plutôt que brut ». 1er test du Labo (carte en haut de son accueil).

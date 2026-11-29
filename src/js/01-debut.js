@@ -34,7 +34,8 @@ document.addEventListener('click', e => {
 // la notif = la bulle de Médi (Lucas, 29/11 : « applique à toutes les notifs de l'appli ») ; undo : un « Annuler » dans la bulle
 function toast(msg, err, undo) {
   const el = $('toast'), sp = document.createElement('span'); sp.className = 'tb'; sp.textContent = msg;
-  el.innerHTML = typeof mediSVG === 'function' ? mediSVG(err ? 'neutre' : 'contente', {size: 30}) : '';
+  const solo = $('fp-pop') || $('fp-cam') || $('ft');   // un seul Médi à l'écran (bilan, point 27) : la notif sans Médi quand une bulle en montre déjà un
+  el.innerHTML = typeof mediSVG === 'function' && !solo ? mediSVG(err ? 'neutre' : 'contente', {size: 30}) : '';
   el.appendChild(sp);
   if (undo) { const b = document.createElement('button'); b.type = 'button'; b.className = 'tu'; b.textContent = 'Annuler'; b.onclick = () => { el.classList.remove('show'); undo(); }; sp.appendChild(b); }
   el.className = 'toast mt' + (err ? ' err' : '') + ' show';

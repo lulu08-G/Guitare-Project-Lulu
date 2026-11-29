@@ -65,7 +65,7 @@ function fpPerso() {
   let out = s.memo ? `<div class="pv-note fp-memo">${esc(s.memo)}</div>` : '';
   out += `<section class="fp-sec"><div class="fp-sh"><div><b>Mes prises</b><small>${cnt || 'pour toi, et pour ton profil'}</small></div><button type="button" class="fp-recb" id="fp-recb" onclick="fpRec(null,this)">${FT_REC}Enregistrer</button></div>`;
   if (nv && na) out += `<div class="fp-filt">${[['all', 'Tout'], ['video', 'Vidéos'], ['audio', 'Audios']].map(([k, l]) => `<button type="button" class="${FP.f === k ? 'on' : ''}" aria-pressed="${FP.f === k}" onclick="fpFilt('${k}')">${k === 'all' ? '' : fpI(k === 'video' ? 'cam' : 'mic')}${l}</button>`).join('')}</div>`;
-  if (!ms.length) out += `<div class="fp-empty">${mediSVG('curieuse', {size: 40, anim: 'blink'})}<p>Filme-toi une fois. Dans trois mois, tu sauras exactement comment tu le jouais.</p></div>`;
+  if (!ms.length) out += `<button type="button" class="fp-empty go" onclick="fpRec(null,$('fp-recb'))">${mediSVG('curieuse', {size: 40})}<p>Filme-toi une fois. Dans trois mois, tu sauras exactement comment tu le jouais.</p><span class="gk">Enregistrer ›</span></button>`;
   else out += `<div class="fp-grid">${shown.map(fpPoch).join('')}</div>` + (rest > 0 ? `<button type="button" class="fp-more" onclick="FP.all=true;fpPerso()">${rest > 1 ? `Voir les ${rest} autres prises` : 'Voir la dernière prise'}<span aria-hidden="true">›</span></button>` : '');
   out += '</section>';
   h.innerHTML = out;
@@ -209,6 +209,7 @@ function fpCenter(a, show) {
   const p = $('fp-pop'); if (!p || !a || !a.isConnected || a === document.body) return false;
   const r = a.getBoundingClientRect(), h = Math.min(p.offsetHeight, innerHeight - 24), blk = r.height + 12 + h;
   const sc = fpScroller(a); if (!sc) return false;
+  if (r.top >= 70 && r.bottom + 12 + h <= innerHeight - 24) return false;   // le bouton et sa bulle tiennent déjà à l'écran : pas de défilement (bilan, point 26)
   const want = r.top - (blk <= innerHeight - 16 ? (innerHeight - blk) / 2 : 12);
   const y0 = sc.scrollTop, d = Math.max(-y0, Math.min(sc.scrollHeight - sc.clientHeight - y0, want));
   if (Math.abs(d) < 8) return false;
@@ -607,7 +608,7 @@ function fpCamFile() {
 (function fpInit() {
   if (!fsBeta()) return;
   const more = $('sv-more'); if (!more) return;
-  more.insertAdjacentHTML('afterend', '<div id="fp-perso" class="fp-perso"></div><section class="fp-sec fp-tutos" id="fp-tutos"><div class="fp-sh"><div><b>Tutos</b><small>pour l’apprendre</small></div></div><div id="fp-tplayer"></div><div id="fp-tlist" class="fp-tlist"></div></section>');
+  more.insertAdjacentHTML('afterend', '<div id="fp-perso" class="fp-perso"></div><section class="fp-sec fp-tutos" id="fp-tutos"><div class="fp-sh"><div><b>Tutos</b></div></div><div id="fp-tplayer"></div><div id="fp-tlist" class="fp-tlist"></div></section>');
   const tu = $('sv-tuto'); if (tu) $('fp-tplayer').appendChild(tu);   // le tuto se lit en bas de la fiche, plus en haut
   const sv = viewSheet;
   viewSheet = async function (id, k) { if (!cur || cur.id !== id) { FP.f = 'all'; FP.all = false; } const r = await sv(id, k); fpPerso(); return r; };

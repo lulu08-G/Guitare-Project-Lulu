@@ -47,11 +47,11 @@ function fsNext() {
     const nd = document.querySelector('#resume-wrap .fs-nd');
     if (!nd || nd.querySelectorAll('.fs-sl').length < 2) return;
     if (document.hidden || !$('v-home').classList.contains('on') || nd.matches(':hover')) return fsNext();
-    fsShow(nd, fsN.i + 1, 1);
-  }, 6000);
+    fsShow(nd, fsN.i + 1, 1, true);
+  }, 8000);   // 8 s (bilan des experts, point 22)
 }
 // le carrousel (Lucas, 27/11) : le message sort en fondu en glissant un peu (dir 1 = vers la gauche), le suivant arrive en fondu de l'autre côté
-function fsShow(nd, n, dir) {
+function fsShow(nd, n, dir, auto) {
   const sl = [...nd.querySelectorAll('.fs-sl')], old = sl[fsN.i];
   dir = dir || 1;
   fsN.i = (n + sl.length) % sl.length;
@@ -62,7 +62,7 @@ function fsShow(nd, n, dir) {
   old.classList.remove('on', 'drag'); old.style.transform = ''; old.style.opacity = ''; old.classList.add(dir > 0 ? 'out-l' : 'out-r'); old.setAttribute('aria-hidden', 'true');
   clearTimeout(old._t); old._t = setTimeout(() => old.classList.remove('out-l', 'out-r'), 500);
   const m = nd.querySelector('svg.medi');
-  if (m) { m.classList.remove('nod'); void m.getBoundingClientRect(); m.classList.add('nod', 'look');
+  if (m && !auto) { m.classList.remove('nod'); void m.getBoundingClientRect(); m.classList.add('nod', 'look');
     setTimeout(() => m.classList.remove('nod'), 950); setTimeout(() => m.classList.remove('look'), 1300); }
   fsNext();
 }
