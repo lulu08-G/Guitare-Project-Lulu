@@ -5,6 +5,8 @@
    Sur chaque partie : « Simplifier » à la place de « modifier » (des doigtés sans barré, affichage seulement).
    Les groupes (comme Favoris) : LS gms_groups = [{id, n, ic}], la fiche garde s.groups = [id…] ; ils s'ajoutent
    aux filtres de Fiches. */
+// « Garder » assorti (29/11) : un œil de Médi devient une flèche qui rentre dans le carnet
+const FT_KEEP = `<svg class="ft-loupe ft-keep" viewBox="0 0 210 210" aria-hidden="true"><g transform="translate(10 8) scale(.85)"><g transform="rotate(-14 100 111)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="62" y="64" width="19" height="40" rx="9.5"/><circle class="e" cx="128" cy="82" r="31"/><g class="ar"><path class="k" d="M128 62v30M116 82l12 12 12-12"/></g><path class="k" d="M114 102h28"/></g></g></svg>`;
 
 /* ── Simplifier les accords : on garde l'accord de base (sans 7, sus, add, ni basse après « / »), et un barré
    devient une petite forme sur 4 cordes (mêmes notes). ── */
@@ -131,7 +133,7 @@ function fsGroupDots() {
   const wrap = document.createElement('span'); wrap.className = 'fs-fav';
   fav.parentNode.insertBefore(wrap, fav); wrap.appendChild(fav);
   wrap.insertAdjacentHTML('beforeend', '<span class="fs-gdots" id="fs-gdots"></span><button type="button" class="fs-plus" onclick="fsGroups(event)" aria-label="Ranger dans un groupe" title="Ranger dans un groupe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>');
-  { const ch = document.querySelector('#v-sheet .sv-chips'); if (ch) ch.insertAdjacentHTML('beforeend', '<button type="button" class="sv-carnet" onclick="printOne()" aria-label="Garder cette fiche : la mettre dans mon carnet (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bk" d="M6.5 3.5h11a1.5 1.5 0 011.5 1.5v14a1.5 1.5 0 01-1.5 1.5h-11z"/><path class="bk" d="M6.5 3.5v17M4.5 7h2M4.5 12h2M4.5 17h2"/><g class="ar"><path d="M13 6.5v7.5M10 11.2l3 3 3-3"/></g></svg>Garder</button>'); }   // là où était Mode jeu
+  { const ch = document.querySelector('#v-sheet .sv-chips'); if (ch) ch.insertAdjacentHTML('beforeend', '<button type="button" class="sv-carnet" onclick="printOne()" aria-label="Garder cette fiche : la mettre dans mon carnet (PDF)">' + FT_KEEP + 'Garder</button>'); }   // là où était Mode jeu
   wrap.insertAdjacentHTML('afterend', '<button type="button" class="btn-icon sv-pen" onclick="if(cur)editSheet(cur.id)" aria-label="Modifier la fiche" title="Modifier la fiche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 00-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>');
   { const pop = document.querySelector('#sv-menu .pop'); if (pop) { pop.insertAdjacentHTML('beforeend', '<button type="button" id="sv-arw-m" onclick="fbArrows(event)"></button>'); fbArwLabel(); } }   // flèches haut / bas : dans le menu ⋯
   const kn = $('sv-know');

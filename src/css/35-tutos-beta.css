@@ -114,8 +114,20 @@ body.ft-on{overflow:hidden}
 .ft-full .ft-url{padding:7px 12px}
 /* E1 : le rond qui enregistre */
 .ft-rec .r{fill:#ff5a1f}.fp-recb .ft-rec{width:20px;height:20px}
-/* N3 : la notif est la bulle de Médi */
-#ft-toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;align-items:flex-end;gap:6px;transform:translate(-50%,16px);opacity:0;transition:transform .3s cubic-bezier(.2,.9,.3,1.3),opacity .2s;pointer-events:none;max-width:calc(100vw - 32px)}
-#ft-toast.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
-#ft-toast p{margin:0;background:var(--bulle);color:var(--bulle-ink);border-radius:16px 16px 16px 5px;padding:10px 14px;font:700 14px var(--sans);display:flex;align-items:center;gap:12px;box-shadow:0 8px 24px rgba(0,0,0,.5);white-space:nowrap}
-#ft-toast button{border:0;background:none;color:var(--gold);font:800 14px var(--sans);padding:0;cursor:pointer}
+/* N3 pour toute l'appli : la notif est la bulle de Médi (29/11) */
+#toast.toast.mt{background:none;box-shadow:none;padding:0;border-radius:0;display:flex;align-items:flex-end;gap:6px;color:var(--bulle-ink);max-width:calc(100vw - 32px)}
+#toast.mt .tb{background:var(--bulle);color:var(--bulle-ink);border-radius:16px 16px 16px 5px;padding:10px 14px;font:700 14px/1.3 var(--sans);box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;align-items:center;gap:12px}
+#toast.mt.err .tb{background:#4a1f18;color:#ffd5cb}
+#toast.mt svg.medi{flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+#toast.mt .tu{border:0;background:none;color:var(--gold);font:800 14px var(--sans);padding:0;cursor:pointer;pointer-events:auto;flex:none}
+/* les lignes de tuto toutes pareilles (29/11) : même vignette 16/9, qu'il s'agisse d'un YouTube, d'un Short, d'un TikTok ou d'un lien */
+.ft-it .ft-th.v,.ft-it .ft-th.w{width:128px;aspect-ratio:16/9}
+.ft-it .ft-th.w .fp-ic{width:24px;height:24px}
+/* « Garder » façon Médi */
+.sv-carnet .ft-keep{width:24px;height:24px;stroke:none}.ft-keep .k{stroke:var(--cream);stroke-width:12;stroke-linecap:round;stroke-linejoin:round;fill:none}
+/* la clé YouTube et le lien collé */
+.ft-key{display:flex;gap:6px}.ft-key input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--card3);border-radius:13px;padding:11px 12px;color:var(--cream);font:500 14px var(--sans)}
+.ft-key button{border:0;background:var(--gold);color:var(--ink);font:800 14px var(--sans);padding:0 16px;border-radius:13px;cursor:pointer}
+.ft-how{font-size:12.5px;color:var(--gold);text-decoration:none;font-weight:700;align-self:flex-start}
+.ft-or{margin:10px 0 0;font-size:12.5px;color:var(--cream3)}
+.sv-carnet .ft-keep .ar{animation:ftKeepAr 3.2s ease-in-out infinite}@keyframes ftKeepAr{0%,62%,100%{transform:none}72%{transform:translateY(12px)}80%{transform:translateY(-3px)}88%{transform:none}}

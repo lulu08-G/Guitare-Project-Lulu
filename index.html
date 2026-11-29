@@ -4340,11 +4340,23 @@ body.ft-on{overflow:hidden}
 .ft-full .ft-url{padding:7px 12px}
 /* E1 : le rond qui enregistre */
 .ft-rec .r{fill:#ff5a1f}.fp-recb .ft-rec{width:20px;height:20px}
-/* N3 : la notif est la bulle de Médi */
-#ft-toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;align-items:flex-end;gap:6px;transform:translate(-50%,16px);opacity:0;transition:transform .3s cubic-bezier(.2,.9,.3,1.3),opacity .2s;pointer-events:none;max-width:calc(100vw - 32px)}
-#ft-toast.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
-#ft-toast p{margin:0;background:var(--bulle);color:var(--bulle-ink);border-radius:16px 16px 16px 5px;padding:10px 14px;font:700 14px var(--sans);display:flex;align-items:center;gap:12px;box-shadow:0 8px 24px rgba(0,0,0,.5);white-space:nowrap}
-#ft-toast button{border:0;background:none;color:var(--gold);font:800 14px var(--sans);padding:0;cursor:pointer}
+/* N3 pour toute l'appli : la notif est la bulle de Médi (29/11) */
+#toast.toast.mt{background:none;box-shadow:none;padding:0;border-radius:0;display:flex;align-items:flex-end;gap:6px;color:var(--bulle-ink);max-width:calc(100vw - 32px)}
+#toast.mt .tb{background:var(--bulle);color:var(--bulle-ink);border-radius:16px 16px 16px 5px;padding:10px 14px;font:700 14px/1.3 var(--sans);box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;align-items:center;gap:12px}
+#toast.mt.err .tb{background:#4a1f18;color:#ffd5cb}
+#toast.mt svg.medi{flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+#toast.mt .tu{border:0;background:none;color:var(--gold);font:800 14px var(--sans);padding:0;cursor:pointer;pointer-events:auto;flex:none}
+/* les lignes de tuto toutes pareilles (29/11) : même vignette 16/9, qu'il s'agisse d'un YouTube, d'un Short, d'un TikTok ou d'un lien */
+.ft-it .ft-th.v,.ft-it .ft-th.w{width:128px;aspect-ratio:16/9}
+.ft-it .ft-th.w .fp-ic{width:24px;height:24px}
+/* « Garder » façon Médi */
+.sv-carnet .ft-keep{width:24px;height:24px;stroke:none}.ft-keep .k{stroke:var(--cream);stroke-width:12;stroke-linecap:round;stroke-linejoin:round;fill:none}
+/* la clé YouTube et le lien collé */
+.ft-key{display:flex;gap:6px}.ft-key input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--card3);border-radius:13px;padding:11px 12px;color:var(--cream);font:500 14px var(--sans)}
+.ft-key button{border:0;background:var(--gold);color:var(--ink);font:800 14px var(--sans);padding:0 16px;border-radius:13px;cursor:pointer}
+.ft-how{font-size:12.5px;color:var(--gold);text-decoration:none;font-weight:700;align-self:flex-start}
+.ft-or{margin:10px 0 0;font-size:12.5px;color:var(--cream3)}
+.sv-carnet .ft-keep .ar{animation:ftKeepAr 3.2s ease-in-out infinite}@keyframes ftKeepAr{0%,62%,100%{transform:none}72%{transform:translateY(12px)}80%{transform:translateY(-3px)}88%{transform:none}}
 </style>
 </head>
 <body>
@@ -4844,14 +4856,16 @@ document.addEventListener('click', e => {
   const d = sm.parentElement; if (!d || d.tagName !== 'DETAILS' || d.open || mReduced()) return;
   d.classList.add('det-in'); setTimeout(() => d.classList.remove('det-in'), 380);
 });
-function toast(msg, err) {
-  const el = $('toast');
-  el.textContent = msg;
-  if (!err) el.insertAdjacentHTML('afterbegin', '<svg class="tk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>');
-  el.className = 'toast' + (err ? ' err' : '') + ' show';
+// la notif = la bulle de Médi (Lucas, 29/11 : « applique à toutes les notifs de l'appli ») ; undo : un « Annuler » dans la bulle
+function toast(msg, err, undo) {
+  const el = $('toast'), sp = document.createElement('span'); sp.className = 'tb'; sp.textContent = msg;
+  el.innerHTML = typeof mediSVG === 'function' ? mediSVG(err ? 'neutre' : 'contente', {size: 30}) : '';
+  el.appendChild(sp);
+  if (undo) { const b = document.createElement('button'); b.type = 'button'; b.className = 'tu'; b.textContent = 'Annuler'; b.onclick = () => { el.classList.remove('show'); undo(); }; sp.appendChild(b); }
+  el.className = 'toast mt' + (err ? ' err' : '') + ' show';
   el._ts = Date.now();
   clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('show'), 2200);
+  el._t = setTimeout(() => el.classList.remove('show'), undo ? 4000 : 2200);
 }
 
 /* ── THEME (jour / nuit) ── */
@@ -15431,6 +15445,8 @@ function fsSwipe(nd) {
    Sur chaque partie : « Simplifier » à la place de « modifier » (des doigtés sans barré, affichage seulement).
    Les groupes (comme Favoris) : LS gms_groups = [{id, n, ic}], la fiche garde s.groups = [id…] ; ils s'ajoutent
    aux filtres de Fiches. */
+// « Garder » assorti (29/11) : un œil de Médi devient une flèche qui rentre dans le carnet
+const FT_KEEP = `<svg class="ft-loupe ft-keep" viewBox="0 0 210 210" aria-hidden="true"><g transform="translate(10 8) scale(.85)"><g transform="rotate(-14 100 111)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="62" y="64" width="19" height="40" rx="9.5"/><circle class="e" cx="128" cy="82" r="31"/><g class="ar"><path class="k" d="M128 62v30M116 82l12 12 12-12"/></g><path class="k" d="M114 102h28"/></g></g></svg>`;
 
 /* ── Simplifier les accords : on garde l'accord de base (sans 7, sus, add, ni basse après « / »), et un barré
    devient une petite forme sur 4 cordes (mêmes notes). ── */
@@ -15557,7 +15573,7 @@ function fsGroupDots() {
   const wrap = document.createElement('span'); wrap.className = 'fs-fav';
   fav.parentNode.insertBefore(wrap, fav); wrap.appendChild(fav);
   wrap.insertAdjacentHTML('beforeend', '<span class="fs-gdots" id="fs-gdots"></span><button type="button" class="fs-plus" onclick="fsGroups(event)" aria-label="Ranger dans un groupe" title="Ranger dans un groupe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>');
-  { const ch = document.querySelector('#v-sheet .sv-chips'); if (ch) ch.insertAdjacentHTML('beforeend', '<button type="button" class="sv-carnet" onclick="printOne()" aria-label="Garder cette fiche : la mettre dans mon carnet (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bk" d="M6.5 3.5h11a1.5 1.5 0 011.5 1.5v14a1.5 1.5 0 01-1.5 1.5h-11z"/><path class="bk" d="M6.5 3.5v17M4.5 7h2M4.5 12h2M4.5 17h2"/><g class="ar"><path d="M13 6.5v7.5M10 11.2l3 3 3-3"/></g></svg>Garder</button>'); }   // là où était Mode jeu
+  { const ch = document.querySelector('#v-sheet .sv-chips'); if (ch) ch.insertAdjacentHTML('beforeend', '<button type="button" class="sv-carnet" onclick="printOne()" aria-label="Garder cette fiche : la mettre dans mon carnet (PDF)">' + FT_KEEP + 'Garder</button>'); }   // là où était Mode jeu
   wrap.insertAdjacentHTML('afterend', '<button type="button" class="btn-icon sv-pen" onclick="if(cur)editSheet(cur.id)" aria-label="Modifier la fiche" title="Modifier la fiche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 00-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>');
   { const pop = document.querySelector('#sv-menu .pop'); if (pop) { pop.insertAdjacentHTML('beforeend', '<button type="button" id="sv-arw-m" onclick="fbArrows(event)"></button>'); fbArwLabel(); } }   // flèches haut / bas : dans le menu ⋯
   const kn = $('sv-know');
@@ -16393,15 +16409,7 @@ const ftRow = (v, fn, src) => `<button type="button" class="ft-it" onclick="${fn
 const FT_LOUPE = `<svg class="ft-loupe" viewBox="0 0 210 210" aria-hidden="true"><g transform="translate(10 8) scale(.85)"><g transform="rotate(-14 100 111)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="62" y="64" width="19" height="40" rx="9.5"/><circle class="v" cx="128" cy="82" r="30"/><circle class="e" cx="128" cy="82" r="9"/><path class="h" d="M150 106l34 36"/></g></g></svg>`;
 // « Enregistrer » assorti à « Chercher » (choix E1, 29/11) : un œil de Médi devient le rond qui enregistre
 const FT_REC = `<svg class="ft-loupe ft-rec" viewBox="0 0 210 210" aria-hidden="true"><g transform="translate(10 8) scale(.85)"><g transform="rotate(-14 100 111)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="62" y="64" width="19" height="40" rx="9.5"/><circle class="e" cx="128" cy="82" r="30"/><circle class="r" cx="128" cy="82" r="17"/></g></g></svg>`;
-// la notif = la bulle de Médi (choix N3, 29/11), avec « Annuler » si besoin
-function ftToast(msg, joy, undo) {
-  let t = $('ft-toast'); if (t) t.remove();
-  document.body.insertAdjacentHTML('beforeend', `<div id="ft-toast" role="status">${mediSVG(joy ? 'contente' : 'neutre', {size: 30})}<p>${esc(msg)}${undo ? '<button type="button">Annuler</button>' : ''}</p></div>`);
-  t = $('ft-toast');
-  if (undo) t.querySelector('button').onclick = () => { undo(); t.remove(); };
-  requestAnimationFrame(() => t.classList.add('on'));
-  clearTimeout(FT.tt); FT.tt = setTimeout(() => { t.classList.remove('on'); setTimeout(() => t.remove(), 300); }, undo ? 4000 : 2200);
-}
+const ftToast = (msg, joy, undo) => toast(msg, false, undo);   // la notif de Médi est celle de toute l'appli (toast)
 /* ── dans la fiche ── */
 function ftList() {
   const h = $('fp-tlist'), s = cur; if (!h || !s) return;
@@ -16458,7 +16466,7 @@ function ftGo() { FT.res = {}; ftSearch(); }
 async function ftSearch() {
   const k = FT.tab; if (FT.res[k] || k === 'tt' || k === 'ig') { ftDraw(); return; }
   const key = LS.get('gms_ytkey', '');
-  if (!key || !navigator.onLine) { FT.res[k] = {demo: true, list: ftDemo(k)}; ftDraw(); return; }
+  if (!key) { FT.res[k] = {nokey: true}; ftDraw(); return; }   // pour de vrai (29/11) : plus d'exemples pour YouTube, il faut la clé
   FT.load = k; ftDraw();
   try {
     const q = FT.q + (k === 'sh' ? ' #shorts' : '');
@@ -16467,7 +16475,7 @@ async function ftSearch() {
     const un = x => { const t = document.createElement('textarea'); t.innerHTML = x; return t.value; };
     FT.res[k] = {list: (j.items || []).map((it, n) => ({id: it.id.videoId, k, yt: it.id.videoId, c: n % 6, v: k === 'sh', t: un(it.snippet.title), by: un(it.snippet.channelTitle),
       th: (it.snippet.thumbnails.medium || it.snippet.thumbnails.default || {}).url, url: k === 'sh' ? 'https://www.youtube.com/shorts/' + it.id.videoId : 'https://www.youtube.com/watch?v=' + it.id.videoId}))};
-  } catch (e) { FT.res[k] = {demo: true, err: true, list: ftDemo(k)}; }
+  } catch (e) { FT.res[k] = {nokey: !navigator.onLine ? false : /key|API|permission|forbidden/i.test(e.message || ''), off: !navigator.onLine, err: e.message || 'réseau', list: []}; }
   if (FT.load === k) FT.load = '';
   if (FT.tab === k && !FT.vid) ftDraw();
 }
@@ -16477,11 +16485,26 @@ function ftResHTML() {
   if (k === 'tt' || k === 'ig') return ftSocialHTML(k);
   if (FT.load === k) return ftSaid('Je cherche…');
   const r = FT.res[k]; if (!r) return '';
+  const paste = `<p class="ft-or">Tu as déjà le lien d’une vidéo ?</p><div class="ft-key"><input id="ft-lnk" type="url" inputmode="url" placeholder="Colle un lien YouTube" autocomplete="off" onkeydown="if(event.key==='Enter')ftLink()"><button type="button" onclick="ftLink()">Voir</button></div>`;
+  if (r.nokey) return ftSaid(r.err ? 'YouTube refuse la clé. Vérifie-la, ou colles-en une autre.' : 'Pour chercher sur YouTube ici, il me faut ta clé YouTube (gratuite). Tu la colles une fois, je m’en souviens.')
+    + `<div class="ft-key"><input id="ft-key" placeholder="Ta clé YouTube (AIza…)" autocomplete="off" spellcheck="false" value="${esc(LS.get('gms_ytkey', ''))}" onkeydown="if(event.key==='Enter')ftKey()"><button type="button" onclick="ftKey()">OK</button></div>
+    <a class="ft-how" href="https://developers.google.com/youtube/v3/getting-started" target="_blank" rel="noopener">Comment avoir une clé YouTube ?</a>` + paste;
+  if (r.off) return ftSaid('Pas de réseau : je ne peux pas chercher sur YouTube.') + paste;
+  if (r.err) return ftSaid('YouTube ne répond pas (' + esc(r.err) + '). Réessaie dans un instant.') + paste;
   FT.list = r.list;
-  const note = r.demo ? `<p class="ft-demo">${r.err ? 'YouTube ne répond pas : ' : ''}exemples de la maquette${LS.get('gms_ytkey', '') ? '' : ' (sans clé YouTube)'}.</p>` : '';
-  if (!r.list.length) return ftSaid('Rien trouvé. Essaie avec moins de mots.');
+  const note = paste;
+  if (!r.list.length) return ftSaid('Rien trouvé. Essaie avec moins de mots.') + paste;
   if (k === 'sh') return `<div class="ft-grid">${r.list.map((v, j) => `<button type="button" class="ft-gi" onclick="ftPick(${j})">${ftTh(v)}<span>${esc(v.t)}</span></button>`).join('')}</div>` + note;
   return r.list.map((v, j) => ftRow(v, `ftPick(${j})`)).join('') + note;
+}
+function ftKey() { const v = ($('ft-key').value || '').trim(); if (!v) return; LS.set('gms_ytkey', v); FT.res = {}; ftSearch(); }
+// un lien YouTube collé : on le lit tout de suite dans la bulle
+function ftLink() {
+  const u = ($('ft-lnk').value || '').trim(), id = ytId(u);
+  if (!id) { toast('Ce n’est pas un lien YouTube', true); return; }
+  const sh = /shorts\//.test(u);
+  FT.vid = {id, k: sh ? 'sh' : 'yt', yt: id, v: sh, c: 0, t: 'Vidéo YouTube', by: 'YouTube', url: sh ? 'https://www.youtube.com/shorts/' + id : 'https://www.youtube.com/watch?v=' + id};
+  FT.from = null; ftDraw();
 }
 function ftPick(j) { const v = FT.list && FT.list[j]; if (!v) return; FT.vid = v; FT.from = null; FT.play = false; ftDraw(); }
 function ftBack() { if (FT.from === 'fiche') { ftClose(); return; } FT.vid = null; FT.play = false; ftDraw(); }

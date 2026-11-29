@@ -31,14 +31,16 @@ document.addEventListener('click', e => {
   const d = sm.parentElement; if (!d || d.tagName !== 'DETAILS' || d.open || mReduced()) return;
   d.classList.add('det-in'); setTimeout(() => d.classList.remove('det-in'), 380);
 });
-function toast(msg, err) {
-  const el = $('toast');
-  el.textContent = msg;
-  if (!err) el.insertAdjacentHTML('afterbegin', '<svg class="tk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>');
-  el.className = 'toast' + (err ? ' err' : '') + ' show';
+// la notif = la bulle de Médi (Lucas, 29/11 : « applique à toutes les notifs de l'appli ») ; undo : un « Annuler » dans la bulle
+function toast(msg, err, undo) {
+  const el = $('toast'), sp = document.createElement('span'); sp.className = 'tb'; sp.textContent = msg;
+  el.innerHTML = typeof mediSVG === 'function' ? mediSVG(err ? 'neutre' : 'contente', {size: 30}) : '';
+  el.appendChild(sp);
+  if (undo) { const b = document.createElement('button'); b.type = 'button'; b.className = 'tu'; b.textContent = 'Annuler'; b.onclick = () => { el.classList.remove('show'); undo(); }; sp.appendChild(b); }
+  el.className = 'toast mt' + (err ? ' err' : '') + ' show';
   el._ts = Date.now();
   clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('show'), 2200);
+  el._t = setTimeout(() => el.classList.remove('show'), undo ? 4000 : 2200);
 }
 
 /* ── THEME (jour / nuit) ── */
