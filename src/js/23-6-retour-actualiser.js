@@ -25,6 +25,7 @@ function navCloseTop() {
   if ($('ed-leave')) { edLeaveClose(); return true; }
   if ($('fp-cam')) { fpCamClose(); return true; }
   if ($('fp-pop')) { fpPopClose(); return true; }
+  if ($('ft')) { if (FT.vid && FT.from !== 'fiche') ftBack(); else ftClose(); return true; }
   const ca = $('create-ask'); if (ca && ca.classList.contains('on')) { createAskClose(); return true; }
   const gr = $('fs-grp'); if (gr && gr.classList.contains('on')) { fsGroupsClose(); return true; }
   if (!$('m-rec').classList.contains('hide')) { rcClose(); return true; }

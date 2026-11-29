@@ -1,0 +1,84 @@
+/* ═══════ TUTOS DE LA FICHE (bêta, 29/11) : 39-9956-perso-tutos.js ═══════ */
+#fp-tplayer{display:none}
+.ft-plus{width:38px;height:38px;border-radius:19px;border:1.5px dashed var(--cream3);background:none;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;color:var(--cream2);flex:none;cursor:pointer}
+.ft-plus:hover{border-color:var(--gold);color:var(--gold)}
+/* une vidéo : le même dessin dans la fiche et dans la bulle */
+.ft-it{display:flex;gap:11px;align-items:flex-start;width:100%;border:0;background:none;color:var(--cream);text-align:left;padding:4px;border-radius:14px;cursor:pointer}
+.ft-it:hover{background:rgba(255,255,255,.04)}
+.ft-it.new{background:rgba(255,138,42,.12);box-shadow:inset 0 0 0 2px var(--gold);animation:ftNew 2.4s ease forwards}
+@keyframes ftNew{70%{box-shadow:inset 0 0 0 2px var(--gold)}100%{box-shadow:inset 0 0 0 2px transparent;background:none}}
+.ft-th{position:relative;flex:none;width:128px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;display:block;background-size:cover;background-position:center}
+.ft-th.v{width:54px;aspect-ratio:9/16}
+.ft-grid .ft-th.v{width:100%}
+.ft-th:after{content:"";position:absolute;left:50%;top:50%;border-left:11px solid rgba(255,255,255,.88);border-top:7px solid transparent;border-bottom:7px solid transparent;transform:translate(-35%,-50%)}
+.ft-th em{position:absolute;right:4px;bottom:4px;font-style:normal;font-size:10px;font-weight:700;background:rgba(0,0,0,.75);padding:1px 4px;border-radius:4px;color:#fff}
+.ft-th[style] .ft-gt{display:none}
+.ft-gt{position:absolute;left:14%;right:14%;top:52%;height:20%;border-radius:40% 40% 30% 30%;background:rgba(0,0,0,.28)}
+.ft-it .tx{display:flex;flex-direction:column;gap:3px;min-width:0}.ft-it b{font-size:13.5px;line-height:1.3;font-weight:700}.ft-it small{font-size:12px;color:var(--cream3)}
+.ft-it .src{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gold)}
+/* fonds dessinés (exemples, et quand la vraie image manque) */
+.ft-c0{background-color:#4a3424;background-image:linear-gradient(140deg,#6b4a2e,#2f2219)}.ft-c1{background-color:#283b45;background-image:linear-gradient(140deg,#35505e,#1b2730)}
+.ft-c2{background-color:#3e2b41;background-image:linear-gradient(140deg,#5b3e5f,#251a28)}.ft-c3{background-color:#374027;background-image:linear-gradient(140deg,#4d5a35,#22281a)}
+.ft-c4{background-color:#532a25;background-image:linear-gradient(140deg,#7a3c35,#2c1715)}.ft-c5{background-color:#2b2b49;background-image:linear-gradient(140deg,#3c3c66,#1a1a2c)}
+/* la grande bulle */
+#ft-dim{position:fixed;inset:0;z-index:960;background:rgba(0,0,0,.55);opacity:0;transition:opacity .28s}
+#ft{position:fixed;left:0;right:0;bottom:0;top:calc(14px + env(safe-area-inset-top,0px));z-index:961;background:var(--card2);border-radius:26px 26px 0 0;padding:12px 14px 0;display:flex;flex-direction:column;gap:11px;
+  transform:translateY(102%);transition:transform .36s cubic-bezier(.2,.9,.3,1);box-shadow:0 -12px 40px rgba(0,0,0,.6);max-width:620px;margin:0 auto}
+body.ft-on #ft-dim{opacity:1}body.ft-on #ft{transform:none}
+#ft .fp-px{top:10px;right:10px}
+.ft-grab{width:40px;height:4px;border-radius:2px;background:var(--card3);align-self:center;margin-top:-4px;flex:none}
+#ft-top{display:flex;flex-direction:column;gap:10px;flex:none}#ft-top:empty{display:none}
+.ft-sb{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:16px;padding:0 12px;margin-right:40px}
+.ft-sb .fp-ic{width:16px;height:16px;stroke:var(--cream3);flex:none}
+.ft-sb input{flex:1;min-width:0;background:none;border:0;color:var(--cream);font:600 15px var(--sans);padding:11px 0;outline:none}
+.ft-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.ft-tabs::-webkit-scrollbar{display:none}
+.ft-tabs button{font:700 13px var(--sans);padding:8px 13px;border-radius:14px;background:var(--card3);color:var(--cream2);white-space:nowrap;border:0;cursor:pointer}
+.ft-tabs button.on{background:var(--cream);color:var(--bg)}
+#ft-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));scrollbar-width:none}
+#ft-body::-webkit-scrollbar{display:none}
+.ft-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ft-gi{border:0;background:none;color:var(--cream2);text-align:left;padding:0;font-size:12px;line-height:1.3;display:flex;flex-direction:column;gap:5px;cursor:pointer}
+.ft-said{display:flex;align-items:flex-end;gap:8px}.ft-said p{margin:0;font-size:13px;line-height:1.4;color:var(--bulle-ink);background:var(--bulle);border-radius:13px 13px 13px 4px;padding:8px 11px}
+.ft-demo{margin:4px 0 0;font-size:11.5px;color:var(--cream4);text-align:center}
+/* une vidéo ouverte */
+.ft-add{display:flex;align-items:center;gap:10px;background:var(--gold);color:var(--ink);border-radius:18px;padding:10px 12px;border:0;text-align:left;margin-right:40px;cursor:pointer;flex:none}
+.ft-add .pl{width:34px;height:34px;border-radius:17px;background:rgba(18,16,20,.15);display:flex;align-items:center;justify-content:center;flex:none}
+.ft-add svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ft-add b{font:800 16px var(--display);display:block}.ft-add small{font-size:12px;font-weight:600;opacity:.75}
+.ft-add.done{background:var(--card3);color:var(--cream);cursor:default}.ft-add.done .pl{background:var(--gold);color:var(--ink)}
+.ft-add:not(.done):active{transform:scale(.98)}
+.ft-vid{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;width:100%;flex:none;background-color:#000}
+.ft-vid.v{aspect-ratio:9/16;width:62%;align-self:center}
+.ft-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ft-vid.drawn{cursor:pointer}
+.ft-big{position:absolute;left:50%;top:48%;width:50px;height:50px;border-radius:25px;background:rgba(0,0,0,.5);transform:translate(-50%,-50%);transition:opacity .2s}
+.ft-big:after{content:"";position:absolute;left:19px;top:15px;border-left:15px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.ft-play .ft-big{opacity:0}
+.ft-vid .bar{position:absolute;left:10px;right:10px;bottom:9px;height:3px;border-radius:2px;background:rgba(255,255,255,.3)}
+.ft-vid .bar i{display:block;width:3%;height:100%;background:var(--gold);border-radius:2px}
+.ft-vid.ft-play .bar i{animation:ftProg 40s linear forwards}@keyframes ftProg{to{width:100%}}
+.ft-meta b{display:block;font-size:14px;line-height:1.3}.ft-meta small{font-size:12px;color:var(--cream3)}
+.ft-back{border:0;background:none;color:var(--cream3);font:700 13px var(--sans);padding:4px 0;align-self:flex-start;cursor:pointer}
+/* TikTok / Instagram : le navigateur intégré (simulé ; version des stores) */
+.ft-br{border-radius:16px;overflow:hidden;background:#000;display:flex;flex-direction:column;flex:none;border:1px solid var(--card3)}
+.ft-url{display:flex;align-items:center;gap:6px;padding:7px 10px;background:#1a1a1d;font-size:11.5px;color:#bdb8c3}
+.ft-url .fp-ic{width:11px;height:11px;stroke:#8fd18f;flex:none}.ft-url span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft-url em{font-style:normal;font-size:10px;font-weight:700;color:var(--cream3);background:var(--card3);padding:2px 6px;border-radius:8px}
+.ft-site{display:flex;align-items:center;gap:8px;padding:9px 10px;color:#fff;font:800 15px var(--sans)}.ft-site small{margin-left:auto;font:600 11px var(--sans);color:#aaa}
+.ft-br .lg{width:22px;height:22px;border-radius:6px;flex:none;display:block}
+.ft-br.tt .lg{background:conic-gradient(#25f4ee 0 33%,#fe2c55 0 66%,#fff 0)}.ft-br.ig .lg{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}
+.ft-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.ft-g3 button{border:0;padding:0;position:relative;aspect-ratio:9/16;display:block;cursor:pointer}
+.ft-g3 em{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:10px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000}
+.ft-login{padding:22px 16px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;color:#fff}
+.ft-login .lg{width:44px;height:44px;border-radius:12px}.ft-login b{font:800 17px var(--sans)}.ft-login p{margin:0;font-size:12.5px;color:#bbb;line-height:1.4}
+.ft-lb{border:0;border-radius:10px;padding:11px 16px;font:800 14px var(--sans);width:100%;color:#fff;cursor:pointer}
+.ft-br.tt .ft-lb{background:#fe2c55}.ft-br.ig .ft-lb{background:#0095f6}
+.ft-la{border:0;background:none;color:#aaa;font:600 12px var(--sans);cursor:pointer}
+.ft-pv{position:relative;aspect-ratio:9/16;width:100%;max-height:56vh;cursor:pointer}
+.ft-pv .side{position:absolute;right:8px;bottom:60px;display:flex;flex-direction:column;gap:12px;align-items:center;color:#fff;font-size:10px;font-weight:700}
+.ft-pv .side i{width:30px;height:30px;border-radius:15px;background:rgba(255,255,255,.18);display:block}
+.ft-pv .cap{position:absolute;left:10px;right:50px;bottom:12px;color:#fff;font-size:12px;line-height:1.35;text-shadow:0 1px 3px #000}.ft-pv .cap b{display:block;font-size:12.5px}
+body.ft-on{overflow:hidden}
+@media(prefers-reduced-motion:reduce){#ft,#ft-dim{transition:none}.ft-vid.ft-play .bar i{animation:none;width:40%}.ft-it.new{animation:none}}
+.ft-th.w{width:54px;aspect-ratio:1;background:var(--card3);display:flex;align-items:center;justify-content:center}.ft-th.w:after{display:none}.ft-th.w .fp-ic{width:22px;height:22px;stroke:var(--cream2)}

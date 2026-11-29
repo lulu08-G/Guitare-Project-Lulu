@@ -23,6 +23,7 @@ const FP_I = {
   yt: '<rect x="3" y="6" width="18" height="12" rx="4"/><path class="f" d="M10 9.5v5l4.3-2.5z"/>',
   link: '<path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/>',
   find: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
 };
 const fpI = (n, c) => `<svg class="fp-ic${c ? ' ' + c : ''}" viewBox="0 0 24 24" aria-hidden="true">${FP_I[n]}</svg>`;
 const FP_EYES = '<rect class="fp-me" x="72" y="64" width="20" height="42" rx="10"/><rect class="fp-me" x="124" y="64" width="20" height="42" rx="10"/>';
@@ -72,14 +73,7 @@ function fpPerso() {
   fpTutos();
 }
 // les tutos restent tout en bas (Lucas, 27/11) : le tuto YouTube se lit ici, les autres liens dessous
-function fpTutos() {
-  const h = $('fp-tlist'), s = cur; if (!h || !s) return;
-  const links = s.links || [], top = svTutoLink(s), rest = links.filter(l => l !== top);
-  if (!links.length) { h.innerHTML = fpDash('Un tuto pour l’apprendre ? Il se lit ici, sans quitter l’appli.', 'tutoOpenFor(cur.title, cur.artist)', 'Chercher un tuto'); return; }
-  h.innerHTML = rest.map(l => { const k = links.indexOf(l), yt = ytId(l.url); let host = ''; try { host = new URL(l.url).hostname.replace(/^www\./, ''); } catch (e) {}
-      return `<button type="button" class="fp-tuto" onclick="fpTuto(${k})"><span class="fp-yt">${fpI(yt ? 'yt' : 'link')}</span><span class="fp-tt2"><b>${esc(l.title && l.title !== 'Video' ? l.title : yt ? 'Tuto YouTube' : host || l.url)}</b><small>${yt ? 'YouTube · le lire ici' : esc(host)}</small></span><i aria-hidden="true">›</i></button>`; }).join('')
-    + `<button type="button" class="fp-find" onclick="tutoOpenFor(cur.title, cur.artist)">${fpI('find')}Chercher un autre tuto</button>`;
-}
+function fpTutos() { ftList(); }   // le dessin des tutos : 39-9956-perso-tutos.js (29/11)
 // le visuel quand il n'y a encore rien : Médi, une phrase, un « + » (comme l'ancien bloc « Perso »)
 const fpDash = (txt, fn, lbl, cls) => `<button type="button" class="fp-dash${cls ? ' ' + cls : ''}" onclick="${fn}" aria-label="${lbl}">${mediSVG('curieuse', {size: cls ? 30 : 40, anim: 'blink'})}<span>${txt}</span><i aria-hidden="true">+</i></button>`;
 function fpFilt(k) { FP.f = k; FP.all = false; fpPerso(); }
@@ -215,7 +209,7 @@ function fpScroller(el) {
 }
 addEventListener('scroll', () => { if ($('fp-pop')) fpPlace(); }, true);
 // infobulle ouverte : l'écran ne défile plus (Lucas, 28/11 : sinon la bulle « bugge »)
-const fpNoScroll = e => { const p = $('fp-pop'); if (!p || $('fp-cam')) return; if (e.type === 'keydown' && (!/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key) || /INPUT|TEXTAREA/.test(e.target.tagName))) return; e.preventDefault(); };
+const fpNoScroll = e => { const p = $('fp-pop') || $('ft'); if (!p || $('fp-cam')) return; if (e.type !== 'keydown' && e.target.closest && e.target.closest('#ft-body')) return; if (e.type === 'keydown' && (!/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key) || /INPUT|TEXTAREA/.test(e.target.tagName))) return; e.preventDefault(); };
 addEventListener('touchmove', fpNoScroll, {passive: false}); addEventListener('wheel', fpNoScroll, {passive: false}); addEventListener('keydown', fpNoScroll);
 addEventListener('resize', () => { if ($('fp-pop')) fpPlace(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('fp-pop')) fpPopClose(); });
@@ -592,7 +586,7 @@ function fpCamFile() {
 (function fpInit() {
   if (!fsBeta()) return;
   const more = $('sv-more'); if (!more) return;
-  more.insertAdjacentHTML('afterend', '<div id="fp-perso" class="fp-perso"></div><section class="fp-sec fp-tutos" id="fp-tutos"><div class="fp-sh"><div><b>Tutos</b><small>pour la réapprendre</small></div></div><div id="fp-tplayer"></div><div id="fp-tlist" class="fp-tlist"></div></section>');
+  more.insertAdjacentHTML('afterend', '<div id="fp-perso" class="fp-perso"></div><section class="fp-sec fp-tutos" id="fp-tutos"><div class="fp-sh"><div><b>Tutos</b><small>pour l’apprendre</small></div><button type="button" class="ft-plus" onclick="ftOpen()" aria-label="Chercher un tuto">+</button></div><div id="fp-tplayer"></div><div id="fp-tlist" class="fp-tlist"></div></section>');
   const tu = $('sv-tuto'); if (tu) $('fp-tplayer').appendChild(tu);   // le tuto se lit en bas de la fiche, plus en haut
   const sv = viewSheet;
   viewSheet = async function (id, k) { if (!cur || cur.id !== id) { FP.f = 'all'; FP.all = false; } const r = await sv(id, k); fpPerso(); return r; };

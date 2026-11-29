@@ -1,0 +1,146 @@
+/* ═══════ TUTOS DE LA FICHE (bêta, 29/11, maquette https://claude.ai/artifact/ETZdTxB3okBhnwx4F6MLoP) ═══════
+   Le « + » de Tutos ouvre une grande bulle plein écran : la recherche « titre guitare tuto » déjà écrite,
+   onglets YouTube · Shorts · TikTok · Instagram. Une vidéo touchée se lit dans la bulle, avec « Ajouter à la fiche » au-dessus.
+   YouTube / Shorts : vrais résultats avec une clé YouTube (gms_ytkey), sinon des exemples dessinés.
+   TikTok / Instagram : un navigateur intégré, connecté au compte (version des stores) : ici SIMULÉ (exemples), on le branchera à la fin.
+   Dans la fiche, les tutos ont le même dessin que les résultats ; en toucher un le relit dans la bulle. */
+const FT_SRC = {yt: 'YouTube', sh: 'Shorts', tt: 'TikTok', ig: 'Instagram'};
+const FT = {tab: 'yt', q: '', vid: null, from: null, play: false, res: {}, load: '', login: LS.get('gms_ft_login', {})};
+// les exemples (sans clé YouTube, et TikTok / Instagram tant que le navigateur intégré n'existe pas)
+const FT_DEMO = (t) => ({
+  yt: [['tuto guitare facile (accords + rythme)', 'Guitare Facile', '1,2 M de vues', '12:04'], ['à la guitare en 10 min', 'Le Prof de Gratte', '480 k vues', '8:31'],
+    ['le rythme expliqué au ralenti', 'Acoustic Lab', '96 k vues', '15:22'], ['cover + tuto', 'Jules Guitare', '51 k vues', '6:10'], ['version simplifiée débutant', 'Gratte au Soleil', '33 k vues', '9:47']],
+  sh: [['le rythme en 45 s', '@gratte.facile', '', '0:48'], ['les accords vus de près', '@lucie.guitare', '', '0:59'], ['le petit riff de l’intro', '@riff.minute', '', '0:32'], ['version feu de camp', '@campfire.chords', '', '0:55']],
+  tt: [['le strum en 30 s', '@gratte.facile', '214 k'], ['les accords sans barré', '@lucie.guitare', '88 k'], ['main droite au ralenti', '@riff.minute', '61 k'],
+    ['au feu de camp', '@campfire.chords', '40 k'], ['l’erreur de débutant', '@prof.gratte', '33 k'], ['tuto express : l’intro', '@intro.express', '12 k']],
+  ig: [['le riff, lent puis vite', '@guitare.au.soleil', '52 k'], ['la version simplifiée', '@la.gratte', '31 k'], ['le rythme en 3 étapes', '@rythme.facile', '18 k'],
+    ['cover acoustique + accords', '@jules.cover', '9 k'], ['changer d’accord sans casser le rythme', '@prof.gratte', '7 k'], ['la main droite vue d’en haut', '@cam.guitare', '4 k']]
+});
+const ftDemo = k => FT_DEMO()[k].map(([t, by, n, d], j) => ({id: 'demo-' + k + j, k, demo: true, c: (j + (k === 'sh' ? 1 : k === 'tt' ? 2 : k === 'ig' ? 3 : 0)) % 6,
+  t: (cur ? cur.title : 'Ce morceau') + ' : ' + t, by, n: k === 'yt' ? n : '', d: k === 'tt' || k === 'ig' ? n : d, v: k !== 'yt',
+  url: k === 'tt' ? 'https://www.tiktok.com/' + by : k === 'ig' ? 'https://www.instagram.com/' + by.slice(1) : 'https://www.youtube.com/results?search_query=' + encodeURIComponent(FT.q)}));
+const ftQ0 = () => ((cur && cur.title) || '') + ' guitare tuto';
+const ftLinkV = l => {   // un tuto de la fiche, au format d'une vidéo
+  const id = ytId(l.url), k = l.src || (id ? (/shorts\//.test(l.url) ? 'sh' : 'yt') : /tiktok\.com/.test(l.url) ? 'tt' : /instagram\.com/.test(l.url) ? 'ig' : 'web');
+  let host = ''; try { host = new URL(l.url).hostname.replace(/^www\./, ''); } catch (e) {}
+  return {id: 'l' + l.id, link: l, k, yt: id, t: l.title && l.title !== 'Video' ? l.title : id ? 'Tuto YouTube' : host || l.url, by: l.by || host, d: l.d || '', c: l.c != null ? l.c : 0, v: k !== 'yt' && k !== 'web', demo: l.demo, th: l.th};
+};
+// la vignette : la vraie image YouTube si on l'a, sinon un fond dessiné
+const ftTh = v => v.k === 'web' ? `<span class="ft-th w">${fpI('link')}</span>` : `<span class="ft-th ft-c${v.c || 0}${v.v ? ' v' : ''}"${v.yt || v.th ? ` style="background-image:url('${esc(v.th || 'https://i.ytimg.com/vi/' + v.yt + '/mqdefault.jpg')}')"` : ''}><span class="ft-gt"></span>${v.d ? `<em>${esc(v.d)}</em>` : ''}</span>`;
+const ftRow = (v, fn, src) => `<button type="button" class="ft-it" onclick="${fn}">${ftTh(v)}<span class="tx">${src ? `<span class="src">${FT_SRC[v.k] || 'Lien'}</span>` : ''}<b>${esc(v.t)}</b><small>${esc(v.by || '')}${v.n ? ' · ' + esc(v.n) : ''}</small></span></button>`;
+
+/* ── dans la fiche ── */
+function ftList() {
+  const h = $('fp-tlist'), s = cur; if (!h || !s) return;
+  const links = s.links || [];
+  if (!links.length) { h.innerHTML = fpDash('Un tuto pour l’apprendre ? Il se lit ici, sans quitter l’appli.', 'ftOpen()', 'Chercher un tuto'); return; }
+  h.innerHTML = links.map(l => ftRow(ftLinkV(l), `ftOpenLink('${l.id}')`, true)).join('');
+  if (FT.fresh) { const e = h.querySelector(`[onclick="ftOpenLink('${FT.fresh}')"]`); if (e) e.classList.add('new'); FT.fresh = null; }
+}
+
+/* ── la grande bulle ── */
+function ftOpen() {
+  stopPlay(); fpPopClose(true);
+  FT.q = ftQ0(); FT.vid = null; FT.from = null; FT.res = {};
+  ftMount(); ftDraw(); ftSearch();
+}
+function ftOpenLink(id) {
+  const l = (cur.links || []).find(x => x.id === id); if (!l) return;
+  if (ftLinkV(l).k === 'web') { window.open(l.url, '_blank', 'noopener'); return; }
+  stopPlay(); fpPopClose(true);
+  FT.q = ftQ0(); FT.vid = ftLinkV(l); FT.from = 'fiche'; FT.play = false;
+  ftMount(); ftDraw();
+}
+function ftMount() {
+  if ($('ft')) return;
+  document.body.insertAdjacentHTML('beforeend', `<div id="ft-dim" onclick="ftClose()"></div><div id="ft" role="dialog" aria-label="Chercher un tuto"><i class="ft-grab"></i>
+    <button type="button" class="fp-px" onclick="ftClose()" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button><div id="ft-top"></div><div id="ft-body"></div></div>`);
+  requestAnimationFrame(() => document.body.classList.add('ft-on'));
+}
+function ftClose() {
+  const a = $('ft'), d = $('ft-dim'); document.body.classList.remove('ft-on');
+  setTimeout(() => { if (a) a.remove(); if (d) d.remove(); }, 320);
+}
+function ftDraw() {
+  const top = $('ft-top'), b = $('ft-body'); if (!top || !b) return;
+  top.innerHTML = FT.vid ? '' : `<label class="ft-sb">${fpI('find')}<input id="ft-q" aria-label="Recherche" value="${esc(FT.q)}" enterkeyhint="search" onkeydown="if(event.key==='Enter'){this.blur();ftGo()}" oninput="FT.q=this.value"></label>
+    <div class="ft-tabs" role="tablist">${Object.keys(FT_SRC).map(k => `<button type="button" role="tab" aria-selected="${FT.tab === k}" class="${FT.tab === k ? 'on' : ''}" onclick="ftTab('${k}')">${FT_SRC[k]}</button>`).join('')}</div>`;
+  b.innerHTML = FT.vid ? ftVidHTML(FT.vid) : ftResHTML();
+  b.scrollTop = 0;
+}
+function ftTab(k) { FT.tab = k; ftDraw(); ftSearch(); }
+function ftGo() { FT.res = {}; ftSearch(); }
+// YouTube / Shorts : la recherche (clé YouTube) ; sinon les exemples
+async function ftSearch() {
+  const k = FT.tab; if (FT.res[k] || k === 'tt' || k === 'ig') { ftDraw(); return; }
+  const key = LS.get('gms_ytkey', '');
+  if (!key || !navigator.onLine) { FT.res[k] = {demo: true, list: ftDemo(k)}; ftDraw(); return; }
+  FT.load = k; ftDraw();
+  try {
+    const q = FT.q + (k === 'sh' ? ' #shorts' : '');
+    const u = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=12&videoEmbeddable=true&relevanceLanguage=fr${k === 'sh' ? '&videoDuration=short' : ''}&q=${encodeURIComponent(q)}&key=${encodeURIComponent(key)}`;
+    const j = await (await fetch(u)).json(); if (j.error) throw new Error(j.error.message);
+    const un = x => { const t = document.createElement('textarea'); t.innerHTML = x; return t.value; };
+    FT.res[k] = {list: (j.items || []).map((it, n) => ({id: it.id.videoId, k, yt: it.id.videoId, c: n % 6, v: k === 'sh', t: un(it.snippet.title), by: un(it.snippet.channelTitle),
+      th: (it.snippet.thumbnails.medium || it.snippet.thumbnails.default || {}).url, url: k === 'sh' ? 'https://www.youtube.com/shorts/' + it.id.videoId : 'https://www.youtube.com/watch?v=' + it.id.videoId}))};
+  } catch (e) { FT.res[k] = {demo: true, err: true, list: ftDemo(k)}; }
+  if (FT.load === k) FT.load = '';
+  if (FT.tab === k && !FT.vid) ftDraw();
+}
+const ftSaid = (t, sz) => `<div class="ft-said">${mediSVG('curieuse', {size: sz || 34})}<p>${t}</p></div>`;
+function ftResHTML() {
+  const k = FT.tab;
+  if (k === 'tt' || k === 'ig') return ftSocialHTML(k);
+  if (FT.load === k) return ftSaid('Je cherche…');
+  const r = FT.res[k]; if (!r) return '';
+  FT.list = r.list;
+  const note = r.demo ? `<p class="ft-demo">${r.err ? 'YouTube ne répond pas : ' : ''}exemples de la maquette${LS.get('gms_ytkey', '') ? '' : ' (sans clé YouTube)'}.</p>` : '';
+  if (!r.list.length) return ftSaid('Rien trouvé. Essaie avec moins de mots.');
+  if (k === 'sh') return `<div class="ft-grid">${r.list.map((v, j) => `<button type="button" class="ft-gi" onclick="ftPick(${j})">${ftTh(v)}<span>${esc(v.t)}</span></button>`).join('')}</div>` + note;
+  return r.list.map((v, j) => ftRow(v, `ftPick(${j})`)).join('') + note;
+}
+function ftPick(j) { const v = FT.list && FT.list[j]; if (!v) return; FT.vid = v; FT.from = null; FT.play = false; ftDraw(); }
+function ftBack() { if (FT.from === 'fiche') { ftClose(); return; } FT.vid = null; FT.play = false; ftDraw(); }
+// TikTok / Instagram : le navigateur intégré (simulé)
+const ftBrowser = (k, inner, u) => `<div class="ft-br ${k}"><div class="ft-url">${fpI('lock')}<span>${esc(u)}</span><em>dans l’appli</em></div>
+  <div class="ft-site"><i class="lg"></i>${FT_SRC[k]}${FT.login[k] ? '<small>connecté</small>' : ''}</div>${inner}</div>`;
+function ftSocialHTML(k) {
+  const n = FT_SRC[k];
+  if (!FT.login[k]) return ftSaid(`Connecte-toi une fois à ${n} : tu le vois ici comme dans son appli, et tu m’envoies la vidéo qui te plaît.`)
+    + ftBrowser(k, `<div class="ft-login"><i class="lg"></i><b>Se connecter à ${n}</b><p>Ton compte reste chez ${n}. Guitar Memory voit seulement la vidéo que tu ajoutes.</p>
+      <button type="button" class="ft-lb" onclick="ftLogin('${k}')">Se connecter</button><button type="button" class="ft-la" onclick="ftLogin('${k}')">Continuer sans compte</button></div>`, k === 'tt' ? 'tiktok.com/login' : 'instagram.com/accounts/login')
+      + `<p class="ft-demo">Simulé : dans l’appli des stores, ce sera la vraie page de ${n}.</p>`;
+  FT.list = ftDemo(k);
+  return ftBrowser(k, `<div class="ft-g3">${FT.list.map((v, j) => `<button type="button" class="ft-c${v.c}" onclick="ftPick(${j})" aria-label="${esc(v.t)}"><span class="ft-gt"></span><em>▶ ${esc(v.d)}</em></button>`).join('')}</div>`,
+    (k === 'tt' ? 'tiktok.com/search?q=' : 'instagram.com/explore/search/?q=') + encodeURIComponent(FT.q))
+    + ftSaid('Touche une vidéo : l’encart orange apparaît pour l’ajouter.', 28) + `<p class="ft-demo">Simulé : exemples de la maquette.</p>`;
+}
+function ftLogin(k) { FT.login[k] = true; LS.set('gms_ft_login', FT.login); ftDraw(); }
+// une vidéo : « Ajouter à la fiche » au-dessus, le lecteur dessous
+function ftHave(v) { return (cur.links || []).some(l => (v.link && l === v.link) || l.url === v.url && !v.demo || l.demoId === v.id); }
+function ftVidHTML(v) {
+  const have = ftHave(v);
+  const add = `<button type="button" class="ft-add${have ? ' done' : ''}"${have ? ' disabled' : ' onclick="ftAdd()"'}><span class="pl">${have ? '<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'}</span>
+    <span><b>${have ? 'Dans ta fiche' : 'Ajouter à la fiche'}</b><small>${have ? 'tout en bas, dans Tutos' : 'elle ira en bas, dans Tutos'}</small></span></button>`;
+  const back = `<button type="button" class="ft-back" onclick="ftBack()">‹ ${FT.from === 'fiche' ? 'Retour à la fiche' : 'Les autres vidéos'}</button>`;
+  const meta = `<div class="ft-meta"><b>${esc(v.t)}</b><small>${esc(v.by || '')} · ${FT_SRC[v.k] || ''}</small></div>`;
+  if (v.k === 'tt' || v.k === 'ig') return add + ftBrowser(v.k, `<div class="ft-pv ft-c${v.c}" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span>
+      <span class="side"><i></i>${esc(v.d || '')}<i></i>2,1 k<i></i>Partager</span><span class="cap"><b>${esc(v.by || '')}</b>${esc(v.t)} #guitare #tuto</span></div>`,
+    (v.k === 'tt' ? 'tiktok.com/' : 'instagram.com/reel/') + (v.by || '').replace(/^@/, '')) + back;
+  const player = v.yt && !v.demo
+    ? `<div class="ft-vid${v.v ? ' v' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?playsinline=1&rel=0&modestbranding=1" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
+    : `<div class="ft-vid${v.v ? ' v' : ''} ft-c${v.c} drawn" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span><span class="bar"><i></i></span></div>`;
+  return add + player + meta + back;
+}
+async function ftAdd() {
+  const v = FT.vid, s = cur; if (!v || !s) return;
+  s.links = s.links || [];
+  const l = {id: uid(), url: v.url, title: v.t, kind: 'tuto', src: v.k, by: v.by, d: v.d, c: v.c};
+  if (v.th) l.th = v.th;
+  if (v.demo) { l.demo = true; l.demoId = v.id; }
+  s.links.push(l); s.blocks = s.blocks || {}; s.blocks.coffre = true;
+  await fpSave();
+  FT.fresh = l.id; ftClose(); ftList();
+  toast('Ajouté à ta fiche');
+  setTimeout(() => { const t = $('fp-tutos'); if (t) t.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 340);
+}
