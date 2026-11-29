@@ -5,8 +5,8 @@
    Sur chaque partie : « Simplifier » à la place de « modifier » (des doigtés sans barré, affichage seulement).
    Les groupes (comme Favoris) : LS gms_groups = [{id, n, ic}], la fiche garde s.groups = [id…] ; ils s'ajoutent
    aux filtres de Fiches. */
-// « Garder » assorti (29/11) : un œil de Médi devient une flèche qui rentre dans le carnet
-const FT_KEEP = `<svg class="ft-loupe ft-keep" viewBox="0 0 210 210" aria-hidden="true"><g transform="translate(10 8) scale(.85)"><g transform="rotate(-14 100 111)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="62" y="64" width="19" height="40" rx="9.5"/><circle class="e" cx="128" cy="82" r="31"/><g class="ar"><path class="k" d="M128 62v30M116 82l12 12 12-12"/></g><path class="k" d="M114 102h28"/></g></g></svg>`;
+// « Garder » (choix G1, 29/11) : Médi serre son carnet contre lui, il le lève un peu de temps en temps
+const FT_KEEP = `<svg class="ft-ico ft-keep" viewBox="0 0 210 210" aria-hidden="true"><g transform="translate(10 0) scale(.8)"><g transform="rotate(-14 100 111)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="62" y="64" width="19" height="40" rx="9.5"/><rect class="e" x="116" y="64" width="19" height="40" rx="9.5"/></g></g><g class="cn"><rect class="pg" x="52" y="112" width="112" height="82" rx="10"/><path class="pl" d="M108 112v82M70 136h22M70 154h22M70 172h16M124 136h22M124 154h22"/></g></svg>`;
 
 /* ── Simplifier les accords : on garde l'accord de base (sans 7, sus, add, ni basse après « / »), et un barré
    devient une petite forme sur 4 cordes (mêmes notes). ── */
