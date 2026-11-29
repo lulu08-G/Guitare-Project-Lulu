@@ -187,7 +187,11 @@ function fpPopOpen(anchor, html, cls) {
   const p = document.createElement('div'); p.id = 'fp-pop'; p.className = 'fp-pop ' + (cls || ''); p.setAttribute('role', 'dialog'); p.innerHTML = html;
   document.body.appendChild(p);
   FP.anchor = anchor; FP.adj = false;
-  fpPlace(); fpCenter(anchor);
+  fpPlace();
+  if (fpCenter(anchor)) {   // la fiche défile d'abord, la bulle sort du bouton une fois arrivée (sinon elle « se téléporte » pendant le défilement)
+    p.classList.add('wait');
+    fpSettle(() => { if ($('fp-pop') !== p) return; fpPlace(); p.classList.remove('wait'); });
+  }
   return p;
 }
 // l'infobulle s'ouvre depuis le bouton touché (avec sa pointe), et la fiche défile pour amener le tout au milieu de l'écran
@@ -213,15 +217,27 @@ function fpCenter(a) {
   const p = $('fp-pop'); if (!p || !a || !a.isConnected || a === document.body) return;
   const r = a.getBoundingClientRect(), h = Math.min(p.offsetHeight, innerHeight - 24), blk = r.height + 12 + h;
   const d = r.top - (blk <= innerHeight - 16 ? (innerHeight - blk) / 2 : 12);
-  if (Math.abs(d) < 8) return;
-  const sc = fpScroller(a); if (!sc) return;
+  if (Math.abs(d) < 8) return false;
+  const sc = fpScroller(a); if (!sc) return false;
+  const y0 = sc.scrollTop; FP.sc = sc;
   sc.scrollBy({top: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  return true;
+}
+// attendre que le défilement soit fini (la position ne bouge plus pendant 3 images, 900 ms au plus)
+function fpSettle(fn) {
+  const sc = FP.sc, t0 = performance.now(); let last = -1, still = 0;
+  const tick = () => {
+    const y = sc ? sc.scrollTop : 0;
+    still = y === last ? still + 1 : 0; last = y;
+    if (still >= 3 || performance.now() - t0 > 900) fn(); else requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 }
 function fpScroller(el) {
   for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) { const o = getComputedStyle(e).overflowY; if ((o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 4) return e; }
   return document.scrollingElement || document.documentElement;
 }
-addEventListener('scroll', () => { if ($('fp-pop')) fpPlace(); }, true);
+addEventListener('scroll', () => { const p = $('fp-pop'); if (p && !p.classList.contains('wait')) fpPlace(); }, true);
 // infobulle ouverte : l'écran ne défile plus (Lucas, 28/11 : sinon la bulle « bugge »)
 const fpNoScroll = e => { const p = $('fp-pop'); if (!p || $('fp-cam')) return; if (e.type !== 'keydown' && e.target.closest && e.target.closest('#fp-pop') && p.scrollHeight > p.clientHeight + 2) return; if (e.type === 'keydown' && (!/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key) || /INPUT|TEXTAREA/.test(e.target.tagName))) return; e.preventDefault(); };
 addEventListener('touchmove', fpNoScroll, {passive: false}); addEventListener('wheel', fpNoScroll, {passive: false}); addEventListener('keydown', fpNoScroll);
