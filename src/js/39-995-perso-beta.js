@@ -181,20 +181,35 @@ function fpPopOpen(anchor, html, cls) {
   const p = document.createElement('div'); p.id = 'fp-pop'; p.className = 'fp-pop ' + (cls || ''); p.setAttribute('role', 'dialog'); p.innerHTML = html;
   document.body.appendChild(p);
   FP.anchor = anchor; FP.adj = false;
-  fpPlace();
+  fpPlace(); fpCenter(anchor);
   return p;
 }
-// l'infobulle se pose au milieu de l'écran (Lucas, 29/11 : « il faut que ce soit centré », plus de bulle collée en bas)
+// l'infobulle s'ouvre depuis le bouton touché (avec sa pointe), et la fiche défile pour amener le tout au milieu de l'écran
+// (Lucas, 29/11 : « centré, mais en faisant défiler l'appli, pas affiché direct au milieu : on perd l'effet »)
 function fpPlace() {
-  const p = $('fp-pop'); if (!p) return;
+  const p = $('fp-pop'), a = FP.anchor; if (!p) return;
   const W = Math.min(innerWidth - 24, 400), H = innerHeight - 24;
-  p.style.width = W + 'px'; p.style.transform = '';
-  p.style.maxHeight = ''; p.style.overflowY = '';
+  p.style.width = W + 'px'; p.style.maxHeight = ''; p.style.overflowY = '';
   let h = p.offsetHeight;
   if (h > H) { p.style.maxHeight = H + 'px'; p.style.overflowY = 'auto'; h = H; }
-  p.style.left = Math.round((innerWidth - W) / 2) + 'px';
-  p.style.top = Math.round(Math.max(12, (innerHeight - h) / 2)) + 'px';
-  p.classList.remove('up'); p.classList.add('free');
+  if (!a || !a.isConnected || a === document.body) {
+    p.style.left = Math.round((innerWidth - W) / 2) + 'px'; p.style.top = Math.round(Math.max(12, (innerHeight - h) / 2)) + 'px';
+    p.classList.remove('up'); p.classList.add('free'); return;
+  }
+  const r = a.getBoundingClientRect(), cx = r.left + r.width / 2, left = Math.max(12, Math.min(innerWidth - W - 12, cx - W / 2));
+  const below = r.bottom + 12 + h <= innerHeight - 8, above = !below && r.top - 12 - h >= 8;
+  const y = below ? r.bottom + 12 : above ? r.top - 12 - h : Math.max(12, Math.min(innerHeight - 12 - h, (innerHeight - h) / 2));
+  p.style.left = Math.round(left) + 'px'; p.style.top = Math.round(y) + 'px';
+  p.classList.toggle('up', above); p.classList.toggle('free', !below && !above);
+  p.style.setProperty('--tail', Math.max(22, Math.min(W - 22, cx - left)) + 'px');
+}
+function fpCenter(a) {
+  const p = $('fp-pop'); if (!p || !a || !a.isConnected || a === document.body) return;
+  const r = a.getBoundingClientRect(), h = Math.min(p.offsetHeight, innerHeight - 24), blk = r.height + 12 + h;
+  const d = r.top - (blk <= innerHeight - 16 ? (innerHeight - blk) / 2 : 12);
+  if (Math.abs(d) < 8) return;
+  const sc = fpScroller(a); if (!sc) return;
+  sc.scrollBy({top: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 function fpScroller(el) {
   for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) { const o = getComputedStyle(e).overflowY; if ((o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 4) return e; }
@@ -369,7 +384,8 @@ function fpRec(kind, el, i) {
       <button type="button" onclick="fpRecGo('video')">${FP_RECM}<b>${fpI('cam')}Vidéo</b><small>mes prises</small></button></div>`, 'fp-rp fp-pick');
     return;
   }
-  fpRecGo(kind, i);   // un rythme depuis la fiche : l'enregistreur s'ouvre prêt, on touche le médiator
+  if (kind === 'video') { fpCamOpen(); return; }
+  fpRecAudio(kind, el, kind === 'rh' ? (i != null ? i : svPart) : null);   // l'enregistreur s'ouvre prêt sur son bouton, on touche le médiator
 }
 function fpRecGo(kind, i) {
   if (kind === 'video') { fpCamOpen(); return; }

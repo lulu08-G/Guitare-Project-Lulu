@@ -4143,8 +4143,6 @@ body.beta #sv-more,body.beta #v-sheet .pv-take{display:none}
 .fp-px{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:15px;border:0;background:var(--card3);color:var(--cream2);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;padding:0}
 .fp-px svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .fp-pop>:first-child{padding-right:34px}
-/* infobulle centrée (29/11) : plus de pointe, elle s'ouvre depuis son centre */
-.fp-pop{transform-origin:50% 50%}
 /* ═══════ QUITTER L'ÉDITEUR SANS AVOIR ENREGISTRÉ (Lucas, 27/11) : 23-6-retour-actualiser.js ═══════ */
 .edl{position:fixed;inset:0;z-index:970;background:rgba(10,9,11,.6);display:flex;align-items:flex-end;justify-content:center;animation:edlFade .25s both}
 .edl-box{width:100%;max-width:480px;box-sizing:border-box;background:var(--card);border-radius:26px 26px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;animation:edlUp .35s cubic-bezier(.2,.9,.3,1) both}
@@ -15742,20 +15740,35 @@ function fpPopOpen(anchor, html, cls) {
   const p = document.createElement('div'); p.id = 'fp-pop'; p.className = 'fp-pop ' + (cls || ''); p.setAttribute('role', 'dialog'); p.innerHTML = html;
   document.body.appendChild(p);
   FP.anchor = anchor; FP.adj = false;
-  fpPlace();
+  fpPlace(); fpCenter(anchor);
   return p;
 }
-// l'infobulle se pose au milieu de l'écran (Lucas, 29/11 : « il faut que ce soit centré », plus de bulle collée en bas)
+// l'infobulle s'ouvre depuis le bouton touché (avec sa pointe), et la fiche défile pour amener le tout au milieu de l'écran
+// (Lucas, 29/11 : « centré, mais en faisant défiler l'appli, pas affiché direct au milieu : on perd l'effet »)
 function fpPlace() {
-  const p = $('fp-pop'); if (!p) return;
+  const p = $('fp-pop'), a = FP.anchor; if (!p) return;
   const W = Math.min(innerWidth - 24, 400), H = innerHeight - 24;
-  p.style.width = W + 'px'; p.style.transform = '';
-  p.style.maxHeight = ''; p.style.overflowY = '';
+  p.style.width = W + 'px'; p.style.maxHeight = ''; p.style.overflowY = '';
   let h = p.offsetHeight;
   if (h > H) { p.style.maxHeight = H + 'px'; p.style.overflowY = 'auto'; h = H; }
-  p.style.left = Math.round((innerWidth - W) / 2) + 'px';
-  p.style.top = Math.round(Math.max(12, (innerHeight - h) / 2)) + 'px';
-  p.classList.remove('up'); p.classList.add('free');
+  if (!a || !a.isConnected || a === document.body) {
+    p.style.left = Math.round((innerWidth - W) / 2) + 'px'; p.style.top = Math.round(Math.max(12, (innerHeight - h) / 2)) + 'px';
+    p.classList.remove('up'); p.classList.add('free'); return;
+  }
+  const r = a.getBoundingClientRect(), cx = r.left + r.width / 2, left = Math.max(12, Math.min(innerWidth - W - 12, cx - W / 2));
+  const below = r.bottom + 12 + h <= innerHeight - 8, above = !below && r.top - 12 - h >= 8;
+  const y = below ? r.bottom + 12 : above ? r.top - 12 - h : Math.max(12, Math.min(innerHeight - 12 - h, (innerHeight - h) / 2));
+  p.style.left = Math.round(left) + 'px'; p.style.top = Math.round(y) + 'px';
+  p.classList.toggle('up', above); p.classList.toggle('free', !below && !above);
+  p.style.setProperty('--tail', Math.max(22, Math.min(W - 22, cx - left)) + 'px');
+}
+function fpCenter(a) {
+  const p = $('fp-pop'); if (!p || !a || !a.isConnected || a === document.body) return;
+  const r = a.getBoundingClientRect(), h = Math.min(p.offsetHeight, innerHeight - 24), blk = r.height + 12 + h;
+  const d = r.top - (blk <= innerHeight - 16 ? (innerHeight - blk) / 2 : 12);
+  if (Math.abs(d) < 8) return;
+  const sc = fpScroller(a); if (!sc) return;
+  sc.scrollBy({top: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 function fpScroller(el) {
   for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) { const o = getComputedStyle(e).overflowY; if ((o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 4) return e; }
@@ -15930,7 +15943,8 @@ function fpRec(kind, el, i) {
       <button type="button" onclick="fpRecGo('video')">${FP_RECM}<b>${fpI('cam')}Vidéo</b><small>mes prises</small></button></div>`, 'fp-rp fp-pick');
     return;
   }
-  fpRecGo(kind, i);   // un rythme depuis la fiche : l'enregistreur s'ouvre prêt, on touche le médiator
+  if (kind === 'video') { fpCamOpen(); return; }
+  fpRecAudio(kind, el, kind === 'rh' ? (i != null ? i : svPart) : null);   // l'enregistreur s'ouvre prêt sur son bouton, on touche le médiator
 }
 function fpRecGo(kind, i) {
   if (kind === 'video') { fpCamOpen(); return; }
