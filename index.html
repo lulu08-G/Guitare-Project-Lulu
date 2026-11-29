@@ -3859,7 +3859,7 @@ body.beta #v-sheet.fb.solo .pv-hdr:not(:has(.fs-simp,.pv-take)){display:none}
 .fs-dance{display:flex;align-items:center;justify-content:center}
 .fs-dance .medi{width:40px;height:auto}
 /* le bouton ▶ Médi qui se relève et danse (fiche statique) */
-.fs-pm2 .rot{transform-box:view-box;transform-origin:100px 111px;transform:rotate(-90deg);transition:transform .55s cubic-bezier(.3,1.35,.5,1)}
+.fs-pm2 .rot{transform-box:view-box;transform-origin:100px 111px;transform:rotate(-90deg);transition:transform .42s cubic-bezier(.3,1.25,.5,1)}
 .fs-pm2 .mb{fill:#5a3010;transition:fill .45s}
 .fs-pm2 .tri{fill:#ff9a33;stroke:#ff9a33;stroke-width:8;stroke-linejoin:round;transform-box:view-box;transform-origin:96px 111px;transition:transform .3s,opacity .3s}
 .fs-pm2 .eyes{transform-box:fill-box;transform-origin:50% 50%;transform:scale(0);opacity:0;transition:transform .3s,opacity .2s}
@@ -3868,7 +3868,9 @@ body.beta #v-sheet.fb.solo .pv-hdr:not(:has(.fs-simp,.pv-take)){display:none}
 .fs-pl.on .fs-pm2 .rot{transform:rotate(-14deg)}
 .fs-pl.on .fs-pm2 .tri{transform:scale(.15);opacity:0}
 .fs-pl.on .fs-pm2 .eyes{transform:none;opacity:1;transition-delay:.18s}
-.fs-pl.on .fs-pm2 .mv{animation:mdDance calc(var(--beat,.69s)*2) linear .6s infinite}
+.fs-pl.on .fs-pm2 .mv{animation:fsDance calc(var(--beat,.69s)*2) ease-in-out .45s infinite}
+/* la danse part de la pose debout, sans à-coup (Lucas, 29/11 : « petit délai ou téléportation ») : un saut par temps, penché d'un côté puis de l'autre */
+@keyframes fsDance{0%,50%,100%{transform:none}10%,60%{transform:scale(1.07,.92)}25%{transform:translateY(-9px) rotate(-5deg)}75%{transform:translateY(-9px) rotate(5deg)}}
 .fs-pl:not(.on) .fs-pm2 path.tri{animation:fsTri 2.4s ease-in-out .4s infinite}
 .fs-pl.on .fs-pm2 path.tri{animation:none}
 .fs-pl .fs-pm2 .pk{animation:none}
@@ -10974,7 +10976,7 @@ function svSync() {
   else { pl.innerHTML = RH_PLUS_SVG; cap.textContent = 'Créer'; pl.setAttribute('aria-label', 'Créer un rythme ou un arpège pour cette partie'); }
   $('sv-live').textContent = (pWay(p) === 'arp' ? 'Arpège en boucle' : 'Rythme en boucle') + (p && p.name ? ' · ' + p.name : '');
   document.querySelectorAll('#sv-parts .pv-pl').forEach(b => {   // ▶ de chaque carte
-    const pn = (rhPlaying('v' + b.dataset.i) || (rp && +b.dataset.i === svPart)) && !recing; if (b.dataset.on === String(pn)) return;
+    const pn = (rhPlaying('v' + b.dataset.i) || (rp && +b.dataset.i === svPart)) && !recing; if (!pn && b._opt && Date.now() - b._opt < 1500) return; if (b.dataset.on === String(pn) && b.classList.contains('on') === pn) return;
     b.dataset.on = String(pn); b.classList.toggle('on', pn);
     if (b.classList.contains('fs-pl')) { b.style.setProperty('--beat', (60 / ((cur && cur.bpm) || 90)).toFixed(3) + 's'); if (!b.querySelector('.fs-pm2')) b.innerHTML = FB_PLAYO; }   // Médi se relève / se recouche (CSS)
     else b.innerHTML = pn ? RH_PAUSE_SVG : RH_PLAY_SVG;
@@ -11140,6 +11142,8 @@ const BAND_MINI = () => `<i class="bd" aria-hidden="true">${mediSVG('contente', 
 function svCardPlay(i, e) {   // ▶ d'une carte : ma prise si elle existe, sinon le rythme joué par la guitare de l'app
   if (e) e.stopPropagation();
   const p = cur && cur.parts[i]; if (!p) return;
+  // Médi se relève tout de suite au toucher, sans attendre que la prise soit prête (svSync confirme ou le recouche)
+  const b = e && e.currentTarget; if (b && b.classList && b.classList.contains('fs-pl') && !b.classList.contains('on')) { b.classList.add('on'); b._opt = Date.now(); setTimeout(() => { b._opt = 0; svSync(); }, 1600); }
   if (!p.rec) { svWayPlay(i); return; }
   if (rhP) stopPlay();
   if (recPlay && i !== svPart) recStopPlay();

@@ -143,7 +143,7 @@ function svSync() {
   else { pl.innerHTML = RH_PLUS_SVG; cap.textContent = 'Créer'; pl.setAttribute('aria-label', 'Créer un rythme ou un arpège pour cette partie'); }
   $('sv-live').textContent = (pWay(p) === 'arp' ? 'Arpège en boucle' : 'Rythme en boucle') + (p && p.name ? ' · ' + p.name : '');
   document.querySelectorAll('#sv-parts .pv-pl').forEach(b => {   // ▶ de chaque carte
-    const pn = (rhPlaying('v' + b.dataset.i) || (rp && +b.dataset.i === svPart)) && !recing; if (b.dataset.on === String(pn)) return;
+    const pn = (rhPlaying('v' + b.dataset.i) || (rp && +b.dataset.i === svPart)) && !recing; if (!pn && b._opt && Date.now() - b._opt < 1500) return; if (b.dataset.on === String(pn) && b.classList.contains('on') === pn) return;
     b.dataset.on = String(pn); b.classList.toggle('on', pn);
     if (b.classList.contains('fs-pl')) { b.style.setProperty('--beat', (60 / ((cur && cur.bpm) || 90)).toFixed(3) + 's'); if (!b.querySelector('.fs-pm2')) b.innerHTML = FB_PLAYO; }   // Médi se relève / se recouche (CSS)
     else b.innerHTML = pn ? RH_PAUSE_SVG : RH_PLAY_SVG;
@@ -309,6 +309,8 @@ const BAND_MINI = () => `<i class="bd" aria-hidden="true">${mediSVG('contente', 
 function svCardPlay(i, e) {   // ▶ d'une carte : ma prise si elle existe, sinon le rythme joué par la guitare de l'app
   if (e) e.stopPropagation();
   const p = cur && cur.parts[i]; if (!p) return;
+  // Médi se relève tout de suite au toucher, sans attendre que la prise soit prête (svSync confirme ou le recouche)
+  const b = e && e.currentTarget; if (b && b.classList && b.classList.contains('fs-pl') && !b.classList.contains('on')) { b.classList.add('on'); b._opt = Date.now(); setTimeout(() => { b._opt = 0; svSync(); }, 1600); }
   if (!p.rec) { svWayPlay(i); return; }
   if (rhP) stopPlay();
   if (recPlay && i !== svPart) recStopPlay();
