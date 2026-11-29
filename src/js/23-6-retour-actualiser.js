@@ -25,6 +25,8 @@ function navCloseTop() {
   if ($('ed-leave')) { edLeaveClose(); return true; }
   if ($('fp-cam')) { fpCamClose(); return true; }
   if ($('fp-pop')) { fpPopClose(); return true; }
+  if ($('cr-pre')) { if (CR.pre && CR.pre.step === 2) { CR.pre.step = 1; crPreRender(); } else crPreClose(); return true; }
+  if (document.querySelector('#cp-sheet.on')) { cpToggle('ed'); return true; }
   if ($('ft')) { if (FT.vid && FT.from !== 'fiche') ftBack(); else ftClose(); return true; }
   const ca = $('create-ask'); if (ca && ca.classList.contains('on')) { createAskClose(); return true; }
   const gr = $('fs-grp'); if (gr && gr.classList.contains('on')) { fsGroupsClose(); return true; }

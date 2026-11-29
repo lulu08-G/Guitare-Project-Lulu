@@ -115,7 +115,7 @@ function renderParts() {
     return `<div class="part-card pc ${p.collapsed ? 'collapsed' : ''} ${solo ? 'solo' : ''}" data-i="${i}">${head}
       <div class="pc-b">
         ${edChordsHTML(p, i)}
-        ${bare || solo ? '' : `<div class="ed-lab in"><b>Rythme</b></div>${rbHTML('draft', i)}`}
+        ${typeof crOn === 'function' && crOn() ? crRhHTML(p, i) : bare || solo ? '' : `<div class="ed-lab in"><b>Rythme</b></div>${rbHTML('draft', i)}`}
         ${edMoreHTML(p, i)}
       </div></div>`;
   }).join('');

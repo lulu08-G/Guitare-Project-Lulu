@@ -50,3 +50,51 @@ body.beta #v-ed .ed-ta{display:flex;flex-direction:column;align-items:stretch;ga
 body.beta #v-ed .ed-ta .ed-in{width:100%;flex:none}
 .ed-alt.b button{flex:none!important;width:auto!important;min-height:32px}
 body.beta #v-ed .ed-in-a{text-align:left}
+/* ── v2 (29/11) ── */
+/* le choix : le dessin d'avant, Médi posé dans la carte sans tuile (A1) */
+.ca-box .ca-i.cr{background:none;width:58px;height:58px;border-radius:0}
+.ca-box button .ca-i.cr svg{width:56px;height:56px;stroke:none;overflow:visible}
+/* l'ancien enregistreur, le rythme d'en bas et « Tutos et liens » laissent la place aux blocs de la fiche */
+body.beta #v-ed .ed-dock,body.beta #v-ed #ed-solo-way,body.beta #v-ed #ed-rh-lab,body.beta #v-ed .ed-tl,body.beta #v-ed .ed-lab:has(+ .ed-tl){display:none}
+/* une partie complète */
+.cr-rh{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--border2);margin-top:12px;padding-top:12px}
+.cr-rl{font:800 13px var(--display);color:var(--cream3);letter-spacing:.02em}
+.cr-rh .fp-tk{margin:0}
+/* « Ajouter une partie » avec Médi */
+.cr-addp{display:flex;align-items:center;gap:11px;width:100%;border:1.5px dashed var(--border2);background:none;border-radius:18px;padding:10px 12px;color:var(--cream);text-align:left;cursor:pointer;margin-top:4px}
+.cr-addp b{display:block;font:800 15.5px var(--display)}.cr-addp small{display:block;font-size:12.5px;color:#b8b3bf}
+.cr-addp i{margin-left:auto;font-style:normal;width:36px;height:36px;border-radius:18px;background:var(--gold);color:var(--ink);font:800 22px/36px var(--display);text-align:center;flex:none}
+.cr-addp:active{transform:scale(.98)}
+body.beta #v-ed .qc-parts{display:block}
+/* le panneau d'accords, compact */
+#cp-sheet.cr .cr-cp{max-height:62vh;padding:8px 14px calc(16px + env(safe-area-inset-bottom,0px));transition:transform .2s cubic-bezier(.2,.9,.3,1)}
+.cr-cph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 10px}
+.cr-cph b{font:800 17px var(--display)}
+.cr-mine{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 8px;border:0;border-radius:20px;background:var(--cream);color:var(--bg);font:700 14px var(--sans);cursor:pointer;flex:none}
+.cr-mine .cr-ic{width:26px;height:26px}
+.cr-mine.on{background:var(--card3);color:var(--cream);padding:0 14px}
+.cr-fams{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}.cr-fams::-webkit-scrollbar{display:none}
+.cr-fams button{border:0;background:none;padding:4px 0;color:var(--cream3);font:700 13.5px var(--sans);white-space:nowrap;border-bottom:2px solid transparent;cursor:pointer}
+.cr-fams button.on{color:var(--cream);border-bottom-color:var(--gold)}
+.cr-g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cr-g4 .cp-cell{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:0;border-radius:12px;padding:6px 2px 4px;color:var(--cream);cursor:pointer;min-height:0}
+.cr-g4 .cp-cell b{font:800 15px var(--display)}.cr-g4 .cp-cell svg{width:40px;height:auto}
+.cr-g4 .cp-cell:active{transform:scale(.95)}
+@media(min-width:600px){.cr-g4{grid-template-columns:repeat(6,1fr)}}
+/* l'écran avant le tuto */
+#cr-pre{position:fixed;inset:0;z-index:955;background:var(--bg);display:flex;flex-direction:column;opacity:0;transform:translateY(16px);transition:opacity .25s,transform .25s cubic-bezier(.2,.9,.3,1)}
+#cr-pre.on{opacity:1;transform:none}
+.cr-pt{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 8px}.cr-pt span{flex:1;text-align:center;font-size:14px;color:var(--cream3);font-weight:600}.cr-pt i{width:44px}
+.cr-pb{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 16px 20px;display:flex;flex-direction:column;gap:12px;max-width:620px;width:100%;margin:0 auto}
+.cr-big{background:var(--card);border:0;border-radius:16px;padding:14px;color:var(--cream);font:800 24px var(--display);outline:none}
+.cr-big.a{font:600 16px var(--sans)}
+.cr-big:focus{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.cr-cta{border:0;border-radius:16px;background:var(--gold);color:var(--ink);padding:15px;font:800 16px var(--display);cursor:pointer;width:100%}
+.cr-cta:disabled{background:var(--card3);color:var(--cream3);cursor:default}
+.cr-skip{border:0;background:none;color:var(--cream3);font:600 14px var(--sans);padding:8px;cursor:pointer}
+.cr-sq b{font:800 22px var(--display);display:block}.cr-sq small{font-size:14px;color:var(--cream3)}
+.cr-pf{padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border2);max-width:620px;width:100%;margin:0 auto}
+#cr-pre .ft-it.on,#cr-pre .ft-gi.on{box-shadow:inset 0 0 0 2px var(--gold);background:rgba(255,138,42,.1);border-radius:14px}
+#cr-tut{margin-top:24px}#cr-tut .fp-sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}#cr-tut .fp-sh b{font:800 21px var(--display)}
+#cr-tut .fp-tlist{display:flex;flex-direction:column;gap:10px}
+.cr-v.vt{height:42vh}

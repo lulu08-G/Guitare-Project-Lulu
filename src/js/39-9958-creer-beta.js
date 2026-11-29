@@ -1,34 +1,36 @@
-/* ═══════ « CRÉER » REFAIT (bêta, 29/11, maquette https://claude.ai/artifact/Afga26URANwjSuj83ksE1Y + retours de Lucas) ═══════
-   Le choix : « Créer une fiche » / « Créer une fiche avec un tuto » (Médi pose la question). L'éditeur ressemble à la fiche :
-   pas de « Les plus joués », « + Accord » ouvre le panneau, un toucher ajoute l'accord (il vole) et ferme le panneau,
-   « Créer mon accord » fait pareil ; pas de « Garder » ici (on est en train de créer). L'écran ne se met pas en veille.
-   Avec un tuto : un seul écran : on écrit le morceau, les tutos arrivent dessous ; la vidéo choisie se met en haut,
-   la fiche se remplit dessous ; en descendant, la vidéo se réduit en petite barre et continue de jouer. Pas de grille
-   proposée : chaque fiche est unique (Lucas). */
-const CR_BODY = () => MEDI_BODY;
+/* ═══════ « CRÉER » REFAIT (bêta, 29/11) ═══════
+   v1 : maquette https://claude.ai/artifact/Afga26URANwjSuj83ksE1Y ; v2 : https://claude.ai/artifact/3Tu1dTtEn5Xtmg8UuwnSBx
+   + choix A1 (https://claude.ai/artifact/HcWoy378DcnTbvJGQXESqT) et retours de Lucas.
+   - Le choix : le dessin d'avant (Médi qui saute, le titre, deux cartes), icônes Médi posées sans tuile (A1), nouveaux textes.
+   - L'éditeur : une partie = ses accords ET son rythme dans la même carte ; le rythme s'enregistre avec l'enregistreur
+     de la fiche (prises du rythme, médiator, bulle) ; « Ajouter une partie » est toujours le même bouton, avec Médi ;
+     les 6 points (dès 2 parties) servent à réordonner ; pas de « Garder » ; l'écran ne se met pas en veille.
+   - « + Accord » : un panneau compact (P1 sans « Souvent après » ni recherche, « Créer mon accord » en haut), un toucher
+     ajoute l'accord (il vole) et ferme le panneau, comme « Créer mon accord » ; on le ferme en le glissant vers le bas.
+   - Avec un tuto : un écran avant (le morceau, puis le choix de la vidéo), ensuite l'éditeur avec la vidéo en haut,
+     qui se réduit en petite barre en descendant. Pas de grille proposée : chaque fiche est unique.
+   - Tutos : le bloc de la fiche (pilule « Chercher », la grande bulle des tutos, lignes avec la croix). */
 const CR_EYES = '<rect x="62" y="64" width="19" height="40" rx="9.5" fill="#121014"/><rect x="116" y="64" width="19" height="40" rx="9.5" fill="#121014"/>';
-// « Créer une fiche » : Médi et son crayon (il écrit la fiche) ; « avec un tuto » : Médi devant une vidéo
-const CR_PEN = () => `<svg class="cr-ic" viewBox="0 0 210 210" aria-hidden="true"><g transform="translate(-4 8) scale(.78)"><g transform="rotate(-14 100 111)"><path fill="#ff8a2a" d="${CR_BODY()}"/>${CR_EYES}</g></g><g class="pn" transform="rotate(38 160 120)"><rect x="146" y="40" width="28" height="122" rx="6" fill="#f6f1ea" stroke="#121014" stroke-width="8"/><path d="M146 162l14 30 14-30z" fill="#ff8a2a" stroke="#121014" stroke-width="8" stroke-linejoin="round"/><path d="M146 66h28" stroke="#121014" stroke-width="8"/></g></svg>`;
-const CR_TUTO = () => `<svg class="cr-ic" viewBox="0 0 210 210" aria-hidden="true"><g transform="translate(-6 18) scale(.74)"><g transform="rotate(-14 100 111)"><path fill="#ff8a2a" d="${CR_BODY()}"/>${CR_EYES}</g></g><rect x="96" y="40" width="108" height="76" rx="12" fill="#f6f1ea" stroke="#121014" stroke-width="8"/><path d="M140 62v32l26-16z" fill="#ff8a2a"/><path d="M150 116v40" stroke="#121014" stroke-width="8" stroke-linecap="round"/></svg>`;
+const CR_PEN = () => `<svg class="cr-ic" viewBox="0 0 210 210" aria-hidden="true"><g transform="translate(-4 8) scale(.78)"><g transform="rotate(-14 100 111)"><path fill="#ff8a2a" d="${MEDI_BODY}"/>${CR_EYES}</g></g><g transform="rotate(38 160 120)"><rect x="146" y="40" width="28" height="122" rx="6" fill="#f6f1ea" stroke="#121014" stroke-width="8"/><path d="M146 162l14 30 14-30z" fill="#ff8a2a" stroke="#121014" stroke-width="8" stroke-linejoin="round"/><path d="M146 66h28" stroke="#121014" stroke-width="8"/></g></svg>`;
+const CR_TUTO = () => `<svg class="cr-ic" viewBox="0 0 210 210" aria-hidden="true"><g transform="translate(-6 18) scale(.74)"><g transform="rotate(-14 100 111)"><path fill="#ff8a2a" d="${MEDI_BODY}"/>${CR_EYES}</g></g><rect x="96" y="40" width="108" height="76" rx="12" fill="#f6f1ea" stroke="#121014" stroke-width="8"/><path d="M140 62v32l26-16z" fill="#ff8a2a"/><path d="M150 116v40" stroke="#121014" stroke-width="8" stroke-linecap="round"/></svg>`;
+// le choix : le dessin d'avant (choix A1 : Médi posé dans la carte, sans tuile)
 function caBetaHTML() {
-  return `<div class="ca-box cr-b" onclick="event.stopPropagation()"><div class="ca-grab"></div>
-    <div class="cr-said">${mediSVG('contente', {size: 48})}<p>On ajoute quoi à ton carnet ? Tu pourras toujours mettre un tuto plus tard.</p></div>
-    <button type="button" class="cr-opt" onclick="createAskClose();newSheet()"><span class="cr-i">${CR_PEN()}</span><span><b>Créer une fiche</b><small>La fiche-mémoire du morceau : ses accords et son rythme.</small></span><i aria-hidden="true">›</i></button>
-    <button type="button" class="cr-opt" onclick="createAskClose();newSheetTuto()"><span class="cr-i">${CR_TUTO()}</span><span><b>Créer une fiche avec un tuto</b><small>La vidéo en haut, ta fiche se remplit dessous.</small></span><i aria-hidden="true">›</i></button>
+  return `<div class="ca-box cr-a1" onclick="event.stopPropagation()"><div class="ca-grab"></div>
+    <div class="ca-medi">${mediSVG('contente', {size: 84, anim: 'jump'})}</div>
+    <div class="ca-hd"><h3>On ajoute quoi à ton carnet ?</h3><p>Tu pourras toujours ajouter un tuto plus tard.</p></div>
+    <button type="button" onclick="createAskClose();newSheet()"><span class="ca-i cr">${CR_PEN()}</span><span><b>Créer une fiche</b><small>La fiche-mémoire du morceau : ses accords et son rythme.</small></span></button>
+    <button type="button" onclick="createAskClose();newSheetTuto()"><span class="ca-i cr">${CR_TUTO()}</span><span><b>Créer une fiche avec un tuto</b><small>La vidéo en haut, ta fiche se remplit dessous.</small></span></button>
     <button type="button" class="ca-x" onclick="createAskClose()">Annuler</button></div>`;
 }
 
-/* ── l'éditeur en bêta : Médi en haut (une seule fois), l'écran reste allumé ── */
-const CR = {tuto: false, tab: 'yt', vid: null, lock: null};
+const CR = {tuto: false, tab: 'yt', vid: null, lock: null, pre: null};
 function crOn() { return typeof fbOn === 'function' && fbOn(); }
 function crHint() {
   let h = $('cr-hint'); const ta = document.querySelector('#v-ed .ed-ta');
   if (!crOn() || !ta) { if (h) h.remove(); return; }
   if (!h) { ta.insertAdjacentHTML('afterend', '<div id="cr-hint"></div>'); h = $('cr-hint'); }
   const n = draft ? draft.parts.reduce((a, p) => a + p.chords.length, 0) : 0;
-  const t = CR.tuto && !CR.vid ? 'Écris le morceau : je cherche les tutos. Tu notes ta fiche juste dessous.'
-    : n ? '' : 'Écris le titre, puis touche « + Accord » pour noter les accords dans l’ordre où tu les joues.';
-  h.innerHTML = t ? `<div class="cr-said">${mediSVG('curieuse', {size: 40})}<p>${t}</p></div>` : '';
+  h.innerHTML = n ? '' : `<div class="cr-said">${mediSVG('curieuse', {size: 40})}<p>Écris le titre, puis touche « + Accord » pour noter les accords dans l’ordre où tu les joues.</p></div>`;
 }
 // l'écran ne se met pas en veille pendant qu'on note (Lucas, 29/11)
 async function crWake() {
@@ -39,87 +41,186 @@ async function crWake() {
   } catch (e) { CR.lock = null; }
 }
 document.addEventListener('visibilitychange', crWake);
-{ const _go = go; go = function (...a) { const r = _go.apply(this, a); try { crWake(); if (a[0] !== 'ed') crTutoOff(); else crHint(); } catch (e) {} return r; }; }
-{ const _rp = renderParts; renderParts = function (...a) { const r = _rp.apply(this, a); try { if (curView === 'ed') crHint(); } catch (e) {} return r; }; }
+{ const _go = go; go = function (...a) { const r = _go.apply(this, a); try { crWake(); if (a[0] !== 'ed') crTutoOff(); else { crHint(); crTutRender(); } } catch (e) {} return r; }; }
+{ const _rp = renderParts; renderParts = function (...a) { const r = _rp.apply(this, a); try { if (crOn() && curView === 'ed') { crHint(); crTutRender(); } } catch (e) {} return r; }; }
 { const _ns = newSheet; newSheet = function (...a) { CR.tuto = false; CR.vid = null; crTutoRender(); return _ns.apply(this, a); }; }
 
-/* ── « Créer une fiche avec un tuto » : un seul écran ── */
+/* ── la fiche en cours de création utilise les outils de la fiche (enregistreur, prises, bulle des tutos) ──
+   Pendant qu'ils sont ouverts, « cur » désigne le brouillon ; rien n'est enregistré avant « Terminé ». */
+const CRE = {on: false, cur0: null};
+function crEditEnter() {
+  if (CRE.on || !crOn() || curView !== 'ed' || !draft) return;
+  draft.title = ($('f-title').value || '').trim() || draft.title; draft.artist = ($('f-artist').value || '').trim() || draft.artist;
+  CRE.on = true; CRE.cur0 = cur; cur = draft;
+}
+function crEditEnd() {
+  if (!CRE.on) return;
+  CRE.on = false; cur = CRE.cur0; CRE.cur0 = null;
+  if (curView === 'ed') { renderParts(); crTutRender(); }
+}
+const crEditLater = () => setTimeout(() => { if (CRE.on && !$('fp-pop') && !$('ft') && !$('fp-cam') && !FP.R) crEditEnd(); }, 0);
+{ const _f = fpSave; fpSave = async function (...a) { if (CRE.on) return; return _f.apply(this, a); }; }
+{ const _v = viewSheet; viewSheet = function (...a) { if (CRE.on) { crEditEnd(); return; } return _v.apply(this, a); }; }
+{ const _c = fpPopClose; fpPopClose = function (quiet) { const r = _c.apply(this, arguments); if (!quiet && CRE.on) crEditLater(); return r; }; }
+{ const _c = ftClose; ftClose = function (...a) { const r = _c.apply(this, a); if (CRE.on) setTimeout(crEditLater, 340); return r; }; }
+for (const k of ['fpRec', 'fpTakePop']) { const _f = window[k]; window[k] = function (...a) { if (crOn() && curView === 'ed') crEditEnter(); return _f.apply(this, a); }; }
+
+/* ── une partie complète : accords puis rythme, dans la même carte ── */
+function crRhHTML(p, i) {
+  const has = pWay(p) !== 'none';
+  return `<div class="cr-rh"><span class="cr-rl">Rythme</span>${has ? rbHTML('draft', i) : ''}${fpTakesRow(p, i)}${has || p.rec ? '' : `<div class="ed-alt b"><button type="button" onclick="weOpen('draft',${i})">Saisir à la main</button><button type="button" onclick="weOpen('draft',${i},'arp')">Arpège</button></div>`}</div>`;
+}
+// « Ajouter une partie » : toujours le même bouton, avec Médi
+const CR_NEXT = ['Refrain', 'Couplet', 'Pont', 'Intro', 'Solo', 'Fin'];
+{ const _q = renderQuickParts; renderQuickParts = function () {
+  if (!crOn()) return _q.apply(this, arguments);
+  $('qc-parts').innerHTML = `<button type="button" class="cr-addp" onclick="crAddPart()">${mediSVG('contente', {size: 34})}<span><b>Ajouter une partie</b><small>Refrain, pont, solo… je la mets à la suite.</small></span><i aria-hidden="true">+</i></button>`;
+}; }
+function crAddPart() {
+  if (draft.parts.length === 1 && !draft.parts[0].name) draft.parts[0].name = 'Couplet';
+  const used = new Set(draft.parts.map(p => p.name)), n = CR_NEXT.find(x => !used.has(x)) || 'Partie ' + (draft.parts.length + 1);
+  draft.parts.push(newPart(n)); edNaming.clear(); renderParts();
+  setTimeout(() => { const c = document.querySelectorAll('#parts-ed .part-card'), l = c[c.length - 1]; if (l) l.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 30);
+}
+
+/* ── le panneau « + Accord » : compact (P1 retouché) ── */
+const CR_FAMS = [['top', 'Courants'], ['maj', 'Majeurs'], ['min', 'Mineurs'], ['7', '7'], ['sus', 'sus'], ['add', 'add9']];
+{ const _s = edCpSheet; edCpSheet = function (gy) {
+  if (!crOn()) return _s.apply(this, arguments);
+  let host = $('cp-sheet');
+  if (!host) { host = document.createElement('div'); host.id = 'cp-sheet'; document.body.appendChild(host); }
+  const open = cp.ed && curView === 'ed';
+  host.classList.toggle('on', open); host.classList.toggle('cr', open);
+  if (!open) { host.innerHTML = ''; return; }
+  const mine = cp.tab === 'mine';
+  host.innerHTML = `<div class="cp-back" onclick="cpToggle('ed')"></div><div class="cp-sheet-in cr-cp" role="dialog" aria-modal="true" aria-label="Ajouter un accord"><span class="cp-grab" aria-hidden="true"></span>
+    <div class="cr-cph"><b>${mine ? 'Mon accord' : 'Touche un accord'}</b><button type="button" class="cr-mine${mine ? ' on' : ''}" onclick="cpTab('ed',${mine ? "cp.last||'top'" : "'mine'"})">${mine ? '‹ Les accords' : CR_PEN() + 'Créer mon accord'}</button></div>
+    ${mine ? ceInlineHTML() : `<div class="cr-fams" role="tablist">${CR_FAMS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${cp.tab === k}" class="${cp.tab === k ? 'on' : ''}" onclick="cpTab('ed','${k}')">${l}</button>`).join('')}</div>
+      <div class="cr-g4">${cpList().map(c => `<button type="button" class="cp-cell" onclick="cpPick('ed','${esc(c.n)}')" aria-label="Ajouter ${esc(c.n)}"><b>${esc(c.n)}</b>${chordSVG({frets: c.f, fingers: c.g}, {size: .6})}</button>`).join('')}</div>`}</div>`;
+  const inn = host.querySelector('.cp-sheet-in'); if (gy) inn.scrollTop = gy;
+  crSwipe(inn, () => cpToggle('ed'));
+}; }
+// glisser vers le bas pour fermer (Lucas, 29/11 : « quand on swipe vers le bas, ça ne ferme pas »)
+function crSwipe(el, close) {
+  let y0 = null, dy = 0, t0 = 0, moved = false;
+  el.addEventListener('pointerdown', e => { if (e.button || e.target.closest('input,.ce-grid')) return; if (el.scrollTop > 2) return; y0 = e.clientY; dy = 0; t0 = performance.now(); moved = false; });
+  el.addEventListener('pointermove', e => {
+    if (y0 == null) return; dy = Math.max(0, e.clientY - y0);
+    if (!moved && dy > 10) { moved = true; try { el.setPointerCapture(e.pointerId); } catch (_) {} }
+    if (moved) { el.style.transition = 'none'; el.style.transform = `translateY(${dy}px)`; }
+  });
+  const end = () => {
+    if (y0 == null) return; y0 = null; if (!moved) return;
+    el.style.transition = ''; const fast = dy / Math.max(1, performance.now() - t0) > .6;
+    if (dy > 90 || (fast && dy > 30)) { el.style.transform = 'translateY(100%)'; setTimeout(close, 160); } else el.style.transform = '';
+    el._noClick = true; setTimeout(() => el._noClick = false, 0);
+  };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('click', e => { if (el._noClick) { e.stopPropagation(); e.preventDefault(); } }, true);
+}
+
+/* ── les tutos de la fiche en cours : le bloc de la fiche ── */
+function crTutRender() {
+  let h = $('cr-tut'); const tl = document.querySelector('#v-ed .ed-tl');
+  if (!crOn() || !tl || !draft) { if (h) h.remove(); return; }
+  if (!h) { tl.insertAdjacentHTML('afterend', '<section id="cr-tut" class="fp-sec"></section>'); h = $('cr-tut'); }
+  const ls = draft.links || [];
+  h.innerHTML = `<div class="fp-sh"><div><b>Tutos</b></div>${ls.length ? `<button type="button" class="ft-find" onclick="crTutOpen()">${FT_LOUPE}Chercher</button>` : ''}</div>
+    <div class="fp-tlist">${ls.length ? ls.map(l => `<div class="ft-rowx">${ftRow(ftLinkV(l), `crTutOpen('${l.id}')`, true)}<button type="button" class="ft-x" onclick="crTutRm('${l.id}')" aria-label="Retirer ce tuto"></button></div>`).join('')
+      : fpDash('Un tuto pour l’apprendre ? Il se lit ici, sans quitter l’appli.', 'crTutOpen()', 'Chercher un tuto')}</div>`;
+}
+function crTutOpen(id) { crEditEnter(); if (id) ftOpenLink(id); else ftOpen(); }
+function crTutRm(id) {
+  const ls = draft.links || [], k = ls.findIndex(l => l.id === id); if (k < 0) return;
+  const l = ls.splice(k, 1)[0]; if (l.crTuto) { CR.vid = null; crTutoRender(); }
+  crTutRender(); toast('Tuto retiré', false, () => { draft.links.splice(k, 0, l); crTutRender(); });
+}
+
+/* ── « Créer une fiche avec un tuto » : un écran avant (le morceau, puis la vidéo) ── */
 function newSheetTuto() {
-  newSheet(); CR.tuto = true; CR.vid = null; CR.tab = 'yt';
-  $('ed-title').textContent = 'Avec un tuto';
-  crTutoRender(); crHint();
-  const t = $('f-title'); if (t) { t.placeholder = 'Quel morceau ?'; t.addEventListener('input', crTutoTyped); t.addEventListener('keydown', crTutoEnter); }
+  CR.pre = {step: 1, q: '', a: '', pick: null}; CR.tab = 'yt';
+  let o = $('cr-pre'); if (!o) { document.body.insertAdjacentHTML('beforeend', '<div id="cr-pre" role="dialog" aria-label="Créer une fiche avec un tuto"></div>'); o = $('cr-pre'); }
+  crPreRender(); requestAnimationFrame(() => o.classList.add('on'));
+  setTimeout(() => { const t = $('cr-pre-q'); if (t) t.focus(); }, 280);
 }
-function crTutoOff() { if (!CR.tuto) return; CR.tuto = false; CR.vid = null; crTutoRender(); const t = $('f-title'); if (t) { t.placeholder = 'Titre du morceau'; t.removeEventListener('input', crTutoTyped); t.removeEventListener('keydown', crTutoEnter); } }
-let crT = null;
-function crTutoTyped() { clearTimeout(crT); crT = setTimeout(crTutoSearch, 900); }
-function crTutoEnter(e) { if (e.key === 'Enter') { clearTimeout(crT); crTutoSearch(); } }
-async function crTutoSearch() {
-  const q = ($('f-title').value || '').trim(); if (!CR.tuto || CR.vid || !q) { crTutoRender(); return; }
-  const a = ($('f-artist').value || '').trim();
-  FT.q = q + (a ? ' ' + a : '') + ' guitare tuto'; FT.res = {}; FT.tab = CR.tab;
-  if (CR.tab === 'tt' || CR.tab === 'ig') { crTutoRender(); return; }
-  CR.load = true; crTutoRender();
-  try { await ftSearch(); } catch (e) {}
-  CR.load = false; crTutoRender();
-}
-function crTab(k) { CR.tab = k; crTutoSearch(); }
-function crTutoRender() {
-  let r = $('cr-tu'), v = $('cr-tuv');
-  const ta = document.querySelector('#v-ed .ed-ta'); if (!ta) return;
-  if (!r) { ta.insertAdjacentHTML('afterend', '<div id="cr-tu"></div>'); r = $('cr-tu'); }
-  if (!v) { ta.insertAdjacentHTML('beforebegin', '<div id="cr-tuv"></div><i id="cr-tus"></i>'); v = $('cr-tuv'); }
-  document.body.classList.toggle('cr-tuto', CR.tuto);
-  if (!CR.tuto) { r.innerHTML = ''; v.innerHTML = ''; v.className = ''; return; }
-  // la vidéo choisie : en haut, bord à bord
-  if (CR.vid) {
-    const x = CR.vid;
-    if (!v.dataset.id || v.dataset.id !== x.id) {
-      v.dataset.id = x.id;
-      v.innerHTML = `<div class="cr-v${x.v ? ' vt' : ''}">${x.yt && !x.demo ? `<iframe src="https://www.youtube-nocookie.com/embed/${x.yt}?playsinline=1&rel=0&modestbranding=1" title="${esc(x.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>` : `<div class="ft-vid drawn ft-c${x.c || 0}" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span><span class="bar"><i></i></span></div>`}</div>
-        <div class="cr-vm"><span><b>${esc(x.t)}</b><small>${esc(x.by || '')} · ${FT_SRC[x.k] || ''}</small></span><button type="button" class="cr-chg" onclick="crTutoChange()">Changer</button></div>`;
-    }
-    r.innerHTML = '';
+function crPreClose() { const o = $('cr-pre'); if (!o) return; o.classList.remove('on'); setTimeout(() => o.remove(), 260); CR.pre = null; }
+function crPreRender() {
+  const o = $('cr-pre'), P = CR.pre; if (!o || !P) return;
+  const top = `<div class="cr-pt"><button type="button" class="ed-x" onclick="${P.step === 2 ? 'CR.pre.step=1;crPreRender()' : 'crPreClose()'}" aria-label="${P.step === 2 ? 'Retour' : 'Fermer'}"><svg viewBox="0 0 24 24">${P.step === 2 ? '<path d="M15 6l-6 6 6 6"/>' : '<path d="M6 6l12 12M18 6L6 18"/>'}</svg></button><span>Avec un tuto</span><i></i></div>`;
+  if (P.step === 1) {
+    o.innerHTML = `${top}<div class="cr-pb"><div class="cr-said">${mediSVG('curieuse', {size: 46})}<p>Quel morceau tu veux apprendre ? Je te trouve les tutos.</p></div>
+      <input id="cr-pre-q" class="cr-big" placeholder="Quel morceau ?" value="${esc(P.q)}" autocomplete="off" enterkeyhint="next" oninput="CR.pre.q=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();$('cr-pre-a').focus()}">
+      <input id="cr-pre-a" class="cr-big a" placeholder="Artiste (facultatif)" value="${esc(P.a)}" autocomplete="off" enterkeyhint="search" oninput="CR.pre.a=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();crPreGo()}">
+      <button type="button" class="cr-cta" onclick="crPreGo()">Chercher les tutos</button>
+      <button type="button" class="cr-skip" onclick="crPreDone(null)">Continuer sans tuto</button></div>`;
     return;
   }
-  v.innerHTML = ''; delete v.dataset.id;
-  const q = ($('f-title') && $('f-title').value || '').trim();
-  const tabs = `<div class="ft-tabs" role="tablist">${Object.keys(FT_SRC).map(k => `<button type="button" role="tab" aria-selected="${CR.tab === k}" class="${CR.tab === k ? 'on' : ''}" onclick="crTab('${k}')">${FT_SRC[k]}</button>`).join('')}</div>`;
-  if (!q) { r.innerHTML = ''; return; }
-  let list = '', k = CR.tab, res = FT.res[k];
+  const k = CR.tab, res = FT.res[k], q = P.q.trim();
+  const tabs = `<div class="ft-tabs" role="tablist">${Object.keys(FT_SRC).map(t => `<button type="button" role="tab" aria-selected="${k === t}" class="${k === t ? 'on' : ''}" onclick="CR.tab='${t}';crPreSearch()">${FT_SRC[t]}</button>`).join('')}</div>`;
   const paste = `<p class="ft-or">Tu as déjà le lien d’une vidéo ?</p><div class="ft-key"><input id="cr-lnk" type="url" inputmode="url" placeholder="Colle un lien YouTube" autocomplete="off" onkeydown="if(event.key==='Enter')crLink()"><button type="button" onclick="crLink()">Voir</button></div>`;
-  if (k === 'tt' || k === 'ig') { CR.list = ftDemo(k).map(x => Object.assign(x, {t: x.t.replace(/^[^:]+ :/, q + ' :')})); list = `<div class="ft-grid">${CR.list.map((x, j) => `<button type="button" class="ft-gi" onclick="crPick(${j})">${ftTh(x)}<span>${esc(x.t)}</span></button>`).join('')}</div><p class="ft-demo">Simulé : dans l’appli des stores, ce sera la vraie page de ${FT_SRC[k]}.</p>`; }
-  else if (CR.load) list = '<p class="ft-demo">Je cherche…</p>';
-  else if (!res) list = '';
+  let list;
+  if (k === 'tt' || k === 'ig') { CR.list = ftDemo(k).map(x => Object.assign(x, {t: x.t.replace(/^[^:]+ :/, q + ' :')})); list = `<div class="ft-grid">${CR.list.map((x, j) => `<button type="button" class="ft-gi${P.pick && P.pick.id === x.id ? ' on' : ''}" onclick="crPick(${j})">${ftTh(x)}<span>${esc(x.t)}</span></button>`).join('')}</div><p class="ft-demo">Simulé : dans l’appli des stores, ce sera la vraie page de ${FT_SRC[k]}.</p>`; }
+  else if (CR.load || !res) list = '<p class="ft-demo">Je cherche…</p>';
   else if (res.nokey) list = `<p class="ft-demo">Pour chercher sur YouTube ici, il me faut ta clé YouTube (gratuite).</p><div class="ft-key"><input id="cr-key" placeholder="Ta clé YouTube (AIza…)" autocomplete="off" spellcheck="false"><button type="button" onclick="crKey()">OK</button></div>` + paste;
   else if (!res.list || !res.list.length) list = `<p class="ft-demo">${res.err ? 'YouTube ne répond pas.' : 'Rien trouvé.'}</p>` + paste;
-  else { CR.list = res.list; list = (k === 'sh' ? `<div class="ft-grid">${res.list.map((x, j) => `<button type="button" class="ft-gi" onclick="crPick(${j})">${ftTh(x)}<span>${esc(x.t)}</span></button>`).join('')}</div>` : res.list.map((x, j) => ftRow(x, `crPick(${j})`)).join('')) + paste; }
-  r.innerHTML = `<div class="cr-res">${tabs}${list}</div>`;
+  else { CR.list = res.list; list = (k === 'sh' ? `<div class="ft-grid">${res.list.map((x, j) => `<button type="button" class="ft-gi${P.pick && P.pick.id === x.id ? ' on' : ''}" onclick="crPick(${j})">${ftTh(x)}<span>${esc(x.t)}</span></button>`).join('')}</div>` : res.list.map((x, j) => ftRow(x, `crPick(${j})`).replace('class="ft-it"', `class="ft-it${P.pick && P.pick.id === x.id ? ' on' : ''}"`)).join('')) + paste; }
+  o.innerHTML = `${top}<div class="cr-pb"><div class="cr-sq"><b>${esc(q)}</b>${P.a ? `<small>${esc(P.a)}</small>` : ''}</div>${tabs}${list}</div>
+    <div class="cr-pf"><button type="button" class="cr-cta"${P.pick ? '' : ' disabled'} onclick="crPreDone(CR.pre.pick)">${P.pick ? 'Continuer avec ce tuto' : 'Choisis un tuto'}</button></div>`;
 }
-function crKey() { const v = ($('cr-key').value || '').trim(); if (!v) return; LS.set('gms_ytkey', v); crTutoSearch(); }
+function crPreGo() { const P = CR.pre; if (!P.q.trim()) { const t = $('cr-pre-q'); if (t) t.focus(); return; } P.step = 2; P.pick = null; FT.res = {}; crPreSearch(); }
+async function crPreSearch() {
+  const P = CR.pre; if (!P) return;
+  FT.q = P.q.trim() + (P.a.trim() ? ' ' + P.a.trim() : '') + ' guitare tuto'; FT.tab = CR.tab;
+  if (CR.tab === 'tt' || CR.tab === 'ig' || FT.res[CR.tab]) { crPreRender(); return; }
+  CR.load = true; crPreRender();
+  try { await ftSearch(); } catch (e) {}
+  CR.load = false; crPreRender();
+}
+function crKey() { const v = ($('cr-key').value || '').trim(); if (!v) return; LS.set('gms_ytkey', v); FT.res = {}; crPreSearch(); }
 function crLink() {
   const u = ($('cr-lnk').value || '').trim(), id = ytId(u);
   if (!id) { toast('Ce n’est pas un lien YouTube', true); return; }
   const sh = /shorts\//.test(u);
-  crSet({id, k: sh ? 'sh' : 'yt', yt: id, v: sh, c: 0, t: 'Vidéo YouTube', by: 'YouTube', url: sh ? 'https://www.youtube.com/shorts/' + id : 'https://www.youtube.com/watch?v=' + id});
+  CR.pre.pick = {id, k: sh ? 'sh' : 'yt', yt: id, v: sh, c: 0, t: 'Vidéo YouTube', by: 'YouTube', url: sh ? 'https://www.youtube.com/shorts/' + id : 'https://www.youtube.com/watch?v=' + id};
+  crPreDone(CR.pre.pick);
 }
-function crPick(j) { const x = CR.list && CR.list[j]; if (x) crSet(x); }
-// la vidéo choisie devient le tuto de la fiche (rangé en bas de la fiche, dans Tutos)
+function crPick(j) { const x = CR.list && CR.list[j]; if (!x || !CR.pre) return; CR.pre.pick = CR.pre.pick && CR.pre.pick.id === x.id ? null : x; crPreRender(); }
+// on ouvre l'éditeur : le titre est déjà écrit, la vidéo choisie en haut
+function crPreDone(x) {
+  const P = CR.pre; if (!P) return;
+  const q = P.q.trim(), a = P.a.trim();
+  crPreClose();
+  newSheet();
+  if (q) { $('f-title').value = q; draft.title = q; }
+  if (a) { $('f-artist').value = a; draft.artist = a; }
+  try { $('f-title').dispatchEvent(new Event('input', {bubbles: true})); edSyncSave(); } catch (e) {}
+  if (x) { CR.tuto = true; $('ed-title').textContent = 'Avec un tuto'; crSet(x); }
+}
+function crTutoOff() { if (!CR.tuto) return; CR.tuto = false; CR.vid = null; crTutoRender(); }
+function crTutoRender() {
+  let v = $('cr-tuv'); const ta = document.querySelector('#v-ed .ed-ta'); if (!ta) return;
+  if (!v) { ta.insertAdjacentHTML('beforebegin', '<div id="cr-tuv"></div><i id="cr-tus"></i>'); v = $('cr-tuv'); }
+  document.body.classList.toggle('cr-tuto', CR.tuto);
+  if (!CR.tuto || !CR.vid) { v.innerHTML = ''; v.className = ''; v.style.height = ''; delete v.dataset.id; return; }
+  const x = CR.vid; if (v.dataset.id === x.id) return;
+  v.dataset.id = x.id;
+  v.innerHTML = `<div class="cr-v${x.v ? ' vt' : ''}">${x.yt && !x.demo ? `<iframe src="https://www.youtube-nocookie.com/embed/${x.yt}?playsinline=1&rel=0&modestbranding=1" title="${esc(x.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>` : `<div class="ft-vid drawn ft-c${x.c || 0}" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span><span class="bar"><i></i></span></div>`}</div>
+    <div class="cr-vm"><span><b>${esc(x.t)}</b><small>${esc(x.by || '')} · ${FT_SRC[x.k] || ''}</small></span></div>`;
+}
+// la vidéo choisie devient le tuto de la fiche (rangé en bas, dans Tutos)
 function crSet(x) {
   CR.vid = x; draft.links = (draft.links || []).filter(l => !l.crTuto);
   const l = {id: uid(), url: x.url, title: x.t, kind: 'tuto', src: x.k, by: x.by, d: x.d, c: x.c, crTuto: true};
   if (x.th) l.th = x.th; if (x.demo) { l.demo = true; l.demoId = x.id; }
   draft.links.unshift(l); draft.blocks = draft.blocks || {}; draft.blocks.coffre = true;
-  crTutoRender(); crHint(); try { edLinksRender(); } catch (e) {}
-  scrollTo({top: 0, behavior: 'smooth'});
+  crTutoRender(); crHint(); crTutRender();
 }
-function crTutoChange() { CR.vid = null; draft.links = (draft.links || []).filter(l => !l.crTuto); crTutoRender(); crHint(); try { edLinksRender(); } catch (e) {} }
-// en descendant, la vidéo se réduit en petite barre en haut (elle continue de jouer) ; un toucher la rouvre
+// en descendant, la vidéo se réduit en petite barre sous la barre du haut (elle continue de jouer) ; un toucher remonte
 addEventListener('scroll', () => {
   const v = $('cr-tuv'), s = $('cr-tus'); if (!v || !CR.vid || !s) return;
   const mini = s.getBoundingClientRect().top < -40;
   if (mini === v.classList.contains('mini')) return;
-  if (mini) { v.style.height = v.offsetHeight + 'px'; const tp = document.querySelector('#v-ed .ed-top'); v.style.setProperty('--mt', (tp ? Math.max(0, tp.getBoundingClientRect().bottom) : 0) + 'px'); } else v.style.height = '';   // la place reste : rien ne saute dans la page ; la barre se pose sous la barre du haut
+  if (mini) { v.style.height = v.offsetHeight + 'px'; const tp = document.querySelector('#v-ed .ed-top'); v.style.setProperty('--mt', (tp ? Math.max(0, tp.getBoundingClientRect().bottom) : 0) + 'px'); } else v.style.height = '';
   v.classList.toggle('mini', mini);
 }, {passive: true, capture: true});
-document.addEventListener('click', e => { const v = e.target.closest && e.target.closest('#cr-tuv.mini'); if (v && !e.target.closest('.cr-chg')) scrollTo({top: 0, behavior: 'smooth'}); });
+document.addEventListener('click', e => { const v = e.target.closest && e.target.closest('#cr-tuv.mini'); if (v) scrollTo({top: 0, behavior: 'smooth'}); });
