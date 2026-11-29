@@ -4409,7 +4409,11 @@ body.playing #toast.toast.mt,body.ft-on #toast.toast.mt{bottom:calc(22px + env(s
 /* C — boutons */
 .sv-carnet,.fp-recb,.ft-find{height:44px!important;padding:0 16px 0 11px!important;gap:7px;font:700 14.5px var(--sans)!important;border-radius:22px!important}   /* 11 */
 /* 12 (revu, Lucas 29/11) : « Enregistre ton rythme » prend le bouton Enregistrer (Médi qui filme), distinct du ▶ */
-.fp-rh0 .ft-rec{width:46px;height:46px;flex:none;margin:0 4px 0 2px}
+.fp-rh0 .ft-mic{width:46px;height:46px;flex:none;margin:0 4px 0 2px}
+.ft-mic .mg{fill:var(--cream);stroke:#121014;stroke-width:8}.ft-mic .mc .e{fill:var(--cream3)}.ft-mic .ml{fill:none;stroke:#121014;stroke-width:7;stroke-linecap:round}
+.ft-mic .mc{transform-box:view-box;transform-origin:150px 190px}
+.ft-mic.gw .mc{animation:gwMic 1.1s cubic-bezier(.3,1.3,.5,1)!important}
+@keyframes gwMic{0%,100%{transform:none}35%{transform:rotate(-12deg) translate(-4px,-6px)}70%{transform:rotate(3deg)}}
 .fp-rh0 small,.fp-three small{font-size:12px!important;color:#b8b3bf!important}                 /* 13 */
 .fp-three b{font-size:15px!important}
 .fp-empty.go{width:100%;border:0;text-align:left;cursor:pointer;color:inherit;font:inherit}      /* 14 */
@@ -5904,7 +5908,7 @@ function rhStart(rh, bpm, chord, capo, onStep, opt) {
   recStopPlay();
   const g = grFromRhythm(rh, opt.chords && opt.chords.length ? opt.chords : null), per = g.per, spb = g.spb;
   const P = rhP = {key: opt.key || '', rh, grid: g, chords: g.chords.length ? g.chords : null, bpm: bpm || 90, chord: chord || findChord('Em'), capo: capo || 0,
-    k: opt.k0 || 0, onStep, onCell: opt.onCell, mute: !!opt.mute, band: opt.band ? (opt.band.boum ? opt.band : grBandAuto(grNew(rh.mes, rh.res, 1))) : null};   // opt.band : true (bande auto) ou une grille déjà jouée (grBandOwn)
+    k: opt.k0 || 0, k00: opt.k0 || 0, onStep, onCell: opt.onCell, mute: !!opt.mute, band: opt.band ? (opt.band.boum ? opt.band : grBandAuto(grNew(rh.mes, rh.res, 1))) : null};   // opt.band : true (bande auto) ou une grille déjà jouée (grBandOwn)
   P.T = mtPlay({owner: 'rh', key: P.key, start: .08, k: opt.k0 || 0,   // opt.k0 : repartir d'une case précise (la pause de la fiche)
     dur: () => rhCellDur(rh, P.bpm),
     off: (k, d) => rh.swing && spb === 2 && k % 2 === 1 ? rh.swing * d : 0,
@@ -11081,7 +11085,7 @@ function svSync() {
   document.querySelectorAll('#sv-parts .pv-pl').forEach(b => {   // ▶ de chaque carte
     const pn = (rhPlaying('v' + b.dataset.i) || (rp && +b.dataset.i === svPart)) && !recing; if (!pn && b._opt && Date.now() - b._opt < 1500) return; if (b.dataset.on === String(pn) && b.classList.contains('on') === pn) return;
     b.dataset.on = String(pn); b.classList.toggle('on', pn);
-    if (b.classList.contains('fs-pl')) { b.style.setProperty('--beat', (60 / ((cur && cur.bpm) || 90)).toFixed(3) + 's'); if (!b.querySelector('.fs-pm2')) b.innerHTML = FB_PLAYO; if (pn && typeof fsDanceLoop === 'function') { try { b._t0 = audio().currentTime + (rhP ? .08 : 0); } catch (e) {} fsDanceLoop(b); } }   // Médi se relève / se recouche (CSS)
+    if (b.classList.contains('fs-pl')) { b.style.setProperty('--beat', (60 / ((cur && cur.bpm) || 90)).toFixed(3) + 's'); if (!b.querySelector('.fs-pm2')) b.innerHTML = FB_PLAYO; if (pn && typeof fsDanceLoop === 'function') { try { b._t0 = audio().currentTime + (rhP ? .08 - (rhP.k00 || 0) * rhCellDur(rhP.rh, rhP.bpm) : 0); } catch (e) {} fsDanceLoop(b); } }   // Médi se relève / se recouche (CSS)
     else b.innerHTML = pn ? RH_PAUSE_SVG : RH_PLAY_SVG;
   });
   $('sv-rec').innerHTML = REC_DOT_SVG;
@@ -11238,7 +11242,9 @@ function playPartRhythm(i, band) {
   const p = cur.parts[i]; if (!p || !pHas(p)) return;
   if (rhPlaying('v' + i) && (!band || rhP.band)) { rhStop(); return; }
   const arp = pWay(p) === 'arp', chs = p.chords.length ? p.chords : [newChord('Em')];
-  rhStart(pRh(p), cur.bpm || 90, chs[0], cur.capo, (step, k) => rhRenderPlayer(i, step, k), Object.assign({key: 'v' + i, chords: chs, band: !!band}, arp ? {cellFn: arpCellFn(p.arp, cur.capo)} : {}));
+  // bêta : la lecture part du 1er coup joué, pas d'un silence (Lucas, 29/11 : « une petite latence » ; ex. reggae : le 1er coup est sur le « et »)
+  const r0 = rhNorm(pRh(p)), k0 = typeof fbOn === 'function' && fbOn() && r0 && !arp ? Math.max(0, r0.cells.findIndex(Boolean)) : 0;
+  rhStart(pRh(p), cur.bpm || 90, chs[0], cur.capo, (step, k) => rhRenderPlayer(i, step, k), Object.assign({key: 'v' + i, chords: chs, band: !!band}, k0 ? {k0} : {}, arp ? {cellFn: arpCellFn(p.arp, cur.capo)} : {}));
   svSync();
 }
 // la bande en petit : Médi, Boum et Basile (bouton « Bande » du mode jeu ; tri de Lucas du 26/11 : la bande sort de la fiche)
@@ -14873,7 +14879,8 @@ async function fbMount(i) {
   const st = el.closest('.fb-stage'); if (st && !st._sc) { st._sc = 1; fbScrub(i, st); }
   if (FB.want === i) { FB.want = null; fbPlay(i); }   // touché avant que la prise soit prête : on lance dès qu'elle l'est
 }
-function fbAfter(s) { FB.D = {}; FB.tls = {}; FB.i = -1; FB.pos = {}; FB.want = null; fsLiveSync(); $('v-sheet').classList.toggle('fb-on', FB.live); if (!FB.live) { fbTkFill(s); return; } (s.parts || []).forEach((p, i) => { if (pWay(p) !== 'none' || p.rec) fbMount(i); }); }
+function fbWarm(s) { (s.parts || []).forEach(p => [p.rec, ...(p.recAlt || [])].filter(Boolean).forEach(t => { try { recBuffer(t.mediaId).catch(() => {}); } catch (e) {} })); }
+function fbAfter(s) { fbWarm(s); FB.D = {}; FB.tls = {}; FB.i = -1; FB.pos = {}; FB.want = null; fsLiveSync(); $('v-sheet').classList.toggle('fb-on', FB.live); if (!FB.live) { fbTkFill(s); return; } (s.parts || []).forEach((p, i) => { if (pWay(p) !== 'none' || p.rec) fbMount(i); }); }
 
 // la vraie pause (Lucas, 27/11) : on garde l'endroit, le ▶ repart exactement de là ; on peut aussi glisser le rythme au doigt
 function fbHold(i, pos) {
@@ -15732,7 +15739,7 @@ function fpTakeName(p, t) {
 }
 function fpTakesRow(p, i) {
   const ts = fpTakes(p);
-  if (!ts.length) return `<div class="fp-tk" onclick="event.stopPropagation()"><button type="button" class="fp-rh0" onclick="fpRec('rh',this.querySelector('.ft-rec'),${i})">${FT_REC}<span><b>Enregistre ton rythme</b><small>c’est lui qui jouera sur la fiche</small></span></button></div>`;
+  if (!ts.length) return `<div class="fp-tk" onclick="event.stopPropagation()"><button type="button" class="fp-rh0" onclick="fpRec('rh',this.querySelector('.ft-mic'),${i})">${FT_MIC}<span><b>Enregistre ton rythme</b><small>c’est lui qui jouera sur la fiche</small></span></button></div>`;
   const chips = ts.map(t => `<button type="button" class="fp-chip${t === p.rec ? ' on' : ''}" onclick="fpTakePop(${i},'${t.mediaId}',this,event)" title="${t === p.rec ? 'Elle joue sur la fiche' : ''}">${t === p.rec ? FP_SIT : FP_HOLLOW}<span>${esc(fpTakeName(p, t))}</span><small>${fpDur((t.end || t.dur || 0) - (t.start || 0))}</small></button>`).join('');
   return `<div class="fp-tk" onclick="event.stopPropagation()"><span class="fp-lbl">Prises du rythme</span><div class="fp-tkc">${chips}<button type="button" class="fp-add${ts.length ? '' : ' wide'}" onclick="fpRec('rh',this,${i})" aria-label="Enregistrer un rythme à la volée">${fpI('plus')}${ts.length ? '' : '<span>Enregistrer mon rythme</span>'}</button></div></div>`;
 }
@@ -16507,6 +16514,8 @@ const FT_LOUPE = `<svg class="ft-ico ft-loupe" viewBox="0 0 210 210" aria-hidden
 // « Enregistrer » (choix R3, 29/11) : Médi tient un petit téléphone qui filme, il le lève de temps en temps
 const FT_REC = `<svg class="ft-ico ft-rec" viewBox="0 0 210 210" aria-hidden="true"><g transform="translate(-6 4) scale(.8)"><g transform="rotate(-14 100 111)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="62" y="64" width="19" height="40" rx="9.5"/><rect class="e" x="116" y="64" width="19" height="40" rx="9.5"/></g></g><g class="tl"><rect class="e" x="118" y="92" width="62" height="104" rx="14"/><rect class="sc" x="126" y="104" width="46" height="72" rx="6"/><circle class="lt" cx="149" cy="140" r="12"/></g></svg>`;
 const ftToast = (msg, joy, undo) => toast(msg, false, undo);   // la notif de Médi est celle de toute l'appli (toast)
+// « Enregistre ton rythme » (Lucas, 29/11 : pas la même icône qu'Enregistrer, redondant) : Médi tient un micro (R1 de la maquette), le rythme c'est du son
+const FT_MIC = `<svg class="ft-ico ft-mic" viewBox="0 0 210 210" aria-hidden="true"><g transform="translate(-6 4) scale(.8)"><g transform="rotate(-14 100 111)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="62" y="64" width="19" height="40" rx="9.5"/><rect class="e" x="116" y="64" width="19" height="40" rx="9.5"/></g></g><g class="mc"><rect class="e" x="146" y="118" width="16" height="70" rx="8"/><rect class="mg" x="128" y="62" width="52" height="68" rx="26"/><path class="ml" d="M140 84h28M140 100h28M140 116h28"/></g></svg>`;
 /* ── dans la fiche ── */
 function ftList() {
   const h = $('fp-tlist'), s = cur; if (!h || !s) return;
@@ -16654,7 +16663,7 @@ async function ftAdd() {
 /* ═══════ UN SEUL GESTE D'APPEL À LA FOIS (bilan des experts, 29/11, points 18 à 21) : bêta ═══════
    Au repos plus rien ne tourne en boucle sur la fiche : toutes les 4 s, un seul bouton visible fait son petit geste
    (classe .gw pendant ~1,3 s), à tour de rôle. Rien hors de l'écran, rien quand une bulle est ouverte. */
-const GW_SEL = ['.sv-carnet .ft-keep', '#v-sheet .fs-pl:not(.on) .fs-pm2', '.fs-live:not(.on) .fs-live-k', '.fb-stage:not(.playing) .fb-hint .fs-pm', '.fp-rh0 .ft-rec', '.fp-recb .ft-rec', '.ft-find .ft-loupe'];
+const GW_SEL = ['.sv-carnet .ft-keep', '#v-sheet .fs-pl:not(.on) .fs-pm2', '.fs-live:not(.on) .fs-live-k', '.fb-stage:not(.playing) .fb-hint .fs-pm', '.fp-rh0 .ft-mic', '.fp-recb .ft-rec', '.ft-find .ft-loupe'];
 const GW = {i: 0};
 setInterval(() => {
   if (document.hidden || typeof fbOn !== 'function' || !fbOn() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;

@@ -34,6 +34,8 @@ const FT_LOUPE = `<svg class="ft-ico ft-loupe" viewBox="0 0 210 210" aria-hidden
 // « Enregistrer » (choix R3, 29/11) : Médi tient un petit téléphone qui filme, il le lève de temps en temps
 const FT_REC = `<svg class="ft-ico ft-rec" viewBox="0 0 210 210" aria-hidden="true"><g transform="translate(-6 4) scale(.8)"><g transform="rotate(-14 100 111)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="62" y="64" width="19" height="40" rx="9.5"/><rect class="e" x="116" y="64" width="19" height="40" rx="9.5"/></g></g><g class="tl"><rect class="e" x="118" y="92" width="62" height="104" rx="14"/><rect class="sc" x="126" y="104" width="46" height="72" rx="6"/><circle class="lt" cx="149" cy="140" r="12"/></g></svg>`;
 const ftToast = (msg, joy, undo) => toast(msg, false, undo);   // la notif de Médi est celle de toute l'appli (toast)
+// « Enregistre ton rythme » (Lucas, 29/11 : pas la même icône qu'Enregistrer, redondant) : Médi tient un micro (R1 de la maquette), le rythme c'est du son
+const FT_MIC = `<svg class="ft-ico ft-mic" viewBox="0 0 210 210" aria-hidden="true"><g transform="translate(-6 4) scale(.8)"><g transform="rotate(-14 100 111)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="62" y="64" width="19" height="40" rx="9.5"/><rect class="e" x="116" y="64" width="19" height="40" rx="9.5"/></g></g><g class="mc"><rect class="e" x="146" y="118" width="16" height="70" rx="8"/><rect class="mg" x="128" y="62" width="52" height="68" rx="26"/><path class="ml" d="M140 84h28M140 100h28M140 116h28"/></g></svg>`;
 /* ── dans la fiche ── */
 function ftList() {
   const h = $('fp-tlist'), s = cur; if (!h || !s) return;
