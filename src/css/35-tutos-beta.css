@@ -131,3 +131,5 @@ body.ft-on{overflow:hidden}
 .ft-how{font-size:12.5px;color:var(--gold);text-decoration:none;font-weight:700;align-self:flex-start}
 .ft-or{margin:10px 0 0;font-size:12.5px;color:var(--cream3)}
 .sv-carnet .ft-keep .ar{animation:ftKeepAr 3.2s ease-in-out infinite}@keyframes ftKeepAr{0%,62%,100%{transform:none}72%{transform:translateY(12px)}80%{transform:translateY(-3px)}88%{transform:none}}
+/* la notif tout en bas de l'écran sur une fiche et dans la bulle des tutos (Lucas, 29/11 : elle arrivait au milieu) */
+body.playing #toast.toast.mt,body.ft-on #toast.toast.mt{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
