@@ -1,7 +1,7 @@
 /* ═══════ UN SEUL GESTE D'APPEL À LA FOIS (bilan des experts, 29/11, points 18 à 21) : bêta ═══════
    Au repos plus rien ne tourne en boucle sur la fiche : toutes les 4 s, un seul bouton visible fait son petit geste
    (classe .gw pendant ~1,3 s), à tour de rôle. Rien hors de l'écran, rien quand une bulle est ouverte. */
-const GW_SEL = ['.sv-carnet .ft-keep', '#v-sheet .fs-pl:not(.on) .fs-pm2', '.fs-live:not(.on) .fs-live-k', '.fb-stage:not(.playing) .fb-hint .fs-pm', '.fp-rh0 .fp-recm', '.fp-recb .ft-rec', '.ft-find .ft-loupe'];
+const GW_SEL = ['.sv-carnet .ft-keep', '#v-sheet .fs-pl:not(.on) .fs-pm2', '.fs-live:not(.on) .fs-live-k', '.fb-stage:not(.playing) .fb-hint .fs-pm', '.fp-rh0 .ft-rec', '.fp-recb .ft-rec', '.ft-find .ft-loupe'];
 const GW = {i: 0};
 setInterval(() => {
   if (document.hidden || typeof fbOn !== 'function' || !fbOn() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;

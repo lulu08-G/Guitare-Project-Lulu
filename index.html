@@ -4408,7 +4408,8 @@ body.playing #toast.toast.mt,body.ft-on #toast.toast.mt{bottom:calc(22px + env(s
 
 /* C — boutons */
 .sv-carnet,.fp-recb,.ft-find{height:44px!important;padding:0 16px 0 11px!important;gap:7px;font:700 14.5px var(--sans)!important;border-radius:22px!important}   /* 11 */
-.fp-recm .mb{fill:#ff8a2a}.fp-recm .rd{fill:#e8370f}                                            /* 12 : enregistrer = médiator vif + rond rouge ; jouer = médiator brun + ▶ */
+/* 12 (revu, Lucas 29/11) : « Enregistre ton rythme » prend le bouton Enregistrer (Médi qui filme), distinct du ▶ */
+.fp-rh0 .ft-rec{width:46px;height:46px;flex:none;margin:0 4px 0 2px}
 .fp-rh0 small,.fp-three small{font-size:12px!important;color:#b8b3bf!important}                 /* 13 */
 .fp-three b{font-size:15px!important}
 .fp-empty.go{width:100%;border:0;text-align:left;cursor:pointer;color:inherit;font:inherit}      /* 14 */
@@ -11220,10 +11221,12 @@ function rhRenderPlayer(i, step, k) {
   const r = p && pHas(p) ? rhNorm(pRh(p)) : null, n = p ? p.chords.length : 0;
   const ci = (step != null && k != null && r && n) ? Math.floor(k / rhPerBar(r.mes, r.res)) % n : -1;
   if (el && p) el.innerHTML = svWayHTML(p, step == null ? {chord: p.chords[0]} : {cursor: step, chord: p.chords[ci]});   // arpège : la basse suit l'accord en cours
-  document.querySelectorAll(`#pvb-${i} .chord-cell`).forEach((c, j) => c.classList.toggle('now', j === ci));
+  // fiche bêta statique : les accords ne s'allument pas (Lucas, 29/11 : « c'est fait pour être une fiche statique », seul « En rythme » les colore)
+  const hl = !(typeof fbOn === 'function' && fbOn() && !(typeof FB !== 'undefined' && FB.live));
+  document.querySelectorAll(`#pvb-${i} .chord-cell`).forEach((c, j) => c.classList.toggle('now', hl && j === ci));
   if (step != null) {   // anim calée sur l'horloge audio : ce rendu est déclenché par la file de temps du moteur
     mPulse(el && el.querySelector('.rgc.lit'));
-    if (ci !== rhLastCi[i] && rhLastCi[i] != null) { const nc = document.querySelector(`#pvb-${i} .chord-cell.now`); mAnim(nc, [{transform: 'translateX(18px) scale(.96)', opacity: .4}, {transform: 'none', opacity: 1}], {duration: 220, easing: 'cubic-bezier(.22,.8,.3,1)'}); }
+    if (hl && ci !== rhLastCi[i] && rhLastCi[i] != null) { const nc = document.querySelector(`#pvb-${i} .chord-cell.now`); mAnim(nc, [{transform: 'translateX(18px) scale(.96)', opacity: .4}, {transform: 'none', opacity: 1}], {duration: 220, easing: 'cubic-bezier(.22,.8,.3,1)'}); }
     rhLastCi[i] = ci;
   } else rhLastCi[i] = null;
   if (typeof mjOnStep === 'function') mjOnStep(i, step, k, ci);
@@ -15729,7 +15732,7 @@ function fpTakeName(p, t) {
 }
 function fpTakesRow(p, i) {
   const ts = fpTakes(p);
-  if (!ts.length) return `<div class="fp-tk" onclick="event.stopPropagation()"><button type="button" class="fp-rh0" onclick="fpRec('rh',this.querySelector('.fp-recm'),${i})">${FP_RECM}<span><b>Enregistre ton rythme</b><small>c’est lui qui jouera sur la fiche</small></span></button></div>`;
+  if (!ts.length) return `<div class="fp-tk" onclick="event.stopPropagation()"><button type="button" class="fp-rh0" onclick="fpRec('rh',this.querySelector('.ft-rec'),${i})">${FT_REC}<span><b>Enregistre ton rythme</b><small>c’est lui qui jouera sur la fiche</small></span></button></div>`;
   const chips = ts.map(t => `<button type="button" class="fp-chip${t === p.rec ? ' on' : ''}" onclick="fpTakePop(${i},'${t.mediaId}',this,event)" title="${t === p.rec ? 'Elle joue sur la fiche' : ''}">${t === p.rec ? FP_SIT : FP_HOLLOW}<span>${esc(fpTakeName(p, t))}</span><small>${fpDur((t.end || t.dur || 0) - (t.start || 0))}</small></button>`).join('');
   return `<div class="fp-tk" onclick="event.stopPropagation()"><span class="fp-lbl">Prises du rythme</span><div class="fp-tkc">${chips}<button type="button" class="fp-add${ts.length ? '' : ' wide'}" onclick="fpRec('rh',this,${i})" aria-label="Enregistrer un rythme à la volée">${fpI('plus')}${ts.length ? '' : '<span>Enregistrer mon rythme</span>'}</button></div></div>`;
 }
@@ -15745,7 +15748,7 @@ function fpPerso() {
   let out = s.memo ? `<div class="pv-note fp-memo">${esc(s.memo)}</div>` : '';
   out += `<section class="fp-sec"><div class="fp-sh"><div><b>Mes prises</b><small>${cnt || 'pour toi, et pour ton profil'}</small></div><button type="button" class="fp-recb" id="fp-recb" onclick="fpRec(null,this)">${FT_REC}Enregistrer</button></div>`;
   if (nv && na) out += `<div class="fp-filt">${[['all', 'Tout'], ['video', 'Vidéos'], ['audio', 'Audios']].map(([k, l]) => `<button type="button" class="${FP.f === k ? 'on' : ''}" aria-pressed="${FP.f === k}" onclick="fpFilt('${k}')">${k === 'all' ? '' : fpI(k === 'video' ? 'cam' : 'mic')}${l}</button>`).join('')}</div>`;
-  if (!ms.length) out += `<button type="button" class="fp-empty go" onclick="fpRec(null,$('fp-recb'))">${mediSVG('curieuse', {size: 40})}<p>Filme-toi une fois. Dans trois mois, tu sauras exactement comment tu le jouais.</p><span class="gk">Enregistrer ›</span></button>`;
+  if (!ms.length) out += `<div class="fp-empty">${mediSVG('curieuse', {size: 40})}<p>Filme-toi une fois : dans trois mois, tu sauras comment tu le jouais. Touche « Enregistrer », juste au-dessus.</p></div>`;   // pas de 2e bouton (Lucas, 29/11) : Médi montre celui du haut
   else out += `<div class="fp-grid">${shown.map(fpPoch).join('')}</div>` + (rest > 0 ? `<button type="button" class="fp-more" onclick="FP.all=true;fpPerso()">${rest > 1 ? `Voir les ${rest} autres prises` : 'Voir la dernière prise'}<span aria-hidden="true">›</span></button>` : '');
   out += '</section>';
   h.innerHTML = out;
@@ -16651,7 +16654,7 @@ async function ftAdd() {
 /* ═══════ UN SEUL GESTE D'APPEL À LA FOIS (bilan des experts, 29/11, points 18 à 21) : bêta ═══════
    Au repos plus rien ne tourne en boucle sur la fiche : toutes les 4 s, un seul bouton visible fait son petit geste
    (classe .gw pendant ~1,3 s), à tour de rôle. Rien hors de l'écran, rien quand une bulle est ouverte. */
-const GW_SEL = ['.sv-carnet .ft-keep', '#v-sheet .fs-pl:not(.on) .fs-pm2', '.fs-live:not(.on) .fs-live-k', '.fb-stage:not(.playing) .fb-hint .fs-pm', '.fp-rh0 .fp-recm', '.fp-recb .ft-rec', '.ft-find .ft-loupe'];
+const GW_SEL = ['.sv-carnet .ft-keep', '#v-sheet .fs-pl:not(.on) .fs-pm2', '.fs-live:not(.on) .fs-live-k', '.fb-stage:not(.playing) .fb-hint .fs-pm', '.fp-rh0 .ft-rec', '.fp-recb .ft-rec', '.ft-find .ft-loupe'];
 const GW = {i: 0};
 setInterval(() => {
   if (document.hidden || typeof fbOn !== 'function' || !fbOn() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;

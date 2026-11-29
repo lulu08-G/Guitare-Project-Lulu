@@ -285,10 +285,12 @@ function rhRenderPlayer(i, step, k) {
   const r = p && pHas(p) ? rhNorm(pRh(p)) : null, n = p ? p.chords.length : 0;
   const ci = (step != null && k != null && r && n) ? Math.floor(k / rhPerBar(r.mes, r.res)) % n : -1;
   if (el && p) el.innerHTML = svWayHTML(p, step == null ? {chord: p.chords[0]} : {cursor: step, chord: p.chords[ci]});   // arpège : la basse suit l'accord en cours
-  document.querySelectorAll(`#pvb-${i} .chord-cell`).forEach((c, j) => c.classList.toggle('now', j === ci));
+  // fiche bêta statique : les accords ne s'allument pas (Lucas, 29/11 : « c'est fait pour être une fiche statique », seul « En rythme » les colore)
+  const hl = !(typeof fbOn === 'function' && fbOn() && !(typeof FB !== 'undefined' && FB.live));
+  document.querySelectorAll(`#pvb-${i} .chord-cell`).forEach((c, j) => c.classList.toggle('now', hl && j === ci));
   if (step != null) {   // anim calée sur l'horloge audio : ce rendu est déclenché par la file de temps du moteur
     mPulse(el && el.querySelector('.rgc.lit'));
-    if (ci !== rhLastCi[i] && rhLastCi[i] != null) { const nc = document.querySelector(`#pvb-${i} .chord-cell.now`); mAnim(nc, [{transform: 'translateX(18px) scale(.96)', opacity: .4}, {transform: 'none', opacity: 1}], {duration: 220, easing: 'cubic-bezier(.22,.8,.3,1)'}); }
+    if (hl && ci !== rhLastCi[i] && rhLastCi[i] != null) { const nc = document.querySelector(`#pvb-${i} .chord-cell.now`); mAnim(nc, [{transform: 'translateX(18px) scale(.96)', opacity: .4}, {transform: 'none', opacity: 1}], {duration: 220, easing: 'cubic-bezier(.22,.8,.3,1)'}); }
     rhLastCi[i] = ci;
   } else rhLastCi[i] = null;
   if (typeof mjOnStep === 'function') mjOnStep(i, step, k, ci);
