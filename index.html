@@ -15739,7 +15739,7 @@ function fpTakeName(p, t) {
 }
 function fpTakesRow(p, i) {
   const ts = fpTakes(p);
-  if (!ts.length) return `<div class="fp-tk" onclick="event.stopPropagation()"><button type="button" class="fp-rh0" onclick="fpRec('rh',this.querySelector('.ft-mic'),${i})">${FT_MIC}<span><b>Enregistre ton rythme</b><small>c’est lui qui jouera sur la fiche</small></span></button></div>`;
+  if (!ts.length) return `<div class="fp-tk" onclick="event.stopPropagation()"><button type="button" class="fp-rh0" onclick="fpRec('rh',this.querySelector('.fp-recm'),${i})">${FP_RECM}<span><b>Enregistre ton rythme</b><small>c’est lui qui jouera sur la fiche</small></span></button></div>`;
   const chips = ts.map(t => `<button type="button" class="fp-chip${t === p.rec ? ' on' : ''}" onclick="fpTakePop(${i},'${t.mediaId}',this,event)" title="${t === p.rec ? 'Elle joue sur la fiche' : ''}">${t === p.rec ? FP_SIT : FP_HOLLOW}<span>${esc(fpTakeName(p, t))}</span><small>${fpDur((t.end || t.dur || 0) - (t.start || 0))}</small></button>`).join('');
   return `<div class="fp-tk" onclick="event.stopPropagation()"><span class="fp-lbl">Prises du rythme</span><div class="fp-tkc">${chips}<button type="button" class="fp-add${ts.length ? '' : ' wide'}" onclick="fpRec('rh',this,${i})" aria-label="Enregistrer un rythme à la volée">${fpI('plus')}${ts.length ? '' : '<span>Enregistrer mon rythme</span>'}</button></div></div>`;
 }
@@ -16663,7 +16663,7 @@ async function ftAdd() {
 /* ═══════ UN SEUL GESTE D'APPEL À LA FOIS (bilan des experts, 29/11, points 18 à 21) : bêta ═══════
    Au repos plus rien ne tourne en boucle sur la fiche : toutes les 4 s, un seul bouton visible fait son petit geste
    (classe .gw pendant ~1,3 s), à tour de rôle. Rien hors de l'écran, rien quand une bulle est ouverte. */
-const GW_SEL = ['.sv-carnet .ft-keep', '#v-sheet .fs-pl:not(.on) .fs-pm2', '.fs-live:not(.on) .fs-live-k', '.fb-stage:not(.playing) .fb-hint .fs-pm', '.fp-rh0 .ft-mic', '.fp-recb .ft-rec', '.ft-find .ft-loupe'];
+const GW_SEL = ['.sv-carnet .ft-keep', '#v-sheet .fs-pl:not(.on) .fs-pm2', '.fs-live:not(.on) .fs-live-k', '.fb-stage:not(.playing) .fb-hint .fs-pm', '.fp-rh0 .fp-recm', '.fp-recb .ft-rec', '.ft-find .ft-loupe'];
 const GW = {i: 0};
 setInterval(() => {
   if (document.hidden || typeof fbOn !== 'function' || !fbOn() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
