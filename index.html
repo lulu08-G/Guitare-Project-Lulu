@@ -18745,10 +18745,28 @@ if (fbOn()) {
 }
 
 /* ── la pochette : la vraie si on l'a (copie dans la fiche pour le hors ligne), sinon celle de Médi ── */
-function moCover(r, s = 44, rad = 10) {
-  const u = r && (r.artD || r.art || moArts()[r.k || moKey(r.t, r.a)]);
-  return u ? `<img class="mo-cv" src="${esc(u)}" width="${s}" height="${s}" style="border-radius:${rad}px" alt="" loading="lazy" onerror="this.removeAttribute('src');this.classList.add('mo-noimg')">` : dsPoch(r ? r.t : '', s, rad);
+// les pochettes des morceaux connus (Apple, trouvées une fois pour toutes : src/js/25-6-pochettes.js) ; la taille suit l'affichage
+const moPx = s => s > 100 ? 300 : s > 50 ? 200 : 100;
+const moBig = (u, px) => String(u || '').replace(/\/\d+x\d+bb\.(?:jpg|png|webp)$/, `/${px}x${px}bb.jpg`);
+const moCovU = (k, px) => { const p = typeof MO_COV !== 'undefined' && MO_COV[k]; return p ? `https://is1-ssl.mzstatic.com/image/thumb/${p}/${px}x${px}bb.jpg` : ''; };
+const MO_CVT = new Map();   // titre seul → clé (pour les pochettes de Médi qui ne connaissent que le titre)
+if (typeof MO_COV !== 'undefined') Object.keys(MO_COV).forEach(k => { const t = k.split('|')[0]; if (!MO_CVT.has(t)) MO_CVT.set(t, k); });
+const moPochMedi = dsPoch;
+function moImg(u, seed, s, rad, cls = '') {   // l'image ; si elle ne charge pas (hors ligne), la pochette de Médi revient
+  return `<img class="mo-cv ${cls}" src="${esc(u)}" width="${s}" height="${s}" style="border-radius:${rad}px" alt="" loading="lazy" crossorigin="anonymous" data-t="${esc(seed || '')}" onerror="moCvErr(this)">`;
 }
+function moCvErr(el) { const s = +el.getAttribute('width') || 44, r = parseFloat(el.style.borderRadius) || 10; el.outerHTML = moPochMedi(el.dataset.t || '', s, r); }
+function moCover(r, s = 44, rad = 10) {
+  const k = r && (r.k || moKey(r.t, r.a)), px = moPx(s);
+  const u = r && (r.artD || moCovU(k, px) || moBig(r.art || moArts()[k], px));
+  return u ? moImg(u, r.t, s, rad) : dsPoch(r ? r.t : '', s, rad);
+}
+// en bêta, les pochettes de Médi des morceaux connus deviennent les vraies (Découvrir, Profil…)
+if (fbOn()) dsPoch = function (seed, s = 64, r = 14, joy) {
+  const k = MO_CVT.get(moN(String(seed || '').replace(/^the /i, '')));
+  const u = k && (moCovU(k, moPx(s)) || moBig(moArts()[k], moPx(s)));
+  return u ? moImg(u, seed, s, r, 'ds-pc') : moPochMedi(seed, s, r, joy);
+};
 async function moArtCopy(song) {   // petite copie de la pochette (≈ 5 Ko) pour qu'elle reste hors ligne
   if (!song || !song.art || song.artD) return;
   try {
