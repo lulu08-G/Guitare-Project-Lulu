@@ -32,8 +32,8 @@ function arpStepNotes(roles, chord, bass) {
   if (!chord || !chord.frets) return [];
   const out = [];
   (roles || []).forEach(r => {
-    const si = r === 'B' ? arpBassSi(chord, bass) : ({'3': 3, '2': 4, '1': 5})[r];
-    if (si != null && chord.frets[si] >= 0) out.push({si, fret: chord.frets[si], bs: r === 'B'});
+    const si = r === 'B' ? arpBassSi(chord, bass) : ({'6': 0, '5': 1, '4': 2, '3': 3, '2': 4, '1': 5})[r];   // 30/11 : une corde écrite (1 à 6), les cordes 4 à 6 au pouce
+    if (si != null && chord.frets[si] >= 0) out.push({si, fret: chord.frets[si], bs: r === 'B' || +r >= 4});
   });
   return out;
 }

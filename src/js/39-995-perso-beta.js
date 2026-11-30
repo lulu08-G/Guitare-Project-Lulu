@@ -350,7 +350,7 @@ function fpNameEdit(btn, kind, a, b) {
     if (done) return; done = true;
     const v = inp.value.trim(); if (v) btn.querySelector('b').textContent = v;
     if (inp.isConnected) inp.replaceWith(btn);
-    if (v && v !== n0) { if (kind === 'take') fpTakeRename(a, b, v); else fpMediaRename(a, v); }
+    if (v && v !== n0) { if (kind === 'take') fpTakeRename(a, b, v); else if (kind === 'chord') crChRename(a, b, v); else if (kind === 'cma') cmaRename(v); else fpMediaRename(a, v); }
   };
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } else if (e.key === 'Escape') { inp.value = n0; inp.blur(); } });
   inp.addEventListener('blur', fin);

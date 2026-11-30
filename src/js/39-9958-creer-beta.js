@@ -95,7 +95,7 @@ const CR_FAMS = [['top', 'Courants'], ['maj', 'Majeurs'], ['min', 'Mineurs'], ['
   if (!open) { host.innerHTML = ''; return; }
   const mine = cp.tab === 'mine';
   host.innerHTML = `<div class="cp-back" onclick="cpToggle('ed')"></div><div class="cp-sheet-in cr-cp" role="dialog" aria-modal="true" aria-label="Ajouter un accord"><span class="cp-grab" aria-hidden="true"></span>
-    <div class="cr-cph"><b>${mine ? 'Mon accord' : 'Touche un accord'}</b><button type="button" class="cr-mine${mine ? ' on' : ''}" onclick="cpTab('ed',${mine ? "cp.last||'top'" : "'mine'"})">${mine ? '‹ Les accords' : CR_PEN() + 'Créer mon accord'}</button></div>
+    <div class="cr-cph"><b>${mine ? 'Mon accord' : 'Touche un accord'}</b><button type="button" class="cr-mine${mine ? ' on' : ''}" onclick="${mine ? "cpTab('ed',cp.last||'top')" : 'cmaOpen(cp.pi,-1)'}">${mine ? '‹ Les accords' : CR_PEN() + 'Créer mon accord'}</button></div>
     ${mine ? ceInlineHTML() : `<div class="cr-fams" role="tablist">${CR_FAMS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${cp.tab === k}" class="${cp.tab === k ? 'on' : ''}" onclick="cpTab('ed','${k}')">${l}</button>`).join('')}</div>
       <div class="cr-g4">${cpList().map(c => `<button type="button" class="cp-cell" onclick="cpPick('ed','${esc(c.n)}')" aria-label="Ajouter ${esc(c.n)}"><b>${esc(c.n)}</b>${chordSVG({frets: c.f, fingers: c.g}, {size: .6})}</button>`).join('')}</div>`}</div>`;
   const inn = host.querySelector('.cp-sheet-in'); if (gy) inn.scrollTop = gy;
@@ -106,8 +106,8 @@ function crSwipe(el, close) {
   // au doigt (touch, pour pouvoir bloquer le défilement du navigateur) et à la souris ; seulement quand la liste est en haut
   let y0 = null, x0 = 0, dy = 0, t0 = 0, moved = false;
   const start = (x, y, t) => {
-    y0 = null; if (!t || !t.closest || t.closest('input,textarea,.ce-grid,iframe')) return;
-    const sc = t.closest('#ft-body,.cr-cp,.cr-pb'); if (sc && sc.scrollTop > 2) return;
+    y0 = null; if (!t || !t.closest || t.closest('input,textarea,.ce-grid,.cma-board,iframe')) return;
+    const sc = t.closest('#ft-body,.cr-cp,.cr-pb,#cma'); if (sc && sc.scrollTop > 2) return;
     y0 = y; x0 = x; dy = 0; t0 = performance.now(); moved = false;
   };
   const move = (x, y, e) => {
