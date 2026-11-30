@@ -211,7 +211,7 @@ Highway to Hell|AC/DC`.split('\n').map((l, i) => { const [t, a] = l.split('|'); 
 const moN = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const moA1 = a => String(a || '').split(/\s*(?:&|,|\bfeat\.?|\bft\.?|\bet\b|\band\b)\s*/i)[0];
 const moKey = (t, a) => moN(String(t || '').replace(/^the /i, '')) + '|' + moN(moA1(a).replace(/^the /i, ''));
-const moClean = t => String(t || '').replace(/\s*[-–]\s*(?:\d{4}\s*)?(?:remaster|live|version|mono|stereo|edit|radio|acoustic).*$/i, '').replace(/\s*[([](?:[^)\]]*\b(?:remaster|live|version|mono|stereo|edit|bonus|deluxe|radio)\b[^)\]]*)[)\]]/gi, '').trim();
+const moClean = t => String(t || '').replace(/\s*[-–]\s*(?:\d{4}\s*)?(?:remaster|live|version|mono|stereo|edit|radio|acoustic|unplugged|single).*$/i, '').replace(/\s*[([][^)\]]*\b(?:remaster|live|version|mono|stereo|edit|bonus|deluxe|radio|unplugged|acoustic|single)[^)\]]*[)\]]/gi, '').trim();
 const MO = {n: 0, t: null, seq: 0, off: false};
 const moArts = () => LS.get('gms_mo_art', {}) || {};
 function moArtSave(k, u) { if (!k || !u) return; const m = moArts(); if (m[k] === u) return; m[k] = u; const ks = Object.keys(m); if (ks.length > 400) delete m[ks[0]]; LS.set('gms_mo_art', m); }
@@ -258,15 +258,55 @@ function moJsonp(url, ms = 4500) {
     s.src = url + '&callback=' + cb; document.head.appendChild(s);
   });
 }
+// on interroge Apple et Deezer ensemble, plus les artistes de Deezer ; on écarte ce qui n'a rien à voir avec ce qu'on a tapé
+const moWords = q => moN(q).split(' ').filter(w => w.length > 1);
+function moScore(r, ws) { if (!ws.length) return 1; const hay = moN(r.t + ' ' + r.a).split(' '); return ws.filter(w => hay.some(h => h.startsWith(w))).length / ws.length; }
+const moIt = r => ({t: moClean(r.trackName), a: r.artistName, y: (r.releaseDate || '').slice(0, 4), art: r.artworkUrl100, url: r.trackViewUrl, src: 'it'});
+const moDz = r => ({t: moClean(r.title), a: r.artist && r.artist.name, art: r.album && r.album.cover_medium, url: r.link, src: 'dz'});
+const MO_JUNK = /karaok|playback|cover|tribute|originally performed|in the style of|made famous|rendu c[ée]l[èe]bre|instrumental|backing track|lullaby|berceuse|kids/i;
 async function moOnline(q) {
-  const e = encodeURIComponent(q);
-  try {
-    const d = await moJsonp(`https://itunes.apple.com/search?term=${e}&media=music&entity=song&limit=12&country=fr`);
-    return (d.results || []).map(r => ({t: moClean(r.trackName), a: r.artistName, y: (r.releaseDate || '').slice(0, 4), art: r.artworkUrl100, url: r.trackViewUrl, src: 'it'}));
-  } catch (err) {
-    const d = await moJsonp(`https://api.deezer.com/search?q=${e}&limit=12&output=jsonp`);
-    return (d.data || []).map(r => ({t: moClean(r.title), a: r.artist && r.artist.name, art: r.album && r.album.cover_medium, url: r.link, src: 'dz'}));
+  const e = encodeURIComponent(q), ws = moWords(q);
+  // les artistes : avec tout ce qu'on a tapé, et avec ses premiers mots (« django petite lumière » → Django)
+  const aq = [...new Set([q, ws[0], ws.slice(0, 2).join(' ')].filter(x => x && x.length > 1))].slice(0, ws.length > 1 ? 3 : 1);
+  const [it, dz, ...ars] = await Promise.allSettled([
+    moJsonp(`https://itunes.apple.com/search?term=${e}&media=music&entity=song&limit=15&country=fr`),
+    moJsonp(`https://api.deezer.com/search?q=${e}&limit=20&output=jsonp`),
+    ...aq.map(x => moJsonp(`https://api.deezer.com/search/artist?q=${encodeURIComponent(x)}&limit=4&output=jsonp`))]);
+  if (it.status === 'rejected' && dz.status === 'rejected') throw new Error('net');
+  let songs = [];
+  if (dz.status === 'fulfilled') songs.push(...(dz.value.data || []).map(r => ({...moDz(r), rk: r.rank || 0})));
+  if (it.status === 'fulfilled') songs.push(...(it.value.results || []).map(moIt));
+  const junk = !MO_JUNK.test(q);
+  songs = songs.filter(r => r.t && r.a && !(junk && (MO_JUNK.test(r.t) || MO_JUNK.test(r.a))));
+  // la popularité vient de Deezer : un même morceau trouvé chez Apple la reprend
+  const rk = new Map(); songs.forEach(r => { const k = moKey(r.t, r.a); if (r.rk) rk.set(k, Math.max(rk.get(k) || 0, r.rk)); });
+  const seenA = new Set(), artists = [];
+  for (const R of ars) if (R.status === 'fulfilled') for (const x of R.value.data || []) {
+    const nw = moWords(x.name);
+    if (seenA.has(x.id) || x.nb_fan < 10000 || !nw.length || !nw.every(w => ws.includes(w))) continue;
+    seenA.add(x.id); artists.push({artist: true, id: x.id, t: x.name, a: 'Artiste', art: x.picture_medium, k: 'artist:' + x.id, fans: x.nb_fan});
   }
+  artists.sort((x, y) => y.fans - x.fans); artists.splice(2);
+  // titre et artiste tapés ensemble : le reste se cherche dans les morceaux de l'artiste
+  for (const A of artists) {
+    const rest = ws.filter(w => !moWords(A.t).includes(w)); if (!rest.length) continue;
+    try { const d = await moJsonp(`https://api.deezer.com/artist/${A.id}/top?limit=50&output=jsonp`); songs.push(...(d.data || []).map(r => ({...moDz(r), rk: r.rank || 0})).filter(r => moScore({t: r.t, a: ''}, rest) >= .5)); } catch (err) {}
+  }
+  songs = songs.map(r => ({...r, sc: moScore(r, ws), rk: rk.get(moKey(r.t, r.a)) || r.rk || 0})).filter(r => r.sc >= (ws.length > 1 ? .5 : 1))
+    .sort((x, y) => (y.sc - x.sc) || (y.rk - x.rk));
+  // un « artiste » qui porte juste le nom du morceau cherché (« Wonderwall », « Chemise ») n'est pas utile
+  const top = songs[0];
+  const arts = artists.filter(A => A.fans >= 50000 || !(top && moN(top.t).includes(moN(A.t)) && moN(top.a) !== moN(A.t)));
+  return {songs, artists: arts};
+}
+// un artiste touché : ses morceaux les plus écoutés
+async function moArtistOpen(inp, A) {
+  const q = inp.value.trim(); inp._modd.innerHTML = `<div class="mo-h">Les morceaux de ${esc(A.t)}…</div>`;
+  try {
+    const d = await moJsonp(`https://api.deezer.com/artist/${A.id}/top?limit=25&output=jsonp`);
+    const seen = new Set(), list = (d.data || []).map(moDz).filter(r => { r.k = moKey(r.t, r.a); if (seen.has(r.k)) return false; seen.add(r.k); if (r.art) moArtSave(r.k, r.art); return true; });
+    moDraw(inp, q, list, '', `Les morceaux de ${A.t}`);
+  } catch (e) { moDraw(inp, q, [], 'off'); }
 }
 
 /* ── la liste déroulante, accrochée à un champ ── */
@@ -302,26 +342,29 @@ function moRun(inp) {
   clearTimeout(MO.t); const seq = ++MO.seq;
   if (navigator.onLine === false) return;
   MO.t = setTimeout(async () => {
-    let on = [], st = '';
-    try { on = await moOnline(q); MO.off = false; } catch (e) { st = 'off'; MO.off = true; }
+    let on = [], ar = [], st = '';
+    try { const R = await moOnline(q); on = R.songs; ar = R.artists; MO.off = false; } catch (e) { st = 'off'; MO.off = true; }
     if (seq !== MO.seq || inp.value.trim() !== q) return;
     const seen = new Set(loc.map(r => r.k)), all = loc.slice();
     for (const r of on) { if (!r.t || !r.a) continue; r.k = moKey(r.t, r.a); if (r.art) moArtSave(r.k, r.art);
       const j = all.findIndex(x => x.k === r.k); if (j >= 0) { if (!all[j].art) Object.assign(all[j], {art: r.art, y: r.y, url: r.url, src: all[j].src === 'mo' ? r.src : all[j].src}); continue; }
       if (seen.has(r.k)) continue; seen.add(r.k); all.push(r); }
-    moDraw(inp, q, all.slice(0, 7), st);
+    moDraw(inp, q, [...all.slice(0, ar.length ? 5 : 7), ...ar], st);
   }, 260);
 }
-function moDraw(inp, q, list, st) {
+function moDraw(inp, q, list, st, title) {
   const dd = inp._modd; inp._mor = [...list, {own: true, t: q}];
-  const head = st === 'off' ? `<div class="mo-off"><i></i>Hors ligne : je cherche dans les morceaux de l’appli</div>` : (!list.length && st === 'load' ? `<div class="mo-h">Je cherche…</div>` : '');
-  dd.innerHTML = head + list.map((r, i) => `<button type="button" class="mo-r" role="option" data-i="${i}">${moCover(r, 40, 8)}<span class="mo-tx"><b>${moHl(r.t, q)}</b><small>${moHl(r.a, q)}${r.y ? ' · ' + esc(r.y) : ''}</small></span><span class="mo-n">${moRowNote(r)}</span></button>`).join('')
+  const head = st === 'off' ? `<div class="mo-off"><i></i>Hors ligne : je cherche dans les morceaux de l’appli</div>` : title ? `<div class="mo-h">${esc(title)}</div>` : (!list.length && st === 'load' ? `<div class="mo-h">Je cherche…</div>` : '');
+  dd.innerHTML = head + list.map((r, i) => r.artist
+    ? `<button type="button" class="mo-r mo-art" role="option" data-i="${i}">${r.art ? `<img class="mo-cv" src="${esc(r.art)}" width="40" height="40" alt="" loading="lazy">` : '<span class="mo-plus">♪</span>'}<span class="mo-tx"><b>${moHl(r.t, q)}</b><small>Artiste · voir ses morceaux</small></span><span class="mo-n">›</span></button>`
+    : `<button type="button" class="mo-r" role="option" data-i="${i}">${moCover(r, 40, 8)}<span class="mo-tx"><b>${moHl(r.t, q)}</b><small>${moHl(r.a, q)}${r.y ? ' · ' + esc(r.y) : ''}</small></span><span class="mo-n">${moRowNote(r)}</span></button>`).join('')
     + (o => o.own === false ? '' : `<button type="button" class="mo-r mo-own" role="option" data-i="${list.length}"><span class="mo-plus">+</span><span class="mo-tx"><b>${esc(o.ownLabel || 'Mon morceau à moi')}</b><small>« ${esc(q)} » ${st === 'off' ? 'je le rangerai quand tu auras du réseau' : 'n’est pas dans la liste'}</small></span></button>`)(inp._mo);
   if (inp._mo.own === false) inp._mor.pop();
   dd.hidden = document.activeElement !== inp;
 }
 function moPick(inp, i) {
   const r = inp._mor && inp._mor[i]; if (!r) return;
+  if (r.artist) { moArtistOpen(inp, r); return; }
   inp._modd.hidden = true; inp._mopicked = true;
   const song = r.own ? null : {k: r.k, t: r.t, a: r.a, y: r.y || '', art: r.art || moArts()[r.k] || '', url: r.url || '', src: r.src || 'mo'};
   if (inp._mo.onPick) inp._mo.onPick(song, r);
@@ -420,7 +463,7 @@ async function moSong(s) {
   if (x || mine.length) h += `<div class="ds-soon">${mediSVG('clin', {size: 30})}<span>Les versions des autres guitaristes arriveront ici avec les comptes.</span></div>`;
   dpOpen('ds-song', h, 'mp-full mo-song');
   if (!s.art && navigator.onLine !== false) try {   // la vraie pochette, si on la trouve
-    const r = (await moOnline(s.t + ' ' + moA1(s.a))).find(r => moKey(r.t, r.a) === s.k);
+    const r = (await moOnline(s.t + ' ' + moA1(s.a))).songs.find(r => moKey(r.t, r.a) === s.k);
     if (r && r.art) { moArtSave(s.k, r.art); const c = $('mo-hcv'); if (c) c.innerHTML = moCover({...s, art: r.art}, 96, 16);
       if (r.url && !s.url) { const d = document.querySelector('#ds-song .mo-head > div'); if (d && !d.querySelector('.mo-lis')) d.insertAdjacentHTML('beforeend', `<a class="mo-lis" href="${esc(r.url)}" target="_blank" rel="noopener">Écouter sur ${r.src === 'dz' ? 'Deezer' : 'Apple Music'} ›</a>`); } }
   } catch (e) {}

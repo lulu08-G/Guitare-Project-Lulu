@@ -33,3 +33,5 @@
 body.mo-said #cr-hint{display:none}
 .mo-song .dp-b{display:flex;flex-direction:column;gap:14px}
 .mo-b:focus-visible,.mo-chg:focus-visible,.mo-lis:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.mo-art img.mo-cv{border-radius:50%}
+.mo-art .mo-n{font-size:20px}
