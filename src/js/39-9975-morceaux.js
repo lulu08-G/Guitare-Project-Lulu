@@ -467,6 +467,8 @@ dsSong = k => { const x = CATALOG[k]; if (x) moSong({k: moKey(x.t, x.a), t: x.t,
 async function moSong(s) {
   s = {...s, k: s.k || moKey(s.t, s.a)};
   const k = moCat(s.k), x = CATALOG[k], mine = moMine(s.k), lk = x && dsLikes().includes('cat:' + x.t);
+  const st = moCovU(s.k, 300);   // pochette d'Apple connue : le lien va chez Apple Music (c'est leur image)
+  if (st && !s.artD) { s.art = st; if (s.src !== 'it' || !s.url) { s.url = 'https://music.apple.com/fr/search?term=' + encodeURIComponent(s.t + ' ' + moA1(s.a)); s.src = 'it'; } }
   if (!s.art) s.art = moArts()[s.k] || '';
   const lis = s.url ? `<a class="mo-lis" href="${esc(s.url)}" target="_blank" rel="noopener">Écouter sur ${s.src === 'dz' ? 'Deezer' : 'Apple Music'} ›</a>` : '';
   let h = `<div class="ds-head mo-head"><span id="mo-hcv">${moCover(s, 96, 16)}</span><div><h2>${esc(s.t)}</h2><small>${esc(s.a)}${s.y ? ' · ' + esc(s.y) : ''}${x && x.capo ? ` · capo ${x.capo}` : ''}</small>${lis}</div></div>`;

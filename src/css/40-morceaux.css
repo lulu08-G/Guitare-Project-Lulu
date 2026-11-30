@@ -35,3 +35,5 @@ body.mo-said #cr-hint{display:none}
 .mo-b:focus-visible,.mo-chg:focus-visible,.mo-lis:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
 .mo-art img.mo-cv{border-radius:50%}
 .mo-art .mo-n{font-size:20px}
+/* le rang sur une vraie pochette : chiffre craie dans une pastille sombre, lisible sur toutes les images */
+.ds-top img.mo-cv~.ds-n{left:8px;top:8px;min-width:30px;height:30px;padding:0 7px;border-radius:15px;background:rgba(18,16,20,.78);color:var(--cream);font-size:17px;line-height:30px;text-align:center;opacity:1}
