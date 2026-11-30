@@ -1,0 +1,447 @@
+/* ═══════ LES MORCEAUX (bêta, 30/11) : un morceau = une page, on le choisit dans une liste en tapant ═══════
+   Maquette validée par Lucas : https://claude.ai/artifact/VQDrm4fpPJnqf5QkmMs1Mu
+   - Liste déroulante sous le titre (Créer, Créer avec un tuto, Découvrir) : les 200 morceaux de l'appli (hors ligne,
+     docs/catalogue-200.md), mes fiches, puis tous les morceaux du monde (Apple iTunes Search, Deezer en secours, en JSONP).
+   - La fiche garde son morceau : s.song = {k, t, a, y, art, url, src} ; k = clé « titre|artiste » normalisée, qui
+     regroupe toutes les fiches d'un même morceau. « Mon morceau à moi » : pas de s.song.
+   - Page d'un morceau : la version de l'équipe, mes versions ; sans fiche : Médi propose de l'écrire avec un tuto.
+     Les morceaux cherchés sans fiche sont notés (gms_mo_miss) : ce sont les prochains à écrire.
+   - Fiches de l'équipe de la vague 1 (CATALOG_V1) ajoutées à CATALOG, seulement en bêta.
+   Pas de faux chiffres : aucun compteur tant qu'il n'y a pas de comptes. */
+const MO_200 = `Wonderwall|Oasis
+Hallelujah|Leonard Cohen
+Knockin' on Heaven's Door|Bob Dylan
+Je l'aime à mourir|Francis Cabrel
+Zombie|The Cranberries
+Hotel California|Eagles
+Let Her Go|Passenger
+Perfect|Ed Sheeran
+I'm Yours|Jason Mraz
+Creep|Radiohead
+Stand by Me|Ben E. King
+La Corrida|Francis Cabrel
+Santiano|Hugues Aufray
+Les Copains d'abord|Georges Brassens
+Tomber la chemise|Zebda
+Mistral gagnant|Renaud
+Le vent nous portera|Noir Désir
+L'Aventurier|Indochine
+Let It Be|The Beatles
+Wish You Were Here|Pink Floyd
+The House of the Rising Sun|The Animals
+Nothing Else Matters|Metallica
+Riptide|Vance Joy
+Three Little Birds|Bob Marley
+Redemption Song|Bob Marley
+Take Me Home, Country Roads|John Denver
+Sweet Home Alabama|Lynyrd Skynyrd
+Petite Marie|Francis Cabrel
+Lady Melody|Tom Frager
+Jeux interdits (Romance)|Traditionnel
+Dès que le vent soufflera|Renaud
+Les Champs-Élysées|Joe Dassin
+Imagine|John Lennon
+Hey There Delilah|Plain White T's
+Someone Like You|Adele
+Ain't No Sunshine|Bill Withers
+Good Riddance (Time of Your Life)|Green Day
+Wake Me Up When September Ends|Green Day
+Losing My Religion|R.E.M.
+Seven Nation Army|The White Stripes
+Smells Like Teen Spirit|Nirvana
+Come as You Are|Nirvana
+Foule sentimentale|Alain Souchon
+Le Sud|Nino Ferrer
+La Bohème|Charles Aznavour
+Papaoutai|Stromae
+Je veux|Zaz
+Hey Jude|The Beatles
+Yellow|Coldplay
+Thinking Out Loud|Ed Sheeran
+Morgane de toi|Renaud
+Laisse béton|Renaud
+Manhattan-Kaboul|Renaud & Axelle Red
+L'encre de tes yeux|Francis Cabrel
+Céline|Hugues Aufray
+J'ai demandé à la lune|Indochine
+Un autre monde|Téléphone
+Cendrillon|Téléphone
+La Tribu de Dana|Manau
+Tout le bonheur du monde|Sinsemilia
+L'Hymne de nos campagnes|Tryo
+Il suffira d'un signe|Jean-Jacques Goldman
+Quand la musique est bonne|Jean-Jacques Goldman
+Encore un matin|Jean-Jacques Goldman
+Comme toi|Jean-Jacques Goldman
+Mon fils ma bataille|Daniel Balavoine
+Les Lacs du Connemara|Michel Sardou
+Ma liberté de penser|Florent Pagny
+Savoir aimer|Florent Pagny
+La Javanaise|Serge Gainsbourg
+Le Poinçonneur des Lilas|Serge Gainsbourg
+Chanson pour l'Auvergnat|Georges Brassens
+La Mauvaise Réputation|Georges Brassens
+Ne me quitte pas|Jacques Brel
+Amsterdam|Jacques Brel
+L'été indien|Joe Dassin
+Et si tu n'existais pas|Joe Dassin
+Belle-Île-en-Mer, Marie-Galante|Laurent Voulzy
+Ultra moderne solitude|Alain Souchon
+Je te promets|Johnny Hallyday
+Que je t'aime|Johnny Hallyday
+Les Mots bleus|Christophe
+Aline|Christophe
+Né quelque part|Maxime Le Forestier
+San Francisco|Maxime Le Forestier
+Désenchantée|Mylène Farmer
+Jour 1|Louane
+Les Yeux de la mama|Kendji Girac
+Andalouse|Kendji Girac
+Tout oublier|Angèle
+La Grenade|Clara Luciani
+Ta main|Grégoire
+Je dis aime|-M-
+Le Chemin|Kyo
+Dernière danse|Indila
+Formidable|Stromae
+Bella|Gims
+Sous le vent|Garou & Céline Dion
+Pour que tu m'aimes encore|Céline Dion
+La Vie en rose|Édith Piaf
+Here Comes the Sun|The Beatles
+Blackbird|The Beatles
+Yesterday|The Beatles
+Blowin' in the Wind|Bob Dylan
+No Woman, No Cry|Bob Marley
+The Sound of Silence|Simon & Garfunkel
+Tears in Heaven|Eric Clapton
+Wonderful Tonight|Eric Clapton
+Have You Ever Seen the Rain|Creedence Clearwater Revival
+A Horse with No Name|America
+Brown Eyed Girl|Van Morrison
+Wild World|Cat Stevens
+Heart of Gold|Neil Young
+More Than Words|Extreme
+Patience|Guns N' Roses
+Sweet Child O' Mine|Guns N' Roses
+Iris|Goo Goo Dolls
+Ho Hey|The Lumineers
+Shape of You|Ed Sheeran
+Photograph|Ed Sheeran
+The A Team|Ed Sheeran
+Shallow|Lady Gaga & Bradley Cooper
+Someone You Loved|Lewis Capaldi
+Say You Won't Let Go|James Arthur
+Counting Stars|OneRepublic
+Fix You|Coldplay
+The Scientist|Coldplay
+Viva la Vida|Coldplay
+Chasing Cars|Snow Patrol
+Use Somebody|Kings of Leon
+Mr. Brightside|The Killers
+Boulevard of Broken Dreams|Green Day
+Californication|Red Hot Chili Peppers
+Under the Bridge|Red Hot Chili Peppers
+Otherside|Red Hot Chili Peppers
+Bitter Sweet Symphony|The Verve
+Don't Look Back in Anger|Oasis
+Karma Police|Radiohead
+High and Dry|Radiohead
+Everybody Hurts|R.E.M.
+What's Up|4 Non Blondes
+Torn|Natalie Imbruglia
+Fast Car|Tracy Chapman
+Dust in the Wind|Kansas
+Wind of Change|Scorpions
+Behind Blue Eyes|The Who
+Stairway to Heaven|Led Zeppelin
+Smoke on the Water|Deep Purple
+Johnny B. Goode|Chuck Berry
+La Bamba|Ritchie Valens
+Twist and Shout|The Beatles
+Hit the Road Jack|Ray Charles
+(Sittin' On) The Dock of the Bay|Otis Redding
+Lean on Me|Bill Withers
+Leaving on a Jet Plane|John Denver
+Mrs. Robinson|Simon & Garfunkel
+Father and Son|Cat Stevens
+Harvest Moon|Neil Young
+Landslide|Fleetwood Mac
+Dreams|Fleetwood Mac
+Jolene|Dolly Parton
+Ring of Fire|Johnny Cash
+Hurt|Johnny Cash
+Tennessee Whiskey|Chris Stapleton
+Wagon Wheel|Old Crow Medicine Show
+Take Me to Church|Hozier
+Little Talks|Of Monsters and Men
+Budapest|George Ezra
+Banana Pancakes|Jack Johnson
+Valerie|Amy Winehouse
+Somebody That I Used to Know|Gotye
+How to Save a Life|The Fray
+Bamboléo|Gipsy Kings
+Djobi Djoba|Gipsy Kings
+Volare|Gipsy Kings
+Is This Love|Bob Marley
+Alors on danse|Stromae
+Je te donne|Jean-Jacques Goldman & Michael Jones
+Envole-moi|Jean-Jacques Goldman
+Puisque tu pars|Jean-Jacques Goldman
+Le Chanteur|Daniel Balavoine
+L'Aziza|Daniel Balavoine
+La Maladie d'amour|Michel Sardou
+Le Lundi au soleil|Claude François
+Comme d'habitude|Claude François
+Allumer le feu|Johnny Hallyday
+Résiste|France Gall
+Ella, elle l'a|France Gall
+Tous les garçons et les filles|Françoise Hardy
+Il est cinq heures, Paris s'éveille|Jacques Dutronc
+Les Cactus|Jacques Dutronc
+Lettre à France|Michel Polnareff
+On ira tous au paradis|Michel Polnareff
+Le Métèque|Georges Moustaki
+La Montagne|Jean Ferrat
+Emmenez-moi|Charles Aznavour
+Non, je ne regrette rien|Édith Piaf
+Jeune et con|Saez
+Place des grands hommes|Patrick Bruel
+Highway to Hell|AC/DC`.split('\n').map((l, i) => { const [t, a] = l.split('|'); return {t, a, r: i + 1}; });
+const moN = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const moA1 = a => String(a || '').split(/\s*(?:&|,|\bfeat\.?|\bft\.?|\bet\b|\band\b)\s*/i)[0];
+const moKey = (t, a) => moN(String(t || '').replace(/^the /i, '')) + '|' + moN(moA1(a).replace(/^the /i, ''));
+const moClean = t => String(t || '').replace(/\s*[-–]\s*(?:\d{4}\s*)?(?:remaster|live|version|mono|stereo|edit|radio|acoustic).*$/i, '').replace(/\s*[([](?:[^)\]]*\b(?:remaster|live|version|mono|stereo|edit|bonus|deluxe|radio)\b[^)\]]*)[)\]]/gi, '').trim();
+const MO = {n: 0, t: null, seq: 0, off: false};
+const moArts = () => LS.get('gms_mo_art', {}) || {};
+function moArtSave(k, u) { if (!k || !u) return; const m = moArts(); if (m[k] === u) return; m[k] = u; const ks = Object.keys(m); if (ks.length > 400) delete m[ks[0]]; LS.set('gms_mo_art', m); }
+const moCat = k => CATALOG.findIndex(x => moKey(x.t, x.a) === k);
+const moMine = k => sheets.filter(s => (s.song && s.song.k === k) || moKey(s.title, s.artist) === k);
+
+/* ── la vague 1 des fiches de l'équipe, rangées dans l'ordre des recherches (bêta seulement) ── */
+if (fbOn()) {
+  const have = new Set(CATALOG.map(x => moKey(x.t, x.a)));
+  if (typeof CATALOG_V1 !== 'undefined') CATALOG_V1.forEach(x => { const k = moKey(x.t, x.a); if (!have.has(k)) { have.add(k); CATALOG.push(x); } });
+  const rk = new Map(MO_200.map(s => [moKey(s.t, s.a), s.r]));
+  CATALOG.sort((x, y) => (rk.get(moKey(x.t, x.a)) || 999) - (rk.get(moKey(y.t, y.a)) || 999));
+}
+
+/* ── la pochette : la vraie si on l'a (copie dans la fiche pour le hors ligne), sinon celle de Médi ── */
+function moCover(r, s = 44, rad = 10) {
+  const u = r && (r.artD || r.art || moArts()[r.k || moKey(r.t, r.a)]);
+  return u ? `<img class="mo-cv" src="${esc(u)}" width="${s}" height="${s}" style="border-radius:${rad}px" alt="" loading="lazy" onerror="this.removeAttribute('src');this.classList.add('mo-noimg')">` : dsPoch(r ? r.t : '', s, rad);
+}
+async function moArtCopy(song) {   // petite copie de la pochette (≈ 5 Ko) pour qu'elle reste hors ligne
+  if (!song || !song.art || song.artD) return;
+  try {
+    const b = await (await fetch(song.art, {mode: 'cors'})).blob(); if (b.size > 60000) return;
+    song.artD = await new Promise((ok, ko) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = ko; f.readAsDataURL(b); });
+  } catch (e) {}
+}
+
+/* ── chercher : d'abord dans l'appli, puis en ligne ── */
+function moLocal(q) {
+  const n = moN(q); if (n.length < 2) return [];
+  const hit = (t, a) => { const x = moN(t + ' ' + a), y = moN(a + ' ' + t); return x.includes(n) || y.includes(n) || n.split(' ').every(w => x.includes(w)); };
+  const out = [], seen = new Set(), add = r => { r.k = r.k || moKey(r.t, r.a); if (seen.has(r.k)) return; seen.add(r.k); out.push(r); };
+  sheets.forEach(s => { if (s.song && hit(s.song.t, s.song.a)) add({...s.song}); });
+  CATALOG.forEach(x => { if (hit(x.t, x.a)) add({t: x.t, a: x.a, src: 'mo'}); });
+  MO_200.forEach(x => { if (hit(x.t, x.a)) add({t: x.t, a: x.a, src: 'mo'}); });
+  return out;
+}
+function moJsonp(url, ms = 4500) {
+  return new Promise((ok, ko) => {
+    const cb = 'moCb' + (++MO.n), s = document.createElement('script');
+    const end = () => { clearTimeout(tm); try { delete window[cb]; } catch (e) { window[cb] = undefined; } s.remove(); };
+    const tm = setTimeout(() => { end(); ko(new Error('timeout')); }, ms);
+    window[cb] = d => { end(); ok(d); }; s.onerror = () => { end(); ko(new Error('net')); };
+    s.src = url + '&callback=' + cb; document.head.appendChild(s);
+  });
+}
+async function moOnline(q) {
+  const e = encodeURIComponent(q);
+  try {
+    const d = await moJsonp(`https://itunes.apple.com/search?term=${e}&media=music&entity=song&limit=12&country=fr`);
+    return (d.results || []).map(r => ({t: moClean(r.trackName), a: r.artistName, y: (r.releaseDate || '').slice(0, 4), art: r.artworkUrl100, url: r.trackViewUrl, src: 'it'}));
+  } catch (err) {
+    const d = await moJsonp(`https://api.deezer.com/search?q=${e}&limit=12&output=jsonp`);
+    return (d.data || []).map(r => ({t: moClean(r.title), a: r.artist && r.artist.name, art: r.album && r.album.cover_medium, url: r.link, src: 'dz'}));
+  }
+}
+
+/* ── la liste déroulante, accrochée à un champ ── */
+function moHl(txt, q) { const n = moN(q), t = String(txt || ''), i = moN(t).indexOf(n); return i < 0 || !n || moN(t).length !== t.length ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + n.length)) + '</mark>' + esc(t.slice(i + n.length)); }
+function moRowNote(r) {
+  if (moMine(r.k).length) return 'dans ton<br>carnet';
+  if (moCat(r.k) >= 0) return 'fiche de<br>l’équipe';
+  return '';
+}
+function moAttach(inp, o = {}) {
+  if (!inp || inp._mo) return; inp._mo = o;
+  const host = o.after ? o.after(inp) : inp;
+  const dd = document.createElement('div'); dd.className = 'mo-dd'; dd.hidden = true; dd.setAttribute('role', 'listbox');
+  host.insertAdjacentElement('afterend', dd); inp._modd = dd;
+  inp.setAttribute('autocomplete', 'off'); inp.setAttribute('aria-autocomplete', 'list');
+  dd.addEventListener('pointerdown', e => e.preventDefault());   // le champ garde le clavier
+  dd.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) moPick(inp, +b.dataset.i); });
+  inp.addEventListener('input', () => moRun(inp));
+  inp.addEventListener('focus', () => { if (moN(inp.value).length >= 2 && !inp._mopicked) moRun(inp); });
+  inp.addEventListener('blur', () => setTimeout(() => { dd.hidden = true; }, 120));
+  inp.addEventListener('keydown', e => {
+    if (dd.hidden || !inp._mor) return;
+    const n = inp._mor.length; let a = inp._moa ?? -1;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); a = (a + (e.key === 'ArrowDown' ? 1 : n - 1 + (a < 0 ? 1 : 0))) % n; inp._moa = a; dd.querySelectorAll('[data-i]').forEach((b, j) => b.classList.toggle('on', j === a)); }
+    else if (e.key === 'Enter' && a >= 0) { e.preventDefault(); e.stopImmediatePropagation(); moPick(inp, a); }
+    else if (e.key === 'Escape') dd.hidden = true;
+  }, true);
+}
+function moRun(inp) {
+  const q = inp.value.trim(), dd = inp._modd; inp._mopicked = false; inp._moa = -1;
+  if (moN(q).length < 2) { dd.hidden = true; inp._mor = null; return; }
+  const loc = moLocal(q).slice(0, 6); moDraw(inp, q, loc, navigator.onLine === false ? 'off' : 'load');
+  clearTimeout(MO.t); const seq = ++MO.seq;
+  if (navigator.onLine === false) return;
+  MO.t = setTimeout(async () => {
+    let on = [], st = '';
+    try { on = await moOnline(q); MO.off = false; } catch (e) { st = 'off'; MO.off = true; }
+    if (seq !== MO.seq || inp.value.trim() !== q) return;
+    const seen = new Set(loc.map(r => r.k)), all = loc.slice();
+    for (const r of on) { if (!r.t || !r.a) continue; r.k = moKey(r.t, r.a); if (r.art) moArtSave(r.k, r.art);
+      const j = all.findIndex(x => x.k === r.k); if (j >= 0) { if (!all[j].art) Object.assign(all[j], {art: r.art, y: r.y, url: r.url, src: all[j].src === 'mo' ? r.src : all[j].src}); continue; }
+      if (seen.has(r.k)) continue; seen.add(r.k); all.push(r); }
+    moDraw(inp, q, all.slice(0, 7), st);
+  }, 260);
+}
+function moDraw(inp, q, list, st) {
+  const dd = inp._modd; inp._mor = [...list, {own: true, t: q}];
+  const head = st === 'off' ? `<div class="mo-off"><i></i>Hors ligne : je cherche dans les morceaux de l’appli</div>` : (!list.length && st === 'load' ? `<div class="mo-h">Je cherche…</div>` : '');
+  dd.innerHTML = head + list.map((r, i) => `<button type="button" class="mo-r" role="option" data-i="${i}">${moCover(r, 40, 8)}<span class="mo-tx"><b>${moHl(r.t, q)}</b><small>${moHl(r.a, q)}${r.y ? ' · ' + esc(r.y) : ''}</small></span><span class="mo-n">${moRowNote(r)}</span></button>`).join('')
+    + (o => o.own === false ? '' : `<button type="button" class="mo-r mo-own" role="option" data-i="${list.length}"><span class="mo-plus">+</span><span class="mo-tx"><b>${esc(o.ownLabel || 'Mon morceau à moi')}</b><small>« ${esc(q)} » ${st === 'off' ? 'je le rangerai quand tu auras du réseau' : 'n’est pas dans la liste'}</small></span></button>`)(inp._mo);
+  if (inp._mo.own === false) inp._mor.pop();
+  dd.hidden = document.activeElement !== inp;
+}
+function moPick(inp, i) {
+  const r = inp._mor && inp._mor[i]; if (!r) return;
+  inp._modd.hidden = true; inp._mopicked = true;
+  const song = r.own ? null : {k: r.k, t: r.t, a: r.a, y: r.y || '', art: r.art || moArts()[r.k] || '', url: r.url || '', src: r.src || 'mo'};
+  if (inp._mo.onPick) inp._mo.onPick(song, r);
+}
+
+/* ── Créer : le titre choisit le morceau ── */
+function moEdLink() {
+  let h = $('mo-link'); const ta = $('f-artist');
+  if (!crOn() || !ta || typeof draft === 'undefined' || !draft) { if (h) h.remove(); return; }
+  if (!h) { (ta.closest('.ed-ta') || ta).insertAdjacentHTML('afterend', '<div id="mo-link"></div>'); h = $('mo-link'); }
+  const s = draft.song;
+  document.body.classList.remove('mo-said');
+  if (!s) { h.innerHTML = ''; return; }
+  const k = moCat(s.k), x = CATALOG[k], empty = !draft.parts.some(p => p.chords.length);
+  h.innerHTML = `<div class="mo-chosen">${moCover(s, 44, 9)}<span class="mo-tx"><small>Rangée avec</small><b>${esc(s.t)}</b><small>${esc(s.a)}${s.y ? ' · ' + esc(s.y) : ''}</small></span><button type="button" class="mo-chg" onclick="moUnlink()">Changer</button></div>`
+    + (x && !draft._moSaid ? `<div class="mo-say">${mediSVG('neutre', {size: 38})}<div><p>${empty ? 'Il y a la fiche de l’équipe pour ce morceau. Tu pars d’elle, ou tu fais la tienne ?' : 'Il y a la fiche de l’équipe pour ce morceau. Tu veux son rythme ?'}</p>
+      <div class="mo-say-b">${empty ? `<button type="button" class="mo-b or" onclick="moFromTeam(${k})">Partir d’elle</button>` : ''}<button type="button" class="mo-b" onclick="moTeamRhythm(${k})">Prendre son rythme</button><button type="button" class="mo-b gh" onclick="draft._moSaid=1;moEdLink()">${empty ? 'Faire la mienne' : 'Non merci'}</button></div></div></div>` : '');
+  document.body.classList.toggle('mo-said', !!h.querySelector('.mo-say'));   // Médi une seule fois à l'écran
+}
+function moSetSong(song) {
+  if (!draft) return;
+  if (song) { draft.song = song; $('f-title').value = song.t; draft.title = song.t; if (song.a) { $('f-artist').value = song.a; draft.artist = song.a; } moArtCopy(song).then(() => { try { edSyncSave(); } catch (e) {} moEdLink(); }); }
+  else delete draft.song;
+  delete draft._moSaid;
+  try { edSyncSave(); edTlSugg(); } catch (e) {}
+  moEdLink();
+}
+function moUnlink() { delete draft.song; delete draft._moSaid; moEdLink(); const t = $('f-title'); t.focus(); t.select(); }
+function moFromTeam(k) {
+  const x = CATALOG[k]; if (!x || !draft) return;
+  const pt = newPart(''); pt.chords = x.ch.map(newChord); pt.rhythm = rhFromPat(x.pat); draft.parts = [pt];
+  draft.capo = x.capo; draft.bpm = x.bpm; draft.difficulty = x.d; draft.memo = draft.memo || (x.m + CAT_NOTE);
+  draft.blocks = Object.assign(draft.blocks || {}, {capo: x.capo > 0, tempo: true});
+  try { $('f-bpm').value = x.bpm; $('f-capo').value = x.capo; edCapoSync(); } catch (e) {}
+  draft._moSaid = 1; renderParts(); moEdLink(); toast('C’est ta fiche maintenant : change ce que tu veux.');
+}
+function moTeamRhythm(k) {
+  const x = CATALOG[k]; if (!x || !draft) return;
+  const p = draft.parts[0] || (draft.parts[0] = newPart('')); p.rhythm = rhFromPat(x.pat); delete p.way;
+  if (!draft.bpm) { draft.bpm = x.bpm; try { $('f-bpm').value = x.bpm; } catch (e) {} }
+  draft._moSaid = 1; renderParts(); moEdLink(); toast('Le rythme de la fiche de l’équipe est sur ta partie.');
+}
+function moEdAttach() {
+  if (!crOn()) return;
+  moAttach($('f-title'), {after: el => el, onPick: s => moSetSong(s)});
+  const t = $('f-title'); if (t && !t._moIn) { t._moIn = 1; t.addEventListener('input', () => { if (draft && draft.song && moN(t.value) !== moN(draft.song.t)) { delete draft.song; delete draft._moSaid; moEdLink(); } }); }
+}
+{ const _rp = renderParts; renderParts = function (...a) { const r = _rp.apply(this, a); try { if (crOn() && curView === 'ed') { moEdAttach(); moEdLink(); } } catch (e) {} return r; }; }
+{ const _oe = openEditor; openEditor = function (...a) { const r = _oe.apply(this, a); try { moEdAttach(); moEdLink(); } catch (e) {} return r; }; }
+// une fiche tapée sans choisir dans la liste : si le titre est un morceau connu de l'appli, elle se range avec lui
+{ const _sv = saveSheet; saveSheet = async function (...a) {
+  try { if (crOn() && draft && !draft.song) { const t = $('f-title').value, ar = $('f-artist').value, n = moN(t);
+    const m = CATALOG.find(x => moN(x.t) === n && (!ar.trim() || moKey(x.t, x.a) === moKey(t, ar))) || MO_200.find(x => moN(x.t) === n && (!ar.trim() || moKey(x.t, x.a) === moKey(t, ar)));
+    if (m) draft.song = {k: moKey(m.t, m.a), t: m.t, a: m.a, src: 'mo', art: moArts()[moKey(m.t, m.a)] || ''}; } } catch (e) {}
+  if (draft) delete draft._moSaid;
+  return _sv.apply(this, a);
+}; }
+// les fiches de l'équipe ajoutées au carnet gardent leur morceau
+{ const _ca = catAdd; catAdd = async function (x) { const sh = await _ca(x); try { if (fbOn()) { const k = moKey(x.t, x.a); sh.song = {k, t: x.t, a: x.a, src: 'cat', art: moArts()[k] || ''}; await DB.put('sheets', sh); } } catch (e) {} return sh; }; }
+
+/* ── Créer avec un tuto : le premier écran aussi ── */
+{ const _pr = crPreRender; crPreRender = function (...a) { const r = _pr.apply(this, a); try { if (crOn() && CR.pre && CR.pre.step !== 2) moAttach($('cr-pre-q'), {onPick: s => { if (!CR.pre) return; CR.pre.song = s; if (s) { CR.pre.q = s.t; CR.pre.a = s.a || ''; $('cr-pre-q').value = s.t; $('cr-pre-a').value = s.a || ''; crPreGo(); } else $('cr-pre-a').focus(); }}); } catch (e) {} return r; }; }
+{ const _pd = crPreDone; crPreDone = function (...a) { const s = CR.pre && CR.pre.song; const r = _pd.apply(this, a); try { if (s && draft) moSetSong(s); } catch (e) {} return r; }; }
+
+/* ── Découvrir : la recherche ouvre la page du morceau ── */
+function moDiscAttach() {
+  const q = $('disc-q'); if (!q || !crOn()) return;
+  moAttach(q, {after: el => el.closest('.search-bar') || el, ownLabel: 'Chercher les tutos', onPick: (s, r) => { q.blur(); if (s) moSong(s); else discGo(r.t, ''); }});
+}
+{ const _dr = dsRender; dsRender = function (...a) { const r = _dr.apply(this, a); try { moDiscAttach();
+  document.querySelectorAll('#disc-body .ds-sh h2').forEach(h => { if (/plus gardés/.test(h.textContent)) h.textContent = 'Les plus joués à la guitare'; });
+  const b = document.querySelector('#disc-body .ds-say .bulle'); if (b) b.textContent = 'Ce soir, on joue quoi ? Voilà les morceaux les plus joués à la guitare.'; } catch (e) {} return r; }; }
+// la page d'un morceau de l'appli passe par la même page
+dsSong = k => { const x = CATALOG[k]; if (x) moSong({k: moKey(x.t, x.a), t: x.t, a: x.a, src: 'cat'}); };
+
+/* ── la page d'un morceau ── */
+async function moSong(s) {
+  s = {...s, k: s.k || moKey(s.t, s.a)};
+  const k = moCat(s.k), x = CATALOG[k], mine = moMine(s.k), lk = x && dsLikes().includes('cat:' + x.t);
+  if (!s.art) s.art = moArts()[s.k] || '';
+  const lis = s.url ? `<a class="mo-lis" href="${esc(s.url)}" target="_blank" rel="noopener">Écouter sur ${s.src === 'dz' ? 'Deezer' : 'Apple Music'} ›</a>` : '';
+  let h = `<div class="ds-head mo-head"><span id="mo-hcv">${moCover(s, 96, 16)}</span><div><h2>${esc(s.t)}</h2><small>${esc(s.a)}${s.y ? ' · ' + esc(s.y) : ''}${x && x.capo ? ` · capo ${x.capo}` : ''}</small>${lis}</div></div>`;
+  if (x) h += `<div class="ds-best"><div class="ds-bh">${mediSVG('contente', {size: 26})}<b>La version de l’équipe</b><small>préparée par Médi</small></div>
+      <div class="ds-bc">${[...new Set(x.ch)].map(esc).join(' · ')}</div>
+      <div class="ds-bs"><span>${dsIc('heart', 14)}${lk ? 1 : 0}</span><span>${dsIc('carnet', 14)}${mine.length ? 'dans ton carnet' : 'pas encore dans ton carnet'}</span><button type="button" class="mp-btn cr" onclick="dsVer(${k})">Ouvrir</button></div></div>`;
+  h += mine.map(m => `<button type="button" class="ds-last" onclick="dsGoSheet('${m.id}')">${moCover(m.song || {t: m.title}, 42, 10)}<span class="t"><small>Ta version</small><b>${esc(m.title)}</b></span>${dsIc('rt', 16)}</button>`).join('');
+  if (!x && !mine.length) {
+    h += `<div class="mo-say">${mediSVG('curieuse', {size: 42})}<div><p>Personne ne l’a encore écrite. On la fait ensemble avec un tuto ? Tu notes les accords pendant qu’il joue.</p></div></div>
+      <button type="button" class="mp-btn or mo-wide" onclick="moTuto(${moArg(s)})">Créer la fiche avec un tuto</button>
+      <button type="button" class="mp-btn dk mo-wide" id="mo-watch" onclick="moWatch(${moArg(s)})">${moWatched(s.k) ? 'Je te préviendrai' : 'Me prévenir quand une version arrive'}</button>`;
+    moMiss(s);
+  } else {
+    h += `<button type="button" class="mp-btn dk mo-wide" onclick="moCreate(${moArg(s)})">Créer ma version</button>`;
+    h += `<button type="button" class="ds-last" onclick="dpClose($('ds-song'));discGo('${dsQ(s.t)}','${dsQ(s.a)}')"><span class="ds-mur">${dsIc('play', 18)}</span><span class="t"><small>Les tutos</small><b>Apprendre ${esc(s.t)} en vidéo</b></span>${dsIc('rt', 16)}</button>`;
+  }
+  if (x || mine.length) h += `<div class="ds-soon">${mediSVG('clin', {size: 30})}<span>Les versions des autres guitaristes arriveront ici avec les comptes.</span></div>`;
+  dpOpen('ds-song', h, 'mp-full mo-song');
+  if (!s.art && navigator.onLine !== false) try {   // la vraie pochette, si on la trouve
+    const r = (await moOnline(s.t + ' ' + moA1(s.a))).find(r => moKey(r.t, r.a) === s.k);
+    if (r && r.art) { moArtSave(s.k, r.art); const c = $('mo-hcv'); if (c) c.innerHTML = moCover({...s, art: r.art}, 96, 16);
+      if (r.url && !s.url) { const d = document.querySelector('#ds-song .mo-head > div'); if (d && !d.querySelector('.mo-lis')) d.insertAdjacentHTML('beforeend', `<a class="mo-lis" href="${esc(r.url)}" target="_blank" rel="noopener">Écouter sur ${r.src === 'dz' ? 'Deezer' : 'Apple Music'} ›</a>`); } }
+  } catch (e) {}
+}
+const MO_ARGS = [];
+const moArg = s => { MO_ARGS.push(s); if (MO_ARGS.length > 50) MO_ARGS.shift(); return `MO_ARGS[${MO_ARGS.length - 1}]`; };
+function moCreate(s) {
+  document.querySelectorAll('.dp-ov').forEach(dpClose); newSheet();
+  setTimeout(() => { try { moSetSong({...s, art: s.art || moArts()[s.k] || ''}); } catch (e) {} }, 60);
+}
+function moTuto(s) {
+  document.querySelectorAll('.dp-ov').forEach(dpClose);
+  newSheetTuto();
+  setTimeout(() => { if (!CR.pre) return; CR.pre.q = s.t; CR.pre.a = s.a || ''; CR.pre.song = {...s, art: s.art || moArts()[s.k] || ''}; crPreGo(); }, 80);
+}
+// les morceaux cherchés sans fiche : la liste des prochaines fiches à écrire
+function moMiss(s) { const l = LS.get('gms_mo_miss', []) || [], o = l.find(z => z.k === s.k); if (o) { o.n++; o.at = Date.now(); } else l.push({k: s.k, t: s.t, a: s.a, n: 1, at: Date.now()}); LS.set('gms_mo_miss', l.slice(-300)); }
+const moWatched = k => (LS.get('gms_mo_watch', []) || []).includes(k);
+function moWatch(s) {
+  const l = LS.get('gms_mo_watch', []) || [];
+  if (!l.includes(s.k)) l.push(s.k); LS.set('gms_mo_watch', l);
+  const b = $('mo-watch'); if (b) b.textContent = 'Je te préviendrai';
+  toast('C’est noté : je te préviens dès que les versions des autres arrivent dans l’appli.');
+}

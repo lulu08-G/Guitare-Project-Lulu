@@ -1,0 +1,35 @@
+/* ═══════ Les morceaux (bêta, 30/11) : la liste déroulante sous le titre, « Rangée avec », la page d'un morceau ═══════ */
+.mo-dd{background:var(--card);border:1px solid var(--card3);border-radius:16px;padding:6px;display:flex;flex-direction:column;gap:2px;margin:6px 0 10px;position:relative;z-index:5;max-width:560px}
+.mo-dd[hidden]{display:none}
+.mo-r{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;width:100%;min-height:52px;padding:6px;border:0;border-radius:11px;background:none;color:var(--cream);font:inherit;text-align:left;cursor:pointer}
+.mo-r:hover,.mo-r.on,.mo-r:focus-visible{background:var(--card3);outline:none}
+.mo-tx{min-width:0;display:flex;flex-direction:column}
+.mo-tx b{font-weight:600;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mo-tx small{color:var(--cream3);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mo-r mark{background:none;color:var(--gold)}
+.mo-n{font-size:11px;line-height:1.25;color:var(--cream3);text-align:right}
+.mo-own{grid-template-columns:40px 1fr}
+.mo-plus{width:40px;height:40px;border-radius:8px;border:1.5px dashed var(--card3);display:grid;place-items:center;color:var(--gold);font-size:20px}
+.mo-h,.mo-off{font-size:12px;color:var(--cream3);padding:6px 8px 4px;display:flex;align-items:center;gap:7px}
+.mo-off i{width:7px;height:7px;border-radius:50%;background:var(--cream3)}
+.mo-cv{display:block;object-fit:cover;flex:none;background:var(--card3)}
+.mo-noimg{visibility:hidden}
+#mo-link{display:flex;flex-direction:column;gap:10px;margin:8px 0 4px}
+#mo-link:empty{display:none}
+.mo-chosen{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:8px}
+.mo-chosen .mo-tx b{font:800 16px var(--display)}
+.mo-chg{margin-left:auto;flex:none;height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--card3);background:none;color:var(--cream3);font-size:12.5px;cursor:pointer}
+.mo-say{display:flex;align-items:flex-end;gap:8px}
+.mo-say>svg{flex:none}
+.mo-say>div{background:var(--bulle);color:var(--bulle-ink);border-radius:16px 16px 16px 4px;padding:10px 12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.mo-say p{margin:0;font-size:14px;line-height:1.4}
+.mo-say-b{display:flex;flex-wrap:wrap;gap:6px}
+.mo-b{height:36px;padding:0 14px;border-radius:18px;border:0;background:var(--cream);color:var(--ink);font:800 13px var(--display);cursor:pointer}
+.mo-b.or{background:var(--gold)}
+.mo-b.gh{background:none;color:var(--bulle-ink);border:1px solid currentColor;opacity:.8}
+.mo-head{align-items:center}
+.mo-lis{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--cream3);text-decoration:underline;text-underline-offset:3px}
+.mp-btn.mo-wide{width:100%;flex:none}
+body.mo-said #cr-hint{display:none}
+.mo-song .dp-b{display:flex;flex-direction:column;gap:14px}
+.mo-b:focus-visible,.mo-chg:focus-visible,.mo-lis:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
