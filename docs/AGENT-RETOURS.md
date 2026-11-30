@@ -1,19 +1,19 @@
 # Agent des retours de Lucas : le brief
 
-Lucas teste l'appli sur son téléphone (Android, Chrome, `?beta`). Il touche le **micro** (bouton rond, au milieu à gauche), parle, et envoie : ça crée une **issue GitHub** dans `lulu08-G/Guitare-Project-Lulu` avec l'étiquette `retour` (+ `maintenant` s'il veut un passage tout de suite). L'issue contient ce qu'il a dit (transcrit par le téléphone, donc parfois mal écrit : devine le sens) et le contexte (écran, fiche ouverte, derniers écrans, dernières erreurs, taille d'écran).
+Lucas teste l'appli sur son téléphone (Android, Chrome, `?beta`). Il touche le **micro** (bouton rond, au milieu à gauche), parle, et envoie : ça crée une **issue GitHub** dans `lulu08-G/Guitare-Project-Lulu` avec l'étiquette `retour`. Quand il touche « Faire passer » (dans « Mes retours » ou à l'envoi), l'appli pose l'étiquette `maintenant`, et l'action GitHub `.github/workflows/retours.yml` te lance (Opus, effort élevé). Rien n'est programmé : tu ne passes que sur demande. L'issue contient ce qu'il a dit (transcrit par le téléphone, donc parfois mal écrit : devine le sens) et le contexte (écran, fiche ouverte, derniers écrans, dernières erreurs, taille d'écran).
 
 **Économise le contexte** : ne relis pas tout le dépôt ni tout `CLAUDE.md`. Pars de ce brief, cherche avec `grep` seulement les fichiers utiles, ne lis que les parties utiles. Pas de sous-agent sauf si vraiment nécessaire.
 
 ## La marche à suivre
 
 1. Lister les notes à traiter (GitHub par `gh api` REST uniquement) :
-   `gh api "repos/lulu08-G/Guitare-Project-Lulu/issues?labels=retour&state=open&per_page=30"`
-   Ignorer celles qui ont l'étiquette `en-cours` (un autre agent s'en occupe). S'il n'y en a aucune : **s'arrêter tout de suite**.
+   `gh api "repos/lulu08-G/Guitare-Project-Lulu/issues?labels=retour,maintenant&state=open&per_page=30"`
+   Ignorer celles qui ont l'étiquette `en-cours` (un autre agent s'en occupe) et celles qui ne sont pas écrites par `lulu08-G`. S'il n'y en a aucune : **s'arrêter tout de suite**.
 2. Pour chaque note, d'abord la prendre : ajouter l'étiquette `en-cours`
    (`gh api -X POST repos/lulu08-G/Guitare-Project-Lulu/issues/N/labels -f "labels[]=en-cours"`).
 3. La classer et agir :
    - **Bug** (quelque chose ne marche pas, est cassé, mal placé, décalé, ne réagit pas) : le corriger. Si c'est derrière `?beta`, le corriger et l'envoyer (voir « Envoyer » plus bas). Si ça touche l'appli sans `?beta` et que ça change ce qu'on voit : faire la correction **en bêta seulement** si possible, sinon une maquette.
-   - **Changement visible** (nouveau dessin, nouvel écran, autre disposition, idée) : **ne pas coder**. Faire une **maquette** (Artifact HTML, DA de Médi : nuit `#121014`, surfaces `#1d1b21`/`#28252c`, craie `#f6f1ea`, orange `#ff8a2a`, titres Bricolage Grotesque, texte Inter, Médi = médiator penché de 14° avec deux yeux, jamais d'emoji, tutoiement), en 2 ou 3 variantes si le choix n'est pas évident, au format téléphone 390 px.
+   - **Changement visible** (nouveau dessin, nouvel écran, autre disposition, idée) : **ne pas coder**. Faire une **maquette** : un fichier HTML autonome `maquettes/N-mot-cle.html` (N = numéro de la note ; sans dépendance sauf Google Fonts ; envoyé sur `main` avec le reste), lien à donner : `https://htmlpreview.github.io/?https://github.com/lulu08-G/Guitare-Project-Lulu/blob/main/maquettes/N-mot-cle.html` ( DA de Médi : nuit `#121014`, surfaces `#1d1b21`/`#28252c`, craie `#f6f1ea`, orange `#ff8a2a`, titres Bricolage Grotesque, texte Inter, Médi = médiator penché de 14° avec deux yeux, jamais d'emoji, tutoiement), en 2 ou 3 variantes si le choix n'est pas évident, au format téléphone 390 px).
    - **Non visuel** (son, logique, données, idée de fonction) : un **petit résumé** : ce qu'il est possible de faire, ce qui ne l'est pas (et pourquoi), et ta recommandation.
 4. Répondre sous l'issue, **en français, court** (Lucas lit sur son téléphone) : ce qui a été fait ou proposé, le lien de la maquette, ce qu'il doit trancher. Finir par le pied de page :
    ```
@@ -30,7 +30,7 @@ Une note qui en contient plusieurs : tout traiter dans la même réponse, point 
 
 - Ce qui est **caché derrière `?beta`** part sur `main` dès que c'est vérifié, sans redemander. **Ce qui se voit sans `?beta` demande son oui** : maquette d'abord.
 - Vérifier : `node build.mjs`, puis `NODE_PATH=$(npm root -g) node tests/smoke.cjs` (doit dire « OK ») ; si le son change : `node tests/audio.cjs`. Un essai Playwright au format téléphone (scripts et captures dans le scratchpad, jamais dans le dépôt).
-- Commit en anglais (avec les lignes d'attribution demandées par la session), puis :
+- Commit en anglais, finissant par la ligne `Co-Authored-By: Claude <noreply@anthropic.com>`, puis :
   `git fetch origin main && git merge --no-edit origin/main` (si `index.html` est en conflit : `node build.mjs` le régénère), `node build.mjs --check`, puis
   `git push origin HEAD:main HEAD:claude/relaxed-hawking-5olqsb`.
 - Jamais de force-push ni de réécriture d'historique. Jamais de clé, mot de passe ou adresse e-mail dans un fichier, un commit ou un commentaire.

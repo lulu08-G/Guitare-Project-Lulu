@@ -5,7 +5,7 @@
    les dernières erreurs. La clé GitHub reste sur le téléphone (gms_dbg_tok), elle ne part que vers api.github.com.
    Les agents traitent les notes ouvertes, répondent dessous et les ferment (étiquette « traité ») : voir docs/AGENT-RETOURS.md. */
 const DBG_REPO = 'lulu08-G/Guitare-Project-Lulu';
-const DBG = {rec: null, on: false, txt: '', live: '', now: false, err: [], nav: []};
+const DBG = {wait: [], rec: null, on: false, txt: '', live: '', now: false, err: [], nav: []};
 // les dernières erreurs et les derniers écrans, pour que l'agent n'ait rien à chercher
 (function dbgWatch() {
   if (!(typeof fsBeta === 'function' && fsBeta())) return;
@@ -141,11 +141,22 @@ async function dbgList() {
   try { const r = await fetch(`https://api.github.com/repos/${DBG_REPO}/issues?labels=retour&state=all&per_page=20`, {headers: dbgTok() ? {Authorization: 'Bearer ' + dbgTok()} : {}}); l = r.ok ? await r.json() : []; } catch (e) {}
   const box = p.querySelector('.dbg-ls'); if (!box) return;
   const out = dbgOut().map(it => `<div class="dbg-it"><span class="dbg-st w">à envoyer</span><b>${esc(it.title.replace(/^Retour : /, ''))}</b></div>`).join('');
-  box.innerHTML = out + (l.length ? l.map(i => {
-    const lb = i.labels.map(x => x.name), st = i.state === 'closed' ? ['ok', 'traité'] : lb.includes('en-cours') ? ['c', 'en cours'] : lb.includes('maintenant') ? ['n', 'agent demandé'] : ['w', 'en attente'];
-    return `<button type="button" class="dbg-it" onclick="dbgOne(${i.number},this)"><span class="dbg-st ${st[0]}">${st[1]}</span><b>${esc(i.title.replace(/^Retour : /, ''))}</b><small>${new Date(i.created_at).toLocaleDateString('fr-FR')}</small></button>`;
+  const wait = l.filter(i => i.state === 'open' && !i.labels.some(x => x.name === 'maintenant' || x.name === 'en-cours'));
+  box.innerHTML = out + (wait.length > 1 ? `<button type="button" class="dbg-go all" onclick="dbgGoAll()">Faire passer un agent sur les ${wait.length} notes</button>` : '') + (l.length ? l.map(i => {
+    const lb = i.labels.map(x => x.name), st = i.state === 'closed' ? ['ok', 'traité'] : lb.includes('en-cours') ? ['c', 'en cours'] : lb.includes('maintenant') ? ['n', 'agent demandé'] : ['w', 'personne n’est passé'];
+    return `<div class="dbg-row"><button type="button" class="dbg-it" onclick="dbgOne(${i.number},this)"><span class="dbg-st ${st[0]}">${st[1]}</span><b>${esc(i.title.replace(/^Retour : /, ''))}</b><small>${new Date(i.created_at).toLocaleDateString('fr-FR')}</small></button>${st[0] === 'w' ? `<button type="button" class="dbg-go" data-n="${i.number}" onclick="dbgGo([${i.number}])">Faire passer</button>` : ''}</div>`;
   }).join('') : (out ? '' : '<p class="dbg-small">Rien pour l’instant.</p>'));
+  DBG.wait = wait.map(i => i.number);
 }
+// « Faire passer » : l'étiquette « maintenant » lance l'agent (action GitHub .github/workflows/retours.yml)
+async function dbgGo(ns) {
+  if (!dbgTok()) { DBG.txt = DBG.txt || ''; dbgKey(); return; }
+  let ok = 0;
+  for (const n of ns) { try { const r = await fetch(`https://api.github.com/repos/${DBG_REPO}/issues/${n}/labels`, {method: 'POST', headers: {Authorization: 'Bearer ' + dbgTok(), Accept: 'application/vnd.github+json', 'Content-Type': 'application/json'}, body: JSON.stringify({labels: ['maintenant']})}); if (r.ok) ok++; } catch (e) {} }
+  toast(ok ? 'Un agent arrive. Ça prend quelques minutes.' : 'Pas réussi : vérifie le réseau ou ta clé.', !ok);
+  if (ok) dbgList();
+}
+function dbgGoAll() { if (DBG.wait && DBG.wait.length) dbgGo(DBG.wait); }
 async function dbgOne(n, el) {
   if (el.nextElementSibling && el.nextElementSibling.classList.contains('dbg-ans')) { el.nextElementSibling.remove(); return; }
   const a = document.createElement('div'); a.className = 'dbg-ans'; a.textContent = '…'; el.after(a);
