@@ -38,7 +38,7 @@ function cmaClose() {
 }
 function cmaBack() { const pi = CMA.pi; cmaClose(); setTimeout(() => cpToggle('ed', pi), 120); }
 const cmaGuess = () => chordGuess(CMA.ch.frets);
-function cmaName() { if (!CMA.nm) CMA.ch.name = CMA.touched ? cmaGuess() : ''; return CMA.ch.name; }
+function cmaName() { CMA.ch.name = CMA.touched ? cmaGuess() || 'Perso' : ''; return CMA.ch.name; }   // le nom ne se change pas (Lucas, 30/11) : Médi le trouve, sinon « Perso »
 function cmaBoard() {
   const c = CMA.ch, NF = 5, W = 236, ml = 22, mt = 38, cw = (W - ml - 18) / 5, rh = 44, H = mt + NF * rh + 26;
   let s = `<svg class="cma-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" onclick="cmaTap(event)" role="img" aria-label="Le manche : touche une case pour poser un doigt">`;
@@ -63,12 +63,12 @@ function cmaBoard() {
 function cmaRender() {
   const o = $('cma'); if (!o) return;
   const nm = cmaName(), any = CMA.touched, edit = CMA.ci >= 0;
-  const sub = nm ? (CMA.nm ? 'ton nom' : 'trouvé par Médi') : any ? 'je ne le connais pas' : '';
+  const known = nm && nm !== 'Perso', sub = known ? 'trouvé par Médi' : any ? 'je ne le connais pas' : '';
   o.innerHTML = `<span class="cp-grab" aria-hidden="true"></span>
     <div class="cma-top">${edit ? '<span></span>' : `<button type="button" class="cma-back" onclick="cmaBack()">${fpI('lt')}Les accords</button>`}${FP_X.replace('fpPopClose()', 'cmaClose()')}</div>
     <div class="cma-lab">${edit ? 'Modifier l’accord' : 'Créer mon accord'}</div>
-    <div class="cma-nm">${fpNameHTML(nm || '?', "'cma'")}<small>${sub}</small></div>
-    <div class="cr-said">${mediSVG('curieuse', {size: 34})}<p>${nm || !any ? 'Touche les cases où tu poses tes doigts. Je trouve le nom tout seul.' : 'Je ne connais pas celui-là. Touche le « ? » pour lui donner un nom court.'}</p></div>
+    <div class="cma-nm"><b>${esc(nm || '?')}</b><small>${sub}</small></div>
+    <div class="cr-said">${mediSVG('curieuse', {size: 34})}<p>${known || !any ? 'Touche les cases où tu poses tes doigts. Je trouve le nom tout seul.' : 'Je ne connais pas celui-là : il s’appellera « Perso ».'}</p></div>
     <div class="cma-b"><div class="cma-step"><button type="button" onclick="cmaBase(-1)" aria-label="Remonter d’une case"${CMA.ch.base <= 1 ? ' disabled' : ''}>${fpI('up')}</button><b>${CMA.ch.base}</b><small>case</small><button type="button" onclick="cmaBase(1)" aria-label="Descendre d’une case">${fpI('dn')}</button></div>
       <div class="cma-board">${cmaBoard()}</div>
       <div class="cma-er"><button type="button" onclick="cmaClear()" aria-label="Effacer">${fpI('eraser')}</button><small>Effacer</small></div></div>
@@ -79,8 +79,7 @@ function cmaTap(e) {
   const si = +hit.dataset.s, f = +hit.dataset.f, c = CMA.ch;
   if (f === 0) c.frets[si] = c.frets[si] === 0 ? -1 : 0;
   else { const abs = c.base + f - 1; if (c.frets[si] === abs) { c.frets[si] = 0; c.fingers[si] = 0; } else { c.frets[si] = abs; c.fingers[si] = autoFinger(c, si, abs); } }
-  CMA.touched = true; if (c.frets[si] >= 0) caNote(si, c.frets[si]);
-  cmaRender();
+  CMA.touched = true; cmaRender();   // pas de son pendant qu'on pose les doigts (Lucas, 30/11)
 }
 function cmaBase(d) {
   const c = CMA.ch, nb = Math.max(1, Math.min(12, c.base + d)), sh = nb - c.base; if (!sh) return;
@@ -95,7 +94,7 @@ function cmaDone() {
   const p = draft.parts[CMA.pi]; if (!p) return cmaClose();
   if (CMA.ci >= 0 && p.chords[CMA.ci]) p.chords[CMA.ci] = c; else { c.id = c.id || uid(); p.chords.push(c); }
   const pi = CMA.pi, add = CMA.ci < 0;
-  cmaClose(); renderParts(); if (add) edChordFly(pi);
+  cmaClose(); renderParts(); if (add) edChordFly(pi); playChord(c, draft.capo);   // il sonne en arrivant, comme les autres
 }
 
 /* ── M1 : toucher un accord ouvre une bulle ── */
@@ -117,7 +116,7 @@ function crChordPop(pi, ci) {
   if (ci < n - 1) acts.push(['rt', 'Le mettre après', `crChMove(${pi},${ci},1)`]);
   acts.push(['trash', 'Retirer', `crChDel(${pi},${ci})`]);
   const vs = crChVariants(ch);
-  fpPopOpen(el, `<div class="fp-ph"><div>${fpNameHTML(ch.name || '?', `'chord',${pi},${ci}`)}<small>${CR_ORD[ci] || (ci + 1) + 'e'} accord ${part}</small></div>${fpActs(acts)}</div>
+  fpPopOpen(el, `<div class="fp-ph"><div><b>${esc(ch.name || '?')}</b><small>${CR_ORD[ci] || (ci + 1) + 'e'} accord ${part}</small></div>${fpActs(acts)}</div>
     ${vs.length > 1 ? `<div class="cr-chv-l">Autres façons de le jouer</div><div class="cr-chv">${vs.map(v => { const c2 = v === ch.name ? ch : newChord(v); return `<button type="button" class="${v === ch.name ? 'on' : ''}" onclick="crChSwap(${pi},${ci},'${esc(v)}')" aria-label="Jouer ${esc(v)} à la place">${chordSVG(c2, {size: .5})}<span>${esc(v)}</span></button>`; }).join('')}</div>` : ''}
     <div class="cr-chb"><button type="button" class="fs-pl cr-chp" onclick="crChPlay(${pi},${ci},this)" aria-label="Écouter ${esc(ch.name || 'l’accord')}">${FB_PLAYO}</button><button type="button" class="cr-chf" onclick="cmaOpen(${pi},${ci})">${fpI('shape')}Changer les doigts</button></div>`, 'cr-chpop');
 }
@@ -145,24 +144,22 @@ function crChSwap(pi, ci, v) {
 { const _o = openChordEditor; openChordEditor = function (pi, ci) { if (crOn() && curView === 'ed' && ci >= 0) { crChordPop(pi, ci); return; } return _o.apply(this, arguments); }; }
 
 /* ── une partie : « Gratter · Arpège » ── */
-const CR_IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="g1" d="M7 6v12"/><path class="g2" d="M12 4v16"/><path class="g3" d="M17 6v12"/></svg>';
-const CR_IA = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="a1" cx="5.5" cy="17" r="2.3"/><circle class="a2" cx="12" cy="12" r="2.3"/><circle class="a3" cx="18.5" cy="7" r="2.3"/></svg>';
 const crArp = p => p && p.way === 'arp';
 function crWayTabs(p, i) {
   const a = crArp(p);
-  return `<div class="cr-way" role="tablist" aria-label="Comment on joue cette partie" data-on="${a ? 1 : 0}"><i class="th" aria-hidden="true"></i>
-    <button type="button" role="tab" aria-selected="${!a}" onclick="crWay(${i},'rh',this)">${CR_IG}Gratter</button><button type="button" role="tab" aria-selected="${a}" onclick="crWay(${i},'arp',this)">${CR_IA}Arpège</button></div>`;
+  return `<div class="cr-swr"><button type="button" class="cr-sw" data-on="${a ? 1 : 0}" role="switch" aria-checked="${a}" aria-label="Gratter ou arpège" onclick="crWay(${i},'${a ? 'rh' : 'arp'}',this)">
+    <span class="l">Gratter</span><svg viewBox="0 0 60 30" aria-hidden="true"><path class="st" d="M3 17H57"/><path class="vb" d="M3 17Q10.5 11 18 17T33 17T48 17T57 17"/><g class="pk"><path transform="translate(-7 -8.6) scale(.083)" d="${FS_BODY}"/></g></svg><span class="r">Arpège</span></button></div>`;
 }
 function crWay(i, w, btn) {
   const p = caPart(i); if (!p || (w === 'arp') === crArp(p)) return;
-  const box = btn && btn.closest('.cr-way'); if (box) { box.dataset.on = w === 'arp' ? 1 : 0; box.classList.add('go'); }   // le curseur glisse d'abord, puis la carte change
+  if (btn) { btn.dataset.on = w === 'arp' ? 1 : 0; btn.classList.add('go'); }   // le médiator glisse d'abord, puis la carte change
   setTimeout(() => {
     if (w === 'arp') {
       p.way = 'arp'; if (!p.arp || !Array.isArray(p.arp.steps)) p.arp = arpEmpty();
       if (!p.chords.length) p.chords.push(newChord(''));
     } else p.way = 'rh';
     CA.sel = null; renderParts();
-  }, 230);
+  }, 420);
 }
 // la grille de l'arpège : six cordes (1 en haut), huit croches ; chaque note montre sa case
 function caGrid(p, i, m) {
@@ -172,7 +169,7 @@ function caGrid(p, i, m) {
   for (let k = 0; k < n; k++) s += `<rect x="${ox + k * gx + 1.5}" y="3" width="${gx - 3}" height="${5 * gy + 22}" rx="7" class="ca-col${k % 2 ? ' et' : ''}${sel && sel.k === k ? ' on' : ''}"/>`;
   for (let r = 0; r < 6; r++) { const y = oy + r * gy; s += `<line x1="${ox}" y1="${y}" x2="${W - 2}" y2="${y}" class="ca-str" stroke-width="${(1 + r * .25).toFixed(2)}"/><text x="${ox - 11}" y="${y + 4}" class="ca-sn">${r + 1}</text>`; }
   for (let k = 0; k < n; k++) {
-    arpStepNotes(st[k], ch, p.arp.bass).forEach(o => {
+    arpStepNotes(st[k], ch, p.arp.bass, k).forEach(o => {
       const x = ox + (k + .5) * gx, y = oy + (5 - o.si) * gy;
       s += `<rect x="${x - 10}" y="${y - 9}" width="20" height="18" rx="6" class="ca-nt${o.bs ? ' bs' : ''}"/><text x="${x}" y="${y + 4.5}" class="ca-nf">${o.fret}</text>`;
     });
@@ -187,10 +184,10 @@ function caMini(p, m) {
   const ch = p.chords[m], st = p.arp.steps, n = st.length, W = 120, ox = 4, oy = 6, gy = 7, gx = (W - ox - 2) / n;
   let s = `<svg class="ca-mini" viewBox="0 0 ${W} ${oy + 5 * gy + 6}" aria-hidden="true">`;
   for (let r = 0; r < 6; r++) s += `<line x1="${ox}" y1="${oy + r * gy}" x2="${W - 1}" y2="${oy + r * gy}" class="ca-str"/>`;
-  for (let k = 0; k < n; k++) arpStepNotes(st[k], ch, p.arp.bass).forEach(o => { s += `<circle cx="${ox + (k + .5) * gx}" cy="${oy + (5 - o.si) * gy}" r="${o.bs ? 3.6 : 2.6}" class="ca-md"/>`; });
+  for (let k = 0; k < n; k++) arpStepNotes(st[k], ch, p.arp.bass, k).forEach(o => { s += `<circle cx="${ox + (k + .5) * gx}" cy="${oy + (5 - o.si) * gy}" r="${o.bs ? 3.6 : 2.6}" class="ca-md"/>`; });
   return s + '</svg>';
 }
-function caName(ch) { if (!ch.nm) { const g = chordGuess(ch.frets); ch.name = g || ''; } return ch.name; }
+function caName(ch) { const g = chordGuess(ch.frets); ch.name = g || (ch.frets.some(f => f > 0) ? 'Perso' : ''); return ch.name; }   // Médi nomme ; inconnu = « Perso »
 function caArpHTML(p, i) {
   const n = p.chords.length, m = Math.min(CA.m[i] || 0, n - 1); CA.m[i] = m;
   const ch = p.chords[m], nm = caName(ch), sel = CA.sel && CA.sel.pi === i ? CA.sel : null;
@@ -199,12 +196,25 @@ function caArpHTML(p, i) {
   const row = `<div class="ca-row"><span class="ca-rl">Les accords</span>${named.length ? p.chords.map((c, j) => c.name ? `<button type="button" class="${j === m ? 'on' : ''}" onclick="caPick(${i},${j})">${esc(c.name)}</button>` : '').join('') : '<em>ils arrivent dès tes premières notes</em>'}<small>trouvés dans ton arpège</small></div>`;
   const nav = `<div class="ca-nav"><button type="button" class="fp-act" onclick="caPick(${i},${m - 1})" aria-label="Mesure d’avant"${m ? '' : ' disabled'}>${fpI('lt')}</button><b>Mesure ${m + 1} <span>sur ${n}</span></b>${n > 1 ? `<button type="button" class="fp-act del" onclick="caDel(${i},${m})" aria-label="Retirer la mesure">${fpI('trash')}</button>` : ''}<button type="button" class="fp-act" onclick="caPick(${i},${m + 1})" aria-label="Mesure d’après"${m < n - 1 ? '' : ' disabled'}>${fpI('rt')}</button></div>`;
   const left = `<div class="ca-ch"><b>${esc(nm || '?')}</b><small>${nm ? 'trouvé' : 'à écrire'}</small>${chordSVG(ch, {size: .62})}<small class="ca-auto">se dessine tout seul</small></div>`;
-  const pick = sel ? `<div class="ca-pick"><div class="ca-pq">Corde ${sel.n}, sur le ${sel.k % 2 ? (sel.k + 1) / 2 + ' et' : sel.k / 2 + 1} · quelle case ?</div><div class="ca-pb">${['x', 0, 1, 2, 3, 4, 5, 7].map(v => `<button type="button" class="${v === 'x' ? 'x' : ''}${ch.frets[caSi(sel.n)] === v && caHas(p, sel.k, sel.n, ch) ? ' on' : ''}" onclick="caSet(${i},${v === 'x' ? "'x'" : v})">${v === 'x' ? '×' : v}</button>`).join('')}</div></div>` : '';
+  const pick = sel ? `<div class="ca-pick"><div class="ca-pq">Corde ${sel.n}, sur le ${sel.k % 2 ? (sel.k + 1) / 2 + ' et' : sel.k / 2 + 1} · quelle case ?</div><div class="ca-pb">${['x', 0, 1, 2, 3, 4, 5, 7].map(v => `<button type="button" class="${v === 'x' ? 'x' : ''}${caFretAt(p, sel.k, sel.n, ch) === v ? ' on' : ''}" onclick="caSet(${i},${v === 'x' ? "'x'" : v})">${v === 'x' ? '×' : v}</button>`).join('')}</div></div>` : '';
   const add = `<button type="button" class="fp-dash ca-add" onclick="caAdd(${i})" aria-label="Ajouter une mesure">${mediSVG('contente', {size: 30})}<span>Une mesure de plus : je reprends tes cordes, tu changes les cases.</span><i aria-hidden="true">+</i></button>`;
   const all = n > 1 ? `<div class="ca-all">${p.chords.map((c, j) => `<button type="button" class="ca-card${j === m ? ' on' : ''}" onclick="caPick(${i},${j})"><span class="ca-ch2"><b>${esc(c.name || '?')}</b>${chordSVG(c, {size: .42})}</span>${caMini(p, j)}</button>`).join('')}</div>` : '';
   return `${row}${nav}<div class="ca-ed">${left}<div class="ca-gw">${caGrid(p, i, m)}</div></div>${pick}${add}${all}${caRecHTML(p, i)}`;
 }
-const caHas = (p, k, n, ch) => arpStepNotes(p.arp.steps[k], ch, p.arp.bass).some(o => o.si === caSi(n));
+const caHas = (p, k, n, ch) => arpStepNotes(p.arp.steps[k], ch, p.arp.bass, k).some(o => o.si === caSi(n));
+const caFretAt = (p, k, n, ch) => { const o = arpStepNotes(p.arp.steps[k], ch, p.arp.bass, k).find(o => o.si === caSi(n)); return o ? o.fret : null; };
+// l'accord principal de la mesure, d'après ses notes : la case la plus jouée sur chaque corde (Lucas, 30/11)
+function caChordFrom(ch) {
+  const N = ch.arpN || [], fr = [-1, -1, -1, -1, -1, -1], cnt = {};
+  N.forEach(st => (st || []).forEach(o => { const k = o.s + ':' + o.f; cnt[k] = (cnt[k] || 0) + 1; }));
+  for (let si = 0; si < 6; si++) { let best = -1, bc = 0; Object.keys(cnt).forEach(k => { const [s2, f] = k.split(':').map(Number); if (s2 === si && cnt[k] > bc) { bc = cnt[k]; best = f; } }); fr[si] = best; }
+  if (fr.every(f => f < 0)) return;
+  ch.frets = fr; ch.fingers = [0, 0, 0, 0, 0, 0]; ch.base = 1;
+  const hi = Math.max(...fr); if (hi > 5) ch.base = Math.max(1, Math.min(...fr.filter(f => f > 0)));
+  fr.forEach((f, si) => { if (f > 0) ch.fingers[si] = autoFinger(ch, si, f); });
+}
+// les cordes jouées à chaque croche, toutes mesures confondues (pour que la fiche sache qu'il y a un arpège)
+function caSteps(p) { p.arp.steps = p.arp.steps.map((_, k) => [...new Set(p.chords.flatMap(c => Array.isArray(c.arpN) ? (c.arpN[k] || []).map(o => String(6 - o.s)) : []))]); }
 function caPick(i, m) { const p = caPart(i); if (!p || m < 0 || m >= p.chords.length) return; CA.m[i] = m; CA.sel = null; renderParts(); }
 function caTap(e, i) {
   const hit = e.target.closest('.hit'); if (!hit) return;
@@ -215,19 +225,13 @@ function caTap(e, i) {
 }
 function caSet(i, v) {
   const p = caPart(i), s = CA.sel; if (!p || !s) return;
-  const m = CA.m[i] || 0, ch = p.chords[m], si = caSi(s.n), st = p.arp.steps;
-  const keep = (st[s.k] || []).filter(r => { const o = arpStepNotes([r], ch, p.arp.bass)[0]; return !o || o.si !== si; });
-  if (v === 'x') st[s.k] = keep;
-  else {
-    // une note sur les cordes 4 à 6 = la basse (au pouce) : elle suit l'accord de chaque mesure (Do sur la 5, Sol sur la 6…)
-    const bass = s.n >= 4;
-    st[s.k] = [...keep.filter(r => !(bass && r === 'B')), bass ? 'B' : String(s.n)];
-    if (bass) for (let j = 0; j < si; j++) ch.frets[j] = -1;
-    ch.frets[si] = v; ch.fingers[si] = v > 0 ? autoFinger(ch, si, v) : 0;
-    if (v > 0 && ch.base > v) ch.base = 1;
-    caNote(si, v);
-  }
-  CA.sel = null; ch.nm = 0; caName(ch); renderParts();
+  const m = CA.m[i] || 0, ch = p.chords[m], si = caSi(s.n);
+  if (!Array.isArray(ch.arpN)) ch.arpN = Array.from({length: p.arp.steps.length}, () => []);   // chaque croche devient libre
+  const at = (ch.arpN[s.k] || []).filter(o => o.s !== si);
+  if (v !== 'x') { at.push({s: si, f: v}); caNote(si, v); }
+  ch.arpN[s.k] = at;
+  caChordFrom(ch); caSteps(p);
+  CA.sel = null; caName(ch); renderParts();
 }
 function caAdd(i) {
   const p = caPart(i); if (!p) return;
@@ -236,8 +240,8 @@ function caAdd(i) {
 }
 function caDel(i, m) {
   const p = caPart(i); if (!p || p.chords.length < 2) return;
-  const c = p.chords.splice(m, 1)[0]; CA.m[i] = Math.max(0, m - 1); CA.sel = null; renderParts();
-  toast('Mesure retirée', false, () => { p.chords.splice(m, 0, c); renderParts(); });
+  const c = p.chords.splice(m, 1)[0]; CA.m[i] = Math.max(0, m - 1); CA.sel = null; caSteps(p); renderParts();
+  toast('Mesure retirée', false, () => { p.chords.splice(m, 0, c); caSteps(p); renderParts(); });
 }
 
 /* ── l'arpège enregistré : la prise joue sur la fiche, et Médi essaie de le lire (bêta) ── */
@@ -275,15 +279,13 @@ function caReadBuf(buf, a, b, bpm, capo) {
     if (best) notes.push({k: Math.round((h.t - t0) / cell), si: best.si, fr: best.fr});
   });
   if (notes.length < 3) return null;
-  const nm = Math.min(8, Math.floor(notes[notes.length - 1].k / 8) + 1), chords = [], steps = Array.from({length: 8}, () => []);
+  const nm = Math.min(8, Math.floor(notes[notes.length - 1].k / 8) + 1), chords = [];
   for (let m = 0; m < nm; m++) {
-    const c = newChord(''), mine = notes.filter(o => Math.floor(o.k / 8) === m);
-    mine.forEach(o => { c.frets[o.si] = o.fr; c.fingers[o.si] = o.fr > 0 ? autoFinger(c, o.si, o.fr) : 0; });
-    c.name = chordGuess(c.frets); chords.push(c);
+    const c = newChord(''); c.arpN = Array.from({length: 8}, () => []);
+    notes.filter(o => Math.floor(o.k / 8) === m).forEach(o => { const at = c.arpN[o.k % 8]; if (!at.some(x => x.s === o.si)) at.push({s: o.si, f: o.fr}); });
+    caChordFrom(c); caName(c); chords.push(c);
   }
-  const role = o => o.si <= 2 ? 'B' : String(6 - o.si);   // les cordes 4 à 6 = la basse, qui suit l'accord de chaque mesure
-  notes.filter(o => o.k < 8).forEach(o => { const r = role(o); if (!steps[o.k].includes(r)) steps[o.k].push(r); });
-  if (!steps.some(s => s.length)) notes.forEach(o => { const k = o.k % 8, r = role(o); if (!steps[k].includes(r)) steps[k].push(r); });
+  const steps = Array.from({length: 8}, (_, k) => [...new Set(chords.flatMap(c => c.arpN[k].map(o => String(6 - o.s))))]);
   return {steps, chords};
 }
 function caReadApply(i, fix) {
@@ -302,7 +304,7 @@ function caReadApply(i, fix) {
 { const _rp = renderParts; renderParts = function (...a) {
   const r = _rp.apply(this, a);
   try {
-    if (crOn() && curView === 'ed' && draft) document.querySelectorAll('#parts-ed .part-card').forEach(card => {
+    if (crOn() && draft) document.querySelectorAll('#parts-ed .part-card').forEach(card => {
       const i = +card.dataset.i, p = draft.parts[i], b = card.querySelector('.pc-b'); if (!p || !b) return;
       card.classList.toggle('cr-arpm', crArp(p));
       b.insertAdjacentHTML('afterbegin', crWayTabs(p, i));

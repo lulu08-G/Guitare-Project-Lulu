@@ -414,7 +414,7 @@ function l26ArpSrc() {   // l'arpège d'une de tes fiches s'il y en a un, sinon 
 }
 function l26ArpTl(A) {
   const hits = [];
-  A.chords.forEach((cn, b) => { const ch = newChord(cn); for (let i = 0; i < 8; i++) arpStepNotes(A.a.steps[i], ch, A.a.bass).forEach(o => {
+  A.chords.forEach((cn, b) => { const ch = A.chs && A.chs[b] || newChord(cn); for (let i = 0; i < 8; i++) arpStepNotes(A.a.steps[i], ch, A.a.bass, i).forEach(o => {   // les vrais accords de la fiche (cases perso, arpège écrit note par note)
     const role = o.bs ? 'B' : ({3: '3', 4: '2', 5: '1'})[o.si];
     hits.push({t: b * 8 + i, s: o.si, bs: o.bs, f: L26_FING[role] || '·', a: o.bs ? .95 : .62});
   }); });

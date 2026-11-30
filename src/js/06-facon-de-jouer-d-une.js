@@ -28,8 +28,10 @@ function arpBassSi(chord, bass) {
   const si = bass === 'auto' || !bass ? pl[0] : 6 - bass;
   return chord.frets[si] >= 0 ? si : pl[0];
 }
-function arpStepNotes(roles, chord, bass) {
+function arpStepNotes(roles, chord, bass, i) {
   if (!chord || !chord.frets) return [];
+  // 30/11 : un arpège écrit note par note (chord.arpN[i] = [{s: corde 0 = Mi grave, f: case}]) : chaque croche est libre
+  if (i != null && Array.isArray(chord.arpN)) return (chord.arpN[i] || []).map(o => ({si: o.s, fret: o.f, bs: o.s <= 2}));
   const out = [];
   (roles || []).forEach(r => {
     const si = r === 'B' ? arpBassSi(chord, bass) : ({'6': 0, '5': 1, '4': 2, '3': 3, '2': 4, '1': 5})[r];   // 30/11 : une corde écrite (1 à 6), les cordes 4 à 6 au pouce
@@ -38,7 +40,7 @@ function arpStepNotes(roles, chord, bass) {
   return out;
 }
 function arpPlay(a, i, ch, t, capo) {
-  arpStepNotes(a.steps[i], ch, a.bass).forEach((o, j) => pluck(fretFreq(o.si, o.fret, capo), t + j*.012, o.bs ? 1.4 : 1.1, o.bs ? .16 : .13));
+  arpStepNotes(a.steps[i], ch, a.bass, i).forEach((o, j) => pluck(fretFreq(o.si, o.fret, capo), t + j*.012, o.bs ? 1.4 : 1.1, o.bs ? .16 : .13));
 }
 const arpCellFn = (a, capo) => (c, t, ch, i) => arpPlay(a, i, ch, t, capo);
 // pastilles numérotées d'une colonne (--r = ligne) ; bn = n° de la corde de basse

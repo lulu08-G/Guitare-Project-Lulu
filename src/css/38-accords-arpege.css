@@ -9,9 +9,7 @@ body.cma-on #cma-dim{opacity:1}body.cma-on #cma{transform:none}
 .cma-back{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px 0 6px;border-radius:17px;border:1px solid var(--card3);background:none;color:var(--cream2);font:600 13px var(--sans);cursor:pointer}
 .cma-lab{font-size:12.5px;color:#b8b3bf;margin-bottom:-8px}
 .cma-nm{display:flex;align-items:baseline;gap:8px}
-.cma-nm .fp-nm b{font:800 44px/1.05 var(--display);letter-spacing:-.02em;white-space:nowrap}
-.cma-nm .fp-nm .fp-ic{width:18px;height:18px}
-.cma-nm .fp-nmi{font:800 32px var(--display);max-width:220px}
+.cma-nm b{font:800 44px/1.15 var(--display);letter-spacing:-.01em;white-space:nowrap;padding:0 2px}
 .cma-nm small{font-size:12.5px;color:#b8b3bf}
 .cma-b{display:flex;align-items:center;justify-content:center;gap:4px}
 .cma-board{flex:0 1 auto;min-width:0}.cma-svg{display:block;width:100%;max-width:236px;height:auto;cursor:pointer;touch-action:manipulation}
@@ -29,7 +27,7 @@ body.cma-on #cma-dim{opacity:1}body.cma-on #cma{transform:none}
 .cma-go{margin-top:4px}
 
 /* M1 : la bulle d'un accord */
-.cr-chpop .fp-ph .fp-nm b{font-size:26px}
+.cr-chpop .fp-ph>div>b{font:800 26px/1.15 var(--display)}
 .cr-chv-l{font:800 12px var(--display);color:var(--cream3);margin:12px 0 8px}
 .cr-chv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .cr-chv button{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:0;border-radius:14px;padding:6px 2px;color:var(--cream2);font:700 11.5px var(--sans);cursor:pointer}
@@ -41,21 +39,21 @@ body.cma-on #cma-dim{opacity:1}body.cma-on #cma{transform:none}
 .cr-chf{flex:1;height:40px;border-radius:20px;border:1px solid var(--card3);background:none;color:var(--cream2);font:600 13px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
 .cr-chf .fp-ic{width:18px;height:18px}
 
-/* « Gratter · Arpège » : un curseur qui glisse (avec un petit rebond), l'icône choisie s'anime */
-.cr-way{position:relative;display:flex;background:var(--bg);border-radius:14px;padding:3px;margin:0 0 12px;isolation:isolate}
-.cr-way .th{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:11px;background:var(--cream);z-index:-1;transition:transform .32s cubic-bezier(.3,1.3,.5,1)}
-.cr-way[data-on="1"] .th{transform:translateX(100%)}
-.cr-way button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:38px;border:0;background:none;color:var(--cream3);font:700 13.5px var(--sans);cursor:pointer;transition:color .2s}
-.cr-way[data-on="0"] button:first-of-type,.cr-way[data-on="1"] button:last-of-type{color:var(--bg)}
-.cr-way svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-.cr-way svg circle{fill:currentColor;stroke:none}
-.cr-way svg path,.cr-way svg circle{transform-box:fill-box;transform-origin:50% 100%}
-.cr-way[data-on="0"] button:first-of-type .g1{animation:crG .5s .05s cubic-bezier(.3,1.3,.5,1)}.cr-way[data-on="0"] button:first-of-type .g2{animation:crG .5s .12s cubic-bezier(.3,1.3,.5,1)}.cr-way[data-on="0"] button:first-of-type .g3{animation:crG .5s .19s cubic-bezier(.3,1.3,.5,1)}
-.cr-way[data-on="1"] button:last-of-type .a1{animation:crA .45s .05s cubic-bezier(.3,1.3,.5,1)}.cr-way[data-on="1"] button:last-of-type .a2{animation:crA .45s .15s cubic-bezier(.3,1.3,.5,1)}.cr-way[data-on="1"] button:last-of-type .a3{animation:crA .45s .25s cubic-bezier(.3,1.3,.5,1)}
-@keyframes crG{40%{transform:scaleY(.55)}}
-@keyframes crA{40%{transform:translateY(-4px) scale(1.25)}}
-.cr-way:not(.go) svg *{animation-duration:0s!important}
-@media(prefers-reduced-motion:reduce){.cr-way .th{transition:none}.cr-way svg *{animation:none!important}}
+/* « Gratter · Arpège » : en haut à droite de la partie, le même interrupteur que « En rythme » (le médiator glisse sur la corde, le mot choisi s'allume) */
+.cr-swr{display:flex;justify-content:flex-end;margin:-2px 0 8px}
+.part-card.solo .cr-swr{margin-top:-4px}
+.cr-sw{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 4px;border:0;background:none;cursor:pointer;font:700 13.5px var(--sans)}
+.cr-sw span{color:var(--cream3);transition:color .3s}
+.cr-sw[data-on="0"] .l,.cr-sw[data-on="1"] .r{color:var(--gold)}
+.cr-sw svg{width:52px;height:26px;overflow:visible;flex:none}
+.cr-sw .st{stroke:var(--cream3);stroke-width:2;stroke-linecap:round;fill:none;opacity:.6}
+.cr-sw .vb{stroke:var(--gold);stroke-width:2;fill:none;stroke-linecap:round;opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.cr-sw .pk{fill:var(--gold);transform:translate(9px,17px) rotate(-14deg);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.cr-sw[data-on="1"] .pk{transform:translate(51px,17px) rotate(10deg)}
+.cr-sw.go .vb{animation:crVib .45s ease-out}
+@keyframes crVib{0%{opacity:.9;transform:scaleY(1)}35%{transform:scaleY(-.7)}70%{transform:scaleY(.4)}100%{opacity:0;transform:scaleY(0)}}
+.cr-sw:focus-visible{outline:2px solid var(--cream);outline-offset:2px;border-radius:10px}
+@media(prefers-reduced-motion:reduce){.cr-sw .pk{transition:none}.cr-sw .vb{animation:none!important}}
 .part-card.cr-arpm .ed-chs,.part-card.cr-arpm .qc-sugg{display:none}
 .cr-rh.ca{border-top:0;margin-top:0;padding-top:0;gap:12px}
 

@@ -18,9 +18,9 @@ function chordSVG(ch, opt) {
   const dotC  = light ? (nb ? '#111' : '#c8783a') : 'var(--cream)';
   const mutC  = light ? (nb ? '#8f8a86' : '#aaa') : 'var(--cream3)';
   const dotT  = light ? '#fff' : 'var(--bg)';
-  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="overflow:visible">`;   // « 4fr » dépasse un peu à gauche : on le laisse visible
   if (base === 1) s += `<rect x="${ml}" y="${mt-3*sz}" width="${cw*5}" height="${3.5*sz}" rx="1.5" fill="${nutC}"/>`;
-  else s += `<text x="${ml-6*sz}" y="${mt+rh/2+3*sz}" text-anchor="end" font-size="${8*sz}" fill="${mutC}" font-family="Inter,system-ui,sans-serif">${base}fr</text>`;
+  else s += `<text x="${ml-3*sz}" y="${mt+rh/2+3*sz}" text-anchor="end" font-size="${7.5*sz}" fill="${mutC}" font-family="Inter,system-ui,sans-serif">${base}fr</text>`;
   for (let f = 0; f <= NF; f++) s += `<line x1="${ml}" y1="${mt+f*rh}" x2="${ml+cw*5}" y2="${mt+f*rh}" stroke="${gridC}" stroke-width="1"/>`;
   for (let i = 0; i < 6; i++) s += `<line x1="${ml+i*cw}" y1="${mt}" x2="${ml+i*cw}" y2="${mt+NF*rh}" stroke="${gridC}" stroke-width="1"/>`;
   // barre bar

@@ -129,7 +129,7 @@ async function fbTl(p) {   // la ligne du temps d'une partie
     }
   }
   const chs = p.chords.length ? p.chords : [newChord('Em')];
-  if (pWay(p) === 'arp') { const tl = l26ArpTl({a: p.arp, chords: chs.map(c => c.name)}); tl.chs = chs; return tl; }
+  if (pWay(p) === 'arp') { const tl = l26ArpTl({a: p.arp, chords: chs.map(c => c.name), chs}); tl.chs = chs; return tl; }
   if (pWay(p) === 'rh') { const tl = l26FromRh(p.rhythm, chs.map(c => c.name)); tl.chs = chs; tl.chl = chl; tl.roll = Math.abs(tl.win - 2 * tl.bar) < 1e-6; return tl; }
   return null;
 }

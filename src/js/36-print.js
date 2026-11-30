@@ -203,8 +203,8 @@ function pRhBlocks(rh, mini, arrows) {   // arrows : des flèches ↓ ↑ à la 
   return s + '</svg>';
 }
 // les notes d'une colonne d'arpège : sur l'accord (corde réelle), ou sans accord, la corde du rôle (la basse sur la 5)
-function pArpNotes(roles, ch, bass) {
-  if (ch && ch.frets) return arpStepNotes(roles, ch, bass).map(o => ({n: 6 - o.si, bs: o.bs}));
+function pArpNotes(roles, ch, bass, i) {
+  if (ch && ch.frets) return arpStepNotes(roles, ch, bass, i).map(o => ({n: 6 - o.si, bs: o.bs}));
   return (roles || []).map(r => ({n: r === 'B' ? (+bass || 5) : +r, bs: r === 'B'}));
 }
 function pArpLines(p, mini) {
@@ -219,7 +219,7 @@ function pArpLines(p, mini) {
       const bx = L + m * steps * dx;
       if (ch) s += `<text class="pfa-c" x="${pF(bx + 2)}" y="${top - (mini ? 5 : 8)}">${esc(ch.name)}</text>`;
       if (m) s += `<line class="pfa-m" x1="${pF(bx - dx / 2 + 4)}" x2="${pF(bx - dx / 2 + 4)}" y1="${top - 2}" y2="${top + 5 * gap + 2}"/>`;
-      for (let i = 0; i < steps; i++) pArpNotes(a.steps[i], ch, a.bass).forEach(o => {
+      for (let i = 0; i < steps; i++) pArpNotes(a.steps[i], ch, a.bass, i).forEach(o => {
         s += `<circle class="${o.bs ? 'pfa-bs' : 'pfa-d'}" cx="${pF(bx + i * dx + 6)}" cy="${top + (o.n - 1) * gap}" r="${(o.bs ? 4.2 : 3.2) * (mini ? .8 : 1)}"/>`;
       });
     });
