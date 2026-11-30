@@ -263,7 +263,7 @@ const moWords = q => moN(q).split(' ').filter(w => w.length > 1);
 function moScore(r, ws) { if (!ws.length) return 1; const hay = moN(r.t + ' ' + r.a).split(' '); return ws.filter(w => hay.some(h => h.startsWith(w))).length / ws.length; }
 const moIt = r => ({t: moClean(r.trackName), a: r.artistName, y: (r.releaseDate || '').slice(0, 4), art: r.artworkUrl100, url: r.trackViewUrl, src: 'it'});
 const moDz = r => ({t: moClean(r.title), a: r.artist && r.artist.name, art: r.album && r.album.cover_medium, url: r.link, src: 'dz'});
-const MO_JUNK = /karaok|playback|cover|tribute|originally performed|in the style of|made famous|rendu c[ée]l[èe]bre|instrumental|backing track|lullaby|berceuse|kids/i;
+const MO_JUNK = /karaok|playback|cover|tribute|originally performed|in the style of|made famous|rendu c[ée]l[èe]bre|instrumental|backing track|lullaby|berceuse|kids|remix|\brmx\b|\bmix\b|sped up|slowed|nightcore|mashup|medley|reverb|lo-?fi|bootleg|a ?cappella|\bclip\b|video|\b8d\b|extended|workout|piano version|guitar version|\bstyle\b/i;
 async function moOnline(q) {
   const e = encodeURIComponent(q), ws = moWords(q);
   // les artistes : avec tout ce qu'on a tapé, et avec ses premiers mots (« django petite lumière » → Django)
@@ -294,6 +294,11 @@ async function moOnline(q) {
   }
   songs = songs.map(r => ({...r, sc: moScore(r, ws), rk: rk.get(moKey(r.t, r.a)) || r.rk || 0})).filter(r => r.sc >= (ws.length > 1 ? .5 : 1))
     .sort((x, y) => (y.sc - x.sc) || (y.rk - x.rk));
+  // un même titre chanté par plein de monde : on garde l'original et les versions vraiment écoutées
+  // (comparé à résultat égal : « je te promets zaho » garde Zaho)
+  const tk = r => moN(r.t) + '#' + r.sc, best = new Map(); songs.forEach(r => best.set(tk(r), Math.max(best.get(tk(r)) || 0, r.rk)));
+  const seenK = new Set();
+  songs = songs.filter(r => { const k = moKey(r.t, r.a), b = best.get(tk(r)); if (seenK.has(k)) return false; seenK.add(k); return !b || r.rk >= b * .8; });
   // un « artiste » qui porte juste le nom du morceau cherché (« Wonderwall », « Chemise ») n'est pas utile
   const top = songs[0];
   const arts = artists.filter(A => A.fans >= 50000 || !(top && moN(top.t).includes(moN(A.t)) && moN(top.a) !== moN(A.t)));
@@ -303,9 +308,9 @@ async function moOnline(q) {
 async function moArtistOpen(inp, A) {
   const q = inp.value.trim(); inp._modd.innerHTML = `<div class="mo-h">Les morceaux de ${esc(A.t)}…</div>`;
   try {
-    const d = await moJsonp(`https://api.deezer.com/artist/${A.id}/top?limit=25&output=jsonp`);
+    const d = await moJsonp(`https://api.deezer.com/artist/${A.id}/top?limit=25&output=jsonp`); d.data = (d.data || []).filter(r => !MO_JUNK.test(r.title));
     const seen = new Set(), list = (d.data || []).map(moDz).filter(r => { r.k = moKey(r.t, r.a); if (seen.has(r.k)) return false; seen.add(r.k); if (r.art) moArtSave(r.k, r.art); return true; });
-    moDraw(inp, q, list, '', `Les morceaux de ${A.t}`);
+    moDraw(inp, q, list.slice(0, 10), '', `Les morceaux de ${A.t}`);
   } catch (e) { moDraw(inp, q, [], 'off'); }
 }
 
@@ -349,7 +354,7 @@ function moRun(inp) {
     for (const r of on) { if (!r.t || !r.a) continue; r.k = moKey(r.t, r.a); if (r.art) moArtSave(r.k, r.art);
       const j = all.findIndex(x => x.k === r.k); if (j >= 0) { if (!all[j].art) Object.assign(all[j], {art: r.art, y: r.y, url: r.url, src: all[j].src === 'mo' ? r.src : all[j].src}); continue; }
       if (seen.has(r.k)) continue; seen.add(r.k); all.push(r); }
-    moDraw(inp, q, [...all.slice(0, ar.length ? 5 : 7), ...ar], st);
+    moDraw(inp, q, [...all.slice(0, 10 - ar.length), ...ar], st);   // 10 au plus
   }, 260);
 }
 function moDraw(inp, q, list, st, title) {
