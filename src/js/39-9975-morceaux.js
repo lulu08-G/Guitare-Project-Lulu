@@ -235,7 +235,23 @@ const MO_CVT = new Map();   // titre seul → clé (pour les pochettes de Médi 
 if (typeof MO_COV !== 'undefined') Object.keys(MO_COV).forEach(k => { const t = k.split('|')[0]; if (!MO_CVT.has(t)) MO_CVT.set(t, k); });
 const moPochMedi = dsPoch;
 function moImg(u, seed, s, rad, cls = '') {   // l'image ; si elle ne charge pas (hors ligne), la pochette de Médi revient
-  return `<img class="mo-cv ${cls}" src="${esc(u)}" width="${s}" height="${s}" style="border-radius:${rad}px" alt="" loading="lazy" crossorigin="anonymous" data-t="${esc(seed || '')}" onerror="moCvErr(this)">`;
+  return `<img class="mo-cv ${cls}" src="${esc(u)}" width="${s}" height="${s}" style="border-radius:${rad}px" alt="" loading="lazy" crossorigin="anonymous" data-t="${esc(seed || '')}" onload="moCvLoad(this)" onerror="moCvErr(this)">`;
+}
+// une pochette au cadre uni (souvent blanc) : on la montre en entier, posée sur un fond de la couleur du cadre,
+// pour que les coins arrondis ne coupent que le fond et jamais le cadre de l'image
+const MO_FR = new Map();
+function moCvLoad(el) {
+  const u = el.currentSrc || el.src; let f = MO_FR.get(u);
+  if (f === undefined) try {
+    const n = 120, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d', {willReadFrequently: true});
+    g.drawImage(el, 0, 0, n, n); const d = g.getImageData(0, 0, n, n).data, px = [];
+    for (let i = 0; i < n; i++) for (const [x, y] of [[i, 0], [i, n - 1], [0, i], [n - 1, i]]) { const o = (y * n + x) * 4; px.push([d[o], d[o + 1], d[o + 2]]); }
+    const lt = px.filter(p => p[0] + p[1] + p[2] > 600);   // pixels clairs du tour
+    const m = [0, 1, 2].map(j => lt.reduce((a, p) => a + p[j], 0) / (lt.length || 1));
+    f = lt.length / px.length > .85 ? `rgb(${m.map(Math.round).join(',')})` : '';   // tour clair presque partout = un cadre
+  } catch (e) { f = ''; }
+  MO_FR.set(u, f);
+  if (f) { el.classList.add('mo-fr'); el.style.backgroundColor = f; }
 }
 function moCvErr(el) { const s = +el.getAttribute('width') || 44, r = parseFloat(el.style.borderRadius) || 10; el.outerHTML = moPochMedi(el.dataset.t || '', s, r); }
 function moCover(r, s = 44, rad = 10) {

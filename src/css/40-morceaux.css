@@ -37,3 +37,5 @@ body.mo-said #cr-hint{display:none}
 .mo-art .mo-n{font-size:20px}
 /* le rang sur une vraie pochette : chiffre craie dans une pastille sombre, lisible sur toutes les images */
 .ds-top img.mo-cv~.ds-n{left:8px;top:8px;min-width:30px;height:30px;padding:0 7px;border-radius:15px;background:rgba(18,16,20,.78);color:var(--cream);font-size:17px;line-height:30px;text-align:center;opacity:1}
+/* pochette au cadre clair : l'image entière, en retrait, sur un fond de la couleur du cadre */
+img.mo-cv.mo-fr{box-sizing:border-box;padding:7%;object-fit:contain}
