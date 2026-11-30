@@ -39,7 +39,7 @@
   }
   // Morceaux à essayer (variété française + Renaud) : ajoutés une seule fois. Grilles simplifiées : seuls les accords vérifiés, à confirmer à l'oreille.
   try {
-    const NOTE = CAT_NOTE, SEED_FR = CATALOG, linksFor = catLinks;
+    const NOTE = CAT_NOTE, SEED_FR = CATALOG.filter(x => typeof CATALOG_V1 === 'undefined' || !CATALOG_V1.includes(x)), linksFor = catLinks;   // les fiches de l'équipe de la vague 1 restent dans Découvrir
     if (!(await DB.get('meta', 'seed_fr_v1'))) {
       for (const x of SEED_FR) {
         if (sheets.some(z => z.title.trim().toLowerCase() === x.t.toLowerCase())) continue;
