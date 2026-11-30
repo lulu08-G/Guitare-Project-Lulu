@@ -26,6 +26,7 @@ function navCloseTop() {
   if ($('fp-cam')) { fpCamClose(); return true; }
   if ($('fp-pop')) { fpPopClose(); return true; }
   if ($('cma')) { cmaClose(); return true; }
+  { const o = [...document.querySelectorAll('.dp-ov:not(.off)')].pop(); if (o) { dpClose(o); return true; } }   // grandes bulles du profil, de Découvrir, des défis, de Médi (bêta)
   if ($('cr-pre')) { if (CR.pre && CR.pre.step === 2) { CR.pre.step = 1; crPreRender(); } else crPreClose(); return true; }
   if (document.querySelector('#cp-sheet.on')) { cpToggle('ed'); return true; }
   if ($('ft')) { if (FT.vid && FT.from !== 'fiche') ftBack(); else ftClose(); return true; }
