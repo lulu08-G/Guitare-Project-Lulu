@@ -74,7 +74,8 @@ function crRhHTML(p, i) {
 const CR_NEXT = ['Refrain', 'Couplet', 'Pont', 'Intro', 'Solo', 'Fin'];
 { const _q = renderQuickParts; renderQuickParts = function () {
   if (!crOn()) return _q.apply(this, arguments);
-  $('qc-parts').innerHTML = `<button type="button" class="cr-addp" onclick="crAddPart()">${mediSVG('contente', {size: 34})}<span><b>Ajouter une partie</b><small>Refrain, pont, solo… je la mets à la suite.</small></span><i aria-hidden="true">+</i></button>`;
+  // même carte que « Un tuto pour l'apprendre ? » juste en dessous (Lucas, 30/11), avec son Médi et son « + » orange
+  $('qc-parts').innerHTML = `<button type="button" class="fp-dash cr-addp" onclick="crAddPart()" aria-label="Ajouter une partie">${mediSVG('contente', {size: 40})}<span>Une autre partie ? Refrain, pont, solo… je la mets à la suite.</span><i aria-hidden="true">+</i></button>`;
 }; }
 function crAddPart() {
   if (draft.parts.length === 1 && !draft.parts[0].name) draft.parts[0].name = 'Couplet';

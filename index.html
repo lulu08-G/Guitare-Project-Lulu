@@ -4527,10 +4527,6 @@ body.beta #v-ed .ed-dock,body.beta #v-ed #ed-solo-way,body.beta #v-ed #ed-rh-lab
 .cr-rl{font:800 13px var(--display);color:var(--cream3);letter-spacing:.02em}
 .cr-rh .fp-tk{margin:0}
 /* « Ajouter une partie » avec Médi */
-.cr-addp{display:flex;align-items:center;gap:11px;width:100%;border:1.5px dashed var(--border2);background:none;border-radius:18px;padding:10px 12px;color:var(--cream);text-align:left;cursor:pointer;margin-top:4px}
-.cr-addp b{display:block;font:800 15.5px var(--display)}.cr-addp small{display:block;font-size:12.5px;color:#b8b3bf}
-.cr-addp i{margin-left:auto;font-style:normal;width:36px;height:36px;border-radius:18px;background:var(--gold);color:var(--ink);font:800 22px/36px var(--display);text-align:center;flex:none}
-.cr-addp:active{transform:scale(.98)}
 body.beta #v-ed .qc-parts{display:block}
 /* le panneau d'accords, compact */
 #cp-sheet.cr .cr-cp{max-height:62vh;padding:8px 14px calc(16px + env(safe-area-inset-bottom,0px));transition:transform .2s cubic-bezier(.2,.9,.3,1)}
@@ -4572,11 +4568,10 @@ body.beta.cr-tuto:not(.cr-solid) #v-ed .ed-top h2{visibility:hidden}
 body.beta.cr-tuto:not(.cr-solid) #v-ed .ed-x{background:rgba(18,16,20,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff}
 body.beta.cr-tuto:not(.cr-solid) #v-ed .ed-save.off{background:rgba(18,16,20,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:rgba(255,255,255,.7)}
 body.beta.cr-tuto.cr-solid #v-ed .ed-top{background:var(--bg)}
-/* « Ajouter une partie » : plus gros que les tutos (c'est le geste principal) */
-.cr-addp{background:var(--card);border:1.5px dashed var(--cream3);border-radius:22px;padding:16px 16px;gap:14px;margin-top:10px}
-.cr-addp svg.medi{width:52px!important;height:auto!important;flex:none}
-.cr-addp b{font-size:19px}.cr-addp small{font-size:13px;margin-top:2px}
-.cr-addp i{width:46px;height:46px;border-radius:23px;font-size:28px;line-height:46px}
+/* « Ajouter une partie » = la carte en pointillés des tutos (fp-dash), seul le « + » reste orange */
+#v-ed .qc-parts button.fp-dash.cr-addp{margin-top:10px;min-height:0;border:2px dashed var(--card3);border-radius:22px;padding:12px 14px;background:none;color:var(--bulle-ink);font:500 14px/1.4 var(--sans)}
+#v-ed .qc-parts button.fp-dash.cr-addp:hover{border-color:var(--card3);color:var(--bulle-ink)}
+.fp-dash.cr-addp i{background:var(--gold);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -16923,7 +16918,8 @@ function crRhHTML(p, i) {
 const CR_NEXT = ['Refrain', 'Couplet', 'Pont', 'Intro', 'Solo', 'Fin'];
 { const _q = renderQuickParts; renderQuickParts = function () {
   if (!crOn()) return _q.apply(this, arguments);
-  $('qc-parts').innerHTML = `<button type="button" class="cr-addp" onclick="crAddPart()">${mediSVG('contente', {size: 34})}<span><b>Ajouter une partie</b><small>Refrain, pont, solo… je la mets à la suite.</small></span><i aria-hidden="true">+</i></button>`;
+  // même carte que « Un tuto pour l'apprendre ? » juste en dessous (Lucas, 30/11), avec son Médi et son « + » orange
+  $('qc-parts').innerHTML = `<button type="button" class="fp-dash cr-addp" onclick="crAddPart()" aria-label="Ajouter une partie">${mediSVG('contente', {size: 40})}<span>Une autre partie ? Refrain, pont, solo… je la mets à la suite.</span><i aria-hidden="true">+</i></button>`;
 }; }
 function crAddPart() {
   if (draft.parts.length === 1 && !draft.parts[0].name) draft.parts[0].name = 'Couplet';
