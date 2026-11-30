@@ -16,6 +16,9 @@ const FP_I = {
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/>',
   rh: '<path d="M6 8v8M12 5v14M18 8v8"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
+  edit: '<path d="M4.5 19.5h3.8L19 8.8 15.2 5 4.5 15.7z"/><path d="M13.4 6.8l3.8 3.8"/>',
+  cut: '<circle cx="6.5" cy="7" r="2.6"/><circle cx="6.5" cy="17" r="2.6"/><path d="M8.7 8.5L20 16.5M8.7 15.5L20 7.5"/>',
+  trash: '<path d="M4.5 7h15M9.5 7V4.6h5V7M6.6 7l.9 12.4h9l.9-12.4M10.2 10.8v5.4M13.8 10.8v5.4"/>',
   dots: '<circle class="f" cx="5" cy="12" r="1.7"/><circle class="f" cx="12" cy="12" r="1.7"/><circle class="f" cx="19" cy="12" r="1.7"/>',
   back: '<path d="M4 12a8 8 0 108-8H8"/><path d="M8 1v6H2"/>',
   full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
@@ -318,7 +321,7 @@ async function fpTakePop(i, mid, el, e) {
   const t = fpTakes(p).find(x => x.mediaId === mid); if (!t) return;
   stopPlay();
   const on = t === p.rec, len = (t.end || t.dur || 0) - (t.start || 0);
-  const pop = fpPopOpen(el, `<div class="fp-ph"><div><b>${esc(fpTakeName(p, t))}</b><small>${[fpDate(t.at), fpDur(len), cur.bpm ? 'tempo ' + cur.bpm : ''].filter(Boolean).join(' · ')}</small></div>${fpMore([['Rogner', `fpTrimTake(${i},'${mid}')`], ['Renommer', `fpTakeRename(${i},'${mid}')`], ['Supprimer', `fpTakeDel(${i},'${mid}')`, 'del']])}</div>
+  const pop = fpPopOpen(el, `<div class="fp-ph"><div>${fpNameHTML(fpTakeName(p, t), `'take',${i},'${mid}'`)}<small>${[fpDate(t.at), fpDur(len), cur.bpm ? 'tempo ' + cur.bpm : ''].filter(Boolean).join(' · ')}</small></div>${fpActs([['cut', 'Rogner', `fpTrimTake(${i},'${mid}')`], ['trash', 'Supprimer', `fpTakeDel(${i},'${mid}')`]])}</div>
     <div class="fp-pw"><button type="button" class="fp-pp" onclick="fpToggle()" aria-label="Écouter">${FP_PLAY}</button><div class="fp-sw">${fpWaveHTML()}<div class="fp-tt"><span class="c">0:00</span><span>${fpDur(len)}</span></div></div></div>
     ${fpTempoHTML()}
     <button type="button" class="fp-tgl${on ? ' on' : ''}" aria-pressed="${on}" onclick="fpTakeMain(${i},'${mid}')">${fpPickSw(on)}<span>${on ? 'Elle joue sur la fiche' : 'La mettre sur la fiche'}</span></button>`, 'fp-take');
@@ -335,8 +338,26 @@ async function fpTakeMain(i, mid) {
   if (!p.recAlt.length) delete p.recAlt;
   await fpSave(); fpPopClose(); viewSheet(cur.id, svAll ? null : svPart);
 }
-async function fpTakeRename(i, mid) {
+// renommer sur place : on touche le nom (petit crayon), on écrit, Entrée ou toucher ailleurs garde (Lucas, 30/11)
+const fpNameHTML = (n, args) => `<button type="button" class="fp-nm" onclick="fpNameEdit(this,${args})" aria-label="Renommer : ${esc(n)}"><b>${esc(n)}</b>${fpI('edit')}</button>`;
+const fpActs = l => `<div class="fp-acts">${l.map(([ic, lab, fn]) => `<button type="button" class="fp-act${ic === 'trash' ? ' del' : ''}" onclick="${fn}" aria-label="${lab}" title="${lab}">${fpI(ic)}</button>`).join('')}</div>`;
+function fpNameEdit(btn, kind, a, b) {
+  const n0 = btn.querySelector('b').textContent, inp = document.createElement('input');
+  inp.className = 'fp-nmi'; inp.value = n0; inp.maxLength = 40; inp.enterKeyHint = 'done'; inp.setAttribute('aria-label', 'Nom de la prise');
+  btn.replaceWith(inp); inp.focus(); inp.select();
+  let done = false;
+  const fin = () => {
+    if (done) return; done = true;
+    const v = inp.value.trim(); if (v) btn.querySelector('b').textContent = v;
+    if (inp.isConnected) inp.replaceWith(btn);
+    if (v && v !== n0) { if (kind === 'take') fpTakeRename(a, b, v); else fpMediaRename(a, v); }
+  };
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } else if (e.key === 'Escape') { inp.value = n0; inp.blur(); } });
+  inp.addEventListener('blur', fin);
+}
+async function fpTakeRename(i, mid, v) {
   const p = cur.parts[i], t = fpTakes(p).find(x => x.mediaId === mid); if (!t) return;
+  if (v) { t.name = v.slice(0, 40); await fpSave(); document.querySelectorAll(`.fp-chip[onclick*="'${mid}'"] span`).forEach(e => { e.textContent = t.name; }); return; }
   const n = prompt('Le nom de cette prise', fpTakeName(p, t)); if (n == null || !n.trim()) return;
   t.name = n.trim().slice(0, 40); await fpSave(); fpPopClose(); viewSheet(cur.id, svAll ? null : svPart);
 }
@@ -355,7 +376,7 @@ async function fpMediaPop(id, el) {
   const m = (cur.media || []).find(x => x.id === id); if (!m) return;
   stopPlay();
   const v = m.kind === 'video';
-  const head = `<div class="fp-ph"><div><b>${esc(m.name || (v ? 'Ma vidéo' : 'Mon audio'))}</b><small class="fp-meta">${[fpDate(m.at), m.dur ? fpDur(m.dur) : ''].filter(Boolean).join(' · ')}</small></div>${v ? `<button type="button" class="fp-dots" onclick="fpFull()" aria-label="Plein écran">${fpI('full')}</button>` : ''}${fpMore([['Rogner', `fpTrimMedia('${id}')`], ['Renommer', `fpMediaRename('${id}')`], ['Supprimer', `fpMediaDel('${id}')`, 'del']])}</div>`;
+  const head = `<div class="fp-ph"><div>${fpNameHTML(m.name || (v ? 'Ma vidéo' : 'Mon audio'), `'media','${id}'`)}<small class="fp-meta">${[fpDate(m.at), m.dur ? fpDur(m.dur) : ''].filter(Boolean).join(' · ')}</small></div>${fpActs([...(v ? [['full', 'Plein écran', 'fpFull()']] : []), ['cut', 'Rogner', `fpTrimMedia('${id}')`], ['trash', 'Supprimer', `fpMediaDel('${id}')`]])}</div>`;
   const body = v
     ? `<div class="fp-vid"><video playsinline preload="metadata"></video><button type="button" class="fp-pp fp-vpl" onclick="fpToggle()" aria-label="Lire">${FP_PLAY}</button></div><div class="fp-bar" onpointerdown="fpScrubDown(event)"><i class="fp-prog"></i><b class="fp-knob"></b></div><div class="fp-tt"><span class="c">0:00</span><span class="d">${m.dur ? fpDur(m.dur) : ''}</span></div>`
     : `<div class="fp-pw"><button type="button" class="fp-pp" onclick="fpToggle()" aria-label="Écouter">${FP_PLAY}</button><div class="fp-sw">${fpWaveHTML()}<div class="fp-tt"><span class="c">0:00</span><span class="d">${m.dur ? fpDur(m.dur) : ''}</span></div></div></div>`;
@@ -371,8 +392,9 @@ async function fpMediaPop(id, el) {
   fpPlace();
 }
 function fpFull() { const v = $('fp-pop') && $('fp-pop').querySelector('video'); if (!v) return; try { (v.requestFullscreen || v.webkitEnterFullscreen || v.webkitRequestFullscreen).call(v); } catch (e) {} }
-async function fpMediaRename(id) {
+async function fpMediaRename(id, v) {
   const m = (cur.media || []).find(x => x.id === id); if (!m) return;
+  if (v) { m.name = v.slice(0, 40); await fpSave(); document.querySelectorAll(`.fp-po[onclick*="'${id}'"] > b`).forEach(e => { e.textContent = m.name; }); return; }
   const n = prompt('Le nom de cette prise', m.name || ''); if (n == null || !n.trim()) return;
   m.name = n.trim().slice(0, 40); await fpSave(); fpPopClose(); fpPerso();
 }

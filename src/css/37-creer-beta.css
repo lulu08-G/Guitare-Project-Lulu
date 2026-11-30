@@ -98,3 +98,16 @@ body.beta #v-ed .qc-parts{display:block}
 #cr-tut{margin-top:24px}#cr-tut .fp-sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}#cr-tut .fp-sh b{font:800 21px var(--display)}
 #cr-tut .fp-tlist{display:flex;flex-direction:column;gap:10px}
 .cr-v.vt{height:42vh}
+/* ── retours du 30/11 ── */
+/* avec un tuto : la barre du haut flotte sur la vidéo (plus de bloc noir), elle redevient pleine en descendant */
+body.beta.cr-tuto #v-ed .ed-top{margin:0 -16px -68px;padding:14px 16px 10px;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,0));pointer-events:none;transition:background-color .2s}
+body.beta.cr-tuto #v-ed .ed-top>*{pointer-events:auto}
+body.beta.cr-tuto:not(.cr-solid) #v-ed .ed-top h2{visibility:hidden}
+body.beta.cr-tuto:not(.cr-solid) #v-ed .ed-x{background:rgba(18,16,20,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff}
+body.beta.cr-tuto:not(.cr-solid) #v-ed .ed-save.off{background:rgba(18,16,20,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:rgba(255,255,255,.7)}
+body.beta.cr-tuto.cr-solid #v-ed .ed-top{background:var(--bg)}
+/* « Ajouter une partie » : plus gros que les tutos (c'est le geste principal) */
+.cr-addp{background:var(--card);border:1.5px dashed var(--cream3);border-radius:22px;padding:16px 16px;gap:14px;margin-top:10px}
+.cr-addp svg.medi{width:52px!important;height:auto!important;flex:none}
+.cr-addp b{font-size:19px}.cr-addp small{font-size:13px;margin-top:2px}
+.cr-addp i{width:46px;height:46px;border-radius:23px;font-size:28px;line-height:46px}

@@ -102,22 +102,39 @@ const CR_FAMS = [['top', 'Courants'], ['maj', 'Majeurs'], ['min', 'Mineurs'], ['
 }; }
 // glisser vers le bas pour fermer (Lucas, 29/11 : « quand on swipe vers le bas, ça ne ferme pas »)
 function crSwipe(el, close) {
-  let y0 = null, dy = 0, t0 = 0, moved = false;
-  el.addEventListener('pointerdown', e => { if (e.button || e.target.closest('input,.ce-grid')) return; if (el.scrollTop > 2) return; y0 = e.clientY; dy = 0; t0 = performance.now(); moved = false; });
-  el.addEventListener('pointermove', e => {
-    if (y0 == null) return; dy = Math.max(0, e.clientY - y0);
-    if (!moved && dy > 10) { moved = true; try { el.setPointerCapture(e.pointerId); } catch (_) {} }
-    if (moved) { el.style.transition = 'none'; el.style.transform = `translateY(${dy}px)`; }
-  });
+  // au doigt (touch, pour pouvoir bloquer le défilement du navigateur) et à la souris ; seulement quand la liste est en haut
+  let y0 = null, x0 = 0, dy = 0, t0 = 0, moved = false;
+  const start = (x, y, t) => {
+    y0 = null; if (!t || !t.closest || t.closest('input,textarea,.ce-grid,iframe')) return;
+    const sc = t.closest('#ft-body,.cr-cp,.cr-pb'); if (sc && sc.scrollTop > 2) return;
+    y0 = y; x0 = x; dy = 0; t0 = performance.now(); moved = false;
+  };
+  const move = (x, y, e) => {
+    if (y0 == null) return; const d = y - y0;
+    if (!moved) {
+      if (Math.abs(x - x0) > 8 && Math.abs(x - x0) > Math.abs(d)) { y0 = null; return; }   // un glissé de côté (onglets) : on laisse
+      if (d < -6) { y0 = null; return; }                                                   // vers le haut : la liste défile
+      if (d > 10) moved = true; else return;
+    }
+    dy = Math.max(0, d); if (e.cancelable) e.preventDefault();
+    el.style.transition = 'none'; el.style.transform = `translateY(${dy}px)`;
+  };
   const end = () => {
     if (y0 == null) return; y0 = null; if (!moved) return;
-    el.style.transition = ''; const fast = dy / Math.max(1, performance.now() - t0) > .6;
-    if (dy > 90 || (fast && dy > 30)) { el.style.transform = 'translateY(100%)'; setTimeout(close, 160); } else el.style.transform = '';
+    el.style.transition = 'transform .2s cubic-bezier(.2,.9,.3,1)'; const fast = dy / Math.max(1, performance.now() - t0) > .6;
+    if (dy > 90 || (fast && dy > 30)) { el.style.transform = 'translateY(100%)'; setTimeout(close, 160); } else { el.style.transform = ''; setTimeout(() => { el.style.transition = ''; }, 220); }
     el._noClick = true; setTimeout(() => el._noClick = false, 0);
   };
-  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('touchstart', e => { const t = e.touches[0]; if (e.touches.length === 1) start(t.clientX, t.clientY, e.target); else y0 = null; }, {passive: true});
+  el.addEventListener('touchmove', e => { const t = e.touches[0]; move(t.clientX, t.clientY, e); }, {passive: false});
+  el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
+  el.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.button) start(e.clientX, e.clientY, e.target); });
+  el.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') move(e.clientX, e.clientY, e); });
+  el.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') end(); });
   el.addEventListener('click', e => { if (el._noClick) { e.stopPropagation(); e.preventDefault(); } }, true);
 }
+// la bulle des tutos se ferme aussi en la glissant vers le bas (Lucas, 30/11)
+{ const _m = ftMount; ftMount = function (...a) { const had = !!$('ft'); const r = _m.apply(this, a); const f = $('ft'); if (!had && f && crOn()) crSwipe(f, ftClose); return r; }; }
 
 /* ── les tutos de la fiche en cours : le bloc de la fiche ── */
 function crTutRender() {
@@ -218,6 +235,7 @@ function crSet(x) {
 // en descendant, la vidéo se réduit en petite barre sous la barre du haut (elle continue de jouer) ; un toucher remonte
 addEventListener('scroll', () => {
   const v = $('cr-tuv'), s = $('cr-tus'); if (!v || !CR.vid || !s) return;
+  document.body.classList.toggle('cr-solid', s.getBoundingClientRect().top < 72);   // la barre du haut flotte sur la vidéo, puis devient pleine (Lucas, 30/11)
   const mini = s.getBoundingClientRect().top < -40;
   if (mini === v.classList.contains('mini')) return;
   if (mini) { v.style.height = v.offsetHeight + 'px'; const tp = document.querySelector('#v-ed .ed-top'); v.style.setProperty('--mt', (tp ? Math.max(0, tp.getBoundingClientRect().bottom) : 0) + 'px'); } else v.style.height = '';

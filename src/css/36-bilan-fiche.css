@@ -7,15 +7,19 @@
 #v-sheet.fb .l26-lc.now{fill:var(--gold);font-size:19px}
 #v-sheet.fb .l26-lc.nx{opacity:.55}
 #v-sheet.fb .fs-gc{font-size:14px;padding:0 7px;left:12px;color:var(--cream)}                  /* 2 */
-#v-sheet.fb .chords-row{display:flex;flex-wrap:nowrap;gap:6px}                                 /* 3 : tout sur une ligne (jusqu'à 6 accords) */
-#v-sheet.fb .parts-view .chord-cell{flex:1 1 0;min-width:0;max-width:76px}
-#v-sheet.fb .chord-cell svg{width:100%;max-width:56px}
-#v-sheet.fb .chord-cell .cn{font-size:clamp(18px,6vw,28px);white-space:nowrap}
-#v-sheet.fb .chords-row:has(.chord-cell:nth-child(7)){flex-wrap:wrap}
+/* 3 (revu, Lucas 30/11 : « avec beaucoup d'accords, les lettres s'écrivent les unes sur les autres ») : 4 par rangée, puis ça passe à la ligne */
+#v-sheet.fb .chords-row,#v-sheet.fb.fb-on .chords-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;align-items:end}
+#v-sheet.fb.fb-on .chords-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 6px}      /* en jouant : 5 par rangée, le rythme reste visible */
+#v-sheet.fb .parts-view .chord-cell,#v-sheet.fb.fb-on .parts-view .chord-cell{min-width:0;max-width:none;display:flex;flex-direction:column;align-items:center}
+#v-sheet.fb .chord-cell svg,#v-sheet.fb.fb-on .chord-cell svg{width:100%;max-width:56px}
+#v-sheet.fb .chord-cell .cn,#v-sheet.fb.fb-on .chord-cell .cn{font-size:26px!important;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:clip}
+#v-sheet.fb .chord-cell.lg .cn{font-size:21px!important}#v-sheet.fb .chord-cell.xl .cn{font-size:16px!important}
+#v-sheet.fb.fb-on .chord-cell .cn{font-size:22px!important}#v-sheet.fb.fb-on .chord-cell.lg .cn{font-size:17px!important}#v-sheet.fb.fb-on .chord-cell.xl .cn{font-size:13.5px!important}
 @media(min-width:900px){                                                                       /* 4 : plus grands sur PC et tablette */
-  #v-sheet.fb .parts-view .chord-cell{max-width:112px}
-  #v-sheet.fb .chord-cell svg{max-width:86px}
+  #v-sheet.fb .chords-row,#v-sheet.fb.fb-on .chords-row{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #v-sheet.fb .chord-cell svg,#v-sheet.fb.fb-on .chord-cell svg{max-width:86px}
 }
+#v-sheet.fb .l26-mb,#v-sheet.fb .l26-bk{display:none}   /* 5 (revu 30/11, Lucas : « on retire les bulles », seuls les noms d'accords restent dessous) */
 #v-sheet.fb .l26-mb.odd{fill:rgba(255,255,255,.055)}                                           /* 5 : plus d'alternance, seule la mesure jouée est cerclée */
 #v-sheet.fb .l26-mb.now{stroke:rgba(255,138,42,.9)}
 

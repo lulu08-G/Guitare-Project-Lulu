@@ -21,7 +21,7 @@ function ceInlineHTML() {
 function ceInlineAdd() {
   const c = ceState.chord;
   if (c.frets.every(f => f === -1)) { toast('Place au moins un doigt ou une corde à vide', true); return; }
-  if (!c.name.trim()) c.name = 'Mon accord';
+  if (!c.name.trim()) c.name = typeof fbOn === 'function' && fbOn() ? 'Perso' : 'Mon accord';   // bêta (Lucas, 30/11) : un nom court
   draft.parts[ceState.pi].chords.push(c);
   ceState = {pi: ceState.pi, ci: -1, chord: newChord(''), arpMode: false, inline: true};
   if (typeof fbOn === 'function' && fbOn()) { const pi = ceState.pi; cp.ed = false; cp.tab = cp.last || 'top'; renderParts(); edChordFly(pi); return; }   // bêta (Lucas, 29/11) : comme un accord de la grille : le panneau se ferme, l'accord vole

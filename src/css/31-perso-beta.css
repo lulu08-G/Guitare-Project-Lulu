@@ -263,3 +263,14 @@ body.beta #sv-more,body.beta #v-sheet .pv-take{display:none}
 .fp-pop>:first-child{padding-right:34px}
 /* la bulle attend la fin du défilement, puis sort du bouton */
 .fp-pop.wait{visibility:hidden;animation:none}
+/* l'en-tête d'une infobulle (30/11) : le nom se touche pour le renommer (petit crayon), Rogner et Supprimer en petits logos, plus de ⋯ */
+.fp-nm{display:inline-flex;align-items:center;gap:6px;max-width:100%;border:0;background:none;padding:2px 0;color:var(--cream);cursor:text;text-align:left}
+.fp-nm b{min-width:0}
+.fp-nm .fp-ic{width:15px;height:15px;color:var(--cream3);flex:none}
+.fp-nm:active .fp-ic{color:var(--gold)}
+.fp-nmi{width:100%;font:800 18px var(--display);color:var(--cream);background:var(--card3);border:0;border-radius:10px;padding:3px 8px;outline:none;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.fp-acts{display:flex;gap:4px;flex:none}
+.fp-act{width:32px;height:32px;border-radius:16px;border:0;background:none;color:var(--cream2);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.fp-act .fp-ic{width:18px;height:18px}
+.fp-act:active{background:var(--card3)}.fp-act.del{color:#e88b7e}
+.fp-ph .fp-nm+small{display:block;margin-top:1px}

@@ -54,7 +54,7 @@ async function viewSheet(id, keepPart) {
     if (p.chords.length) {
       const shown = fbw && FB.simp ? p.chords.map(fsSimp) : p.chords;   // « Simplifier » : des doigtés sans barré (affichage seulement)
       body += `<div class="chords-row">` +
-        shown.map((c, j) => `<div class="chord-cell${c.simp ? ' simp' : ''}"${c.simp ? ` title="À la place de ${esc(c.orig)}"` : ''}>${chordSVG(c, {size:2.2})}<div class="cn">${esc(c.name)}</div></div>`).join('') + `</div>`;
+        shown.map((c, j) => `<div class="chord-cell${c.simp ? ' simp' : ''}${(c.name || '').length > 5 ? ' xl' : (c.name || '').length > 3 ? ' lg' : ''}"${c.simp ? ` title="À la place de ${esc(c.orig)}"` : ''}>${chordSVG(c, {size:2.2})}<div class="cn">${esc(c.name)}</div></div>`).join('') + `</div>`;
     }
     const way = pWay(p);   // rythme OU arpège : une ligne « Rythme » / « Arpège » avec son ▶
     if (fbw && (way !== 'none' || p.rec)) body += fbWayHTML(p, i);

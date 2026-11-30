@@ -4147,6 +4147,17 @@ body.beta #sv-more,body.beta #v-sheet .pv-take{display:none}
 .fp-pop>:first-child{padding-right:34px}
 /* la bulle attend la fin du défilement, puis sort du bouton */
 .fp-pop.wait{visibility:hidden;animation:none}
+/* l'en-tête d'une infobulle (30/11) : le nom se touche pour le renommer (petit crayon), Rogner et Supprimer en petits logos, plus de ⋯ */
+.fp-nm{display:inline-flex;align-items:center;gap:6px;max-width:100%;border:0;background:none;padding:2px 0;color:var(--cream);cursor:text;text-align:left}
+.fp-nm b{min-width:0}
+.fp-nm .fp-ic{width:15px;height:15px;color:var(--cream3);flex:none}
+.fp-nm:active .fp-ic{color:var(--gold)}
+.fp-nmi{width:100%;font:800 18px var(--display);color:var(--cream);background:var(--card3);border:0;border-radius:10px;padding:3px 8px;outline:none;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.fp-acts{display:flex;gap:4px;flex:none}
+.fp-act{width:32px;height:32px;border-radius:16px;border:0;background:none;color:var(--cream2);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.fp-act .fp-ic{width:18px;height:18px}
+.fp-act:active{background:var(--card3)}.fp-act.del{color:#e88b7e}
+.fp-ph .fp-nm+small{display:block;margin-top:1px}
 /* ═══════ QUITTER L'ÉDITEUR SANS AVOIR ENREGISTRÉ (Lucas, 27/11) : 23-6-retour-actualiser.js ═══════ */
 .edl{position:fixed;inset:0;z-index:970;background:rgba(10,9,11,.6);display:flex;align-items:flex-end;justify-content:center;animation:edlFade .25s both}
 .edl-box{width:100%;max-width:480px;box-sizing:border-box;background:var(--card);border-radius:26px 26px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;animation:edlUp .35s cubic-bezier(.2,.9,.3,1) both}
@@ -4382,15 +4393,19 @@ body.playing #toast.toast.mt,body.ft-on #toast.toast.mt{bottom:calc(22px + env(s
 #v-sheet.fb .l26-lc.now{fill:var(--gold);font-size:19px}
 #v-sheet.fb .l26-lc.nx{opacity:.55}
 #v-sheet.fb .fs-gc{font-size:14px;padding:0 7px;left:12px;color:var(--cream)}                  /* 2 */
-#v-sheet.fb .chords-row{display:flex;flex-wrap:nowrap;gap:6px}                                 /* 3 : tout sur une ligne (jusqu'à 6 accords) */
-#v-sheet.fb .parts-view .chord-cell{flex:1 1 0;min-width:0;max-width:76px}
-#v-sheet.fb .chord-cell svg{width:100%;max-width:56px}
-#v-sheet.fb .chord-cell .cn{font-size:clamp(18px,6vw,28px);white-space:nowrap}
-#v-sheet.fb .chords-row:has(.chord-cell:nth-child(7)){flex-wrap:wrap}
+/* 3 (revu, Lucas 30/11 : « avec beaucoup d'accords, les lettres s'écrivent les unes sur les autres ») : 4 par rangée, puis ça passe à la ligne */
+#v-sheet.fb .chords-row,#v-sheet.fb.fb-on .chords-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;align-items:end}
+#v-sheet.fb.fb-on .chords-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 6px}      /* en jouant : 5 par rangée, le rythme reste visible */
+#v-sheet.fb .parts-view .chord-cell,#v-sheet.fb.fb-on .parts-view .chord-cell{min-width:0;max-width:none;display:flex;flex-direction:column;align-items:center}
+#v-sheet.fb .chord-cell svg,#v-sheet.fb.fb-on .chord-cell svg{width:100%;max-width:56px}
+#v-sheet.fb .chord-cell .cn,#v-sheet.fb.fb-on .chord-cell .cn{font-size:26px!important;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:clip}
+#v-sheet.fb .chord-cell.lg .cn{font-size:21px!important}#v-sheet.fb .chord-cell.xl .cn{font-size:16px!important}
+#v-sheet.fb.fb-on .chord-cell .cn{font-size:22px!important}#v-sheet.fb.fb-on .chord-cell.lg .cn{font-size:17px!important}#v-sheet.fb.fb-on .chord-cell.xl .cn{font-size:13.5px!important}
 @media(min-width:900px){                                                                       /* 4 : plus grands sur PC et tablette */
-  #v-sheet.fb .parts-view .chord-cell{max-width:112px}
-  #v-sheet.fb .chord-cell svg{max-width:86px}
+  #v-sheet.fb .chords-row,#v-sheet.fb.fb-on .chords-row{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #v-sheet.fb .chord-cell svg,#v-sheet.fb.fb-on .chord-cell svg{max-width:86px}
 }
+#v-sheet.fb .l26-mb,#v-sheet.fb .l26-bk{display:none}   /* 5 (revu 30/11, Lucas : « on retire les bulles », seuls les noms d'accords restent dessous) */
 #v-sheet.fb .l26-mb.odd{fill:rgba(255,255,255,.055)}                                           /* 5 : plus d'alternance, seule la mesure jouée est cerclée */
 #v-sheet.fb .l26-mb.now{stroke:rgba(255,138,42,.9)}
 
@@ -4549,6 +4564,19 @@ body.beta #v-ed .qc-parts{display:block}
 #cr-tut{margin-top:24px}#cr-tut .fp-sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}#cr-tut .fp-sh b{font:800 21px var(--display)}
 #cr-tut .fp-tlist{display:flex;flex-direction:column;gap:10px}
 .cr-v.vt{height:42vh}
+/* ── retours du 30/11 ── */
+/* avec un tuto : la barre du haut flotte sur la vidéo (plus de bloc noir), elle redevient pleine en descendant */
+body.beta.cr-tuto #v-ed .ed-top{margin:0 -16px -68px;padding:14px 16px 10px;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,0));pointer-events:none;transition:background-color .2s}
+body.beta.cr-tuto #v-ed .ed-top>*{pointer-events:auto}
+body.beta.cr-tuto:not(.cr-solid) #v-ed .ed-top h2{visibility:hidden}
+body.beta.cr-tuto:not(.cr-solid) #v-ed .ed-x{background:rgba(18,16,20,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff}
+body.beta.cr-tuto:not(.cr-solid) #v-ed .ed-save.off{background:rgba(18,16,20,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:rgba(255,255,255,.7)}
+body.beta.cr-tuto.cr-solid #v-ed .ed-top{background:var(--bg)}
+/* « Ajouter une partie » : plus gros que les tutos (c'est le geste principal) */
+.cr-addp{background:var(--card);border:1.5px dashed var(--cream3);border-radius:22px;padding:16px 16px;gap:14px;margin-top:10px}
+.cr-addp svg.medi{width:52px!important;height:auto!important;flex:none}
+.cr-addp b{font-size:19px}.cr-addp small{font-size:13px;margin-top:2px}
+.cr-addp i{width:46px;height:46px;border-radius:23px;font-size:28px;line-height:46px}
 </style>
 </head>
 <body>
@@ -11096,7 +11124,7 @@ async function viewSheet(id, keepPart) {
     if (p.chords.length) {
       const shown = fbw && FB.simp ? p.chords.map(fsSimp) : p.chords;   // « Simplifier » : des doigtés sans barré (affichage seulement)
       body += `<div class="chords-row">` +
-        shown.map((c, j) => `<div class="chord-cell${c.simp ? ' simp' : ''}"${c.simp ? ` title="À la place de ${esc(c.orig)}"` : ''}>${chordSVG(c, {size:2.2})}<div class="cn">${esc(c.name)}</div></div>`).join('') + `</div>`;
+        shown.map((c, j) => `<div class="chord-cell${c.simp ? ' simp' : ''}${(c.name || '').length > 5 ? ' xl' : (c.name || '').length > 3 ? ' lg' : ''}"${c.simp ? ` title="À la place de ${esc(c.orig)}"` : ''}>${chordSVG(c, {size:2.2})}<div class="cn">${esc(c.name)}</div></div>`).join('') + `</div>`;
     }
     const way = pWay(p);   // rythme OU arpège : une ligne « Rythme » / « Arpège » avec son ▶
     if (fbw && (way !== 'none' || p.rec)) body += fbWayHTML(p, i);
@@ -12568,7 +12596,7 @@ function ceInlineHTML() {
 function ceInlineAdd() {
   const c = ceState.chord;
   if (c.frets.every(f => f === -1)) { toast('Place au moins un doigt ou une corde à vide', true); return; }
-  if (!c.name.trim()) c.name = 'Mon accord';
+  if (!c.name.trim()) c.name = typeof fbOn === 'function' && fbOn() ? 'Perso' : 'Mon accord';   // bêta (Lucas, 30/11) : un nom court
   draft.parts[ceState.pi].chords.push(c);
   ceState = {pi: ceState.pi, ci: -1, chord: newChord(''), arpMode: false, inline: true};
   if (typeof fbOn === 'function' && fbOn()) { const pi = ceState.pi; cp.ed = false; cp.tab = cp.last || 'top'; renderParts(); edChordFly(pi); return; }   // bêta (Lucas, 29/11) : comme un accord de la grille : le panneau se ferme, l'accord vole
@@ -15811,6 +15839,9 @@ const FP_I = {
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/>',
   rh: '<path d="M6 8v8M12 5v14M18 8v8"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
+  edit: '<path d="M4.5 19.5h3.8L19 8.8 15.2 5 4.5 15.7z"/><path d="M13.4 6.8l3.8 3.8"/>',
+  cut: '<circle cx="6.5" cy="7" r="2.6"/><circle cx="6.5" cy="17" r="2.6"/><path d="M8.7 8.5L20 16.5M8.7 15.5L20 7.5"/>',
+  trash: '<path d="M4.5 7h15M9.5 7V4.6h5V7M6.6 7l.9 12.4h9l.9-12.4M10.2 10.8v5.4M13.8 10.8v5.4"/>',
   dots: '<circle class="f" cx="5" cy="12" r="1.7"/><circle class="f" cx="12" cy="12" r="1.7"/><circle class="f" cx="19" cy="12" r="1.7"/>',
   back: '<path d="M4 12a8 8 0 108-8H8"/><path d="M8 1v6H2"/>',
   full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
@@ -16113,7 +16144,7 @@ async function fpTakePop(i, mid, el, e) {
   const t = fpTakes(p).find(x => x.mediaId === mid); if (!t) return;
   stopPlay();
   const on = t === p.rec, len = (t.end || t.dur || 0) - (t.start || 0);
-  const pop = fpPopOpen(el, `<div class="fp-ph"><div><b>${esc(fpTakeName(p, t))}</b><small>${[fpDate(t.at), fpDur(len), cur.bpm ? 'tempo ' + cur.bpm : ''].filter(Boolean).join(' · ')}</small></div>${fpMore([['Rogner', `fpTrimTake(${i},'${mid}')`], ['Renommer', `fpTakeRename(${i},'${mid}')`], ['Supprimer', `fpTakeDel(${i},'${mid}')`, 'del']])}</div>
+  const pop = fpPopOpen(el, `<div class="fp-ph"><div>${fpNameHTML(fpTakeName(p, t), `'take',${i},'${mid}'`)}<small>${[fpDate(t.at), fpDur(len), cur.bpm ? 'tempo ' + cur.bpm : ''].filter(Boolean).join(' · ')}</small></div>${fpActs([['cut', 'Rogner', `fpTrimTake(${i},'${mid}')`], ['trash', 'Supprimer', `fpTakeDel(${i},'${mid}')`]])}</div>
     <div class="fp-pw"><button type="button" class="fp-pp" onclick="fpToggle()" aria-label="Écouter">${FP_PLAY}</button><div class="fp-sw">${fpWaveHTML()}<div class="fp-tt"><span class="c">0:00</span><span>${fpDur(len)}</span></div></div></div>
     ${fpTempoHTML()}
     <button type="button" class="fp-tgl${on ? ' on' : ''}" aria-pressed="${on}" onclick="fpTakeMain(${i},'${mid}')">${fpPickSw(on)}<span>${on ? 'Elle joue sur la fiche' : 'La mettre sur la fiche'}</span></button>`, 'fp-take');
@@ -16130,8 +16161,26 @@ async function fpTakeMain(i, mid) {
   if (!p.recAlt.length) delete p.recAlt;
   await fpSave(); fpPopClose(); viewSheet(cur.id, svAll ? null : svPart);
 }
-async function fpTakeRename(i, mid) {
+// renommer sur place : on touche le nom (petit crayon), on écrit, Entrée ou toucher ailleurs garde (Lucas, 30/11)
+const fpNameHTML = (n, args) => `<button type="button" class="fp-nm" onclick="fpNameEdit(this,${args})" aria-label="Renommer : ${esc(n)}"><b>${esc(n)}</b>${fpI('edit')}</button>`;
+const fpActs = l => `<div class="fp-acts">${l.map(([ic, lab, fn]) => `<button type="button" class="fp-act${ic === 'trash' ? ' del' : ''}" onclick="${fn}" aria-label="${lab}" title="${lab}">${fpI(ic)}</button>`).join('')}</div>`;
+function fpNameEdit(btn, kind, a, b) {
+  const n0 = btn.querySelector('b').textContent, inp = document.createElement('input');
+  inp.className = 'fp-nmi'; inp.value = n0; inp.maxLength = 40; inp.enterKeyHint = 'done'; inp.setAttribute('aria-label', 'Nom de la prise');
+  btn.replaceWith(inp); inp.focus(); inp.select();
+  let done = false;
+  const fin = () => {
+    if (done) return; done = true;
+    const v = inp.value.trim(); if (v) btn.querySelector('b').textContent = v;
+    if (inp.isConnected) inp.replaceWith(btn);
+    if (v && v !== n0) { if (kind === 'take') fpTakeRename(a, b, v); else fpMediaRename(a, v); }
+  };
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } else if (e.key === 'Escape') { inp.value = n0; inp.blur(); } });
+  inp.addEventListener('blur', fin);
+}
+async function fpTakeRename(i, mid, v) {
   const p = cur.parts[i], t = fpTakes(p).find(x => x.mediaId === mid); if (!t) return;
+  if (v) { t.name = v.slice(0, 40); await fpSave(); document.querySelectorAll(`.fp-chip[onclick*="'${mid}'"] span`).forEach(e => { e.textContent = t.name; }); return; }
   const n = prompt('Le nom de cette prise', fpTakeName(p, t)); if (n == null || !n.trim()) return;
   t.name = n.trim().slice(0, 40); await fpSave(); fpPopClose(); viewSheet(cur.id, svAll ? null : svPart);
 }
@@ -16150,7 +16199,7 @@ async function fpMediaPop(id, el) {
   const m = (cur.media || []).find(x => x.id === id); if (!m) return;
   stopPlay();
   const v = m.kind === 'video';
-  const head = `<div class="fp-ph"><div><b>${esc(m.name || (v ? 'Ma vidéo' : 'Mon audio'))}</b><small class="fp-meta">${[fpDate(m.at), m.dur ? fpDur(m.dur) : ''].filter(Boolean).join(' · ')}</small></div>${v ? `<button type="button" class="fp-dots" onclick="fpFull()" aria-label="Plein écran">${fpI('full')}</button>` : ''}${fpMore([['Rogner', `fpTrimMedia('${id}')`], ['Renommer', `fpMediaRename('${id}')`], ['Supprimer', `fpMediaDel('${id}')`, 'del']])}</div>`;
+  const head = `<div class="fp-ph"><div>${fpNameHTML(m.name || (v ? 'Ma vidéo' : 'Mon audio'), `'media','${id}'`)}<small class="fp-meta">${[fpDate(m.at), m.dur ? fpDur(m.dur) : ''].filter(Boolean).join(' · ')}</small></div>${fpActs([...(v ? [['full', 'Plein écran', 'fpFull()']] : []), ['cut', 'Rogner', `fpTrimMedia('${id}')`], ['trash', 'Supprimer', `fpMediaDel('${id}')`]])}</div>`;
   const body = v
     ? `<div class="fp-vid"><video playsinline preload="metadata"></video><button type="button" class="fp-pp fp-vpl" onclick="fpToggle()" aria-label="Lire">${FP_PLAY}</button></div><div class="fp-bar" onpointerdown="fpScrubDown(event)"><i class="fp-prog"></i><b class="fp-knob"></b></div><div class="fp-tt"><span class="c">0:00</span><span class="d">${m.dur ? fpDur(m.dur) : ''}</span></div>`
     : `<div class="fp-pw"><button type="button" class="fp-pp" onclick="fpToggle()" aria-label="Écouter">${FP_PLAY}</button><div class="fp-sw">${fpWaveHTML()}<div class="fp-tt"><span class="c">0:00</span><span class="d">${m.dur ? fpDur(m.dur) : ''}</span></div></div></div>`;
@@ -16166,8 +16215,9 @@ async function fpMediaPop(id, el) {
   fpPlace();
 }
 function fpFull() { const v = $('fp-pop') && $('fp-pop').querySelector('video'); if (!v) return; try { (v.requestFullscreen || v.webkitEnterFullscreen || v.webkitRequestFullscreen).call(v); } catch (e) {} }
-async function fpMediaRename(id) {
+async function fpMediaRename(id, v) {
   const m = (cur.media || []).find(x => x.id === id); if (!m) return;
+  if (v) { m.name = v.slice(0, 40); await fpSave(); document.querySelectorAll(`.fp-po[onclick*="'${id}'"] > b`).forEach(e => { e.textContent = m.name; }); return; }
   const n = prompt('Le nom de cette prise', m.name || ''); if (n == null || !n.trim()) return;
   m.name = n.trim().slice(0, 40); await fpSave(); fpPopClose(); fpPerso();
 }
@@ -16901,22 +16951,39 @@ const CR_FAMS = [['top', 'Courants'], ['maj', 'Majeurs'], ['min', 'Mineurs'], ['
 }; }
 // glisser vers le bas pour fermer (Lucas, 29/11 : « quand on swipe vers le bas, ça ne ferme pas »)
 function crSwipe(el, close) {
-  let y0 = null, dy = 0, t0 = 0, moved = false;
-  el.addEventListener('pointerdown', e => { if (e.button || e.target.closest('input,.ce-grid')) return; if (el.scrollTop > 2) return; y0 = e.clientY; dy = 0; t0 = performance.now(); moved = false; });
-  el.addEventListener('pointermove', e => {
-    if (y0 == null) return; dy = Math.max(0, e.clientY - y0);
-    if (!moved && dy > 10) { moved = true; try { el.setPointerCapture(e.pointerId); } catch (_) {} }
-    if (moved) { el.style.transition = 'none'; el.style.transform = `translateY(${dy}px)`; }
-  });
+  // au doigt (touch, pour pouvoir bloquer le défilement du navigateur) et à la souris ; seulement quand la liste est en haut
+  let y0 = null, x0 = 0, dy = 0, t0 = 0, moved = false;
+  const start = (x, y, t) => {
+    y0 = null; if (!t || !t.closest || t.closest('input,textarea,.ce-grid,iframe')) return;
+    const sc = t.closest('#ft-body,.cr-cp,.cr-pb'); if (sc && sc.scrollTop > 2) return;
+    y0 = y; x0 = x; dy = 0; t0 = performance.now(); moved = false;
+  };
+  const move = (x, y, e) => {
+    if (y0 == null) return; const d = y - y0;
+    if (!moved) {
+      if (Math.abs(x - x0) > 8 && Math.abs(x - x0) > Math.abs(d)) { y0 = null; return; }   // un glissé de côté (onglets) : on laisse
+      if (d < -6) { y0 = null; return; }                                                   // vers le haut : la liste défile
+      if (d > 10) moved = true; else return;
+    }
+    dy = Math.max(0, d); if (e.cancelable) e.preventDefault();
+    el.style.transition = 'none'; el.style.transform = `translateY(${dy}px)`;
+  };
   const end = () => {
     if (y0 == null) return; y0 = null; if (!moved) return;
-    el.style.transition = ''; const fast = dy / Math.max(1, performance.now() - t0) > .6;
-    if (dy > 90 || (fast && dy > 30)) { el.style.transform = 'translateY(100%)'; setTimeout(close, 160); } else el.style.transform = '';
+    el.style.transition = 'transform .2s cubic-bezier(.2,.9,.3,1)'; const fast = dy / Math.max(1, performance.now() - t0) > .6;
+    if (dy > 90 || (fast && dy > 30)) { el.style.transform = 'translateY(100%)'; setTimeout(close, 160); } else { el.style.transform = ''; setTimeout(() => { el.style.transition = ''; }, 220); }
     el._noClick = true; setTimeout(() => el._noClick = false, 0);
   };
-  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('touchstart', e => { const t = e.touches[0]; if (e.touches.length === 1) start(t.clientX, t.clientY, e.target); else y0 = null; }, {passive: true});
+  el.addEventListener('touchmove', e => { const t = e.touches[0]; move(t.clientX, t.clientY, e); }, {passive: false});
+  el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
+  el.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.button) start(e.clientX, e.clientY, e.target); });
+  el.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') move(e.clientX, e.clientY, e); });
+  el.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') end(); });
   el.addEventListener('click', e => { if (el._noClick) { e.stopPropagation(); e.preventDefault(); } }, true);
 }
+// la bulle des tutos se ferme aussi en la glissant vers le bas (Lucas, 30/11)
+{ const _m = ftMount; ftMount = function (...a) { const had = !!$('ft'); const r = _m.apply(this, a); const f = $('ft'); if (!had && f && crOn()) crSwipe(f, ftClose); return r; }; }
 
 /* ── les tutos de la fiche en cours : le bloc de la fiche ── */
 function crTutRender() {
@@ -17017,6 +17084,7 @@ function crSet(x) {
 // en descendant, la vidéo se réduit en petite barre sous la barre du haut (elle continue de jouer) ; un toucher remonte
 addEventListener('scroll', () => {
   const v = $('cr-tuv'), s = $('cr-tus'); if (!v || !CR.vid || !s) return;
+  document.body.classList.toggle('cr-solid', s.getBoundingClientRect().top < 72);   // la barre du haut flotte sur la vidéo, puis devient pleine (Lucas, 30/11)
   const mini = s.getBoundingClientRect().top < -40;
   if (mini === v.classList.contains('mini')) return;
   if (mini) { v.style.height = v.offsetHeight + 'px'; const tp = document.querySelector('#v-ed .ed-top'); v.style.setProperty('--mt', (tp ? Math.max(0, tp.getBoundingClientRect().bottom) : 0) + 'px'); } else v.style.height = '';
