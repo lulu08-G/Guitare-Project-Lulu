@@ -168,9 +168,9 @@ body.ds-beta #v-plus .hm-top{display:none}
 .pf-chip{display:inline-flex;align-items:center;gap:6px;height:36px;border-radius:18px;border:0;padding:0 13px;background:var(--card2);color:var(--cream2);font:800 13px var(--display);cursor:pointer}
 .pf-chip.fl{background:var(--acc-soft);color:var(--gold3)}
 .pf-pin4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.pf-song{border:0;background:none;padding:0;color:var(--cream);text-align:left;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:5px;-webkit-touch-callout:none;user-select:none}
-.pf-song .ds-pc{width:100%;height:auto;aspect-ratio:1}
-.pf-song b{font:800 12.5px/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prf-song{border:0;background:none;padding:0;color:var(--cream);text-align:left;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:5px;-webkit-touch-callout:none;user-select:none}
+.prf-song .ds-pc{width:100%;height:auto;aspect-ratio:1}
+.prf-song b{font:800 12.5px/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pf-tabs{display:flex;gap:18px;border-bottom:1px solid var(--border2);margin:24px 0 12px}
 .pf-tabs button{border:0;background:none;color:var(--cream3);font:700 14px var(--sans);padding:0 0 9px;cursor:pointer;border-bottom:2px solid transparent;min-height:40px}
 .pf-tabs button.on{color:var(--cream);border-bottom-color:var(--gold)}
@@ -179,6 +179,10 @@ body.ds-beta #v-plus .hm-top{display:none}
 .pf-tk{position:relative;display:block}.pf-tk i{position:absolute;right:6px;bottom:6px;width:28px;height:28px;border-radius:14px;background:rgba(0,0,0,.5);color:var(--cream);display:flex;align-items:center;justify-content:center}
 .pf-empty{color:var(--cream3);font-size:14px}
 .pf-setb .mo-g{margin-top:16px}
-.pf-song:focus-visible,.pf-chip:focus-visible,.pf-gear:focus-visible,.pf-nm:focus-visible,.pf-bio:focus-visible,.pf-medi:focus-visible,.pf-tabs button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.prf-song:focus-visible,.pf-chip:focus-visible,.pf-gear:focus-visible,.pf-nm:focus-visible,.pf-bio:focus-visible,.pf-medi:focus-visible,.pf-tabs button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
 body.ds-beta #plus-body{max-width:720px;margin:0 auto}
 .pf-pin4,.pf-grid{align-items:start}
+
+/* Mes prises : les mêmes cartes que dans la fiche (Lucas, 30/11) */
+.pf-grid.tk{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.pf-grid.tk{grid-template-columns:repeat(4,minmax(0,1fr))}}

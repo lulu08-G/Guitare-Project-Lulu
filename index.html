@@ -4846,9 +4846,9 @@ body.ds-beta #v-plus .hm-top{display:none}
 .pf-chip{display:inline-flex;align-items:center;gap:6px;height:36px;border-radius:18px;border:0;padding:0 13px;background:var(--card2);color:var(--cream2);font:800 13px var(--display);cursor:pointer}
 .pf-chip.fl{background:var(--acc-soft);color:var(--gold3)}
 .pf-pin4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.pf-song{border:0;background:none;padding:0;color:var(--cream);text-align:left;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:5px;-webkit-touch-callout:none;user-select:none}
-.pf-song .ds-pc{width:100%;height:auto;aspect-ratio:1}
-.pf-song b{font:800 12.5px/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prf-song{border:0;background:none;padding:0;color:var(--cream);text-align:left;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:5px;-webkit-touch-callout:none;user-select:none}
+.prf-song .ds-pc{width:100%;height:auto;aspect-ratio:1}
+.prf-song b{font:800 12.5px/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pf-tabs{display:flex;gap:18px;border-bottom:1px solid var(--border2);margin:24px 0 12px}
 .pf-tabs button{border:0;background:none;color:var(--cream3);font:700 14px var(--sans);padding:0 0 9px;cursor:pointer;border-bottom:2px solid transparent;min-height:40px}
 .pf-tabs button.on{color:var(--cream);border-bottom-color:var(--gold)}
@@ -4857,9 +4857,13 @@ body.ds-beta #v-plus .hm-top{display:none}
 .pf-tk{position:relative;display:block}.pf-tk i{position:absolute;right:6px;bottom:6px;width:28px;height:28px;border-radius:14px;background:rgba(0,0,0,.5);color:var(--cream);display:flex;align-items:center;justify-content:center}
 .pf-empty{color:var(--cream3);font-size:14px}
 .pf-setb .mo-g{margin-top:16px}
-.pf-song:focus-visible,.pf-chip:focus-visible,.pf-gear:focus-visible,.pf-nm:focus-visible,.pf-bio:focus-visible,.pf-medi:focus-visible,.pf-tabs button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.prf-song:focus-visible,.pf-chip:focus-visible,.pf-gear:focus-visible,.pf-nm:focus-visible,.pf-bio:focus-visible,.pf-medi:focus-visible,.pf-tabs button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
 body.ds-beta #plus-body{max-width:720px;margin:0 auto}
 .pf-pin4,.pf-grid{align-items:start}
+
+/* Mes prises : les mêmes cartes que dans la fiche (Lucas, 30/11) */
+.pf-grid.tk{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.pf-grid.tk{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -18385,17 +18389,35 @@ function pfRender() {
       <button type="button" class="pf-bio${P.bio ? '' : ' ph'}" onclick="pfEdit('bio')">${esc(P.bio || 'Une phrase sur toi et ta guitare')}</button></div></div>
       <div class="pf-bdg">${dfTop().map((d, i) => `<span style="transform:rotate(${[-8, 5, -3, 7][i]}deg)">${dfBadge(d, 54)}</span>`).join('') || '<small>Tes badges de défis s’afficheront ici.</small>'}</div></section>
     <div class="pf-chips"><button type="button" class="pf-chip fl" onclick="dfOpen()">${dsIc('fire', 15)}${n} jour${n > 1 ? 's' : ''} d’affilée</button><button type="button" class="pf-chip" onclick="dfOpen()">Mes défis${dsIc('rt', 13)}</button></div>`;
-  if (pin4.length) h += `<section class="ds-sec"><div class="ds-sh"><h2>Mes 4 morceaux</h2><small>appui long pour épingler</small></div><div class="pf-pin4">${pin4.map(s => `<button type="button" class="pf-song" data-id="${s.id}">${dsPoch(s.title, 72, 12, (P.pins || []).includes(s.id))}<b>${esc(s.title)}</b></button>`).join('')}</div></section>`;
+  if (pin4.length) h += `<section class="ds-sec"><div class="ds-sh"><h2>Mes 4 morceaux</h2><small>appui long pour épingler</small></div><div class="pf-pin4">${pin4.map(s => `<button type="button" class="prf-song" data-id="${s.id}">${dsPoch(s.title, 72, 12, (P.pins || []).includes(s.id))}<b>${esc(s.title)}</b></button>`).join('')}</div></section>`;
   const media = sheets.flatMap(s => (s.media || []).filter(m => /video|audio/.test(m.type || m.kind || '') || m.mediaId).map(m => ({s, m})));
   h += `<div class="pf-tabs" role="tablist"><button type="button" role="tab" aria-selected="${PF.tab === 0}" class="${PF.tab === 0 ? 'on' : ''}" onclick="PF.tab=0;renderPlus()">Mes morceaux</button><button type="button" role="tab" aria-selected="${PF.tab === 1}" class="${PF.tab === 1 ? 'on' : ''}" onclick="PF.tab=1;renderPlus()">Mes prises</button></div>`;
-  if (PF.tab === 0) h += sheets.length ? `<div class="pf-grid">${sheets.slice().sort((a, b) => (a.title || '').localeCompare(b.title || '')).map(s => `<button type="button" class="pf-song" data-id="${s.id}">${dsPoch(s.title, 96, 14)}<b>${esc(s.title)}</b></button>`).join('')}</div>` : `<p class="pf-empty">Tes morceaux arriveront ici.</p>`;
-  else h += media.length ? `<div class="pf-grid">${media.map(({s, m}) => `<button type="button" class="pf-song" data-id="${s.id}"><span class="pf-tk">${dsPoch(s.title + (m.mediaId || ''), 96, 14)}<i>${dsIc(/video/.test(m.type || m.kind || '') ? 'cam' : 'mic', 16)}</i></span><b>${esc(m.name || s.title)}</b></button>`).join('')}</div>` : `<p class="pf-empty">Tes prises audio et vidéo arriveront ici. Enregistre-les depuis une fiche.</p>`;
+  if (PF.tab === 0) h += sheets.length ? `<div class="pf-grid">${sheets.slice().sort((a, b) => (a.title || '').localeCompare(b.title || '')).map(s => `<button type="button" class="prf-song" data-id="${s.id}">${dsPoch(s.title, 96, 14)}<b>${esc(s.title)}</b></button>`).join('')}</div>` : `<p class="pf-empty">Tes morceaux arriveront ici.</p>`;
+  else h += media.length ? `<div class="pf-grid tk">${media.sort((a, b) => (b.m.at || 0) - (a.m.at || 0)).map(({s, m}) => fpPoch(m).replace(/onclick="[^"]*"/, `onclick="pfTake('${s.id}','${m.id}',this)"`).replace('</small>', ` · ${esc(s.title)}</small>`)).join('')}</div>` : `<p class="pf-empty">Tes prises audio et vidéo arriveront ici. Enregistre-les depuis une fiche.</p>`;
   $('plus-body').innerHTML = h;
-  pfBind();
+  pfBind(); if (PF.tab === 1) pfHydrate(media);
 }
+// Mes prises (Lucas, 30/11) : un toucher lit la prise sur place (vidéo ou audio), sans passer par la fiche
+function pfTake(sid, mid, el) {
+  const s = sheets.find(x => x.id === sid); if (!s) return;
+  stopPlay(); cur = s; PF.live = true; fpMediaPop(mid, el);
+}
+async function pfHydrate(list) {
+  for (const {m} of list) {
+    const th = document.querySelector(`#plus-body .fp-th[data-mid="${m.mediaId}"]`); if (!th) continue;
+    const url = await mediaURL(m.mediaId); if (!url || !th.isConnected) continue;
+    const du = th.querySelector('.fp-du');
+    if (m.kind === 'video') { const v = th.querySelector('video'); v.addEventListener('loadedmetadata', () => { if (!du.textContent && isFinite(v.duration)) du.textContent = fpDur(v.duration); }, {once: true}); v.src = url + '#t=' + (m.tt != null ? m.tt : (m.a || 0) + .1); }
+    else try { const buf = await recBuffer(m.mediaId), pk = fpPeaks(buf, m.a || 0, Math.min(m.b || buf.duration, buf.duration), 14), w = th.querySelector('.pw');
+      if (w) w.setAttribute('d', 'M8 88' + pk.map((x, k) => ` L${(11 + k * 5).toFixed(0)} ${(88 - 3 - x * 14).toFixed(1)} L${(13.5 + k * 5).toFixed(1)} 88`).join(''));
+      if (!du.textContent) du.textContent = fpDur(buf.duration); } catch (e) {}
+  }
+}
+// renommée, rognée ou supprimée depuis le profil : le profil se redessine
+if (typeof fpPerso === 'function') { const _fpPerso = fpPerso; fpPerso = function () { _fpPerso.apply(this, arguments); if (PF.live && curView === 'plus' && !$('fp-pop')) { PF.live = false; renderPlus(); } }; }
 // un toucher ouvre la fiche ; un appui long l'épingle dans « Mes 4 morceaux »
 function pfBind() {
-  document.querySelectorAll('#plus-body .pf-song').forEach(b => {
+  document.querySelectorAll('#plus-body .prf-song').forEach(b => {
     let t = 0, long = false;
     b.addEventListener('pointerdown', () => { long = false; t = setTimeout(() => { long = true; pfPin(b.dataset.id); }, 550); });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(e => b.addEventListener(e, () => clearTimeout(t)));
@@ -18432,6 +18454,10 @@ function pfSettings() {
   // nouvelle installation : après les écrans d'accueil, on choisit son Médi
   if (typeof onbEnd === 'function') { const o = onbEnd; onbEnd = function () { const r = o.apply(this, arguments); if (!mpGet()) setTimeout(() => mpPickOpen(), 400); return r; }; }
 })();
+if (typeof fpTrimSave === 'function') { const _fpTrimSave = fpTrimSave; fpTrimSave = async function () {
+  const T = FP.T; if (!(PF.live && curView === 'plus' && T && T.save)) return _fpTrimSave.apply(this, arguments);
+  T.save(); fpPopClose(); await fpSave(); toast('C’est rogné'); PF.live = false; renderPlus();
+}; }
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });
