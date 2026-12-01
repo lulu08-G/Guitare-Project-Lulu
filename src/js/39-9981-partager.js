@@ -27,7 +27,7 @@ function shOpen(e) {
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape') shClose(); });
     document.body.appendChild(m);
   }
-  const nt = shTakes(cur).length;
+  const nt = shTakes(cur).length + (typeof fpTakes === 'function' ? (cur.parts || []).flatMap(fpTakes).length : 0);   // + les prises du rythme
   const opt = (k, b, s, act, off) => `<button type="button" class="sh-opt${off ? ' off' : ''}"${off ? ' disabled' : ` onclick="${act}"`}><span class="sh-k">${shIc(k)}</span><span class="sh-t"><b>${b}</b><small>${s}</small></span>${off ? '' : '<span class="sh-go" aria-hidden="true">›</span>'}</button>`;
   m.innerHTML = `<div class="sh-box"><div class="ca-grab"></div><h3>Partager</h3>
     ${opt('vid', 'Ma prise en vidéo', nt ? 'Pour TikTok, Reels, Shorts · accords à l’écran' : 'Enregistre d’abord une prise dans la fiche', 'shClose();shVideo()', !nt)}
