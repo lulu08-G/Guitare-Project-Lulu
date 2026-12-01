@@ -47,6 +47,7 @@ L'appli est **un seul fichier** `index.html`, assemblé par `node build.mjs` dep
 - **Son** : moteur `07-5-moteur-grille.js` (`mtPlay`, `rhStart`), `07-web-audio.js` ; dessins du rythme et de l'arpège en jeu : `39-95-labo-26-11.js`, `39-97-labo-variantes.js`.
 - **PDF** : `36-print.js`, `26-impression.css` (attention : ses classes `pf-…` sont globales ; le profil utilise `prf-…`).
 - **S'entraîner (bêta, refonte 30/11)** : `39-9977-entrainer-beta.js`, `42-entrainer.css` (vue `ent`), qui réutilise Répét' (`39-9-repet-jeux.js`).
+- **Labo · Créer une fiche (copie de test)** : `39-9978-labo-creer.js`, `43-labo-creer.css`.
 - **Accordeur** : `09-tuner…`. **Labo** : `39-8-labo.js`, `39-996`, `39-997`.
 - **Médi** : `mediSVG(humeur, {size, anim})`, `mediBulle` (`01-medi.js`) ; notifications : `toast(msg, err, undo)`.
 - **Données** : IndexedDB `gms_v2` (`sheets`, `media`, `meta`) via `DB.get/put/del`, liste en mémoire `sheets` ; préférences `LS.get/set` (clés `gms_…`).

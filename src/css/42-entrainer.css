@@ -164,3 +164,4 @@
   @keyframes entPin{from{transform:translateY(-30px);opacity:0}}
 }
 @media (max-width:370px){.ent-art{width:120px;height:120px}.ent-card b{font-size:19px}.ent-ring{width:150px;height:150px}}
+.ent-lab{align-self:center;min-height:44px;padding:0 16px;border:0;background:none;color:var(--cream3);font:600 13px var(--sans);cursor:pointer}
