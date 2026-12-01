@@ -115,7 +115,7 @@ function buildPrintPages() {
   if (hasToc) {
     pageNo++;
     pages.push(`<div class="pg ${th} pf-toc">${frm}<div class="pf-toc-h"><div><small>Mon carnet de guitare · ${list.length} morceaux</small><h2>Tout ce que j’ai dans les doigts</h2></div>${pMedi('clin', 84)}</div>
-      <ol>${list.map((s, i) => `<li><span class="pf-i">${i + 1}</span><span class="pf-tt"><b>${esc(s.title)}</b><i>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</i></span>${s.capo > 0 ? `<span class="pf-chip o">Capo ${s.capo}</span>` : ''}</li>`).join('')}</ol>
+      <ol>${list.map((s, i) => `<li><span class="pf-i">${i + 1}</span><span class="pf-tt"><b>${esc(s.title)}</b><i>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</i></span>${s.capo > 0 ? `<span class="pf-chip o">Capo ${s.capo}</span>` : `<span class="pf-chip">Sans capo</span>`}</li>`).join('')}</ol>
       ${pFoot('Sommaire', pageNo)}</div>`);
   }
   // les morceaux se suivent : autant par page qu'il en rentre, jamais coupés (hauteurs mesurées sur une page A4 cachée)
@@ -138,7 +138,7 @@ function pPack(songs, th, head) {
 /* un morceau : en-tête, puis une ligne par partie (son nom, ses accords en doigtés avec le nom en gros, son rythme ou son arpège) */
 function pSongHTML(s, no) {
   const big = printOpts.size === 'grande', parts = s.parts || [], one = parts.length === 1 && !parts[0].name;
-  const chips = [s.capo > 0 ? `<span class="pf-chip o">Capo <b>${s.capo}</b></span>` : '', s.bpm ? `<span class="pf-chip">Tempo <b>${s.bpm}</b></span>` : '',
+  const chips = [s.capo > 0 ? `<span class="pf-chip o">Capo <b>${s.capo}</b></span>` : `<span class="pf-chip">Sans capo</span>`, s.bpm ? `<span class="pf-chip">Tempo <b>${s.bpm}</b></span>` : '',
     s.tuning && s.tuning !== 'Standard' ? `<span class="pf-chip">${esc(s.tuning)}</span>` : ''].join('');
   return `<div class="pf-song">
     <div class="pf2-h">${no ? `<span class="pf-i">${no}</span>` : ''}<div class="pf2-ht"><b>${esc(s.title)}</b>${s.artist && s.artist !== '—' ? `<i>${esc(s.artist)}</i>` : ''}</div>${chips ? `<div class="pf-chips">${chips}</div>` : ''}</div>
@@ -235,7 +235,7 @@ function pUniqueChords(s) {
 }
 const pBubble = (txt, lyr) => `<div class="pf-say">${pMedi('neutre', 22)}<div class="pf-b${lyr ? ' lyr' : ''}">${lyr ? lyricsPreviewHTML(txt) : esc(txt)}</div></div>`;
 function pHead(s, compact) {
-  const chips = [s.capo > 0 ? `<span class="pf-chip o">Capo <b>${s.capo}</b></span>` : '', s.bpm ? `<span class="pf-chip">Tempo <b>${s.bpm}</b></span>` : '',
+  const chips = [s.capo > 0 ? `<span class="pf-chip o">Capo <b>${s.capo}</b></span>` : `<span class="pf-chip">Sans capo</span>`, s.bpm ? `<span class="pf-chip">Tempo <b>${s.bpm}</b></span>` : '',
     s.tuning && s.tuning !== 'Standard' ? `<span class="pf-chip">${esc(s.tuning)}</span>` : '', s.difficulty && !compact ? `<span class="pf-chip">${esc(dispDiff(s.difficulty))}</span>` : ''].join('');
   return `<div class="pf-head${compact ? ' sm' : ''}"><div class="pf-ht"><div class="pf-title">${esc(s.title)}</div>${s.artist && s.artist !== '—' ? `<div class="pf-artist">${esc(s.artist)}</div>` : ''}${chips ? `<div class="pf-chips">${chips}</div>` : ''}</div>${pMedi('contente', compact ? 48 : 64)}</div>`;
 }

@@ -11571,7 +11571,7 @@ function renderDisc() {
   const last = opened || sheets.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0] || null;
   let hero = '';
   if (last) {
-    const ch = sheetChords(last).slice(0, 4), meta = last.capo > 0 ? `capo ${last.capo}` : '';
+    const ch = sheetChords(last).slice(0, 4), meta = last.capo > 0 ? `capo ${last.capo}` : 'sans capo';
     hero = `<section class="dc-hero">${mediBulle('clin', opened ? `Salut ! On reprend ${esc(last.title)} là où tu l’as laissé ?` : `Salut ! On joue ${esc(last.title)} ce soir ?`, {size: 70, anim: 'vivant'})}
       <button type="button" class="dc-resume" onclick="viewSheet('${last.id}')">
         <span class="dc-rt"><span class="dc-rh"><b>${esc(last.title)}</b>${last.artist && last.artist !== '—' ? `<small>${esc(last.artist)}</small>` : ''}</span>
@@ -11661,7 +11661,7 @@ function renderHome() {
   g.innerHTML = list.map(s => {
     const names = [...new Set((s.parts||[]).flatMap(p => p.chords.map(c => c.name)).filter(Boolean))].slice(0, 7).join(' · ');
     const ini = (s.title || '?').trim().replace(/^(le|la|les|l’|l'|un|une|des|the)\s+/i, '').charAt(0).toUpperCase() || '?';
-    const meta = [s.artist && s.artist !== '—' ? s.artist : '', s.capo > 0 ? `capo ${s.capo}` : ''].filter(Boolean).join(', ');
+    const meta = [s.artist && s.artist !== '—' ? s.artist : '', s.capo > 0 ? `capo ${s.capo}` : 'sans capo'].filter(Boolean).join(', ');
     const ch1 = sheetChords(s)[0] || ini;
     const ico = (d) => `<svg viewBox="0 0 24 24">${d}</svg>`;
     return `<div class="card c-${s.color||'gold'} ${selIds.has(s.id)?'sel':''}${document.body.classList.contains('playing') && cur && cur.id === s.id ? ' cur' : ''}" data-id="${s.id}" onclick="${selMode?`toggleSel('${s.id}',event)`:`viewSheet('${s.id}')`}">
@@ -11791,7 +11791,7 @@ function mjOpen(i) {
 }
 function mjRender() {
   const p = cur.parts[mj.i], bpm = cur.bpm || 90, multi = cur.parts.length > 1;
-  const meta = [multi ? (p.name || 'Partie ' + (mj.i + 1)) : '', cur.capo > 0 ? 'capo ' + cur.capo : ''].filter(Boolean).join(', ');
+  const meta = [multi ? (p.name || 'Partie ' + (mj.i + 1)) : '', cur.capo > 0 ? 'capo ' + cur.capo : 'sans capo'].filter(Boolean).join(', ');
   $('mj').innerHTML = `<div class="mj-in" style="--beat:${(60 / bpm).toFixed(3)}s">
     <div class="mj-top">
       <button type="button" class="mj-x" onclick="mjClose()" aria-label="Quitter le mode jeu"><svg viewBox="0 0 16 16"><path d="M3 3 L13 13 M13 3 L3 13"/></svg></button>
@@ -11883,7 +11883,7 @@ async function viewSheet(id, keepPart) {
 
   $('sv-stats').innerHTML = `<button type="button" class="sv-bpm-b sv-chip" onclick="svTempo(event)" aria-label="Régler le tempo"><span>Tempo</span><b id="rh-bpm-meta">${s.bpm || 90}</b></button>` + (s.tuning && s.tuning !== 'Standard' ? `<span class="sv-chip">${esc(s.tuning)}</span>` : '');
   { const b = $('sv-lyr-m'); if (b) { b.style.display = (s.parts || []).some(hasLyr) ? '' : 'none'; b.textContent = s.showLyrics ? 'Masquer les paroles' : 'Afficher les paroles'; } }
-  $('sv-capo').innerHTML = s.capo > 0 ? `<span class="sv-chip"><span>Capo</span>${s.capo}</span>` : '';
+  $('sv-capo').innerHTML = s.capo > 0 ? `<span class="sv-chip"><span>Capo</span>${s.capo}</span>` : `<span class="sv-chip">Sans capo</span>`;
   svKnowRender(); svTutoRender();
   LS.set('gms_last', id); { const sn = LS.get('gms_seen', {}); sn[id] = Date.now(); LS.set('gms_seen', sn); } svMenuClose(); svAaLabel();
 
@@ -13190,7 +13190,7 @@ function weRender() {
 function wePrevHTML() {
   const p = wePart(), s = weSheet(), col = (COLORS.find(c => c[0] === s.color) || COLORS[0])[1];
   const way = pWayHTML(p, false, {mini: true, chord: p.chords[0], cursor: rbLitK(we.ctx, we.i)});
-  return `<div class="wpc" style="--c:${col}"><div class="wpc-h"><b>${esc(p.name || 'Partie')}</b>${we.i === 0 && s.capo > 0 ? `<span class="pv-capo">Capo ${s.capo}</span>` : ''}</div>
+  return `<div class="wpc" style="--c:${col}"><div class="wpc-h"><b>${esc(p.name || 'Partie')}</b>${we.i === 0 ? `<span class="pv-capo">${s.capo > 0 ? 'Capo ' + s.capo : 'Sans capo'}</span>` : ''}</div>
     <div class="wpc-ch">${p.chords.length ? p.chords.map(c => `<span>${esc(c.name || '?')}</span>`).join('') : '<em>Ajoute des accords à la partie</em>'}</div>
     <div class="wpc-way">${way || `<em>${we.kind === 'arp' ? 'L’arpège' : 'Le rythme'} apparaît ici.</em>`}</div></div>`;
 }
@@ -13875,7 +13875,7 @@ function buildPrintPages() {
   if (hasToc) {
     pageNo++;
     pages.push(`<div class="pg ${th} pf-toc">${frm}<div class="pf-toc-h"><div><small>Mon carnet de guitare · ${list.length} morceaux</small><h2>Tout ce que j’ai dans les doigts</h2></div>${pMedi('clin', 84)}</div>
-      <ol>${list.map((s, i) => `<li><span class="pf-i">${i + 1}</span><span class="pf-tt"><b>${esc(s.title)}</b><i>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</i></span>${s.capo > 0 ? `<span class="pf-chip o">Capo ${s.capo}</span>` : ''}</li>`).join('')}</ol>
+      <ol>${list.map((s, i) => `<li><span class="pf-i">${i + 1}</span><span class="pf-tt"><b>${esc(s.title)}</b><i>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</i></span>${s.capo > 0 ? `<span class="pf-chip o">Capo ${s.capo}</span>` : `<span class="pf-chip">Sans capo</span>`}</li>`).join('')}</ol>
       ${pFoot('Sommaire', pageNo)}</div>`);
   }
   // les morceaux se suivent : autant par page qu'il en rentre, jamais coupés (hauteurs mesurées sur une page A4 cachée)
@@ -13898,7 +13898,7 @@ function pPack(songs, th, head) {
 /* un morceau : en-tête, puis une ligne par partie (son nom, ses accords en doigtés avec le nom en gros, son rythme ou son arpège) */
 function pSongHTML(s, no) {
   const big = printOpts.size === 'grande', parts = s.parts || [], one = parts.length === 1 && !parts[0].name;
-  const chips = [s.capo > 0 ? `<span class="pf-chip o">Capo <b>${s.capo}</b></span>` : '', s.bpm ? `<span class="pf-chip">Tempo <b>${s.bpm}</b></span>` : '',
+  const chips = [s.capo > 0 ? `<span class="pf-chip o">Capo <b>${s.capo}</b></span>` : `<span class="pf-chip">Sans capo</span>`, s.bpm ? `<span class="pf-chip">Tempo <b>${s.bpm}</b></span>` : '',
     s.tuning && s.tuning !== 'Standard' ? `<span class="pf-chip">${esc(s.tuning)}</span>` : ''].join('');
   return `<div class="pf-song">
     <div class="pf2-h">${no ? `<span class="pf-i">${no}</span>` : ''}<div class="pf2-ht"><b>${esc(s.title)}</b>${s.artist && s.artist !== '—' ? `<i>${esc(s.artist)}</i>` : ''}</div>${chips ? `<div class="pf-chips">${chips}</div>` : ''}</div>
@@ -13995,7 +13995,7 @@ function pUniqueChords(s) {
 }
 const pBubble = (txt, lyr) => `<div class="pf-say">${pMedi('neutre', 22)}<div class="pf-b${lyr ? ' lyr' : ''}">${lyr ? lyricsPreviewHTML(txt) : esc(txt)}</div></div>`;
 function pHead(s, compact) {
-  const chips = [s.capo > 0 ? `<span class="pf-chip o">Capo <b>${s.capo}</b></span>` : '', s.bpm ? `<span class="pf-chip">Tempo <b>${s.bpm}</b></span>` : '',
+  const chips = [s.capo > 0 ? `<span class="pf-chip o">Capo <b>${s.capo}</b></span>` : `<span class="pf-chip">Sans capo</span>`, s.bpm ? `<span class="pf-chip">Tempo <b>${s.bpm}</b></span>` : '',
     s.tuning && s.tuning !== 'Standard' ? `<span class="pf-chip">${esc(s.tuning)}</span>` : '', s.difficulty && !compact ? `<span class="pf-chip">${esc(dispDiff(s.difficulty))}</span>` : ''].join('');
   return `<div class="pf-head${compact ? ' sm' : ''}"><div class="pf-ht"><div class="pf-title">${esc(s.title)}</div>${s.artist && s.artist !== '—' ? `<div class="pf-artist">${esc(s.artist)}</div>` : ''}${chips ? `<div class="pf-chips">${chips}</div>` : ''}</div>${pMedi('contente', compact ? 48 : 64)}</div>`;
 }
@@ -18820,7 +18820,7 @@ function dsRender() {
 function dsSong(k) {
   const x = CATALOG[k]; if (!x) return;
   const mine = dsMine(x), lk = dsLikes().includes('cat:' + x.t);
-  dpOpen('ds-song', `<div class="ds-head">${dsPoch(x.t, 92, 18, true)}<div><h2>${esc(x.t)}</h2><small>${esc(x.a)}${x.capo ? ` · capo ${x.capo}` : ''}</small><small><b>1</b> version pour l’instant</small></div></div>
+  dpOpen('ds-song', `<div class="ds-head">${dsPoch(x.t, 92, 18, true)}<div><h2>${esc(x.t)}</h2><small>${esc(x.a)}${x.capo ? ` · capo ${x.capo}` : ' · sans capo'}</small><small><b>1</b> version pour l’instant</small></div></div>
     <div class="ds-best"><div class="ds-bh">${mediSVG('contente', {size: 26})}<b>La plus gardée</b><small>la version de l’appli</small></div>
       <div class="ds-bc">${[...new Set(x.ch)].map(esc).join(' · ')}</div>
       <div class="ds-bs"><span>${dsIc('heart', 14)}${lk ? 1 : 0}</span><span>${dsIc('carnet', 14)}${mine ? 'dans ton carnet' : 'pas encore dans ton carnet'}</span><button type="button" class="mp-btn cr" onclick="dsVer(${k})">Ouvrir</button></div></div>
@@ -18833,7 +18833,7 @@ function dsGoSheet(id) { document.querySelectorAll('.dp-ov').forEach(dpClose); v
 function dsVer(k) {
   const x = CATALOG[k]; if (!x) return;
   const rh = typeof pRhBlocks === 'function' ? pRhBlocks(rhFromPat(x.pat), true) : '';
-  const o = dpOpen('ds-ver', `<h2 class="ds-vt">${esc(x.t)}</h2><small class="ds-vs">${esc(x.a)}${x.capo ? ` · capo ${x.capo}` : ''} · tempo ${x.bpm}</small>
+  const o = dpOpen('ds-ver', `<h2 class="ds-vt">${esc(x.t)}</h2><small class="ds-vs">${esc(x.a)}${x.capo ? ` · capo ${x.capo}` : ' · sans capo'} · tempo ${x.bpm}</small>
     <div class="ds-who">${mediSVG('contente', {size: 34})}<span><b>La version de l’appli</b><small>préparée par Médi, à vérifier à l’oreille</small></span></div>
     <div class="ds-part"><div class="ds-dgs">${[...new Set(x.ch)].map(n => `<div class="ds-dg"><b>${esc(n)}</b>${chordSVG(newChord(n), {size: .72})}</div>`).join('')}</div><div class="ds-rh">${rh}</div><p>${esc(x.m)}</p></div>
     <div class="ds-act"><button type="button" class="ds-like" id="ds-like" aria-pressed="false" onclick="dsLike(${k})">${dsIc('heart', 20)}J’aime</button><button type="button" class="ds-add" id="ds-add" onclick="dsAdd(${k})"></button></div>`, 'mp-full ds-vero');
@@ -19434,7 +19434,7 @@ async function moSong(s) {
   if (st && !s.artD) { s.art = st; if (s.src !== 'it' || !s.url) { s.url = 'https://music.apple.com/fr/search?term=' + encodeURIComponent(s.t + ' ' + moA1(s.a)); s.src = 'it'; } }
   if (!s.art) s.art = moArts()[s.k] || '';
   const lis = s.url ? `<a class="mo-lis" href="${esc(s.url)}" target="_blank" rel="noopener">Écouter sur ${s.src === 'dz' ? 'Deezer' : 'Apple Music'} ›</a>` : '';
-  let h = `<div class="ds-head mo-head"><span id="mo-hcv">${moCover(s, 96, 16)}</span><div><h2>${esc(s.t)}</h2><small>${esc(s.a)}${s.y ? ' · ' + esc(s.y) : ''}${x && x.capo ? ` · capo ${x.capo}` : ''}</small>${lis}</div></div>`;
+  let h = `<div class="ds-head mo-head"><span id="mo-hcv">${moCover(s, 96, 16)}</span><div><h2>${esc(s.t)}</h2><small>${esc(s.a)}${s.y ? ' · ' + esc(s.y) : ''}${x ? (x.capo ? ` · capo ${x.capo}` : ' · sans capo') : ''}</small>${lis}</div></div>`;
   if (x) h += `<div class="ds-best"><div class="ds-bh">${mediSVG('contente', {size: 26})}<b>La version de l’équipe</b><small>préparée par Médi</small></div>
       <div class="ds-bc">${[...new Set(x.ch)].map(esc).join(' · ')}</div>
       <div class="ds-bs"><span>${dsIc('heart', 14)}${lk ? 1 : 0}</span><span>${dsIc('carnet', 14)}${mine.length ? 'dans ton carnet' : 'pas encore dans ton carnet'}</span><button type="button" class="mp-btn cr" onclick="dsVer(${k})">Ouvrir</button></div></div>`;

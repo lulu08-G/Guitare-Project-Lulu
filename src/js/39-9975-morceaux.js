@@ -487,7 +487,7 @@ async function moSong(s) {
   if (st && !s.artD) { s.art = st; if (s.src !== 'it' || !s.url) { s.url = 'https://music.apple.com/fr/search?term=' + encodeURIComponent(s.t + ' ' + moA1(s.a)); s.src = 'it'; } }
   if (!s.art) s.art = moArts()[s.k] || '';
   const lis = s.url ? `<a class="mo-lis" href="${esc(s.url)}" target="_blank" rel="noopener">Écouter sur ${s.src === 'dz' ? 'Deezer' : 'Apple Music'} ›</a>` : '';
-  let h = `<div class="ds-head mo-head"><span id="mo-hcv">${moCover(s, 96, 16)}</span><div><h2>${esc(s.t)}</h2><small>${esc(s.a)}${s.y ? ' · ' + esc(s.y) : ''}${x && x.capo ? ` · capo ${x.capo}` : ''}</small>${lis}</div></div>`;
+  let h = `<div class="ds-head mo-head"><span id="mo-hcv">${moCover(s, 96, 16)}</span><div><h2>${esc(s.t)}</h2><small>${esc(s.a)}${s.y ? ' · ' + esc(s.y) : ''}${x ? (x.capo ? ` · capo ${x.capo}` : ' · sans capo') : ''}</small>${lis}</div></div>`;
   if (x) h += `<div class="ds-best"><div class="ds-bh">${mediSVG('contente', {size: 26})}<b>La version de l’équipe</b><small>préparée par Médi</small></div>
       <div class="ds-bc">${[...new Set(x.ch)].map(esc).join(' · ')}</div>
       <div class="ds-bs"><span>${dsIc('heart', 14)}${lk ? 1 : 0}</span><span>${dsIc('carnet', 14)}${mine.length ? 'dans ton carnet' : 'pas encore dans ton carnet'}</span><button type="button" class="mp-btn cr" onclick="dsVer(${k})">Ouvrir</button></div></div>`;

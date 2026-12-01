@@ -37,7 +37,7 @@ function dsRender() {
 function dsSong(k) {
   const x = CATALOG[k]; if (!x) return;
   const mine = dsMine(x), lk = dsLikes().includes('cat:' + x.t);
-  dpOpen('ds-song', `<div class="ds-head">${dsPoch(x.t, 92, 18, true)}<div><h2>${esc(x.t)}</h2><small>${esc(x.a)}${x.capo ? ` · capo ${x.capo}` : ''}</small><small><b>1</b> version pour l’instant</small></div></div>
+  dpOpen('ds-song', `<div class="ds-head">${dsPoch(x.t, 92, 18, true)}<div><h2>${esc(x.t)}</h2><small>${esc(x.a)}${x.capo ? ` · capo ${x.capo}` : ' · sans capo'}</small><small><b>1</b> version pour l’instant</small></div></div>
     <div class="ds-best"><div class="ds-bh">${mediSVG('contente', {size: 26})}<b>La plus gardée</b><small>la version de l’appli</small></div>
       <div class="ds-bc">${[...new Set(x.ch)].map(esc).join(' · ')}</div>
       <div class="ds-bs"><span>${dsIc('heart', 14)}${lk ? 1 : 0}</span><span>${dsIc('carnet', 14)}${mine ? 'dans ton carnet' : 'pas encore dans ton carnet'}</span><button type="button" class="mp-btn cr" onclick="dsVer(${k})">Ouvrir</button></div></div>
@@ -50,7 +50,7 @@ function dsGoSheet(id) { document.querySelectorAll('.dp-ov').forEach(dpClose); v
 function dsVer(k) {
   const x = CATALOG[k]; if (!x) return;
   const rh = typeof pRhBlocks === 'function' ? pRhBlocks(rhFromPat(x.pat), true) : '';
-  const o = dpOpen('ds-ver', `<h2 class="ds-vt">${esc(x.t)}</h2><small class="ds-vs">${esc(x.a)}${x.capo ? ` · capo ${x.capo}` : ''} · tempo ${x.bpm}</small>
+  const o = dpOpen('ds-ver', `<h2 class="ds-vt">${esc(x.t)}</h2><small class="ds-vs">${esc(x.a)}${x.capo ? ` · capo ${x.capo}` : ' · sans capo'} · tempo ${x.bpm}</small>
     <div class="ds-who">${mediSVG('contente', {size: 34})}<span><b>La version de l’appli</b><small>préparée par Médi, à vérifier à l’oreille</small></span></div>
     <div class="ds-part"><div class="ds-dgs">${[...new Set(x.ch)].map(n => `<div class="ds-dg"><b>${esc(n)}</b>${chordSVG(newChord(n), {size: .72})}</div>`).join('')}</div><div class="ds-rh">${rh}</div><p>${esc(x.m)}</p></div>
     <div class="ds-act"><button type="button" class="ds-like" id="ds-like" aria-pressed="false" onclick="dsLike(${k})">${dsIc('heart', 20)}J’aime</button><button type="button" class="ds-add" id="ds-add" onclick="dsAdd(${k})"></button></div>`, 'mp-full ds-vero');

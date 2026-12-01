@@ -16,7 +16,7 @@ function mjOpen(i) {
 }
 function mjRender() {
   const p = cur.parts[mj.i], bpm = cur.bpm || 90, multi = cur.parts.length > 1;
-  const meta = [multi ? (p.name || 'Partie ' + (mj.i + 1)) : '', cur.capo > 0 ? 'capo ' + cur.capo : ''].filter(Boolean).join(', ');
+  const meta = [multi ? (p.name || 'Partie ' + (mj.i + 1)) : '', cur.capo > 0 ? 'capo ' + cur.capo : 'sans capo'].filter(Boolean).join(', ');
   $('mj').innerHTML = `<div class="mj-in" style="--beat:${(60 / bpm).toFixed(3)}s">
     <div class="mj-top">
       <button type="button" class="mj-x" onclick="mjClose()" aria-label="Quitter le mode jeu"><svg viewBox="0 0 16 16"><path d="M3 3 L13 13 M13 3 L3 13"/></svg></button>

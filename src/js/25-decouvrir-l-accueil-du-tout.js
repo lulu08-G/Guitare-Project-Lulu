@@ -47,7 +47,7 @@ function renderDisc() {
   const last = opened || sheets.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0] || null;
   let hero = '';
   if (last) {
-    const ch = sheetChords(last).slice(0, 4), meta = last.capo > 0 ? `capo ${last.capo}` : '';
+    const ch = sheetChords(last).slice(0, 4), meta = last.capo > 0 ? `capo ${last.capo}` : 'sans capo';
     hero = `<section class="dc-hero">${mediBulle('clin', opened ? `Salut ! On reprend ${esc(last.title)} là où tu l’as laissé ?` : `Salut ! On joue ${esc(last.title)} ce soir ?`, {size: 70, anim: 'vivant'})}
       <button type="button" class="dc-resume" onclick="viewSheet('${last.id}')">
         <span class="dc-rt"><span class="dc-rh"><b>${esc(last.title)}</b>${last.artist && last.artist !== '—' ? `<small>${esc(last.artist)}</small>` : ''}</span>

@@ -200,7 +200,7 @@ function weRender() {
 function wePrevHTML() {
   const p = wePart(), s = weSheet(), col = (COLORS.find(c => c[0] === s.color) || COLORS[0])[1];
   const way = pWayHTML(p, false, {mini: true, chord: p.chords[0], cursor: rbLitK(we.ctx, we.i)});
-  return `<div class="wpc" style="--c:${col}"><div class="wpc-h"><b>${esc(p.name || 'Partie')}</b>${we.i === 0 && s.capo > 0 ? `<span class="pv-capo">Capo ${s.capo}</span>` : ''}</div>
+  return `<div class="wpc" style="--c:${col}"><div class="wpc-h"><b>${esc(p.name || 'Partie')}</b>${we.i === 0 ? `<span class="pv-capo">${s.capo > 0 ? 'Capo ' + s.capo : 'Sans capo'}</span>` : ''}</div>
     <div class="wpc-ch">${p.chords.length ? p.chords.map(c => `<span>${esc(c.name || '?')}</span>`).join('') : '<em>Ajoute des accords à la partie</em>'}</div>
     <div class="wpc-way">${way || `<em>${we.kind === 'arp' ? 'L’arpège' : 'Le rythme'} apparaît ici.</em>`}</div></div>`;
 }

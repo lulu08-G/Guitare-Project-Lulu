@@ -67,7 +67,7 @@ function renderHome() {
   g.innerHTML = list.map(s => {
     const names = [...new Set((s.parts||[]).flatMap(p => p.chords.map(c => c.name)).filter(Boolean))].slice(0, 7).join(' · ');
     const ini = (s.title || '?').trim().replace(/^(le|la|les|l’|l'|un|une|des|the)\s+/i, '').charAt(0).toUpperCase() || '?';
-    const meta = [s.artist && s.artist !== '—' ? s.artist : '', s.capo > 0 ? `capo ${s.capo}` : ''].filter(Boolean).join(', ');
+    const meta = [s.artist && s.artist !== '—' ? s.artist : '', s.capo > 0 ? `capo ${s.capo}` : 'sans capo'].filter(Boolean).join(', ');
     const ch1 = sheetChords(s)[0] || ini;
     const ico = (d) => `<svg viewBox="0 0 24 24">${d}</svg>`;
     return `<div class="card c-${s.color||'gold'} ${selIds.has(s.id)?'sel':''}${document.body.classList.contains('playing') && cur && cur.id === s.id ? ' cur' : ''}" data-id="${s.id}" onclick="${selMode?`toggleSel('${s.id}',event)`:`viewSheet('${s.id}')`}">
