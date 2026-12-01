@@ -129,7 +129,7 @@ function mcrHTML() {
   if (MCR.sub == null) return head('Dans ta fiche, j’ai vu…') + `<div class="mcr-ls">${MCR.list.map((x, i) => `<button type="button" class="mcr-r" onclick="mcrSub(${i})"><span class="mcr-pt">${mcrIc(x.k)}</span><span class="mcr-tx"><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span><i class="mcr-ch" aria-hidden="true">›</i></button>`).join('')}</div>`;
   const x = MCR.list[MCR.sub], go = MCR_GO[x.k];
   const fig = x.k === 'restent' ? mcrFig(x.a, x.b, x.st) : x.k === 'barre' ? (x.b ? mcrFig(x.a, x.b, mcrStays(x.a, x.b), x.a.name + (x.a.name === x.b.name ? " barré" : ""), x.b.name + (x.a.name === x.b.name ? " simplifié" : "")) : mcrChordRow([{n: x.a.name, sh: x.a.src}])) : x.k === 'capo' ? mcrChordRow(x.sh.map(y => ({n: y.n, sh: mcrShape(y.c).src, up: y.up})), true) : x.k === 'nouveaux' ? mcrChordRow(x.nw.map(y => ({n: y.name, sh: y.src}))) : mcrWaltz();
-  const simp = x.k === 'barre' && x.b && !(typeof FB !== 'undefined' && FB.simp) ? `<button type="button" class="mcr-simp" onclick="mcrSimp()">Simplifier ce ${esc(x.a.name)} dans ma fiche</button>` : '';
+  const simp = x.k === 'barre' && x.b && !(typeof FB !== 'undefined' && FB.simp) ? `<button type="button" class="mcr-simp" onclick="mcrSimp()">Voir ma fiche sans barré</button>` : '';
   return head(esc(x.t), true) + `<div class="mcr-lesson"><div class="mcr-figw" onclick="mcrReplay()" title="Rejouer">${fig}</div>
     <div class="mcr-say">${mediSVG('contente', {size: 34, anim: 'still'})}<p>${esc(MCR_SAY[x.k](x))}</p></div>${simp}
     <div class="mcr-btns"><button type="button" class="mcr-jeu" onclick="mcrJeu('${x.k}')">${go.jeu[1]}</button><button type="button" class="mcr-mur" onclick="mcrMur('${x.k}')">Le mur complet</button></div></div>`;
