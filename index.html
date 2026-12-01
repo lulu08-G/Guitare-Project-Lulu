@@ -5390,6 +5390,68 @@ body.beta .sv-share{display:inline-flex}
   .mcr-fig g.mv.out{opacity:0}.mcr-fig g.mv:not(.out){transform:translate(var(--dx,0),var(--dy,0))}
   .mcr-lab .la{opacity:0}.mcr-fab:active,.mcr-r:active,.mcr-btns button:active{transform:none}
 }
+/* ═══════ Découvrir, les versions (bêta, 02/12) : D1, D2, D3. Préfixe dvv-. Maquette : https://claude.ai/artifact/MNvuyWZrje5GHJjRxqisVQ ═══════ */
+.dvv-list{display:flex;flex-direction:column;gap:8px}
+.dvv-vc{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:64px;padding:10px;border:0;border-radius:18px;background:var(--card);color:var(--cream);text-align:left;cursor:pointer;font:inherit}
+.dvv-cv{flex:none;display:block;line-height:0}
+.dvv-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.dvv-vt{font:800 15px/1.2 var(--display);overflow-wrap:anywhere}
+.dvv-sub{font-size:12px;color:var(--cream3);overflow-wrap:anywhere}
+.dvv-cns{display:flex;flex-wrap:wrap;gap:5px}
+.dvv-cns span{font:800 12.5px var(--display);background:var(--card3);border-radius:9px;padding:2px 8px}
+.dvv-cns .m{color:var(--cream3);background:none;padding:2px 2px}
+.dvv-st{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font:700 12px var(--sans);color:var(--cream2)}
+.dvv-st span{display:inline-flex;align-items:center;gap:4px}
+.dvv-st .on{color:#ff8fa3}.dvv-st .on .ds-i{fill:#ff8fa3}
+.dvv-st .z{color:var(--cream3)}
+.dvv-st .dvv-pr{color:var(--gold)}
+/* l'auteur : un Médi perso en rond ; le vrai Médi porte le badge orange « Officiel » */
+.dvv-who{display:flex;align-items:center;gap:6px;min-width:0;font-size:12.5px}
+.dvv-who b{font:700 12.5px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:150px}
+.dvv-av{position:relative;display:inline-flex;flex:none}
+.dvv-bdg{position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--card)}
+.dvv-bdg .ds-i{stroke-width:3}
+.dvv-off{flex:none;font:800 10px var(--sans);letter-spacing:.04em;background:var(--gold);color:var(--ink);border-radius:6px;padding:1px 6px}
+.dvv-moi{flex:none;font-size:11.5px;color:var(--cream3)}
+/* D2 : les filtres */
+.dvv-chips{display:flex;flex-wrap:wrap;gap:4px}
+.dvv-chips button{flex:1 1 auto;min-height:44px;padding:0 8px;border-radius:22px;border:0;background:var(--card);color:var(--cream);font:600 12.5px var(--sans);cursor:pointer;white-space:nowrap}
+.dvv-chips button[aria-pressed="true"]{background:var(--cream);color:var(--ink)}
+.dvv-soon{display:flex;align-items:center;gap:10px;margin:0;color:var(--cream3);font-size:13px;line-height:1.4}
+.dvv-soon svg{flex:none}
+.dvv-sec{gap:12px}
+/* le bandeau du mode test */
+.dvv-test{align-self:flex-start;max-width:100%;border-radius:12px;padding:6px 12px;background:var(--bulle);color:var(--bulle-ink);font-size:12.5px;line-height:1.35}
+/* D3 : la version d'un guitariste */
+.dvv-vh{display:flex;align-items:center;gap:12px;margin-right:48px}
+.dvv-vh .mo-cv,.dvv-vh .ds-pc{flex:none}
+.dvv-vht{min-width:0;display:flex;flex-direction:column;gap:2px}
+.dvv-vht b{font:800 20px/1.15 var(--display);color:var(--cream);overflow-wrap:anywhere}
+.dvv-vht small{font-size:12.5px;color:var(--cream3);overflow-wrap:anywhere}
+.dvv-au{display:flex;align-items:center;gap:10px;min-height:48px}
+.dvv-au .dvv-bdg{box-shadow:0 0 0 2px var(--card2)}
+.dvv-aut{flex:1;min-width:0;display:flex;flex-direction:column}
+.dvv-aut b{font:700 14.5px var(--sans);color:var(--cream);overflow-wrap:anywhere}
+.dvv-aut small{font-size:12px;color:var(--cream3)}
+.dvv-aut .dvv-off{margin-left:4px;vertical-align:1px}
+.dvv-fol{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--cream);color:var(--ink);font:700 14px var(--sans);cursor:pointer}
+.dvv-fol[aria-pressed="true"]{background:var(--card3);color:var(--cream)}
+.dvv-pn{display:flex;align-items:center;gap:8px;font:600 13px var(--sans);color:var(--cream3)}
+.dvv-pn span{margin-left:auto}
+.dvv-many{grid-template-columns:repeat(5,minmax(0,1fr))}
+.dvv-pl{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px;border:0;border-radius:16px;background:var(--card2);color:var(--cream);cursor:pointer}
+.dvv-pb{flex:none;width:44px;height:44px;border-radius:50%;background:var(--gold);position:relative}
+.dvv-pb::after{content:"";position:absolute;left:17px;top:13px;border-left:13px solid var(--ink);border-top:9px solid transparent;border-bottom:9px solid transparent}
+.dvv-tr{position:relative;flex:1;height:4px;border-radius:2px;background:var(--card3)}
+.dvv-tr i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--gold)}
+.dvv-tr u{position:absolute;top:-6px;width:16px;height:16px;border-radius:8px;background:var(--cream);transform:translateX(-50%)}
+.dvv-tm{flex:none;font:700 11.5px var(--sans);color:var(--cream3);font-variant-numeric:tabular-nums}
+.dvv-note{border-left:3px solid var(--card3);padding:2px 0 2px 10px;font-size:13.5px;line-height:1.45;color:var(--cream2);overflow-wrap:anywhere}
+.dvv-ver .ds-add .ds-i{stroke:var(--ink)}
+.dvv-ver .ds-add.done .ds-i{stroke:var(--bulle-ink)}
+.dvv-ver .ds-like.on{color:#ff8fa3}.dvv-ver .ds-like.on .ds-i{fill:#ff8fa3}
+.dvv-vc:focus-visible,.dvv-chips button:focus-visible,.dvv-fol:focus-visible,.dvv-pl:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.dvv-vc{transition:none}}
 </style>
 </head>
 <body>
@@ -21181,6 +21243,176 @@ function mcrMount() {
   // d'autres écrans de la fiche (lecture, modifier) peuvent refaire les parties : Médi se repose dessus
   const pv = $('sv-parts'); if (pv) new MutationObserver(() => { if (curView === 'sheet') requestAnimationFrame(mcrMount); }).observe(pv, {childList: true});
 })();
+/* ═══════ Découvrir, les versions (bêta, 02/12) : D1, D2, D3 ═══════
+   Maquette de Lucas : https://claude.ai/artifact/MNvuyWZrje5GHJjRxqisVQ
+   D1 l'accueil (la recherche, une bulle, « Les plus joués », « Les fiches du moment »), D2 la page d'un morceau (toutes les versions dans
+   une seule liste : Médi « Officiel » en premier, puis les autres), D3 la version d'un guitariste (auteur, accords, « Dans mon carnet »).
+   RÈGLE DE LUCAS : jamais de faux utilisateurs ni de faux chiffres. Sans ?test, seul le vrai : les fiches de l'équipe (Médi « Officiel »),
+   tes propres fiches, rien d'inventé (pas de compteur de cœurs d'autres gens). Les versions d'autres guitaristes viendront avec les comptes.
+   Avec ?beta&test (adresse seulement, jamais retenu sur l'appareil) : une vingtaine de guitaristes d'exemple pour tester la mise en page
+   (noms longs, beaucoup d'accords, zéro cœur, 10 000 cœurs, sans pochette). Un bandeau le dit, et rien n'est jamais écrit dans le carnet. */
+const DVV_TEST = (() => { try { return !!IS_BETA && LAB_Q.has('test') && LAB_Q.get('test') !== '0'; } catch (e) { return false; } })();
+const dvvOn = () => typeof fsBeta === 'function' && fsBeta();
+const dvvTest = () => DVV_TEST && dvvOn();
+
+/* ── les guitaristes d'exemple (?test seulement) : un Médi perso chacun ── */
+const DVV_U = [
+  ['lea.guitare', 0], ['tom_acoustic', 3], ['nina.joue', 5], ['sam_au_feu_de_camp', 1], ['Camille', 2], ['jb', 4], ['gratte_ciel_93', 6], ['Mathilde Delacroix-Vandenbergh', 7],
+  ['paul.cap0', 8], ['la_petite_corde', 9], ['x', 10], ['Zoé', 11], ['rock_en_stock_1987_officiel', 12], ['ines.s', 13], ['Olivier', 0], ['mamie_gratte', 5],
+  ['yann_et_sa_guitare_de_voyage', 2], ['Léo', 4], ['nolwenn56', 7], ['capo_quatre', 9]
+].map(([n, p]) => ({n, st: MP_PRE[p % MP_PRE.length]}));
+// des versions types : titre, accords, cœurs (0, petit, grand, 10 000), prise ou non, petit mot
+const DVV_T = [
+  {ti: 'Sans barré, pour débuter', ch: ['Em', 'C', 'G', 'D'], lk: 312, pr: 1, no: 'Le Cmaj7 à la place du C, ça passe tout seul.'},
+  {ti: 'Avec le riff de l’intro', ch: ['Em', 'C', 'G', 'D', 'Am', 'F', 'Dm', 'E', 'A', 'B7'], lk: 87, pr: 1, no: ''},
+  {ti: 'Version feu de camp', ch: ['G', 'C', 'D'], lk: 0, pr: 0, no: 'Trois accords, ça suffit pour chanter fort.'},
+  {ti: 'Capo 2, plus facile à chanter', ch: ['Am', 'F', 'C', 'G'], lk: 10000, pr: 0, no: ''},
+  {ti: 'Une version avec un titre vraiment très long qui n’en finit plus de continuer', ch: ['A', 'D', 'E'], lk: 4, pr: 1, no: 'Un mot un peu long pour voir comment ça se range sur deux ou trois lignes dans la fiche, sans rien casser.'},
+  {ti: 'Arpèges doux', ch: ['Am7', 'Dm', 'G7', 'C'], lk: 1240, pr: 1, no: ''},
+  {ti: 'Rapide', ch: ['E', 'A', 'B7'], lk: 23, pr: 0, no: ''}
+];
+const DVV_I = {check: '<path d="M5 12l4 4 10-10"/>', wave: '<path d="M3 12h2l2-5 3 10 3-12 3 9 2-2h3"/>'};
+const dvvIc = (n, z = 15) => `<svg class="ds-i" width="${z}" height="${z}" viewBox="0 0 24 24" aria-hidden="true">${DVV_I[n]}</svg>`;
+const dvvH = s => { let h = 0; for (const c of String(s || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+function dvvTestVers(sk) {   // 3 versions d'exemple pour un morceau, toujours les mêmes (selon la clé du morceau)
+  const h = dvvH(sk), out = [], used = new Set();
+  for (let i = 0; i < 3; i++) {
+    let t = (h + i * 3) % DVV_T.length, u = (h + i * 7) % DVV_U.length;
+    while (used.has(t)) t = (t + 1) % DVV_T.length; used.add(t);
+    out.push({kind: 'test', id: sk + '#' + t, u: DVV_U[u], ti: DVV_T[t].ti, ch: DVV_T[t].ch, lk: DVV_T[t].lk, pr: DVV_T[t].pr, no: DVV_T[t].no, nf: 3 + (u * 5) % 40});
+  }
+  return out;
+}
+
+/* ── les petits morceaux : cœurs, avatar, ligne d'auteur, carte d'une version ── */
+const dvvFmt = n => n >= 10000 ? Math.round(n / 1000) + ' k' : n >= 1000 ? (n / 1000).toFixed(1).replace('.', ',').replace(',0', '') + ' k' : String(n);
+const dvvPrise = s => (s.media || []).some(m => /video|audio/.test(m.type || m.kind || '') || m.mediaId);
+const dvvDistinct = a => [...new Set(a)];
+const dvvChords = s => dvvDistinct((s.parts || []).flatMap(p => (p.chords || []).map(c => c.name)).filter(Boolean));
+const DVV_MEDI = {col: '#ff8a2a', col2: '#121014', mot: '', eye: 'cl', hat: '', out: '', acc: ''};   // le vrai Médi, orange, sans rien sur la tête
+function dvvAv(who, s = 26) {   // who : 'medi' | 'me' | {n, st}
+  const st = who === 'medi' ? DVV_MEDI : who === 'me' ? mpMe() : who.st;
+  return `<span class="dvv-av" style="width:${s}px;height:${s}px">${mpAvatar(st, s)}${who === 'medi' ? `<i class="dvv-bdg" title="Officiel">${dvvIc('check', 9)}</i>` : ''}</span>`;
+}
+const dvvName = who => who === 'medi' ? 'Médi' : who === 'me' ? ((pfGet().n || '').trim() || 'Toi') : who.n;
+const dvvWho = (who, s) => `<span class="dvv-who">${dvvAv(who, s)}<b>${esc(dvvName(who))}</b>${who === 'medi' ? '<span class="dvv-off">Officiel</span>' : who === 'me' ? '<span class="dvv-moi">ta version</span>' : ''}</span>`;
+const DVV_REG = new Map();   // les versions affichées, retrouvées au toucher (pas de données dans le HTML)
+let DVV_N = 0;
+const dvvReg = v => { DVV_REG.set(++DVV_N, v); if (DVV_REG.size > 120) DVV_REG.delete(DVV_REG.keys().next().value); return DVV_N; };
+function dvvCard(v, cov) {
+  const i = dvvReg(v), ch = v.ch.slice(0, 6), more = v.ch.length - ch.length;
+  const lk = v.kind === 'test' ? (v.lk ? `<span>${dsIc('heart', 15)}${dvvFmt(v.lk)}</span>` : `<span class="z">${dsIc('heart', 15)}0</span>`) : (v.liked ? `<span class="on">${dsIc('heart', 15)}</span>` : '');
+  const st = lk + (v.pr ? `<span class="dvv-pr">${dvvIc('wave', 15)}prise</span>` : '');
+  return `<button type="button" class="dvv-vc" onclick="dvvOpen(${i})">${cov ? `<span class="dvv-cv">${cov}</span>` : ''}<span class="dvv-t">${dvvWho(v.who, 26)}<span class="dvv-vt">${esc(v.ti)}</span><span class="dvv-sub">${esc(v.sub || '')}</span>
+    <span class="dvv-cns">${ch.map(c => `<span>${esc(c)}</span>`).join('')}${more > 0 ? `<span class="m">+${more}</span>` : ''}</span></span>${st ? `<span class="dvv-st">${st}</span>` : ''}</button>`;
+}
+
+/* ── toutes les versions d'un morceau (sk = moKey) : Médi d'abord, puis la tienne, puis (?test) les exemples ── */
+function dvvSub(x) { return `${x.capo ? 'capo ' + x.capo : 'sans capo'} · tempo ${x.bpm}${x.d ? ' · ' + dispDiff(x.d).toLowerCase() : ''}`; }
+function dvvVersions(sk) {
+  const out = [], ci = moCat(sk), x = CATALOG[ci];
+  if (x) out.push({kind: 'medi', k: ci, who: 'medi', ti: 'La version de l’appli', sub: dvvSub(x), ch: dvvDistinct(x.ch), liked: dsLikes().includes('cat:' + x.t), lk: dsLikes().includes('cat:' + x.t) ? 1 : 0, pr: 0});
+  moMine(sk).forEach(s => out.push({kind: 'me', who: 'me', id: s.id, ti: s.title || 'Ma version', sub: `${s.capo ? 'capo ' + s.capo : 'sans capo'}${s.bpm ? ' · tempo ' + s.bpm : ''}`, ch: dvvChords(s), lk: 0, pr: dvvPrise(s) ? 1 : 0}));
+  if (dvvTest()) dvvTestVers(sk).forEach(t => out.push({...t, who: t.u, sub: `capo ${(dvvH(t.id) % 4)} · ${t.ch.length > 5 ? 'plus long' : 'simple'}`}));
+  return out;
+}
+function dvvOpen(i) {   // toucher une version : la tienne ouvre ta fiche, celle de Médi et les exemples ouvrent D3
+  const v = DVV_REG.get(i); if (!v) return;
+  if (v.kind === 'me') dsGoSheet(v.id); else if (v.kind === 'medi') dsVer(v.k); else dvvVerTest(v);
+}
+
+/* ── D1 : l'accueil, plus rangé ── */
+function dvvMomentList() {
+  const n = CATALOG.length, wk = Math.floor(Date.now() / 604800000), mine = sheets.filter(s => !s.fromCat && (s.parts || []).some(p => (p.chords || []).length)).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0];
+  const pick = (a, b) => Array.from({length: a}, (_, j) => CATALOG[(wk * 4 + j + b) % n]);
+  const items = [];
+  const mv = x => { const k = moKey(x.t, x.a), ci = moCat(k); return {kind: 'medi', k: ci, who: 'medi', ti: x.t, sub: `${x.a} · ${x.capo ? 'capo ' + x.capo : 'sans capo'}`, ch: dvvDistinct(x.ch), liked: dsLikes().includes('cat:' + x.t), pr: 0, song: {k, t: x.t, a: x.a}}; };
+  if (dvvTest()) {   // Médi au même niveau que les exemples : il passe en premier, le reste se mêle
+    const m = pick(3, 0).map(mv);
+    const fk = [...pick(3, 5), {t: 'Une chanson sans pochette du test', a: 'Artiste inconnu'}];
+    const fv = fk.map((x, j) => { const k = moKey(x.t, x.a), t = dvvTestVers(k)[j % 3]; return {...t, who: t.u, ti: t.ti, sub: `${x.t} · ${x.a}`, song: {k, t: x.t, a: x.a}}; });
+    items.push(m[0], fv[0], fv[1], m[1], fv[3], fv[2], m[2]);
+  } else {
+    pick(3, 0).forEach(x => items.push(mv(x)));
+    if (mine) items.push({kind: 'me', who: 'me', id: mine.id, ti: mine.title || 'Ma fiche', sub: `${mine.artist || ''}${mine.capo ? ' · capo ' + mine.capo : ''}`, ch: dvvChords(mine), pr: dvvPrise(mine) ? 1 : 0, song: {k: moKey(mine.title, mine.artist), t: mine.title || '', a: mine.artist || ''}});
+  }
+  return items;
+}
+function dvvHome() {
+  const b = $('disc-body'); if (!b) return;
+  const secs = [...b.children];
+  secs.forEach(el => { if (!el.classList.contains('ds-say') && el !== b.querySelector('.ds-sec')) el.remove(); });   // un seul rang de pochettes : plus de cartes en pointillés, de mur au milieu
+  const say = b.querySelector('.ds-say');
+  if (dvvTest() && say) say.insertAdjacentHTML('afterend', '<div class="dvv-test" role="status">Mode test : les guitaristes de cette page sont des exemples, ils n’existent pas.</div>');
+  const items = dvvMomentList();
+  b.insertAdjacentHTML('beforeend', `<section class="ds-sec dvv-sec"><div class="ds-sh"><h2>Les fiches du moment</h2></div>
+    <div class="dvv-list">${items.map(v => dvvCard(v, v.song ? moCover(v.song, 56, 12) : '')).join('')}</div>
+    ${dvvTest() ? '' : '<p class="dvv-soon">Les fiches des autres guitaristes arriveront ici avec les comptes.</p>'}</section>`);
+}
+{ const _dr = dsRender; dsRender = function (...a) { const r = _dr.apply(this, a); try { if (dvvOn()) dvvHome(); } catch (e) { console.error(e); } return r; }; }
+
+/* ── D2 : la page d'un morceau ── */
+const DVV = {mode: 'lk', vers: [], sk: ''};
+function dvvSorted() {
+  const v = DVV.vers.slice(), medi = v.filter(z => z.kind === 'medi'), rest = v.filter(z => z.kind !== 'medi');
+  if (DVV.mode === 'pr') return rest.filter(z => z.pr).concat(medi.filter(z => z.pr));
+  if (DVV.mode === 'si') rest.sort((a, b) => a.ch.length - b.ch.length);
+  else rest.sort((a, b) => (b.lk || 0) - (a.lk || 0));
+  return medi.concat(rest);   // Médi est toujours en premier
+}
+function dvvList() {
+  const l = $('dvv-list'); if (!l) return;
+  const v = dvvSorted();
+  l.innerHTML = v.length ? v.map(z => dvvCard(z)).join('') : '<p class="dvv-soon">Aucune version avec une prise pour l’instant.</p>';
+  document.querySelectorAll('#ds-song .dvv-chips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === DVV.mode));
+}
+function dvvMode(m) { DVV.mode = m; dvvList(); }
+function dvvSong(s) {
+  const sk = s.k || moKey(s.t, s.a), ov = $('ds-song'), db = ov && ov.querySelector('.dp-b'); if (!db) return;
+  DVV.vers = dvvVersions(sk); DVV.sk = sk; DVV.mode = 'lk';
+  if (!DVV.vers.length) return;   // personne n'a écrit ce morceau : la page d'origine (créer avec un tuto, me prévenir) reste telle quelle
+  [...db.children].forEach(el => { if (!el.classList.contains('ds-head')) el.remove(); });
+  const n = DVV.vers.length, arg = moArg({...s, k: sk});
+  db.insertAdjacentHTML('beforeend', `<section class="ds-sec dvv-sec"><div class="ds-sh"><h2>${n > 1 ? 'Les versions · ' + n : 'La version'}</h2></div>
+    ${n > 1 ? `<div class="dvv-chips" role="group" aria-label="Trier les versions">${[['lk', 'Les plus aimées'], ['si', 'Les plus simples'], ['pr', 'Avec une prise']].map(([m, t]) => `<button type="button" data-m="${m}" aria-pressed="${m === 'lk'}" onclick="dvvMode('${m}')">${t}</button>`).join('')}</div>` : ''}
+    <div class="dvv-list" id="dvv-list"></div>
+    ${dvvTest() ? '<div class="dvv-test" role="status">Mode test : les guitaristes de cette liste sont des exemples.</div>' : `<p class="dvv-soon">${mediSVG('clin', {size: 28})}<span>Les versions des autres guitaristes arriveront ici avec les comptes.</span></p>`}</section>
+    <button type="button" class="mp-btn dk mo-wide" onclick="moCreate(${arg})">Créer ma version</button>
+    <button type="button" class="ds-last" onclick="dpClose($('ds-song'));discGo('${dsQ(s.t)}','${dsQ(s.a)}')"><span class="ds-mur">${dsIc('play', 18)}</span><span class="t"><small>Les tutos</small><b>Apprendre ${esc(s.t)} en vidéo</b></span>${dsIc('rt', 16)}</button>`);
+  dvvList();
+}
+if (typeof moSong === 'function') { const _ms = moSong; moSong = function (s) {
+  const p = _ms.apply(this, arguments);   // la grande bulle s'ouvre tout de suite, avant la recherche de la pochette
+  try { if (dvvOn()) dvvSong(s); } catch (e) { console.error(e); }
+  return p;
+}; }
+
+/* ── D3 : la version d'un guitariste (Médi « Officiel » ou, en ?test, un exemple) ── */
+function dvvVerHTML(v, o) {
+  const x = o.x, ch = v.ch, song = o.song;
+  const rh = o.rh || '';
+  const head = `<div class="dvv-vh">${moCover(song, 64, 12)}<span class="dvv-vht"><b>${esc(v.ti)}</b><small>${esc(song.t)} · ${esc(song.a || '')}${o.meta ? ' · ' + esc(o.meta) : ''}</small></span></div>`;
+  const au = `<div class="dvv-au">${dvvAv(v.who, 40)}<span class="dvv-aut"><b>${esc(dvvName(v.who))}${v.who === 'medi' ? ' <span class="dvv-off">Officiel</span>' : ''}</b><small>${esc(o.auSub)}</small></span>${o.suivre ? '<button type="button" class="dvv-fol" onclick="this.setAttribute(\'aria-pressed\',this.getAttribute(\'aria-pressed\')!==\'true\');this.textContent=this.getAttribute(\'aria-pressed\')===\'true\'?\'Suivi\':\'Suivre\'" aria-pressed="false">Suivre</button>' : ''}</div>`;
+  const pl = v.pr ? `<button type="button" class="dvv-pl" onclick="toast('Prise d’exemple : le mode test ne joue pas de son.')" aria-label="Lire la prise"><span class="dvv-pb"></span><span class="dvv-tr"><i style="width:28%"></i><u style="left:28%"></u></span><span class="dvv-tm">0:31 / 1:52</span></button>` : '';
+  const part = `<div class="ds-part dvv-part"><div class="dvv-pn">Les accords${o.rep ? `<span>${esc(o.rep)}</span>` : ''}</div>
+    <div class="ds-dgs${ch.length > 4 ? ' dvv-many' : ''}">${ch.map(n => `<div class="ds-dg"><b>${esc(n)}</b>${chordSVG(newChord(n), {size: .72})}</div>`).join('')}</div>${rh ? `<div class="ds-rh">${rh}</div>` : ''}${pl}</div>`;
+  const note = o.note ? `<div class="dvv-note">${esc(o.note)}</div>` : '';
+  return head + au + part + note;
+}
+function dvvVerMedi(k) {
+  const x = CATALOG[k]; if (!x) return;
+  const song = {k: moKey(x.t, x.a), t: x.t, a: x.a}, rh = typeof pRhBlocks === 'function' ? pRhBlocks(rhFromPat(x.pat), true) : '';
+  const v = {who: 'medi', ti: 'La version de l’appli', ch: dvvDistinct(x.ch), pr: 0};
+  const o = dpOpen('ds-ver', dvvVerHTML(v, {x, song, rh, meta: dvvSub(x), auSub: 'Préparée par Médi, à vérifier à l’oreille', note: x.m}) +
+    `<div class="ds-act"><button type="button" class="ds-like" id="ds-like" aria-pressed="false" onclick="dsLike(${k})">${dsIc('heart', 20)}J’aime</button><button type="button" class="ds-add" id="ds-add" onclick="dsAdd(${k})"></button></div>`, 'mp-full ds-ver dvv-ver');
+  dsVerSync(k); return o;
+}
+function dvvVerTest(v) {
+  const sk = v.id.split('#')[0], ci = moCat(sk), x = CATALOG[ci], song = x ? {k: sk, t: x.t, a: x.a} : {k: sk, t: sk.split('|')[0], a: ''};
+  dpOpen('ds-ver', dvvVerHTML(v, {song, meta: 'exemple', auSub: `${v.nf} fiches · ${dvvFmt(v.lk)} cœurs sur celle-ci`, suivre: 1, note: v.no && `« ${v.no} » · ${dvvName(v.who)}`}) +
+    `<div class="ds-act"><button type="button" class="ds-like" onclick="this.classList.toggle('on')">${dsIc('heart', 20)}J’aime</button><button type="button" class="ds-add" onclick="toast('Version d’exemple (mode test) : rien n’est ajouté à ton carnet.')">${dsIc('carnet', 18)}Dans mon carnet</button></div>`, 'mp-full ds-ver dvv-ver');
+}
+{ const _dv = dsVer; dsVer = function (k) { return dvvOn() ? dvvVerMedi(k) : _dv.apply(this, arguments); }; }
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });
