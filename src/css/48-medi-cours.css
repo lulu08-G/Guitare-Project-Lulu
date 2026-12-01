@@ -1,0 +1,75 @@
+/* Médi dans chaque fiche : un mini-cours (bêta, 02/12) */
+.pv-block.mcr-host{position:relative;overflow:visible}
+.pv-block.mcr-host.mcr-open{z-index:30}
+.mcr-fab{position:absolute;top:-38px;right:14px;width:48px;height:56px;padding:0;border:0;background:none;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}
+.mcr-fab:active{transform:scale(.94)}
+.mcr-fab .medi{filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+.mcr-fab.hi .mv{animation:mcrHi 1.1s cubic-bezier(.3,.7,.4,1) .5s 1 both}
+.mcr-n{position:absolute;top:4px;right:0;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--cream);color:var(--bg);font:800 12px/20px var(--display);text-align:center;box-shadow:0 0 0 2px var(--card)}
+@keyframes mcrHi{0%{transform:none}18%{transform:scale(1.1,.88)}42%{transform:translateY(-12px) rotate(-5deg) scale(.96,1.06)}62%{transform:translateY(0) scale(1.06,.94)}80%{transform:rotate(3deg)}100%{transform:none}}
+#v-sheet.fb-on .mcr-fab,#v-sheet.fb-on .mcr-pop,.pv-block:has(.playing) .mcr-fab,.pv-block:has(.playing) .mcr-pop{display:none}
+.mcr-pop{position:absolute;top:22px;right:0;width:min(344px,calc(100vw - 28px));max-height:76vh;overflow-y:auto;background:var(--card2);border:1px solid var(--border2);border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.6);padding:10px 12px 14px;z-index:40;animation:mcrIn .22s ease-out both;cursor:default}
+@keyframes mcrIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.mcr-hd{display:flex;align-items:center;gap:8px;min-height:44px}
+.mcr-hd b{flex:1;min-width:0;font:800 16px/1.2 var(--display);color:var(--cream)}
+.mcr-x,.mcr-back{width:44px;height:44px;flex:none;border:0;border-radius:22px;background:none;color:var(--cream2);font:400 28px/1 var(--sans);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mcr-back svg{width:10px;height:16px;fill:none;stroke:var(--cream);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mcr-ls{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.mcr-r{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 10px;border:0;border-radius:16px;background:var(--card3);color:var(--cream);text-align:left;cursor:pointer;width:100%}
+.mcr-r:active{transform:scale(.98)}
+.mcr-pt{width:36px;height:36px;border-radius:18px;background:var(--acc-soft);flex:none;display:flex;align-items:center;justify-content:center}
+.mcr-pt svg{width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mcr-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mcr-tx b{font:700 14.5px/1.2 var(--sans)}
+.mcr-tx small{font:500 12.5px/1.3 var(--sans);color:var(--cream3)}
+.mcr-ch{font:600 22px var(--sans);color:var(--cream3);font-style:normal}
+.mcr-lesson{display:flex;flex-direction:column;gap:10px;margin-top:2px}
+.mcr-figw{background:var(--card);border-radius:18px;padding:10px 6px 8px;display:flex;justify-content:center;cursor:pointer}
+.mcr-fig{display:flex;flex-direction:column;align-items:center;gap:4px}
+.mcr-fig svg{display:block;max-width:100%;height:auto;overflow:visible}
+.mcr-fig .gr{stroke:var(--cream4);stroke-width:1}
+.mcr-fig .nut{fill:var(--cream)}
+.mcr-fig .fr{fill:var(--cream3);font:600 10px var(--sans)}
+.mcr-fig g circle{fill:var(--cream)}
+.mcr-fig g text{fill:var(--bg);font:800 11px var(--display)}
+.mcr-fig g.st circle{fill:var(--gold)}
+.mcr-fig g.st text{fill:var(--ink)}
+.mcr-fig .op{fill:none;stroke:var(--cream3);stroke-width:1.4}
+.mcr-fig .mu{fill:none;stroke:var(--cream3);stroke-width:1.5;stroke-linecap:round}
+.mcr-fig g.mv{animation:mcrMv 3s ease-in-out .5s 1 both}
+.mcr-fig g.mv.out{animation-name:mcrOut}
+.mcr-fig g.mv.inn{animation-name:mcrIn2}
+@keyframes mcrMv{0%,18%{transform:none}55%,100%{transform:translate(var(--dx),var(--dy))}}
+@keyframes mcrOut{0%,18%{opacity:1}45%,100%{opacity:0}}
+@keyframes mcrIn2{0%,30%{opacity:0}60%,100%{opacity:1}}
+.mcr-lab{position:relative;height:30px;width:170px;text-align:center}
+.mcr-lab b{position:absolute;inset:0;font:800 22px/30px var(--display);color:var(--cream)}
+.mcr-lab .la{animation:mcrLa 3s ease-in-out .5s 1 both}
+.mcr-lab .lb{animation:mcrLb 3s ease-in-out .5s 1 both}
+@keyframes mcrLa{0%,18%{opacity:1}45%,100%{opacity:0}}
+@keyframes mcrLb{0%,30%{opacity:0}60%,100%{opacity:1}}
+.mcr-row3{flex-direction:row;justify-content:center;gap:6px;flex-wrap:wrap;width:100%}
+.mcr-c{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:92px}
+.mcr-c b{font:800 18px var(--display);color:var(--cream)}
+.mcr-c small{font:500 11.5px var(--sans);color:var(--cream3)}
+.mcr-waltz{flex-direction:row;gap:26px;padding:14px 0}
+.mcr-waltz span{display:flex;flex-direction:column;align-items:center;gap:6px}
+.mcr-waltz i{display:block;width:34px;height:34px;border-radius:17px;background:var(--cream4);animation:mcrBeat 2.4s ease-in-out 1 both}
+.mcr-waltz .w1 i{width:46px;height:46px;border-radius:23px;background:var(--gold);animation-name:mcrBeat1}
+.mcr-waltz .w2 i{animation-delay:.8s}.mcr-waltz .w3 i{animation-delay:1.6s}
+.mcr-waltz b{font:800 15px var(--display);color:var(--cream)}
+@keyframes mcrBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.25);background:var(--cream)}30%{transform:scale(1)}}
+@keyframes mcrBeat1{0%,100%{transform:scale(1)}8%{transform:scale(1.22)}22%{transform:scale(1)}}
+.mcr-say{display:flex;align-items:flex-start;gap:8px;background:#2e1f12;border-radius:16px;padding:10px 12px}
+.mcr-say p{margin:0;font:500 14px/1.4 var(--sans);color:#ffe2c6}
+.mcr-simp{min-height:44px;border:1px dashed var(--border2);border-radius:22px;background:none;color:var(--cream2);font:600 13.5px var(--sans);cursor:pointer}
+.mcr-btns{display:flex;gap:8px}
+.mcr-btns button{flex:1;min-height:48px;border:0;border-radius:24px;font:700 14px var(--sans);cursor:pointer;padding:0 10px}
+.mcr-jeu{background:var(--gold);color:var(--ink)}
+.mcr-mur{background:var(--card3);color:var(--cream)}
+.mcr-btns button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){
+  .mcr-fab.hi .mv,.mcr-pop,.mcr-fig g.mv,.mcr-lab b,.mcr-waltz i{animation:none!important}
+  .mcr-fig g.mv.out{opacity:0}.mcr-fig g.mv:not(.out){transform:translate(var(--dx,0),var(--dy,0))}
+  .mcr-lab .la{opacity:0}.mcr-fab:active,.mcr-r:active,.mcr-btns button:active{transform:none}
+}
