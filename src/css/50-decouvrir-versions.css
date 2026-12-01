@@ -1,0 +1,62 @@
+/* ═══════ Découvrir, les versions (bêta, 02/12) : D1, D2, D3. Préfixe dvv-. Maquette : https://claude.ai/artifact/MNvuyWZrje5GHJjRxqisVQ ═══════ */
+.dvv-list{display:flex;flex-direction:column;gap:8px}
+.dvv-vc{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:64px;padding:10px;border:0;border-radius:18px;background:var(--card);color:var(--cream);text-align:left;cursor:pointer;font:inherit}
+.dvv-cv{flex:none;display:block;line-height:0}
+.dvv-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.dvv-vt{font:800 15px/1.2 var(--display);overflow-wrap:anywhere}
+.dvv-sub{font-size:12px;color:var(--cream3);overflow-wrap:anywhere}
+.dvv-cns{display:flex;flex-wrap:wrap;gap:5px}
+.dvv-cns span{font:800 12.5px var(--display);background:var(--card3);border-radius:9px;padding:2px 8px}
+.dvv-cns .m{color:var(--cream3);background:none;padding:2px 2px}
+.dvv-st{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font:700 12px var(--sans);color:var(--cream2)}
+.dvv-st span{display:inline-flex;align-items:center;gap:4px}
+.dvv-st .on{color:#ff8fa3}.dvv-st .on .ds-i{fill:#ff8fa3}
+.dvv-st .z{color:var(--cream3)}
+.dvv-st .dvv-pr{color:var(--gold)}
+/* l'auteur : un Médi perso en rond ; le vrai Médi porte le badge orange « Officiel » */
+.dvv-who{display:flex;align-items:center;gap:6px;min-width:0;font-size:12.5px}
+.dvv-who b{font:700 12.5px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:150px}
+.dvv-av{position:relative;display:inline-flex;flex:none}
+.dvv-bdg{position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--card)}
+.dvv-bdg .ds-i{stroke-width:3}
+.dvv-off{flex:none;font:800 10px var(--sans);letter-spacing:.04em;background:var(--gold);color:var(--ink);border-radius:6px;padding:1px 6px}
+.dvv-moi{flex:none;font-size:11.5px;color:var(--cream3)}
+/* D2 : les filtres */
+.dvv-chips{display:flex;flex-wrap:wrap;gap:4px}
+.dvv-chips button{flex:1 1 auto;min-height:44px;padding:0 8px;border-radius:22px;border:0;background:var(--card);color:var(--cream);font:600 12.5px var(--sans);cursor:pointer;white-space:nowrap}
+.dvv-chips button[aria-pressed="true"]{background:var(--cream);color:var(--ink)}
+.dvv-soon{display:flex;align-items:center;gap:10px;margin:0;color:var(--cream3);font-size:13px;line-height:1.4}
+.dvv-soon svg{flex:none}
+.dvv-sec{gap:12px}
+/* le bandeau du mode test */
+.dvv-test{align-self:flex-start;max-width:100%;border-radius:12px;padding:6px 12px;background:var(--bulle);color:var(--bulle-ink);font-size:12.5px;line-height:1.35}
+/* D3 : la version d'un guitariste */
+.dvv-vh{display:flex;align-items:center;gap:12px;margin-right:48px}
+.dvv-vh .mo-cv,.dvv-vh .ds-pc{flex:none}
+.dvv-vht{min-width:0;display:flex;flex-direction:column;gap:2px}
+.dvv-vht b{font:800 20px/1.15 var(--display);color:var(--cream);overflow-wrap:anywhere}
+.dvv-vht small{font-size:12.5px;color:var(--cream3);overflow-wrap:anywhere}
+.dvv-au{display:flex;align-items:center;gap:10px;min-height:48px}
+.dvv-au .dvv-bdg{box-shadow:0 0 0 2px var(--card2)}
+.dvv-aut{flex:1;min-width:0;display:flex;flex-direction:column}
+.dvv-aut b{font:700 14.5px var(--sans);color:var(--cream);overflow-wrap:anywhere}
+.dvv-aut small{font-size:12px;color:var(--cream3)}
+.dvv-aut .dvv-off{margin-left:4px;vertical-align:1px}
+.dvv-fol{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--cream);color:var(--ink);font:700 14px var(--sans);cursor:pointer}
+.dvv-fol[aria-pressed="true"]{background:var(--card3);color:var(--cream)}
+.dvv-pn{display:flex;align-items:center;gap:8px;font:600 13px var(--sans);color:var(--cream3)}
+.dvv-pn span{margin-left:auto}
+.dvv-many{grid-template-columns:repeat(5,minmax(0,1fr))}
+.dvv-pl{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px;border:0;border-radius:16px;background:var(--card2);color:var(--cream);cursor:pointer}
+.dvv-pb{flex:none;width:44px;height:44px;border-radius:50%;background:var(--gold);position:relative}
+.dvv-pb::after{content:"";position:absolute;left:17px;top:13px;border-left:13px solid var(--ink);border-top:9px solid transparent;border-bottom:9px solid transparent}
+.dvv-tr{position:relative;flex:1;height:4px;border-radius:2px;background:var(--card3)}
+.dvv-tr i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--gold)}
+.dvv-tr u{position:absolute;top:-6px;width:16px;height:16px;border-radius:8px;background:var(--cream);transform:translateX(-50%)}
+.dvv-tm{flex:none;font:700 11.5px var(--sans);color:var(--cream3);font-variant-numeric:tabular-nums}
+.dvv-note{border-left:3px solid var(--card3);padding:2px 0 2px 10px;font-size:13.5px;line-height:1.45;color:var(--cream2);overflow-wrap:anywhere}
+.dvv-ver .ds-add .ds-i{stroke:var(--ink)}
+.dvv-ver .ds-add.done .ds-i{stroke:var(--bulle-ink)}
+.dvv-ver .ds-like.on{color:#ff8fa3}.dvv-ver .ds-like.on .ds-i{fill:#ff8fa3}
+.dvv-vc:focus-visible,.dvv-chips button:focus-visible,.dvv-fol:focus-visible,.dvv-pl:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.dvv-vc{transition:none}}
