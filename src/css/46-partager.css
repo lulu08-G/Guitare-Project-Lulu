@@ -1,0 +1,21 @@
+/* Partager depuis la fiche (6A, bêta) : le petit logo en haut à droite et la feuille « Partager » */
+.sv-share{display:none}
+body.beta .sv-share{display:inline-flex}
+.sv-share svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#sh-pop{position:fixed;inset:0;z-index:600;display:none;align-items:flex-end;justify-content:center;background:rgba(5,4,6,.78)}
+#sh-pop.on{display:flex}
+.sh-box{width:min(100%,480px);max-height:88vh;overflow-y:auto;background:var(--card);border-radius:32px 32px 0 0;padding:12px 20px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;box-sizing:border-box;animation:caOut .38s cubic-bezier(.2,.9,.3,1) both;transform-origin:50% 100%}
+.sh-box h3{font:800 22px/1.15 var(--display);margin:0 0 6px;color:var(--cream)}
+.sh-opt{display:flex;align-items:center;gap:14px;min-height:64px;padding:8px 14px;border:0;border-radius:18px;background:var(--card2);color:var(--cream);text-align:left;cursor:pointer;width:100%}
+.sh-opt:active{transform:scale(.98)}
+.sh-k{width:42px;height:42px;border-radius:21px;background:var(--card3);display:flex;align-items:center;justify-content:center;flex:none}
+.sh-k svg{width:22px;height:22px;fill:none;stroke:var(--cream);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sh-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sh-t b{font:700 15px var(--sans)}
+.sh-t small{font:500 13px/1.3 var(--sans);color:var(--cream3)}
+.sh-go{font:700 20px var(--sans);color:var(--cream3)}
+.sh-opt.off{cursor:default;opacity:.5}
+.sh-opt.off:active{transform:none}
+.sh-x{min-height:48px;margin-top:6px;border-radius:24px;background:none;color:var(--cream2);font:600 15px var(--sans)}
+@media(min-width:900px){#sh-pop{align-items:center}.sh-box{border-radius:32px}}
+@media(prefers-reduced-motion:reduce){.sh-box{animation:none}.sh-opt:active{transform:none}}
