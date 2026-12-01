@@ -1,0 +1,61 @@
+/* ═══ Labo · Créer une fiche (bêta, 01/12, copie du Labo seulement) : les gestes sur un accord, « Saisir à la main », l'éditeur des coups refait (39-9979-creer-gestes.js) ═══ */
+.cg-row{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.cg-l{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--cream3)}
+.cg-tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cg-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;border:0;border-radius:14px;background:var(--card2);color:var(--cream);font:600 10.5px var(--sans);cursor:pointer;padding:4px 2px}
+.cg-tile svg,.cg-gi svg,.cg-gs svg,.cg-chip svg{width:24px;height:24px;fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cg-tile:active{transform:scale(.96)}
+.cg-have{display:flex;flex-wrap:wrap;gap:6px}
+.cg-chip{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 4px 0 8px;border-radius:17px;background:var(--acc-soft);color:var(--gold);font:600 12px var(--sans)}
+.cg-chip svg{width:16px;height:16px}
+.cg-chip button{border:0;background:none;color:inherit;font:700 16px var(--sans);min-width:30px;min-height:30px;cursor:pointer}
+.cg-dot{position:absolute;right:7px;bottom:7px;width:10px;height:10px;border-radius:5px;background:var(--gold);box-shadow:0 0 0 2px var(--card)}
+#parts-ed .ed-ct:has(.cg-dot){position:relative}
+/* l'infobulle agrandie */
+.cg-x{display:flex;flex-direction:column;gap:10px;min-width:min(330px,calc(100vw - 48px))}
+.cg-hd{display:flex;align-items:flex-start;gap:10px;padding-right:34px}
+.cg-hd b{display:block;font:800 16px var(--display);color:var(--cream)}.cg-hd small{display:block;font-size:12.5px;color:var(--cream3);line-height:1.35}
+.cg-back{flex:none;width:36px;height:36px;border-radius:18px;border:0;background:var(--card2);color:var(--cream);font:700 20px/1 var(--sans);cursor:pointer}
+.cg-gi{flex:none;width:36px;height:36px;border-radius:12px;background:var(--acc-soft);display:flex;align-items:center;justify-content:center}
+.cg-gs{display:flex;gap:6px}
+.cg-gs button{flex:1;min-height:44px;border:0;border-radius:12px;background:var(--card2);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cg-gs button.on{background:var(--gold)}.cg-gs button.on svg{stroke:var(--ink)}
+.cg-neck{background:var(--bg);border-radius:14px;padding:6px 4px}
+.cg-neck svg{display:block;touch-action:manipulation}
+.cg-nut{fill:var(--cream)}.cg-fr{stroke:var(--cream4);stroke-width:1.2}.cg-in{fill:var(--card3)}
+.cg-st{stroke:var(--cream3);opacity:.65}.cg-st.on{stroke:var(--gold);opacity:1}
+.cg-sn{font:700 10px var(--sans);fill:var(--cream3)}
+.cg-cd{fill:var(--cream);opacity:.85}.cg-op{fill:none;stroke:var(--cream3);stroke-width:1.5}
+.cg-a{fill:var(--bg);stroke:var(--gold);stroke-width:2.6;stroke-dasharray:3 3}.cg-b{fill:var(--gold)}
+.cg-ar{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cg-hit{fill:transparent;cursor:pointer}
+.cg-step{margin:0;min-height:18px;font:600 13px var(--sans);color:var(--gold);text-align:center}
+.cg-at{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.cg-at button{min-height:36px;padding:0 11px;border:0;border-radius:18px;background:var(--card2);color:var(--cream2);font:600 12.5px var(--sans);cursor:pointer}
+.cg-at button.on{background:var(--cream);color:var(--bg)}
+.cg-act{display:flex;gap:8px;align-items:center}
+.cg-pl{width:48px;height:48px;border-radius:24px;border:0;background:var(--acc-soft);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.cg-pl svg{width:28px;height:28px}
+.cg-ok{flex:1;min-height:48px;border:0;border-radius:24px;background:var(--gold);color:var(--ink);font:800 16px var(--display);cursor:pointer}
+.cg-pl:disabled,.cg-ok:disabled{opacity:.35;cursor:default}
+/* « Saisir à la main », à droite de l'enregistreur */
+.fp-tk.cg-tk{flex-direction:row;gap:8px;align-items:stretch}
+.cg-tk .fp-rh0{flex:1;min-width:0}
+.cg-hand{flex:none;width:96px;min-height:58px;border-radius:18px;border:1.5px dashed var(--gold);background:none;color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 11.5px/1.15 var(--sans);text-align:center;cursor:pointer;padding:6px}
+.cg-hand svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cg-hand:active{transform:scale(.97)}
+/* l'éditeur des coups refait */
+.cg-wt{flex:1;margin:0;text-align:center;font:800 19px var(--display);color:var(--cream)}
+.cg-sec{display:flex;align-items:center;gap:10px;margin:20px 0 10px;font:800 17px var(--display);color:var(--cream)}
+.cg-sec i{font-style:normal;width:26px;height:26px;border-radius:13px;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;font:800 13px var(--display);flex:none}
+.cg-leg{display:flex;gap:6px;margin:-2px 0 10px;flex-wrap:wrap}
+.cg-leg span{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px 0 6px;border-radius:16px;background:var(--card2);font:600 12px var(--sans);color:var(--cream2)}
+.cg-leg .rga{height:22px;width:14px;color:var(--gold)}
+.cg-nd{display:inline-block;width:6px;height:6px;border-radius:3px;background:var(--cream4);margin:0 4px}
+#we.cg-we .we-card{border-color:var(--border2)}
+#we.cg-we .we-rib .rgn{font:800 22px var(--display)}
+#we.cg-we .we-rib .rgc.gh .rgp{opacity:.28}
+#we.cg-we .we-tool{min-height:84px;gap:2px}
+#we.cg-we .we-tool b{font:800 13.5px var(--display);color:var(--cream)}
+#we.cg-we .we-tool small{font-size:10.5px;color:var(--cream3)}
+#we.cg-we .we-tool.on{border-color:var(--gold);background:var(--acc-soft)}

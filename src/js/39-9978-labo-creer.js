@@ -174,20 +174,7 @@ function lbcView() {
 (function lbcInit() {
   if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const _home = rpHomeHTML; rpHomeHTML = function () { const h = _home.apply(this, arguments); return h.replace('<div class="rp-tabs"', lbcCardHTML() + '<div class="rp-tabs"'); };
-  const _rp = renderParts; renderParts = function () {
-    const r = _rp.apply(this, arguments);
-    try { if (lbcOn()) document.querySelectorAll('#parts-ed .part-card').forEach(card => {
-      const pi = +card.dataset.i; if (isNaN(pi) || !draft.parts[pi]) return;
-      card.insertAdjacentHTML('beforeend', lbcZone(pi));
-      (draft.parts[pi].emb || []).forEach(e => { const el = crChEl(pi, e.ci); if (el && !el.querySelector('.lbc-dot')) el.insertAdjacentHTML('beforeend', '<span class="lbc-dot" aria-hidden="true"></span>'); });
-    }); } catch (e) {}
-    return r;
-  };
-  const _pop = crChordPop; crChordPop = function (pi, ci) {
-    const r = _pop.apply(this, arguments);
-    try { if (lbcOn()) { const p = $('fp-pop'); if (p && !p.querySelector('.lbc-embb')) p.insertAdjacentHTML('beforeend', `<button type="button" class="mp-btn or lbc-embb" onclick="lbcEmb(${pi},${ci})">Embellir cet accord</button>`); } } catch (e) {}
-    return r;
-  };
+  // les gestes sur l'accord, « Saisir à la main » et l'éditeur des coups refait : 39-9979-creer-gestes.js (labo seulement)
   const _save = saveSheet; saveSheet = async function () {
     if (!(draft && draft._lab)) return _save.apply(this, arguments);   // une fiche du labo ne va JAMAIS dans tes fiches
     draft.title = ($('f-title').value || '').trim() || 'Ma fiche du labo'; draft.artist = ($('f-artist').value || '').trim();
