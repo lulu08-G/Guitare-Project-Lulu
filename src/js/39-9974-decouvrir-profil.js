@@ -147,6 +147,8 @@ function pfEdit(k) {
 function pfSettings() {
   const pb = $('plus-body'), keep = pb.innerHTML; PF.raw = true; renderPlus(); const set = pb.innerHTML; PF.raw = false; pb.innerHTML = keep; pfBind();
   dpOpen('pf-set', `<h2>Réglages</h2><button type="button" class="ds-last" onclick="dpClose($('pf-set'));setTimeout(mpEdOpen,260)">${mpAvatar(mpMe(), 44)}<span class="t"><small>Mon Médi</small><b>L’habiller</b></span>${dsIc('rt', 16)}</button><div class="pf-setb">${set}</div>`, 'mp-full');
+  // un réglage qui ouvre une autre page (Labo, Accordeur, Accords…) ferme d'abord la grande bulle, sinon elle reste par-dessus (bug du 02/12)
+  const o = $('pf-set'), sb = o && o.querySelector('.pf-setb'); if (sb) sb.addEventListener('click', e => { if (e.target.closest('[onclick*="go("]')) dpClose(o); }, true);
 }
 
 (function dsInit() {

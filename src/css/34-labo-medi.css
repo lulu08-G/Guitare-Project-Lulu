@@ -27,3 +27,34 @@
 .mn-sp.v3{animation-duration:.8s}
 @keyframes mnSp{0%{translate:0 0;scale:.4;opacity:1}70%{opacity:1}100%{translate:var(--dx) var(--dy);scale:1;opacity:0}}
 @media(prefers-reduced-motion:reduce){.mn-n *{animation-duration:.01s!important}}
+
+/* ── 02/12 : cinq variantes sobres de la note qui saute (orange et craie, pas de feu d'artifice) ── */
+.mn-n.va,.mn-n.vp,.mn-n.vc,.mn-n.vo{--c:var(--gold)}
+.mn-n.va .gl,.mn-n.vp .gl,.mn-n.vc .gl,.mn-n.vo .gl{display:block}
+.mn-n.va svg,.mn-n.vc svg,.mn-n.vo svg{width:26px;height:32px}
+.mn-n.va .gl{animation:mnArc .9s cubic-bezier(.3,.7,.4,1) both}
+@keyframes mnArc{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1}55%{transform:translate(calc(var(--sx) * .6),var(--hy)) scale(1.08) rotate(var(--rot))}75%{transform:translate(var(--sx),calc(var(--hy) * .7)) scale(1) rotate(0)}100%{transform:translate(var(--sx),calc(var(--hy) * .7)) scale(.9);opacity:0}}
+.mn-ring{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--cream);pointer-events:none;animation:mnRing .65s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes mnRing{from{transform:scale(.4);opacity:.9}to{transform:scale(3.2);opacity:0}}
+.mn-staff{position:absolute;left:12%!important;right:12%;height:90px;display:flex;flex-direction:column;justify-content:space-between;opacity:0;transition:opacity .4s;pointer-events:none}
+.mn-staff.on{opacity:1}.mn-staff i{display:block;height:1.5px;background:var(--cream);opacity:.22;border-radius:1px}
+.mn-n.vp{transition:transform .35s cubic-bezier(.2,.9,.3,1),opacity .4s;transform:translate(calc(-50% + var(--shift,0px)),-80%)}
+.mn-n.vp svg{width:20px;height:26px}
+.mn-n.vp .gl{animation:mnFly .5s cubic-bezier(.3,1.3,.5,1) both}
+.mn-n.out{opacity:0}
+@keyframes mnFly{from{transform:translate(var(--fx),var(--fy)) scale(.4);opacity:0}30%{opacity:1}}
+.mn-str{position:absolute;left:10%!important;right:10%;height:90px;opacity:0;transition:opacity .5s;pointer-events:none}
+.mn-str.on{opacity:1}.mn-str i{position:absolute;left:0;right:0;display:block;background:var(--cream);opacity:.3;border-radius:1px}
+.mn-str i.vib{animation:mnVib .5s ease-out;opacity:.9;background:var(--gold)}
+@keyframes mnVib{15%{transform:translateY(2.5px)}30%{transform:translateY(-2px)}45%{transform:translateY(1.5px)}60%{transform:translateY(-1px)}100%{transform:none}}
+.mn-n.vc .gl{animation:mnDrop 1.25s cubic-bezier(.3,.7,.4,1) both}
+@keyframes mnDrop{0%{transform:translate(var(--fx),var(--fy)) scale(.4);opacity:0}15%{opacity:1}34%{transform:translate(0,-10px) scale(1.05)}45%{transform:translate(0,0) scale(1)}80%{opacity:1}100%{transform:translate(0,-6px);opacity:0}}
+.mn-n.vb .bb{display:flex;align-items:center;gap:6px;padding:7px 12px 7px 9px;border-radius:16px 16px 16px 4px;background:var(--bulle);color:var(--bulle-ink);animation:mnBub 1.35s cubic-bezier(.2,.8,.3,1) both}
+.mn-n.vb svg{width:16px;height:20px;fill:var(--gold);stroke:var(--gold)}
+.mn-n.vb b{font:800 15px var(--display)}
+@keyframes mnBub{0%{transform:translate(0,10px) scale(.6);opacity:0}18%{transform:translate(0,-14px) scale(1);opacity:1}75%{opacity:1}100%{transform:translate(var(--sx),-90px);opacity:0}}
+.mn-n.vo .gl{animation:mnUpO .95s cubic-bezier(.2,.8,.3,1) both}
+@keyframes mnUpO{0%{transform:translate(0,0) scale(.5);opacity:0}20%{opacity:1}70%{transform:translate(0,var(--hy)) scale(1);opacity:1}100%{transform:translate(0,calc(var(--hy) - 14px));opacity:0}}
+.mn-wave{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--gold);pointer-events:none;animation:mnWave .85s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes mnWave{from{transform:scale(.5);opacity:.8}to{transform:scale(3.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mn-staff,.mn-str,.mn-ring,.mn-wave{animation:none!important;transition:none!important}}
