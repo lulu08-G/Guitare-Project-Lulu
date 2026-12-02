@@ -7646,18 +7646,23 @@ function renderTunerReading(freq) {
   // très loin de la note en auto : on risque de confondre deux cordes, Médi propose le mode manuel
   if (tn.auto && Math.abs(cents) > 100) { if (!tn.farT) tn.farT = now; if (now - tn.farT > 2500) tnHelp('loin', null, 'Cette corde est très loin de sa note, je risque de la confondre avec une autre. Touche-la dans la rangée du bas : je n’écouterai qu’elle.'); }
   else tn.farT = 0;
-  if (tn.armed && tn.armed !== str.si + 'x') tn.armed = '';   // autre corde : la fête pourra rejouer en revenant
   tnPoint(cents);
   // tolérance avec hystérésis : « juste » à ±3 cents, on n'en sort qu'au-delà de ±5 (02/12 : ±5 / ±8 laissait passer des cordes fausses)
-  const inTune = Math.abs(cents) <= (tn.inT ? 5 : 3); tn.inT = inTune;
+  const inTune = Math.abs(cents) <= (tn.inT ? 12 : 8); tn.inT = inTune;   // 02/12 soir (Lucas : « comme Guitar Tuna ») : ±8, sortie à ±12. Sur ses vidéos, Guitar Tuna valide jusqu'à ~±10 ; ±3 puis ±5 rataient son Si
   note.innerHTML = `<span class="tn-n${inTune ? ' ok' : ''}">${name}</span><span class="tn-s">${sub}<b class="${inTune ? '' : 'c'}">${inTune ? 'juste' : (cents > 0 ? '+' : '−') + Math.abs(cents)}</b></span>`;
+  // 02/12 soir (Lucas : « il affiche plusieurs fois bravo ») : comme Guitar Tuna, une corde est fêtée UNE fois,
+  // après 0,6 s de justesse. Elle ne peut l'être à nouveau que si elle est repartie nettement fausse
+  // (plus de 20 cents pendant 0,5 s : on l'a désaccordée), pas à chaque coup de médiator ni en changeant de corde.
+  if (!tn.done) tn.done = new Set();
+  if (tn.okS !== str.si) { tn.okS = str.si; tn.okT = 0; tn.outT = 0; tn.badT = 0; }
   if (inTune) {
     if (!tn.okT) tn.okT = now;
-    tn.outT = 0;
-    if (now - tn.okT > 300 && tn.armed !== str.si + 'x') { tn.armed = str.si + 'x'; tnJuste(str.si); }
+    tn.outT = 0; tn.badT = 0;
+    if (now - tn.okT > 600 && !tn.done.has(str.si)) { tn.done.add(str.si); tnJuste(str.si); }
   } else {
     if (!tn.outT) tn.outT = now;
-    if (now - tn.outT > 200) { tn.okT = 0; if (tn.armed === str.si + 'x') tn.armed = ''; } // un écart bref ne remet pas le compteur à zéro
+    if (now - tn.outT > 200) tn.okT = 0; // un écart bref ne remet pas le compteur à zéro
+    if (Math.abs(cents) > 20) { if (!tn.badT) tn.badT = now; if (now - tn.badT > 500 && tn.done.has(str.si)) { tn.done.delete(str.si); tn.tuned.delete(str.si); renderTunerStrings(); } } else tn.badT = 0;
     // grattée sans arrêt, la corde reste un peu trop haute (elle ne se pose qu'en sonnant) : Médi le dit
     if (cents > 0 && cents < 25 && tnF.ons.filter(t => now - t < 2500).length >= 3) tnSay('Gratte une seule fois, doucement, et laisse sonner : la note se pose.', 'concentree', 'look');
     else tnSay(Math.abs(cents) > 25 ? `Encore trop ${cents > 0 ? 'haut' : 'bas'}. ${cents > 0 ? 'Desserre' : 'Serre'} un peu plus la mécanique.` : `Un peu trop ${cents > 0 ? 'haut' : 'bas'}. ${cents > 0 ? 'Desserre' : 'Serre'} doucement la mécanique.`, 'concentree', 'look');
