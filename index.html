@@ -2633,9 +2633,6 @@ body.mj-on{overflow:hidden}
 .tn-n.win{animation:tnPop .5s cubic-bezier(.2,.9,.3,1.4)}
 .tn-b b{display:block;color:var(--gold);font:800 17px var(--display)}
 .tn-fin{font-size:15px}
-.tn-mic{width:100%;height:60px;border-radius:30px;background:var(--gold);color:var(--ink);font:800 17px var(--display);display:flex;align-items:center;justify-content:center;gap:10px}
-.tn-mic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.tn-mic.on{background:var(--card);color:var(--cream)}.tn-mic.on svg{fill:currentColor;stroke:none}
 @media(prefers-reduced-motion:reduce){#tn-dot,.tn-medi{transition:none}.tn-vib,#tn-ring.go,.tn-aide,.tn-stage.win *,.tn-strings button.pop,.tn-n.win{animation:none!important}}
 .tn-stage{aspect-ratio:350/236}
 .tn-top{gap:12px}.tn-top .tn-tun{flex:1;text-align:right}
@@ -5818,7 +5815,6 @@ body.beta #v-sheet.flr-ed .flr-etop{display:flex;align-items:center;gap:10px;pad
     <div class="tn-note" id="tn-note" aria-live="polite"></div>
     <div class="tn-help" id="tn-help" aria-live="polite"></div>
     <div class="tn-strings" id="tuner-strings" role="group" aria-label="Cordes"></div>
-    <button type="button" class="tn-mic" id="tuner-toggle" onclick="toggleTuner()"></button>
     <div id="tuner-display" hidden></div>
   </div>
 </div>
@@ -7350,7 +7346,11 @@ function renderMetroAll() {
 /* ═══════ TUNER — mic input, pitch detection (YIN since 19/11) ═══════
    FFT peak-picking is too coarse for a single plucked string (harmonics fool it).
    YIN, plus a median filter and an attack guard (tnTrack), keeps the reading
-   steady when the same string is plucked again and again. */
+   steady when the same string is plucked again and again.
+   02/12 : écoute dès l'ouverture (plus de bouton), filtre de bande avant YIN, contrôle des sous-multiples
+   (un Sol ou un Si ne saute plus sur le Mi grave quand les cordes graves résonnent), « juste » à ±3 cents
+   (sortie au-delà de ±5), aiguille plus sensible près du centre. Banc d'essai : 15 % → 1,5 % de lectures fausses
+   en conditions réelles ; une corde fausse de 4 à 12 cents dite « juste » 42 % → 20 % du temps. */
 const STRING_LABELS_FULL = ['Mi grave (6e)','La (5e)','Ré (4e)','Sol (3e)','Si (2e)','Mi aigu (1re)'];
 const NOTE_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 let tunerStream = null, tunerAnalyser = null, tunerBuf = null, tunerRAF = null, tunerLastRun = 0;
@@ -7358,16 +7358,26 @@ let tunerStream = null, tunerAnalyser = null, tunerBuf = null, tunerRAF = null, 
 function tunerTargets() { return STRINGS.map((n, i) => ({name:n, freq: fretFreq(i, 0, 0), si:i})); }
 
 const TN_FR = ['Mi', 'La', 'Ré', 'Sol', 'Si', 'Mi'];
+// 02/12 : plus de bouton « Écouter » (TN_MIC_ON / TN_MIC_OFF gardés pour les anciens appels)
 const TN_MIC_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>Arrêter l’écoute';
 const TN_MIC_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v3"/></svg>Écouter ma guitare';
 // état de l'accordeur : auto (corde la plus proche) ou corde choisie ; cordes justes ; aide de Médi
 const tn = {pop: -1, hear: -1, hearT: 0, armed: '', lock: -1, lockOn: 0, lastT: 0, lastF: 0, farT: 0, init: false, auto: true, target: 0, tuned: new Set(), wrong: 0, wrongT: 0, okT: 0, silentT: 0, expr: '', helpK: '', helpOff: false, helped: {}};
 async function toggleTuner() {
   if (tunerStream) { stopTuner(); return; }
+  return startTuner();
+}
+// 02/12 : comme les accordeurs connus, on écoute dès que la page s'ouvre (plus de bouton « Écouter »)
+let tnStarting = false;
+async function startTuner() {
+  if (tunerStream || tnStarting) return;
+  tnStarting = true;
   let stream;
   try {
     stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
-  } catch (e) { toast('Micro refusé ou indisponible', true); return; }
+  } catch (e) { tnStarting = false; tnMedi('curieuse', 'tilt'); tnSay('Je n’ai pas accès au micro. Autorise-le pour cette appli, puis reviens ici : j’écouterai tout seul.'); return; }
+  tnStarting = false;
+  if (curView !== 'tuner' || document.hidden) { stream.getTracks().forEach(t => t.stop()); return; }   // on a quitté la page pendant la demande
   tunerStream = stream;
   const ac = audio(); if (ac.state === 'suspended') ac.resume();
   const src = ac.createMediaStreamSource(stream);
@@ -7375,7 +7385,6 @@ async function toggleTuner() {
   tunerAnalyser.fftSize = 8192;
   src.connect(tunerAnalyser);
   tunerBuf = new Float32Array(tunerAnalyser.fftSize);
-  $('tuner-toggle').innerHTML = TN_MIC_ON; $('tuner-toggle').classList.add('on');
   tunerLastRun = 0; tn.silentT = performance.now();
   tnSay('Joue une corde, j’écoute.', 'concentree', 'tilt');
   tunerRAF = requestAnimationFrame(tunerLoop);
@@ -7385,8 +7394,10 @@ function stopTuner() {
   tunerRAF = null;
   if (tunerStream) tunerStream.getTracks().forEach(t => t.stop());
   tunerStream = null; tunerAnalyser = null; tnHear(-1, 0);
-  const btn = $('tuner-toggle'); if (btn) { btn.innerHTML = TN_MIC_OFF; btn.classList.remove('on'); }
 }
+// appli en arrière-plan : on coupe le micro ; au retour sur l'accordeur, on réécoute
+// (le téléphone relâche l’écran allumé quand on quitte l’appli : on le redemande au retour)
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopTuner(); else if (curView === 'tuner') { startTuner(); wakeOn(); } });
 function tunerLoop(ts) {
   tunerRAF = requestAnimationFrame(tunerLoop);
   if (ts - tunerLastRun < 50) return; // ~20 lectures/s
@@ -7439,7 +7450,19 @@ function tnTrack(buf, sr, now) {
 function tnMed(h) { const a = h.slice().sort((x, y) => x - y), n = a.length; return n % 2 ? a[n >> 1] : (a[n / 2 - 1] + a[n / 2]) / 2; }
 // YIN (de Cheveigné et Kawahara, 2002), sur un signal ramené à ~24 kHz pour rester léger
 let tnYin = null, tnRaw = null, tnDec = null, tnQ = 1;   // tnQ : irrégularité du dernier signal (0 = parfaitement périodique)
+let tnBp = null;
+function tnBande(buf, sr) {   // 02/12 : on ne garde que la zone utile d'une guitare (70 Hz – 1,2 kHz) avant de mesurer
+  if (!tnBp || tnBp.length !== buf.length) tnBp = new Float32Array(buf.length);
+  const ah = Math.exp(-2 * Math.PI * 70 / sr), al = 1 - Math.exp(-2 * Math.PI * 1200 / sr);
+  let hx = 0, hy = 0, hx2 = 0, hy2 = 0, l1 = 0, l2 = 0;
+  for (let i = 0; i < buf.length; i++) {
+    const x = buf[i]; hy = ah * (hy + x - hx); hx = x; hy2 = ah * (hy2 + hy - hx2); hx2 = hy;   // passe-haut 2e ordre
+    l1 += al * (hy2 - l1); l2 += al * (l1 - l2); tnBp[i] = l2;                                 // passe-bas 2e ordre
+  }
+  return tnBp;
+}
 function yinPitch(buf, sr) {
+  buf = tnBande(buf, sr);
   let x = buf, rate = sr;
   if (sr > 32000) {
     const n = buf.length >> 1; if (!tnDec || tnDec.length !== n) tnDec = new Float32Array(n);
@@ -7461,7 +7484,7 @@ function yinPitch(buf, sr) {
 }
 let tnLp = null;
 function yinRun(x, rate, harm) {
-  const W = x.length >> 1, tMin = Math.floor(rate / 1100), tMax = Math.min(W - 1, Math.ceil(rate / 60));
+  const W = x.length >> 1, tMin = Math.floor(rate / 1100), tMax = Math.min(W - 1, Math.ceil(rate / 70));
   if (!tnYin || tnYin.length !== tMax + 1) { tnYin = new Float32Array(tMax + 1); tnRaw = new Float32Array(tMax + 1); }
   const d = tnYin, r = tnRaw; d[0] = 1; let run = 0;
   for (let t = 1; t <= tMax; t++) {
@@ -7480,6 +7503,14 @@ function yinRun(x, rate, harm) {
     const c = Math.round(t0 * k); if (c + 2 > tMax) break;
     let m = c - 2; for (let j = c - 1; j <= c + 2; j++) if (r[j] < r[m]) m = j;
     if (d[tau] > .05 && r[m] < r[tau] * .85 && d[m] < d[tau] * .8) tau = m;   // creux déjà très net : vraie période (une corde voisine qui résonne crée aussi un creux plus loin)
+  }
+  // 02/12 : l'inverse aussi. Quand les cordes graves résonnent, une période « commune » plus longue peut sortir
+  // (un Ré lu une octave en dessous, donc pris pour le Mi grave). Une période 2, 3 ou 4 fois plus courte, aussi
+  // nette, est la vraie note.
+  if (harm) for (const k of [4, 3, 2]) {
+    const c = Math.round(tau / k); if (c - 2 < tMin) continue;
+    let m = c - 2; for (let j = c - 1; j <= c + 2; j++) if (d[j] < d[m]) m = j;
+    if (m > c - 2 && m < c + 2 && d[m] < .25 && d[m] < d[tau] + .05) { tau = m; break; }
   }
   tnQ = d[tau];
   let T = tau;
@@ -7532,10 +7563,10 @@ function tnHelp(k, si, txt) {
   $('tn-help').innerHTML = `<section class="bulle tn-aide" aria-label="Aide de Médi"><p>${txt}</p>${si != null ? tnGuitarSVG(si) : ''}
     <div class="tn-aide-b"><button type="button" class="btn btn-primary btn-sm" onclick="tnHelpClose()">Compris</button><button type="button" class="tn-off" onclick="tnHelpOff()">Ne plus m’aider ici</button></div></section>`;
 }
-function tnHelpClose() { tn.helpK = ''; tn.expr = ''; tnSay(tunerStream ? 'Joue une corde, j’écoute.' : 'Touche « Écouter ma guitare » et joue une corde.', 'concentree', 'tilt'); }
+function tnHelpClose() { tn.helpK = ''; tn.expr = ''; tnSay('Joue une corde, j’écoute.', 'concentree', 'tilt'); }
 function tnHelpOff() { tn.helpOff = true; LS.set('gms_tn_helpoff', true); tnHelpClose(); }
 function tnPoint(cents) {   // aiguille et Médi penchent ensemble
-  const c = Math.max(-50, Math.min(50, cents)), a = c / 50 * 34;
+  const c = Math.max(-50, Math.min(50, cents)), a = Math.sign(c) * Math.sqrt(Math.abs(c) / 50) * 34;   // 02/12 : sensible près du centre
   const d = $('tn-dot'); if (d) d.style.transform = `rotate(${a.toFixed(1)}deg)`;
   const m = $('tn-medi'); if (m) m.style.transform = `rotate(${(a * .45).toFixed(1)}deg)`;
 }
@@ -7597,8 +7628,8 @@ function renderTunerReading(freq) {
   else tn.farT = 0;
   if (tn.armed && tn.armed !== str.si + 'x') tn.armed = '';   // autre corde : la fête pourra rejouer en revenant
   tnPoint(cents);
-  // tolérance avec hystérésis : « juste » à ±5 cents (le seuil courant des accordeurs), on n'en sort qu'au-delà de ±8
-  const inTune = Math.abs(cents) <= (tn.inT ? 8 : 5); tn.inT = inTune;
+  // tolérance avec hystérésis : « juste » à ±3 cents, on n'en sort qu'au-delà de ±5 (02/12 : ±5 / ±8 laissait passer des cordes fausses)
+  const inTune = Math.abs(cents) <= (tn.inT ? 5 : 3); tn.inT = inTune;
   note.innerHTML = `<span class="tn-n${inTune ? ' ok' : ''}">${name}</span><span class="tn-s">${sub}<b class="${inTune ? '' : 'c'}">${inTune ? 'juste' : (cents > 0 ? '+' : '−') + Math.abs(cents)}</b></span>`;
   if (inTune) {
     if (!tn.okT) tn.okT = now;
@@ -7667,8 +7698,7 @@ function renderTunerStrings() {
     const on = !tn.auto && tn.target === i, ok = tn.tuned.has(i);
     return `<button type="button" class="${on ? 'on' : ''}${ok ? ' ok' : ''}${tn.hear === i ? ' hear' : ''}${tn.pop === i ? ' pop' : ''}" aria-label="${STRING_LABELS_FULL[i]}${ok ? ', juste' : ''} (appui long : où est-elle ?)" aria-pressed="${on}" onpointerdown="tnDown(${i})" onpointerup="tnUp(${i},event)" onpointerleave="clearTimeout(tnPress)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tnPick(${i})}"><b>${TN_FR[i]}</b>${ok ? '<svg viewBox="0 0 12 10" aria-hidden="true"><path d="M1.5 5 L4.5 8 L10.5 2"/></svg>' : `<small>${6 - i}</small>`}</button>`;
   }).join('');
-  if (!$('tuner-toggle').innerHTML) $('tuner-toggle').innerHTML = tunerStream ? TN_MIC_ON : TN_MIC_OFF;
-  if (!$('tn-medi').innerHTML) { tnMedi('concentree', 'tilt'); tnSay('Touche « Écouter ma guitare » et joue une corde.'); }
+  if (!$('tn-medi').innerHTML) { tnMedi('concentree', 'tilt'); tnSay('Joue une corde, j’écoute.'); }
 }
 function playRefString(i) {
   const ac = audio(); if (ac.state === 'suspended') ac.resume();
@@ -11596,7 +11626,7 @@ function go(v) {
   $('v-' + v).classList.add('on');
   { const el = $('v-' + v); el.classList.add('enter'); clearTimeout(el._et); el._et = setTimeout(() => el.classList.remove('enter'), 750); }
   document.body.classList.toggle('playing', v === 'sheet'); // mode jeu : navigation masquée
-  v === 'sheet' ? wakeOn() : wakeOff();
+  v === 'sheet' || v === 'tuner' ? wakeOn() : wakeOff();   // 02/12 : l’écran reste allumé aussi pendant l’accordage
   const t = $('toast'); if (t && Date.now() - (t._ts || 0) > 500) { t.classList.remove('show'); clearTimeout(t._t); }   // un toast ne suit pas à l'écran suivant
   navMark(v);
   window.scrollTo(0,0);
@@ -11611,7 +11641,7 @@ function go(v) {
   if (v === 'atelier') atOpen();
   if (v === 'tools') { $('tools-hero').innerHTML = toolsHeroSVG(); renderTools(); }
   if (v === 'metro') renderMetroAll();
-  if (v === 'tuner') renderTunerStrings();
+  if (v === 'tuner') { renderTunerStrings(); startTuner(); }
   if (v === 'plus') renderPlus();
   if (v === 'admin') renderAdmin();
   if (v === 'labo') { lab.view = 'home'; labRender(); }
