@@ -328,6 +328,9 @@ function tnJuste(si) {
   const again = tn.tuned.has(si);
   tn.tuned.add(si);
   const nx = [0, 1, 2, 3, 4, 5].find(i => !tn.tuned.has(i));
+  // 02/12 (écoutes de Lucas) : le micro entendait le « ding » (1318,5 Hz = un Mi, lu « Mi aigu juste » ou « Mi grave
+  // juste », qui relançait un ding…) et la vibration du téléphone. On n'écoute plus pendant qu'ils sonnent.
+  tn.muteT = performance.now() + (nx == null && !again ? 1300 : 900);
   if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {}
   const r = $('tn-ring'); if (r) { r.classList.remove('go'); void r.getBoundingClientRect(); r.classList.add('go'); }
   // la fête « corde juste » (19/11) : l'arc se remplit, double onde, étincelles, ding, la case se coche
