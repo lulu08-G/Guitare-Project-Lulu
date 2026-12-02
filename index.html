@@ -5456,6 +5456,17 @@ body.beta #v-sheet.flr-ed .flr-etop{display:flex;align-items:center;gap:10px;pad
 
 @media (max-width:420px){.flr-ht h2{font-size:22px}.flr-edit{padding:0 13px 0 11px}}
 @media (prefers-reduced-motion:reduce){.flr-mi,.flr-bars i{transition:none}.flr-walk.step .flr-mi,.flr-mode.flip .in{animation:none}}
+/* 02/12, la note (N4) : séparation, puis Médi à lunettes + la note repliée sur une ligne */
+.flr-note:empty{display:none!important}
+.flr-nb{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:14px 0 6px;padding:14px 0 0;border:0;border-top:1px solid var(--card3);background:none;color:var(--cream2);text-align:left;font:400 14px/1.45 var(--sans);cursor:pointer}
+.flr-nb.court{cursor:default}
+.flr-lun{flex:none;overflow:visible}.flr-lun .b{fill:var(--gold)}.flr-lun .e{fill:#121014}
+.flr-lun .l{fill:#f6f1ea;fill-opacity:.16;stroke:#121014;stroke-width:7;stroke-linecap:round}.flr-lun .l path{fill:none}
+.flr-nbb{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;background:var(--card3);border-radius:14px 14px 14px 4px;padding:10px 12px}
+.flr-nbt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flr-nbl{flex:none;color:var(--gold);font-weight:700}
+.flr-nb[aria-expanded="true"] .flr-nbt{white-space:pre-wrap;overflow:visible}
+.flr-nb[aria-expanded="true"] .flr-nbl,.flr-nb.court .flr-nbl{display:none}
 /* ═══════ Découvrir, les versions (bêta, 02/12) : D1, D2, D3. Préfixe dvv-. Maquette : https://claude.ai/artifact/MNvuyWZrje5GHJjRxqisVQ ═══════ */
 .dvv-list{display:flex;flex-direction:column;gap:8px}
 .dvv-vc{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:64px;padding:10px;border:0;border-radius:18px;background:var(--card);color:var(--cream);text-align:left;cursor:pointer;font:inherit}
@@ -5518,6 +5529,83 @@ body.beta #v-sheet.flr-ed .flr-etop{display:flex;align-items:center;gap:10px;pad
 .dvv-ver .ds-like.on{color:#ff8fa3}.dvv-ver .ds-like.on .ds-i{fill:#ff8fa3}
 .dvv-vc:focus-visible,.dvv-chips button:focus-visible,.dvv-fol:focus-visible,.dvv-pl:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.dvv-vc{transition:none}}
+/* ═══════ La fête d'un défi réussi (bêta, 02/12) : 39-9986-defi-fete.js ═══════ */
+.dff-ov .dp-in{background:var(--bg)}
+.dff{display:flex;flex-direction:column;align-items:center;gap:10px;min-height:100%;text-align:center;overflow:hidden}
+.dff-k{margin:6px 0 0;color:var(--c);font:700 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;animation:dffIn .5s ease-out .9s both}
+.dff-st{position:relative;width:300px;max-width:100%;height:250px;display:flex;align-items:center;justify-content:center;flex:none}
+.dff-rays{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px;animation:dffRays .9s var(--ease-pop,cubic-bezier(.34,1.56,.64,1)) .3s both}
+.dff-br{position:absolute;inset:0;animation:dffBr 3.2s ease-in-out infinite}
+.dff-rays svg{position:absolute;inset:0;width:300px;height:300px;fill:var(--c)}
+.dff-rays .r1{fill-opacity:.13;animation:dffSpin 18s linear infinite}.dff-rays .r2{fill-opacity:.07;animation:dffSpin 26s linear infinite reverse}
+.dff-drop{position:relative;animation:dffDrop .75s cubic-bezier(.34,1.56,.64,1) both}
+.dff-fl{animation:dffFl 3s ease-in-out .9s infinite}
+.dff-disc{position:relative;width:150px;height:150px;border-radius:75px;overflow:hidden}.dff-disc svg{display:block}
+.dff-sh{position:absolute;top:-30px;left:-80px;width:34px;height:220px;background:var(--cream);opacity:0;transform:rotate(24deg);animation:dffSh 3.5s ease-in-out 1.4s infinite}
+.dff-ring{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border-radius:50%;border:3px solid var(--c);opacity:0;animation:dffRing 1.4s ease-out .62s both}
+.dff-ring.b{animation-delay:.77s;border-width:2px}.dff-ring.c{animation-delay:.92s;border-width:1px}
+.dff-tw{position:absolute;opacity:0;animation:dffTw 2.8s ease-in-out infinite}.dff-tw svg{display:block;width:100%;height:100%;fill:#ffe2c6}
+.dff-pips{display:flex;gap:8px}.dff-pips span{position:relative;width:14px;height:14px;border-radius:7px;background:var(--card3);overflow:hidden}
+.dff-pips i{position:absolute;inset:0;border-radius:7px}.dff-pips i.nw{animation:dffPip .5s cubic-bezier(.3,1.8,.5,1) 1.6s both}
+.dff-t{margin:0;font:800 30px/1.1 var(--display);color:var(--cream)}
+.dff-odo{display:inline-block;height:1.1em;overflow:hidden;vertical-align:bottom}.dff-odo span{display:block;animation:dffOdo .7s cubic-bezier(.5,0,.3,1.4) 1.7s both}
+.dff-pg{width:220px}.dff-pg p{margin:6px 0 0;color:var(--cream3);font-size:14px}
+.dff-bar{height:6px;border-radius:3px;background:var(--card3);overflow:hidden}.dff-bar i{display:block;height:100%;width:var(--w);background:var(--c);border-radius:3px;animation:dffBar .9s ease-out 2s both}
+.dff-in{animation:dffIn .55s ease-out 1.15s both}
+.dff-sp{flex:1;min-height:8px}
+.dff-me{display:flex;align-items:flex-end;gap:10px;width:100%;text-align:left}
+.dff-hop{transform-origin:50% 100%;animation:dffHop 1.9s ease-in-out 2.1s both}.dff-sw{transform-origin:50% 100%;animation:dffSw 2.6s ease-in-out 4s infinite}
+.dff-say{margin:0 0 14px;flex:1;background:#2e1f12;color:#ffe2c6;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:15px;line-height:1.4;transform-origin:0 100%;animation:dffSay .5s cubic-bezier(.3,1.5,.5,1) 3.6s both}
+.dff-go{position:relative;overflow:hidden;width:100%;height:58px;border:0;border-radius:29px;background:var(--gold);color:#121014;font:800 20px var(--display);box-shadow:0 4px 0 #b65a10;cursor:pointer;animation:dffBt .55s cubic-bezier(.3,1.4,.5,1) 4s both}
+.dff-go:active{transform:translateY(3px);box-shadow:0 1px 0 #b65a10}
+.dff-go i{position:absolute;top:-10px;left:-60px;width:26px;height:80px;background:#ffe2c6;opacity:.45;transform:rotate(20deg);animation:dffCs .8s ease-in-out 4.7s both}
+.dff-more{min-height:44px;padding:0 16px;border:0;background:none;color:var(--cream3);font:600 15px var(--sans);display:flex;align-items:center;gap:8px;cursor:pointer;animation:dffBt .55s cubic-bezier(.3,1.4,.5,1) 4.1s both}
+.dff-more svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+@keyframes dffIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes dffRays{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes dffBr{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes dffSpin{to{transform:rotate(360deg)}}
+@keyframes dffDrop{0%{opacity:0;transform:translateY(-220px) rotate(-30deg) scale(.6)}60%{opacity:1;transform:translateY(0) rotate(6deg) scale(1.08)}80%{transform:rotate(-3deg) scale(.97)}100%{opacity:1;transform:none}}
+@keyframes dffFl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes dffSh{0%{left:-80px;opacity:0}10%{opacity:.3}45%{left:200px;opacity:.3}46%,100%{left:200px;opacity:0}}
+@keyframes dffRing{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes dffTw{0%,100%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:0;transform:scale(.4) rotate(90deg)}}
+@keyframes dffPip{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes dffOdo{from{transform:translateY(0)}to{transform:translateY(-1.1em)}}
+@keyframes dffBar{from{width:0}to{width:var(--w)}}
+@keyframes dffHop{0%{transform:translateX(-140px)}25%{transform:translateX(0) rotate(8deg)}35%{transform:scale(1.08,.86)}50%{transform:translateY(-30px) rotate(-8deg)}62%{transform:scale(1.06,.9)}75%{transform:translateY(-18px) rotate(6deg)}87%{transform:scale(1.04,.94)}100%{transform:none}}
+@keyframes dffSw{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes dffSay{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes dffBt{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes dffCs{from{left:-60px}to{left:110%}}
+@media(prefers-reduced-motion:reduce){.dff *{animation:none!important}}
+/* ═══════ La page d'un morceau, V4a (bêta, 02/12) : 39-9987-morceau-shorts.js ═══════ */
+.dvs-on .ds-head h2{font:800 34px/1 var(--display)}
+.dvs-on .dp-b{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.dvs-sec{gap:10px}.dvs-sec .ds-sh{display:flex;align-items:baseline;justify-content:space-between}.dvs-sec .ds-sh small{color:var(--cream3);font-size:12px}
+.dvs-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px;scroll-snap-type:x proximity}
+.dvs-row::-webkit-scrollbar{display:none}
+.dvs-t{flex:none;position:relative;width:112px;height:200px;border:0;padding:0;border-radius:16px;overflow:hidden;background-size:cover;background-position:center;color:var(--cream);text-align:left;cursor:pointer;scroll-snap-align:start}
+.dvs-t::after{content:'';position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(to top,rgba(18,16,20,.85),rgba(18,16,20,0));pointer-events:none}
+.dvs-t b{position:absolute;left:10px;right:10px;bottom:10px;z-index:1;font:600 13px/1.2 var(--sans);text-shadow:0 1px 3px rgba(0,0,0,.6);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.dvs-pl{position:absolute;left:50%;top:40%;width:36px;height:36px;margin:-18px;border-radius:18px;background:rgba(18,16,20,.55);display:flex;align-items:center;justify-content:center;z-index:1}
+.dvs-pl svg{width:12px;height:12px;fill:var(--cream)}
+.dvs-src{position:absolute;top:8px;left:8px;z-index:1;background:rgba(18,16,20,.7);font:700 10px var(--sans);padding:3px 6px;border-radius:6px}
+.dvs-x{background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;text-align:center;font:600 13px/1.3 var(--sans);color:var(--cream2)}
+.dvs-x::after{display:none}
+.dvs-p{background:none;border:1.5px dashed var(--card3);color:var(--cream3)}
+.dvs-p svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.dvs-dock{position:absolute;left:0;right:0;bottom:0;z-index:2;background:var(--card);border-radius:22px 22px 0 0;padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px)) 82px;box-shadow:0 -6px 20px rgba(0,0,0,.3)}
+.dvs-md{position:absolute;left:20px;top:-14px}
+.dvs-md .medi{display:block;animation:dvsMd 6s ease-in-out 1.5s infinite;transform-origin:50% 100%}
+.dvs-cr{width:100%;height:48px;border:0;border-radius:24px;background:var(--gold);color:#121014;font:700 15px var(--sans);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.dvs-cr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+@keyframes dvsMd{0%,80%,100%{transform:none}84%{transform:translateY(-6px) rotate(-6deg)}88%{transform:none}91%{transform:translateY(-3px) rotate(4deg)}94%{transform:none}}
+.dvs-vid{width:100%;max-width:360px;margin:0 auto;aspect-ratio:9/16;max-height:calc(100vh - 170px);border-radius:18px;overflow:hidden;background:#000}
+.dvs-vid iframe{width:100%;height:100%;border:0;display:block}
+.dvs-vt{margin:0;text-align:center;color:var(--cream2);font-size:14px}
+.dvs-in{width:100%;box-sizing:border-box;height:48px;border-radius:14px;border:1.5px solid var(--card3);background:var(--card);color:var(--cream);padding:0 14px;font:400 16px var(--sans)}
+@media(prefers-reduced-motion:reduce){.dvs-md .medi{animation:none}}
 </style>
 </head>
 <body>
@@ -21514,8 +21602,17 @@ function flrHead(s) {
   const h = $('flr-head'); if (!h) return;
   const meta = [s.artist && s.artist !== '—' ? esc(s.artist) : '', s.capo > 0 ? 'capo ' + s.capo : 'sans capo', 'tempo ' + (s.bpm || 90)].filter(Boolean).join(' · ');
   h.innerHTML = `<span class="flr-cv">${typeof faCover === 'function' ? faCover(s, 76, 14) : ''}</span><div class="flr-ht"><h2>${esc(s.title)}</h2><p>${meta}</p></div>`;
-  const n = $('flr-note'); if (n) n.innerHTML = s.memo ? `<div class="flr-nt">${esc(s.memo)}</div>` : '';
+  // 02/12 (retour vocal n° 10, maquette N4) : une fine séparation, puis Médi à lunettes et la note repliée sur une ligne ; toucher = la lire en entier.
+  // Pas de note : rien du tout (ni séparation ni Médi).
+  const n = $('flr-note'); if (!n) return;
+  const m = (s.memo || '').trim();
+  n.innerHTML = m ? `<button type="button" class="flr-nb" aria-expanded="false" onclick="flrNote(this)">${flrLun(32)}<span class="flr-nbb"><span class="flr-nbt">${esc(m)}</span><span class="flr-nbl">Lire</span></span></button>` : '';
+  const b = n.querySelector('.flr-nb');
+  if (b) requestAnimationFrame(() => { const t = b.querySelector('.flr-nbt'); if (t && t.scrollWidth <= t.clientWidth + 1 && !/\n/.test(m)) b.classList.add('court'); });
 }
+// Médi à lunettes (pour la note)
+const flrLun = z => `<svg class="flr-lun" width="${z}" height="${Math.round(z * 1.05)}" viewBox="-20 -10 240 250" aria-hidden="true"><g transform="rotate(-14 100 110)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="72" y="64" width="20" height="42" rx="10"/><rect class="e" x="124" y="64" width="20" height="42" rx="10"/><g class="l"><circle cx="82" cy="86" r="25"/><circle cx="134" cy="86" r="25"/><path d="M107 82q1-6 2 0M57 82L28 72M159 82L180 72"/></g></g></svg>`;
+function flrNote(b) { if (b.classList.contains('court')) return; const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); }
 
 /* ── le lecteur d'une partie ── */
 function flrWayHTML(p, i) {
@@ -21837,6 +21934,136 @@ function dvvVerTest(v) {
     `<div class="ds-act"><button type="button" class="ds-like" onclick="this.classList.toggle('on')">${dsIc('heart', 20)}J’aime</button><button type="button" class="ds-add" onclick="toast('Version d’exemple (mode test) : rien n’est ajouté à ton carnet.')">${dsIc('carnet', 18)}Dans mon carnet</button></div>`, 'mp-full ds-ver dvv-ver');
 }
 { const _dv = dsVer; dsVer = function (k) { return dvvOn() ? dvvVerMedi(k) : _dv.apply(this, arguments); }; }
+/* ═══════ La fête d'un défi réussi, refaite (bêta, 02/12, retour vocal n° 3) ═══════
+   Maquette validée par Lucas : B1 refait (« B1b ») sur https://claude.ai/artifact/UEuEy4LsXCygt5VWxYuaTZ
+   Plus de confettis : le badge tombe en tournant et rebondit, trois cercles partent, des rayons pâles tournent derrière,
+   le badge flotte avec un reflet, quelques étoiles scintillent ; le chiffre défile, les points de niveau et la barre se remplissent ;
+   ton Médi arrive, saute deux fois, puis sa bulle ; « Super ! » (ou « Le mettre » s'il y a une pièce à gagner) et « Voir tous mes défis ».
+   Remplace dfCheck (39-9973) : même logique de « déjà vu », seul le dessin change. */
+(function dffInit() {
+  if (!(typeof mpOn === 'function' && mpOn()) || typeof dfCheck !== 'function') return;
+  const R = (n, w) => Array.from({length: n}, (_, k) => { const a = k * 360 / n, p = d => [150 + 160 * Math.cos((a + d) * Math.PI / 180), 150 + 160 * Math.sin((a + d) * Math.PI / 180)].map(x => x.toFixed(1)).join(' ');
+    return `<path d="M150 150 L${p(-w)} L${p(w)} Z"/>`; }).join('');
+  const STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C11 7 13 9 20 10C13 11 11 13 10 20C9 13 7 11 0 10C7 9 9 7 10 0Z"/></svg>';
+  const STARS = [[40, 40, 16, 0], [250, 30, 12, .7], [268, 170, 18, 1.3], [28, 190, 12, 1.9], [150, 4, 10, 2.4], [210, 220, 10, .4]]
+    .map(([x, y, s, d]) => `<i class="dff-tw" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;animation-delay:${d}s">${STAR}</i>`).join('');
+  const FLAME = `<svg viewBox="0 0 24 24" aria-hidden="true">${typeof DF_IC !== 'undefined' && DF_IC.fire || ''}</svg>`;
+  dfCheck = function () {
+    if (!mpOn() || !mpGet()) return;
+    const s = dfSt(), cur = {}; DF.forEach(d => cur[d.k] = dfTier(d));
+    s.seen = s.seen || {};
+    if (!DF._sync) { DF._sync = true; DF.forEach(d => { if (d.k !== 'jours') s.seen[d.k] = Math.max(s.seen[d.k] || 0, cur[d.k]); }); dfSave(s); }
+    const d = DF.find(x => cur[x.k] > (s.seen[x.k] || 0)); if (!d || document.querySelector('.dp-ov')) return;
+    const t = cur[d.k], rw = d.rw[t - 1]; s.seen[d.k] = t; dfSave(s);
+    const piece = rw && rw[1] ? (['or', 'neon', 'holo', 'nuit'].includes(rw[1]) ? {mat: rw[1]} : rw[1] === 'et' ? {eye: 'et'} : {[MP_HATS.some(h => h[1] === rw[1]) ? 'hat' : MP_OUTS.some(h => h[1] === rw[1]) ? 'out' : 'acc']: rw[1]}) : {};
+    const say = rw ? `${rw[0]} : c’est à toi. Tu le mets tout de suite ?` : t === 1 ? 'Un badge de plus dans ton carnet. Il y reste pour de bon.' : 'Un niveau de plus. Ça se voit que tu joues.';
+    const was = t > 1 ? d.t[t - 2] : 0, now = d.t[t - 1], v = dfVal(d.k), nxt = t < 3 ? d.t[t] : null;
+    const pc = nxt ? Math.max(4, Math.min(100, Math.round((v - now) / (nxt - now) * 100))) : 100;
+    const pips = [0, 1, 2].map(i => `<span>${i < t ? `<i class="${i === t - 1 ? 'nw' : ''}" style="background:${d.col}"></i>` : ''}</span>`).join('');
+    const o = dpOpen('df-win', `<div class="dff" style="--c:${d.col}">
+      <p class="dff-k">Défi réussi</p>
+      <div class="dff-st"><div class="dff-rays"><div class="dff-br"><svg class="r1" viewBox="0 0 300 300" aria-hidden="true">${R(12, 5)}</svg><svg class="r2" viewBox="0 0 300 300" aria-hidden="true">${R(8, 9)}</svg></div></div>
+        <i class="dff-ring"></i><i class="dff-ring b"></i><i class="dff-ring c"></i>${STARS}
+        <div class="dff-drop"><div class="dff-fl"><div class="dff-disc">${dfBadge(d, 150, t)}<i class="dff-sh"></i></div></div></div></div>
+      <div class="dff-pips dff-in">${pips}</div>
+      <h2 class="dff-t dff-in">${esc(d.n)} : <span class="dff-odo"><span>${was}${esc(d.u)}<br>${now}${esc(d.u)}</span></span></h2>
+      <div class="dff-pg dff-in">${nxt ? `<div class="dff-bar"><i style="--w:${pc}%"></i></div><p>${v} sur ${nxt} pour le niveau ${t + 1}</p>` : '<p>Niveau maximum. Chapeau.</p>'}</div>
+      <div class="dff-sp"></div>
+      <div class="dff-me"><div class="dff-hop"><div class="dff-sw">${mpSVG(mpMe(piece), 70)}</div></div><p class="dff-say">${esc(say)}</p></div>
+      ${rw && rw[1] ? `<button type="button" class="dff-go" onclick="dfWear(${JSON.stringify(piece).replace(/"/g, '&quot;')})">Le mettre<i></i></button><button type="button" class="dff-more" onclick="dpClose($('df-win'))">Plus tard</button>`
+        : `<button type="button" class="dff-go" onclick="dpClose($('df-win'))">Super !<i></i></button><button type="button" class="dff-more" onclick="dpClose($('df-win'));setTimeout(dfOpen,280)">${FLAME}Voir tous mes défis</button>`}
+    </div>`, 'mp-full dff-ov');
+    return o;
+  };
+})();
+/* ═══════ La page d'un morceau, V4a (bêta, 02/12, retour vocal n° 9) ═══════
+   Maquette validée par Lucas : V4a sur https://claude.ai/artifact/UEuEy4LsXCygt5VWxYuaTZ
+   En haut « Apprendre en 1 minute » : une rangée de Shorts YouTube (titre posé sur l'image, sans le nom de la chaîne), puis les versions,
+   et en bas un bloc qui ne bouge pas : Médi + « Créer ma version ».
+   D'où viennent les Shorts :
+   - avec une clé YouTube (gms_ytkey, la même que les tutos de la fiche) : une recherche « titre artiste guitare tuto #shorts » (vidéos courtes),
+     gardée 7 jours par morceau (gms_shorts) pour ne pas user la clé ; la version des stores passera par notre serveur (une recherche par morceau) ;
+   - les liens que tu colles sur cette page (gms_shorts_lnk, par morceau) et les tutos YouTube de tes fiches de ce morceau ;
+   - sinon : « Chercher sur YouTube » (ouvre la recherche) et « Coller un lien ». Rien d'inventé.
+   Toucher un Short : il se lit ici (lecteur officiel de YouTube, sans cookies). Un lien TikTok / Instagram s'ouvre dans son appli. */
+const DVS = {sk: '', s: null};
+const dvsOn = () => typeof dvvOn === 'function' && dvvOn();
+const dvsCache = () => LS.get('gms_shorts', {});
+const dvsLnk = () => LS.get('gms_shorts_lnk', {});
+const dvsQ = s => `${s.t} ${typeof moA1 === 'function' ? moA1(s.a) : s.a || ''} guitare tuto`;
+function dvsList(sk) {
+  const out = [], seen = new Set(), add = v => { const k = v.id || v.url; if (k && !seen.has(k)) { seen.add(k); out.push(v); } };
+  (dvsLnk()[sk] || []).forEach(add);
+  moMine(sk).forEach(s => (s.links || []).forEach(l => { const id = ytId(l.url); if (id) add({id, url: l.url, t: l.title && l.title !== 'Vidéo YouTube' && l.title !== 'Video' ? l.title : ''}); }));
+  const c = dvsCache()[sk]; if (c && c.l) c.l.forEach(add);
+  return out;
+}
+const dvsTh = v => v.id ? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` : '';
+const DVS_C = ['#3b2a1f', '#1f2e38', '#2f2438', '#263322', '#38251f'];
+function dvsTile(v, j) {
+  const th = dvsTh(v), src = v.id ? '' : /tiktok\.com/.test(v.url) ? 'TikTok' : /instagram\.com/.test(v.url) ? 'Instagram' : 'Lien';
+  return `<button type="button" class="dvs-t" style="background-color:${DVS_C[j % DVS_C.length]}${th ? `;background-image:url('${esc(th)}')` : ''}" onclick="dvsPlay(${j})" aria-label="${esc(v.t || 'Vidéo')}">
+    ${src ? `<span class="dvs-src">${src}</span>` : ''}<span class="dvs-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span>${v.t ? `<b>${esc(v.t)}</b>` : ''}</button>`;
+}
+function dvsRow() {
+  const r = $('dvs-row'); if (!r || !DVS.s) return;
+  const l = DVS.l = dvsList(DVS.sk), key = LS.get('gms_ytkey', '');
+  const find = `<button type="button" class="dvs-t dvs-x" onclick="dvsYT()">${mediSVG('curieuse', {size: 34})}<span>Chercher des Shorts sur YouTube</span></button>`;
+  const paste = `<button type="button" class="dvs-t dvs-x dvs-p" onclick="dvsPaste()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Coller un lien</span></button>`;
+  r.innerHTML = l.map(dvsTile).join('') + (l.length && key ? '' : find) + paste;
+  const t = DVS.s; if (key && !(dvsCache()[DVS.sk] && Date.now() - dvsCache()[DVS.sk].at < 7 * 864e5)) dvsFetch(DVS.sk, t, key);
+}
+async function dvsFetch(sk, s, key) {
+  if (!navigator.onLine || DVS.busy === sk) return; DVS.busy = sk;
+  try {
+    const u = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=8&videoEmbeddable=true&videoDuration=short&relevanceLanguage=fr&q=${encodeURIComponent(dvsQ(s) + ' #shorts')}&key=${encodeURIComponent(key)}`;
+    const j = await (await fetch(u)).json(); if (j.error) throw new Error(j.error.message);
+    const un = x => { const t = document.createElement('textarea'); t.innerHTML = x; return t.value; };
+    const c = dvsCache(); c[sk] = {at: Date.now(), l: (j.items || []).map(it => ({id: it.id.videoId, t: un(it.snippet.title).replace(/\s*#\S+/g, '').trim().slice(0, 80)}))};
+    const ks = Object.keys(c); if (ks.length > 80) ks.sort((a, b) => c[a].at - c[b].at).slice(0, ks.length - 80).forEach(k => delete c[k]);
+    LS.set('gms_shorts', c);
+  } catch (e) { console.warn('Shorts :', e.message || e); }
+  DVS.busy = '';
+  if (DVS.sk === sk) dvsRow();
+}
+function dvsYT() { const s = DVS.s; if (!s) return; window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(dvsQ(s) + ' #shorts'), '_blank', 'noopener'); }
+function dvsPlay(j) {
+  const v = DVS.l && DVS.l[j]; if (!v) return;
+  if (!v.id) { window.open(v.url, '_blank', 'noopener'); return; }
+  dpOpen('dvs-play', `<div class="dvs-vid"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="${esc(v.t || 'Short YouTube')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>${v.t ? `<p class="dvs-vt">${esc(v.t)}</p>` : ''}`, 'mp-full dvs-pov');
+}
+function dvsPaste() {
+  dpOpen('dvs-lk', `<div class="mo-say">${mediSVG('curieuse', {size: 40})}<div><p>Colle le lien d’un Short, d’un TikTok ou d’un Instagram : il restera sur la page de ce morceau.</p></div></div>
+    <input id="dvs-in" type="url" inputmode="url" placeholder="https://…" autocomplete="off" onkeydown="if(event.key==='Enter')dvsAdd()" class="dvs-in">
+    <button type="button" class="mp-btn or mo-wide" onclick="dvsAdd()">Ajouter</button>`);
+  setTimeout(() => { const i = $('dvs-in'); if (i) i.focus(); }, 300);
+}
+async function dvsAdd() {
+  const u = (($('dvs-in') || {}).value || '').trim();
+  if (!/^https?:\/\//.test(u)) { toast('Ce n’est pas un lien', true); return; }
+  const id = ytId(u), L = dvsLnk(), a = L[DVS.sk] = L[DVS.sk] || [];
+  if (a.some(x => x.url === u || (id && x.id === id))) { toast('Déjà sur la page'); dpClose($('dvs-lk')); return; }
+  const v = {url: u, id: id || '', t: ''}; a.unshift(v); LS.set('gms_shorts_lnk', L);
+  dpClose($('dvs-lk')); dvsRow(); toast('Ajouté au morceau.');
+  if (id && typeof ytMeta === 'function') { const m = await ytMeta(id); if (m && m.t) { v.t = m.t; LS.set('gms_shorts_lnk', L); dvsRow(); } }
+}
+(function dvsInit() {
+  if (!dvsOn() || typeof dvvSong !== 'function') return;
+  const _ds = dvvSong;
+  dvvSong = function (s) {
+    const r = _ds.apply(this, arguments);
+    try {
+      const ov = $('ds-song'), db = ov && ov.querySelector('.dp-b'), sec = db && db.querySelector('.dvv-sec'); if (!sec) return r;
+      DVS.s = s; DVS.sk = s.k || moKey(s.t, s.a);
+      ov.classList.add('dvs-on');
+      db.querySelectorAll('.mo-wide, .ds-last').forEach(e => e.remove());   // « Créer ma version » passe dans le bloc du bas ; les tutos, dans la rangée du haut
+      sec.insertAdjacentHTML('beforebegin', `<section class="ds-sec dvs-sec"><div class="ds-sh"><h2>Apprendre en 1 minute</h2><small>Shorts YouTube</small></div><div class="dvs-row" id="dvs-row"></div></section>`);
+      ov.querySelector('.dp-in').insertAdjacentHTML('beforeend', `<div class="dvs-dock"><span class="dvs-md">${mediSVG('contente', {size: 46})}</span><button type="button" class="dvs-cr" onclick="moCreate(${moArg({...s, k: DVS.sk})})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5h3.8L19 8.8 15.2 5 4.5 15.7z"/></svg>Créer ma version</button></div>`);
+      dvsRow();
+    } catch (e) { console.error(e); }
+    return r;
+  };
+})();
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });

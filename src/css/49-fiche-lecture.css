@@ -64,3 +64,14 @@ body.beta #v-sheet.flr-ed .flr-etop{display:flex;align-items:center;gap:10px;pad
 
 @media (max-width:420px){.flr-ht h2{font-size:22px}.flr-edit{padding:0 13px 0 11px}}
 @media (prefers-reduced-motion:reduce){.flr-mi,.flr-bars i{transition:none}.flr-walk.step .flr-mi,.flr-mode.flip .in{animation:none}}
+/* 02/12, la note (N4) : séparation, puis Médi à lunettes + la note repliée sur une ligne */
+.flr-note:empty{display:none!important}
+.flr-nb{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:14px 0 6px;padding:14px 0 0;border:0;border-top:1px solid var(--card3);background:none;color:var(--cream2);text-align:left;font:400 14px/1.45 var(--sans);cursor:pointer}
+.flr-nb.court{cursor:default}
+.flr-lun{flex:none;overflow:visible}.flr-lun .b{fill:var(--gold)}.flr-lun .e{fill:#121014}
+.flr-lun .l{fill:#f6f1ea;fill-opacity:.16;stroke:#121014;stroke-width:7;stroke-linecap:round}.flr-lun .l path{fill:none}
+.flr-nbb{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;background:var(--card3);border-radius:14px 14px 14px 4px;padding:10px 12px}
+.flr-nbt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flr-nbl{flex:none;color:var(--gold);font-weight:700}
+.flr-nb[aria-expanded="true"] .flr-nbt{white-space:pre-wrap;overflow:visible}
+.flr-nb[aria-expanded="true"] .flr-nbl,.flr-nb.court .flr-nbl{display:none}
