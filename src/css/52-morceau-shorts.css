@@ -34,3 +34,17 @@
 /* deux notes de suite dans une partie : une seule séparation */
 .flr-pn .flr-nb+.flr-nb{border-top:0;padding-top:0;margin-top:6px}
 .dvv-part .flr-nb{margin-bottom:0}
+/* 02/12 (Lucas : « les versions n'ont pas bougé ») : les versions comme la maquette V4a.
+   Une carte = Médi perso + nom en gras (+ Officiel) et, à droite, cœurs / prise ; le titre ; les accords puis « · capo · niveau ». */
+.dvs-on .dvv-chips{flex-wrap:nowrap;gap:6px}
+.dvs-on .dvv-chips button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;font:700 13px var(--sans);color:var(--cream3)}
+.dvs-on .dvv-chips button[aria-pressed="true"]{color:var(--ink)}
+.dvs-on .dvv-list{gap:8px}
+.dvs-on .dvv-vc{position:relative;padding:12px 14px;border-radius:18px}
+.dvs-on .dvv-t{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
+.dvs-on .dvv-who{flex:0 0 100%;padding-right:96px;box-sizing:border-box;font-size:15px}
+.dvs-on .dvv-who b{font:700 15px var(--sans);max-width:none}
+.dvs-on .dvv-vt{flex:0 0 100%;font:600 16px/1.25 var(--sans)}
+.dvs-on .dvv-cns{order:3}
+.dvs-on .dvv-sub{order:4;font-size:13px}.dvs-on .dvv-sub::before{content:'· '}
+.dvs-on .dvv-st{position:absolute;top:14px;right:14px;flex-direction:row;align-items:center;gap:10px;font-size:13px}
