@@ -41,14 +41,52 @@ const FLR_L = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linec
 const FLR_FR = '<rect x="1.5" y="3.5" width="17" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/>';
 const FLR_SON = `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">${FLR_FR}<path d="M5.5 10v.1M8 7.5v5M10.5 6.5v7M13 8v4M15 9.5v1" ${FLR_L}/></svg>`;
 const FLR_FL = `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">${FLR_FR}<path d="M7 6.5v6M5 10.5l2 2 2-2M13 13.5v-6M11 9.5l2-2 2 2" ${FLR_L}/></svg>`;
+const FLR_ARP = `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">${FLR_FR}<path d="M5 7.5h10M5 12.5h10" ${FLR_L} stroke-width="1.2"/><circle cx="6.8" cy="12.5" r="1.7" fill="currentColor"/><circle cx="10" cy="10" r="1.7" fill="currentColor"/><circle cx="13.2" cy="7.5" r="1.7" fill="currentColor"/></svg>`;
+const FLR_PICK = 'M10 18.4C8.9 18.4 2.7 11.6 2.3 7.5 1.9 3.6 5.4 1.5 10 1.5s8.1 2.1 7.7 6C17.3 11.6 11.1 18.4 10 18.4z';
+const FLR_AR = up => `<svg class="ar" width="14" height="24" viewBox="0 0 14 24"${up ? ' style="transform:rotate(180deg)"' : ''} aria-hidden="true"><path d="M7 2.5V20M2 15l5 5.5 5-5.5"/></svg>`;
+// l'autre face du lecteur : les flèches (comme la maquette 3B : un cadre, les accords sur le cadre, de vraies flèches, fixes)
+function flrCells(rh) {
+  rh = rhNorm(JSON.parse(JSON.stringify(rh))); if (!rh || !rh.cells.length) return '';
+  const per = rhPerBar(rh.mes, rh.res);
+  return rh.cells.map((c, k) => (k && k % per === 0 ? '<i class="sep"></i>' : '') + `<span class="cell">${!c ? '<span class="rest"></span>' : c.d === 'X' ? '<svg class="ar" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>' : FLR_AR(c.d === 'U')}</span>`).join('');
+}
+// … ou l'arpège (maquette 3 « les vraies cordes », choix de Lucas du 02/12) : six cordes à leur épaisseur, une note = un petit médiator
+function flrArpHTML(p) {
+  const a = p.arp, chs = p.chords.length ? p.chords : [null], st = a.steps.length || 1;
+  const rows = Math.ceil(chs.length / Math.max(1, Math.floor(24 / st))), per = Math.ceil(chs.length / rows);
+  let out = '';
+  for (let r0 = 0; r0 < chs.length; r0 += per) {
+    const row = chs.slice(r0, r0 + per), N = row.length * st;
+    let h = row.map((c, m) => (c ? `<span class="cn" style="left:${(m / row.length * 100).toFixed(2)}%">${esc((FB.simp && typeof fsSimp === 'function' ? fsSimp(c) : c).name)}</span>` : '') + (m ? `<span class="bar" style="left:${(m / row.length * 100).toFixed(2)}%"></span>` : '')).join('');
+    h += [1, 2, 3, 4, 5, 6].map(s => `<span class="str s${s}" style="top:${18 + (s - 1) * 7}px"></span>`).join('');
+    row.forEach((c, m) => { for (let i = 0; i < st; i++) pArpNotes(a.steps[i], c, a.bass, i).forEach(o => {
+      h += `<span class="nt${o.bs ? ' bs' : ''}" style="left:${((m * st + i + .5) / N * 100).toFixed(2)}%;top:${18 + (o.n - 1) * 7}px"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${FLR_PICK}"/></svg></span>`; }); });
+    out += `<div class="row">${h}</div>`;
+  }
+  return `<div class="flr-ap" role="img" aria-label="L’arpège sur les six cordes, un médiator par note">${out}</div>`;
+}
+function flrAltHTML(p) {
+  const w = pWay(p);
+  if (w === 'arp') return flrArpHTML(p);
+  const tk = w !== 'rh' && p.rec ? FB_TKRH[fbTkKey(p.rec)] : null;
+  if (w !== 'rh' && !tk) return '';
+  const chs = p.chords.length ? p.chords : [null], gr = [];
+  chs.forEach(c => { const rh = tk ? tk : (c && c.rhythm) || p.rhythm, k = JSON.stringify(rh), g = gr[gr.length - 1];
+    if (g && g.k === k) g.n.push(c); else gr.push({k, rh, n: [c]}); });
+  return gr.map(g => { const nm = g.n.filter(Boolean).map(c => esc((FB.simp && typeof fsSimp === 'function' ? fsSimp(c) : c).name)).join(' · ');
+    return `<div class="flr-ab">${nm ? `<span class="cl">${nm}</span>` : ''}<span class="band">${flrCells(g.rh)}</span></div>`; }).join('');
+}
 const flrMi = (z, c) => `<svg class="flr-mi ${c}" width="${z}" height="${Math.round(z * 1.04)}" viewBox="-20 -10 240 250" aria-hidden="true"><g transform="rotate(-14 100 110)"><path class="b" d="${MEDI_BODY}"/><g class="eyes"><path class="eo" d="M70 92 Q82 74 94 92"/><path class="eo" d="M122 92 Q134 74 146 92"/><rect class="er" x="73" y="66" width="18" height="38" rx="9"/><rect class="er" x="125" y="66" width="18" height="38" rx="9"/></g></g></svg>`;
 const flrCols = pk => Array.from({length: FLR_N}, (_, k) => `<i style="--i:${k};--j:${FLR_N - 1 - k};--h:${pk ? Math.round(6 + pk[k] * 32) : 10}"></i>`).join('');
 function flrWayHTML(p, i) {
-  const st = fbStaticHTML(p, i);
-  if (!p.rec) return st ? `<div class="flr-way" data-i="${i}"><div class="flr-st">${st}</div></div>` : '';
-  const d = flrDur(i, p), arw = !!FLR.lire[i], bpm = (cur && cur.bpm) || 90;
+  const arp = pWay(p) === 'arp';
+  if (!p.rec) {   // pas de prise : le rythme ou l'arpège écrit, avec son ▶
+    let st = fbStaticHTML(p, i); if (arp) st = st.replace(pArpLines(p, false), flrArpHTML(p));
+    return st ? `<div class="flr-way${arp ? ' arp' : ''}" data-i="${i}"><div class="flr-st">${st}</div></div>` : '';
+  }
+  const st = flrAltHTML(p), d = flrDur(i, p), arw = !!FLR.lire[i], bpm = (cur && cur.bpm) || 90, alt = arp ? 'Voir l’arpège' : 'Voir les flèches';
   return `<div class="flr-way has" data-i="${i}" id="flr-w-${i}" data-m="${arw ? 'arw' : 'snd'}" style="--dz:${(120 / bpm).toFixed(3)}s">
-    <button type="button" class="flr-tg" onclick="flrTg(${i})" aria-label="${arw ? 'Écouter ma prise' : 'Voir les flèches'}"><span class="car"><span class="hc c1">${FLR_SON}</span><span class="hc c2">${FLR_FL}</span></span><span class="mk">${flrMi(24, 'mkm')}</span></button>
+    <button type="button" class="flr-tg" onclick="flrTg(${i})" aria-label="${arw ? 'Écouter ma prise' : alt}" data-alt="${alt}"><span class="car"><span class="hc c1">${FLR_SON}</span><span class="hc c2">${arp ? FLR_ARP : FLR_FL}</span></span><span class="mk">${flrMi(24, 'mkm')}</span></button>
     <div class="flr-stage">
       <div class="flr-snd" data-i="${i}" role="slider" tabindex="0" aria-label="Position dans ma prise" aria-valuemin="0" aria-valuemax="${Math.round(d)}" aria-valuenow="0">
         <span class="flr-cols">${flrCols(null)}</span><span class="flr-ball"><span></span></span><span class="flr-dust"><b></b><b></b><b></b></span>
@@ -71,10 +109,10 @@ async function flrFill(s) {   // l'onde réelle de la prise, puis le rythme écr
     if (!p.rec || pWay(p) === 'rh' || pWay(p) === 'arp') continue;
     const k = fbTkKey(p.rec);
     for (let n = 0; n < 50 && FB_TKRH[k] === null; n++) await new Promise(r => setTimeout(r, 100));
-    const st = document.querySelector(`#flr-w-${i} [data-st]`); if (st && cur && cur.id === s.id) st.innerHTML = fbStaticHTML(p, i);
+    const st = document.querySelector(`#flr-w-${i} [data-st]`); if (st && cur && cur.id === s.id) st.innerHTML = flrAltHTML(p);
   }
   document.querySelectorAll('#sv-parts .flr-way.has').forEach(w => {   // pas de rythme écrit à montrer : pas de bouton des flèches
-    const ok = w.querySelector('.fs-gr, .fs-sc');
+    const ok = w.querySelector('.flr-ab, .flr-ap');
     w.classList.toggle('nost', !ok);
     if (!ok && w.dataset.m === 'arw') { w.dataset.m = 'snd'; FLR.lire[+w.dataset.i] = false; flrPaint(+w.dataset.i); }
   });
@@ -155,7 +193,7 @@ function flrTg(i) {   // Médi tourne : le son ↔ les flèches
   const arw = w.dataset.m !== 'arw'; FLR.lire[i] = arw;
   w.dataset.m = arw ? 'arw' : 'snd'; w.classList.add('ready');
   const b = w.querySelector('.flr-tg'), mk = b.querySelector('.mk');
-  b.setAttribute('aria-label', arw ? 'Écouter ma prise' : 'Voir les flèches');
+  b.setAttribute('aria-label', arw ? 'Écouter ma prise' : b.dataset.alt);
   mk.classList.remove('hop'); void mk.offsetWidth; mk.classList.add('hop');
   if (!arw) setTimeout(() => flrPaint(i), 520);
 }

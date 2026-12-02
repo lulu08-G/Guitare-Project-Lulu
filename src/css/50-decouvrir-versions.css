@@ -60,3 +60,6 @@
 .dvv-ver .ds-like.on{color:#ff8fa3}.dvv-ver .ds-like.on .ds-i{fill:#ff8fa3}
 .dvv-vc:focus-visible,.dvv-chips button:focus-visible,.dvv-fol:focus-visible,.dvv-pl:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.dvv-vc{transition:none}}
+
+/* 02/12 (retour vocal n° 11) : dans « Les fiches du moment », le titre au-dessus, puis qui l'a faite (Médi « Officiel ») */
+.dvv-t.tf .dvv-vt{order:-1;margin-bottom:2px}
