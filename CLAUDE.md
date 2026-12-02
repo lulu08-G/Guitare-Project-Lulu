@@ -40,7 +40,7 @@ Lucas (français, peu de quota) : **réponses courtes en français**, pas de maq
 `dev`, `design-ergo`, `musicien` actifs ; `testeur`, `marketing`, `motion` en réserve (sur demande de Lucas). Briefs courts, rapports courts. Skill `refonte-page` : méthode pour refaire un écran complet (brouillon). Skill `element-medi` (02/12) : faire un élément dans la DA de Médi du premier coup (Médi fait le travail, ce que Lucas refuse, exemple validé du lecteur 3B).
 
 ## État actuel (30/11/2026) — détails dans `docs/HISTORIQUE.md`
-- **Navigation (bêta)** : Découvrir (planète) · Fiches (F4) · pilule Créer · S'entraîner (métronome) · **Profil** (remplace Moi ; réglages derrière la roue).
+- **Navigation (bêta)** : Découvrir (planète en forme de Médi + 2 étoiles, tourne en passant du gris à l'orange, logo 5 du 02/12) · Fiches (F4) · pilule Créer · S'entraîner (métronome) · **Profil** (remplace Moi ; réglages derrière la roue).
 - **Fiche (bêta)** : statique comme le PDF (accords en doigtés, rythme en blocs à barres neutres, arpège en six lignes), ▶ = Médi couché qui se relève et danse ; « En rythme » = Médi qui saute sur les cordes (`saute`) / arpège « sur l'accord » (cordes 6 à 1) ; « Simplifier » ; groupes ; prises du rythme + Mes prises + enregistreur (Médi compte) + Rogner + tutos (YouTube réel, TikTok / Instagram simulés). Fichiers `39-96`, `39-99`, `39-995x`.
 - **Créer (bêta)** : `39-9958`, `39-9959` (Créer mon accord, arpège note par note). Reste : version PC ; « rythme pas centré » à préciser avec Lucas.
 - **Découvrir / Profil / Médi perso / défis (bêta)** : `39-9971` à `39-9974` ; morceaux, liste déroulante des titres, 200 morceaux, 44 fiches de l'équipe, pochettes Apple : `39-9975`, `25-5`, `25-6`. Profil : un toucher sur une prise la lit sur place.

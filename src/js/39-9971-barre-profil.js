@@ -3,10 +3,12 @@
 // la planète : l'anneau penché passe derrière (arc du haut) puis devant (arc du bas), avec une petite marge couleur du fond
 const TBX_RING_B = '<g transform="rotate(-20 12 12)"><path d="M1.6 12A10.4 3.3 0 0 1 22.4 12"/></g>';
 const TBX_RING_F = '<g transform="rotate(-20 12 12)"><path d="M1.6 12A10.4 3.3 0 0 0 22.4 12"/></g>';
+const TBX_PK = 'M12 19.2c-.7 0-5.6-5.1-5.9-8.2C5.8 7.9 8.5 5.4 12 5.4s6.2 2.5 5.9 5.6c-.3 3.1-5.2 8.2-5.9 8.2z';
+const TBX_ST = 'M19.6 3.4v2.2M18.5 4.5h2.2M3.6 17.4v1.8M2.7 18.3h1.8';
 const TBX = {
-  disc: {
-    o: `<g class="tbx-orb">${TBX_RING_B}</g><circle cx="12" cy="12" r="6.4" class="bgf"/><g class="tbx-orb"><g class="bgs">${TBX_RING_F}</g>${TBX_RING_F}</g><path d="M10.3 9.4v2.2M13.7 9.4v2.2" stroke-width="2.2"/>`,
-    f: `<g class="tbx-orb"><g class="flo">${TBX_RING_B}</g></g><circle cx="12" cy="12" r="6.4" class="fl"/><g class="tbx-orb"><g class="bgs">${TBX_RING_F}</g><g class="flo">${TBX_RING_F}</g></g><path class="inks" d="M10.3 9.4v2.2M13.7 9.4v2.2" stroke-width="2.2"/>`},
+  disc: {   // 02/12 nuit (choix de Lucas, logo 5) : la planète a la forme de Médi, deux petites étoiles ; elle tourne en s'allumant
+    o: `<g class="tbx-orb">${TBX_RING_B}</g><g transform="rotate(-14 12 12)"><path class="bgf" d="${TBX_PK}"/></g><g class="tbx-orb"><g class="bgs">${TBX_RING_F}</g>${TBX_RING_F}</g><path d="M10.3 9.4v2.2M13.7 9.4v2.2" stroke-width="2.2"/><path d="${TBX_ST}" style="stroke-width:1.3"/>`,
+    f: `<g class="tbx-orb"><g class="flo">${TBX_RING_B}</g></g><g transform="rotate(-14 12 12)"><path class="fl" d="${TBX_PK}"/></g><g class="tbx-orb"><g class="bgs">${TBX_RING_F}</g><g class="flo">${TBX_RING_F}</g></g><path class="inks" d="M10.3 9.4v2.2M13.7 9.4v2.2" stroke-width="2.2"/><g class="flo"><path d="${TBX_ST}" style="stroke-width:1.3"/></g>`},
   train: {
     o: '<path d="M9 3.5h6l4 17H5z"/><path d="M6.5 15h11"/><g class="tbx-tick"><path d="M12 15l3.6-10"/><circle cx="14.5" cy="8" r="1.1"/></g><path d="M10.4 16.7v2M13.6 16.7v2" stroke-width="2"/>',
     f: '<path class="fl" d="M9 3.5h6l4 17H5z"/><path class="inks" d="M6.5 15h11"/><g class="tbx-tick"><path class="inks" d="M12 15l3.6-10"/><circle class="ink" cx="14.5" cy="8" r="1.2"/></g><path class="inks" d="M10.4 16.7v2M13.6 16.7v2" stroke-width="2"/>'},
