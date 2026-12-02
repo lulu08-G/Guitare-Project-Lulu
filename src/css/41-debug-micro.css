@@ -28,3 +28,5 @@
 .dbg-st.ok{background:#7fe0c0;color:#14302a}.dbg-st.c{background:#b9a7ff;color:#221c3a}.dbg-st.n{background:#e5484d;color:#fff}
 .dbg-ans{font-size:13px;line-height:1.45;padding:4px 10px 8px;color:var(--cream2,var(--cream));word-break:break-word}.dbg-ans a{color:var(--gold)}
 @media print{#dbg-fab,#dbg-p{display:none!important}}
+/* 02/12 : pastille = retours en attente d'envoi */
+#dbg-fab.wait::after{content:attr(data-n);position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:var(--gold);color:var(--bg,#121014);font:700 11px/18px var(--sans);text-align:center}

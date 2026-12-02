@@ -162,3 +162,5 @@ Aussi fait le 16/11 : cases de rythme en flèches droites partout (`rhCellSVG`) 
 8. **(17/11)** Malentendu corrigé : « fini le motion design » voulait dire **terminer** les vidéos. Blocs 3 à 7 faits (29 vidéos au total, scènes `arp` = cordes qui s'allument, `neck` = manche pour hammer/pull/glissé/basses, barrés dans `morph`). Retouches et vrais morceaux pour la base de départ : plus tard.
 Ordre prévu : fiche (1) → création (2) et « + » (4) → Découvrir (5, maquette d'abord) → S'entraîner (3).
 Lucas a peu de quota : réponses courtes, pas de maquette ni d'agent sans nécessité.
+
+- **02/12 soir, micro de débug** : l’envoi reste affiché (« J’envoie… » puis « C’est arrivé : note n° X, à HH:MM » ou « Pas parti » + Réessayer), pastille sur le micro = retours en attente, « Mes retours » montre l’heure d’arrivée et le n°. (Les vocaux de 17:33-17:35 étaient arrivés en 1 s : seul le retour visuel manquait.)
