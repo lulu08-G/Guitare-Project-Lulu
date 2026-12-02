@@ -61,12 +61,13 @@ function tunerLoop(ts) {
   if (performance.now() < (tn.muteT || 0)) { tnF.hist = []; tnF.alt = null; tn.silentT = performance.now(); return; }
   tunerAnalyser.getFloatTimeDomainData(tunerBuf);
   const f = tnTrack(tunerBuf, audio().sampleRate, ts);
-  if (f === 'wait') { tn.silentT = performance.now(); return; }
+  if (f === 'wait') { tn.silentT = performance.now(); tnIdle(performance.now()); return; }
   renderTunerReading(f);
 }
 /* Lecture stable (19/11) : on ignore le claquement de l'attaque, on prend la médiane des
    dernières lectures (les erreurs d'octave et les valeurs folles sautent), puis on lisse.
    La détection elle-même passe à YIN, bien moins sujet aux erreurs d'octave. */
+const TN_ALT = .12, TN_HOLD = 150, TN_IN = 5, TN_OUT = 15, TN_OKMS = 200, TN_FARN = 3;
 const tnF = {hist: [], ema: 0, rmsAvg: 0, onsetT: -1e9, alt: null, ons: []};
 function tnTrack(buf, sr, now) {
   let rms = 0; for (let i = buf.length - 2048; i < buf.length; i++) rms += buf[i] * buf[i];
@@ -90,13 +91,20 @@ function tnTrack(buf, sr, now) {
   const shown = h.length >= 2 ? 440 * Math.pow(2, tnF.ema / 12) : 'wait';
   // 20/11 : on ne vide plus l'historique à chaque coup (l'aiguille restait figée 0,3 s).
   // Une lecture très différente n'est crue que si la suivante la confirme (changement de corde).
-  if (h.length && Math.abs(m - tnMed(h)) > .5) {
-    // 02/12 : une autre note commence par un coup. Sans coup récent, sur une fin de note (niveau tombé sous 15 %
-    // de son maximum), c'est la main qui étouffe la corde ou la caisse qui résonne : on ne change pas de note.
+  // 02/12 nuit (relevé image par image de Guitar Tuna sur les vidéos de Lucas : aucun à-coup quand on regratte) :
+  // une lecture qui s'écarte de plus de TN_ALT (12 cents) n'est crue que si la suivante la confirme. Un seul
+  // point aberrant ne bouge plus l'aiguille ; un vrai changement (mécanique tournée, autre corde) est suivi 0,05 s après.
+  const dMed = h.length ? Math.abs(m - tnMed(h)) : 0;
+  if (dMed > TN_ALT) {
+    // une autre note commence par un coup. Sans coup récent, sur une fin de note (niveau tombé sous 15 % de son
+    // maximum), c'est la main qui étouffe la corde ou la caisse qui résonne : on ne bouge pas.
     if (now - tnF.onsetT > 600 && rms < .15 * tnF.pk) return shown;
-    if (tnF.alt != null && Math.abs(m - tnF.alt) < .3) { tnF.hist = h = [tnF.alt]; tnF.alt = null; }
-    else { tnF.alt = m; return shown; }
-  } else tnF.alt = null;
+    // (un écart de plus d'un quart de ton demande TN_FARN lectures d'accord : les 0,25 s après un coup en donnent parfois deux fausses de suite)
+    if (tnF.alt != null && Math.abs(m - tnF.alt) < (dMed > .5 ? .3 : .08)) {
+      if (dMed > .5 && (tnF.altN = (tnF.altN || 1) + 1) < TN_FARN) { tnF.alt = m; return shown; }
+      tnF.hist = h = [tnF.alt]; tnF.alt = null; tnF.altN = 0;
+    } else { tnF.alt = m; tnF.altN = 1; return shown; }
+  } else { tnF.alt = null; tnF.altN = 0; }
   // 21/11 : une corde grattée fort part quelques cents trop haut, puis redescend (~0,2 s). En grattant
   // en continu, on ne lisait que ce début trop haut : « pas bon », alors qu'un seul coup disait « juste ».
   // Pendant l'attaque, si la note n'a pas changé d'un demi-ton, on garde la valeur posée (sans rien
@@ -105,7 +113,7 @@ function tnTrack(buf, sr, now) {
   // que si la nouvelle lecture est à peine plus haute (0 à 8 cents : c'est le début trop haut du coup). Plus bas, ou
   // nettement ailleurs, c'est la mécanique qu'on vient de tourner : on repart de cette lecture, sans attendre 0,23 s.
   const dt = now - tnF.onsetT, dm = m - tnF.ema;
-  if (dt < 150 && h.length >= 2 && Math.abs(dm) < 1.5) return shown;   // 02/12 soir : les 0,15 s après le coup ne valent rien (son réel) : on garde la valeur posée
+  if (dt < TN_HOLD && h.length >= 2 && Math.abs(dm) < 1.5) return shown;   // 02/12 soir : les 0,15 s après le coup ne valent rien (son réel) : on garde la valeur posée
   if (dt < 230 && h.length >= 2 && dm > -.03 && dm < .08) return shown;
   if (dt < 450 && h.length >= 2 && Math.abs(dm) >= .08 && tnF.rst !== tnF.onsetT) { tnF.rst = tnF.onsetT; tnF.hist = h = []; }
   h.push(m); if (h.length > 5) h.shift();
@@ -237,9 +245,18 @@ function tnPoint(cents) {   // aiguille et Médi penchent ensemble
   const d = $('tn-dot'); if (d) d.style.transform = `rotate(${a.toFixed(1)}deg)`;
   const m = $('tn-medi'); if (m) m.style.transform = `rotate(${(a * .45).toFixed(1)}deg)`;
 }
+// 02/12 nuit, comme Guitar Tuna : après ~2 s sans note, l'affichage se vide et « juste » doit être regagné
+// (sinon une corde rejouée à −12 restait « juste » sur la lancée de la précédente)
+function tnIdle(now) {
+  if (!tn.shown || now - tn.lastT < 2000) return;
+  tn.shown = false; tn.ok = -1; tn.okT = 0; tn.outT = 0;
+  const n = $('tn-note'); if (n) n.innerHTML = '';
+  tnPoint(0);
+}
 function renderTunerReading(freq) {
   const now = performance.now();
   if (!freq) {
+    tnIdle(now);
     if (now - tn.hearT > 1500) tnHear(-1, now);
     if (now - tn.silentT > 10000) { tn.silentT = now; tnHelp('silence', null, 'Je n’entends rien. Approche le téléphone de la guitare et gratte une seule corde, bien franchement.'); }
     return;
@@ -296,22 +313,29 @@ function renderTunerReading(freq) {
   // très loin de la note en auto : on risque de confondre deux cordes, Médi propose le mode manuel
   if (tn.auto && Math.abs(cents) > 100) { if (!tn.farT) tn.farT = now; if (now - tn.farT > 2500) tnHelp('loin', null, 'Cette corde est très loin de sa note, je risque de la confondre avec une autre. Touche-la dans la rangée du bas : je n’écouterai qu’elle.'); }
   else tn.farT = 0;
-  tnPoint(cents);
-  // tolérance avec hystérésis : « juste » à ±3 cents, on n'en sort qu'au-delà de ±5 (02/12 : ±5 / ±8 laissait passer des cordes fausses)
-  const inTune = Math.abs(cents) <= (tn.inT ? 12 : 8); tn.inT = inTune;   // 02/12 soir (Lucas : « comme Guitar Tuna ») : ±8, sortie à ±12. Sur ses vidéos, Guitar Tuna valide jusqu'à ~±10 ; ±3 puis ±5 rataient son Si
-  note.innerHTML = `<span class="tn-n${inTune ? ' ok' : ''}">${name}</span><span class="tn-s">${sub}<b class="${inTune ? '' : 'c'}">${inTune ? 'juste' : (cents > 0 ? '+' : '−') + Math.abs(cents)}</b></span>`;
-  // 02/12 soir (Lucas : « il affiche plusieurs fois bravo ») : comme Guitar Tuna, une corde est fêtée UNE fois,
-  // après 0,6 s de justesse. Elle ne peut l'être à nouveau que si elle est repartie nettement fausse
-  // (plus de 20 cents pendant 0,5 s : on l'a désaccordée), pas à chaque coup de médiator ni en changeant de corde.
+  // 02/12 nuit, calé sur Guitar Tuna (relevé image par image) : il n'affiche « juste » qu'une fois posé dans la zone
+  // (il montrait encore −8 et +11 en jaune), puis il y reste même à −14 tant qu'on ne repart pas franchement.
+  // Avant, « juste » s'allumait dès qu'on traversait ±8 en tournant la mécanique (Lucas : « dès que je passe dessus »).
+  // Donc : entrée à ±TN_IN tenue TN_OKMS, sortie au-delà de ±TN_OUT pendant 0,3 s ; d'ici là on montre les cents.
   if (!tn.done) tn.done = new Set();
-  if (tn.okS !== str.si) { tn.okS = str.si; tn.okT = 0; tn.outT = 0; tn.badT = 0; }
-  if (inTune) {
+  if (tn.okS !== str.si) { tn.okS = str.si; tn.okT = 0; tn.outT = 0; tn.badT = 0; tn.ok = -1; }
+  const wasOk = tn.ok === str.si;
+  if (Math.abs(cents) <= (wasOk ? TN_OUT : TN_IN)) {
     if (!tn.okT) tn.okT = now;
     tn.outT = 0; tn.badT = 0;
-    if (now - tn.okT > 600 && !tn.done.has(str.si)) { tn.done.add(str.si); tnJuste(str.si); }
+    if (!wasOk && now - tn.okT >= TN_OKMS) tn.ok = str.si;
   } else {
     if (!tn.outT) tn.outT = now;
-    if (now - tn.outT > 200) tn.okT = 0; // un écart bref ne remet pas le compteur à zéro
+    if (now - tn.outT > (wasOk ? 300 : 120)) { tn.okT = 0; tn.ok = -1; }   // un écart bref ne compte pas
+  }
+  const inTune = tn.ok === str.si; tn.shown = true;
+  tnPoint(inTune ? 0 : cents);
+  note.innerHTML = `<span class="tn-n${inTune ? ' ok' : ''}">${name}</span><span class="tn-s">${sub}<b class="${inTune ? '' : 'c'}">${inTune ? 'juste' : (cents > 0 ? '+' : '−') + Math.abs(cents)}</b></span>`;
+  // une corde est fêtée UNE fois ; à nouveau seulement si elle est repartie nettement fausse (plus de 20 cents
+  // pendant 0,5 s : on l'a désaccordée), pas à chaque coup de médiator ni en changeant de corde.
+  if (inTune) {
+    if (!tn.done.has(str.si)) { tn.done.add(str.si); tnJuste(str.si); }
+  } else {
     if (Math.abs(cents) > 20) { if (!tn.badT) tn.badT = now; if (now - tn.badT > 500 && tn.done.has(str.si)) { tn.done.delete(str.si); tn.tuned.delete(str.si); renderTunerStrings(); } } else tn.badT = 0;
     // grattée sans arrêt, la corde reste un peu trop haute (elle ne se pose qu'en sonnant) : Médi le dit
     if (cents > 0 && cents < 25 && tnF.ons.filter(t => now - t < 2500).length >= 3) tnSay('Gratte une seule fois, doucement, et laisse sonner : la note se pose.', 'concentree', 'look');
