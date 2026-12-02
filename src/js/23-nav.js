@@ -18,7 +18,7 @@ function go(v) {
   $('v-' + v).classList.add('on');
   { const el = $('v-' + v); el.classList.add('enter'); clearTimeout(el._et); el._et = setTimeout(() => el.classList.remove('enter'), 750); }
   document.body.classList.toggle('playing', v === 'sheet'); // mode jeu : navigation masquée
-  v === 'sheet' ? wakeOn() : wakeOff();
+  v === 'sheet' || v === 'tuner' ? wakeOn() : wakeOff();   // 02/12 : l’écran reste allumé aussi pendant l’accordage
   const t = $('toast'); if (t && Date.now() - (t._ts || 0) > 500) { t.classList.remove('show'); clearTimeout(t._t); }   // un toast ne suit pas à l'écran suivant
   navMark(v);
   window.scrollTo(0,0);
@@ -33,7 +33,7 @@ function go(v) {
   if (v === 'atelier') atOpen();
   if (v === 'tools') { $('tools-hero').innerHTML = toolsHeroSVG(); renderTools(); }
   if (v === 'metro') renderMetroAll();
-  if (v === 'tuner') renderTunerStrings();
+  if (v === 'tuner') { renderTunerStrings(); startTuner(); }
   if (v === 'plus') renderPlus();
   if (v === 'admin') renderAdmin();
   if (v === 'labo') { lab.view = 'home'; labRender(); }
