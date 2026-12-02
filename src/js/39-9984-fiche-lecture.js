@@ -76,20 +76,24 @@ function flrAltHTML(p) {
   return gr.map(g => { const nm = g.n.filter(Boolean).map(c => esc((FB.simp && typeof fsSimp === 'function' ? fsSimp(c) : c).name)).join(' · ');
     return `<div class="flr-ab">${nm ? `<span class="cl">${nm}</span>` : ''}<span class="band">${flrCells(g.rh)}</span></div>`; }).join('');
 }
+const flrNames = p => [...new Set((p.chords || []).map(c => (FB.simp && typeof fsSimp === 'function' ? fsSimp(c) : c).name))].map(esc).join(' · ');
+// sans prise (fiche sans audio, Découvrir) : le lecteur avec seulement les flèches ou l'arpège ; Médi garde son chapeau mais ne tourne pas
+function flrFixHTML(p) {
+  const st = flrAltHTML(p); if (!st) return '';
+  const arp = pWay(p) === 'arp';
+  return `<div class="flr-way has fx${arp ? ' arp' : ''}" data-m="arw"><span class="flr-tg fx" aria-hidden="true"><span class="car"><span class="hc c2">${arp ? FLR_ARP : FLR_FL}</span></span><span class="mk">${flrMi(24, 'mkm')}</span></span><div class="flr-stage"><div class="flr-st">${st}</div></div></div>`;
+}
 const flrMi = (z, c) => `<svg class="flr-mi ${c}" width="${z}" height="${Math.round(z * 1.04)}" viewBox="-20 -10 240 250" aria-hidden="true"><g transform="rotate(-14 100 110)"><path class="b" d="${MEDI_BODY}"/><g class="eyes"><path class="eo" d="M70 92 Q82 74 94 92"/><path class="eo" d="M122 92 Q134 74 146 92"/><rect class="er" x="73" y="66" width="18" height="38" rx="9"/><rect class="er" x="125" y="66" width="18" height="38" rx="9"/></g></g></svg>`;
 const flrCols = pk => Array.from({length: FLR_N}, (_, k) => `<i style="--i:${k};--j:${FLR_N - 1 - k};--h:${pk ? Math.round(6 + pk[k] * 32) : 10}"></i>`).join('');
 function flrWayHTML(p, i) {
   const arp = pWay(p) === 'arp';
-  if (!p.rec) {   // pas de prise : le rythme ou l'arpège écrit, avec son ▶
-    let st = fbStaticHTML(p, i); if (arp) st = st.replace(pArpLines(p, false), flrArpHTML(p));
-    return st ? `<div class="flr-way${arp ? ' arp' : ''}" data-i="${i}"><div class="flr-st">${st}</div></div>` : '';
-  }
+  if (!p.rec) return flrFixHTML(p);   // pas de prise : le même lecteur, face flèches (ou arpège), Médi ne peut pas tourner
   const st = flrAltHTML(p), d = flrDur(i, p), arw = !!FLR.lire[i], bpm = (cur && cur.bpm) || 90, alt = arp ? 'Voir l’arpège' : 'Voir les flèches';
   return `<div class="flr-way has" data-i="${i}" id="flr-w-${i}" data-m="${arw ? 'arw' : 'snd'}" style="--dz:${(120 / bpm).toFixed(3)}s">
     <button type="button" class="flr-tg" onclick="flrTg(${i})" aria-label="${arw ? 'Écouter ma prise' : alt}" data-alt="${alt}"><span class="car"><span class="hc c1">${FLR_SON}</span><span class="hc c2">${arp ? FLR_ARP : FLR_FL}</span></span><span class="mk">${flrMi(24, 'mkm')}</span></button>
     <div class="flr-stage">
       <div class="flr-snd" data-i="${i}" role="slider" tabindex="0" aria-label="Position dans ma prise" aria-valuemin="0" aria-valuemax="${Math.round(d)}" aria-valuenow="0">
-        <span class="flr-cols">${flrCols(null)}</span><span class="flr-ball"><span></span></span><span class="flr-dust"><b></b><b></b><b></b></span>
+        ${flrNames(p) ? `<span class="flr-cl">${flrNames(p)}</span>` : ''}<span class="flr-band"></span><span class="flr-cols">${flrCols(null)}</span><span class="flr-ball"><span></span></span><span class="flr-dust"><b></b><b></b><b></b></span>
         <span class="flr-tm">0:00 / ${flrFmt(d)}</span>
       </div>
       <button type="button" class="flr-go" onclick="flrToggle(${i},event)" aria-label="Écouter ma prise"><span class="notes"><b>♪</b><b>♫</b></span><span class="gm">${flrMi(34, 'gmi')}</span><span class="bd"><svg class="ip" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5l12 7.5-12 7.5z"/></svg><svg class="iz" width="9" height="9" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg></span></button>

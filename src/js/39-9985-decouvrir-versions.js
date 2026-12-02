@@ -156,7 +156,7 @@ function dvvVerHTML(v, o) {
 }
 function dvvVerMedi(k) {
   const x = CATALOG[k]; if (!x) return;
-  const song = {k: moKey(x.t, x.a), t: x.t, a: x.a}, rh = typeof pRhBlocks === 'function' ? pRhBlocks(rhFromPat(x.pat), true) : '';
+  const song = {k: moKey(x.t, x.a), t: x.t, a: x.a}, rh = typeof flrFixHTML === 'function' && flrOn() ? flrFixHTML({chords: dvvDistinct(x.ch).map(n => newChord(n)), rhythm: rhFromPat(x.pat)}) : typeof pRhBlocks === 'function' ? pRhBlocks(rhFromPat(x.pat), true) : '';   // 02/12 : le lecteur, face flèches
   const v = {who: 'medi', ti: 'La version de l’appli', ch: dvvDistinct(x.ch), pr: 0};
   const o = dpOpen('ds-ver', dvvVerHTML(v, {x, song, rh, meta: dvvSub(x), auSub: 'Préparée par Médi, à vérifier à l’oreille', note: x.m}) +
     `<div class="ds-act dvv-dock"><span class="dvs-md">${mediSVG('contente', {size: 46})}</span><button type="button" aria-label="J’aime" class="ds-like" id="ds-like" aria-pressed="false" onclick="dsLike(${k})">${dsIc('heart', 20)}J’aime</button><button type="button" class="ds-add" id="ds-add" onclick="dsAdd(${k})"></button></div>`, 'mp-full ds-ver dvv-ver');
