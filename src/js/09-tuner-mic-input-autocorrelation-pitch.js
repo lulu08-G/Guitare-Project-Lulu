@@ -57,6 +57,8 @@ function tunerLoop(ts) {
   tunerRAF = requestAnimationFrame(tunerLoop);
   if (ts - tunerLastRun < 50) return; // ~20 lectures/s
   tunerLastRun = ts;
+  // 02/12 (Lucas) : la note d'exemple jouée par le téléphone était entendue par le micro et notée « juste »
+  if (performance.now() < (tn.muteT || 0)) { tnF.hist = []; tnF.alt = null; tn.silentT = performance.now(); return; }
   tunerAnalyser.getFloatTimeDomainData(tunerBuf);
   const f = tnTrack(tunerBuf, audio().sampleRate, ts);
   if (f === 'wait') { tn.silentT = performance.now(); return; }
@@ -348,7 +350,7 @@ function tnAutoToggle() {
 }
 function tnPick(i) {   // toucher une corde : on l'accorde (mode manuel) et on entend la note juste
   tn.target = i; if (tn.auto) { tn.auto = false; LS.set('gms_tn_auto', false); const b = $('tn-auto'); b.setAttribute('aria-pressed', false); b.classList.remove('on'); }
-  tn.wrong = 0; playRefString(i); renderTunerStrings();
+  tn.wrong = 0; tn.muteT = performance.now() + 2600; tn.okT = 0; playRefString(i); renderTunerStrings();
 }
 let tnPress = null;
 function tnDown(i) { clearTimeout(tnPress); tnPress = setTimeout(() => { tnPress = 'long'; tn.helped['corde' + i] = false; const sv = tn.helpOff; tn.helpOff = false; tnHelp('corde' + i, i, `Le ${TN_FR[i]}${i === 0 ? ' grave' : i === 5 ? ' aigu' : ''}, c’est ${i === 0 ? 'la plus grosse corde : celle du haut' : i === 5 ? 'la plus fine : celle du bas' : 'la ' + (i + 1) + 'e corde en partant du haut'}.`); tn.helpOff = sv; }, 550); }
