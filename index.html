@@ -5418,44 +5418,105 @@ body.beta #v-sheet.flr-ed .flr-etop{display:flex;align-items:center;gap:10px;pad
 .flr-etop h2{flex:1;font:800 24px/1.1 var(--display);color:var(--cream);margin:0}
 .flr-done{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:0;border-radius:22px;background:var(--gold);color:var(--ink);font:800 15px var(--display)}
 
-/* ── le lecteur d'une partie (P3 : Médi couché = ▶, il se lève et marche sur l'onde) ── */
+/* ── le lecteur d'une partie : lecteur 3B (choix de Lucas, 02/12) ── */
 .flr-way{margin:14px 0 2px}
 .flr-way .fs-pl{display:none!important}
 .flr-way:not(.has) .fs-pl{display:flex!important}
-.flr-lab{display:flex;align-items:baseline;gap:5px;margin:0 2px 6px;font:600 12.5px var(--sans);color:var(--cream3)}
-.flr-lab b{font-weight:600;color:var(--cream3)}
-.flr-lab span::before{content:"· "}
-.flr-wp{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:18px;padding:8px 8px 8px 10px;min-height:76px;position:relative}
-.flr-wave{position:relative;flex:1;min-width:0;height:62px;padding:0 24px;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
-.flr-bars{position:absolute;left:24px;right:24px;top:0;bottom:6px;display:flex;align-items:flex-end;gap:2px}
-.flr-bars i{flex:1;min-width:0;border-radius:2px;background:var(--card3);display:block;transition:height .45s var(--ease-out),background .15s}
-.flr-bars i.p{background:var(--gold)}
-.flr-walk{position:absolute;bottom:2px;left:calc(24px + var(--f,0) * (100% - 48px));width:48px;height:50px;margin-left:-24px;padding:0;border:0;background:none;display:flex;align-items:flex-end;justify-content:center;z-index:2;cursor:pointer;touch-action:manipulation}
-.flr-mi{display:block;transform-origin:50% 85%;transform:rotate(-82deg) translate(2px,8px);transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
-.flr-mi .b{fill:var(--gold)}.flr-mi .e{fill:var(--bg)}
-.flr-way.on .flr-mi{transform:none}
-.flr-walk.step .flr-mi{animation:flrStp .24s ease-out}
-@keyframes flrStp{50%{transform:translateY(-7px) rotate(5deg)}}
-.flr-walk .tri{position:absolute;left:50%;top:50%;margin:-2px 0 0 -9px;border-left:9px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent;transition:opacity .2s;pointer-events:none}
-.flr-way.on .flr-walk .tri{opacity:0}
-.flr-walk:focus-visible,.flr-mode:focus-visible{outline:2px solid var(--cream);outline-offset:2px;border-radius:12px}
-.flr-tm{position:absolute;right:2px;top:0;font:700 10.5px var(--sans);color:var(--cream3);font-variant-numeric:tabular-nums;pointer-events:none}
-/* le bouton de droite : Lire ↔ Écouter */
-.flr-mode{flex:none;width:62px;height:62px;border-radius:18px;background:var(--card);color:var(--cream);font:700 11px var(--sans);display:flex;align-items:center;justify-content:center;perspective:300px}
-.flr-mode .in{display:flex;flex-direction:column;align-items:center;gap:3px}
-.flr-mode.flip .in{animation:flrFlip .4s cubic-bezier(.3,1.3,.5,1)}
-@keyframes flrFlip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
-.flr-mode svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.flr-way.nost .flr-mode{display:none}
-/* le rythme statique prend la place de l'onde */
-.flr-way.has .flr-st{display:none;flex:1;min-width:0}
-.flr-way.has.lire .flr-st{display:block}
-.flr-way.has.lire .flr-wave{display:none}
+.flr-way.has{gap:8px;align-items:center;--hh:64px;--col:color-mix(in srgb,var(--cream) 24%,var(--card2))}
+body.beta #v-sheet.flr .flr-way.has{display:flex}
+.flr-stage{position:relative;flex:1;min-width:0;min-height:var(--hh)}
+/* le son */
+.flr-snd{position:absolute;left:0;top:0;height:var(--hh);right:54px;border-radius:16px;background:var(--card2);cursor:grab;touch-action:none;outline:none;-webkit-user-select:none;user-select:none;
+  transition:transform .45s cubic-bezier(.3,1.3,.5,1) .15s,opacity .3s .15s,box-shadow .2s}
+.flr-snd:focus-visible{box-shadow:0 0 0 2px var(--gold)}
+.flr-way.drag .flr-snd{cursor:grabbing}
+.flr-cols{position:absolute;left:10px;right:10px;bottom:9px;top:22px;display:flex;align-items:flex-end;gap:3px;pointer-events:none}
+.flr-cols i{flex:1;min-width:0;height:calc(var(--h) / 38 * 100%);border-radius:4px;background:var(--col);transform-origin:50% 100%;
+  transition:transform .4s cubic-bezier(.3,1.6,.5,1) calc(var(--j) * 14ms + 160ms),background .25s,height .45s var(--ease-out)}
+.flr-way.on .flr-cols i:not(.lit){animation:flrAlive .42s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -97ms)}
+@keyframes flrAlive{from{transform:scaleY(.86)}to{transform:scaleY(1.04)}}
+.flr-cols i.lit{background:var(--gold)}
+.flr-cols i.land{animation:flrLand .32s cubic-bezier(.3,1.6,.5,1)}
+@keyframes flrLand{0%{transform:scaleY(.7)}60%{transform:scaleY(1.12)}100%{transform:none}}
+.flr-cols i.fade{transition:background .6s calc(var(--j) * 25ms)}
+.flr-tm{position:absolute;right:10px;top:5px;font:600 11px var(--display);color:var(--cream3);font-variant-numeric:tabular-nums;pointer-events:none;opacity:0;transition:opacity .3s}
+.flr-way.started .flr-tm{opacity:1}
+/* la bille-médiator qui saute */
+.flr-ball{position:absolute;left:0;top:0;opacity:0;pointer-events:none;will-change:transform;transition:opacity .2s}
+.flr-ball>span{display:block;width:12px;height:12px;border-radius:6px;background:var(--gold);box-shadow:0 0 0 3px var(--card2);transform-origin:50% 100%}
+.flr-way.started .flr-ball{opacity:1}
+.flr-dust{position:absolute;left:0;top:0;pointer-events:none}
+.flr-dust b{position:absolute;width:6px;height:2px;border-radius:1px;background:var(--cream);opacity:0}
+.flr-dust.go1 b{animation:flrDust .38s ease-out}
+.flr-dust b:nth-child(1){--dx:-10px;--dy:-3px;--r:-20deg}.flr-dust b:nth-child(2){--dx:10px;--dy:-3px;--r:20deg}.flr-dust b:nth-child(3){--dx:0;--dy:-9px;--r:90deg;width:4px}
+@keyframes flrDust{0%{opacity:.9;transform:translate(0,0) rotate(var(--r))}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+/* Médi = le bouton Écouter */
+.flr-mi .b{fill:var(--gold)}
+.flr-mi .er{fill:var(--bg);transition:transform .25s}
+.flr-mi .eo{fill:none;stroke:var(--bg);stroke-width:11;stroke-linecap:round;display:none}
+.flr-mi{display:block;overflow:visible}
+.flr-go{position:absolute;right:0;top:calc(var(--hh) / 2 - 28px);width:50px;height:56px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:transform .45s cubic-bezier(.3,1.6,.5,1) .2s,opacity .3s .2s}
+.flr-go .gm{display:block;transform-origin:50% 100%;margin:-6px 6px 0 0}
+.flr-go:active .gm{transform:scale(1.06,.9)}
+.flr-go .bd{position:absolute;right:2px;bottom:4px;width:22px;height:22px;border-radius:11px;background:var(--gold);box-shadow:0 0 0 3px var(--card);display:flex;align-items:center;justify-content:center;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.flr-go .bd svg{fill:var(--bg)}
+.flr-go .bd .ip path{stroke:var(--bg);stroke-width:2;stroke-linejoin:round}
+.flr-go:active .bd{transform:scale(.88)}
+.flr-go .iz{display:none}.flr-way.on .flr-go .iz{display:block}.flr-way.on .flr-go .ip{display:none}
+.flr-go .gmi .eyes{animation:flrBlink 5s infinite;transform-origin:110px 86px;transform-box:view-box}
+@keyframes flrBlink{0%,46%,50%,100%{transform:none}48%{transform:scaleY(.1)}}
+.flr-go .gmi .er{animation:flrGlance 9s ease-in-out infinite}
+@keyframes flrGlance{0%,60%,82%,100%{transform:none}64%,78%{transform:translateX(-14px)}}
+.flr-way.look .gmi .er{animation:none;transform:translateX(-16px)}
+.flr-way.on .gmi .er{display:none}.flr-way.on .gmi .eo{display:inline}
+.flr-way.on .flr-go .gm{animation:flrDance var(--dz,.69s) ease-in-out infinite}
+@keyframes flrDance{0%,100%{transform:rotate(-8deg)}25%{transform:translateY(-6px) rotate(0) scale(.96,1.04)}50%{transform:rotate(8deg)}75%{transform:translateY(-6px) rotate(0) scale(.96,1.04)}}
+.flr-go .notes{position:absolute;left:2px;top:0;pointer-events:none}
+.flr-go .notes b{position:absolute;color:var(--gold);font-size:12px;opacity:0}
+.flr-way.on .flr-go .notes b{animation:flrNote 1.4s ease-out infinite}.flr-way.on .flr-go .notes b+b{animation-delay:.7s;left:-6px}
+@keyframes flrNote{0%{opacity:0;transform:translate(0,10px)}30%{opacity:1}100%{opacity:0;transform:translate(-8px,-8px)}}
+/* il danse vers l'avant ou vers l'arrière quand on glisse */
+.flr-way.ffw .flr-go .gm{animation:flrFfw .26s ease-in-out infinite alternate!important}
+.flr-way.rew .flr-go .gm{animation:flrRew .26s ease-in-out infinite alternate!important}
+@keyframes flrFfw{from{transform:translateX(-1px) rotate(4deg)}to{transform:translate(4px,-6px) rotate(18deg) scale(.96,1.04)}}
+@keyframes flrRew{from{transform:translateX(1px) rotate(-4deg)}to{transform:translate(-4px,-6px) rotate(-18deg) scale(.96,1.04)}}
+.flr-way:is(.ffw,.rew) .gmi .er{display:none}.flr-way:is(.ffw,.rew) .gmi .eo{display:inline}
+.flr-way.ffw .gmi .eyes{animation:none;transform:translateX(10px)}.flr-way.rew .gmi .eyes{animation:none;transform:translateX(-12px)}
+.flr-go:focus-visible,.flr-tg:focus-visible{outline:2px solid var(--cream);outline-offset:2px;border-radius:14px}
+/* les flèches : le rythme écrit, fixe, qui prend toute la largeur */
+.flr-way.has .flr-st{position:absolute;inset:0;pointer-events:none;clip-path:inset(0 100% 0 0 round 14px);transition:clip-path .45s cubic-bezier(.6,0,.3,1) .05s}
+.flr-way.has[data-m=arw] .flr-st{position:relative;inset:auto;pointer-events:auto;clip-path:inset(-24px -4px -4px -4px round 14px);transition:clip-path .5s cubic-bezier(.6,0,.3,1) .28s}
 .flr-way.has .flr-st .fs-stat{margin:0;border:0;background:none;padding:0}
 .flr-way:not(.has) .flr-st .fs-stat{margin:0}
+.flr-way[data-m=arw] .flr-snd{position:absolute;transform:scaleY(.08);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.6,0,.4,1) .12s,opacity .2s .2s}
+.flr-way[data-m=arw] .flr-cols i{transform:scaleY(0);transition:transform .22s ease-in calc(var(--i) * 10ms)}
+.flr-way[data-m=arw] .flr-go{transform:translate(10px,-6px) scale(.2) rotate(30deg);opacity:0;pointer-events:none;transition:transform .3s ease-in,opacity .25s}
+/* à gauche : Médi porte l'icône choisie en chapeau ; l'autre attend derrière, petite et pâle */
+.flr-tg{position:relative;flex:none;align-self:stretch;width:44px;min-height:var(--hh);padding:0;border:0;border-radius:22px;background:var(--card2);box-shadow:inset 0 2px 5px #0009,inset 0 0 0 1px var(--card3);cursor:pointer;perspective:200px}
+.flr-way.nost .flr-tg{display:none}
+.flr-tg:active{transform:scale(.95)}
+.flr-tg .mk{position:absolute;left:10px;bottom:calc(50% - 26px)}
+.flr-tg .mk.hop{animation:flrTurn .55s cubic-bezier(.3,1.3,.5,1)}
+@keyframes flrTurn{0%{transform:none}50%{transform:rotateY(180deg) translateY(-3px)}100%{transform:rotateY(360deg)}}
+.flr-tg .mkm .er{transform:translateY(-10px)}
+.flr-tg .car{position:absolute;left:0;right:0;top:calc(50% - 28px);height:30px}
+.flr-tg .hc{position:absolute;left:12px;top:7px;display:flex;color:var(--cream)}
+.flr-tg .hc svg{display:block;width:20px;height:20px}
+.flr-way[data-m=snd] .flr-tg .c1,.flr-way[data-m=arw] .flr-tg .c2{z-index:2;transform:none;opacity:1;animation:flrHat .7s ease-in-out .8s infinite alternate}
+.flr-way[data-m=snd] .flr-tg .c2,.flr-way[data-m=arw] .flr-tg .c1{z-index:1;transform:translate(0,-9px) scale(.55);opacity:.3}
+.flr-way.ready[data-m=snd] .flr-tg .c1,.flr-way.ready[data-m=arw] .flr-tg .c2{animation:flrFront .55s cubic-bezier(.4,0,.3,1),flrHat .7s ease-in-out .9s infinite alternate}
+.flr-way.ready[data-m=snd] .flr-tg .c2{animation:flrBack .55s cubic-bezier(.4,0,.3,1)}
+.flr-way.ready[data-m=arw] .flr-tg .c1{animation:flrBack2 .55s cubic-bezier(.4,0,.3,1)}
+.flr-way.ready[data-m=arw] .flr-tg .c2{animation:flrFront2 .55s cubic-bezier(.4,0,.3,1),flrHat .7s ease-in-out .9s infinite alternate}
+@keyframes flrHat{from{transform:rotate(-6deg)}to{transform:rotate(6deg) translateY(-1px)}}
+@keyframes flrFront{0%{transform:translate(0,-9px) scale(.55);opacity:.3;z-index:1}50%{transform:translate(-11px,-5px) scale(.78);opacity:.75;z-index:2}100%{transform:none;opacity:1;z-index:2}}
+@keyframes flrFront2{0%{transform:translate(0,-9px) scale(.55);opacity:.3;z-index:1}50%{transform:translate(-11px,-5px) scale(.78);opacity:.75;z-index:2}100%{transform:none;opacity:1;z-index:2}}
+@keyframes flrBack{0%{transform:none;opacity:1;z-index:2}50%{transform:translate(11px,-5px) scale(.78);opacity:.6;z-index:1}100%{transform:translate(0,-9px) scale(.55);opacity:.3;z-index:1}}
+@keyframes flrBack2{0%{transform:none;opacity:1;z-index:2}50%{transform:translate(11px,-5px) scale(.78);opacity:.6;z-index:1}100%{transform:translate(0,-9px) scale(.55);opacity:.3;z-index:1}}
 
 @media (max-width:420px){.flr-ht h2{font-size:22px}.flr-edit{padding:0 13px 0 11px}}
-@media (prefers-reduced-motion:reduce){.flr-mi,.flr-bars i{transition:none}.flr-walk.step .flr-mi,.flr-mode.flip .in{animation:none}}
+@media (prefers-reduced-motion:reduce){.flr-way *{transition:none!important}.flr-way.on .flr-go .gm,.flr-cols i,.flr-tg .mk.hop,.flr-tg .hc,.flr-go .gmi .eyes,.flr-go .gmi .er{animation:none!important}}
 /* 02/12, la note (N4) : séparation, puis Médi à lunettes + la note repliée sur une ligne */
 .flr-note:empty{display:none!important}
 .flr-nb{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:14px 0 6px;padding:14px 0 0;border:0;border-top:1px solid var(--card3);background:none;color:var(--cream2);text-align:left;font:400 14px/1.45 var(--sans);cursor:pointer}
@@ -21603,22 +21664,16 @@ function mcrMount() {
    https://claude.ai/artifact/BKfadUTusPnzEtuGeADdf9.
    - 2A Lecture (par défaut à l'ouverture d'une fiche) : classe `flr` sur #v-sheet. Le CSS (49) masque l'édition ; on ajoute
      l'en-tête (pochette, titre, « artiste · capo · tempo »), le lecteur de la prise de chaque partie (`.flr-way`) et la note.
-     Médi couché = ▶ ; il se lève et marche sur l'onde ; l'onde se touche pour avancer ou reculer ; le bouton de droite
-     passe de « Lire » (le rythme statique en blocs) à « Écouter » (l'onde). Une partie sans prise : le rythme statique.
+     Lecteur 3B (02/12) : voir plus bas. Une partie sans prise : le rythme statique.
    - 2B Modifier : classe `flr-ed`, la vue actuelle de la fiche bêta, avec « Modifier » en titre et « Terminé » pour revenir.
    Le son : une seule lecture à la fois, la prise passe par `recPlay` (ctx 'flr'), donc `stopPlay()` l'arrête. */
 const FLR = {mode: 'lire', id: null, lire: {}, P: {}, raf: 0};
 const flrOn = () => typeof fsBeta === 'function' && fsBeta();
 const flrFmt = s => { s = Math.max(0, s || 0); return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
 const FLR_IC = {
-  pen: '<path d="M4.5 19.5h3.8L19 8.8 15.2 5 4.5 15.7z"/><path d="M13.4 6.8l3.8 3.8"/>',
-  lire: '<path d="M6 7v10M12 4.5v15M18 7v10"/>',
-  ecouter: '<path d="M3 12h2l2-5 3 10 3-12 3 9 2-2h3"/>'
+  pen: '<path d="M4.5 19.5h3.8L19 8.8 15.2 5 4.5 15.7z"/><path d="M13.4 6.8l3.8 3.8"/>'
 };
 const flrIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${FLR_IC[k]}</svg>`;
-// Médi couché (▶) ou debout ; le triangle disparaît quand il se lève
-const flrMedi = s => `<svg class="flr-mi" width="${s}" height="${Math.round(s * 1.05)}" viewBox="-30 -30 270 270" aria-hidden="true"><g transform="rotate(-14 100 110)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="72" y="64" width="20" height="42" rx="10"/><rect class="e" x="124" y="64" width="20" height="42" rx="10"/></g></svg>`;
-const flrBars = (pk, n) => Array.from({length: n}, (_, k) => `<i style="height:${Math.round(6 + (pk ? pk[k] : .12) * 40)}px"></i>`).join('');
 
 /* ── l'en-tête et la note ── */
 function flrHead(s) {
@@ -21637,21 +21692,31 @@ function flrNoteFit(root) {   // une note qui tient sur une ligne : pas de « Li
 }
 function flrNote(b) { if (b.classList.contains('court')) return; const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); }
 
-/* ── le lecteur d'une partie ── */
+/* ── le lecteur d'une partie : lecteur 3B (choix de Lucas, 02/12, https://claude.ai/artifact/ERfSGjneJMZuwuTUUBwBSU) ──
+   Le son de la prise en colonnes ; une bille-médiator saute de colonne en colonne au tempo, les colonnes s'allument.
+   On glisse n'importe où dans le son (doigt ou souris), la bille suit le doigt ; Médi, à droite, est le ▶ : il danse
+   en lecture, vers l'avant quand on avance, vers l'arrière quand on recule. À gauche, Médi porte une icône en chapeau
+   (le son ou les flèches) ; le toucher le fait tourner et passe aux flèches (le rythme écrit, fixe). */
+const FLR_N = 20;
+const FLR_L = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+const FLR_FR = '<rect x="1.5" y="3.5" width="17" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+const FLR_SON = `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">${FLR_FR}<path d="M5.5 10v.1M8 7.5v5M10.5 6.5v7M13 8v4M15 9.5v1" ${FLR_L}/></svg>`;
+const FLR_FL = `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">${FLR_FR}<path d="M7 6.5v6M5 10.5l2 2 2-2M13 13.5v-6M11 9.5l2-2 2 2" ${FLR_L}/></svg>`;
+const flrMi = (z, c) => `<svg class="flr-mi ${c}" width="${z}" height="${Math.round(z * 1.04)}" viewBox="-20 -10 240 250" aria-hidden="true"><g transform="rotate(-14 100 110)"><path class="b" d="${MEDI_BODY}"/><g class="eyes"><path class="eo" d="M70 92 Q82 74 94 92"/><path class="eo" d="M122 92 Q134 74 146 92"/><rect class="er" x="73" y="66" width="18" height="38" rx="9"/><rect class="er" x="125" y="66" width="18" height="38" rx="9"/></g></g></svg>`;
+const flrCols = pk => Array.from({length: FLR_N}, (_, k) => `<i style="--i:${k};--j:${FLR_N - 1 - k};--h:${pk ? Math.round(6 + pk[k] * 32) : 10}"></i>`).join('');
 function flrWayHTML(p, i) {
   const st = fbStaticHTML(p, i);
   if (!p.rec) return st ? `<div class="flr-way" data-i="${i}"><div class="flr-st">${st}</div></div>` : '';
-  const d = Math.max(0, (p.rec.end || 0) - (p.rec.start || 0)) || p.rec.dur || 0, lire = !!FLR.lire[i];
-  return `<div class="flr-way has${lire ? ' lire' : ''}" data-i="${i}" id="flr-w-${i}">
-    <div class="flr-lab"><b>${esc(typeof fpTakeName === 'function' ? fpTakeName(p, p.rec) : 'Ma prise')}</b><span>${flrFmt(d)}</span></div>
-    <div class="flr-wp">
-      <div class="flr-wave" data-i="${i}">
-        <div class="flr-bars">${flrBars(null, 40)}</div>
-        <button type="button" class="flr-walk" onclick="flrToggle(${i},event)" aria-label="Écouter ma prise">${flrMedi(40)}<i class="tri"></i></button>
+  const d = flrDur(i, p), arw = !!FLR.lire[i], bpm = (cur && cur.bpm) || 90;
+  return `<div class="flr-way has" data-i="${i}" id="flr-w-${i}" data-m="${arw ? 'arw' : 'snd'}" style="--dz:${(120 / bpm).toFixed(3)}s">
+    <button type="button" class="flr-tg" onclick="flrTg(${i})" aria-label="${arw ? 'Écouter ma prise' : 'Voir les flèches'}"><span class="car"><span class="hc c1">${FLR_SON}</span><span class="hc c2">${FLR_FL}</span></span><span class="mk">${flrMi(24, 'mkm')}</span></button>
+    <div class="flr-stage">
+      <div class="flr-snd" data-i="${i}" role="slider" tabindex="0" aria-label="Position dans ma prise" aria-valuemin="0" aria-valuemax="${Math.round(d)}" aria-valuenow="0">
+        <span class="flr-cols">${flrCols(null)}</span><span class="flr-ball"><span></span></span><span class="flr-dust"><b></b><b></b><b></b></span>
         <span class="flr-tm">0:00 / ${flrFmt(d)}</span>
       </div>
+      <button type="button" class="flr-go" onclick="flrToggle(${i},event)" aria-label="Écouter ma prise"><span class="notes"><b>♪</b><b>♫</b></span><span class="gm">${flrMi(34, 'gmi')}</span><span class="bd"><svg class="ip" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5l12 7.5-12 7.5z"/></svg><svg class="iz" width="9" height="9" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg></span></button>
       <div class="flr-st" data-st>${st}</div>
-      <button type="button" class="flr-mode" onclick="flrMode(${i},this)" aria-label="${lire ? 'Écouter ma prise' : 'Voir le rythme écrit'}"><span class="in">${flrIc(lire ? 'ecouter' : 'lire')}<span>${lire ? 'Écouter' : 'Lire'}</span></span></button>
     </div></div>`;
 }
 async function flrFill(s) {   // l'onde réelle de la prise, puis le rythme écrit (retrouvé dans la prise)
@@ -21659,8 +21724,8 @@ async function flrFill(s) {   // l'onde réelle de la prise, puis le rythme écr
     const w = $('flr-w-' + i); if (!w || !p.rec) return;
     const buf = await recBuffer(p.rec.mediaId).catch(() => null);
     if (!buf || !cur || cur.id !== s.id || !w.isConnected) return;
-    const pk = fpPeaks(buf, p.rec.start || 0, Math.min(p.rec.end || buf.duration, buf.duration), 40);
-    const b = w.querySelector('.flr-bars'); if (b) { b.innerHTML = flrBars(pk, 40); flrPaint(i); }
+    const pk = fpPeaks(buf, p.rec.start || 0, Math.min(p.rec.end || buf.duration, buf.duration), FLR_N);
+    const c = w.querySelector('.flr-cols'); if (c) { c.innerHTML = flrCols(pk); flrPaint(i); }
   }));
   try { await fbTkFill(s); } catch (e) {}
   for (const [i, p] of (s.parts || []).entries()) {   // le rythme de la prise peut être calculé par un autre appel (fbAfter) : on l'attend, puis on redessine le rythme écrit
@@ -21669,21 +21734,42 @@ async function flrFill(s) {   // l'onde réelle de la prise, puis le rythme écr
     for (let n = 0; n < 50 && FB_TKRH[k] === null; n++) await new Promise(r => setTimeout(r, 100));
     const st = document.querySelector(`#flr-w-${i} [data-st]`); if (st && cur && cur.id === s.id) st.innerHTML = fbStaticHTML(p, i);
   }
-  document.querySelectorAll('#sv-parts .flr-way.has').forEach(w => {   // pas de rythme écrit à montrer : pas de bouton Lire
+  document.querySelectorAll('#sv-parts .flr-way.has').forEach(w => {   // pas de rythme écrit à montrer : pas de bouton des flèches
     const ok = w.querySelector('.fs-gr, .fs-sc');
     w.classList.toggle('nost', !ok);
-    if (!ok && w.classList.contains('lire')) { w.classList.remove('lire'); FLR.lire[+w.dataset.i] = false; }
+    if (!ok && w.dataset.m === 'arw') { w.dataset.m = 'snd'; FLR.lire[+w.dataset.i] = false; flrPaint(+w.dataset.i); }
   });
 }
-function flrDur(i) { const r = cur && cur.parts[i] && cur.parts[i].rec; return r ? Math.max(.1, (r.end || 0) - (r.start || 0)) || r.dur || 1 : 1; }
+function flrDur(i, p) { const r = (p || (cur && cur.parts[i]) || {}).rec; return r ? Math.max(.1, (r.end || 0) - (r.start || 0)) || r.dur || 1 : 1; }
+function flrGeo(w) {
+  const s = w.querySelector('.flr-snd'), r = s.getBoundingClientRect();
+  return {r, c: [...s.querySelectorAll('.flr-cols i')].map(e => { const q = e.getBoundingClientRect(); return {x: q.left - r.left + q.width / 2, y: q.top - r.top}; })};
+}
 function flrPaint(i) {
-  const w = $('flr-w-' + i), S = FLR.P[i]; if (!w) return;
-  const d = flrDur(i), t = S ? S.t : 0, f = Math.min(1, t / d), on = !!(S && S.on);
-  w.classList.toggle('on', on);
-  const wv = w.querySelector('.flr-wave'); wv.style.setProperty('--f', f);
+  const w = $('flr-w-' + i); if (!w) return;
+  const S = FLR.P[i] || {t: 0}, d = flrDur(i), on = !!(S.on || S.resume), t = Math.max(0, Math.min(d, S.t || 0));
+  w.classList.toggle('on', on); w.classList.toggle('started', t > 0 || on);
   w.querySelector('.flr-tm').textContent = flrFmt(t) + ' / ' + flrFmt(d);
-  const bs = w.querySelectorAll('.flr-bars i'); bs.forEach((e, k) => e.classList.toggle('p', k / bs.length < f));
-  const wk = w.querySelector('.flr-walk'); wk.setAttribute('aria-label', on ? 'Mettre en pause' : 'Écouter ma prise');
+  const sn = w.querySelector('.flr-snd'); sn.setAttribute('aria-valuenow', Math.floor(t));
+  w.querySelector('.flr-go').setAttribute('aria-label', S.on ? 'Mettre en pause' : 'Écouter ma prise');
+  if (w.dataset.m === 'arw') return;
+  const G = flrGeo(w), n = G.c.length; if (!n || !G.r.width) return;
+  const cols = sn.querySelectorAll('.flr-cols i'), p = Math.min(1, t / d) * (n - 1), k = Math.min(n - 1, Math.floor(p)), u = p - k;
+  cols.forEach((c, j) => c.classList.toggle('lit', j <= k && t > 0));
+  const a = G.c[k], b = G.c[Math.min(k + 1, n - 1)], x = a.x + (b.x - a.x) * u;
+  let y = a.y + (b.y - a.y) * u, sx = 1, sy = 1, rot = 0;
+  if (S.on && !S.drag) {   // un saut par temps, comme le métronome
+    const bt = 60 / ((cur && cur.bpm) || 90), nb = Math.floor(t / bt), v = (t % bt) / bt;
+    if (nb !== S.nb) {
+      S.nb = nb; const c = cols[Math.round(p)]; if (c) { c.classList.remove('land'); void c.offsetWidth; c.classList.add('land'); }
+      const ds = sn.querySelector('.flr-dust'); ds.style.transform = `translate(${x - 3}px,${y - 2}px)`; ds.classList.remove('go1'); void ds.offsetWidth; ds.classList.add('go1');
+    }
+    y -= 14 * 4 * v * (1 - v);
+    const q = v < .12 ? 1 - (.12 - v) * 2.2 : v > .9 ? 1 - (v - .9) * 1.2 : 1 + .08 * Math.sin(v * Math.PI);
+    sx = 2 - q; sy = q; rot = (v - .5) * 22;
+  }
+  const ball = sn.querySelector('.flr-ball');
+  ball.style.transform = `translate(${x - 6}px,${y - 12}px)`; ball.firstElementChild.style.transform = `rotate(${rot}deg) scale(${sx},${sy})`;
 }
 async function flrStart(i, t) {
   const p = cur && cur.parts[i]; if (!p || !p.rec) return;
@@ -21696,11 +21782,11 @@ async function flrStart(i, t) {
   if (S.t >= d - .05) S.t = 0;
   const src = ac.createBufferSource(); src.buffer = buf; src.connect(OUT(ac)); src.start(0, a + S.t, d - S.t);
   recPlay = {src, part: i, ctx: 'flr'};
-  S.on = true; S.R = recPlay; S.t0 = ac.currentTime - S.t; S.ac = ac;
+  S.on = true; S.R = recPlay; S.t0 = ac.currentTime - S.t; S.ac = ac; S.nb = -1;
   flrPaint(i); cancelAnimationFrame(FLR.raf); FLR.raf = requestAnimationFrame(flrTick);
 }
-function flrHalt() {   // pause : Médi se recouche là où il est
-  Object.keys(FLR.P).forEach(k => { const S = FLR.P[k]; if (S.on) { S.on = false; S.R = null; flrPaint(+k); } });
+function flrHalt() {   // pause : Médi s'arrête là où il est
+  Object.keys(FLR.P).forEach(k => { const S = FLR.P[k]; if (S.on || S.resume) { S.on = false; S.resume = false; S.R = null; flrPaint(+k); } });
 }
 function flrTick() {
   let any = false;
@@ -21708,9 +21794,11 @@ function flrTick() {
     const S = FLR.P[k]; if (!S.on) return;
     if (recPlay !== S.R) { S.on = false; flrPaint(+k); return; }   // arrêtée par autre chose (stopPlay)
     const d = flrDur(+k); S.t = S.ac.currentTime - S.t0;
-    if (S.t >= d) { S.t = 0; S.on = false; recStopPlay(); flrPaint(+k); return; }
-    const b = Math.floor(S.t / (60 / ((cur && cur.bpm) || 90)));   // Médi fait un petit pas à chaque temps
-    if (b !== S.beat) { S.beat = b; const wk = document.querySelector(`#flr-w-${k} .flr-walk`); if (wk) { wk.classList.remove('step'); void wk.offsetWidth; wk.classList.add('step'); } }
+    if (S.t >= d) {   // fin : les colonnes s'éteignent doucement, la bille revient au début
+      S.t = 0; S.on = false; recStopPlay();
+      const w = $('flr-w-' + k); if (w) { const cs = w.querySelectorAll('.flr-cols i'); cs.forEach(c => c.classList.add('fade')); setTimeout(() => cs.forEach(c => c.classList.remove('fade')), 1200); }
+      flrPaint(+k); return;
+    }
     flrPaint(+k); any = true;
   });
   if (any) FLR.raf = requestAnimationFrame(flrTick);
@@ -21722,26 +21810,43 @@ function flrToggle(i, e) {
   flrStart(i);
 }
 function flrSeek(i, t) { const S = FLR.P[i] = FLR.P[i] || {t: 0}; if (S.on) flrStart(i, t); else { S.t = Math.max(0, Math.min(flrDur(i), t)); flrPaint(i); } }
-function flrMode(i, b) {   // « Lire » ↔ « Écouter » : la prise ou le rythme statique
+function flrTg(i) {   // Médi tourne : le son ↔ les flèches
   const w = $('flr-w-' + i); if (!w) return;
   if (FLR.P[i] && FLR.P[i].on) { recStopPlay(); flrHalt(); }
-  const lire = !w.classList.contains('lire'); FLR.lire[i] = lire;
-  b.classList.remove('flip'); void b.offsetWidth; b.classList.add('flip');
-  setTimeout(() => {
-    w.classList.toggle('lire', lire);
-    b.querySelector('.in').innerHTML = flrIc(lire ? 'ecouter' : 'lire') + `<span>${lire ? 'Écouter' : 'Lire'}</span>`;
-    b.setAttribute('aria-label', lire ? 'Écouter ma prise' : 'Voir le rythme écrit');
-  }, 180);
+  const arw = w.dataset.m !== 'arw'; FLR.lire[i] = arw;
+  w.dataset.m = arw ? 'arw' : 'snd'; w.classList.add('ready');
+  const b = w.querySelector('.flr-tg'), mk = b.querySelector('.mk');
+  b.setAttribute('aria-label', arw ? 'Écouter ma prise' : 'Voir les flèches');
+  mk.classList.remove('hop'); void mk.offsetWidth; mk.classList.add('hop');
+  if (!arw) setTimeout(() => flrPaint(i), 520);
 }
-// toucher ou glisser l'onde : avancer ou reculer (pas sur Médi, qui est le ▶)
+// glisser n'importe où dans le son : la bille suit le doigt ; en lecture, le son reprend au lâcher
 document.addEventListener('pointerdown', e => {
-  const wv = e.target.closest && e.target.closest('.flr-wave'); if (!wv || e.target.closest('.flr-walk')) return;
-  const w = wv.closest('.flr-way'); if (!w || w.classList.contains('lire')) return;
-  const i = +wv.dataset.i, r = wv.getBoundingClientRect(), pad = 24;
-  const at = x => Math.max(0, Math.min(1, (x - r.left - pad) / Math.max(1, r.width - 2 * pad))) * flrDur(i);
-  flrSeek(i, at(e.clientX));
-  const mv = ev => flrSeek(i, at(ev.clientX)), up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); };
-  addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  const sn = e.target.closest && e.target.closest('.flr-snd'); if (!sn) return;
+  const w = sn.closest('.flr-way'); if (!w || w.dataset.m === 'arw') return;
+  e.preventDefault();
+  const i = +sn.dataset.i, S = FLR.P[i] = FLR.P[i] || {t: 0};
+  try { sn.setPointerCapture(e.pointerId); } catch (er) {}
+  if (S.on) { recStopPlay(); S.on = false; S.R = null; S.resume = true; }
+  S.drag = true; w.classList.add('look', 'drag');
+  const at = cx => { const G = flrGeo(w), a = G.c[0].x, b = G.c[G.c.length - 1].x; return Math.max(0, Math.min(1, (cx - G.r.left - a) / Math.max(1, b - a))) * flrDur(i); };
+  const mv = ev => {
+    const prev = S.t || 0; S.t = at(ev.clientX); const dd = S.t - prev;
+    if (Math.abs(dd) > .02) { w.classList.toggle('ffw', dd > 0); w.classList.toggle('rew', dd < 0); clearTimeout(S.dirT); S.dirT = setTimeout(() => w.classList.remove('ffw', 'rew'), 220); }
+    flrPaint(i);
+  };
+  const up = () => {
+    sn.removeEventListener('pointermove', mv); sn.removeEventListener('pointerup', up); sn.removeEventListener('pointercancel', up);
+    S.drag = false; w.classList.remove('look', 'drag', 'ffw', 'rew');
+    if (S.resume) { S.resume = false; flrStart(i, S.t); } else flrPaint(i);
+  };
+  mv(e);
+  sn.addEventListener('pointermove', mv); sn.addEventListener('pointerup', up); sn.addEventListener('pointercancel', up);
+});
+document.addEventListener('keydown', e => {   // au clavier : une seconde en avant ou en arrière
+  const sn = e.target.closest && e.target.closest('.flr-snd'); if (!sn || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+  const i = +sn.dataset.i, S = FLR.P[i] || {t: 0}; e.preventDefault();
+  flrSeek(i, (S.t || 0) + (e.key === 'ArrowRight' ? 1 : -1));
 });
 
 /* ── lecture ↔ modifier ── */

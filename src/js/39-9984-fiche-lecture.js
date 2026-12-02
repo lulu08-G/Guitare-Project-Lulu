@@ -3,22 +3,16 @@
    https://claude.ai/artifact/BKfadUTusPnzEtuGeADdf9.
    - 2A Lecture (par défaut à l'ouverture d'une fiche) : classe `flr` sur #v-sheet. Le CSS (49) masque l'édition ; on ajoute
      l'en-tête (pochette, titre, « artiste · capo · tempo »), le lecteur de la prise de chaque partie (`.flr-way`) et la note.
-     Médi couché = ▶ ; il se lève et marche sur l'onde ; l'onde se touche pour avancer ou reculer ; le bouton de droite
-     passe de « Lire » (le rythme statique en blocs) à « Écouter » (l'onde). Une partie sans prise : le rythme statique.
+     Lecteur 3B (02/12) : voir plus bas. Une partie sans prise : le rythme statique.
    - 2B Modifier : classe `flr-ed`, la vue actuelle de la fiche bêta, avec « Modifier » en titre et « Terminé » pour revenir.
    Le son : une seule lecture à la fois, la prise passe par `recPlay` (ctx 'flr'), donc `stopPlay()` l'arrête. */
 const FLR = {mode: 'lire', id: null, lire: {}, P: {}, raf: 0};
 const flrOn = () => typeof fsBeta === 'function' && fsBeta();
 const flrFmt = s => { s = Math.max(0, s || 0); return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
 const FLR_IC = {
-  pen: '<path d="M4.5 19.5h3.8L19 8.8 15.2 5 4.5 15.7z"/><path d="M13.4 6.8l3.8 3.8"/>',
-  lire: '<path d="M6 7v10M12 4.5v15M18 7v10"/>',
-  ecouter: '<path d="M3 12h2l2-5 3 10 3-12 3 9 2-2h3"/>'
+  pen: '<path d="M4.5 19.5h3.8L19 8.8 15.2 5 4.5 15.7z"/><path d="M13.4 6.8l3.8 3.8"/>'
 };
 const flrIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${FLR_IC[k]}</svg>`;
-// Médi couché (▶) ou debout ; le triangle disparaît quand il se lève
-const flrMedi = s => `<svg class="flr-mi" width="${s}" height="${Math.round(s * 1.05)}" viewBox="-30 -30 270 270" aria-hidden="true"><g transform="rotate(-14 100 110)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="72" y="64" width="20" height="42" rx="10"/><rect class="e" x="124" y="64" width="20" height="42" rx="10"/></g></svg>`;
-const flrBars = (pk, n) => Array.from({length: n}, (_, k) => `<i style="height:${Math.round(6 + (pk ? pk[k] : .12) * 40)}px"></i>`).join('');
 
 /* ── l'en-tête et la note ── */
 function flrHead(s) {
@@ -37,21 +31,31 @@ function flrNoteFit(root) {   // une note qui tient sur une ligne : pas de « Li
 }
 function flrNote(b) { if (b.classList.contains('court')) return; const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); }
 
-/* ── le lecteur d'une partie ── */
+/* ── le lecteur d'une partie : lecteur 3B (choix de Lucas, 02/12, https://claude.ai/artifact/ERfSGjneJMZuwuTUUBwBSU) ──
+   Le son de la prise en colonnes ; une bille-médiator saute de colonne en colonne au tempo, les colonnes s'allument.
+   On glisse n'importe où dans le son (doigt ou souris), la bille suit le doigt ; Médi, à droite, est le ▶ : il danse
+   en lecture, vers l'avant quand on avance, vers l'arrière quand on recule. À gauche, Médi porte une icône en chapeau
+   (le son ou les flèches) ; le toucher le fait tourner et passe aux flèches (le rythme écrit, fixe). */
+const FLR_N = 20;
+const FLR_L = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+const FLR_FR = '<rect x="1.5" y="3.5" width="17" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+const FLR_SON = `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">${FLR_FR}<path d="M5.5 10v.1M8 7.5v5M10.5 6.5v7M13 8v4M15 9.5v1" ${FLR_L}/></svg>`;
+const FLR_FL = `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">${FLR_FR}<path d="M7 6.5v6M5 10.5l2 2 2-2M13 13.5v-6M11 9.5l2-2 2 2" ${FLR_L}/></svg>`;
+const flrMi = (z, c) => `<svg class="flr-mi ${c}" width="${z}" height="${Math.round(z * 1.04)}" viewBox="-20 -10 240 250" aria-hidden="true"><g transform="rotate(-14 100 110)"><path class="b" d="${MEDI_BODY}"/><g class="eyes"><path class="eo" d="M70 92 Q82 74 94 92"/><path class="eo" d="M122 92 Q134 74 146 92"/><rect class="er" x="73" y="66" width="18" height="38" rx="9"/><rect class="er" x="125" y="66" width="18" height="38" rx="9"/></g></g></svg>`;
+const flrCols = pk => Array.from({length: FLR_N}, (_, k) => `<i style="--i:${k};--j:${FLR_N - 1 - k};--h:${pk ? Math.round(6 + pk[k] * 32) : 10}"></i>`).join('');
 function flrWayHTML(p, i) {
   const st = fbStaticHTML(p, i);
   if (!p.rec) return st ? `<div class="flr-way" data-i="${i}"><div class="flr-st">${st}</div></div>` : '';
-  const d = Math.max(0, (p.rec.end || 0) - (p.rec.start || 0)) || p.rec.dur || 0, lire = !!FLR.lire[i];
-  return `<div class="flr-way has${lire ? ' lire' : ''}" data-i="${i}" id="flr-w-${i}">
-    <div class="flr-lab"><b>${esc(typeof fpTakeName === 'function' ? fpTakeName(p, p.rec) : 'Ma prise')}</b><span>${flrFmt(d)}</span></div>
-    <div class="flr-wp">
-      <div class="flr-wave" data-i="${i}">
-        <div class="flr-bars">${flrBars(null, 40)}</div>
-        <button type="button" class="flr-walk" onclick="flrToggle(${i},event)" aria-label="Écouter ma prise">${flrMedi(40)}<i class="tri"></i></button>
+  const d = flrDur(i, p), arw = !!FLR.lire[i], bpm = (cur && cur.bpm) || 90;
+  return `<div class="flr-way has" data-i="${i}" id="flr-w-${i}" data-m="${arw ? 'arw' : 'snd'}" style="--dz:${(120 / bpm).toFixed(3)}s">
+    <button type="button" class="flr-tg" onclick="flrTg(${i})" aria-label="${arw ? 'Écouter ma prise' : 'Voir les flèches'}"><span class="car"><span class="hc c1">${FLR_SON}</span><span class="hc c2">${FLR_FL}</span></span><span class="mk">${flrMi(24, 'mkm')}</span></button>
+    <div class="flr-stage">
+      <div class="flr-snd" data-i="${i}" role="slider" tabindex="0" aria-label="Position dans ma prise" aria-valuemin="0" aria-valuemax="${Math.round(d)}" aria-valuenow="0">
+        <span class="flr-cols">${flrCols(null)}</span><span class="flr-ball"><span></span></span><span class="flr-dust"><b></b><b></b><b></b></span>
         <span class="flr-tm">0:00 / ${flrFmt(d)}</span>
       </div>
+      <button type="button" class="flr-go" onclick="flrToggle(${i},event)" aria-label="Écouter ma prise"><span class="notes"><b>♪</b><b>♫</b></span><span class="gm">${flrMi(34, 'gmi')}</span><span class="bd"><svg class="ip" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5l12 7.5-12 7.5z"/></svg><svg class="iz" width="9" height="9" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg></span></button>
       <div class="flr-st" data-st>${st}</div>
-      <button type="button" class="flr-mode" onclick="flrMode(${i},this)" aria-label="${lire ? 'Écouter ma prise' : 'Voir le rythme écrit'}"><span class="in">${flrIc(lire ? 'ecouter' : 'lire')}<span>${lire ? 'Écouter' : 'Lire'}</span></span></button>
     </div></div>`;
 }
 async function flrFill(s) {   // l'onde réelle de la prise, puis le rythme écrit (retrouvé dans la prise)
@@ -59,8 +63,8 @@ async function flrFill(s) {   // l'onde réelle de la prise, puis le rythme écr
     const w = $('flr-w-' + i); if (!w || !p.rec) return;
     const buf = await recBuffer(p.rec.mediaId).catch(() => null);
     if (!buf || !cur || cur.id !== s.id || !w.isConnected) return;
-    const pk = fpPeaks(buf, p.rec.start || 0, Math.min(p.rec.end || buf.duration, buf.duration), 40);
-    const b = w.querySelector('.flr-bars'); if (b) { b.innerHTML = flrBars(pk, 40); flrPaint(i); }
+    const pk = fpPeaks(buf, p.rec.start || 0, Math.min(p.rec.end || buf.duration, buf.duration), FLR_N);
+    const c = w.querySelector('.flr-cols'); if (c) { c.innerHTML = flrCols(pk); flrPaint(i); }
   }));
   try { await fbTkFill(s); } catch (e) {}
   for (const [i, p] of (s.parts || []).entries()) {   // le rythme de la prise peut être calculé par un autre appel (fbAfter) : on l'attend, puis on redessine le rythme écrit
@@ -69,21 +73,42 @@ async function flrFill(s) {   // l'onde réelle de la prise, puis le rythme écr
     for (let n = 0; n < 50 && FB_TKRH[k] === null; n++) await new Promise(r => setTimeout(r, 100));
     const st = document.querySelector(`#flr-w-${i} [data-st]`); if (st && cur && cur.id === s.id) st.innerHTML = fbStaticHTML(p, i);
   }
-  document.querySelectorAll('#sv-parts .flr-way.has').forEach(w => {   // pas de rythme écrit à montrer : pas de bouton Lire
+  document.querySelectorAll('#sv-parts .flr-way.has').forEach(w => {   // pas de rythme écrit à montrer : pas de bouton des flèches
     const ok = w.querySelector('.fs-gr, .fs-sc');
     w.classList.toggle('nost', !ok);
-    if (!ok && w.classList.contains('lire')) { w.classList.remove('lire'); FLR.lire[+w.dataset.i] = false; }
+    if (!ok && w.dataset.m === 'arw') { w.dataset.m = 'snd'; FLR.lire[+w.dataset.i] = false; flrPaint(+w.dataset.i); }
   });
 }
-function flrDur(i) { const r = cur && cur.parts[i] && cur.parts[i].rec; return r ? Math.max(.1, (r.end || 0) - (r.start || 0)) || r.dur || 1 : 1; }
+function flrDur(i, p) { const r = (p || (cur && cur.parts[i]) || {}).rec; return r ? Math.max(.1, (r.end || 0) - (r.start || 0)) || r.dur || 1 : 1; }
+function flrGeo(w) {
+  const s = w.querySelector('.flr-snd'), r = s.getBoundingClientRect();
+  return {r, c: [...s.querySelectorAll('.flr-cols i')].map(e => { const q = e.getBoundingClientRect(); return {x: q.left - r.left + q.width / 2, y: q.top - r.top}; })};
+}
 function flrPaint(i) {
-  const w = $('flr-w-' + i), S = FLR.P[i]; if (!w) return;
-  const d = flrDur(i), t = S ? S.t : 0, f = Math.min(1, t / d), on = !!(S && S.on);
-  w.classList.toggle('on', on);
-  const wv = w.querySelector('.flr-wave'); wv.style.setProperty('--f', f);
+  const w = $('flr-w-' + i); if (!w) return;
+  const S = FLR.P[i] || {t: 0}, d = flrDur(i), on = !!(S.on || S.resume), t = Math.max(0, Math.min(d, S.t || 0));
+  w.classList.toggle('on', on); w.classList.toggle('started', t > 0 || on);
   w.querySelector('.flr-tm').textContent = flrFmt(t) + ' / ' + flrFmt(d);
-  const bs = w.querySelectorAll('.flr-bars i'); bs.forEach((e, k) => e.classList.toggle('p', k / bs.length < f));
-  const wk = w.querySelector('.flr-walk'); wk.setAttribute('aria-label', on ? 'Mettre en pause' : 'Écouter ma prise');
+  const sn = w.querySelector('.flr-snd'); sn.setAttribute('aria-valuenow', Math.floor(t));
+  w.querySelector('.flr-go').setAttribute('aria-label', S.on ? 'Mettre en pause' : 'Écouter ma prise');
+  if (w.dataset.m === 'arw') return;
+  const G = flrGeo(w), n = G.c.length; if (!n || !G.r.width) return;
+  const cols = sn.querySelectorAll('.flr-cols i'), p = Math.min(1, t / d) * (n - 1), k = Math.min(n - 1, Math.floor(p)), u = p - k;
+  cols.forEach((c, j) => c.classList.toggle('lit', j <= k && t > 0));
+  const a = G.c[k], b = G.c[Math.min(k + 1, n - 1)], x = a.x + (b.x - a.x) * u;
+  let y = a.y + (b.y - a.y) * u, sx = 1, sy = 1, rot = 0;
+  if (S.on && !S.drag) {   // un saut par temps, comme le métronome
+    const bt = 60 / ((cur && cur.bpm) || 90), nb = Math.floor(t / bt), v = (t % bt) / bt;
+    if (nb !== S.nb) {
+      S.nb = nb; const c = cols[Math.round(p)]; if (c) { c.classList.remove('land'); void c.offsetWidth; c.classList.add('land'); }
+      const ds = sn.querySelector('.flr-dust'); ds.style.transform = `translate(${x - 3}px,${y - 2}px)`; ds.classList.remove('go1'); void ds.offsetWidth; ds.classList.add('go1');
+    }
+    y -= 14 * 4 * v * (1 - v);
+    const q = v < .12 ? 1 - (.12 - v) * 2.2 : v > .9 ? 1 - (v - .9) * 1.2 : 1 + .08 * Math.sin(v * Math.PI);
+    sx = 2 - q; sy = q; rot = (v - .5) * 22;
+  }
+  const ball = sn.querySelector('.flr-ball');
+  ball.style.transform = `translate(${x - 6}px,${y - 12}px)`; ball.firstElementChild.style.transform = `rotate(${rot}deg) scale(${sx},${sy})`;
 }
 async function flrStart(i, t) {
   const p = cur && cur.parts[i]; if (!p || !p.rec) return;
@@ -96,11 +121,11 @@ async function flrStart(i, t) {
   if (S.t >= d - .05) S.t = 0;
   const src = ac.createBufferSource(); src.buffer = buf; src.connect(OUT(ac)); src.start(0, a + S.t, d - S.t);
   recPlay = {src, part: i, ctx: 'flr'};
-  S.on = true; S.R = recPlay; S.t0 = ac.currentTime - S.t; S.ac = ac;
+  S.on = true; S.R = recPlay; S.t0 = ac.currentTime - S.t; S.ac = ac; S.nb = -1;
   flrPaint(i); cancelAnimationFrame(FLR.raf); FLR.raf = requestAnimationFrame(flrTick);
 }
-function flrHalt() {   // pause : Médi se recouche là où il est
-  Object.keys(FLR.P).forEach(k => { const S = FLR.P[k]; if (S.on) { S.on = false; S.R = null; flrPaint(+k); } });
+function flrHalt() {   // pause : Médi s'arrête là où il est
+  Object.keys(FLR.P).forEach(k => { const S = FLR.P[k]; if (S.on || S.resume) { S.on = false; S.resume = false; S.R = null; flrPaint(+k); } });
 }
 function flrTick() {
   let any = false;
@@ -108,9 +133,11 @@ function flrTick() {
     const S = FLR.P[k]; if (!S.on) return;
     if (recPlay !== S.R) { S.on = false; flrPaint(+k); return; }   // arrêtée par autre chose (stopPlay)
     const d = flrDur(+k); S.t = S.ac.currentTime - S.t0;
-    if (S.t >= d) { S.t = 0; S.on = false; recStopPlay(); flrPaint(+k); return; }
-    const b = Math.floor(S.t / (60 / ((cur && cur.bpm) || 90)));   // Médi fait un petit pas à chaque temps
-    if (b !== S.beat) { S.beat = b; const wk = document.querySelector(`#flr-w-${k} .flr-walk`); if (wk) { wk.classList.remove('step'); void wk.offsetWidth; wk.classList.add('step'); } }
+    if (S.t >= d) {   // fin : les colonnes s'éteignent doucement, la bille revient au début
+      S.t = 0; S.on = false; recStopPlay();
+      const w = $('flr-w-' + k); if (w) { const cs = w.querySelectorAll('.flr-cols i'); cs.forEach(c => c.classList.add('fade')); setTimeout(() => cs.forEach(c => c.classList.remove('fade')), 1200); }
+      flrPaint(+k); return;
+    }
     flrPaint(+k); any = true;
   });
   if (any) FLR.raf = requestAnimationFrame(flrTick);
@@ -122,26 +149,43 @@ function flrToggle(i, e) {
   flrStart(i);
 }
 function flrSeek(i, t) { const S = FLR.P[i] = FLR.P[i] || {t: 0}; if (S.on) flrStart(i, t); else { S.t = Math.max(0, Math.min(flrDur(i), t)); flrPaint(i); } }
-function flrMode(i, b) {   // « Lire » ↔ « Écouter » : la prise ou le rythme statique
+function flrTg(i) {   // Médi tourne : le son ↔ les flèches
   const w = $('flr-w-' + i); if (!w) return;
   if (FLR.P[i] && FLR.P[i].on) { recStopPlay(); flrHalt(); }
-  const lire = !w.classList.contains('lire'); FLR.lire[i] = lire;
-  b.classList.remove('flip'); void b.offsetWidth; b.classList.add('flip');
-  setTimeout(() => {
-    w.classList.toggle('lire', lire);
-    b.querySelector('.in').innerHTML = flrIc(lire ? 'ecouter' : 'lire') + `<span>${lire ? 'Écouter' : 'Lire'}</span>`;
-    b.setAttribute('aria-label', lire ? 'Écouter ma prise' : 'Voir le rythme écrit');
-  }, 180);
+  const arw = w.dataset.m !== 'arw'; FLR.lire[i] = arw;
+  w.dataset.m = arw ? 'arw' : 'snd'; w.classList.add('ready');
+  const b = w.querySelector('.flr-tg'), mk = b.querySelector('.mk');
+  b.setAttribute('aria-label', arw ? 'Écouter ma prise' : 'Voir les flèches');
+  mk.classList.remove('hop'); void mk.offsetWidth; mk.classList.add('hop');
+  if (!arw) setTimeout(() => flrPaint(i), 520);
 }
-// toucher ou glisser l'onde : avancer ou reculer (pas sur Médi, qui est le ▶)
+// glisser n'importe où dans le son : la bille suit le doigt ; en lecture, le son reprend au lâcher
 document.addEventListener('pointerdown', e => {
-  const wv = e.target.closest && e.target.closest('.flr-wave'); if (!wv || e.target.closest('.flr-walk')) return;
-  const w = wv.closest('.flr-way'); if (!w || w.classList.contains('lire')) return;
-  const i = +wv.dataset.i, r = wv.getBoundingClientRect(), pad = 24;
-  const at = x => Math.max(0, Math.min(1, (x - r.left - pad) / Math.max(1, r.width - 2 * pad))) * flrDur(i);
-  flrSeek(i, at(e.clientX));
-  const mv = ev => flrSeek(i, at(ev.clientX)), up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); };
-  addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  const sn = e.target.closest && e.target.closest('.flr-snd'); if (!sn) return;
+  const w = sn.closest('.flr-way'); if (!w || w.dataset.m === 'arw') return;
+  e.preventDefault();
+  const i = +sn.dataset.i, S = FLR.P[i] = FLR.P[i] || {t: 0};
+  try { sn.setPointerCapture(e.pointerId); } catch (er) {}
+  if (S.on) { recStopPlay(); S.on = false; S.R = null; S.resume = true; }
+  S.drag = true; w.classList.add('look', 'drag');
+  const at = cx => { const G = flrGeo(w), a = G.c[0].x, b = G.c[G.c.length - 1].x; return Math.max(0, Math.min(1, (cx - G.r.left - a) / Math.max(1, b - a))) * flrDur(i); };
+  const mv = ev => {
+    const prev = S.t || 0; S.t = at(ev.clientX); const dd = S.t - prev;
+    if (Math.abs(dd) > .02) { w.classList.toggle('ffw', dd > 0); w.classList.toggle('rew', dd < 0); clearTimeout(S.dirT); S.dirT = setTimeout(() => w.classList.remove('ffw', 'rew'), 220); }
+    flrPaint(i);
+  };
+  const up = () => {
+    sn.removeEventListener('pointermove', mv); sn.removeEventListener('pointerup', up); sn.removeEventListener('pointercancel', up);
+    S.drag = false; w.classList.remove('look', 'drag', 'ffw', 'rew');
+    if (S.resume) { S.resume = false; flrStart(i, S.t); } else flrPaint(i);
+  };
+  mv(e);
+  sn.addEventListener('pointermove', mv); sn.addEventListener('pointerup', up); sn.addEventListener('pointercancel', up);
+});
+document.addEventListener('keydown', e => {   // au clavier : une seconde en avant ou en arrière
+  const sn = e.target.closest && e.target.closest('.flr-snd'); if (!sn || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+  const i = +sn.dataset.i, S = FLR.P[i] || {t: 0}; e.preventDefault();
+  flrSeek(i, (S.t || 0) + (e.key === 'ArrowRight' ? 1 : -1));
 });
 
 /* ── lecture ↔ modifier ── */
