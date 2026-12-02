@@ -95,7 +95,12 @@ function tnTrack(buf, sr, now) {
   // en continu, on ne lisait que ce début trop haut : « pas bon », alors qu'un seul coup disait « juste ».
   // Pendant l'attaque, si la note n'a pas changé d'un demi-ton, on garde la valeur posée (sans rien
   // mémoriser : la toute première lecture mélange encore l'ancien son et le nouveau coup).
-  if (now - tnF.onsetT < 230 && h.length >= 2 && Math.abs(m - tnF.ema) < .5) return shown;
+  // 02/12 (retour de Lucas : « quand je regratte, il ne me dit plus où j'en suis ») : on ne retient la valeur posée
+  // que si la nouvelle lecture est à peine plus haute (0 à 8 cents : c'est le début trop haut du coup). Plus bas, ou
+  // nettement ailleurs, c'est la mécanique qu'on vient de tourner : on repart de cette lecture, sans attendre 0,23 s.
+  const dt = now - tnF.onsetT, dm = m - tnF.ema;
+  if (dt < 230 && h.length >= 2 && dm > -.03 && dm < .08) return shown;
+  if (dt < 450 && h.length >= 2 && Math.abs(dm) >= .08 && tnF.rst !== tnF.onsetT) { tnF.rst = tnF.onsetT; tnF.hist = h = []; }
   h.push(m); if (h.length > 5) h.shift();
   if (h.length < 2) return 'wait';
   const med = tnMed(h);
@@ -220,8 +225,11 @@ function tnHelp(k, si, txt) {
 }
 function tnHelpClose() { tn.helpK = ''; tn.expr = ''; tnSay('Joue une corde, j’écoute.', 'concentree', 'tilt'); }
 function tnHelpOff() { tn.helpOff = true; LS.set('gms_tn_helpoff', true); tnHelpClose(); }
+const TN_FAR = 22;
 function tnPoint(cents) {   // aiguille et Médi penchent ensemble
-  const c = Math.max(-50, Math.min(50, cents)), a = Math.sign(c) * Math.sqrt(Math.abs(c) / 50) * 34;   // 02/12 : sensible près du centre
+  // 02/12 : sensible près du centre ; au-delà de 50 cents l'aiguille continue d'avancer (jusqu'à 3 demi-tons),
+  // pour qu'on la voie revenir en tournant la mécanique d'une corde très désaccordée
+  const n = Math.abs(cents), a = Math.sign(cents) * (n <= 50 ? Math.sqrt(n / 50) * 34 : 34 + (Math.min(n, 300) - 50) / 250 * TN_FAR);
   const d = $('tn-dot'); if (d) d.style.transform = `rotate(${a.toFixed(1)}deg)`;
   const m = $('tn-medi'); if (m) m.style.transform = `rotate(${(a * .45).toFixed(1)}deg)`;
 }
@@ -241,7 +249,7 @@ function renderTunerReading(freq) {
   tn.lastT = now;
   let str;
   if (tn.auto) {
-    while (freq > 370) freq /= 2;
+    while (freq > 385) freq /= 2;   // 02/12 : 370 repliait un Mi aigu trop haut de 2 tons sur le Sol
     // même corde qui sonne encore : une lecture à l'octave près de la précédente est une harmonique
     if (tn.lock >= 0 && tn.lastF) {
       const o = 1200 * Math.log2(freq / tn.lastF);

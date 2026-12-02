@@ -167,3 +167,51 @@ async function dbgOne(n, el) {
 }
 // le retour du téléphone ferme d'abord le panneau
 if (typeof navCloseTop === 'function') { const _nct = navCloseTop; navCloseTop = function () { if ($('dbg-p')) { dbgClose(); return true; } return _nct.apply(this, arguments); }; }
+
+/* ── 02/12 : « ce que l'accordeur entend » (bêta seulement). Les sons de synthèse ne reproduisent pas ce que Lucas
+   vit sur son téléphone (cordes aiguës mal comprises) : ce bouton envoie 8 s du micro de l'accordeur, réduites
+   (~4 kHz, 8 bits, loi µ : ~43 Ko de texte) + ce que l'accordeur affichait, dans une issue « Accordeur : écoute ».
+   Le banc d'essai (hors dépôt) les rejoue. Rien n'est gardé dans l'appli. ── */
+function tnCapBtn() {
+  if (!fsBeta() || $('tn-cap')) return;
+  const h = $('tuner-strings'); if (!h) return;
+  h.insertAdjacentHTML('afterend', '<button type="button" class="btn btn-ghost btn-sm" id="tn-cap" style="margin-top:14px" onclick="tnCap()">Envoyer 8 s d’écoute (test)</button>');
+}
+if (typeof renderTunerStrings === 'function') { const _rts = renderTunerStrings; renderTunerStrings = function () { const r = _rts.apply(this, arguments); try { tnCapBtn(); } catch (e) {} return r; }; }
+let tnCapOn = false;
+async function tnCap() {
+  if (tnCapOn) return;
+  if (!dbgTok()) { dbgKey(); return; }
+  if (!tunerStream) { toast('Le micro n’écoute pas encore.', true); return; }
+  tnCapOn = true;
+  const b = $('tn-cap'), ac = audio(), sr = ac.sampleRate, R = Math.max(1, Math.round(sr / 4000));
+  const src = ac.createMediaStreamSource(tunerStream), sp = ac.createScriptProcessor(4096, 1, 1), mute = ac.createGain();
+  mute.gain.value = 0;
+  const al = 1 - Math.exp(-2 * Math.PI * 1500 / sr), out = [], seen = [];
+  let l1 = 0, l2 = 0, l3 = 0, k = 0;
+  sp.onaudioprocess = e => { const x = e.inputBuffer.getChannelData(0); for (let i = 0; i < x.length; i++) { l1 += al * (x[i] - l1); l2 += al * (l1 - l2); l3 += al * (l2 - l3); if (++k === R) { k = 0; out.push(l3); } } };
+  src.connect(sp); sp.connect(mute); mute.connect(ac.destination);
+  const t0 = performance.now();
+  await new Promise(done => { const iv = setInterval(() => {
+    const t = (performance.now() - t0) / 1000, n = $('tn-note');
+    seen.push(t.toFixed(1) + ' ' + (n ? n.textContent.replace(/\s+/g, ' ').trim() : ''));
+    if (b) b.textContent = 'J’écoute, joue comme d’habitude… ' + Math.max(0, Math.ceil(8 - t));
+    if (t >= 8 || !tunerStream) { clearInterval(iv); done(); }
+  }, 100); });
+  try { src.disconnect(); sp.disconnect(); mute.disconnect(); } catch (e) {}
+  sp.onaudioprocess = null;
+  let pk = 1e-6; for (const v of out) if (Math.abs(v) > pk) pk = Math.abs(v);
+  const g = .95 / pk; let bin = '';
+  for (const v of out) { const y = Math.max(-1, Math.min(1, v * g)); bin += String.fromCharCode(Math.round(127.5 + 127.5 * Math.sign(y) * Math.log(1 + 255 * Math.abs(y)) / Math.log(256))); }
+  const body = ['## Écoute de l’accordeur (automatique)', '',
+    `- ${out.length} échantillons à ${(sr / R).toFixed(1)} Hz (micro ${sr} Hz), gain ${g.toFixed(3)}, loi µ 8 bits`,
+    `- Mode : ${tn.auto ? 'auto' : 'corde choisie n° ' + tn.target}`,
+    `- Appareil : ${navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 140)}`,
+    '', '## Ce que l’accordeur affichait', '', '```', seen.filter((s, i) => !i || s.slice(s.indexOf(' ')) !== seen[i - 1].slice(seen[i - 1].indexOf(' '))).join('\n').slice(0, 6000), '```',
+    '', '## Son', '', '```', btoa(bin), '```'].join('\n');
+  if (b) b.textContent = 'J’envoie…';
+  const ok = await dbgPost({title: 'Accordeur : écoute du ' + new Date().toLocaleString('fr-FR'), body});
+  toast(ok ? 'Écoute envoyée, merci.' : 'L’envoi n’a pas marché (réseau ?). Réessaie.', !ok);
+  if (b) b.textContent = 'Envoyer 8 s d’écoute (test)';
+  tnCapOn = false;
+}
