@@ -25,16 +25,16 @@ function flrHead(s) {
   const h = $('flr-head'); if (!h) return;
   const meta = [s.artist && s.artist !== '—' ? esc(s.artist) : '', s.capo > 0 ? 'capo ' + s.capo : 'sans capo', 'tempo ' + (s.bpm || 90)].filter(Boolean).join(' · ');
   h.innerHTML = `<span class="flr-cv">${typeof faCover === 'function' ? faCover(s, 76, 14) : ''}</span><div class="flr-ht"><h2>${esc(s.title)}</h2><p>${meta}</p></div>`;
-  // 02/12 (retour vocal n° 10, maquette N4) : une fine séparation, puis Médi à lunettes et la note repliée sur une ligne ; toucher = la lire en entier.
-  // Pas de note : rien du tout (ni séparation ni Médi).
+  // 02/12 (retour vocal n° 10, maquette N4) : les notes vont DANS les parties (voir viewSheet plus bas) ; ici, seulement s'il n'y a aucune partie.
   const n = $('flr-note'); if (!n) return;
-  const m = (s.memo || '').trim();
-  n.innerHTML = m ? `<button type="button" class="flr-nb" aria-expanded="false" onclick="flrNote(this)">${flrLun(32)}<span class="flr-nbb"><span class="flr-nbt">${esc(m)}</span><span class="flr-nbl">Lire</span></span></button>` : '';
-  const b = n.querySelector('.flr-nb');
-  if (b) requestAnimationFrame(() => { const t = b.querySelector('.flr-nbt'); if (t && t.scrollWidth <= t.clientWidth + 1 && !/\n/.test(m)) b.classList.add('court'); });
+  n.innerHTML = !(s.parts || []).length && (s.memo || '').trim() ? flrNoteHTML(s.memo) : ''; flrNoteFit(n);
 }
-// Médi à lunettes (pour la note)
+// une note : une fine séparation, puis Médi à lunettes et la note repliée sur une ligne ; toucher = la lire en entier. Pas de note : rien.
 const flrLun = z => `<svg class="flr-lun" width="${z}" height="${Math.round(z * 1.05)}" viewBox="-20 -10 240 250" aria-hidden="true"><g transform="rotate(-14 100 110)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="72" y="64" width="20" height="42" rx="10"/><rect class="e" x="124" y="64" width="20" height="42" rx="10"/><g class="l"><circle cx="82" cy="86" r="25"/><circle cx="134" cy="86" r="25"/><path d="M107 82q1-6 2 0M57 82L28 72M159 82L180 72"/></g></g></svg>`;
+const flrNoteHTML = t => { t = String(t || '').trim(); return t ? `<button type="button" class="flr-nb" aria-expanded="false" onclick="flrNote(this)">${flrLun(32)}<span class="flr-nbb"><span class="flr-nbt">${esc(t)}</span><span class="flr-nbl">Lire</span></span></button>` : ''; };
+function flrNoteFit(root) {   // une note qui tient sur une ligne : pas de « Lire »
+  requestAnimationFrame(() => (root || document).querySelectorAll('.flr-nb:not(.court)').forEach(b => { const t = b.querySelector('.flr-nbt'); if (t && t.scrollWidth <= t.clientWidth + 1 && !/\n/.test(t.textContent)) b.classList.add('court'); }));
+}
 function flrNote(b) { if (b.classList.contains('court')) return; const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); }
 
 /* ── le lecteur d'une partie ── */
@@ -181,6 +181,10 @@ function flrDone() { flrSet('lire'); }
         const b = $('pvb-' + i), body = b && b.querySelector('.pv-body'), old = body && body.querySelector('.flr-way'); if (old) old.remove();
         if (body) body.querySelectorAll(':scope > .fs-stat').forEach(e => e.remove());   // le rythme statique de l'édition : c'est le lecteur qui le montre (fbTkFill vise le premier)
         if (body) { const ch = body.querySelector('.chords-row'), h = flrWayHTML(p, i); if (h) (ch || body).insertAdjacentHTML(ch ? 'afterend' : 'afterbegin', h); }
+             // la note de la partie (et, dans la dernière, la note de la fiche) : en bas de la partie, avec Médi à lunettes
+        if (body) { body.querySelectorAll(':scope > .flr-pn').forEach(e => e.remove());
+          const last = i === cur.parts.length - 1, h = flrNoteHTML(p.note) + (last ? flrNoteHTML(cur.memo) : '');
+          if (h) { body.insertAdjacentHTML('beforeend', `<div class="flr-pn">${h}</div>`); flrNoteFit(body); } }
       });
       flrFill(cur);
     }

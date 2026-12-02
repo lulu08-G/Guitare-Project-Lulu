@@ -150,21 +150,21 @@ function dvvVerHTML(v, o) {
   const au = `<div class="dvv-au">${dvvAv(v.who, 40)}<span class="dvv-aut"><b>${esc(dvvName(v.who))}${v.who === 'medi' ? ' <span class="dvv-off">Officiel</span>' : ''}</b><small>${esc(o.auSub)}</small></span>${o.suivre ? '<button type="button" class="dvv-fol" onclick="this.setAttribute(\'aria-pressed\',this.getAttribute(\'aria-pressed\')!==\'true\');this.textContent=this.getAttribute(\'aria-pressed\')===\'true\'?\'Suivi\':\'Suivre\'" aria-pressed="false">Suivre</button>' : ''}</div>`;
   const pl = v.pr ? `<button type="button" class="dvv-pl" onclick="toast('Prise d’exemple : le mode test ne joue pas de son.')" aria-label="Lire la prise"><span class="dvv-pb"></span><span class="dvv-tr"><i style="width:28%"></i><u style="left:28%"></u></span><span class="dvv-tm">0:31 / 1:52</span></button>` : '';
   const part = `<div class="ds-part dvv-part"><div class="dvv-pn">Les accords${o.rep ? `<span>${esc(o.rep)}</span>` : ''}</div>
-    <div class="ds-dgs${ch.length > 4 ? ' dvv-many' : ''}">${ch.map(n => `<div class="ds-dg"><b>${esc(n)}</b>${chordSVG(newChord(n), {size: .72})}</div>`).join('')}</div>${rh ? `<div class="ds-rh">${rh}</div>` : ''}${pl}</div>`;
-  const note = o.note ? `<div class="dvv-note">${esc(o.note)}</div>` : '';
-  return head + au + part + note;
+    <div class="ds-dgs${ch.length > 4 ? ' dvv-many' : ''}">${ch.map(n => `<div class="ds-dg"><b>${esc(n)}</b>${chordSVG(newChord(n), {size: .72})}</div>`).join('')}</div>${rh ? `<div class="ds-rh">${rh}</div>` : ''}${pl}${o.note && typeof flrNoteHTML === 'function' ? `<div class="flr-pn">${flrNoteHTML(o.note)}</div>` : o.note ? `<div class="dvv-note">${esc(o.note)}</div>` : ''}</div>`;
+  if (typeof flrNoteFit === 'function') setTimeout(() => flrNoteFit($('ds-ver')), 60);
+  return head + au + part;
 }
 function dvvVerMedi(k) {
   const x = CATALOG[k]; if (!x) return;
   const song = {k: moKey(x.t, x.a), t: x.t, a: x.a}, rh = typeof pRhBlocks === 'function' ? pRhBlocks(rhFromPat(x.pat), true) : '';
   const v = {who: 'medi', ti: 'La version de l’appli', ch: dvvDistinct(x.ch), pr: 0};
   const o = dpOpen('ds-ver', dvvVerHTML(v, {x, song, rh, meta: dvvSub(x), auSub: 'Préparée par Médi, à vérifier à l’oreille', note: x.m}) +
-    `<div class="ds-act"><button type="button" class="ds-like" id="ds-like" aria-pressed="false" onclick="dsLike(${k})">${dsIc('heart', 20)}J’aime</button><button type="button" class="ds-add" id="ds-add" onclick="dsAdd(${k})"></button></div>`, 'mp-full ds-ver dvv-ver');
+    `<div class="ds-act dvv-dock"><span class="dvs-md">${mediSVG('contente', {size: 46})}</span><button type="button" aria-label="J’aime" class="ds-like" id="ds-like" aria-pressed="false" onclick="dsLike(${k})">${dsIc('heart', 20)}J’aime</button><button type="button" class="ds-add" id="ds-add" onclick="dsAdd(${k})"></button></div>`, 'mp-full ds-ver dvv-ver');
   dsVerSync(k); return o;
 }
 function dvvVerTest(v) {
   const sk = v.id.split('#')[0], ci = moCat(sk), x = CATALOG[ci], song = x ? {k: sk, t: x.t, a: x.a} : {k: sk, t: sk.split('|')[0], a: ''};
   dpOpen('ds-ver', dvvVerHTML(v, {song, meta: 'exemple', auSub: `${v.nf} fiches · ${dvvFmt(v.lk)} cœurs sur celle-ci`, suivre: 1, note: v.no && `« ${v.no} » · ${dvvName(v.who)}`}) +
-    `<div class="ds-act"><button type="button" class="ds-like" onclick="this.classList.toggle('on')">${dsIc('heart', 20)}J’aime</button><button type="button" class="ds-add" onclick="toast('Version d’exemple (mode test) : rien n’est ajouté à ton carnet.')">${dsIc('carnet', 18)}Dans mon carnet</button></div>`, 'mp-full ds-ver dvv-ver');
+    `<div class="ds-act dvv-dock"><span class="dvs-md">${mediSVG('contente', {size: 46})}</span><button type="button" aria-label="J’aime" class="ds-like" onclick="this.classList.toggle('on')">${dsIc('heart', 20)}J’aime</button><button type="button" class="ds-add" onclick="toast('Version d’exemple (mode test) : rien n’est ajouté à ton carnet.')">${dsIc('carnet', 18)}Dans mon carnet</button></div>`, 'mp-full ds-ver dvv-ver');
 }
 { const _dv = dsVer; dsVer = function (k) { return dvvOn() ? dvvVerMedi(k) : _dv.apply(this, arguments); }; }

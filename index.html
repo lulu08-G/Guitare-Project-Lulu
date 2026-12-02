@@ -5400,7 +5400,7 @@ body.beta #v-sheet.flr .flr-way{display:block}
 body.beta #v-sheet.flr .flr-edit{display:inline-flex}
 body.beta #v-sheet.flr :is(.sv-hero,#sv-tuto,.sv-tabs,.sv-more,.sv-hint,.sv-head .sv-pdf,.sv-head .sv-pen,.sv-head .vol-btn,.sv-head #sv-menu,.fp-memo,.fp-recb,.fp-empty,.ft-find,.ft-x){display:none!important}
 body.beta #v-sheet.flr .pv-hdr>:not(.pv-name):not([class*="mcr-"]){display:none!important}
-body.beta #v-sheet.flr .pv-body>:not(.chords-row):not(.flr-way):not(.pv-extra):not(.pv-lyrd):not([class*="mcr-"]){display:none!important}
+body.beta #v-sheet.flr .pv-body>:not(.chords-row):not(.flr-way):not(.flr-pn):not(.pv-extra):not(.pv-lyrd):not([class*="mcr-"]){display:none!important}
 body.beta #v-sheet.flr .fp-sec:has(.fp-empty),body.beta #v-sheet.flr .fp-tutos:has(.fp-dash){display:none!important}
 .flr-cv{flex:none;display:block;line-height:0}
 .flr-ht{min-width:0;flex:1}
@@ -5606,6 +5606,15 @@ body.beta #v-sheet.flr-ed .flr-etop{display:flex;align-items:center;gap:10px;pad
 .dvs-vt{margin:0;text-align:center;color:var(--cream2);font-size:14px}
 .dvs-in{width:100%;box-sizing:border-box;height:48px;border-radius:14px;border:1.5px solid var(--card3);background:var(--card);color:var(--cream);padding:0 14px;font:400 16px var(--sans)}
 @media(prefers-reduced-motion:reduce){.dvs-md .medi{animation:none}}
+/* 02/12 : la version d'un guitariste (D3) : le même bloc du bas que la page du morceau (Médi + une chose), « J'aime » en rond */
+.dvv-ver .ds-act.dvv-dock{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom,0px));margin:auto -16px 0;background:var(--card);border-radius:22px 22px 0 0;padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px)) 82px;box-shadow:0 -6px 20px rgba(0,0,0,.3);gap:10px;align-items:center}
+.dvv-dock .dvs-md{position:absolute;left:20px;top:-14px}
+.dvv-dock .ds-like{width:48px;height:48px;padding:0;justify-content:center;font-size:0;flex:none;border-radius:24px}
+.dvv-dock .ds-like .ds-i{width:22px;height:22px}
+.dvv-dock .ds-add{height:48px;border-radius:24px}
+/* deux notes de suite dans une partie : une seule séparation */
+.flr-pn .flr-nb+.flr-nb{border-top:0;padding-top:0;margin-top:6px}
+.dvv-part .flr-nb{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -21602,16 +21611,16 @@ function flrHead(s) {
   const h = $('flr-head'); if (!h) return;
   const meta = [s.artist && s.artist !== '—' ? esc(s.artist) : '', s.capo > 0 ? 'capo ' + s.capo : 'sans capo', 'tempo ' + (s.bpm || 90)].filter(Boolean).join(' · ');
   h.innerHTML = `<span class="flr-cv">${typeof faCover === 'function' ? faCover(s, 76, 14) : ''}</span><div class="flr-ht"><h2>${esc(s.title)}</h2><p>${meta}</p></div>`;
-  // 02/12 (retour vocal n° 10, maquette N4) : une fine séparation, puis Médi à lunettes et la note repliée sur une ligne ; toucher = la lire en entier.
-  // Pas de note : rien du tout (ni séparation ni Médi).
+  // 02/12 (retour vocal n° 10, maquette N4) : les notes vont DANS les parties (voir viewSheet plus bas) ; ici, seulement s'il n'y a aucune partie.
   const n = $('flr-note'); if (!n) return;
-  const m = (s.memo || '').trim();
-  n.innerHTML = m ? `<button type="button" class="flr-nb" aria-expanded="false" onclick="flrNote(this)">${flrLun(32)}<span class="flr-nbb"><span class="flr-nbt">${esc(m)}</span><span class="flr-nbl">Lire</span></span></button>` : '';
-  const b = n.querySelector('.flr-nb');
-  if (b) requestAnimationFrame(() => { const t = b.querySelector('.flr-nbt'); if (t && t.scrollWidth <= t.clientWidth + 1 && !/\n/.test(m)) b.classList.add('court'); });
+  n.innerHTML = !(s.parts || []).length && (s.memo || '').trim() ? flrNoteHTML(s.memo) : ''; flrNoteFit(n);
 }
-// Médi à lunettes (pour la note)
+// une note : une fine séparation, puis Médi à lunettes et la note repliée sur une ligne ; toucher = la lire en entier. Pas de note : rien.
 const flrLun = z => `<svg class="flr-lun" width="${z}" height="${Math.round(z * 1.05)}" viewBox="-20 -10 240 250" aria-hidden="true"><g transform="rotate(-14 100 110)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="72" y="64" width="20" height="42" rx="10"/><rect class="e" x="124" y="64" width="20" height="42" rx="10"/><g class="l"><circle cx="82" cy="86" r="25"/><circle cx="134" cy="86" r="25"/><path d="M107 82q1-6 2 0M57 82L28 72M159 82L180 72"/></g></g></svg>`;
+const flrNoteHTML = t => { t = String(t || '').trim(); return t ? `<button type="button" class="flr-nb" aria-expanded="false" onclick="flrNote(this)">${flrLun(32)}<span class="flr-nbb"><span class="flr-nbt">${esc(t)}</span><span class="flr-nbl">Lire</span></span></button>` : ''; };
+function flrNoteFit(root) {   // une note qui tient sur une ligne : pas de « Lire »
+  requestAnimationFrame(() => (root || document).querySelectorAll('.flr-nb:not(.court)').forEach(b => { const t = b.querySelector('.flr-nbt'); if (t && t.scrollWidth <= t.clientWidth + 1 && !/\n/.test(t.textContent)) b.classList.add('court'); }));
+}
 function flrNote(b) { if (b.classList.contains('court')) return; const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); }
 
 /* ── le lecteur d'une partie ── */
@@ -21758,6 +21767,10 @@ function flrDone() { flrSet('lire'); }
         const b = $('pvb-' + i), body = b && b.querySelector('.pv-body'), old = body && body.querySelector('.flr-way'); if (old) old.remove();
         if (body) body.querySelectorAll(':scope > .fs-stat').forEach(e => e.remove());   // le rythme statique de l'édition : c'est le lecteur qui le montre (fbTkFill vise le premier)
         if (body) { const ch = body.querySelector('.chords-row'), h = flrWayHTML(p, i); if (h) (ch || body).insertAdjacentHTML(ch ? 'afterend' : 'afterbegin', h); }
+             // la note de la partie (et, dans la dernière, la note de la fiche) : en bas de la partie, avec Médi à lunettes
+        if (body) { body.querySelectorAll(':scope > .flr-pn').forEach(e => e.remove());
+          const last = i === cur.parts.length - 1, h = flrNoteHTML(p.note) + (last ? flrNoteHTML(cur.memo) : '');
+          if (h) { body.insertAdjacentHTML('beforeend', `<div class="flr-pn">${h}</div>`); flrNoteFit(body); } }
       });
       flrFill(cur);
     }
@@ -21916,22 +21929,22 @@ function dvvVerHTML(v, o) {
   const au = `<div class="dvv-au">${dvvAv(v.who, 40)}<span class="dvv-aut"><b>${esc(dvvName(v.who))}${v.who === 'medi' ? ' <span class="dvv-off">Officiel</span>' : ''}</b><small>${esc(o.auSub)}</small></span>${o.suivre ? '<button type="button" class="dvv-fol" onclick="this.setAttribute(\'aria-pressed\',this.getAttribute(\'aria-pressed\')!==\'true\');this.textContent=this.getAttribute(\'aria-pressed\')===\'true\'?\'Suivi\':\'Suivre\'" aria-pressed="false">Suivre</button>' : ''}</div>`;
   const pl = v.pr ? `<button type="button" class="dvv-pl" onclick="toast('Prise d’exemple : le mode test ne joue pas de son.')" aria-label="Lire la prise"><span class="dvv-pb"></span><span class="dvv-tr"><i style="width:28%"></i><u style="left:28%"></u></span><span class="dvv-tm">0:31 / 1:52</span></button>` : '';
   const part = `<div class="ds-part dvv-part"><div class="dvv-pn">Les accords${o.rep ? `<span>${esc(o.rep)}</span>` : ''}</div>
-    <div class="ds-dgs${ch.length > 4 ? ' dvv-many' : ''}">${ch.map(n => `<div class="ds-dg"><b>${esc(n)}</b>${chordSVG(newChord(n), {size: .72})}</div>`).join('')}</div>${rh ? `<div class="ds-rh">${rh}</div>` : ''}${pl}</div>`;
-  const note = o.note ? `<div class="dvv-note">${esc(o.note)}</div>` : '';
-  return head + au + part + note;
+    <div class="ds-dgs${ch.length > 4 ? ' dvv-many' : ''}">${ch.map(n => `<div class="ds-dg"><b>${esc(n)}</b>${chordSVG(newChord(n), {size: .72})}</div>`).join('')}</div>${rh ? `<div class="ds-rh">${rh}</div>` : ''}${pl}${o.note && typeof flrNoteHTML === 'function' ? `<div class="flr-pn">${flrNoteHTML(o.note)}</div>` : o.note ? `<div class="dvv-note">${esc(o.note)}</div>` : ''}</div>`;
+  if (typeof flrNoteFit === 'function') setTimeout(() => flrNoteFit($('ds-ver')), 60);
+  return head + au + part;
 }
 function dvvVerMedi(k) {
   const x = CATALOG[k]; if (!x) return;
   const song = {k: moKey(x.t, x.a), t: x.t, a: x.a}, rh = typeof pRhBlocks === 'function' ? pRhBlocks(rhFromPat(x.pat), true) : '';
   const v = {who: 'medi', ti: 'La version de l’appli', ch: dvvDistinct(x.ch), pr: 0};
   const o = dpOpen('ds-ver', dvvVerHTML(v, {x, song, rh, meta: dvvSub(x), auSub: 'Préparée par Médi, à vérifier à l’oreille', note: x.m}) +
-    `<div class="ds-act"><button type="button" class="ds-like" id="ds-like" aria-pressed="false" onclick="dsLike(${k})">${dsIc('heart', 20)}J’aime</button><button type="button" class="ds-add" id="ds-add" onclick="dsAdd(${k})"></button></div>`, 'mp-full ds-ver dvv-ver');
+    `<div class="ds-act dvv-dock"><span class="dvs-md">${mediSVG('contente', {size: 46})}</span><button type="button" aria-label="J’aime" class="ds-like" id="ds-like" aria-pressed="false" onclick="dsLike(${k})">${dsIc('heart', 20)}J’aime</button><button type="button" class="ds-add" id="ds-add" onclick="dsAdd(${k})"></button></div>`, 'mp-full ds-ver dvv-ver');
   dsVerSync(k); return o;
 }
 function dvvVerTest(v) {
   const sk = v.id.split('#')[0], ci = moCat(sk), x = CATALOG[ci], song = x ? {k: sk, t: x.t, a: x.a} : {k: sk, t: sk.split('|')[0], a: ''};
   dpOpen('ds-ver', dvvVerHTML(v, {song, meta: 'exemple', auSub: `${v.nf} fiches · ${dvvFmt(v.lk)} cœurs sur celle-ci`, suivre: 1, note: v.no && `« ${v.no} » · ${dvvName(v.who)}`}) +
-    `<div class="ds-act"><button type="button" class="ds-like" onclick="this.classList.toggle('on')">${dsIc('heart', 20)}J’aime</button><button type="button" class="ds-add" onclick="toast('Version d’exemple (mode test) : rien n’est ajouté à ton carnet.')">${dsIc('carnet', 18)}Dans mon carnet</button></div>`, 'mp-full ds-ver dvv-ver');
+    `<div class="ds-act dvv-dock"><span class="dvs-md">${mediSVG('contente', {size: 46})}</span><button type="button" aria-label="J’aime" class="ds-like" onclick="this.classList.toggle('on')">${dsIc('heart', 20)}J’aime</button><button type="button" class="ds-add" onclick="toast('Version d’exemple (mode test) : rien n’est ajouté à ton carnet.')">${dsIc('carnet', 18)}Dans mon carnet</button></div>`, 'mp-full ds-ver dvv-ver');
 }
 { const _dv = dsVer; dsVer = function (k) { return dvvOn() ? dvvVerMedi(k) : _dv.apply(this, arguments); }; }
 /* ═══════ La fête d'un défi réussi, refaite (bêta, 02/12, retour vocal n° 3) ═══════

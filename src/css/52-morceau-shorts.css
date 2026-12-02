@@ -25,3 +25,12 @@
 .dvs-vt{margin:0;text-align:center;color:var(--cream2);font-size:14px}
 .dvs-in{width:100%;box-sizing:border-box;height:48px;border-radius:14px;border:1.5px solid var(--card3);background:var(--card);color:var(--cream);padding:0 14px;font:400 16px var(--sans)}
 @media(prefers-reduced-motion:reduce){.dvs-md .medi{animation:none}}
+/* 02/12 : la version d'un guitariste (D3) : le même bloc du bas que la page du morceau (Médi + une chose), « J'aime » en rond */
+.dvv-ver .ds-act.dvv-dock{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom,0px));margin:auto -16px 0;background:var(--card);border-radius:22px 22px 0 0;padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px)) 82px;box-shadow:0 -6px 20px rgba(0,0,0,.3);gap:10px;align-items:center}
+.dvv-dock .dvs-md{position:absolute;left:20px;top:-14px}
+.dvv-dock .ds-like{width:48px;height:48px;padding:0;justify-content:center;font-size:0;flex:none;border-radius:24px}
+.dvv-dock .ds-like .ds-i{width:22px;height:22px}
+.dvv-dock .ds-add{height:48px;border-radius:24px}
+/* deux notes de suite dans une partie : une seule séparation */
+.flr-pn .flr-nb+.flr-nb{border-top:0;padding-top:0;margin-top:6px}
+.dvv-part .flr-nb{margin-bottom:0}

@@ -8,7 +8,7 @@ body.beta #v-sheet.flr .flr-way{display:block}
 body.beta #v-sheet.flr .flr-edit{display:inline-flex}
 body.beta #v-sheet.flr :is(.sv-hero,#sv-tuto,.sv-tabs,.sv-more,.sv-hint,.sv-head .sv-pdf,.sv-head .sv-pen,.sv-head .vol-btn,.sv-head #sv-menu,.fp-memo,.fp-recb,.fp-empty,.ft-find,.ft-x){display:none!important}
 body.beta #v-sheet.flr .pv-hdr>:not(.pv-name):not([class*="mcr-"]){display:none!important}
-body.beta #v-sheet.flr .pv-body>:not(.chords-row):not(.flr-way):not(.pv-extra):not(.pv-lyrd):not([class*="mcr-"]){display:none!important}
+body.beta #v-sheet.flr .pv-body>:not(.chords-row):not(.flr-way):not(.flr-pn):not(.pv-extra):not(.pv-lyrd):not([class*="mcr-"]){display:none!important}
 body.beta #v-sheet.flr .fp-sec:has(.fp-empty),body.beta #v-sheet.flr .fp-tutos:has(.fp-dash){display:none!important}
 .flr-cv{flex:none;display:block;line-height:0}
 .flr-ht{min-width:0;flex:1}
