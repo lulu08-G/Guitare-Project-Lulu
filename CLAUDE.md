@@ -37,7 +37,7 @@ Lucas (français, peu de quota) : **réponses courtes en français**, pas de maq
 - Commits en anglais. Livrer : commit, `git fetch origin main && git merge --no-edit origin/main`, `node build.mjs --check`, puis pousser sur **`main`** et **`claude/relaxed-hawking-5olqsb`** (+ la branche de la session). Jamais de force-push ni de réécriture d'historique sur `main` (revenir en arrière = `git revert`). Sauvegarde d'avant la refonte : branche `sauvegarde/avant-refonte-2026-11-18`.
 
 ## L'équipe (sous-agents `.claude/agents/`)
-`dev`, `design-ergo`, `musicien` actifs ; `testeur`, `marketing`, `motion` en réserve (sur demande de Lucas). Briefs courts, rapports courts. Skill `refonte-page` : méthode pour refaire un écran complet (brouillon).
+`dev`, `design-ergo`, `musicien` actifs ; `testeur`, `marketing`, `motion` en réserve (sur demande de Lucas). Briefs courts, rapports courts. Skill `refonte-page` : méthode pour refaire un écran complet (brouillon). Skill `element-medi` (02/12) : faire un élément dans la DA de Médi du premier coup (Médi fait le travail, ce que Lucas refuse, exemple validé du lecteur 3B).
 
 ## État actuel (30/11/2026) — détails dans `docs/HISTORIQUE.md`
 - **Navigation (bêta)** : Découvrir (planète) · Fiches (F4) · pilule Créer · S'entraîner (métronome) · **Profil** (remplace Moi ; réglages derrière la roue).

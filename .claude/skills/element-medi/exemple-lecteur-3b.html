@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lecteur 3B · icônes du son</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap"><style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0a0d;color:#f6f1ea;font-family:Inter,sans-serif;-webkit-tap-highlight-color:transparent}
+.d{font-family:"Bricolage Grotesque",Inter,sans-serif}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;padding:0;background:none}
+header{max-width:390px;margin:0 auto;padding:22px 16px 4px}header h1{margin:0;font-size:22px}header p{color:#a19ca8;font-size:14px;line-height:1.5;margin:6px 0 0}
+section{max-width:390px;margin:24px auto 0;padding:0 16px}
+section h2{margin:0 4px 2px;font-size:17px;color:#ff8a2a}
+section p{margin:0 4px 10px;color:#a19ca8;font-size:13px;line-height:1.45}
+.card{background:#1d1b21;border-radius:22px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.card small{color:#a19ca8;font-size:13px;font-weight:600}
+.chs{display:flex;justify-content:space-around;font:800 20px "Bricolage Grotesque"}
+.big .way{--hh:96px}
+.way{--hh:64px;display:flex;gap:8px;align-items:center}
+
+
+.stage{position:relative;flex:1;min-width:0;height:var(--hh)}
+/* ---------- sound ---------- */
+.snd{position:absolute;left:0;top:0;bottom:0;right:54px;border-radius:16px;background:#28252c;cursor:grab;touch-action:none;outline:none;
+  transition:transform .45s cubic-bezier(.3,1.3,.5,1) .15s,opacity .3s .15s,box-shadow .2s}
+.snd:focus-visible{box-shadow:0 0 0 2px #ff8a2a}
+.snd.drag{cursor:grabbing}
+.cols{position:absolute;left:10px;right:10px;bottom:9px;top:22px;display:flex;align-items:flex-end;gap:3px;pointer-events:none}
+.cols i{flex:1;height:calc(var(--h) / 38 * 100%);border-radius:4px;background:#4a4650;transform-origin:50% 100%;
+  transition:transform .4s cubic-bezier(.3,1.6,.5,1) calc(var(--j) * 14ms + 160ms),background .25s}
+.on .cols i:not(.lit){animation:alive .42s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -97ms)}
+@keyframes alive{from{transform:scaleY(.86)}to{transform:scaleY(1.04)}}
+.cols i.lit{background:#ff8a2a}
+.cols i.land{animation:land .32s cubic-bezier(.3,1.6,.5,1)}
+@keyframes land{0%{transform:scaleY(.7)}60%{transform:scaleY(1.12)}100%{transform:none}}
+.cols i.fade{transition:background .6s calc(var(--j) * 25ms)}
+.tm{position:absolute;right:10px;top:5px;font-size:11px;color:#a19ca8;pointer-events:none;opacity:0;transition:opacity .3s}.started .tm{opacity:1}
+
+/* the ball that hops */
+.ball{position:absolute;left:0;top:0;opacity:0;pointer-events:none;will-change:transform;transition:opacity .2s}
+.ball>span{display:block;width:12px;height:12px;border-radius:6px;background:#ff8a2a;box-shadow:0 0 0 3px #28252c;transform-origin:50% 100%}
+.started .ball{opacity:1}
+
+.dust{position:absolute;left:0;top:0;pointer-events:none}
+.dust b{position:absolute;width:6px;height:2px;border-radius:1px;background:#f6f1ea;opacity:0}
+.dust.go1 b{animation:dust .38s ease-out}
+.dust b:nth-child(1){--dx:-10px;--dy:-3px;--r:-20deg}.dust b:nth-child(2){--dx:10px;--dy:-3px;--r:20deg}.dust b:nth-child(3){--dx:0;--dy:-9px;--r:90deg;width:4px}
+@keyframes dust{0%{opacity:.9;transform:translate(0,0) rotate(var(--r))}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+
+/* ---------- Médi, the Écouter button ---------- */
+.go{position:absolute;right:0;top:50%;margin-top:-28px;width:50px;height:56px;display:flex;align-items:center;justify-content:center;transition:transform .45s cubic-bezier(.3,1.6,.5,1) .2s,opacity .3s .2s}
+.gm{display:block;transform-origin:50% 100%;margin:-6px 6px 0 0}
+.go:active .gm{transform:scale(1.06,.9)}
+.bd{position:absolute;right:2px;bottom:4px;width:22px;height:22px;border-radius:11px;background:#ff8a2a;box-shadow:0 0 0 3px #1d1b21;display:flex;align-items:center;justify-content:center;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.go:active .bd{transform:scale(.88)}
+.iz{display:none}.on .iz{display:block}.on .ip{display:none}
+.mi .eo{fill:none;stroke:#121014;stroke-width:11;stroke-linecap:round;display:none}
+.mi .er{fill:#121014;transition:transform .25s}
+.gmi .eyes{animation:blink 5s infinite;transform-origin:110px 86px;transform-box:view-box}
+@keyframes blink{0%,46%,50%,100%{transform:none}48%{transform:scaleY(.1)}}
+.gmi .er{animation:glance 9s ease-in-out infinite}
+@keyframes glance{0%,60%,82%,100%{transform:none}64%,78%{transform:translateX(-14px)}}
+.look .gmi .er{animation:none;transform:translateX(-16px)}
+.on .gmi .er{display:none}.on .gmi .eo{display:inline}
+.on .gm{animation:dance .69s ease-in-out infinite}
+@keyframes dance{0%,100%{transform:rotate(-8deg)}25%{transform:translateY(-6px) rotate(0) scale(.96,1.04)}50%{transform:rotate(8deg)}75%{transform:translateY(-6px) rotate(0) scale(.96,1.04)}}
+.notes{position:absolute;left:2px;top:0;pointer-events:none}
+.notes b{position:absolute;color:#ff8a2a;font-size:12px;opacity:0}
+.on .notes b{animation:note 1.4s ease-out infinite}.on .notes b+b{animation-delay:.7s;left:-6px}
+@keyframes note{0%{opacity:0;transform:translate(0,10px)}30%{opacity:1}100%{opacity:0;transform:translate(-8px,-8px)}}
+
+/* ---------- arrows: full width, alive on their own ---------- */
+.arw{position:absolute;inset:0;border:1.5px solid #3a363f;border-radius:14px;padding:14px 8px 8px;pointer-events:none;
+  clip-path:inset(0 100% 0 0 round 14px);transition:clip-path .45s cubic-bezier(.6,0,.3,1) .05s}
+.arw .cl{position:absolute;left:12px;top:-9px;padding:0 6px;background:#1d1b21;font-size:12px;font-weight:700;opacity:0;transition:opacity .3s}
+.arw .ab{position:relative;display:flex;gap:3px;height:100%;background:#3a2a1c;border-radius:10px;padding:3px}
+.cell{flex:1;display:flex;align-items:center;justify-content:center;border-radius:8px;color:#f6f1ea;transform:scale(0);
+  transition:transform .45s cubic-bezier(.3,1.7,.5,1) calc(var(--j) * 25ms),background .15s,color .15s}
+.cell .rest{width:5px;height:5px;border-radius:3px;background:#f6f1ea;opacity:.35}
+
+.way[data-m=arw] .snd{transform:scaleY(.08);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.6,0,.4,1) .12s,opacity .2s .2s}
+.way[data-m=arw] .cols i{transform:scaleY(0);transition:transform .22s ease-in calc(var(--i) * 10ms)}
+.way[data-m=arw] .go{transform:translate(10px,-6px) scale(.2) rotate(30deg);opacity:0;pointer-events:none;transition:transform .3s ease-in,opacity .25s}
+.way[data-m=arw] .arw{clip-path:inset(-20px -2px -2px -2px round 14px);transition:clip-path .5s cubic-bezier(.6,0,.3,1) .28s}
+.way[data-m=arw] .arw .cl{opacity:1;transition:opacity .3s .7s}
+.way[data-m=arw] .cell{transform:none;transition:transform .5s cubic-bezier(.3,1.7,.5,1) calc(var(--i) * 45ms + 420ms),background .15s,color .15s}
+.way[data-m=arw] @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.tg{position:relative;flex:none;width:44px;height:var(--hh);display:block}
+.tg:active{transform:scale(.95)}
+.tg .ic{position:absolute;left:0;right:0;display:flex;justify-content:center;color:#6f6a76;transition:color .3s,transform .4s cubic-bezier(.3,1.7,.5,1)}
+/* A · Médi glisse */
+.tA{border-radius:22px;background:#28252c;box-shadow:inset 0 2px 5px #0009,inset 0 0 0 1px #34303a}
+.tA .son{top:10px}.tA .fl{bottom:10px}
+.way[data-m=snd] .tA .son,.way[data-m=arw] .tA .fl{opacity:0}
+.tA .mk{position:absolute;left:9px;top:5px;transition:top .5s cubic-bezier(.3,1.5,.5,1)}
+.way[data-m=arw] .tA .mk{top:calc(100% - 32px)}
+.tA .mkm{display:block;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.way[data-m=arw] .tA .mkm{transform:rotate(360deg)}
+.tA .mkm .er{transition:transform .3s .2s}
+.way[data-m=snd] .tA .mkm .er{transform:translateY(16px)}
+.way[data-m=arw] .tA .mkm .er{transform:translateY(-14px)}
+/* B · la pièce qui se retourne */
+.tB{perspective:220px}
+.tB .coin{position:absolute;left:0;top:50%;width:44px;height:44px;margin-top:-22px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.way[data-m=arw] .tB .coin{transform:rotateY(180deg)}
+.tB .fa,.tB .fb{position:absolute;inset:0;border-radius:22px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tB .fa{background:#28252c;color:#f6f1ea;box-shadow:inset 0 0 0 2px #3a363f,0 3px 0 #0c0b0e}
+.tB .fb{background:#ff8a2a;color:#121014;transform:rotateY(180deg);box-shadow:0 3px 0 #a3530f}
+.tB::after{content:"";position:absolute;left:50%;bottom:calc(50% - 32px);width:6px;height:6px;margin-left:-3px;border-radius:3px;background:#ff8a2a;opacity:0;transition:opacity .3s}
+.way[data-m=arw] .tB::after{opacity:1}
+/* C · le levier (sélecteur de micros) */
+.tC{border-radius:14px;background:#28252c;box-shadow:inset 0 0 0 1px #34303a}
+.tC .son{top:6px}.tC .fl{bottom:6px}
+.way[data-m=snd] .tC .son,.way[data-m=arw] .tC .fl{color:#ff8a2a}
+.tC .slot{position:absolute;left:50%;top:50%;width:6px;height:16px;margin:-8px 0 0 -3px;border-radius:3px;background:#0c0b0e}
+.tC .lev{position:absolute;left:50%;top:50%;width:0;height:0;transition:transform .4s cubic-bezier(.3,1.7,.5,1)}
+.way[data-m=snd] .tC .lev{transform:rotate(-24deg)}.way[data-m=arw] .tC .lev{transform:rotate(204deg)}
+.tC .stem{position:absolute;left:-1.5px;bottom:0;width:3px;height:13px;border-radius:2px;background:#a19ca8}
+.tC .tip{position:absolute;left:-4px;bottom:11px;width:8px;height:8px;border-radius:4px;background:#ff8a2a;box-shadow:0 1px 2px #0008}
+/* D · deux médiators */
+.tD .pk1,.tD .pk2{position:absolute;left:7px;display:flex;align-items:center;justify-content:center;transition:transform .45s cubic-bezier(.3,1.7,.5,1),filter .3s}
+.tD .pk1{top:0}.tD .pk2{bottom:-2px}
+.tD .pi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#121014;padding-bottom:4px}
+.tD .pi svg{transform:scale(.8)}
+.way[data-m=snd] .tD .pk2,.way[data-m=arw] .tD .pk1{transform:scale(.72) rotate(-12deg);filter:grayscale(1) brightness(.45)}
+.way[data-m=snd] .tD .pk1,.way[data-m=arw] .tD .pk2{transform:scale(1.04)}
+/* E · le potard d'ampli */
+.tE .dial{position:absolute;left:7px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:15px;background:#28252c;box-shadow:0 3px 6px #000a,inset 0 0 0 3px #1d1b21,inset 0 0 0 4px #3a363f;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.tE .mark{position:absolute;left:13px;top:4px;width:4px;height:9px;border-radius:2px;background:#ff8a2a}
+.way[data-m=snd] .tE .dial{transform:rotate(0)}.way[data-m=arw] .tE .dial{transform:rotate(180deg)}
+.tE .son{top:0}
+.tE .fl{bottom:0}
+.way[data-m=snd] .tE .son,.way[data-m=arw] .tE .fl{color:#ff8a2a}
+
+
+/* Médi turns: one hat on his head, the other behind */
+.tR .mk{left:10px;top:auto;bottom:6px;transition:none}
+.tR .mk.hop{animation:turn .55s cubic-bezier(.3,1.3,.5,1)}
+@keyframes turn{0%{transform:none}50%{transform:rotateY(180deg) translateY(-3px)}100%{transform:rotateY(360deg)}}
+.tR .mkm .er{transform:translateY(-10px)!important}
+.tR .car{position:absolute;left:0;right:0;top:4px;height:30px}
+.tR .hc{position:absolute;left:12px;top:11px;display:flex;color:#f6f1ea}
+.tR .hc svg{display:block;width:20px;height:20px}
+.tR .front{z-index:2;transform:none;opacity:1}
+.tR .back{z-index:1;transform:translate(0,-9px) scale(.55);opacity:.3}
+.way[data-m=snd] .tR .c1,.way[data-m=arw] .tR .c2{z-index:2;transform:none;opacity:1;animation:hat .7s ease-in-out .8s infinite alternate}
+.way[data-m=snd] .tR .c2,.way[data-m=arw] .tR .c1{z-index:1;transform:translate(0,-9px) scale(.55);opacity:.3}
+.ready.way[data-m=snd] .tR .c1,.ready.way[data-m=arw] .tR .c2{animation:tofront .55s cubic-bezier(.4,0,.3,1),hat .7s ease-in-out .9s infinite alternate}
+.ready.way[data-m=snd] .tR .c2{animation:toback .55s cubic-bezier(.4,0,.3,1)}
+.ready.way[data-m=arw] .tR .c1{animation:toback2 .55s cubic-bezier(.4,0,.3,1)}
+.ready.way[data-m=arw] .tR .c2{animation:tofront2 .55s cubic-bezier(.4,0,.3,1),hat .7s ease-in-out .9s infinite alternate}
+@keyframes tofront{0%{transform:translate(0,-9px) scale(.55);opacity:.3;z-index:1}50%{transform:translate(-11px,-5px) scale(.78);opacity:.75;z-index:2}100%{transform:none;opacity:1;z-index:2}}
+@keyframes tofront2{0%{transform:translate(0,-9px) scale(.55);opacity:.3;z-index:1}50%{transform:translate(-11px,-5px) scale(.78);opacity:.75;z-index:2}100%{transform:none;opacity:1;z-index:2}}
+@keyframes toback{0%{transform:none;opacity:1;z-index:2}50%{transform:translate(11px,-5px) scale(.78);opacity:.6;z-index:1}100%{transform:translate(0,-9px) scale(.55);opacity:.3;z-index:1}}
+@keyframes toback2{0%{transform:none;opacity:1;z-index:2}50%{transform:translate(11px,-5px) scale(.78);opacity:.6;z-index:1}100%{transform:translate(0,-9px) scale(.55);opacity:.3;z-index:1}}
+
+/* Médi takes the chosen icon */
+.tA .hold{position:absolute;display:flex;color:#121014;opacity:0;transform:scale(.3);transition:opacity .2s,transform .4s cubic-bezier(.3,1.8,.5,1)}
+.tA .hold svg{display:block}
+.way[data-m=snd] .tA .h1,.way[data-m=arw] .tA .h2{opacity:1;transform:none;transition:opacity .2s .3s,transform .45s cubic-bezier(.3,1.8,.5,1) .3s}
+.tA .mkm{transition:none!important;transform:none!important}
+.tA .mk{transition:top .45s cubic-bezier(.3,1.4,.5,1)}
+.tA .mk.hop{animation:mkhop .45s ease-out}
+@keyframes mkhop{0%,100%{transform:none}40%{transform:translateY(-3px) scale(.92,1.08)}}
+/* the chosen slot empties, the other one stays visible */
+.way[data-m=snd] .tA .son,.way[data-m=arw] .tA .fl{opacity:0}
+/* 1 · on his belly */
+.v1 .mk{left:7px;top:2px}
+.way[data-m=arw] .v1 .mk{top:calc(100% - 33px)}
+.v1 .hold{left:9px;top:12px}.v1 .hold svg{width:12px;height:12px}
+.v1 .mkm .eyes{transform:translateY(-30px) scale(.75);transform-origin:110px 80px;transform-box:view-box}
+.v1 .mkm .er{transform:none!important}
+/* 2 · on his head */
+.v2 .mk{left:11px;top:19px}
+.way[data-m=arw] .v2 .mk{top:calc(100% - 23px)}
+.v2 .hold{left:2px;top:-15px;color:#f6f1ea}.v2 .hold svg{width:18px;height:18px}
+.way[data-m=snd] .v2 .h1,.way[data-m=arw] .v2 .h2{animation:hat .7s ease-in-out .8s infinite alternate}
+@keyframes hat{from{transform:rotate(-6deg)}to{transform:rotate(6deg) translateY(-1px)}}
+.v2 .mkm .er{transform:translateY(-10px)!important}
+.way[data-m=snd] .v2 .son,.way[data-m=arw] .v2 .fl{opacity:0}
+.way[data-m=snd] .v2 .fl{bottom:3px}.way[data-m=arw] .v2 .son{top:4px}
+
+.tA .ic{transition:opacity .25s .15s,color .3s}
+.way[data-m=snd] .tA .son,.way[data-m=arw] .tA .fl{opacity:0;transition:opacity .1s}
+.way.ffw .gm{animation:ffw .26s ease-in-out infinite alternate!important}
+.way.rew .gm{animation:rew .26s ease-in-out infinite alternate!important}
+@keyframes ffw{from{transform:translateX(-1px) rotate(4deg)}to{transform:translate(4px,-6px) rotate(18deg) scale(.96,1.04)}}
+@keyframes rew{from{transform:translateX(1px) rotate(-4deg)}to{transform:translate(-4px,-6px) rotate(-18deg) scale(.96,1.04)}}
+.ffw .gmi .er,.rew .gmi .er{display:none}.ffw .gmi .eo,.rew .gmi .eo{display:inline}
+.ffw .gmi .eyes{animation:none;transform:translateX(10px)}.rew .gmi .eyes{animation:none;transform:translateX(-12px)}
+.duo{display:flex;gap:10px;margin:0 4px 10px}
+.duo span{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 8px;border-radius:12px;background:#1d1b21;color:#f6f1ea;font-size:12px;font-weight:600}
+.duo svg{width:24px;height:24px}
+</style></head><body><header><h1 class="d">Lecteur 3B · Médi fait tourner son chapeau</h1><p>Icônes A (le son) et mini grille (les flèches). Touche le bouton de gauche : Médi tourne, l’autre icône passe sur sa tête. Le lecteur ne change pas.</p></header><section><h2 class="d">Variante 2 · Médi fait tourner son chapeau</h2><p>Une seule icône à la fois, sur sa tête. L’autre attend derrière, petite et pâle. Touche : Médi tourne sur lui-même et les deux icônes échangent leur place.</p><div class="card"><small>Couplet</small><div class="chs"><span>Em</span><span>G</span><span>D</span><span>A7</span></div><div class="way" data-m="snd">
+<button type="button" class="tg tA tR" onclick="tg(this)" aria-label="Voir les flèches"><span class="car"><span class="hc c1"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3.5" width="17" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 10v.1M8 7.5v5M10.5 6.5v7M13 8v4M15 9.5v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hc c2"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3.5" width="17" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 6.5v6M5 10.5l2 2 2-2M13 13.5v-6M11 9.5l2-2 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="mk"><svg class="mi mkm" width="24" height="25.0" viewBox="-20 -10 240 250" aria-hidden="true" style="overflow:visible"><g transform="rotate(-14 100 110)"><path d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z" fill="#ff8a2a"/><g class="eyes"><path class="eo" d="M70 92 Q82 74 94 92"/><path class="eo" d="M122 92 Q134 74 146 92"/><rect class="er" x="73" y="66" width="18" height="38" rx="9"/><rect class="er" x="125" y="66" width="18" height="38" rx="9"/></g></g></svg></span></button>
+<div class="stage">
+ <div class="snd" role="slider" tabindex="0" aria-label="Position dans ma prise" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+  <span class="cols"><i style="--i:0;--j:19;--h:14"></i><i style="--i:1;--j:18;--h:22"></i><i style="--i:2;--j:17;--h:30"></i><i style="--i:3;--j:16;--h:18"></i><i style="--i:4;--j:15;--h:26"></i><i style="--i:5;--j:14;--h:34"></i><i style="--i:6;--j:13;--h:20"></i><i style="--i:7;--j:12;--h:28"></i><i style="--i:8;--j:11;--h:36"></i><i style="--i:9;--j:10;--h:24"></i><i style="--i:10;--j:9;--h:16"></i><i style="--i:11;--j:8;--h:30"></i><i style="--i:12;--j:7;--h:38"></i><i style="--i:13;--j:6;--h:22"></i><i style="--i:14;--j:5;--h:18"></i><i style="--i:15;--j:4;--h:32"></i><i style="--i:16;--j:3;--h:26"></i><i style="--i:17;--j:2;--h:20"></i><i style="--i:18;--j:1;--h:34"></i><i style="--i:19;--j:0;--h:24"></i></span>
+  <span class="ball"><span></span></span><span class="dust"><b></b><b></b><b></b></span>
+  <span class="tm d">0:00 / 0:10</span>
+ </div>
+ <button type="button" class="go" onclick="pp(this)" aria-label="Lire ma prise">
+  <span class="notes"><b>♪</b><b>♫</b></span><span class="gm"><svg class="mi gmi" width="34" height="35.4" viewBox="-20 -10 240 250" aria-hidden="true" style="overflow:visible"><g transform="rotate(-14 100 110)"><path d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z" fill="#ff8a2a"/><g class="eyes"><path class="eo" d="M70 92 Q82 74 94 92"/><path class="eo" d="M122 92 Q134 74 146 92"/><rect class="er" x="73" y="66" width="18" height="38" rx="9"/><rect class="er" x="125" y="66" width="18" height="38" rx="9"/></g></g></svg></span><span class="bd"><svg class="ip" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5l12 7.5-12 7.5z" fill="#121014" stroke="#121014" stroke-width="2" stroke-linejoin="round"/></svg><svg class="iz" width="9" height="9" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="#121014"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="#121014"/></svg></span>
+ </button>
+ <div class="arw" aria-hidden="true"><span class="cl">Em · G · D · A7</span><span class="ab"><span class="cell d" style="--i:0;--j:7"><svg class="ar" width="14" height="24" viewBox="0 0 14 24" aria-hidden="true"><path d="M7 2.5V20M2 15l5 5.5 5-5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cell r" style="--i:1;--j:6"><span class="rest"></span></span><span class="cell d" style="--i:2;--j:5"><svg class="ar" width="14" height="24" viewBox="0 0 14 24" aria-hidden="true"><path d="M7 2.5V20M2 15l5 5.5 5-5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cell u" style="--i:3;--j:4"><svg class="ar" width="14" height="24" viewBox="0 0 14 24" style="transform:rotate(180deg)" aria-hidden="true"><path d="M7 2.5V20M2 15l5 5.5 5-5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cell r" style="--i:4;--j:3"><span class="rest"></span></span><span class="cell u" style="--i:5;--j:2"><svg class="ar" width="14" height="24" viewBox="0 0 14 24" style="transform:rotate(180deg)" aria-hidden="true"><path d="M7 2.5V20M2 15l5 5.5 5-5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cell d" style="--i:6;--j:1"><svg class="ar" width="14" height="24" viewBox="0 0 14 24" aria-hidden="true"><path d="M7 2.5V20M2 15l5 5.5 5-5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cell u" style="--i:7;--j:0"><svg class="ar" width="14" height="24" viewBox="0 0 14 24" style="transform:rotate(180deg)" aria-hidden="true"><path d="M7 2.5V20M2 15l5 5.5 5-5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div>
+</div></div></div></section><div style="height:48px"></div><script>
+const DUR=10000;
+function setup(w){
+  if(w.ok)return;w.ok=1;
+  w.snd=w.querySelector('.snd');w.cols=[...w.querySelectorAll('.cols i')];w.ball=w.querySelector('.ball');w.dust=w.querySelector('.dust');
+  w.tm=w.querySelector('.tm');w.go=w.querySelector('.go');
+  w.t=0;w.run=false;w.li=-1;
+  // slide anywhere in the sound (finger or mouse)
+  w.snd.addEventListener('pointerdown',e=>{e.preventDefault();w.snd.setPointerCapture(e.pointerId);w.dragging=true;w.snd.classList.add('drag');w.classList.add('look','started');seekX(w,e.clientX);});
+  w.snd.addEventListener('pointermove',e=>{if(w.dragging)seekX(w,e.clientX)});
+  const up=()=>{if(!w.dragging)return;w.dragging=false;w.snd.classList.remove('drag');w.classList.remove('look','ffw','rew');w.li=Math.floor(w.t/DUR*(w.cols.length-1));draw(w);};
+  w.snd.addEventListener('pointerup',up);w.snd.addEventListener('pointercancel',up);
+  w.snd.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){w.t=Math.max(0,Math.min(DUR-1,w.t+(e.key==='ArrowRight'?1000:-1000)));w.classList.add('started');w.li=-1;draw(w);e.preventDefault()}});
+  draw(w);
+}
+function geo(w){
+  const st=w.snd.getBoundingClientRect();
+  return {st,c:w.cols.map(e=>{const r=e.getBoundingClientRect();return {x:r.left-st.left+r.width/2,y:r.top-st.top}})};
+}
+function seekX(w,cx){
+  const prev=w.t;const G=geo(w),x=cx-G.st.left,a=G.c[0].x,b=G.c[G.c.length-1].x;
+  w.t=Math.max(0,Math.min(1,(x-a)/(b-a)))*(DUR-1);draw(w,G);
+  const d=w.t-prev;if(Math.abs(d)>20){w.classList.toggle('ffw',d>0);w.classList.toggle('rew',d<0);clearTimeout(w.dirT);w.dirT=setTimeout(()=>w.classList.remove('ffw','rew'),220);}
+}
+function fmt(ms){const s=Math.floor(ms/1000);return '0:'+String(s).padStart(2,'0')}
+function place(w,x,y,sx,sy,rot){w.ball.style.transform=`translate(${x-6}px,${y-12}px)`;w.ball.firstElementChild.style.transform=`rotate(${rot}deg) scale(${sx},${sy})`;}
+function draw(w,G){
+  G=G||geo(w);const n=w.cols.length,p=w.t/DUR*(n-1),i=Math.min(n-1,Math.floor(p)),u=p-i;
+  w.cols.forEach((c,k)=>c.classList.toggle('lit',k<=i&&w.t>0));
+  const a=G.c[i],b=G.c[Math.min(i+1,n-1)],x=a.x+(b.x-a.x)*u;
+  if(w.run&&!w.dragging){
+    if(i!==w.li){w.li=i;const c=w.cols[i];c.classList.remove('land');void c.offsetWidth;c.classList.add('land');
+      w.dust.style.transform=`translate(${a.x-3}px,${a.y-2}px)`;w.dust.classList.remove('go1');void w.dust.offsetWidth;w.dust.classList.add('go1');}
+    const y=a.y+(b.y-a.y)*u-14*4*u*(1-u);const sq=u<.12?1-(.12-u)*2.2:(u>.9?1-(u-.9)*1.2:1+.08*Math.sin(u*Math.PI));
+    place(w,x,y,2-sq,sq,(u-.5)*22);
+  } else {const y=a.y+(b.y-a.y)*u;place(w,x,y,1,1,0);}
+  
+  w.tm.textContent=fmt(w.t)+' / 0:10';
+  
+  w.snd.setAttribute('aria-valuenow',Math.floor(w.t/1000));
+}
+function frame(w,now){
+  if(!w.run)return;const dt=now-(w.last||now);w.last=now;
+  if(!w.dragging)w.t+=dt;
+  if(w.t>=DUR){stop(w,true);return}
+  draw(w);requestAnimationFrame(t=>frame(w,t));
+}
+function stop(w,end){
+  w.run=false;w.classList.remove('on');w.go.setAttribute('aria-label','Lire ma prise');
+  if(end){w.t=0;w.li=-1;w.classList.remove('started');w.cols.forEach(c=>{c.classList.add('fade');c.classList.remove('lit')});
+    setTimeout(()=>w.cols.forEach(c=>c.classList.remove('fade')),1200);draw(w);}
+}
+function pp(b){
+  const w=b.closest('.way');setup(w);
+  if(w.run){stop(w,false);return}
+  w.classList.add('on','started');w.run=true;w.li=-1;w.go.setAttribute('aria-label','Pause');
+  requestAnimationFrame(t=>{w.last=t;frame(w,t)});
+}
+function tg(b){
+  const w=b.closest('.way');setup(w);
+  if(w.run)stop(w,false);const m=w.dataset.m==='arw'?'snd':'arw';w.dataset.m=m;
+  b.setAttribute('aria-label',m==='arw'?'Écouter ma prise':'Voir les flèches');const mk=b.querySelector('.mk');mk.classList.remove('hop');void mk.offsetWidth;mk.classList.add('hop');b.closest('.way').classList.add('ready');
+}
+document.querySelectorAll('.way').forEach(setup);
+</script></body></html>
