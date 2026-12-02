@@ -105,6 +105,7 @@ function tnTrack(buf, sr, now) {
   // que si la nouvelle lecture est à peine plus haute (0 à 8 cents : c'est le début trop haut du coup). Plus bas, ou
   // nettement ailleurs, c'est la mécanique qu'on vient de tourner : on repart de cette lecture, sans attendre 0,23 s.
   const dt = now - tnF.onsetT, dm = m - tnF.ema;
+  if (dt < 150 && h.length >= 2 && Math.abs(dm) < 1.5) return shown;   // 02/12 soir : les 0,15 s après le coup ne valent rien (son réel) : on garde la valeur posée
   if (dt < 230 && h.length >= 2 && dm > -.03 && dm < .08) return shown;
   if (dt < 450 && h.length >= 2 && Math.abs(dm) >= .08 && tnF.rst !== tnF.onsetT) { tnF.rst = tnF.onsetT; tnF.hist = h = []; }
   h.push(m); if (h.length > 5) h.shift();
@@ -147,19 +148,13 @@ function yinPitch(buf, sr) {
   // corde grave jouée doucement : sans son grave il ne reste presque rien. On relit alors le signal complet.
   if (q0 > .12) { const g = yinRun(x.length > 2048 ? x.subarray(x.length - 2048) : x, rate); if (g && tnQ < q0 - .04) { f0 = g; q0 = tnQ; } }
   if (!f0) return null;
-  // 2e passage : combien exactement ? Signal complet (les cordes graves, < 150 Hz, sur toute la fenêtre de ~170 ms :
-  // trop peu de périodes sinon), aigus adoucis juste au-dessus de la fondamentale (les partiels d'une vraie corde
-  // sont un peu trop hauts et tiraient la lecture de ~8 cents), et recherche autour de f0 seulement.
-  if (f0 > 150 && x.length > 2048) x = x.subarray(x.length - 2048);
-  if (!tnLp || tnLp.length < x.length) tnLp = new Float32Array(x.length);
-  const a = 1 - Math.exp(-2 * Math.PI * f0 * 1.25 / rate);
-  let y1 = 0, y2 = 0;
-  for (let i = 0; i < x.length; i++) { y1 += a * (x[i] - y1); y2 += a * (y1 - y2); tnLp[i] = y2; }
-  const f = yinRun(tnLp.subarray(Math.min(x.length >> 2, Math.ceil(6 / a)), x.length), rate, f0);   // on saute la mise en route du filtre
+  // 02/12 soir : plus de 2e passage sur le signal complet. Sur le La, le « boum » de la caisse (~103 Hz, tout près
+  // des 110 Hz de la corde) faisait plonger la mesure de 50 cents à chaque coup de médiator, puis elle remontait :
+  // en regrattant, l'aiguille partait dans tous les sens. La mesure sans grave est bien plus stable (sur le son
+  // réel, écart médian entre deux lectures du La : 8,7 → 1,6 cent).
   tnQ = q0;
-  return f || f0;
+  return f0;
 }
-let tnLp = null;
 function yinRun(x, rate, near) {
   const W = x.length >> 1, tMin = Math.floor(rate / 1100), tMax = Math.min(W - 1, Math.ceil(rate / 70));
   if (tMax <= tMin) return null;
