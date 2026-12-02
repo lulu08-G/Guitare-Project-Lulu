@@ -223,7 +223,8 @@ function entDcHTML() {
   const lab = $('v-labo'); if (!lab) return;
   const v = document.createElement('div'); v.className = 'view'; v.id = 'v-ent';
   v.innerHTML = '<div class="wrap-narrow lab ent" id="ent-body"></div>'; lab.parentNode.insertBefore(v, lab);
-  SPACE_OF.ent = 'train'; VIEW_TITLE.ent = 'S’entraîner'; if (!NAV_KEEP.includes('ent')) NAV_KEEP.push('ent');
+  SPACE_OF.ent = 'train'; SPACE_OF.labo = 'train'; VIEW_TITLE.ent = 'S’entraîner';   // 02/12 : le Labo s'ouvre depuis S'entraîner, c'est cet onglet qui s'allume (plus Profil)
+  if (!NAV_KEEP.includes('ent')) NAV_KEEP.push('ent');
   if (ENT.bpm) rp.bpm = ENT.bpm;
   goTrain = function () { if (curView === 'ent') { entGo('home'); return; } go('ent'); };
   const _go = go; go = function (w) { const r = _go.apply(this, arguments); if (w === 'ent' && curView === 'ent') { rp.band = false; rp.view = 'home'; rp.g = null; ENT.view = 'home'; ENT.sheet = null; ENT.anim = true; entRender(); } return r; };

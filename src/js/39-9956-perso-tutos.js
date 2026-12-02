@@ -39,6 +39,7 @@ const FT_MIC = `<svg class="ft-ico ft-mic" viewBox="0 0 210 210" aria-hidden="tr
 /* ── dans la fiche ── */
 function ftList() {
   const h = $('fp-tlist'), s = cur; if (!h || !s) return;
+  if (!YT_TRIED.has(s.id) && (s.links || []).some(l => ytNoName(l) && ytId(l.url))) { YT_TRIED.add(s.id); ytFixLinks(s, () => { DB.put('sheets', s); if (cur === s) ftList(); }); }
   const links = s.links || [], sh = document.querySelector('#fp-tutos .fp-sh');
   // la pilule « Chercher » seulement s'il y a déjà des tutos ; sinon la carte en pointillés reste (inchangée)
   if (sh) { const pl = sh.querySelector('.ft-find'); if (links.length && !pl) sh.insertAdjacentHTML('beforeend', `<button type="button" class="ft-find" onclick="ftOpen()">${FT_LOUPE}Chercher</button>`); else if (!links.length && pl) pl.remove(); }
@@ -124,6 +125,25 @@ function ftResHTML() {
   return r.list.map((v, j) => ftRow(v, `ftPick(${j})`)).join('') + note;
 }
 function ftKey() { const v = ($('ft-key').value || '').trim(); if (!v) return; LS.set('gms_ytkey', v); FT.res = {}; ftSearch(); }
+/* 02/12 (testeurs) : un lien collé s'appelait « Vidéo YouTube · YouTube ». On demande le vrai titre et la chaîne à YouTube
+   (oEmbed, sans clé), puis à noembed.com en secours ; sans réseau, on garde l'ancien nom. */
+const YT_META = {}, YT_TRIED = new Set();
+async function ytMeta(id) {
+  if (YT_META[id]) return YT_META[id];
+  const u = encodeURIComponent('https://www.youtube.com/watch?v=' + id);
+  for (const url of ['https://www.youtube.com/oembed?format=json&url=' + u, 'https://noembed.com/embed?url=' + u]) {
+    try { const r = await fetch(url); if (!r.ok) continue; const j = await r.json(); if (j && j.title) return YT_META[id] = {t: String(j.title).slice(0, 120), by: String(j.author_name || 'YouTube').slice(0, 60)}; } catch (e) {}
+  }
+  return null;
+}
+const ytNoName = l => !!l && (l.title === 'Vidéo YouTube' || l.t === 'Vidéo YouTube');
+// les tutos déjà enregistrés sous « Vidéo YouTube » : on retrouve leur titre à l'ouverture de la fiche
+async function ytFixLinks(s, after) {
+  let n = 0;
+  for (const l of (s && s.links) || []) { const id = ytNoName(l) && ytId(l.url); if (!id) continue; const m = await ytMeta(id); if (m) { l.title = m.t; l.by = m.by; n++; } }
+  if (n && after) after();
+  return n;
+}
 // un lien YouTube collé : on le lit tout de suite dans la bulle
 function ftLink() {
   const u = ($('ft-lnk').value || '').trim(), id = ytId(u);
@@ -131,6 +151,7 @@ function ftLink() {
   const sh = /shorts\//.test(u);
   FT.vid = {id, k: sh ? 'sh' : 'yt', yt: id, v: sh, c: 0, t: 'Vidéo YouTube', by: 'YouTube', url: sh ? 'https://www.youtube.com/shorts/' + id : 'https://www.youtube.com/watch?v=' + id};
   FT.from = null; ftDraw();
+  const v = FT.vid; ytMeta(id).then(m => { if (m && FT.vid === v) { v.t = m.t; v.by = m.by; ftDraw(); } });
 }
 function ftPick(j) { const v = FT.list && FT.list[j]; if (!v) return; FT.vid = v; FT.from = null; FT.play = false; ftDraw(); }
 function ftBack() { if (FT.from === 'fiche') { ftClose(); return; } FT.vid = null; FT.play = false; ftDraw(); }

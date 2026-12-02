@@ -4384,6 +4384,7 @@ body.ft-on{overflow:hidden}
 #toast.mt.err .tb{background:#4a1f18;color:#ffd5cb}
 #toast.mt svg.medi{flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
 #toast.mt .tu{border:0;background:none;color:var(--gold);font:800 14px var(--sans);padding:0;cursor:pointer;pointer-events:auto;flex:none}
+#toast.mt:not(.show) .tu{pointer-events:none}   /* 02/12 : une bulle partie restait touchable (son « Annuler » invisible retirait la fiche du carnet) */
 /* les lignes de tuto toutes pareilles (29/11) : même vignette 16/9, qu'il s'agisse d'un YouTube, d'un Short, d'un TikTok ou d'un lien */
 .ft-it .ft-th.v,.ft-it .ft-th.w{width:128px;aspect-ratio:16/9}
 .ft-it .ft-th.w .fp-ic{width:24px;height:24px}
@@ -12109,14 +12110,16 @@ function setHomeFilter(k) { homeFilter = k; renderHome(); }
 function renderGreeting() {
   $('greet-count').textContent = `${sheets.length} fiche${sheets.length>1?'s':''}`;
 }
+// 02/12 (testeurs) : « elysees », « des que », « je l'aime » doivent trouver : on compare sans accents, sans majuscules, apostrophes et tirets unifiés
+const hmN = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/[-–—]/g, ' ').replace(/\s+/g, ' ').trim();
 function renderHome() {
   renderGreeting();
   if (fsBeta() && (homeFilter === 'know' || homeFilter === 'learn')) homeFilter = 'all';
-  const q = ($('q').value || '').toLowerCase().trim();
+  const q = hmN($('q').value);
   const recentIds = new Set(sheets.slice().sort((a,b) => (b.updatedAt||0) - (a.updatedAt||0)).slice(0, 8).map(s => s.id));
   document.querySelectorAll('#home-filters .filt').forEach(b => b.classList.toggle('on', b.dataset.f === homeFilter));
   const list = sheets
-    .filter(s => !q || s.title.toLowerCase().includes(q) || (s.artist||'').toLowerCase().includes(q))
+    .filter(s => !q || hmN(s.title).includes(q) || hmN(s.artist).includes(q))
     .filter(s => homeFilter === 'all' ? true : homeFilter === 'fav' ? !!s.favorite : homeFilter.startsWith('g:') ? (s.groups || []).includes(homeFilter.slice(2)) : homeFilter === 'know' ? sheetKnow(s) : homeFilter === 'learn' ? !sheetKnow(s) : recentIds.has(s.id))
     .sort((a,b) => (b.updatedAt||0) - (a.updatedAt||0));
   { const k = selIds.size;
@@ -14638,7 +14641,11 @@ function onbRender() {
     <button type="button" class="onb-next" onclick="${last ? 'onbEnd()' : 'onbI++;onbRender()'}">${last ? 'C’est parti' : 'Suivant'}</button></div>
   </div>`;
 }
-function onbEnd() { LS.set('gms_onboarded', true); const el = $('onb'); if (el) el.remove(); }
+function onbEnd() {
+  LS.set('gms_onboarded', true); const el = $('onb'); if (el) el.remove();
+  // 02/12 (testeurs) : avec le lien de test, l'appli s'ouvrait sur le Labo derrière l'accueil ; un nouvel utilisateur arrive sur ses fiches
+  if (typeof fsBeta === 'function' && fsBeta() && typeof go === 'function' && curView === 'labo') go('home');
+}
 /* ═══════ ANIMATIONS CLÉS DE LA REFONTE (planche « Ce qui bouge », validée le 18/11/2026) ═══════
    Lancement : Médi tombe, s'écrase, rebondit, le nom apparaît (une fois par ouverture).
    Fiche enregistrée : la fiche file se ranger dans l'onglet Fiches, qui rebondit avec un +1.
@@ -17946,6 +17953,7 @@ const FT_MIC = `<svg class="ft-ico ft-mic" viewBox="0 0 210 210" aria-hidden="tr
 /* ── dans la fiche ── */
 function ftList() {
   const h = $('fp-tlist'), s = cur; if (!h || !s) return;
+  if (!YT_TRIED.has(s.id) && (s.links || []).some(l => ytNoName(l) && ytId(l.url))) { YT_TRIED.add(s.id); ytFixLinks(s, () => { DB.put('sheets', s); if (cur === s) ftList(); }); }
   const links = s.links || [], sh = document.querySelector('#fp-tutos .fp-sh');
   // la pilule « Chercher » seulement s'il y a déjà des tutos ; sinon la carte en pointillés reste (inchangée)
   if (sh) { const pl = sh.querySelector('.ft-find'); if (links.length && !pl) sh.insertAdjacentHTML('beforeend', `<button type="button" class="ft-find" onclick="ftOpen()">${FT_LOUPE}Chercher</button>`); else if (!links.length && pl) pl.remove(); }
@@ -18031,6 +18039,25 @@ function ftResHTML() {
   return r.list.map((v, j) => ftRow(v, `ftPick(${j})`)).join('') + note;
 }
 function ftKey() { const v = ($('ft-key').value || '').trim(); if (!v) return; LS.set('gms_ytkey', v); FT.res = {}; ftSearch(); }
+/* 02/12 (testeurs) : un lien collé s'appelait « Vidéo YouTube · YouTube ». On demande le vrai titre et la chaîne à YouTube
+   (oEmbed, sans clé), puis à noembed.com en secours ; sans réseau, on garde l'ancien nom. */
+const YT_META = {}, YT_TRIED = new Set();
+async function ytMeta(id) {
+  if (YT_META[id]) return YT_META[id];
+  const u = encodeURIComponent('https://www.youtube.com/watch?v=' + id);
+  for (const url of ['https://www.youtube.com/oembed?format=json&url=' + u, 'https://noembed.com/embed?url=' + u]) {
+    try { const r = await fetch(url); if (!r.ok) continue; const j = await r.json(); if (j && j.title) return YT_META[id] = {t: String(j.title).slice(0, 120), by: String(j.author_name || 'YouTube').slice(0, 60)}; } catch (e) {}
+  }
+  return null;
+}
+const ytNoName = l => !!l && (l.title === 'Vidéo YouTube' || l.t === 'Vidéo YouTube');
+// les tutos déjà enregistrés sous « Vidéo YouTube » : on retrouve leur titre à l'ouverture de la fiche
+async function ytFixLinks(s, after) {
+  let n = 0;
+  for (const l of (s && s.links) || []) { const id = ytNoName(l) && ytId(l.url); if (!id) continue; const m = await ytMeta(id); if (m) { l.title = m.t; l.by = m.by; n++; } }
+  if (n && after) after();
+  return n;
+}
 // un lien YouTube collé : on le lit tout de suite dans la bulle
 function ftLink() {
   const u = ($('ft-lnk').value || '').trim(), id = ytId(u);
@@ -18038,6 +18065,7 @@ function ftLink() {
   const sh = /shorts\//.test(u);
   FT.vid = {id, k: sh ? 'sh' : 'yt', yt: id, v: sh, c: 0, t: 'Vidéo YouTube', by: 'YouTube', url: sh ? 'https://www.youtube.com/shorts/' + id : 'https://www.youtube.com/watch?v=' + id};
   FT.from = null; ftDraw();
+  const v = FT.vid; ytMeta(id).then(m => { if (m && FT.vid === v) { v.t = m.t; v.by = m.by; ftDraw(); } });
 }
 function ftPick(j) { const v = FT.list && FT.list[j]; if (!v) return; FT.vid = v; FT.from = null; FT.play = false; ftDraw(); }
 function ftBack() { if (FT.from === 'fiche') { ftClose(); return; } FT.vid = null; FT.play = false; ftDraw(); }
@@ -18321,7 +18349,12 @@ function crLink() {
   if (!id) { toast('Ce n’est pas un lien YouTube', true); return; }
   const sh = /shorts\//.test(u);
   CR.pre.pick = {id, k: sh ? 'sh' : 'yt', yt: id, v: sh, c: 0, t: 'Vidéo YouTube', by: 'YouTube', url: sh ? 'https://www.youtube.com/shorts/' + id : 'https://www.youtube.com/watch?v=' + id};
-  crPreDone(CR.pre.pick);
+  const x = CR.pre.pick; crPreDone(x);
+  ytMeta(id).then(m => {   // 02/12 : le vrai titre du tuto dès qu'on l'a
+    if (!m) return; x.t = m.t; x.by = m.by;
+    const l = draft && (draft.links || []).find(l => l.crTuto && l.url === x.url); if (l) { l.title = m.t; l.by = m.by; }
+    try { crTutoRender(); crTutRender(); } catch (e) {}
+  });
 }
 function crPick(j) { const x = CR.list && CR.list[j]; if (!x || !CR.pre) return; CR.pre.pick = CR.pre.pick && CR.pre.pick.id === x.id ? null : x; crPreRender(); }
 // on ouvre l'éditeur : le titre est déjà écrit, la vidéo choisie en haut
@@ -20440,7 +20473,8 @@ function entDcHTML() {
   const lab = $('v-labo'); if (!lab) return;
   const v = document.createElement('div'); v.className = 'view'; v.id = 'v-ent';
   v.innerHTML = '<div class="wrap-narrow lab ent" id="ent-body"></div>'; lab.parentNode.insertBefore(v, lab);
-  SPACE_OF.ent = 'train'; VIEW_TITLE.ent = 'S’entraîner'; if (!NAV_KEEP.includes('ent')) NAV_KEEP.push('ent');
+  SPACE_OF.ent = 'train'; SPACE_OF.labo = 'train'; VIEW_TITLE.ent = 'S’entraîner';   // 02/12 : le Labo s'ouvre depuis S'entraîner, c'est cet onglet qui s'allume (plus Profil)
+  if (!NAV_KEEP.includes('ent')) NAV_KEEP.push('ent');
   if (ENT.bpm) rp.bpm = ENT.bpm;
   goTrain = function () { if (curView === 'ent') { entGo('home'); return; } go('ent'); };
   const _go = go; go = function (w) { const r = _go.apply(this, arguments); if (w === 'ent' && curView === 'ent') { rp.band = false; rp.view = 'home'; rp.g = null; ENT.view = 'home'; ENT.sheet = null; ENT.anim = true; entRender(); } return r; };

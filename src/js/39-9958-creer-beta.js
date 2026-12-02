@@ -200,7 +200,12 @@ function crLink() {
   if (!id) { toast('Ce n’est pas un lien YouTube', true); return; }
   const sh = /shorts\//.test(u);
   CR.pre.pick = {id, k: sh ? 'sh' : 'yt', yt: id, v: sh, c: 0, t: 'Vidéo YouTube', by: 'YouTube', url: sh ? 'https://www.youtube.com/shorts/' + id : 'https://www.youtube.com/watch?v=' + id};
-  crPreDone(CR.pre.pick);
+  const x = CR.pre.pick; crPreDone(x);
+  ytMeta(id).then(m => {   // 02/12 : le vrai titre du tuto dès qu'on l'a
+    if (!m) return; x.t = m.t; x.by = m.by;
+    const l = draft && (draft.links || []).find(l => l.crTuto && l.url === x.url); if (l) { l.title = m.t; l.by = m.by; }
+    try { crTutoRender(); crTutRender(); } catch (e) {}
+  });
 }
 function crPick(j) { const x = CR.list && CR.list[j]; if (!x || !CR.pre) return; CR.pre.pick = CR.pre.pick && CR.pre.pick.id === x.id ? null : x; crPreRender(); }
 // on ouvre l'éditeur : le titre est déjà écrit, la vidéo choisie en haut

@@ -119,6 +119,7 @@ body.ft-on{overflow:hidden}
 #toast.mt.err .tb{background:#4a1f18;color:#ffd5cb}
 #toast.mt svg.medi{flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
 #toast.mt .tu{border:0;background:none;color:var(--gold);font:800 14px var(--sans);padding:0;cursor:pointer;pointer-events:auto;flex:none}
+#toast.mt:not(.show) .tu{pointer-events:none}   /* 02/12 : une bulle partie restait touchable (son « Annuler » invisible retirait la fiche du carnet) */
 /* les lignes de tuto toutes pareilles (29/11) : même vignette 16/9, qu'il s'agisse d'un YouTube, d'un Short, d'un TikTok ou d'un lien */
 .ft-it .ft-th.v,.ft-it .ft-th.w{width:128px;aspect-ratio:16/9}
 .ft-it .ft-th.w .fp-ic{width:24px;height:24px}

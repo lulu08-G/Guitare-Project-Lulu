@@ -21,14 +21,16 @@ function setHomeFilter(k) { homeFilter = k; renderHome(); }
 function renderGreeting() {
   $('greet-count').textContent = `${sheets.length} fiche${sheets.length>1?'s':''}`;
 }
+// 02/12 (testeurs) : « elysees », « des que », « je l'aime » doivent trouver : on compare sans accents, sans majuscules, apostrophes et tirets unifiés
+const hmN = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/[-–—]/g, ' ').replace(/\s+/g, ' ').trim();
 function renderHome() {
   renderGreeting();
   if (fsBeta() && (homeFilter === 'know' || homeFilter === 'learn')) homeFilter = 'all';
-  const q = ($('q').value || '').toLowerCase().trim();
+  const q = hmN($('q').value);
   const recentIds = new Set(sheets.slice().sort((a,b) => (b.updatedAt||0) - (a.updatedAt||0)).slice(0, 8).map(s => s.id));
   document.querySelectorAll('#home-filters .filt').forEach(b => b.classList.toggle('on', b.dataset.f === homeFilter));
   const list = sheets
-    .filter(s => !q || s.title.toLowerCase().includes(q) || (s.artist||'').toLowerCase().includes(q))
+    .filter(s => !q || hmN(s.title).includes(q) || hmN(s.artist).includes(q))
     .filter(s => homeFilter === 'all' ? true : homeFilter === 'fav' ? !!s.favorite : homeFilter.startsWith('g:') ? (s.groups || []).includes(homeFilter.slice(2)) : homeFilter === 'know' ? sheetKnow(s) : homeFilter === 'learn' ? !sheetKnow(s) : recentIds.has(s.id))
     .sort((a,b) => (b.updatedAt||0) - (a.updatedAt||0));
   { const k = selIds.size;
