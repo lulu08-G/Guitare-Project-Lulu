@@ -5870,6 +5870,76 @@ body.beta .dvv-ver .flr-way.has{display:flex}
 .lb3-mod b{display:block;font:800 16px var(--display)}.lb3-mod small{font-size:12.5px;opacity:.7}
 .lb3-mod:active{transform:scale(.98)}
 @media (prefers-reduced-motion:reduce){.lb3-rb,.lb3-pl.on .medi{animation:none}}
+/* 03/12 — Profil · Épinglées E2 (bêta) */
+.pfe .pfe-band{overflow:hidden;display:flex;align-items:center;gap:12px;min-height:86px;padding:10px 14px;border-radius:18px;background:var(--bulle);color:var(--bulle-ink)}
+.pfe-band p{margin:0;flex:1;min-width:0;font-size:12.5px;line-height:1.35;opacity:.92}
+.pfe-band p b{display:block;font:700 14px var(--sans);margin-bottom:2px}
+.pfe-slot{position:relative;flex:none;width:46px;height:56px;border-radius:12px;border:2px dashed color-mix(in srgb,var(--bulle-ink) 45%,transparent)}
+.pfe-gh{position:absolute;left:4px;top:7px;animation:pfeSlide 3.4s ease-in-out infinite}
+.pfe-gh .ds-pc{display:block;width:34px;height:34px}
+.pfe-fin{position:absolute;left:26px;top:30px;width:16px;height:16px;border-radius:8px;background:var(--cream);opacity:.85;animation:pfeFin 3.4s ease-in-out infinite}
+.pfe-md{flex:none;display:flex}
+.pfe-md .medi{animation:pfeClap 3.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes pfeSlide{0%,15%{transform:translate(16px,26px) rotate(10deg);opacity:0}25%{opacity:1}55%,85%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes pfeFin{0%,15%{transform:translate(16px,26px);opacity:0}25%{opacity:.85}55%{transform:none;opacity:.85}65%,100%{transform:translate(4px,8px);opacity:0}}
+@keyframes pfeClap{0%,55%,100%{transform:none}62%{transform:translateY(-5px) rotate(-6deg)}70%{transform:none}76%{transform:translateY(-4px) rotate(6deg)}}
+.pfe-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
+.pfe-pt{flex:none;width:76px;border:0;background:none;padding:0;color:var(--cream);text-align:left;display:flex;flex-direction:column;gap:5px;cursor:pointer;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.pfe-pt .ds-pc{width:76px;height:76px}
+.pfe-pt b{font:800 12px/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfe-tk{display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--card2);color:var(--cream2)}
+.pfe-tk .fp-ic{width:40%;height:40%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pfe-tk.v{background:var(--card3)}
+body.beta #plus-body .prf-song img,body.beta #plus-body .fp-po img,body.beta #plus-body .pfe-pt img{-webkit-user-drag:none}
+body.beta #plus-body .prf-song,body.beta #plus-body .fp-po{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.pfe-src{opacity:.3}
+/* le glisser : la page s'assombrit, les places apparaissent en haut */
+.pfe-ov{position:fixed;inset:0;z-index:900;background:rgba(10,9,12,0);transition:background .2s;pointer-events:none}
+.pfe-ov.on{background:rgba(10,9,12,.72)}
+.pfe-dock{position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));max-width:520px;margin:0 auto;padding:12px 14px 16px;border-radius:20px;background:var(--card);box-shadow:0 12px 30px rgba(0,0,0,.5);transform:translateY(-12px);opacity:0;transition:transform .3s cubic-bezier(.3,1.3,.5,1),opacity .2s}
+.pfe-ov.on .pfe-dock{transform:none;opacity:1}
+.pfe-dock p{margin:0 0 10px;color:var(--cream2);font:700 13px var(--sans)}
+.pfe-sl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pfe-s{aspect-ratio:1;border-radius:14px;border:2px dashed var(--border2);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:transform .15s,border-color .15s}
+.pfe-s.full{border-style:solid;border-color:transparent}
+.pfe-s .ds-pc,.pfe-s .pfe-tk{width:100%!important;height:100%!important}
+.pfe-s.me{opacity:.35}
+.pfe-s.over{border:2px solid var(--gold);transform:scale(1.06)}
+.pfe-ghost{position:fixed;left:0;top:0;z-index:901;pointer-events:none;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.6)}
+.pfe-ghost .ds-pc,.pfe-ghost .pfe-tk{display:block;width:72px;height:72px}
+@media (prefers-reduced-motion:reduce){.pfe-gh,.pfe-fin,.pfe-md .medi{animation:none}.pfe-dock{transition:none}}
+/* 03/12 — Labo · Créer : A2D (« + Accord ») et R3A (enregistrer en pointillés), copie du Labo seulement */
+/* R3A */
+#v-ed.lb3 .fp-rh0.lb3-rec.lb4{display:flex;align-items:stretch;gap:8px;width:100%;min-height:0;padding:0;border-radius:0;background:none;color:var(--cream);cursor:pointer}
+.lb4 .lb4-l{flex:none;width:44px;border-radius:22px;border:1.5px dashed var(--border2);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:6px 0 8px;opacity:.55}
+.lb4 .lb4-l svg:first-child{width:18px;height:18px;fill:none;stroke:var(--cream2);stroke-width:2;stroke-linecap:round;margin-bottom:-6px;transform:rotate(-14deg);position:relative;z-index:1}
+.lb4 .lb4-fr{position:relative;flex:1;min-width:0;border:1.5px dashed var(--border2);border-radius:18px;padding:14px 50px 14px 10px}
+.lb4 .lb4-bd{height:58px;border-radius:12px;border:1.5px dashed color-mix(in srgb,var(--bulle-ink) 18%,transparent);display:flex;align-items:center;gap:2px;padding:0 8px}
+.lb4 .lb4-bd i{flex:1;height:calc(var(--h)*78%);min-height:4px;border-radius:2px;background:var(--card3);opacity:.7}
+.lb4 .lb4-go{position:absolute;right:6px;top:50%;margin-top:-20px;width:40px;height:42px;display:flex;align-items:center;justify-content:center}
+.lb4 .lb4-go .rd{position:absolute;right:1px;bottom:3px;width:13px;height:13px;border-radius:7px;background:#e5484d;box-shadow:0 0 0 2.5px var(--bg);animation:lb4Rd 1.6s ease-in-out infinite}
+@keyframes lb4Rd{50%{opacity:.45}}
+.lb4:active .lb4-fr{border-color:var(--gold)}
+.lb4-row{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding-left:4px}
+.lb4-lb{min-height:44px;border:0;background:none;padding:0;color:var(--cream);font:800 15px var(--display);cursor:pointer;text-align:left;white-space:nowrap}
+#v-ed.lb3 .lb4-row .cg-hand.lb3-hand{width:auto;flex:none;min-height:44px;padding:0 4px;background:none;font:600 12.5px var(--sans);text-decoration:underline;text-underline-offset:3px}
+#v-ed.lb3 .lb4-row .cg-hand.lb3-hand svg{display:none}
+/* A2D */
+.lb4-ad{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 14px}
+.lb4-ad button{min-height:96px;border:1.5px solid var(--border2);border-radius:18px;background:var(--card);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:border-color .2s,background .2s}
+.lb4-ad button.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--card))}
+.lb4-ad button b{font:700 13.5px var(--sans)}
+.lb4-ad .pv{display:flex;gap:2px;height:42px;align-items:center}
+.lb4-ad .pv svg{height:42px;width:auto}
+.lb4-tab{width:70px!important;height:36px!important}
+.lb4-tab .l path{stroke:var(--cream4);stroke-width:1}
+.lb4-tab text{fill:var(--gold);font:800 7px var(--sans)}
+.lb4-rows{display:flex;flex-direction:column;gap:8px;margin:0 -16px;padding-bottom:6px}
+.lb4-rw{display:flex;gap:6px;overflow-x:auto;padding:0 16px;scrollbar-width:none;scroll-snap-type:x proximity}
+.lb4-rw::-webkit-scrollbar{display:none}
+.lb4-rw .cp-cell{flex:none;width:74px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:0;border-radius:12px;padding:6px 2px 4px;color:var(--cream);cursor:pointer;scroll-snap-align:start}
+.lb4-rw .cp-cell b{font:800 15px var(--display)}
+@media (prefers-reduced-motion:reduce){.lb4 .lb4-go .rd{animation:none}}
 </style>
 </head>
 <body>
@@ -22576,6 +22646,156 @@ function lb3Way(pi, ci, w) {
   document.addEventListener('pointerdown', e => { if (!e.target.closest('.lb3-rb,.lb3-reo')) lb3ReoClose(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') lb3ReoClose(); });
 })();
+/* ═══════ Profil · Épinglées (E2, choix de Lucas 03/12) : seulement avec ?beta ═══════
+   Maquette : https://claude.ai/artifact/QDf4PKsDfcwEWJEpnnjJy9 (E2).
+   Rien d'épinglé : un bandeau où Médi montre le geste (une fiche glisse dans la place en pointillés).
+   Une ou plusieurs épinglées : elles s'alignent à gauche, sans animation.
+   Appui long sur une fiche ou une prise : la page s'assombrit, les 4 places apparaissent en haut, on y glisse l'élément.
+   Appui long sur une épinglée : on peut la changer de place, ou la lâcher ailleurs pour la retirer.
+   Épingles : id de fiche, ou « m:<fiche>:<prise> » pour une prise (dans gms_prof.pins, 4 au plus). */
+const PFE_N = 4;
+const pfeOn = () => typeof fsBeta === 'function' && fsBeta();
+function pfeItem(pin) {
+  if (pin.startsWith('m:')) {
+    const [, sid, mid] = pin.split(':'), s = sheets.find(x => x.id === sid), m = s && (s.media || []).find(x => x.id === mid);
+    return m ? {pin, s, m, t: m.name || (m.kind === 'video' ? 'Ma vidéo' : 'Mon audio')} : null;
+  }
+  const s = sheets.find(x => x.id === pin); return s ? {pin, s, t: s.title} : null;
+}
+const pfePins = () => (pfGet().pins || []).map(pfeItem).filter(Boolean);
+function pfeThumb(it, z) {
+  if (!it.m) return dsPoch(it.s.title, z, 14);
+  return `<span class="pfe-tk ${it.m.kind === 'video' ? 'v' : 'a'}" style="width:${z}px;height:${z}px">${fpI(it.m.kind === 'video' ? 'cam' : 'mic')}</span>`;
+}
+function pfeHTML() {
+  const its = pfePins();
+  const head = `<div class="ds-sh"><h2>Épinglées</h2><small>appui long pour épingler</small></div>`;
+  if (!its.length) return `<section class="ds-sec pfe">${head}<div class="pfe-band"><span class="pfe-slot" aria-hidden="true"><span class="pfe-gh">${dsPoch((sheets[0] || {}).title || 'Médi', 34, 9)}</span><span class="pfe-fin"></span></span>`
+    + `<p><b>Épingle tes fiches</b>Garde le doigt sur une fiche ou une prise, puis glisse-la ici : elle passe en premier.</p><span class="pfe-md">${mediSVG('contente', {size: 42, anim: 'still'})}</span></div></section>`;
+  return `<section class="ds-sec pfe">${head}<div class="pfe-row">${its.map(it => `<button type="button" class="pfe-pt" data-pin="${esc(it.pin)}">${pfeThumb(it, 76)}<b>${esc(it.t)}</b></button>`).join('')}</div></section>`;
+}
+function pfeMount() {
+  if (!pfeOn() || curView !== 'plus') return;
+  const body = $('plus-body'); if (!body || body.querySelector('.pfe')) return;
+  const old = body.querySelector('.pf-pin4'), sec = old && old.closest('section');
+  const html = pfeHTML();
+  if (sec) sec.outerHTML = html; else { const ch = body.querySelector('.pf-chips'); if (!ch) return; ch.insertAdjacentHTML('afterend', html); }
+  body.querySelectorAll('.pfe-pt').forEach(b => pfeHold(b, b.dataset.pin, () => { const it = pfeItem(b.dataset.pin); if (!it) return; if (it.m) pfTake(it.s.id, it.m.id, b); else viewSheet(it.s.id); }));
+}
+// appui long → glisser ; un toucher court garde son action
+function pfeHold(el, pin, tap) {
+  let t = 0, drag = null, sx = 0, sy = 0;
+  el.addEventListener('contextmenu', e => e.preventDefault());
+  el.addEventListener('dragstart', e => e.preventDefault());
+  el.addEventListener('touchmove', e => { if (drag) e.preventDefault(); }, {passive: false});
+  el.addEventListener('pointerdown', e => {
+    if (e.button) return; sx = e.clientX; sy = e.clientY; const id = e.pointerId;
+    t = setTimeout(() => { try { el.setPointerCapture(id); } catch (_) {} drag = pfeStart(el, pin, e); }, 380);
+  });
+  el.addEventListener('pointermove', e => {
+    if (!drag) { if (Math.hypot(e.clientX - sx, e.clientY - sy) > 10) clearTimeout(t); return; }
+    e.preventDefault(); drag.move(e);
+  });
+  const end = e => { clearTimeout(t); if (drag) { const d = drag; drag = null; el._moved = true; d.end(e); setTimeout(() => { el._moved = false; }, 50); } };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', () => { clearTimeout(t); if (drag) { drag.end(null); drag = null; } });
+  el.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (el._moved) return; tap && tap(e); }, true);
+}
+function pfeStart(el, pin, e0) {
+  const its = pfePins(), from = its.findIndex(it => it.pin === pin);
+  const it = pfeItem(pin); if (!it) return null;
+  if (navigator.vibrate) try { navigator.vibrate(12); } catch (_) {}
+  document.body.classList.add('pfe-drag');
+  const ov = document.createElement('div'); ov.className = 'pfe-ov';
+  ov.innerHTML = `<div class="pfe-dock"><p>${from >= 0 ? 'Change-la de place, ou lâche-la ailleurs pour la retirer' : 'Lâche-la sur une place'}</p><div class="pfe-sl">${Array.from({length: PFE_N}, (_, i) => {
+    const x = its[i]; return `<span class="pfe-s${x ? ' full' : ''}${i === from ? ' me' : ''}" data-i="${i}">${x ? pfeThumb(x, 64) : ''}</span>`; }).join('')}</div></div>`;
+  document.body.appendChild(ov);
+  const gh = document.createElement('div'); gh.className = 'pfe-ghost'; gh.innerHTML = pfeThumb(it, 72); document.body.appendChild(gh);
+  el.classList.add('pfe-src');
+  let over = -1;
+  const move = e => {
+    gh.style.transform = `translate(${e.clientX - 36}px,${e.clientY - 46}px) rotate(-6deg)`;
+    over = -1; ov.querySelectorAll('.pfe-s').forEach((s, i) => { const r = s.getBoundingClientRect(); const on = e.clientX > r.left - 8 && e.clientX < r.right + 8 && e.clientY > r.top - 24 && e.clientY < r.bottom + 24; s.classList.toggle('over', on); if (on) over = i; });
+  };
+  move(e0); requestAnimationFrame(() => ov.classList.add('on'));
+  return {move, end(e) {
+    if (e) move(e);
+    const P = pfGet(); let pins = (P.pins || []).filter(p => pfeItem(p));
+    const i0 = pins.indexOf(pin);
+    if (over >= 0) { if (i0 >= 0) pins.splice(i0, 1); pins.splice(Math.min(over, pins.length), 0, pin); pins = pins.slice(0, PFE_N); if (i0 < 0) toast('Épinglée.'); }
+    else if (i0 >= 0 && e) { pins.splice(i0, 1); toast('Retirée de tes épinglées.'); }
+    P.pins = pins; LS.set('gms_prof', P);
+    document.body.classList.remove('pfe-drag'); el.classList.remove('pfe-src'); gh.remove(); ov.remove();
+    if (curView === 'plus') renderPlus();
+  }};
+}
+if (typeof pfBind === 'function') { const _pb = pfBind; pfBind = function () {
+  if (!pfeOn()) return _pb.apply(this, arguments);
+  // Mes fiches : un toucher ouvre la fiche, un appui long fait glisser
+  document.querySelectorAll('#plus-body .pf-grid:not(.tk) .prf-song').forEach(b => pfeHold(b, b.dataset.id, () => viewSheet(b.dataset.id)));
+  // Mes prises : un toucher lit la prise, un appui long fait glisser
+  document.querySelectorAll('#plus-body .pf-grid.tk .fp-po').forEach(b => {
+    const m = (b.getAttribute('onclick') || '').match(/pfTake\('([^']+)','([^']+)'/); if (!m) return;
+    b.removeAttribute('onclick'); pfeHold(b, 'm:' + m[1] + ':' + m[2], () => pfTake(m[1], m[2], b));
+  });
+  pfeMount();
+}; }
+/* ═══════ LABO · CRÉER UNE FICHE, choix de Lucas du 03/12 (bêta, SEULEMENT la copie du Labo : draft._lab) ═══════
+   Maquette : https://claude.ai/artifact/QDf4PKsDfcwEWJEpnnjJy9
+   - « + Accord » = A2D : en haut deux grands choix avec un aperçu (trois doigtés « Des accords » / un bout de tablature
+     « Un arpège », qui change la façon de jouer la partie), puis « Touche un accord » + « Créer mon accord »,
+     puis les accords en lignes qui défilent (une ligne par famille, sans onglets) ;
+   - « Enregistrer mon rythme » = R3A : le lecteur de la fiche en pointillés (vide), Médi avec un petit rond rouge à droite ;
+     dessous, sur une seule ligne : « Enregistrer mon rythme » et « ou le saisir à la main ».
+   Le vrai Créer n'est jamais touché. */
+const LB4_WAVE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7v6M10 4v12M15 7v6"/></svg>';
+const LB4_TAB = '<svg class="lb4-tab" viewBox="0 0 70 36" aria-hidden="true"><g class="l">' + [0, 1, 2, 3, 4, 5].map(i => `<path d="M2 ${3 + i * 6}H68"/>`).join('') + '</g>'
+  + [[8, 5, '0'], [20, 4, '2'], [32, 3, '2'], [44, 2, '1'], [56, 1, '0']].map(([x, s, t]) => `<text x="${x}" y="${5.5 + s * 6}">${t}</text>`).join('') + '</svg>';
+const LB4_H = [.35, .6, .85, .5, .95, .45, .7, 1, .55, .4, .85, .6, .35, .9, .5, .75, .45, .65, .95, .5, .4, .8, .55, .7, .9, .45, .6, .85];
+
+/* ── R3A ── */
+function lb4Rec() {
+  if (!lb3Lab()) return;
+  document.querySelectorAll('#parts-ed .cr-rh .fp-rh0.lb3-rec:not(.lb4)').forEach(r0 => {
+    r0.classList.add('lb4');
+    const oc = (r0.getAttribute('onclick') || '').replace(".fp-recm", '.lb4-go');
+    r0.setAttribute('onclick', oc); r0.setAttribute('aria-label', 'Enregistrer mon rythme');
+    r0.innerHTML = `<span class="lb4-l">${LB4_WAVE}${mediSVG('neutre', {size: 24, anim: 'still'})}</span>`
+      + `<span class="lb4-fr"><span class="lb4-bd">${LB4_H.map(h => `<i style="--h:${h}"></i>`).join('')}</span>`
+      + `<span class="lb4-go">${mediSVG('neutre', {size: 34, anim: 'blink'})}<i class="rd"></i></span></span>`;
+    const hand = r0.parentElement.querySelector('.cg-hand');
+    const row = document.createElement('div'); row.className = 'lb4-row';
+    row.innerHTML = `<button type="button" class="lb4-lb">Enregistrer mon rythme</button>`;
+    row.firstChild.onclick = e => { e.stopPropagation(); r0.click(); };
+    r0.after(row); if (hand) row.appendChild(hand);
+  });
+}
+
+/* ── A2D ── */
+const LB4_FAMS = [['top', 'Courants'], ['7', '7'], ['min', 'Mineurs'], ['maj', 'Majeurs'], ['sus', 'sus'], ['add', 'add9']];
+function lb4Rows() {
+  const keep = cp.tab, seen = new Set();
+  const rows = LB4_FAMS.map(([k]) => { cp.tab = k; return cpList().filter(c => !seen.has(c.n) && seen.add(c.n)); }).filter(r => r.length);
+  cp.tab = keep;
+  return rows.map(r => `<div class="lb4-rw">${r.map(c => `<button type="button" class="cp-cell" onclick="cpPick('ed','${esc(c.n)}')" aria-label="Ajouter ${esc(c.n)}"><b>${esc(c.n)}</b>${chordSVG({frets: c.f, fingers: c.g}, {size: .55})}</button>`).join('')}</div>`).join('');
+}
+function lb4Way(w) {
+  const p = draft && draft.parts[cp.pi]; if (!p || (w === 'arp') === crArp(p)) return;
+  document.querySelectorAll('.lb4-ad button').forEach(b => b.classList.toggle('on', (b.dataset.w === 'arp') === (w === 'arp')));
+  crWay(cp.pi, w); setTimeout(() => { if (cp.ed) edCpSheet(); }, 460);
+}
+{ const _s = edCpSheet; edCpSheet = function () {
+  _s.apply(this, arguments);
+  if (!lb3Lab() || cp.tab === 'mine') return;
+  const host = $('cp-sheet'), inn = host && host.querySelector('.cr-cp'); if (!inn || !host.classList.contains('on')) return;
+  const p = draft.parts[cp.pi], a = crArp(p), mini = ['Em', 'G', 'D'].map(n => { const c = findChord1(n); return c ? chordSVG({frets: c.f, fingers: c.g}, {size: .38}) : ''; }).join('');
+  inn.classList.add('lb4-cp');
+  inn.querySelector('.cr-fams')?.remove(); inn.querySelector('.cr-g4')?.remove();
+  const h = inn.querySelector('.cr-cph');
+  h.insertAdjacentHTML('beforebegin', `<div class="lb4-ad" role="group" aria-label="Accords ou arpège"><button type="button" data-w="rh" class="${a ? '' : 'on'}" aria-pressed="${!a}" onclick="lb4Way('rh')"><span class="pv">${mini}</span><b>Des accords</b></button>`
+    + `<button type="button" data-w="arp" class="${a ? 'on' : ''}" aria-pressed="${a}" onclick="lb4Way('arp')"><span class="pv">${LB4_TAB}</span><b>Un arpège</b></button></div>`);
+  h.insertAdjacentHTML('afterend', `<div class="lb4-rows">${lb4Rows()}</div>`);
+}; }
+{ const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { lb4Rec(); } catch (e) {} return r; }; }
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });

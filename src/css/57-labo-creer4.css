@@ -1,0 +1,32 @@
+/* 03/12 — Labo · Créer : A2D (« + Accord ») et R3A (enregistrer en pointillés), copie du Labo seulement */
+/* R3A */
+#v-ed.lb3 .fp-rh0.lb3-rec.lb4{display:flex;align-items:stretch;gap:8px;width:100%;min-height:0;padding:0;border-radius:0;background:none;color:var(--cream);cursor:pointer}
+.lb4 .lb4-l{flex:none;width:44px;border-radius:22px;border:1.5px dashed var(--border2);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:6px 0 8px;opacity:.55}
+.lb4 .lb4-l svg:first-child{width:18px;height:18px;fill:none;stroke:var(--cream2);stroke-width:2;stroke-linecap:round;margin-bottom:-6px;transform:rotate(-14deg);position:relative;z-index:1}
+.lb4 .lb4-fr{position:relative;flex:1;min-width:0;border:1.5px dashed var(--border2);border-radius:18px;padding:14px 50px 14px 10px}
+.lb4 .lb4-bd{height:58px;border-radius:12px;border:1.5px dashed color-mix(in srgb,var(--bulle-ink) 18%,transparent);display:flex;align-items:center;gap:2px;padding:0 8px}
+.lb4 .lb4-bd i{flex:1;height:calc(var(--h)*78%);min-height:4px;border-radius:2px;background:var(--card3);opacity:.7}
+.lb4 .lb4-go{position:absolute;right:6px;top:50%;margin-top:-20px;width:40px;height:42px;display:flex;align-items:center;justify-content:center}
+.lb4 .lb4-go .rd{position:absolute;right:1px;bottom:3px;width:13px;height:13px;border-radius:7px;background:#e5484d;box-shadow:0 0 0 2.5px var(--bg);animation:lb4Rd 1.6s ease-in-out infinite}
+@keyframes lb4Rd{50%{opacity:.45}}
+.lb4:active .lb4-fr{border-color:var(--gold)}
+.lb4-row{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding-left:4px}
+.lb4-lb{min-height:44px;border:0;background:none;padding:0;color:var(--cream);font:800 15px var(--display);cursor:pointer;text-align:left;white-space:nowrap}
+#v-ed.lb3 .lb4-row .cg-hand.lb3-hand{width:auto;flex:none;min-height:44px;padding:0 4px;background:none;font:600 12.5px var(--sans);text-decoration:underline;text-underline-offset:3px}
+#v-ed.lb3 .lb4-row .cg-hand.lb3-hand svg{display:none}
+/* A2D */
+.lb4-ad{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 14px}
+.lb4-ad button{min-height:96px;border:1.5px solid var(--border2);border-radius:18px;background:var(--card);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:border-color .2s,background .2s}
+.lb4-ad button.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--card))}
+.lb4-ad button b{font:700 13.5px var(--sans)}
+.lb4-ad .pv{display:flex;gap:2px;height:42px;align-items:center}
+.lb4-ad .pv svg{height:42px;width:auto}
+.lb4-tab{width:70px!important;height:36px!important}
+.lb4-tab .l path{stroke:var(--cream4);stroke-width:1}
+.lb4-tab text{fill:var(--gold);font:800 7px var(--sans)}
+.lb4-rows{display:flex;flex-direction:column;gap:8px;margin:0 -16px;padding-bottom:6px}
+.lb4-rw{display:flex;gap:6px;overflow-x:auto;padding:0 16px;scrollbar-width:none;scroll-snap-type:x proximity}
+.lb4-rw::-webkit-scrollbar{display:none}
+.lb4-rw .cp-cell{flex:none;width:74px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:0;border-radius:12px;padding:6px 2px 4px;color:var(--cream);cursor:pointer;scroll-snap-align:start}
+.lb4-rw .cp-cell b{font:800 15px var(--display)}
+@media (prefers-reduced-motion:reduce){.lb4 .lb4-go .rd{animation:none}}
