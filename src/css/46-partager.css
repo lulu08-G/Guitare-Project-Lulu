@@ -19,3 +19,12 @@ body.beta .sv-share{display:inline-flex}
 .sh-x{min-height:48px;margin-top:6px;border-radius:24px;background:none;color:var(--cream2);font:600 15px var(--sans)}
 @media(min-width:900px){#sh-pop{align-items:center}.sh-box{border-radius:32px}}
 @media(prefers-reduced-motion:reduce){.sh-box{animation:none}.sh-opt:active{transform:none}}
+/* 03/12 — le logo Partager (maquette 3) : Médi sort de la boîte ; au toucher, il se tasse puis saute */
+svg .shx-e{fill:currentColor;stroke:none}
+.shx-m,.shx-b{transform-box:fill-box}
+.shx-m{transform-origin:50% 50%}.shx-b{transform-origin:50% 100%}
+.shx-go .shx-m{animation:shxM .6s cubic-bezier(.3,1.3,.5,1)}
+.shx-go .shx-b{animation:shxB .6s}
+@keyframes shxM{0%{transform:none}25%{transform:translateY(1.5px) scaleY(.85)}55%{transform:translateY(-6px) rotate(-8deg)}100%{transform:none}}
+@keyframes shxB{0%,100%{transform:none}25%{transform:scaleX(1.08)}}
+@media (prefers-reduced-motion:reduce){.shx-go .shx-m,.shx-go .shx-b{animation:none}}

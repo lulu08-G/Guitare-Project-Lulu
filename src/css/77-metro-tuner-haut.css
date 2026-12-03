@@ -1,8 +1,8 @@
 /* 03/12 — Métronome M1 : Médi = lecture, page sans défilement ; en haut : réinitialiser + accordeur / métronome (bêta) */
 .mtx-btn{display:none}
 body.mtx-m1 .nav-tools .tun-btn,body.mtx-m1 .nav-tools .vol-btn,body.mtx-tn .nav-tools .tun-btn,body.mtx-tn .nav-tools .vol-btn{display:none!important}
-body.mtx-m1 .nav-tools .mtx-rst,body.mtx-m1 .nav-tools .mtx-tun,body.mtx-tn .nav-tools .mtx-met{display:flex;align-items:center;justify-content:center;width:44px;height:44px}
-.mtx-rst svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+body.mtx-m1 .nav-tools .mtx-tun,body.mtx-tn .nav-tools .mtx-met{display:flex;align-items:center;justify-content:center;width:44px;height:44px}
+.mtx-rs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .mtx-tun .acc-w{display:flex}.mtx-tun svg{width:26px;height:26px}
 .mtx-met .cof-met{width:26px;height:26px;stroke:var(--cream)}
 .mtx-btn *{animation:none!important}
@@ -30,3 +30,16 @@ body.mtx-m1 .m1{padding-bottom:0}
   body.mtx-m1 .m1-bt.t i{width:24px;height:24px}
   body.mtx-m1 .m1-gr{padding:8px 8px 6px}
 }
+/* retirer / rappeler Boum et Basile */
+.mtx-who{border:0;background:none;padding:0;cursor:pointer;position:relative;min-height:44px}
+.mtx-x{position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:8px;background:var(--card3);display:flex;align-items:center;justify-content:center}
+.mtx-x svg{width:10px;height:10px;fill:none;stroke:var(--cream2);stroke-width:2.6;stroke-linecap:round}
+/* sous la grille : la note de Basile + Réinitialiser */
+.mtx-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.mtx-nt{display:flex;align-items:center;gap:4px;min-width:0}
+.mtx-nt span{font:600 12px var(--sans);color:var(--cream3);margin-right:4px;white-space:nowrap}
+.mtx-nt button{min-width:40px;height:40px;padding:0 8px;border:0;border-radius:20px;background:var(--card2);color:var(--cream2);font:700 13px var(--display);cursor:pointer}
+.mtx-nt button.on{background:var(--cream);color:var(--bg)}
+.mtx-rs{margin-left:auto;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;border-radius:22px;background:none;color:var(--cream3);font:600 13px var(--sans);cursor:pointer}
+.mtx-rs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:370px){.mtx-rs span{display:none}}

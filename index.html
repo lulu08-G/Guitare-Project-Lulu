@@ -5302,6 +5302,15 @@ body.beta .sv-share{display:inline-flex}
 .sh-x{min-height:48px;margin-top:6px;border-radius:24px;background:none;color:var(--cream2);font:600 15px var(--sans)}
 @media(min-width:900px){#sh-pop{align-items:center}.sh-box{border-radius:32px}}
 @media(prefers-reduced-motion:reduce){.sh-box{animation:none}.sh-opt:active{transform:none}}
+/* 03/12 — le logo Partager (maquette 3) : Médi sort de la boîte ; au toucher, il se tasse puis saute */
+svg .shx-e{fill:currentColor;stroke:none}
+.shx-m,.shx-b{transform-box:fill-box}
+.shx-m{transform-origin:50% 50%}.shx-b{transform-origin:50% 100%}
+.shx-go .shx-m{animation:shxM .6s cubic-bezier(.3,1.3,.5,1)}
+.shx-go .shx-b{animation:shxB .6s}
+@keyframes shxM{0%{transform:none}25%{transform:translateY(1.5px) scaleY(.85)}55%{transform:translateY(-6px) rotate(-8deg)}100%{transform:none}}
+@keyframes shxB{0%,100%{transform:none}25%{transform:scaleX(1.08)}}
+@media (prefers-reduced-motion:reduce){.shx-go .shx-m,.shx-go .shx-b{animation:none}}
 /* Partager · Ma prise en vidéo (6B, bêta) */
 #shv{position:fixed;inset:0;z-index:610;display:none;flex-direction:column;background:var(--bg);color:var(--cream)}
 #shv.on{display:flex}
@@ -6627,8 +6636,8 @@ body.beta #v-sheet.fb .chords-row .chord-cell.rf.rf1 .cn{font-size:17px!importan
 /* 03/12 — Métronome M1 : Médi = lecture, page sans défilement ; en haut : réinitialiser + accordeur / métronome (bêta) */
 .mtx-btn{display:none}
 body.mtx-m1 .nav-tools .tun-btn,body.mtx-m1 .nav-tools .vol-btn,body.mtx-tn .nav-tools .tun-btn,body.mtx-tn .nav-tools .vol-btn{display:none!important}
-body.mtx-m1 .nav-tools .mtx-rst,body.mtx-m1 .nav-tools .mtx-tun,body.mtx-tn .nav-tools .mtx-met{display:flex;align-items:center;justify-content:center;width:44px;height:44px}
-.mtx-rst svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+body.mtx-m1 .nav-tools .mtx-tun,body.mtx-tn .nav-tools .mtx-met{display:flex;align-items:center;justify-content:center;width:44px;height:44px}
+.mtx-rs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .mtx-tun .acc-w{display:flex}.mtx-tun svg{width:26px;height:26px}
 .mtx-met .cof-met{width:26px;height:26px;stroke:var(--cream)}
 .mtx-btn *{animation:none!important}
@@ -6656,6 +6665,19 @@ body.mtx-m1 .m1{padding-bottom:0}
   body.mtx-m1 .m1-bt.t i{width:24px;height:24px}
   body.mtx-m1 .m1-gr{padding:8px 8px 6px}
 }
+/* retirer / rappeler Boum et Basile */
+.mtx-who{border:0;background:none;padding:0;cursor:pointer;position:relative;min-height:44px}
+.mtx-x{position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:8px;background:var(--card3);display:flex;align-items:center;justify-content:center}
+.mtx-x svg{width:10px;height:10px;fill:none;stroke:var(--cream2);stroke-width:2.6;stroke-linecap:round}
+/* sous la grille : la note de Basile + Réinitialiser */
+.mtx-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.mtx-nt{display:flex;align-items:center;gap:4px;min-width:0}
+.mtx-nt span{font:600 12px var(--sans);color:var(--cream3);margin-right:4px;white-space:nowrap}
+.mtx-nt button{min-width:40px;height:40px;padding:0 8px;border:0;border-radius:20px;background:var(--card2);color:var(--cream2);font:700 13px var(--display);cursor:pointer}
+.mtx-nt button.on{background:var(--cream);color:var(--bg)}
+.mtx-rs{margin-left:auto;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;border-radius:22px;background:none;color:var(--cream3);font:600 13px var(--sans);cursor:pointer}
+.mtx-rs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:370px){.mtx-rs span{display:none}}
 </style>
 </head>
 <body>
@@ -22076,7 +22098,8 @@ function faCovPhoto(id) {   // ta photo, réduite en 300 × 300 (≈ 20 Ko), gar
    - Le lien de la fiche : bientôt, avec les comptes (grisé).
    Rien n'est envoyé chez nous : tout est fabriqué dans le téléphone. */
 const SH_IC = {
-  share: '<path d="M9.6 21c-.8 0-5.5-5.2-5.9-9C3.3 8.2 5.8 6.3 9.6 6.3c1 0 1.9.1 2.7.4"/><path d="M12.6 11.4L20 4M14.6 4H20v5.4"/>',
+  // 03/12 (Lucas, maquette 3) : Médi qui sort d'une boîte ouverte, à la place de la flèche habituelle
+  share: '<path class="shx-b" d="M5 12.5v6.2a2.3 2.3 0 002.3 2.3h9.4a2.3 2.3 0 002.3-2.3v-6.2"/><g class="shx-m"><g transform="translate(12 8.4) rotate(-8) scale(.0602) translate(-100 -111)"><path vector-effect="non-scaling-stroke" d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z"/><rect class="shx-e" x="72" y="64" width="20" height="42" rx="10"/><rect class="shx-e" x="124" y="64" width="20" height="42" rx="10"/></g></g>',
   vid: '<rect x="3" y="5.5" width="13" height="13" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/>',
   img: '<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="9" cy="9.5" r="1.8"/><path d="M20.5 15.5l-5-5-9 10"/>',
   pdf: '<path d="M6 3.5h8l4.5 4.5v12.5H6z"/><path d="M14 3.5V8h4.5M9 13h6M9 16.5h4"/>',
@@ -22223,6 +22246,13 @@ async function shImage() {
   const menu = $('sv-menu'); if (!menu) return;
   menu.insertAdjacentHTML('beforebegin', `<button type="button" class="btn-icon sv-share" onclick="shOpen(event)" aria-label="Partager la fiche" title="Partager">${shIc('share')}</button>`);
 })();
+// le geste du logo Partager, partout où il est touché
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest && e.target.closest('.sv-share,.csh-btn'); if (!b) return;
+  const s = b.querySelector('svg'); if (!s) return;
+  s.classList.remove('shx-go'); void s.getBoundingClientRect(); s.classList.add('shx-go');
+  clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('shx-go'), 700);
+});
 /* ═══════ PARTAGER · MA PRISE EN VIDÉO (6B, bêta) ═══════
    Maquette 6B : https://claude.ai/artifact/28ja71dhNDa4dCWJng3CWq. « Ma prise en vidéo » dans la feuille Partager (39-9981) :
    un écran avec l'aperçu 9:16 (ou 1:1) de la prise, les accords de la fiche qui défilent, Médi en signature.
@@ -25460,15 +25490,13 @@ async function frgNew() {
 }; }
 /* ═══════ Métronome M1 et Accordeur (bêta, 03/12, Lucas) ═══════
    - Métronome : Médi est le bouton lecture (petite pastille ▶ / ⏸) ; plus de gros bouton orange en bas.
-     La page tient dans l'écran (pas de défilement). En haut à droite : « Réinitialiser » (tempo 90, 4/4, cases
-     de départ, Basile pas appelé ; « Annuler » dans la bulle) et le logo de l'accordeur, à la place du son et de l'ancien accordeur.
+     La page tient dans l'écran (pas de défilement). En haut à droite : le logo de l'accordeur, à la place du son et de l'ancien accordeur.
    - Accordeur : en haut à droite, le logo du métronome seul (plus le son ni l'ancien accordeur). */
 const MTX_RESET = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 12.4a7.4 7.4 0 102.3-5.5"/><path d="M4.2 3.8v4.6h4.6"/></svg>';
 function mtxTools() {
   const t = document.querySelector('.nav-tools'); if (!t || t.querySelector('.mtx-tun')) return;
   t.insertAdjacentHTML('beforeend',
-    `<button type="button" class="btn-icon mtx-btn mtx-rst" onclick="m1Reset()" aria-label="Réinitialiser le métronome" title="Réinitialiser">${MTX_RESET}</button>`
-    + `<button type="button" class="btn-icon mtx-btn mtx-tun" onclick="go('tuner')" aria-label="L’accordeur" title="Accordeur"><span class="acc-w">${COF_TUN}</span></button>`
+    `<button type="button" class="btn-icon mtx-btn mtx-tun" onclick="go('tuner')" aria-label="L’accordeur" title="Accordeur"><span class="acc-w">${COF_TUN}</span></button>`
     + `<button type="button" class="btn-icon mtx-btn mtx-met" onclick="go('metro')" aria-label="Le métronome" title="Métronome">${COF_MET()}</button>`);
 }
 function mtxSync() {
@@ -25476,12 +25504,34 @@ function mtxSync() {
   b.classList.toggle('mtx-m1', fsBeta() && v === 'm1');
   b.classList.toggle('mtx-tn', fsBeta() && v === 'tuner');
 }
+/* 03/12 (Lucas) : Boum et Basile se retirent (× à côté du nom) et se rappellent en un toucher ;
+   un petit encart pour la note de Basile (Mi, La, Ré, Sol, comme l'ancien métronome) ; « Réinitialiser » sous la grille. */
+const MTX = Object.assign({boum: true, note: 0}, LS.get('gms_mm2', {}) || {});
+const mtxSave = () => LS.set('gms_mm2', {boum: MTX.boum, note: MTX.note});
+const MTX_NOTES = ['Mi', 'La', 'Ré', 'Sol'];
 function m1Reset() {
-  const old = {bpm: MET1.bpm, sig: MET1.sig, pat: JSON.parse(JSON.stringify(MET1.pat || {})), bas: MET1.bas};
+  const old = {bpm: MET1.bpm, sig: MET1.sig, pat: JSON.parse(JSON.stringify(MET1.pat || {})), bas: MET1.bas}, o2 = {...MTX};
   const was = MET1.play; if (was) m1Stop();
-  Object.assign(MET1, {bpm: 90, sig: '4/4', pat: {}, bas: false}); m1Save(); m1Render();
-  toast('Tout est revenu comme au début.', false, () => { Object.assign(MET1, old); m1Save(); m1Render(); });
+  Object.assign(MET1, {bpm: 90, sig: '4/4', pat: {}, bas: false}); Object.assign(MTX, {boum: true, note: 0}); m1Save(); mtxSave(); m1Render();
+  toast('Tout est revenu comme au début.', false, () => { Object.assign(MET1, old); Object.assign(MTX, o2); m1Save(); mtxSave(); m1Render(); });
 }
+function m1Drop(w) {
+  if (w === 'b') MTX.boum = false; else MET1.bas = false;
+  m1Save(); mtxSave(); m1Render();
+  toast(w === 'b' ? 'Boum est parti en coulisses.' : 'Basile est parti en coulisses.', false, () => { m1Add(w); });
+}
+function m1Add(w) {
+  if (w === 'b') MTX.boum = true; else MET1.bas = true;
+  m1Save(); mtxSave(); m1Render();
+  const r = document.querySelector(w === 'b' ? '.m1-row.mtx-b' : '.m1-row.mtx-s'); if (r) metroBump(r, 6, 380, .06);
+}
+function m1Note(i) {
+  MTX.note = i; mtxSave(); metroState.bassString = i;
+  document.querySelectorAll('.mtx-nt button').forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-checked', k === i); });
+}
+{ const _p = m1Pat; m1Pat = function () { const p = _p.apply(this, arguments); return fsBeta() && !MTX.boum ? Object.assign({}, p, {b: p.b.map(() => 0)}) : p; }; }
+{ const _s = m1Start; m1Start = function () { if (typeof metroState !== 'undefined') metroState.bassString = MTX.note || 0; return _s.apply(this, arguments); }; }
+const MTX_X = '<i class="mtx-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></i>';
 // Médi = lecture
 { const _h = m1HTML; m1HTML = function () {
   let s = _h.apply(this, arguments);
@@ -25489,6 +25539,17 @@ function m1Reset() {
   s = s.replace(/<div class="m1-gol">[\s\S]*<\/div>$/, '');
   s = s.replace('<div class="m1-medi" id="m1-medi">', `<button type="button" class="m1-medi m1-mb${MET1.play ? ' on' : ''}" id="m1-medi" onclick="m1Toggle()" aria-label="${MET1.play ? 'Arrêter' : 'Lancer'} le métronome">`);
   s = s.replace(/(<button type="button" class="m1-medi[^>]*>[\s\S]*?<\/svg>)<\/div>/, `$1<span class="m1-pa" id="m1-play" aria-hidden="true">${M1_PLAY}</span></button>`);
+  // Boum : × pour le retirer, ou « Rappeler Boum »
+  s = s.replace(/<div class="m1-row"><span class="m1-who">((?:(?!m1-row)[\s\S])*?)Boum<\/span>(<div class="m1-cells"[^>]*>[\s\S]*?<\/div>)<\/div>/, (m, ic, cells) => MTX.boum
+    ? `<div class="m1-row mtx-b"><button type="button" class="m1-who mtx-who" onclick="m1Drop('b')" aria-label="Retirer Boum">${ic}<span>Boum</span>${MTX_X}</button>${cells}</div>`
+    : `<div class="m1-row off mtx-b"><span class="m1-who">${ic}Boum</span><button type="button" class="m1-call" onclick="m1Add('b')">Rappeler Boum (la batterie)</button></div>`);
+  // Basile : × pour le retirer (l'appeler : le bouton d'avant)
+  s = s.replace(/<div class="m1-row"><span class="m1-who">((?:(?!m1-row)[\s\S])*?)Basile<\/span>(<div class="m1-cells"[^>]*>[\s\S]*?<\/div>)<\/div>/, (m, ic, cells) =>
+    `<div class="m1-row mtx-s"><button type="button" class="m1-who mtx-who" onclick="m1Drop('s')" aria-label="Retirer Basile">${ic}<span>Basile</span>${MTX_X}</button>${cells}</div>`);
+  s = s.replace('<div class="m1-row off"><span class="m1-who">', '<div class="m1-row off mtx-s"><span class="m1-who">');
+  // sous la grille : la note de Basile (s'il est là) et « Réinitialiser »
+  const nt = MET1.bas ? `<div class="mtx-nt" role="radiogroup" aria-label="La note de Basile"><span>Basile joue</span>${MTX_NOTES.map((n, i) => `<button type="button" role="radio" aria-checked="${i === MTX.note}" class="${i === MTX.note ? 'on' : ''}" onclick="m1Note(${i})">${n}</button>`).join('')}</div>` : '';
+  s += `<div class="mtx-ft">${nt}<button type="button" class="mtx-rs" onclick="m1Reset()" aria-label="Réinitialiser le métronome">${MTX_RESET}<span>Réinitialiser</span></button></div>`;
   return s;
 }; }
 { const _p = m1Paint; m1Paint = function () {
