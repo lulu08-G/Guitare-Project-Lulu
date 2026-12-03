@@ -91,8 +91,9 @@ function pfRender() {
   // les deux pastilles égales et centrées ; « Mes fiches » au lieu de « Mes morceaux »
   let h = `<section class="pf-cover p1" style="--tint:${tint}"><button type="button" class="pf-gear" onclick="pfSettings()" aria-label="Réglages">${dsIc('gear', 20)}</button><div class="pf-ch"><button type="button" class="pf-medi" onclick="mpEdOpen()" aria-label="Habiller mon Médi">${mpSVG(me, 104, {anim: 1})}</button>
       <div class="pf-id"><h2 class="pf-nm${P.n ? '' : ' ph'}">${esc(P.n || 'Ton nom')}</h2>
-      <button type="button" class="pf-bio${P.bio ? '' : ' ph'}" onclick="pfEdit('bio')"><span>${esc(P.bio || 'Une phrase sur toi et ta guitare')}</span>${dsIc('edit', 13)}</button></div></div>
-      <div class="pf-bdg">${dfTop().map((d, i) => `<span style="transform:rotate(${[-8, 5, -3, 7][i]}deg)">${dfBadge(d, 54)}</span>`).join('') || '<small>Tes badges de défis s’afficheront ici.</small>'}</div></section>
+      <button type="button" class="pf-bio${P.bio ? '' : ' ph'}" onclick="pfEdit('bio')"><span>${esc(P.bio || 'Une phrase sur toi et ta guitare')}</span>${dsIc('edit', 13)}</button>
+      <small class="pf-st">${pfStats()}</small></div></div>
+      <div class="pf-bdg${dfTop().length ? ' stick' : ''}">${dfTop().map((d, i) => `<span style="transform:rotate(${[-8, 5, -3, 7][i]}deg)">${dfBadge(d, 46)}</span>`).join('') || '<small>Tes badges de défis s’afficheront ici.</small>'}</div></section>
     <div class="pf-chips q1"><button type="button" class="pf-chip fl" onclick="dfOpen()">${dsIc('fire', 18)}<b>${n}</b>jour${n > 1 ? 's' : ''} d’affilée</button><button type="button" class="pf-chip" onclick="dfOpen()">Mes défis${dsIc('rt', 14)}</button></div>`;
   if (pin4.length) h += `<section class="ds-sec"><div class="ds-sh"><h2>Mes 4 morceaux</h2><small>appui long pour épingler</small></div><div class="pf-pin4">${pin4.map(s => `<button type="button" class="prf-song" data-id="${s.id}">${dsPoch(s.title, 72, 12, (P.pins || []).includes(s.id))}<b>${esc(s.title)}</b></button>`).join('')}</div></section>`;
   const media = sheets.flatMap(s => (s.media || []).filter(m => /video|audio/.test(m.type || m.kind || '') || m.mediaId).map(m => ({s, m})));
@@ -101,6 +102,12 @@ function pfRender() {
   else h += media.length ? `<div class="pf-grid tk">${media.sort((a, b) => (b.m.at || 0) - (a.m.at || 0)).map(({s, m}) => fpPoch(m).replace(/onclick="[^"]*"/, `onclick="pfTake('${s.id}','${m.id}',this)"`).replace('</small>', ` · ${esc(s.title)}</small>`)).join('')}</div>` : `<p class="pf-empty">Tes prises audio et vidéo arriveront ici. Enregistre-les depuis une fiche.</p>`;
   $('plus-body').innerHTML = h;
   pfBind(); if (PF.tab === 1) pfHydrate(media);
+}
+// 03/12 (maquette profil 1) : la ligne « 9 fiches · 0 prise · 3 badges » sous la phrase
+function pfStats() {
+  const f = sheets.length, p = sheets.reduce((a, s) => a + (s.media || []).filter(m => /video|audio/.test(m.type || m.kind || '') || m.mediaId).length, 0), b = DF.filter(d => dfTier(d)).length;
+  const pl = (n, w) => n + ' ' + w + (n > 1 ? 's' : '');
+  return pl(f, 'fiche') + ' · ' + pl(p, 'prise') + ' · ' + pl(b, 'badge');
 }
 // Mes prises (Lucas, 30/11) : un toucher lit la prise sur place (vidéo ou audio), sans passer par la fiche
 function pfTake(sid, mid, el) {

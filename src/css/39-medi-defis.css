@@ -187,11 +187,7 @@ body.ds-beta #plus-body{max-width:720px;margin:0 auto}
 .pf-grid.tk{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:700px){.pf-grid.tk{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-/* 02/12 nuit : Découvrir tourne sur lui-même en passant du gris à l'orange (au lieu du petit saut) */
-body.beta #tabbar #tb-trouver.on .ic-f{animation:tbxSpin .7s ease-in-out}
-body.beta #tabbar #tb-trouver.on .tbx-orb{animation:none}
-@keyframes tbxSpin{0%{transform:rotateY(0);filter:grayscale(1) brightness(.75)}24.9%{filter:grayscale(1) brightness(.75)}25%{transform:rotateY(90deg);filter:none}100%{transform:rotateY(360deg);filter:none}}
-@media (prefers-reduced-motion:reduce){body.beta #tabbar #tb-trouver.on .ic-f{animation:none}}
+
 /* 03/12 (profil 1, pastilles 1) */
 .pf-cover.p1{position:relative}
 .pf-cover.p1 .pf-gear{position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:22px;border:0;background:none;color:var(--cream2);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:1}
@@ -204,3 +200,9 @@ h2.pf-nm{margin:0;cursor:default}
 .pf-chips.q1 .pf-chip.fl b{font-size:22px;color:var(--gold);margin-right:1px}
 .pf-chips.q1 .pf-chip.fl .ds-i{color:var(--gold)}
 .pf-chips.q1 .pf-chip:not(.fl){color:var(--cream)}.pf-chips.q1 .pf-chip:not(.fl) .ds-i{color:var(--cream3)}
+
+/* 03/12 (retour de Lucas : comme la maquette profil 1) : la ligne des chiffres, les badges qui dépassent sous la carte */
+.pf-st{display:block;margin-top:4px;color:var(--cream2);font:600 12.5px var(--sans)}
+.pf-cover.p1 .pf-bdg.stick{gap:6px;margin:8px 0 -36px;min-height:0}
+.pf-cover.p1 .pf-bdg.stick>span{background:var(--bg);border-radius:50%;padding:2px}
+.pf-cover.p1:has(.pf-bdg.stick)+.pf-chips.q1{margin-top:48px}
