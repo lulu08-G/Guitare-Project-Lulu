@@ -41,7 +41,7 @@ function navCloseTop() {
   const mn = document.querySelector('#sv-menu.open, .hm-menu.open, .pv-menu.open'); if (mn) { mn.classList.remove('open'); return true; }
   // les pages dans un écran : un mur ouvert, un test du Labo, un exercice
   if (curView === 'blocs' && blocCur) { blocBack(); return true; }
-  if (curView === 'labo' && lab.view !== 'home') { labGo(lab.view === 'tests' || lab.view === 'tests26' ? 'home' : labGroup(lab.view).home); return true; }
+  if (curView === 'labo' && lab.view !== 'home') { labGo('home'); return true; }
   if (curView === 'exo' && exoCur) { exoBack(); return true; }
   return false;
 }

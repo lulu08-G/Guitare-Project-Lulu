@@ -42,7 +42,7 @@ function cofHTML() {
     <h2 class="cof-t">Mes prises</h2>
     ${all.length ? groups.map(g => `<p class="cof-day">${g.k}</p><div class="cof-g">${g.l.map(cofTile).join('')}</div>`).join('')
       : `<div class="fp-empty">${mediSVG('curieuse', {size: 40})}<p>Joue, et garde-le ici : un audio ou une vidéo, avec ou sans fiche.</p></div>`}
-    <button type="button" class="cof-lab" onclick="go('labo')">Le labo de tests ›</button>`;
+    ${IS_TEST ? `<button type="button" class="cof-lab" onclick="go('labo')">Le labo de tests ›</button>` : ''}`;
 }
 function cofRender() {
   const h = $('cof-body'); if (!h) return;
@@ -149,7 +149,6 @@ async function cofLinkSave() {
     if (curView === 'cof' && w !== 'cof') { if (cofIsBox(cur)) cur = COF.cur0; cofLinkClose(); }
     const r = _go.apply(this, arguments); if (w === 'cof' && curView === 'cof') cofRender(); return r;
   };
-  const _sub = renderSubnav; renderSubnav = function (w) { if (w === 'cof') { curView = w; document.querySelectorAll('.subnav,.tr-head').forEach(e => e.remove()); return; } return _sub.apply(this, arguments); };
   // la boîte du coffre n'est pas une fiche : on la garde à part
   const _fs = fpSave; fpSave = async function () { if (cofIsBox(cur)) { cofSave(); return; } return _fs.apply(this, arguments); };
   const _vs = viewSheet; viewSheet = function (id) {

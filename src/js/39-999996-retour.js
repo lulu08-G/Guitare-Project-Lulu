@@ -11,7 +11,6 @@ const NAVX = [
   ['#sh-pop.on', () => shClose()],
   ['#fh-pop.on', () => fhClose()],
   ['.mcr-pop', () => mcrClose()],
-  ['#lbc-ov', () => lbcOvClose()],
   ['#we:not([hidden])', () => weClose(true)],
   ['.lb3-reo.on', () => lb3ReoClose()]
 ];

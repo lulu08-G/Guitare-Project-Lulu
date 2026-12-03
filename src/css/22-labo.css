@@ -63,3 +63,4 @@
 .lab-q button.on{background:var(--gold);color:var(--ink)}
 .lab-form textarea{width:100%;box-sizing:border-box;border-radius:14px;border:0;background:var(--card2);color:var(--cream);padding:10px 12px;font:14px/1.4 var(--sans);resize:vertical}
 .lab-save{min-height:50px}
+.lab-cards{display:flex;flex-direction:column;gap:10px;margin:14px 0 18px}

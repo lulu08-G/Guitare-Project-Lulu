@@ -1,9 +1,11 @@
-/* 03/12 — Réglages : conseils (Médi professeur) et mini-cours (bêta) */
-.rgm{display:flex;flex-direction:column;margin:18px 0 6px}
-.rgm-h{font:800 22px var(--display);color:var(--cream);margin:0 0 10px}
-.rgm-sw.shv-sw{min-height:64px;border-radius:0;background:var(--card)}
-.rgm-sw.shv-sw:nth-of-type(1){border-radius:18px 18px 0 0;border-bottom:1px solid var(--card2)}.rgm-sw.shv-sw:last-child{border-radius:0 0 18px 18px}
+/* Réglages du Profil (04/12) : la section Médi (conseils, mini-cours) et les logos des lignes */
+.rgm .rgm-sw.shv-sw{width:100%;min-height:64px;padding:0 4px;border-radius:0;background:none;text-align:left}
+.rgm .rgm-sw+.rgm-sw{border-top:1px solid var(--card2)}
 .rgm-sw span{display:flex;flex-direction:column;gap:2px;min-width:0}
 .rgm-sw b{font:700 15px var(--sans)}.rgm-sw small{color:var(--cream3);font:500 12.5px var(--sans)}
+.rg-i>svg{width:24px;height:24px;stroke:var(--cream);stroke-width:1.8}
+.rg-i .pk{fill:var(--gold);stroke:none}
+.rg-i .acc-w{width:30px;height:30px;background:none}.rg-i .acc-w svg{width:26px;height:26px}
+.rg-i .cof-met{width:24px;height:24px;stroke:var(--cream)}
 body.no-prof .flr-nb{display:none!important}
 body.no-cours .mcr-fab,body.no-cours .mcr-pop{display:none!important}

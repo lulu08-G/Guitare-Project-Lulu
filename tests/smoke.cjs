@@ -13,7 +13,7 @@ const URL = 'file://' + path.resolve(__dirname, '../index.html');
     p.on('console', m => { if (m.type() === 'error' && !/ERR_|Failed to load resource/.test(m.text())) fail(`${n} console : ${m.text()}`); });
     await p.goto(URL); await p.waitForTimeout(1500);
     const scrollX = async lieu => { if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) fail(`${n} : défilement horizontal (${lieu})`); };
-    for (const v of ['disc', 'home', 'blocs', 'exo', 'cours', 'plus', 'tuner', 'lib', 'metro', 'atelier', 'admin']) {
+    for (const v of ['disc', 'home', 'cof', 'plus', 'tuner', 'metro', 'lib', 'ent', 'labo', 'blocs', 'exo', 'cours', 'atelier', 'privacy', 'admin']) {
       await p.evaluate(v => go(v), v); await p.waitForTimeout(250); await scrollX(v);
     }
     const n0 = await p.evaluate(() => sheets.length);

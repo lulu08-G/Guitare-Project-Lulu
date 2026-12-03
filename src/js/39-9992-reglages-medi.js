@@ -6,15 +6,9 @@ function rgmToggle(k, b) {
   const off = !LS.get(k, false); LS.set(k, off); rgmApply();
   b.classList.toggle('on', !off); b.setAttribute('aria-checked', !off);
 }
-(function rgmInit() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
-  rgmApply();
-  if (typeof pfSettings !== 'function') return;
-  const _ps = pfSettings; pfSettings = function () {
-    const r = _ps.apply(this, arguments);
-    const sb = document.querySelector('#pf-set .pf-setb'); if (!sb) return r;
-    sb.insertAdjacentHTML('beforebegin', `<div class="rgm"><b class="rgm-h">Médi</b>${RGM.map(([k, , t, s]) => { const on = !LS.get(k, false);
-      return `<button type="button" class="shv-sw rgm-sw${on ? ' on' : ''}" role="switch" aria-checked="${on}" onclick="rgmToggle('${k}',this)"><span><b>${t}</b><small>${s}</small></span><i></i></button>`; }).join('')}</div>`);
-    return r;
-  };
-})();
+// la section « Médi » en tête des réglages (renderPlus, 24-5)
+function rgmHTML() {
+  return `<section class="mo-g rgm"><h2>Médi</h2><div class="mo-box">${RGM.map(([k, , t, s]) => { const on = !LS.get(k, false);
+    return `<button type="button" class="shv-sw rgm-sw${on ? ' on' : ''}" role="switch" aria-checked="${on}" onclick="rgmToggle('${k}',this)"><span><b>${t}</b><small>${s}</small></span><i></i></button>`; }).join('')}</div></section>`;
+}
+rgmApply();

@@ -7,11 +7,6 @@
   return _o.apply(this, arguments);
 }; }
 // 11 : l'accordeur et le métronome allument l'onglet Coffre (SPACE_OF = 'train'), mais sans l'ancien bandeau de Répét'
-{ const _r = renderSubnav; renderSubnav = function (v) {
-  if (fsBeta() && (v === 'tuner' || v === 'metro' || v === 'm1')) { curView = v; document.querySelectorAll('.subnav,.tr-head').forEach(e => e.remove()); return; }
-  return _r.apply(this, arguments);
-}; }
-
 /* ── 03/12, 2e tour (choix de Lucas) : une pochette qui ne vient pas → la pochette de Médi, partout ── */
 // image vide ou toute d'une couleur, image cassée sans « error », ou image qui n'arrive pas (réseau lent, hors ligne)
 { const _e = moCvErr; moCvErr = function (el) { if (el && el.parentNode) return _e.apply(this, arguments); }; }

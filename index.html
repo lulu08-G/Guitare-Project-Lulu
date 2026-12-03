@@ -2997,6 +2997,7 @@ body.mj-on{overflow:hidden}
 .lab-q button.on{background:var(--gold);color:var(--ink)}
 .lab-form textarea{width:100%;box-sizing:border-box;border-radius:14px;border:0;background:var(--card2);color:var(--cream);padding:10px 12px;font:14px/1.4 var(--sans);resize:vertical}
 .lab-save{min-height:50px}
+.lab-cards{display:flex;flex-direction:column;gap:10px;margin:14px 0 18px}
 /* ═══════ S'ENTRAÎNER v2 : RÉPÉT' + JEUX (bêta cachée, 20/11) ═══════ */
 :root{--basile:#45cbb2;--basile-bg:#163a33;--basile-ink:#bff3e8;--boum-bg:#23264a;--boum-ink:#dfe2ff;--tchik:#ffd166;--tchik-bg:#3a3216;--tchik-ink:#ffe7a3;--rug:#3a1f24;--amp:#0e0d10;--ok-ink:#0e2a24}   /* couleurs de la bande */
 #lab-body:has(.rp-head,.rp-top .rp-pts,#rp-room){gap:14px}
@@ -5154,58 +5155,6 @@ img.mo-cv.mo-fr{box-sizing:border-box;padding:7%;object-fit:contain}
 }
 @media (max-width:370px){.ent-art{width:120px;height:120px}.ent-card b{font-size:19px}.ent-ring{width:150px;height:150px}}
 .ent-lab{align-self:center;min-height:44px;padding:0 16px;border:0;background:none;color:var(--cream3);font:600 13px var(--sans);cursor:pointer}
-/* ═══ Labo : « Créer une fiche » en copie de test (bêta, 01/12, 39-9978-labo-creer.js) ═══ */
-.lbc-badge{display:inline-flex;align-items:center;font:800 10.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:var(--ink);border-radius:7px;padding:2px 7px;vertical-align:middle}
-.lbc-card .lsn-ci{background:var(--card2)}
-.lbc-z{margin-top:12px;padding:12px;border-radius:16px;border:1.5px dashed var(--border2);display:flex;flex-direction:column;gap:10px}
-.lbc-z.open{border-style:solid;border-color:var(--gold);background:var(--acc-soft)}
-.lbc-zh{display:flex;align-items:center;gap:8px;font:600 13px var(--sans);color:var(--cream3)}.lbc-zh b{color:var(--cream);font:800 14px var(--display)}
-.lbc-tog{border:0;background:none;padding:0;min-height:40px;cursor:pointer;text-align:left;width:100%}
-.lbc-tog small{flex:1;font-size:12px;color:var(--cream3)}.lbc-tog i{font-style:normal;font:700 20px var(--sans);color:var(--cream3)}
-.lbc-tgs{display:flex;flex-wrap:wrap;gap:6px}
-.lbc-tg{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;border:1px dashed var(--border2);background:none;color:var(--cream3);font:600 12.5px var(--sans);cursor:pointer;text-align:left}
-.lbc-tg.on{border:1px solid var(--gold);background:var(--acc-soft);color:var(--gold)}
-.lbc-tg.add{border-style:solid;border-color:var(--gold);color:var(--gold)}
-.lbc-tg small{font-size:11px;opacity:.8}
-.lbc-tg button{border:0;background:none;color:inherit;font:700 16px var(--sans);padding:0 2px;cursor:pointer;min-width:24px;min-height:32px}
-.lbc-dot{position:absolute;right:6px;bottom:6px;width:10px;height:10px;border-radius:5px;background:var(--gold);box-shadow:0 0 0 2px var(--card)}
-.ed-ct{position:relative}
-.lbc-embb{width:100%;margin-top:8px}
-#lbc-ov{position:fixed;inset:0;z-index:70;background:rgba(10,8,12,.62);display:flex;align-items:flex-end;justify-content:center}
-.lbc-sh{position:relative;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--card2);border-radius:26px 26px 0 0;padding:12px 16px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;animation:entUp .3s cubic-bezier(.2,.9,.3,1)}
-.lbc-sh>*{flex:none}
-.lbc-sh h3{margin:4px 0 0;font:800 20px var(--display);color:var(--cream);padding-right:48px}
-.lbc-grab{width:40px;height:4px;border-radius:2px;background:var(--border2);align-self:center}
-.lbc-x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:22px;border:0;background:var(--card);color:var(--cream);font:400 24px/1 var(--sans);cursor:pointer}
-.lbc-h{font:800 14px var(--display);color:var(--cream);margin-top:4px}
-.lbc-dim{margin:0;font-size:13px;color:var(--cream3)}
-.lbc-cl{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:10px 12px}
-.lbc-cl>div{flex:1;min-width:0}.lbc-cl b{display:block;font:700 14px var(--sans);color:var(--cream)}.lbc-cl small{font-size:12px;color:var(--cream3)}
-.lbc-pl{width:44px;height:44px;border-radius:22px;border:0;background:var(--acc-soft);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
-.lbc-pl svg{width:26px;height:26px}
-.lbc-cs{display:flex;flex-wrap:wrap;gap:6px}
-.lbc-c{min-height:40px;padding:0 13px;border-radius:20px;border:0;background:var(--card);color:var(--cream);font:600 13px var(--sans);cursor:pointer}
-.lbc-c.on{background:var(--cream);color:var(--bg)}
-.lbc-steps{display:flex;gap:8px}
-.lbc-step{flex:1;display:flex;align-items:center;justify-content:space-between;gap:4px;background:var(--card);border-radius:14px;padding:6px 6px 6px 10px;flex-wrap:wrap}
-.lbc-step small{width:100%;font:700 10.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--cream3)}
-.lbc-step b{font:800 20px var(--display);color:var(--cream);min-width:24px;text-align:center}
-.lbc-step button{width:36px;height:36px;border-radius:18px;border:0;background:var(--card2);color:var(--cream);font:600 18px var(--sans);cursor:pointer}
-.lbc-neck{background:var(--card);border-radius:14px;padding:6px 8px}
-.lbc-row{display:flex;gap:8px}.lbc-row .mp-btn{flex:1}
-.lbc-chs{display:flex;flex-wrap:wrap;gap:8px}
-.lbc-chs button{min-width:64px;min-height:52px;border-radius:16px;border:0;background:var(--card);color:var(--cream);font:800 20px var(--display);cursor:pointer}
-.lbc-st{display:flex;flex-direction:column;gap:10px}
-.lbc-hi{display:flex;align-items:flex-end;gap:10px}.lbc-hi p{margin:0;background:var(--bulle);color:var(--bulle-ink);border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:14px}
-.lbc-list{display:flex;flex-direction:column;gap:6px;max-height:40vh;overflow-y:auto}
-.lbc-pick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:52px;border:0;border-radius:14px;background:var(--card2);color:var(--cream);padding:8px 12px;text-align:left;cursor:pointer}
-.lbc-pick b{font:700 14px var(--sans)}.lbc-pick small{font-size:12px;color:var(--cream3)}
-.lbc-vt{margin:0;font:800 22px var(--display);color:var(--cream)}
-.lbc-vp{background:var(--card2);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.lbc-vh{font:600 13px var(--sans);color:var(--cream3)}
-.lbc-vchs{display:flex;flex-wrap:wrap;gap:8px}
-.lbc-vc{display:flex;flex-direction:column;align-items:center;gap:2px}.lbc-vc b{font:800 16px var(--display);color:var(--cream)}
-.lbc-mk{font:700 10.5px var(--sans);color:var(--gold);background:var(--acc-soft);border-radius:6px;padding:1px 6px}
 /* ═══ Labo · Créer une fiche (bêta, 01/12, copie du Labo seulement) : les gestes sur un accord, « Saisir à la main », l'éditeur des coups refait (39-9979-creer-gestes.js) ═══ */
 .cg-row{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
 .cg-l{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--cream3)}
@@ -5968,13 +5917,15 @@ body.beta #plus-body .pf-tabs{margin:6px 0 -6px}
 .lb4-rw .cp-cell{flex:none;width:74px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:0;border-radius:12px;padding:6px 2px 4px;color:var(--cream);cursor:pointer;scroll-snap-align:start}
 .lb4-rw .cp-cell b{font:800 15px var(--display)}
 @media (prefers-reduced-motion:reduce){.lb4 .lb4-go .rd{animation:none}}
-/* 03/12 — Réglages : conseils (Médi professeur) et mini-cours (bêta) */
-.rgm{display:flex;flex-direction:column;margin:18px 0 6px}
-.rgm-h{font:800 22px var(--display);color:var(--cream);margin:0 0 10px}
-.rgm-sw.shv-sw{min-height:64px;border-radius:0;background:var(--card)}
-.rgm-sw.shv-sw:nth-of-type(1){border-radius:18px 18px 0 0;border-bottom:1px solid var(--card2)}.rgm-sw.shv-sw:last-child{border-radius:0 0 18px 18px}
+/* Réglages du Profil (04/12) : la section Médi (conseils, mini-cours) et les logos des lignes */
+.rgm .rgm-sw.shv-sw{width:100%;min-height:64px;padding:0 4px;border-radius:0;background:none;text-align:left}
+.rgm .rgm-sw+.rgm-sw{border-top:1px solid var(--card2)}
 .rgm-sw span{display:flex;flex-direction:column;gap:2px;min-width:0}
 .rgm-sw b{font:700 15px var(--sans)}.rgm-sw small{color:var(--cream3);font:500 12.5px var(--sans)}
+.rg-i>svg{width:24px;height:24px;stroke:var(--cream);stroke-width:1.8}
+.rg-i .pk{fill:var(--gold);stroke:none}
+.rg-i .acc-w{width:30px;height:30px;background:none}.rg-i .acc-w svg{width:26px;height:26px}
+.rg-i .cof-met{width:24px;height:24px;stroke:var(--cream)}
 body.no-prof .flr-nb{display:none!important}
 body.no-cours .mcr-fab,body.no-cours .mcr-pop{display:none!important}
 /* 03/12 — le lecteur d'une prise, L1C (bêta) */
@@ -6733,7 +6684,7 @@ body.beta #more-opts .rm{min-height:44px;min-width:44px;display:inline-flex;alig
       <button class="nav-link" id="nl-plus" onclick="go('plus')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4.500 14-4.500 15 0"/></svg>Moi</button>
       <button class="nav-link nl-create" id="nl-creer" onclick="createAsk(event)" aria-label="Créer une fiche"><svg class="nl-pick" viewBox="-10 -10 220 240" aria-hidden="true"><g class="tb-pk"><g transform="rotate(-14 100 110)"><path d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z"/></g><path class="tb-plus" d="M100 54 V130 M62 92 H138"/></g></svg>Créer</button>
     </div>
-    <div class="nav-tools"><button type="button" class="tun-btn" onclick="go('tuner')" aria-label="Accordeur" title="Accordeur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0116 0"/><path d="M12 16l4-6"/><circle cx="12" cy="16" r="1.3"/></svg></button><button type="button" class="vol-btn" onclick="volPop(this,event)" aria-label="Volume" title="Volume"></button></div>
+    <div class="nav-tools"></div>
   </div>
 </nav>
 
@@ -7126,7 +7077,7 @@ body.beta #more-opts .rm{min-height:44px;min-width:44px;display:inline-flex;alig
     <div class="hm-top hide-m"><h1>Confidentialité</h1></div>
     <p class="priv-lead">Guitar Memory n’a pas de compte, pas de publicité et ne suit pas ce que tu fais. Tes fiches restent sur ton appareil.</p>
     <h2>Ce qui reste sur ton appareil</h2>
-    <p>Tes fiches, tes enregistrements, tes photos et tes réglages sont rangés dans le stockage de ton navigateur ou de l’app. Rien n’est envoyé à un serveur. Si tu effaces les données du site ou désinstalles l’app, elles disparaissent : pense à « Sauvegarder toutes mes fiches » (menu ⋯ de Fiches). Le fichier de sauvegarde t’appartient, tu le ranges où tu veux.</p>
+    <p>Tes fiches, tes enregistrements, tes photos et tes réglages sont rangés dans le stockage de ton navigateur ou de l’app. Rien n’est envoyé à un serveur. Si tu effaces les données du site ou désinstalles l’app, elles disparaissent : pense à « Sauvegarder toutes mes fiches » (Profil › Réglages). Le fichier de sauvegarde t’appartient, tu le ranges où tu veux.</p>
     <h2>Le micro</h2>
     <p>L’app demande le micro seulement quand tu lances l’accordeur ou que tu enregistres. Le son est analysé sur ton appareil et n’est envoyé nulle part.</p>
     <h2>Ce qui passe par d’autres services</h2>
@@ -12776,7 +12727,7 @@ function navCloseTop() {
   const mn = document.querySelector('#sv-menu.open, .hm-menu.open, .pv-menu.open'); if (mn) { mn.classList.remove('open'); return true; }
   // les pages dans un écran : un mur ouvert, un test du Labo, un exercice
   if (curView === 'blocs' && blocCur) { blocBack(); return true; }
-  if (curView === 'labo' && lab.view !== 'home') { labGo(lab.view === 'tests' || lab.view === 'tests26' ? 'home' : labGroup(lab.view).home); return true; }
+  if (curView === 'labo' && lab.view !== 'home') { labGo('home'); return true; }
   if (curView === 'exo' && exoCur) { exoBack(); return true; }
   return false;
 }
@@ -12922,50 +12873,37 @@ function tbPill(sp) {
 addEventListener('resize', () => { tbPillOn = false; const on = document.querySelector('#tabbar button.on'); if (on) tbPill(on.id.slice(3)); });
 function goTrain() { go(SPACE_OF[curView] === 'train' ? curView : 'blocs'); }
 let curView = 'home';
-const SUBNAV = {
-  train: [['blocs', 'Murs'], ['exo:feel', 'Suites d’accords'], ['exo:rhy', 'Rythmes']]
-};
-function renderSubnav(v) {
-  curView = v;
-  document.querySelectorAll('.subnav,.tr-head').forEach(e => e.remove());
-  const sp = SPACE_OF[v], items = SUBNAV[sp]; if (!items) return;
-  const view = $('v-' + v);
-  const cur = v === 'exo' ? 'exo:' + (typeof exoMode !== 'undefined' && exoMode === 'rhy' ? 'rhy' : 'feel') : v;
-  const el = document.createElement('div'); el.className = 'subnav seg-big tr-seg'; el.setAttribute('role', 'tablist');
-  el.innerHTML = items.map(([k, l]) => { const [vv, m] = k.split(':'), on = k === cur;
-    const act = m ? `rccStop();feelStop();exoCur=null;exoMode='${m}';${m === 'rhy' ? 'rcz.cur=null;' : ''}go('exo');exoRender()` : `go('${vv}')`;
-    return `<button type="button" role="tab" aria-selected="${on}" class="${on ? 'on' : ''}" onclick="${act}">${l}</button>`; }).join('');
-  const hd = document.createElement('div'); hd.className = 'tr-head';
-  hd.innerHTML = `<h1>Débloque ton jeu</h1>${fsBeta() ? accPill() : ''}<button type="button" class="btn-icon tr-metro" onclick="go('metro')" aria-label="Métronome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 H16 L20 21 H4 Z"/><path class="o" d="M12 16 L17 6"/></svg></button>`;
-  view.insertBefore(el, view.firstChild); view.insertBefore(hd, el);
-}
+// 04/12 : plus de sous-navigation « Débloque ton jeu » (l'ancien S'entraîner) : on retient la vue, c'est tout
+function renderSubnav(v) { curView = v; }
 // Moi : outils, mes fiches, l'appli
 const IS_ADMIN = (() => { try { const q = new URLSearchParams(location.search); if (q.has('admin')) LS.set('gms_admin', q.get('admin') !== '0'); } catch (e) {} return !!LS.get('gms_admin', false); })();
-function renderPlus() {   // « Moi » : outils, mes fiches, l'appli (refonte du 18/11)
-  const ic = d => `<span class="mo-i"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></span>`;
+// Les réglages du Profil (04/12, Lucas) : Médi, Outils, Mes fiches, L'appli ; « Tests » seulement avec ?beta
+const RG_PK = (x, y, s, r) => `<path class="pk" transform="translate(${x} ${y}) rotate(${r}) scale(${s}) translate(-12 -12)" d="M12 20.2c-.8 0-5.8-5.5-6.2-9.4C5.5 7 8.3 4.4 12 4.4s6.5 2.6 6.2 6.4c-.4 3.9-5.4 9.4-6.2 9.4z"/>`;
+const RG_IC = {   // les logos de l'appli ; les nouveaux : un médiator orange dans un trait craie
+  chords: '<rect x="5" y="3.5" width="14" height="17" rx="2.6"/><path d="M9.7 3.5v17M14.3 3.5v17M5 9h14M5 14.5h14"/>' + RG_PK(14.3, 11.8, .42, 0),
+  save: '<path d="M4.5 14.5v3.5A2.5 2.5 0 007 20.5h10a2.5 2.5 0 002.5-2.5v-3.5"/><path d="M12 2.4v2.4"/>' + RG_PK(12, 10.4, .62, 0),
+  load: '<path d="M4.5 14.5v3.5A2.5 2.5 0 007 20.5h10a2.5 2.5 0 002.5-2.5v-3.5"/><path d="M12 17.4v-2"/>' + RG_PK(12, 7.6, .62, 180),
+  privacy: '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/>' + RG_PK(12, 11.4, .4, 0),
+  labo: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7.5 15h9"/>'
+};
+function renderPlus() {
   const CH = '<svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14"/></svg>';
-  const row = (act, i, t, d) => `<button type="button" class="mo-row" onclick="${act}">${ic(i)}<span class="mo-t"><b>${t}</b><small>${d}</small></span>${CH}</button>`;
+  const svg = k => `<span class="mo-i rg-i"><svg viewBox="0 0 24 24" aria-hidden="true">${RG_IC[k]}</svg></span>`;
+  const row = (act, ic, t, d) => `<button type="button" class="mo-row" onclick="${act}">${ic}<span class="mo-t"><b>${t}</b><small>${d}</small></span>${CH}</button>`;
   const grp = (t, rows) => `<section class="mo-g"><h2>${t}</h2><div class="mo-box">${rows.join('')}</div></section>`;
   const at = LS.get('gms_backup_at', 0), days = at ? Math.floor((Date.now() - at) / 864e5) : -1;
   const bk = days < 0 ? 'Jamais sauvegardé sur cet appareil' : days === 0 ? 'Dernière sauvegarde : aujourd’hui' : `Dernière sauvegarde : il y a ${days} jour${days > 1 ? 's' : ''}`;
-  let h = grp('Outils', [
-    row("go('tuner')", '<path d="M4 16a8 8 0 0116 0"/><path d="M12 16l4-6"/><circle cx="12" cy="16" r="1.3"/>', 'Accordeur', 'Accorde ta guitare au micro'),
-    row("go('metro')", '<path d="M8 21h8l-2-17h-4z"/><path d="M12 15l5-8"/>', 'Métronome et bande', 'Le tempo, ou Boum et Basile'),
-    row("go('lib')", '<path d="M6 3v18M12 3v18M18 3v18M3 8h18M3 14h18"/>', 'Accords', 'Tous les doigtés, à écouter'),
-    row("go('atelier')", '<rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.2 9.2l4.6 2.8-4.6 2.8z"/>', 'Tutos', 'Chercher un tuto pour un morceau')]);
+  let h = typeof rgmHTML === 'function' ? rgmHTML() : '';
+  h += grp('Outils', [
+    row("go('tuner')", `<span class="mo-i rg-i"><span class="acc-w">${COF_TUN}</span></span>`, 'Accordeur', 'Accorde ta guitare au micro'),
+    row("go('metro')", `<span class="mo-i rg-i">${COF_MET()}</span>`, 'Métronome', 'Le tempo, avec Boum et Basile'),
+    row("go('lib')", svg('chords'), 'Accords', 'Tous les doigtés')]);
   h += grp('Mes fiches', [
-    row('backupAll()', '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>', 'Sauvegarder toutes mes fiches', bk),
-    row("document.getElementById('json-in').click()", '<path d="M12 21V9M7 14l5-5 5 5M4 4h16"/>', 'Restaurer ou importer', 'Depuis un fichier de sauvegarde'),
-    row("go('home');startPrintPick()", '<path d="M14 3H6.5A1.5 1.5 0 005 4.5v15A1.5 1.5 0 006.5 21h11a1.5 1.5 0 001.5-1.5V8z"/><path d="M14 3v5h5"/>', 'Créer mon cahier en PDF', 'Tes fiches, prêtes à imprimer')]);
-  h += grp('L’appli', [
-    row("go('privacy')", '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>', 'Confidentialité', 'Tes fiches restent sur ton téléphone')]);
-  if (IS_BETA) h += grp('Tests', [
-    row("go('labo')", '<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7.5 15h9"/>', 'Labo de tests', 'Essaie des idées et donne ton avis')]);
-  if (IS_ADMIN) h += grp('Admin et bêta', [
-    row("go('admin')", '<rect x="3" y="4" width="18" height="13" rx="3"/><path d="M8 21h8M12 17v4"/>', 'Admin', 'Les vidéos des cours'),
-    row("go('tuto')", '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>', 'Recherche de tutos', 'L’ancien écran de recherche (bêta)'),
-    row("go('import')", '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>', 'Importer', 'Depuis une tab ou un texte (bêta)'),
-    row("go('tools')", '<path d="M14.7 6.3a4 4 0 00-5 5L3 18l3 3 6.7-6.7a4 4 0 005-5l-2.4 2.4-2.3-.7-.7-2.3z"/>', 'Sites utiles', 'Les bons sites de guitare (bêta)')]);
+    row('backupAll()', svg('save'), 'Sauvegarder toutes mes fiches', bk),
+    row("document.getElementById('json-in').click()", svg('load'), 'Restaurer ou importer', 'Depuis un fichier de sauvegarde')]);
+  h += grp('L’appli', [row("go('privacy')", svg('privacy'), 'Confidentialité', 'Tes fiches restent sur ton téléphone')]);
+  if (IS_TEST) h += grp('Tests', [row("go('labo')", svg('labo'), 'Labo de tests', 'Essaie des idées et donne ton avis')]);
+  if (IS_ADMIN) h += grp('Admin', [row("go('admin')", svg('labo'), 'Admin', 'Les vidéos des cours')]);
   $('plus-body').innerHTML = h;
 }
 
@@ -15885,36 +15823,17 @@ function animRangee(title, chords) {
     setTimeout(() => bd.remove(), 1400);
   };
 }
-/* ═══════ LABO DE TESTS (19/11) ═══════
-   Caché : il n'apparaît qu'avec ?beta dans l'adresse (retenu sur l'appareil, ?beta=0 le coupe).
-   Six essais de la « scène rythme » (Médi + la bande + ta ligne) et, pour chacun, l'avis du testeur :
-   utile, fun, compris sans aide, encombrant, ça marche. Rien ici ne touche aux fiches.
+/* ═══════ LE LABO DE TESTS ═══════
+   Seulement avec ?beta (IS_TEST) : Réglages › Tests, ou Coffre › « Le labo de tests ».
+   04/12 (Lucas) : on garde trois choses : « Le son de tes prises » (39-996), « Médi chante » (39-997) et l'ancien S'entraîner (vue « ent », 39-9977).
    Les réponses restent sur l'appareil (gms_labo) ; « Envoyer mes réponses » les partage en texte. */
 const LAB_Q = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
-const IS_BETA = (() => { try { if (LAB_Q.has('beta')) LS.set('gms_beta', LAB_Q.get('beta') !== '0'); } catch (e) {} return !!LS.get('gms_beta', false); })();
+// 04/12 (Lucas) : tout ce qui était derrière ?beta est l'appli de tout le monde (IS_BETA toujours vrai).
+// ?beta ne garde que le mode test (IS_TEST, retenu sur l'appareil, ?beta=0 le coupe) : le Labo, le micro de débug, ?test.
+const IS_TEST = (() => { try { if (LAB_Q.has('beta')) LS.set('gms_beta', LAB_Q.get('beta') !== '0'); } catch (e) {} return !!LS.get('gms_beta', false); })();
+const IS_BETA = true;
 const LAB_OPEN = LAB_Q.has('beta') && LAB_Q.get('beta') !== '0';
-
-const LAB_TESTS = [
-  {id: 'ecoute', t: 'Médi écoute, avec la bande', d: 'Sans casque : il entend tes coups, et pas la bande ?'},
-  {id: 'suivre', t: 'Suivre Médi', d: 'La balle ou sur place : lequel tu suis le mieux ?', ask: ['La balle', 'Sur place', 'Pareil']},
-  {id: 'lire', t: 'Lire un rythme sans flèches', d: 'Juste les cases où tu grattes.'},
-  {id: 'variante', t: 'Une variante : le hammer', d: 'Le feu de camp, avec un hammer sur le 3.'},
-  {id: 'devine', t: 'Devine le rythme', d: 'Écoute, puis choisis la bonne ligne.'},
-  {id: 'morceau', t: 'Jouer un morceau', d: 'Avec la bande, ta version ou un audio : lequel sonne le mieux ?', ask: ['La bande', 'Ma version', 'Un audio']}
-];
 const LAB_QS = [['utile', 'Utile ?'], ['fun', 'Fun ?'], ['compris', 'Compris sans aide ?'], ['encombrant', 'Encombrant ?'], ['marche', 'Ça marche ?']];
-// lignes de 8 croches : 1 = on gratte, 'H' = hammer (pas de grattage)
-const LAB_L = {
-  temps: [1, 0, 1, 0, 1, 0, 1, 0],
-  feu: [1, 0, 1, 1, 0, 1, 1, 1],
-  double: [1, 1, 1, 1, 1, 1, 1, 1],
-  reggae: [0, 1, 0, 1, 0, 1, 0, 1],
-  feuH: [1, 0, 1, 1, 'H', 1, 1, 1]
-};
-const LAB_NAMES = {temps: 'Sur le temps', feu: 'Le feu de camp', double: 'Doubler les coups', reggae: 'Reggae'};
-const LAB_DRUMS = {k: [1, 0, 0, 0, 1, 1, 0, 0], s: [0, 0, 1, 0, 0, 0, 1, 0], h: [1, 1, 1, 1, 1, 1, 1, 1]};
-const labGrid = () => grBand(grNew('4/4', 8, 1), null, {drums: LAB_DRUMS});   // la bande du labo, dans une grille du moteur
-const LAB_SUB = ['1', 'et', '2', 'et', '3', 'et', '4', 'et'];
 const TCHIK_SVG = cls => `<svg class="mt-pal ${cls || ''}" viewBox="0 0 200 200" aria-hidden="true"><g class="pv"><ellipse cx="100" cy="34" rx="70" ry="12" fill="#ffe7a3"/><ellipse cx="100" cy="50" rx="70" ry="12" fill="#ffd166"/><rect x="96" y="50" width="8" height="40" fill="#ffd166"/><circle cx="100" cy="140" r="58" fill="#ffd166"/><rect x="76" y="122" width="14" height="28" rx="7" fill="#1a0d02"/><rect x="110" y="122" width="14" height="28" rx="7" fill="#1a0d02"/></g></svg>`;
 
 const lab = {view: 'home', s: null, timer: null, mic: null, res: {}, dv: null, audioEl: null, src: null};
@@ -15934,79 +15853,6 @@ function labStop(keepMic) {
   if (lab.audioEl) { try { lab.audioEl.pause(); } catch (e) {} }
   if (lab.src) { try { lab.src.stop(); } catch (e) {} lab.src = null; }
   document.querySelectorAll('#v-labo .now').forEach(e => e.classList.remove('now'));
-}
-function labPlay(cfg) {   // joué par le moteur unique (07-5-moteur-grille.js)
-  labStop(true);   // le micro de « Médi écoute » reste ouvert
-  const ac = audioReady();
-  const S = lab.s = Object.assign({bpm: 70, bars: 4, count: true, band: true, chords: ['Am'], line: LAB_L.temps, demo: false, mode: 'ball',
-    total: 0, next: ac.currentTime + .15, start: ac.currentTime + .15, expect: [], bandHits: []}, cfg);
-  S.grid = labGrid();
-  labPlace(0);
-  mtPlay({owner: 'lab', at: S.next, dur: () => 60 / S.bpm / 2, cells: (S.bars + (S.count ? 1 : 0)) * 8, endDelay: 80,
-    step: (k, t, d) => { S.total = k; S.next = t; const v = labStep(S, k % 8, Math.floor(k / 8), t, d); S.total = k + 1; S.next = t + d; return v; },
-    vis: (k, t, d, T, v) => { if (lab.s === S) labVis(S, k % 8, v.b, v.isCount, d * 2); },
-    onEnd: () => { const f = S.onEnd; if (lab.s === S) { lab.s = null; if (f) f(S); } },
-    onKill: () => { if (lab.s === S) labStop(true); }});
-}
-function labStep(S, i, bar, t, dur) {
-  const isCount = S.count && bar === 0, b = bar - (S.count ? 1 : 0), chord = S.chords[Math.max(0, b) % S.chords.length];
-  if (isCount) { if (i % 2 === 0) metroClick(t, i === 0); }
-  else {
-    if (S.band) {
-      const g = S.grid;
-      mtBand(g, i, t, chord);
-      if (g.boum.k[i]) S.bandHits.push(t);
-      if (g.boum.s[i]) S.bandHits.push(t);
-    } else if (i % 2 === 0) metroClick(t, i === 0);
-    const v = S.line[i];
-    if (v === 1) {
-      S.expect.push(t);
-      if (S.demo) strumChord(newChord(chord), 0, i % 2 ? 'U' : 'D', t, 1);
-    } else if (v === 'H' && S.demo) {
-      pluck(fretFreq(2, 0, 0), t, .45, .16); pluck(fretFreq(2, 2, 0), t + dur * .5, .6, .13);
-    }
-  }
-  return {b, isCount};
-}
-function labVis(S, i, b, isCount, beatSec) {
-  document.querySelectorAll('#lab-lane .now').forEach(e => e.classList.remove('now'));
-  if (!isCount) { const c = document.querySelector(`#lab-lane .lc[data-i="${i}"]`); if (c) c.classList.add('now'); }
-  if (!isCount && S.band) {
-    if (LAB_DRUMS.k[i] || LAB_DRUMS.s[i]) metroBump(document.querySelector('#lab-band .boum .pv'), LAB_DRUMS.s[i] ? 12 : 7, 260, .12);
-    if (LAB_DRUMS.h[i]) metroBump(document.querySelector('#lab-band .tchik .pv'), 4, 160, .04);
-    if (LAB_DRUMS.k[i]) metroBump(document.querySelector('#lab-band .basile .pv'), 8, 300, .08);
-  }
-  if (i === 0) { const ch = $('lab-chord'); if (ch) ch.textContent = isCount ? 'Prêt ?' : S.chords[b % S.chords.length]; }
-  if (i % 2) return;
-  const beat = i / 2;
-  document.querySelectorAll('#lab-pads i').forEach((p, k) => p.classList.toggle('now', k === beat));
-  const say = $('lab-say'); if (say && isCount) say.textContent = 'Médi compte : ' + (beat + 1);
-  if (say && !isCount && i === 0 && b === 0) say.textContent = S.demo ? 'Écoute Médi jouer la ligne.' : 'À toi : gratte sur les cases orange.';
-  labMedi(S.mode, beat, beatSec);
-}
-// Médi : la balle (saute de chiffre en chiffre et arrive pile sur le temps suivant) ou sur place
-function labPadX(k) { const p = document.querySelectorAll('#lab-pads i')[k], w = $('lab-pads'); return p && w ? p.offsetLeft + p.offsetWidth / 2 : 0; }
-function labPlace(k) {
-  const m = $('lab-medi'); if (!m) return;
-  const mode = lab.s ? lab.s.mode : 'ball', x = mode === 'ball' ? labPadX(k) : ($('lab-pads') ? $('lab-pads').offsetWidth / 2 : 0);
-  m.style.transform = `translateX(${x - m.offsetWidth / 2}px)`;
-}
-function labMedi(mode, beat, beatSec) {
-  const m = $('lab-medi'); if (!m || !m.animate) return;
-  const w = m.offsetWidth / 2;
-  if (mReduced()) return;
-  m.getAnimations().forEach(a => a.cancel());
-  if (mode === 'place') {
-    const x = $('lab-pads').offsetWidth / 2 - w, h = beat === 0 ? 34 : 18;
-    m.style.transform = `translateX(${x}px)`;
-    m.animate([{transform: `translateX(${x}px) scale(1.14,.86)`}, {transform: `translateX(${x}px) translateY(-${h}px)`, offset: .35}, {transform: `translateX(${x}px)`}], {duration: Math.min(520, beatSec * 850), easing: 'ease-out'});
-    return;
-  }
-  const x0 = labPadX(beat) - w, x1 = labPadX((beat + 1) % 4) - w, h = beat === 3 ? 70 : 42;
-  m.animate([{transform: `translateX(${x0}px) scale(1.14,.86)`}, {transform: `translateX(${x0}px)`, offset: .08},
-    {transform: `translateX(${(x0 + x1) / 2}px) translateY(-${h}px)${beat === 3 ? ' rotate(-16deg)' : ''}`, offset: .5}, {transform: `translateX(${x1}px)`}],
-    {duration: beatSec * 1000, easing: 'linear'});
-  m.style.transform = `translateX(${x1}px)`;
 }
 
 /* ── le micro : on compte les attaques (aigus seulement : la grosse caisse et la basse passent dessous) ── */
@@ -16035,152 +15881,22 @@ async function labMicOn(aec) {
 function labMicOff() { const M = lab.mic; if (!M) return; cancelAnimationFrame(M.raf); M.st.getTracks().forEach(t => t.stop()); lab.mic = null; }
 
 /* ── écrans ── */
+const LAB_OLD_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/></svg>';
+function labHomeHTML() {
+  return `<div class="rp-top"><div><small>Tests</small><h1>Le labo</h1></div></div>
+    ${mediBulle('curieuse', 'Ici on essaie des idées. Fais chaque test, puis dis ce que tu en penses : sans pitié !', {size: 56, cls: 'lab-medi-b'})}
+    <div class="lab-cards">${lsnCardHTML()}${mnCardHTML()}
+      <button type="button" class="lsn-card done" onclick="go('ent')"><span class="lsn-ci">${LAB_OLD_IC}</span><span class="lsn-cc"><small>Les anciennes pages</small><b>L’ancien S’entraîner</b><small>Métronome, mini-jeux, les déclics</small></span><i aria-hidden="true">›</i></button></div>
+    <div class="lab-foot"><button type="button" class="btn btn-primary" onclick="labExport()">Envoyer mes réponses</button></div>`;
+}
 function labRender() {
   const h = $('lab-body'); if (!h) return;
-  if (lab.view === 'home') { rpRender(); return; }   // S'entraîner v2 (39-9)
-  if (lab.view === 'tests') { h.innerHTML = labHomeHTML(); return; }
-  if (lab.view === 'tests26') { h.innerHTML = l26HomeHTML(); return; }
-  if (lab.view === 'l27-son') { h.innerHTML = lsnHTML(); lsnAfter(); return; }
-  if (lab.view === 'l27-medi') { h.innerHTML = mnHTML(); return; }   // Médi chante (39-997)   // le son de tes prises (39-996)
-  const G = labGroup(lab.view), T = G.list.find(x => x.id === lab.view);
-  if (!T) { lab.view = 'home'; labRender(); return; }
-  h.innerHTML = `<div class="lab-top"><button type="button" class="mt-back" onclick="labGo('${G.home}')" aria-label="Retour aux tests"><svg viewBox="0 0 10 16"><path d="M8 2 L2 8 L8 14"/></svg></button><div><small>Labo · test ${G.list.indexOf(T) + 1} sur ${G.list.length}</small><h1>${T.t}</h1></div></div>
-    <div id="lab-test">${labTestHTML(T.id)}</div>${labFormHTML(T)}`;
-  labAfterRender(T.id);
+  if (lab.view === 'l27-son') { h.innerHTML = lsnHTML(); lsnAfter(); return; }   // le son de tes prises (39-996)
+  if (lab.view === 'l27-medi') { h.innerHTML = mnHTML(); return; }   // Médi chante (39-997)
+  lab.view = 'home'; h.innerHTML = labHomeHTML();
 }
 function labGo(v) { labStop(); lab.view = v; labRender(); window.scrollTo(0, 0); }
-// les deux séries de tests : celle du 19/11 et celle du 26/11 (39-95-labo-26-11.js)
-const labGroup = id => /^l27-/.test(id) ? {list: LAB_TESTS27, home: 'home'} : /^l26-/.test(id) ? {list: LAB_TESTS26, home: 'tests26'} : {list: LAB_TESTS, home: 'tests'};
-function labHomeHTML() {
-  const A = labAns(), n = LAB_TESTS.filter(t => A[t.id]).length;
-  return `<div class="rp-top"><button type="button" class="mt-back" onclick="labGo('home')" aria-label="Retour à S’entraîner">${RP_BACK}</button><div><small>Labo</small><h1>Les tests du 19/11</h1></div></div>
-    ${mediBulle('curieuse', 'Ici on essaie des idées. Fais chaque test, puis dis ce que tu en penses : sans pitié !', {size: 56, cls: 'lab-medi-b'})}
-    <div class="lab-list">${LAB_TESTS.map((t, k) => `<button type="button" class="lab-card${A[t.id] ? ' done' : ''}" onclick="labGo('${t.id}')"><span class="lab-n">${A[t.id] ? '<svg viewBox="0 0 12 10" aria-hidden="true"><path d="M1.5 5 L4.5 8 L10.5 2"/></svg>' : k + 1}</span><span class="lab-ct"><b>${t.t}</b><small>${t.d}</small></span></button>`).join('')}</div>
-    <div class="lab-foot"><span>${n} test${n > 1 ? 's' : ''} sur ${LAB_TESTS.length} faits</span>
-      <button type="button" class="btn btn-primary" onclick="labExport()" ${n ? '' : 'disabled'}>Envoyer mes réponses</button></div>`;
-}
-function labSceneHTML(mode) {
-  return `<section class="lab-scene">
-    <div class="lab-band" id="lab-band">${BOUM_SVG(true, 'boum')}${TCHIK_SVG('tchik')}${BASILE_SVG(true, 'basile')}</div>
-    <div class="lab-stage"><div class="lab-pads" id="lab-pads"><span class="lab-medi" id="lab-medi">${mediSVG('contente', {size: 64, anim: 'still', label: 'Médi'})}</span><i>1</i><i>2</i><i>3</i><i>4</i></div></div>
-    <div class="lab-say" id="lab-say">${mode === 'place' ? 'Médi saute sur place, à chaque temps.' : 'Médi saute de chiffre en chiffre.'}</div>
-  </section>`;
-}
-function labLaneHTML(line, chords) {
-  const cell = (v, i) => `<span class="lc${v === 1 ? ' on' : v === 'H' ? ' h' : ''}${i % 2 ? '' : ' bt'}" data-i="${i}">${v === 'H' ? '<b>H</b>' : '<i></i>'}</span>`;
-  return `<div class="lab-lane" id="lab-lane"><div class="lab-lh"><span class="lab-ch" id="lab-chord">${esc(chords[0])}</span><span class="lab-chs">${chords.map(esc).join(' → ')}</span></div>
-    <div class="lab-g">${LAB_SUB.map((s, i) => `<span class="lh${i % 2 ? '' : ' bt'}">${s}</span>`).join('')}${line.map(cell).join('')}</div></div>`;
-}
-const LAB_PLAY = '<svg viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1 L13 8 L2 15 Z"/></svg>';
-function labTestHTML(id) {
-  if (/^l26-/.test(id)) return l26TestHTML(id);
-  if (id === 'ecoute') return `${labSceneHTML('ball')}${labLaneHTML(LAB_L.temps, ['Am', 'C'])}
-    <div class="lab-steps"><p><b>1.</b> Pose le téléphone à côté de toi, son fort, <b>sans casque</b>. Touche « Étape 1 » et <b>ne joue pas</b> : Médi écoute la bande seule.</p>
-    <p><b>2.</b> « Étape 2 » : gratte sur chaque case orange (une fois par temps).</p></div>
-    <div class="lab-acts"><button type="button" class="btn btn-ghost" onclick="labEcoute(1)">Étape 1 : je ne joue pas</button><button type="button" class="btn btn-primary" onclick="labEcoute(2)">Étape 2 : je joue</button></div>
-    <label class="lab-aec"><input type="checkbox" id="lab-aec" checked> Anti-écho du téléphone (à décocher pour comparer)</label>
-    <div class="lab-res" id="lab-res"></div>`;
-  if (id === 'suivre') return `${labSceneHTML('ball')}${labLaneHTML(LAB_L.temps, ['G', 'D'])}
-    <p class="lab-p">Gratte une fois par temps, en suivant Médi. Essaie les deux, puis dis lequel tu suis le mieux.</p>
-    <div class="lab-acts"><button type="button" class="btn btn-primary" onclick="labRun({mode:'ball',chords:['G','D'],line:LAB_L.temps})">${LAB_PLAY}La balle</button><button type="button" class="btn btn-primary" onclick="labRun({mode:'place',chords:['G','D'],line:LAB_L.temps})">${LAB_PLAY}Sur place</button></div>`;
-  if (id === 'lire') return `<div class="lab-explain"><b>Plus de flèches.</b> Ta main fait l'aller-retour tout le temps : en bas sur les chiffres, en haut sur les « et ». Tu touches les cordes <b>seulement sur les cases orange</b>.</div>
-    ${labSceneHTML('ball')}${labLaneHTML(LAB_L.feu, ['G', 'C'])}
-    <div class="lab-acts"><button type="button" class="btn btn-ghost" onclick="labRun({demo:true,chords:['G','C'],line:LAB_L.feu,bars:2})">${LAB_PLAY}Écouter Médi</button><button type="button" class="btn btn-primary" onclick="labRun({chords:['G','C'],line:LAB_L.feu})">${LAB_PLAY}À toi</button></div>`;
-  if (id === 'variante') return `<div class="lab-explain">Le feu de camp, mais <b>sur le 3</b> (case H) tu ne grattes pas : pince la corde de <b>Ré à vide</b>, puis fais tomber ton doigt sur la <b>case 2</b> (hammer). Ça marche sur Am et sur C.</div>
-    ${labSceneHTML('ball')}${labLaneHTML(LAB_L.feuH, ['Am', 'C'])}
-    <div class="lab-acts"><button type="button" class="btn btn-ghost" onclick="labRun({demo:true,chords:['Am','C'],line:LAB_L.feuH,bars:2,bpm:66})">${LAB_PLAY}Écouter Médi</button><button type="button" class="btn btn-primary" onclick="labRun({chords:['Am','C'],line:LAB_L.feuH,bpm:66})">${LAB_PLAY}À toi</button></div>`;
-  if (id === 'devine') return `${labSceneHTML('ball')}<div id="lab-dv"></div>`;
-  if (id === 'morceau') {
-    const list = sheets.slice(0, 12), withRec = list.find(s => (s.parts || []).some(p => p.rec));
-    lab.mSheet = lab.mSheet || (withRec || list[0] || {}).id;
-    const s = sheets.find(x => x.id === lab.mSheet), has = s && (s.parts || []).some(p => p.rec);
-    return `${labSceneHTML('place')}
-      <label class="lab-sel">Le morceau <select onchange="lab.mSheet=this.value;labStop();labRender()">${list.map(x => `<option value="${x.id}" ${x.id === lab.mSheet ? 'selected' : ''}>${esc(x.title)}</option>`).join('')}</select></label>
-      <p class="lab-p">Joue le morceau trois fois : avec la bande, par-dessus ta version enregistrée, puis par-dessus un audio du téléphone (l'original par exemple).</p>
-      <div class="lab-acts col"><button type="button" class="btn btn-primary" onclick="labMorceauBande()">${LAB_PLAY}Avec la bande</button>
-      <button type="button" class="btn btn-ghost" onclick="labMorceauRec()" ${has ? '' : 'disabled'}>${LAB_PLAY}Avec ma version${has ? '' : ' (aucune sur ce morceau)'}</button>
-      <label class="btn btn-ghost lab-file">${LAB_PLAY}Avec un audio du téléphone<input type="file" accept="audio/*" onchange="labMorceauFile(this)" hidden></label>
-      <button type="button" class="btn btn-ghost" onclick="labStop()">Stop</button></div>`;
-  }
-  return '';
-}
-function labAfterRender(id) {
-  if (/^l26-/.test(id)) { l26After(id); return; }
-  requestAnimationFrame(() => labPlace(0));
-  if (id === 'devine') labDvNew();
-}
-function labRun(cfg) {
-  labPlay(Object.assign({onEnd: () => { const s = $('lab-say'); if (s) s.textContent = 'Fini. Encore une fois, ou donne ton avis plus bas.'; }}, cfg));
-}
-
-/* test 1 : Médi écoute */
-async function labEcoute(step) {
-  const aec = !!($('lab-aec') || {}).checked;
-  if (!await labMicOn(aec)) return;
-  const res = $('lab-res'); if (res) res.innerHTML = `<p>${step === 1 ? 'Ne joue pas… Médi écoute la bande.' : 'Gratte sur les cases orange !'}</p>`;
-  labPlay({chords: ['Am', 'C'], line: LAB_L.temps, bars: step === 1 ? 2 : 4, bpm: 72, onEnd: S => {
-    const on = (lab.mic ? lab.mic.on : []).filter(o => o.t > S.start + 60 / S.bpm * 4 - .05);   // après la mesure comptée
-    labMicOff();
-    if (step === 1) {
-      // calibration : ce que le micro entend de la bande seule (délai et force)
-      const lat = on.map(o => { const d = S.bandHits.map(h => o.t - h).filter(x => x > -.03 && x < .2); return d.length ? Math.min(...d) : null; }).filter(x => x != null).sort((a, b) => a - b);
-      lab.res = Object.assign(lab.res, {aec, fuite: on.length, lat: lat.length ? lat[lat.length >> 1] : null, rmax: on.reduce((m, o) => Math.max(m, o.r), 0)});
-      res.innerHTML = `<p><b>Étape 1 :</b> Médi a entendu la bande <b>${on.length} fois</b> (idéal : 0), anti-écho ${aec ? 'activé' : 'coupé'}.</p><p>Passe à l'étape 2.</p>`;
-      return;
-    }
-    const R = lab.res, lat = R.lat != null ? R.lat : .06;
-    // on écarte ce qui ressemble à la bande (même moment, pas plus fort que pendant l'étape 1)
-    const mine = on.filter(o => !(R.rmax && o.r < R.rmax * 1.3 && S.bandHits.some(h => Math.abs(o.t - (h + lat)) < .045)));
-    let ok = 0; const used = new Set();
-    S.expect.forEach(e => { const k = mine.findIndex((o, j) => !used.has(j) && Math.abs(o.t - lat - e) < .13); if (k >= 0) { used.add(k); ok++; } });
-    lab.res = Object.assign(R, {aec, entendus: on.length, gardes: mine.length, justes: ok, attendus: S.expect.length});
-    res.innerHTML = `<p><b>Étape 2 :</b> ${ok} coups sur ${S.expect.length} dans le temps.</p>
-      <p class="lab-dim">Détails : ${on.length} sons entendus, ${mine.length} gardés comme « toi » après le tri de la bande ; fuite de la bande à l'étape 1 : ${R.fuite != null ? R.fuite : '?'}.</p>
-      <p>Ce score te semble juste ? Dis-le plus bas.</p>`;
-  }});
-}
-
-/* test 5 : devine le rythme */
-function labDvNew() {
-  const keys = ['temps', 'feu', 'double', 'reggae'], good = keys[Math.floor(Math.random() * keys.length)];
-  const opts = [good, ...keys.filter(k => k !== good).sort(() => Math.random() - .5).slice(0, 2)].sort(() => Math.random() - .5);
-  lab.dv = Object.assign(lab.dv || {round: 0, score: 0}, {good, opts, picked: null});
-  labDvRender();
-}
-function labDvRender() {
-  const D = lab.dv, h = $('lab-dv'); if (!h) return;
-  if (D.round >= 3) { h.innerHTML = `<p class="lab-p"><b>${D.score} sur 3.</b> ${D.score === 3 ? 'Bravo, l’oreille est là.' : 'Rejoue pour t’entraîner.'}</p><div class="lab-acts"><button type="button" class="btn btn-primary" onclick="lab.dv=null;labDvNew()">Rejouer</button></div>`; return; }
-  const mini = l => `<span class="lab-mini">${l.map((v, i) => `<i class="${v === 1 ? 'on' : ''}${i % 2 ? '' : ' bt'}"></i>`).join('')}</span>`;
-  h.innerHTML = `<p class="lab-p">Manche ${D.round + 1} sur 3 : écoute Médi, puis touche la ligne qu’il joue.</p>
-    <div class="lab-acts"><button type="button" class="btn btn-primary" onclick="labRun({demo:true,chords:['G','D'],line:LAB_L['${D.good}'],bars:2})">${LAB_PLAY}Écouter</button></div>
-    <div class="lab-opts">${D.opts.map(k => `<button type="button" class="lab-opt${D.picked ? (k === D.good ? ' ok' : k === D.picked ? ' ko' : '') : ''}" onclick="labDvPick('${k}')" ${D.picked ? 'disabled' : ''}>${mini(LAB_L[k])}<small>${D.picked ? LAB_NAMES[k] : ''}</small></button>`).join('')}</div>
-    ${D.picked ? `<div class="lab-acts"><button type="button" class="btn btn-ghost" onclick="lab.dv.round++;labDvNew()">Manche suivante</button></div>` : ''}`;
-}
-function labDvPick(k) { const D = lab.dv; if (D.picked) return; D.picked = k; if (k === D.good) D.score++; labStop(); labDvRender(); }
-
-/* test 6 : un morceau */
-function labSheet() { return sheets.find(x => x.id === lab.mSheet); }
-function labMorceauBande() {
-  const s = labSheet(); if (!s) return;
-  const p = (s.parts || []).find(x => x.chords && x.chords.length) || {chords: [newChord('G')]};
-  labRun({mode: 'place', bpm: s.bpm || 90, bars: 8, chords: p.chords.map(c => c.name || 'G'), line: [0, 0, 0, 0, 0, 0, 0, 0]});
-}
-async function labMorceauRec() {
-  labStop();
-  const s = labSheet(), p = s && (s.parts || []).find(x => x.rec); if (!p) return;
-  const buf = await recBuffer(p.rec.mediaId); if (!buf) { toast('Prise introuvable', true); return; }
-  const ac = audioReady(), src = ac.createBufferSource(); src.buffer = buf; src.connect(ac.destination);
-  src.start(ac.currentTime + .05, p.rec.start || 0, Math.max(.5, (p.rec.end || buf.duration) - (p.rec.start || 0)));
-  lab.src = src; const say = $('lab-say'); if (say) say.textContent = 'Ta version joue. Joue par-dessus.';
-}
-function labMorceauFile(inp) {
-  const f = inp.files && inp.files[0]; if (!f) return;
-  labStop();
-  if (!lab.audioEl) lab.audioEl = new Audio();
-  lab.audioEl.src = URL.createObjectURL(f); lab.audioEl.play().catch(() => {});
-  const say = $('lab-say'); if (say) say.textContent = 'L’audio joue. Joue par-dessus.';
-  inp.value = '';
-}
+const labGroup = () => ({list: LAB_TESTS27, home: 'home'});
 
 /* ── l'avis du testeur ── */
 function labFormHTML(T) {
@@ -16199,15 +15915,13 @@ function labSet(id, k, v) {
 function labSave(id) {
   const A = labAns(), n = $('lab-note');
   A[id] = Object.assign(A[id] || {}, {note: n ? n.value.trim() : '', at: Date.now()});
-  if (id === 'ecoute' && lab.res) A[id].mesures = lab.res;
-  if (id === 'devine' && lab.dv) A[id].score = lab.dv.score;
   LS.set('gms_labo', A); toast('Merci, avis enregistré !');
   const G = labGroup(id), k = G.list.findIndex(t => t.id === id), nx = G.list.slice(k + 1).find(t => !A[t.id]);
   labGo(nx ? nx.id : G.home);
 }
 async function labExport() {
   const A = labAns();
-  const txt = 'Guitar Memory, labo de tests\n' + (navigator.userAgent || '') + '\n\n' + LAB_TESTS27.concat(LAB_TESTS26, LAB_TESTS, RP_AVIS).filter(t => A[t.id]).map(t => {
+  const txt = 'Guitar Memory, labo de tests\n' + (navigator.userAgent || '') + '\n\n' + LAB_TESTS27.concat(typeof RP_AVIS !== 'undefined' ? RP_AVIS : []).filter(t => A[t.id]).map(t => {
     const a = A[t.id];
     return `■ ${t.t}\n` + (a.choix ? `  Préféré : ${a.choix}\n` : '') + LAB_QS.map(([k, l]) => a[k] ? `  ${l} ${a[k]}\n` : '').join('')
       + (a.score != null ? `  Score : ${a.score}/3\n` : '') + (a.mesures ? `  Mesures : ${JSON.stringify(a.mesures)}\n` : '') + (a.note ? `  Remarque : ${a.note}\n` : '');
@@ -21261,7 +20975,7 @@ const DBG_REPO = 'lulu08-G/Guitare-Project-Lulu';
 const DBG = {wait: [], rec: null, on: false, txt: '', live: '', now: false, err: [], nav: []};
 // les dernières erreurs et les derniers écrans, pour que l'agent n'ait rien à chercher
 (function dbgWatch() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
+  if (!IS_TEST) return;
   const push = m => { DBG.err.push(new Date().toTimeString().slice(0, 8) + ' ' + String(m).slice(0, 300)); if (DBG.err.length > 8) DBG.err.shift(); };
   addEventListener('error', e => push((e.message || 'erreur') + (e.filename ? ` (${String(e.filename).split('/').pop()}:${e.lineno})` : '')));
   addEventListener('unhandledrejection', e => push('promesse : ' + (e.reason && (e.reason.message || e.reason))));
@@ -21274,7 +20988,7 @@ const dbgOut = () => { try { return JSON.parse(localStorage.getItem('gms_dbg_out
 const dbgOutSet = l => { try { localStorage.setItem('gms_dbg_out', JSON.stringify(l)); } catch (e) {} };
 
 (function dbgInit() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
+  if (!IS_TEST) return;
   const b = document.createElement('button'); b.type = 'button'; b.id = 'dbg-fab'; b.setAttribute('aria-label', 'Signaler quelque chose (micro)'); b.innerHTML = DBG_MIC;
   // on peut le glisser de haut en bas pour qu'il ne cache rien
   let y0 = null, t0 = 0, moved = false;
@@ -21537,7 +21251,7 @@ function entHomeHTML() {
     <button type="button" class="ent-card main" onclick="entGo('met')"><span class="t"><b>Le métronome</b><small>Tes rythmes, tes suites d’accords</small><span class="go">${esc(rhn)} · ${rp.bpm}</span></span>${pend}</button>
     <button type="button" class="ent-card" onclick="entGo('jeux')"><span class="t"><b>Les mini-jeux</b><small>Rythme ninja, accords éclair, l’oreille</small><span class="meta">${df.day === today ? `Défi du jour fait · record ${df.best || 0}` : 'Défi du jour : à faire'}</span></span>${notes}</button>
     <button type="button" class="ent-card" onclick="entGo('dc')"><span class="t"><b>Les déclics</b><small>Passer tes murs, pas à pas</small><span class="meta">${dcMeta}</span></span>${path}</button>
-    <button type="button" class="ent-lab" onclick="go('labo')">Le labo de tests ›</button>`;
+    ${IS_TEST ? `<button type="button" class="ent-lab" onclick="go('labo')">Le labo de tests ›</button>` : ''}`;
 }
 
 /* ── le métronome : le cadran, ton rythme, tes accords ── */
@@ -21715,7 +21429,6 @@ function entDcHTML() {
   if (ENT.bpm) rp.bpm = ENT.bpm;
   goTrain = function () { if (curView === 'ent') { entGo('home'); return; } go('ent'); };
   const _go = go; go = function (w) { const r = _go.apply(this, arguments); if (w === 'ent' && curView === 'ent') { rp.band = false; rp.view = 'home'; rp.g = null; ENT.view = 'home'; ENT.sheet = null; ENT.anim = true; entRender(); } return r; };
-  const _sub = renderSubnav; renderSubnav = function (w) { if (w === 'ent') { curView = w; document.querySelectorAll('.subnav,.tr-head').forEach(e => e.remove()); return; } return _sub.apply(this, arguments); };
   const _rr = rpRender; rpRender = function (keep) { if (entOn()) return entRender(keep); return _rr.apply(this, arguments); };
   const _room = rpRoomHTML; rpRoomHTML = function (o) { if (!entOn()) return _room.apply(this, arguments); return _room(Object.assign({}, o, {solo: true})).replace(/<span class="rp-pause">[^<]*<\/span>/, ''); };
   const _pp = rpPaintPlay; rpPaintPlay = function () { _pp.apply(this, arguments); const m = $('ent-met'); if (m) m.classList.toggle('live', !!rp.S && !rp.g); };
@@ -21731,193 +21444,6 @@ function entDcHTML() {
     }
     return _nct.apply(this, arguments);
   };
-})();
-/* ═══════ LABO : « Créer une fiche » en copie de test (bêta, 01/12) ═══════
-   Demande de Lucas : une copie de Créer dans le Labo, sans toucher au vrai Créer. Même éditeur, mais en « mode labo » :
-   la fiche est gardée à part (localStorage gms_labfiche), jamais dans tes fiches. En plus : les embellissements
-   (maquette « chantiers de la fiche » §4 https://claude.ai/artifact/Ee7kghbKMxZ7PGBjkku4or : les classiques de l'accord + « faire le mien »)
-   et « Ce qui peut coincer » (claquer les cordes, palm mute, arrêt net, anticipation…), par partie. Tout est rangé dans
-   p.emb = [{ci, t, s, a, b, at}] et p.tech = [id], dans la fiche du labo seulement. */
-const LBC = {on: false, emb: null, f: null};
-const lbcOn = () => curView === 'ed' && !!(draft && draft._lab);
-const LBC_KEY = 'gms_labfiche';
-const LBC_G = {h: 'Hammer', p: 'Pull', s: 'Glissé', b: 'Tiré', v: 'Vibrato', w: 'Basse qui marche', x: 'Harmonique'};
-const LBC_GD = {h: 'Pose le doigt d’un coup sec : la note sonne sans regratter.', p: 'Tire le doigt vers le bas en accrochant la corde : la note d’en dessous sonne.',
-  s: 'Garde le doigt appuyé et glisse jusqu’à la case d’arrivée.', b: 'Pousse la corde vers le haut : la note monte.', v: 'Fais trembler le doigt sur la corde, la note ondule.',
-  w: 'Les basses montent ou descendent note par note vers l’accord suivant.', x: 'Effleure la corde juste au-dessus de la frette, sans appuyer.'};
-const LBC_AT = [['1', 'sur le 1'], ['1et', 'juste après le 1'], ['3', 'sur le 3'], ['fin', 'à la fin de la mesure'], ['tout', 'à chaque fois']];
-/* les embellissements classiques des formes ouvertes : [geste, corde (1 = aiguë), départ, arrivée, nom] */
-const LBC_CL = {
-  D: [['h', 1, 0, 2, 'Dsus2 vers D'], ['p', 1, 3, 2, 'Dsus4 vers D']], Dm: [['h', 1, 0, 1, 'Dsus2 vers Dm'], ['p', 1, 3, 1, 'Dsus4 vers Dm']],
-  A: [['h', 2, 0, 2, 'Asus2 vers A'], ['p', 2, 3, 2, 'Asus4 vers A']], Am: [['h', 2, 0, 1, 'Asus2 vers Am'], ['p', 2, 3, 1, 'Asus4 vers Am']],
-  E: [['h', 3, 0, 1, 'E5 vers E'], ['p', 3, 2, 1, 'Esus4 vers E']], Em: [['h', 5, 0, 2, 'la basse qui s’allume'], ['h', 4, 0, 2, 'hammer sur la corde de ré']],
-  C: [['h', 4, 0, 2, 'le hammer du C'], ['h', 2, 1, 3, 'C vers Cadd9']], G: [['s', 6, 1, 3, 'glissé de basse vers G'], ['h', 5, 0, 2, 'hammer sur la corde de la']]
-};
-/* ce qui peut coincer dans une fiche : [id, nom, ce que c'est] */
-const LBC_TECH = [
-  ['chop', 'Claquer les cordes après l’accord', 'La main droite tape les cordes et coupe le son net : un « tchak », souvent sur le 2 et le 4.'],
-  ['pm', 'Étouffer avec la paume (palm mute)', 'Le tranchant de la main droite posé sur les cordes près du chevalet : un son sourd et serré.'],
-  ['ring', 'Laisser sonner', 'On gratte une fois et on ne touche plus : l’accord résonne jusqu’au suivant.'],
-  ['stop', 'Arrêt net', 'Tout s’arrête d’un coup (main gauche relâchée ou main droite à plat), puis ça repart.'],
-  ['hold', 'Tenir l’accord (point d’orgue)', 'On garde l’accord plus longtemps que la mesure, souvent à la fin.'],
-  ['push', 'L’accord arrive en avance', 'Le changement tombe juste avant le 1 (sur le « et » du 4) : très courant en pop.'],
-  ['two', 'Deux accords dans une mesure', 'Un accord sur le 1 et le 2, un autre sur le 3 et le 4.'],
-  ['odd', 'Une mesure plus courte ou plus longue', 'Une mesure à 2 ou à 6 temps au milieu d’un morceau en 4.'],
-  ['tempo', 'Le tempo change', 'Ça accélère ou ralentit à un endroit précis (refrain, fin).'],
-  ['rall', 'Ralentir à la fin', 'Les derniers accords ralentissent avant le dernier coup.'],
-  ['bass', 'Basse alternée (le pouce)', 'Le pouce joue la basse, puis une autre basse, entre les coups des autres doigts.'],
-  ['pick', 'Aux doigts (picking)', 'Pas de médiator : le pouce et les doigts pincent les cordes.'],
-  ['thumb', 'Coup de pouce / slap', 'Le pouce frappe les cordes graves pour faire un coup de batterie.'],
-  ['rasg', 'Rasgueado', 'Les doigts se déplient l’un après l’autre sur les cordes : un roulement, flamenco.'],
-  ['harm', 'Harmoniques', 'On effleure la corde sur une frette (12, 7, 5) : un son de cloche.'],
-  ['riff', 'Un riff ou une intro', 'Une phrase de notes, pas des accords : il faut une tablature.'],
-  ['tune', 'Accordage différent', 'Drop D (la 6e corde en ré), open G… les doigtés changent.'],
-  ['rep', 'Répéter / reprise', 'Jouer la partie 2 ou 4 fois, ou revenir au début.'],
-  ['end', 'Une fin différente', 'La dernière fois, la partie se termine autrement.']
-];
-
-/* ── entrer et sortir ── */
-function lbcCardHTML() {
-  const has = !!LS.get(LBC_KEY, null);
-  return `<button type="button" class="lsn-card lbc-card" onclick="lbcStart()"><span class="lsn-ci">${mediSVG('contente', {size: 34, anim: 'still'})}</span><span class="lsn-cc"><small>Nouveau test · Créer une fiche</small><b>Les embellissements</b><small>${has ? 'Ta fiche du labo t’attend' : 'Hammer, glissé, claquer les cordes…'}</small></span><i aria-hidden="true">›</i></button>`;
-}
-function lbcStart() {
-  const lf = LS.get(LBC_KEY, null);
-  const mine = sheets.slice(0, 30).map(s => `<button type="button" class="lbc-pick" onclick="lbcFrom('${s.id}')"><b>${esc(s.title)}</b><small>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</small></button>`).join('');
-  dpOpen('lbc-start', `<div class="lbc-st"><div class="lbc-hi">${mediSVG('contente', {size: 44, anim: 'still'})}<p>C’est une copie de Créer, juste pour tester. Rien ne touche à tes vraies fiches.</p></div>
-    ${lf ? `<button type="button" class="mp-btn or mo-wide" onclick="lbcFrom('lab')">Reprendre « ${esc(lf.title || 'ma fiche du labo')} »</button><button type="button" class="mp-btn dk mo-wide" onclick="lbcView()">Voir ma fiche du labo</button>` : ''}
-    <button type="button" class="mp-btn dk mo-wide" onclick="lbcFrom('new')">Partir de zéro</button>
-    <b class="lbc-h">Ou partir d’une copie de tes fiches</b><div class="lbc-list">${mine}</div></div>`, 'mp-full');
-}
-function lbcFrom(k) {
-  let d;
-  if (k === 'lab') d = clone(LS.get(LBC_KEY, null));
-  else if (k === 'new') { d = newSheet_(); d.parts = [newPart('')]; }
-  else { const s = sheets.find(x => x.id === k); if (!s) return; d = clone(s); d.parts.forEach(p => { delete p.rec; delete p.recAlt; }); }
-  if (!d) return;
-  d._lab = 1; if (k !== 'lab') d.id = 'lab-' + uid();
-  if (!d.parts || !d.parts.length) d.parts = [newPart('')];
-  const o = $('lbc-start'); if (o) o.remove();
-  draft = d; LBC.on = true;
-  openEditor('Créer une fiche · labo');
-  const del = $('ed-del'); if (del) del.style.display = 'none';
-  const t = $('ed-title'); if (t && !t.querySelector('.lbc-badge')) t.insertAdjacentHTML('beforeend', ' <span class="lbc-badge">labo</span>');
-}
-
-/* ── la zone du labo en bas de chaque partie ── */
-const lbcEmbTxt = (e, ch) => `${LBC_G[e.t]}${e.t === 'w' || e.t === 'v' || e.t === 'x' ? '' : ` corde ${e.s} : ${e.a} → ${e.b}`}${ch ? ' · ' + ch : ''}`;
-function lbcZone(pi) {
-  const p = draft.parts[pi]; p.emb = p.emb || []; p.tech = p.tech || [];
-  const embs = p.emb.map((e, k) => `<span class="lbc-tg on">${esc(lbcEmbTxt(e, (p.chords[e.ci] || {}).name))} <small>${esc((LBC_AT.find(a => a[0] === e.at) || [0, ''])[1])}</small><button type="button" onclick="lbcEmbDel(${pi},${k})" aria-label="Retirer">×</button></span>`).join('');
-  const techs = LBC_TECH.map(([id, n]) => `<button type="button" class="lbc-tg${p.tech.includes(id) ? ' on' : ''}" onclick="lbcTech(${pi},'${id}')">${n}</button>`).join('');
-  const open = LBC.open === pi;
-  return `<div class="lbc-z${open ? ' open' : ''}" data-lbc="${pi}">
-    <div class="lbc-zh"><span class="lbc-badge">labo</span><b>Embellissements</b></div>
-    <div class="lbc-tgs">${embs}<button type="button" class="lbc-tg add" onclick="lbcEmbAsk(${pi})">+ Embellir un accord</button></div>
-    <button type="button" class="lbc-zh lbc-tog" onclick="LBC.open=LBC.open===${pi}?null:${pi};renderParts()" aria-expanded="${open}"><b>Ce qui peut coincer</b><small>${p.tech.length ? p.tech.length + ' choisi' + (p.tech.length > 1 ? 's' : '') : 'claquer, étouffer, arrêt net…'}</small><i>${open ? '−' : '+'}</i></button>
-    ${open ? `<div class="lbc-tgs">${techs}</div>` : p.tech.length ? `<div class="lbc-tgs">${p.tech.map(id => `<span class="lbc-tg on">${(LBC_TECH.find(t => t[0] === id) || [0, id])[1]}</span>`).join('')}</div>` : ''}
-  </div>`;
-}
-function lbcTech(pi, id) {
-  const p = draft.parts[pi], t = LBC_TECH.find(x => x[0] === id); p.tech = p.tech || [];
-  const on = !p.tech.includes(id); p.tech = on ? [...p.tech, id] : p.tech.filter(x => x !== id);
-  renderParts(); if (on && t) toast(t[2]);
-}
-function lbcEmbDel(pi, k) { draft.parts[pi].emb.splice(k, 1); renderParts(); }
-function lbcEmbAsk(pi) {
-  const p = draft.parts[pi];
-  if (!p.chords.length) { toast('Ajoute d’abord un accord à cette partie.'); return; }
-  if (p.chords.length === 1) { lbcEmb(pi, 0); return; }
-  lbcOv(`<h3>Embellir quel accord ?</h3><div class="lbc-chs">${p.chords.map((c, ci) => `<button type="button" onclick="lbcEmb(${pi},${ci})">${esc(c.name || '?')}</button>`).join('')}</div>`);
-}
-
-/* ── la feuille « Embellir » : les classiques, puis « faire le mien » ── */
-function lbcOv(html) {
-  let o = $('lbc-ov'); if (!o) { o = document.createElement('div'); o.id = 'lbc-ov'; o.onclick = e => { if (e.target === o) lbcOvClose(); }; document.body.appendChild(o); }
-  o.innerHTML = `<div class="lbc-sh" role="dialog"><span class="lbc-grab"></span><button type="button" class="lbc-x" onclick="lbcOvClose()" aria-label="Fermer">×</button>${html}</div>`;
-}
-function lbcOvClose() { const o = $('lbc-ov'); if (o) o.remove(); LBC.emb = null; }
-function lbcEmb(pi, ci) {
-  fpPopClose(true);
-  const ch = draft.parts[pi].chords[ci]; if (!ch) return;
-  LBC.emb = {pi, ci}; LBC.f = LBC.f || {t: 'h', s: 1, a: 0, b: 2, at: '1et'};
-  lbcEmbRender();
-}
-function lbcEmbRender() {
-  const {pi, ci} = LBC.emb, ch = draft.parts[pi].chords[ci], nm = ch.name || '?', base = nm.replace(/\/.*$/, '').replace(/^([A-G][#b]?m?).*$/, '$1'), cl = LBC_CL[nm] || LBC_CL[base] || [], F = LBC.f;
-  const cls = cl.length ? cl.map((c, k) => `<div class="lbc-cl"><div><b>${LBC_G[c[0]]} · ${esc(c[4])}</b><small>corde ${c[1]} : ${c[2]} → ${c[3]}</small></div>
-      <button type="button" class="lbc-pl" onclick="lbcPlay({t:'${c[0]}',s:${c[1]},a:${c[2]},b:${c[3]}})" aria-label="Écouter">${FB_PLAYO}</button><button type="button" class="mp-btn or" onclick="lbcAdd({t:'${c[0]}',s:${c[1]},a:${c[2]},b:${c[3]},at:'1et'})">Ajouter</button></div>`).join('')
-    : `<p class="lbc-dim">Pas de classique tout prêt pour ${esc(nm)} : fais le tien juste en dessous.</p>`;
-  const chip = (k, v, l) => `<button type="button" class="lbc-c${F[k] === v ? ' on' : ''}" onclick="LBC.f.${k}=${typeof v === 'string' ? `'${v}'` : v};lbcEmbRender()">${l}</button>`;
-  const step = (k, l, mn, mx) => `<div class="lbc-step"><small>${l}</small><button type="button" onclick="LBC.f.${k}=Math.max(${mn},LBC.f.${k}-1);lbcEmbRender()" aria-label="Moins">−</button><b>${F[k]}</b><button type="button" onclick="LBC.f.${k}=Math.min(${mx},LBC.f.${k}+1);lbcEmbRender()" aria-label="Plus">+</button></div>`;
-  const needFrets = !'wvx'.includes(F.t);
-  lbcOv(`<h3>Embellir le ${esc(nm)}</h3>
-    <b class="lbc-h">Les classiques de cet accord</b>${cls}
-    <b class="lbc-h">Faire le mien</b>
-    <div class="lbc-cs">${Object.keys(LBC_G).map(k => chip('t', k, LBC_G[k])).join('')}</div>
-    <p class="lbc-dim">${LBC_GD[F.t]}</p>
-    ${needFrets ? `<div class="lbc-steps">${step('s', 'Corde', 1, 6)}${step('a', 'Départ', 0, 15)}${step('b', 'Arrivée', 0, 15)}</div><div class="lbc-neck">${lbcNeck(F)}</div>` : ''}
-    <b class="lbc-h">Quand, dans le rythme</b><div class="lbc-cs">${LBC_AT.map(([v, l]) => chip('at', v, l)).join('')}</div>
-    <div class="lbc-row"><button type="button" class="mp-btn dk" onclick="lbcPlay(LBC.f)">Écouter</button><button type="button" class="mp-btn or" onclick="lbcAdd(Object.assign({},LBC.f))">Garder</button></div>`);
-}
-function lbcNeck(F) {   // un bout de manche : la corde, la case de départ (creux) et d'arrivée (orange)
-  const n = Math.max(5, Math.max(F.a, F.b) + 1), W = 300, H = 92, x0 = 22, dx = (W - x0 - 8) / n, y = s => 10 + (s - 1) * 14.4;
-  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" aria-hidden="true"><rect x="${x0 - 4}" y="6" width="4" height="${H - 16}" fill="var(--cream)"/>`;
-  for (let k = 1; k <= n; k++) s += `<line x1="${x0 + k * dx}" x2="${x0 + k * dx}" y1="8" y2="${H - 12}" stroke="var(--cream4)"/>`;
-  for (let c = 1; c <= 6; c++) s += `<line x1="${x0}" x2="${W - 8}" y1="${y(c)}" y2="${y(c)}" stroke="${c === F.s ? 'var(--gold)' : 'var(--cream3)'}" stroke-width="${c === F.s ? 2.4 : 1.2}" opacity="${c === F.s ? 1 : .6}"/>`;
-  const X = f => f === 0 ? x0 - 12 : x0 + (f - .5) * dx;
-  s += `<circle cx="${X(F.a)}" cy="${y(F.s)}" r="7" fill="var(--bg)" stroke="var(--gold)" stroke-width="2"/><circle cx="${X(F.b)}" cy="${y(F.s)}" r="8" fill="var(--gold)"/>`;
-  s += `<path d="M${X(F.a) + 8} ${y(F.s) - 9} Q${(X(F.a) + X(F.b)) / 2} ${y(F.s) - 24} ${X(F.b) - 6} ${y(F.s) - 10}" fill="none" stroke="var(--gold)" stroke-width="2"/>`;
-  return s + `<text x="4" y="${y(F.s) + 4}" font-size="10" font-weight="700" fill="var(--cream3)">${F.s}</text></svg>`;
-}
-function lbcPlay(e) {   // l'accord, puis le geste joué sur sa corde
-  if (!LBC.emb) return;
-  const {pi, ci} = LBC.emb, ch = draft.parts[pi].chords[ci], capo = draft.capo || 0, ac = audio();
-  if (ac.state === 'suspended') ac.resume();
-  const t = ac.currentTime + .05; try { strumChord(ch, capo, 'D', t, 1); } catch (er) {}
-  const si = 6 - (e.s || 1), t2 = t + .55;
-  if (e.t === 'w') { [0, 2, 3].forEach((f, k) => pluck(fretFreq(Math.max(0, si), f, capo), t2 + k * .28, .5, .22)); return; }
-  if (e.t === 'v') { for (let k = 0; k < 6; k++) pluck(fretFreq(si, e.b || 0, capo) * (k % 2 ? 1.012 : .992), t2 + k * .09, .25, .1); return; }
-  pluck(fretFreq(si, e.a, capo), t2, .35, .22);
-  if (e.t === 's') for (let f = e.a + (e.b > e.a ? 1 : -1); f !== e.b; f += e.b > e.a ? 1 : -1) pluck(fretFreq(si, f, capo), t2 + .06 * Math.abs(f - e.a), .1, .06);
-  pluck(fretFreq(si, e.t === 'b' ? e.a + 2 : e.b, capo), t2 + (e.t === 's' ? .06 * Math.abs(e.b - e.a) + .04 : .18), .7, e.t === 'p' || e.t === 'h' ? .15 : .2);
-}
-function lbcAdd(e) {
-  const {pi, ci} = LBC.emb, p = draft.parts[pi]; p.emb = p.emb || [];
-  p.emb.push(Object.assign({ci}, e)); lbcOvClose(); renderParts();
-  toast(`${LBC_G[e.t]} ajouté sur le ${p.chords[ci].name || 'l’accord'}.`);
-}
-
-/* ── voir la fiche du labo, comme elle s'afficherait ── */
-function lbcView() {
-  const d = LS.get(LBC_KEY, null); if (!d) { toast('Pas encore de fiche dans le labo.'); return; }
-  const parts = (d.parts || []).map(p => {
-    const ems = p.emb || [], te = p.tech || [];
-    const chs = (p.chords || []).map((c, ci) => { const e = ems.filter(x => x.ci === ci);
-      return `<div class="lbc-vc"><b>${esc(c.name || '?')}</b>${(() => { try { return chordSVG(newChord(c.name), {size: .8}); } catch (er) { return ''; } })()}${e.map(x => `<span class="lbc-mk">${LBC_G[x.t]}</span>`).join('')}</div>`; }).join('');
-    return `<div class="lbc-vp"><div class="lbc-vh">${esc(p.name || 'Partie')}</div><div class="lbc-vchs">${chs}</div>
-      ${ems.length ? `<div class="lbc-tgs">${ems.map(e => `<span class="lbc-tg on">${esc(lbcEmbTxt(e, (p.chords[e.ci] || {}).name))}</span>`).join('')}</div>` : ''}
-      ${te.length ? `<div class="lbc-tgs">${te.map(id => `<span class="lbc-tg">${(LBC_TECH.find(t => t[0] === id) || [0, id])[1]}</span>`).join('')}</div>` : ''}</div>`;
-  }).join('');
-  const o = $('lbc-start'); if (o) o.remove();
-  dpOpen('lbc-view', `<div class="lbc-st"><h2 class="lbc-vt">${esc(d.title || 'Ma fiche du labo')} <span class="lbc-badge">labo</span></h2><small class="lbc-dim">${esc(d.artist && d.artist !== '—' ? d.artist + ' · ' : '')}${d.capo > 0 ? 'capo ' + d.capo : 'sans capo'}</small>${parts}
-    <button type="button" class="mp-btn or mo-wide" onclick="dpClose($('lbc-view'));lbcFrom('lab')">La modifier</button></div>`, 'mp-full');
-}
-
-/* ── branchements (bêta seulement) ── */
-(function lbcInit() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
-  const _home = rpHomeHTML; rpHomeHTML = function () { const h = _home.apply(this, arguments); return h.replace('<div class="rp-tabs"', lbcCardHTML() + '<div class="rp-tabs"'); };
-  // les gestes sur l'accord, « Saisir à la main » et l'éditeur des coups refait : 39-9979-creer-gestes.js (labo seulement)
-  const _save = saveSheet; saveSheet = async function () {
-    if (!(draft && draft._lab)) return _save.apply(this, arguments);   // une fiche du labo ne va JAMAIS dans tes fiches
-    draft.title = ($('f-title').value || '').trim() || 'Ma fiche du labo'; draft.artist = ($('f-artist').value || '').trim();
-    LS.set(LBC_KEY, clone(draft)); edSnap = edSnapOf();
-    toast('Gardée dans le labo. Tes vraies fiches ne bougent pas.');
-    LBC.on = false; go('labo'); setTimeout(lbcView, 350);
-  };
-  const _go = go; go = function (v) { if (v !== 'ed' && LBC.on) { LBC.on = false; lbcOvClose(); } return _go.apply(this, arguments); };
-  const _nct = navCloseTop; navCloseTop = function () { if ($('lbc-ov')) { lbcOvClose(); return true; } return _nct.apply(this, arguments); };
 })();
 /* ═══════ LABO · CRÉER UNE FICHE (bêta, 01/12), SEULEMENT dans la copie du Labo (draft._lab) : les gestes sur un accord, « Saisir à la main » à côté de l'enregistreur, l'éditeur de coups refait ═══════
    Demande de Lucas (après test) : le vrai Créer n'est JAMAIS touché ; dans la copie du Labo, plus de zones en plus sur la page. On touche un accord : sous l'infobulle, les gestes
@@ -21940,7 +21466,7 @@ const CG_IC = {   // une icône par geste, au trait (comme les tuiles de la maqu
 };
 const cgIc = k => `<svg viewBox="0 0 30 30" aria-hidden="true">${CG_IC[k]}</svg>`;
 // 03/12 (Lucas) : le Labo · Créer passe dans le vrai Créer, en bêta (la copie du Labo le garde aussi)
-const cgOn = () => !!(draft && (draft._lab || (typeof fsBeta === 'function' && fsBeta())));
+const cgOn = () => !!draft;
 const CG = {pi: 0, ci: 0, t: null, s: 0, a: null, b: null, at: '1et'};
 const cgCh = () => draft && draft.parts[CG.pi] && draft.parts[CG.pi].chords[CG.ci];
 const cgTxt = e => `${CG_G[e.t]} · corde ${e.s}${CG_ONE(e.t) ? ', case ' + e.b : ` · ${e.a} → ${e.b}`}`;
@@ -23003,7 +22529,7 @@ function flrDone() { flrSet('lire'); }
    tes propres fiches, rien d'inventé (pas de compteur de cœurs d'autres gens). Les versions d'autres guitaristes viendront avec les comptes.
    Avec ?beta&test (adresse seulement, jamais retenu sur l'appareil) : une vingtaine de guitaristes d'exemple pour tester la mise en page
    (noms longs, beaucoup d'accords, zéro cœur, 10 000 cœurs, sans pochette). Un bandeau le dit, et rien n'est jamais écrit dans le carnet. */
-const DVV_TEST = (() => { try { return !!IS_BETA && LAB_Q.has('test') && LAB_Q.get('test') !== '0'; } catch (e) { return false; } })();
+const DVV_TEST = (() => { try { return !!IS_TEST && LAB_Q.has('test') && LAB_Q.get('test') !== '0'; } catch (e) { return false; } })();
 const dvvOn = () => typeof fsBeta === 'function' && fsBeta();
 const dvvTest = () => DVV_TEST && dvvOn();
 
@@ -23592,18 +23118,12 @@ function rgmToggle(k, b) {
   const off = !LS.get(k, false); LS.set(k, off); rgmApply();
   b.classList.toggle('on', !off); b.setAttribute('aria-checked', !off);
 }
-(function rgmInit() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
-  rgmApply();
-  if (typeof pfSettings !== 'function') return;
-  const _ps = pfSettings; pfSettings = function () {
-    const r = _ps.apply(this, arguments);
-    const sb = document.querySelector('#pf-set .pf-setb'); if (!sb) return r;
-    sb.insertAdjacentHTML('beforebegin', `<div class="rgm"><b class="rgm-h">Médi</b>${RGM.map(([k, , t, s]) => { const on = !LS.get(k, false);
-      return `<button type="button" class="shv-sw rgm-sw${on ? ' on' : ''}" role="switch" aria-checked="${on}" onclick="rgmToggle('${k}',this)"><span><b>${t}</b><small>${s}</small></span><i></i></button>`; }).join('')}</div>`);
-    return r;
-  };
-})();
+// la section « Médi » en tête des réglages (renderPlus, 24-5)
+function rgmHTML() {
+  return `<section class="mo-g rgm"><h2>Médi</h2><div class="mo-box">${RGM.map(([k, , t, s]) => { const on = !LS.get(k, false);
+    return `<button type="button" class="shv-sw rgm-sw${on ? ' on' : ''}" role="switch" aria-checked="${on}" onclick="rgmToggle('${k}',this)"><span><b>${t}</b><small>${s}</small></span><i></i></button>`; }).join('')}</div></section>`;
+}
+rgmApply();
 /* ═══════ Le lecteur d'une prise (Mes prises), L1C — choix de Lucas 03/12, seulement avec ?beta ═══════
    Maquette : https://claude.ai/artifact/QDf4PKsDfcwEWJEpnnjJy9 (L1c).
    En haut, Médi te tend les outils dans sa bulle (logos avec un médiator : Rogner, Renommer, Partager, Sa fiche, Supprimer),
@@ -24350,34 +23870,13 @@ function crMpRec(el) {
    Maquette : https://claude.ai/artifact/Xs6p6VbLygom2bTsdYEjnM (section 1, A).
    Dans la fiche en lecture, « Modifier » ouvre l'éditeur de Créer sur cette fiche (accords avec « + », rythme comme dans Créer,
    Mes prises et Tutos) ; « Terminé » / Enregistrer ramène à la fiche en lecture. Plus de Garder, cœur, Partager, ⋯ ni En rythme ici.
-   Les anciennes pages (l'ancienne fiche « Modifier », l'ancien S'entraîner) restent dans le Labo, « Les anciennes pages ». */
+   L'ancien S'entraîner reste dans le Labo (?beta). */
 function flrEdit() {
   if (!cur || !fsBeta()) { flrSet('modif'); return; }
   stopPlay(); if (typeof flrHalt === 'function') flrHalt();
   editSheet(cur.id);
   const t = $('ed-title'); if (t) t.textContent = 'Modifier';
 }
-
-/* ── Labo : « Les anciennes pages » ── */
-const OLD_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/></svg>';
-function oldCardHTML() {
-  return `<button type="button" class="lsn-card old-card" onclick="oldOpen()"><span class="lsn-ci">${OLD_IC}</span><span class="lsn-cc"><small>À part</small><b>Les anciennes pages</b><small>L’ancienne fiche « Modifier », l’ancien S’entraîner, l’ancien métronome</small></span><i aria-hidden="true">›</i></button>`;
-}
-function oldOpen() {
-  const mine = sheets.slice(0, 30).map(s => `<button type="button" class="lbc-pick" onclick="oldFiche('${s.id}')"><b>${esc(s.title)}</b><small>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</small></button>`).join('');
-  dpOpen('old-pages', `<div class="lbc-st"><div class="lbc-hi">${mediSVG('contente', {size: 44, anim: 'still'})}<p>Les pages d’avant, gardées pour comparer. Elles marchent encore.</p></div>
-    <button type="button" class="mp-btn dk mo-wide" onclick="dpClose($('old-pages'));go('ent')">L’ancien S’entraîner</button>
-    <button type="button" class="mp-btn dk mo-wide" onclick="dpClose($('old-pages'));MET1.old=true;go('metro')">L’ancien métronome</button>
-    <b class="lbc-h">L’ancienne fiche « Modifier » : choisis une fiche</b><div class="lbc-list">${mine}</div></div>`, 'mp-full');
-}
-async function oldFiche(id) {
-  dpClose($('old-pages'));
-  await viewSheet(id); flrSet('modif');
-}
-(function oldInit() {
-  if (!fsBeta()) return;
-  const _home = rpHomeHTML; rpHomeHTML = function () { const h = _home.apply(this, arguments); return h.replace('<div class="rp-tabs"', oldCardHTML() + '<div class="rp-tabs"'); };
-})();
 /* ═══════ MON COFFRE (bêta, 03/12, choix de Lucas : le haut de C1, le bas de C2) : à la place de S'entraîner ═══════
    Maquette : https://claude.ai/artifact/Xs6p6VbLygom2bTsdYEjnM (section 3).
    - En haut (C1) : « Mon coffre », les deux outils (accordeur, métronome : les logos actuels de l'appli),
@@ -24422,7 +23921,7 @@ function cofHTML() {
     <h2 class="cof-t">Mes prises</h2>
     ${all.length ? groups.map(g => `<p class="cof-day">${g.k}</p><div class="cof-g">${g.l.map(cofTile).join('')}</div>`).join('')
       : `<div class="fp-empty">${mediSVG('curieuse', {size: 40})}<p>Joue, et garde-le ici : un audio ou une vidéo, avec ou sans fiche.</p></div>`}
-    <button type="button" class="cof-lab" onclick="go('labo')">Le labo de tests ›</button>`;
+    ${IS_TEST ? `<button type="button" class="cof-lab" onclick="go('labo')">Le labo de tests ›</button>` : ''}`;
 }
 function cofRender() {
   const h = $('cof-body'); if (!h) return;
@@ -24529,7 +24028,6 @@ async function cofLinkSave() {
     if (curView === 'cof' && w !== 'cof') { if (cofIsBox(cur)) cur = COF.cur0; cofLinkClose(); }
     const r = _go.apply(this, arguments); if (w === 'cof' && curView === 'cof') cofRender(); return r;
   };
-  const _sub = renderSubnav; renderSubnav = function (w) { if (w === 'cof') { curView = w; document.querySelectorAll('.subnav,.tr-head').forEach(e => e.remove()); return; } return _sub.apply(this, arguments); };
   // la boîte du coffre n'est pas une fiche : on la garde à part
   const _fs = fpSave; fpSave = async function () { if (cofIsBox(cur)) { cofSave(); return; } return _fs.apply(this, arguments); };
   const _vs = viewSheet; viewSheet = function (id) {
@@ -24647,7 +24145,6 @@ function m1Vis(i, d, h) {
     if (curView === 'm1' && w !== 'm1' && MET1.play) m1Stop();
     const r = _go.call(this, w, ...[].slice.call(arguments, 1)); if (w === 'm1' && curView === 'm1') m1Render(); return r;
   };
-  const _sub = renderSubnav; renderSubnav = function (w) { if (w === 'm1') { curView = w; document.querySelectorAll('.subnav,.tr-head').forEach(e => e.remove()); return; } return _sub.apply(this, arguments); };
   document.addEventListener('visibilitychange', () => { if (document.hidden && MET1.play) m1Stop(); });
 })();
 /* ═══════ LE RYTHME À LA MAIN, R1 (bêta, 03/12, validé par Lucas) ═══════
@@ -25643,7 +25140,6 @@ const NAVX = [
   ['#sh-pop.on', () => shClose()],
   ['#fh-pop.on', () => fhClose()],
   ['.mcr-pop', () => mcrClose()],
-  ['#lbc-ov', () => lbcOvClose()],
   ['#we:not([hidden])', () => weClose(true)],
   ['.lb3-reo.on', () => lb3ReoClose()]
 ];
@@ -25713,11 +25209,6 @@ function navxSwipe(el, close) {
   return _o.apply(this, arguments);
 }; }
 // 11 : l'accordeur et le métronome allument l'onglet Coffre (SPACE_OF = 'train'), mais sans l'ancien bandeau de Répét'
-{ const _r = renderSubnav; renderSubnav = function (v) {
-  if (fsBeta() && (v === 'tuner' || v === 'metro' || v === 'm1')) { curView = v; document.querySelectorAll('.subnav,.tr-head').forEach(e => e.remove()); return; }
-  return _r.apply(this, arguments);
-}; }
-
 /* ── 03/12, 2e tour (choix de Lucas) : une pochette qui ne vient pas → la pochette de Médi, partout ── */
 // image vide ou toute d'une couleur, image cassée sans « error », ou image qui n'arrive pas (réseau lent, hors ligne)
 { const _e = moCvErr; moCvErr = function (el) { if (el && el.parentNode) return _e.apply(this, arguments); }; }

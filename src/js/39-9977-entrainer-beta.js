@@ -50,7 +50,7 @@ function entHomeHTML() {
     <button type="button" class="ent-card main" onclick="entGo('met')"><span class="t"><b>Le métronome</b><small>Tes rythmes, tes suites d’accords</small><span class="go">${esc(rhn)} · ${rp.bpm}</span></span>${pend}</button>
     <button type="button" class="ent-card" onclick="entGo('jeux')"><span class="t"><b>Les mini-jeux</b><small>Rythme ninja, accords éclair, l’oreille</small><span class="meta">${df.day === today ? `Défi du jour fait · record ${df.best || 0}` : 'Défi du jour : à faire'}</span></span>${notes}</button>
     <button type="button" class="ent-card" onclick="entGo('dc')"><span class="t"><b>Les déclics</b><small>Passer tes murs, pas à pas</small><span class="meta">${dcMeta}</span></span>${path}</button>
-    <button type="button" class="ent-lab" onclick="go('labo')">Le labo de tests ›</button>`;
+    ${IS_TEST ? `<button type="button" class="ent-lab" onclick="go('labo')">Le labo de tests ›</button>` : ''}`;
 }
 
 /* ── le métronome : le cadran, ton rythme, tes accords ── */
@@ -228,7 +228,6 @@ function entDcHTML() {
   if (ENT.bpm) rp.bpm = ENT.bpm;
   goTrain = function () { if (curView === 'ent') { entGo('home'); return; } go('ent'); };
   const _go = go; go = function (w) { const r = _go.apply(this, arguments); if (w === 'ent' && curView === 'ent') { rp.band = false; rp.view = 'home'; rp.g = null; ENT.view = 'home'; ENT.sheet = null; ENT.anim = true; entRender(); } return r; };
-  const _sub = renderSubnav; renderSubnav = function (w) { if (w === 'ent') { curView = w; document.querySelectorAll('.subnav,.tr-head').forEach(e => e.remove()); return; } return _sub.apply(this, arguments); };
   const _rr = rpRender; rpRender = function (keep) { if (entOn()) return entRender(keep); return _rr.apply(this, arguments); };
   const _room = rpRoomHTML; rpRoomHTML = function (o) { if (!entOn()) return _room.apply(this, arguments); return _room(Object.assign({}, o, {solo: true})).replace(/<span class="rp-pause">[^<]*<\/span>/, ''); };
   const _pp = rpPaintPlay; rpPaintPlay = function () { _pp.apply(this, arguments); const m = $('ent-met'); if (m) m.classList.toggle('live', !!rp.S && !rp.g); };

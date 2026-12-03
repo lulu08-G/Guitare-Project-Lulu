@@ -8,7 +8,7 @@ const DBG_REPO = 'lulu08-G/Guitare-Project-Lulu';
 const DBG = {wait: [], rec: null, on: false, txt: '', live: '', now: false, err: [], nav: []};
 // les dernières erreurs et les derniers écrans, pour que l'agent n'ait rien à chercher
 (function dbgWatch() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
+  if (!IS_TEST) return;
   const push = m => { DBG.err.push(new Date().toTimeString().slice(0, 8) + ' ' + String(m).slice(0, 300)); if (DBG.err.length > 8) DBG.err.shift(); };
   addEventListener('error', e => push((e.message || 'erreur') + (e.filename ? ` (${String(e.filename).split('/').pop()}:${e.lineno})` : '')));
   addEventListener('unhandledrejection', e => push('promesse : ' + (e.reason && (e.reason.message || e.reason))));
@@ -21,7 +21,7 @@ const dbgOut = () => { try { return JSON.parse(localStorage.getItem('gms_dbg_out
 const dbgOutSet = l => { try { localStorage.setItem('gms_dbg_out', JSON.stringify(l)); } catch (e) {} };
 
 (function dbgInit() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
+  if (!IS_TEST) return;
   const b = document.createElement('button'); b.type = 'button'; b.id = 'dbg-fab'; b.setAttribute('aria-label', 'Signaler quelque chose (micro)'); b.innerHTML = DBG_MIC;
   // on peut le glisser de haut en bas pour qu'il ne cache rien
   let y0 = null, t0 = 0, moved = false;

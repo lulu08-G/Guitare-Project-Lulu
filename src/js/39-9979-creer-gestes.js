@@ -19,7 +19,7 @@ const CG_IC = {   // une icône par geste, au trait (comme les tuiles de la maqu
 };
 const cgIc = k => `<svg viewBox="0 0 30 30" aria-hidden="true">${CG_IC[k]}</svg>`;
 // 03/12 (Lucas) : le Labo · Créer passe dans le vrai Créer, en bêta (la copie du Labo le garde aussi)
-const cgOn = () => !!(draft && (draft._lab || (typeof fsBeta === 'function' && fsBeta())));
+const cgOn = () => !!draft;
 const CG = {pi: 0, ci: 0, t: null, s: 0, a: null, b: null, at: '1et'};
 const cgCh = () => draft && draft.parts[CG.pi] && draft.parts[CG.pi].chords[CG.ci];
 const cgTxt = e => `${CG_G[e.t]} · corde ${e.s}${CG_ONE(e.t) ? ', case ' + e.b : ` · ${e.a} → ${e.b}`}`;

@@ -99,6 +99,5 @@ function m1Vis(i, d, h) {
     if (curView === 'm1' && w !== 'm1' && MET1.play) m1Stop();
     const r = _go.call(this, w, ...[].slice.call(arguments, 1)); if (w === 'm1' && curView === 'm1') m1Render(); return r;
   };
-  const _sub = renderSubnav; renderSubnav = function (w) { if (w === 'm1') { curView = w; document.querySelectorAll('.subnav,.tr-head').forEach(e => e.remove()); return; } return _sub.apply(this, arguments); };
   document.addEventListener('visibilitychange', () => { if (document.hidden && MET1.play) m1Stop(); });
 })();

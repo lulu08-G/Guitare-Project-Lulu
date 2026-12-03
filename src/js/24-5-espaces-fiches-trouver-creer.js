@@ -21,50 +21,37 @@ function tbPill(sp) {
 addEventListener('resize', () => { tbPillOn = false; const on = document.querySelector('#tabbar button.on'); if (on) tbPill(on.id.slice(3)); });
 function goTrain() { go(SPACE_OF[curView] === 'train' ? curView : 'blocs'); }
 let curView = 'home';
-const SUBNAV = {
-  train: [['blocs', 'Murs'], ['exo:feel', 'Suites d’accords'], ['exo:rhy', 'Rythmes']]
-};
-function renderSubnav(v) {
-  curView = v;
-  document.querySelectorAll('.subnav,.tr-head').forEach(e => e.remove());
-  const sp = SPACE_OF[v], items = SUBNAV[sp]; if (!items) return;
-  const view = $('v-' + v);
-  const cur = v === 'exo' ? 'exo:' + (typeof exoMode !== 'undefined' && exoMode === 'rhy' ? 'rhy' : 'feel') : v;
-  const el = document.createElement('div'); el.className = 'subnav seg-big tr-seg'; el.setAttribute('role', 'tablist');
-  el.innerHTML = items.map(([k, l]) => { const [vv, m] = k.split(':'), on = k === cur;
-    const act = m ? `rccStop();feelStop();exoCur=null;exoMode='${m}';${m === 'rhy' ? 'rcz.cur=null;' : ''}go('exo');exoRender()` : `go('${vv}')`;
-    return `<button type="button" role="tab" aria-selected="${on}" class="${on ? 'on' : ''}" onclick="${act}">${l}</button>`; }).join('');
-  const hd = document.createElement('div'); hd.className = 'tr-head';
-  hd.innerHTML = `<h1>Débloque ton jeu</h1>${fsBeta() ? accPill() : ''}<button type="button" class="btn-icon tr-metro" onclick="go('metro')" aria-label="Métronome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 H16 L20 21 H4 Z"/><path class="o" d="M12 16 L17 6"/></svg></button>`;
-  view.insertBefore(el, view.firstChild); view.insertBefore(hd, el);
-}
+// 04/12 : plus de sous-navigation « Débloque ton jeu » (l'ancien S'entraîner) : on retient la vue, c'est tout
+function renderSubnav(v) { curView = v; }
 // Moi : outils, mes fiches, l'appli
 const IS_ADMIN = (() => { try { const q = new URLSearchParams(location.search); if (q.has('admin')) LS.set('gms_admin', q.get('admin') !== '0'); } catch (e) {} return !!LS.get('gms_admin', false); })();
-function renderPlus() {   // « Moi » : outils, mes fiches, l'appli (refonte du 18/11)
-  const ic = d => `<span class="mo-i"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></span>`;
+// Les réglages du Profil (04/12, Lucas) : Médi, Outils, Mes fiches, L'appli ; « Tests » seulement avec ?beta
+const RG_PK = (x, y, s, r) => `<path class="pk" transform="translate(${x} ${y}) rotate(${r}) scale(${s}) translate(-12 -12)" d="M12 20.2c-.8 0-5.8-5.5-6.2-9.4C5.5 7 8.3 4.4 12 4.4s6.5 2.6 6.2 6.4c-.4 3.9-5.4 9.4-6.2 9.4z"/>`;
+const RG_IC = {   // les logos de l'appli ; les nouveaux : un médiator orange dans un trait craie
+  chords: '<rect x="5" y="3.5" width="14" height="17" rx="2.6"/><path d="M9.7 3.5v17M14.3 3.5v17M5 9h14M5 14.5h14"/>' + RG_PK(14.3, 11.8, .42, 0),
+  save: '<path d="M4.5 14.5v3.5A2.5 2.5 0 007 20.5h10a2.5 2.5 0 002.5-2.5v-3.5"/><path d="M12 2.4v2.4"/>' + RG_PK(12, 10.4, .62, 0),
+  load: '<path d="M4.5 14.5v3.5A2.5 2.5 0 007 20.5h10a2.5 2.5 0 002.5-2.5v-3.5"/><path d="M12 17.4v-2"/>' + RG_PK(12, 7.6, .62, 180),
+  privacy: '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/>' + RG_PK(12, 11.4, .4, 0),
+  labo: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7.5 15h9"/>'
+};
+function renderPlus() {
   const CH = '<svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14"/></svg>';
-  const row = (act, i, t, d) => `<button type="button" class="mo-row" onclick="${act}">${ic(i)}<span class="mo-t"><b>${t}</b><small>${d}</small></span>${CH}</button>`;
+  const svg = k => `<span class="mo-i rg-i"><svg viewBox="0 0 24 24" aria-hidden="true">${RG_IC[k]}</svg></span>`;
+  const row = (act, ic, t, d) => `<button type="button" class="mo-row" onclick="${act}">${ic}<span class="mo-t"><b>${t}</b><small>${d}</small></span>${CH}</button>`;
   const grp = (t, rows) => `<section class="mo-g"><h2>${t}</h2><div class="mo-box">${rows.join('')}</div></section>`;
   const at = LS.get('gms_backup_at', 0), days = at ? Math.floor((Date.now() - at) / 864e5) : -1;
   const bk = days < 0 ? 'Jamais sauvegardé sur cet appareil' : days === 0 ? 'Dernière sauvegarde : aujourd’hui' : `Dernière sauvegarde : il y a ${days} jour${days > 1 ? 's' : ''}`;
-  let h = grp('Outils', [
-    row("go('tuner')", '<path d="M4 16a8 8 0 0116 0"/><path d="M12 16l4-6"/><circle cx="12" cy="16" r="1.3"/>', 'Accordeur', 'Accorde ta guitare au micro'),
-    row("go('metro')", '<path d="M8 21h8l-2-17h-4z"/><path d="M12 15l5-8"/>', 'Métronome et bande', 'Le tempo, ou Boum et Basile'),
-    row("go('lib')", '<path d="M6 3v18M12 3v18M18 3v18M3 8h18M3 14h18"/>', 'Accords', 'Tous les doigtés, à écouter'),
-    row("go('atelier')", '<rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.2 9.2l4.6 2.8-4.6 2.8z"/>', 'Tutos', 'Chercher un tuto pour un morceau')]);
+  let h = typeof rgmHTML === 'function' ? rgmHTML() : '';
+  h += grp('Outils', [
+    row("go('tuner')", `<span class="mo-i rg-i"><span class="acc-w">${COF_TUN}</span></span>`, 'Accordeur', 'Accorde ta guitare au micro'),
+    row("go('metro')", `<span class="mo-i rg-i">${COF_MET()}</span>`, 'Métronome', 'Le tempo, avec Boum et Basile'),
+    row("go('lib')", svg('chords'), 'Accords', 'Tous les doigtés')]);
   h += grp('Mes fiches', [
-    row('backupAll()', '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>', 'Sauvegarder toutes mes fiches', bk),
-    row("document.getElementById('json-in').click()", '<path d="M12 21V9M7 14l5-5 5 5M4 4h16"/>', 'Restaurer ou importer', 'Depuis un fichier de sauvegarde'),
-    row("go('home');startPrintPick()", '<path d="M14 3H6.5A1.5 1.5 0 005 4.5v15A1.5 1.5 0 006.5 21h11a1.5 1.5 0 001.5-1.5V8z"/><path d="M14 3v5h5"/>', 'Créer mon cahier en PDF', 'Tes fiches, prêtes à imprimer')]);
-  h += grp('L’appli', [
-    row("go('privacy')", '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>', 'Confidentialité', 'Tes fiches restent sur ton téléphone')]);
-  if (IS_BETA) h += grp('Tests', [
-    row("go('labo')", '<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7.5 15h9"/>', 'Labo de tests', 'Essaie des idées et donne ton avis')]);
-  if (IS_ADMIN) h += grp('Admin et bêta', [
-    row("go('admin')", '<rect x="3" y="4" width="18" height="13" rx="3"/><path d="M8 21h8M12 17v4"/>', 'Admin', 'Les vidéos des cours'),
-    row("go('tuto')", '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>', 'Recherche de tutos', 'L’ancien écran de recherche (bêta)'),
-    row("go('import')", '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>', 'Importer', 'Depuis une tab ou un texte (bêta)'),
-    row("go('tools')", '<path d="M14.7 6.3a4 4 0 00-5 5L3 18l3 3 6.7-6.7a4 4 0 005-5l-2.4 2.4-2.3-.7-.7-2.3z"/>', 'Sites utiles', 'Les bons sites de guitare (bêta)')]);
+    row('backupAll()', svg('save'), 'Sauvegarder toutes mes fiches', bk),
+    row("document.getElementById('json-in').click()", svg('load'), 'Restaurer ou importer', 'Depuis un fichier de sauvegarde')]);
+  h += grp('L’appli', [row("go('privacy')", svg('privacy'), 'Confidentialité', 'Tes fiches restent sur ton téléphone')]);
+  if (IS_TEST) h += grp('Tests', [row("go('labo')", svg('labo'), 'Labo de tests', 'Essaie des idées et donne ton avis')]);
+  if (IS_ADMIN) h += grp('Admin', [row("go('admin')", svg('labo'), 'Admin', 'Les vidéos des cours')]);
   $('plus-body').innerHTML = h;
 }
 

@@ -6,7 +6,7 @@
    tes propres fiches, rien d'inventé (pas de compteur de cœurs d'autres gens). Les versions d'autres guitaristes viendront avec les comptes.
    Avec ?beta&test (adresse seulement, jamais retenu sur l'appareil) : une vingtaine de guitaristes d'exemple pour tester la mise en page
    (noms longs, beaucoup d'accords, zéro cœur, 10 000 cœurs, sans pochette). Un bandeau le dit, et rien n'est jamais écrit dans le carnet. */
-const DVV_TEST = (() => { try { return !!IS_BETA && LAB_Q.has('test') && LAB_Q.get('test') !== '0'; } catch (e) { return false; } })();
+const DVV_TEST = (() => { try { return !!IS_TEST && LAB_Q.has('test') && LAB_Q.get('test') !== '0'; } catch (e) { return false; } })();
 const dvvOn = () => typeof fsBeta === 'function' && fsBeta();
 const dvvTest = () => DVV_TEST && dvvOn();
 
