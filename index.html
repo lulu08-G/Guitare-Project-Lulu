@@ -5572,6 +5572,14 @@ body.beta #v-sheet.flr .flr-way.has{display:flex}
 .flr-way.fx .flr-tg:active{transform:none}
 body.beta .dvv-ver .flr-way.has{display:flex}
 .dvv-ver .ds-rh .flr-way{margin:6px 0 0}
+
+/* 03/12 (Lucas, professeur 3) : Médi de la note dessiné au trait gris, plus discret */
+.flr-lun .b{fill:none;stroke:var(--cream4);stroke-width:9}.flr-lun .e{fill:var(--cream4)}
+.flr-lun .l{fill:none;stroke:var(--cream4);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.flr-lun .w{fill:none;stroke:var(--cream4);stroke-width:8;stroke-linecap:round}.flr-lun .m{fill:var(--cream4)}
+.flr-nb.push .flr-lun .l{animation:flrPush .5s ease-in-out}
+@keyframes flrPush{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.flr-nb.push .flr-lun .l{animation:none}}
 /* ═══════ Découvrir, les versions (bêta, 02/12) : D1, D2, D3. Préfixe dvv-. Maquette : https://claude.ai/artifact/MNvuyWZrje5GHJjRxqisVQ ═══════ */
 .dvv-list{display:flex;flex-direction:column;gap:8px}
 .dvv-vc{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:64px;padding:10px;border:0;border-radius:18px;background:var(--card);color:var(--cream);text-align:left;cursor:pointer;font:inherit}
@@ -5764,6 +5772,32 @@ body.beta .dvv-ver .flr-way.has{display:flex}
 @media(prefers-reduced-motion:reduce){.dvv-hm.pop .medi,.dvv-hm.pop .dvv-fl,.dvv-hm.pop .dvv-bh,.dvv-stamp.go{animation:none}}
 .dvv-ver .ds-act.dvv-dock.dvv-b2{padding-left:12px}
 .dvv-hm .medi{overflow:visible}
+/* 03/12 (Lucas, barre 5) — bêta, téléphone */
+@media (max-width:899px){
+  body.beta #tabbar{height:calc(62px + env(safe-area-inset-bottom));overflow:visible}
+  body.beta #tabbar button{min-height:50px;gap:3px;font-size:10.5px}
+  body.beta #tabbar button.tb-create{flex:1 1 0;flex-direction:column;justify-content:flex-end;gap:4px;height:auto;min-height:50px;padding:0;margin:0;border-radius:0;background:none;color:var(--gold);font:700 10.5px var(--sans)}
+  body.beta #tabbar button.tb-create:active{transform:none}
+  body.beta #tabbar button.tb-create:active .tbc-sq{transform:scale(.94)}
+}
+.tbc-sq{position:relative;display:flex;align-items:center;justify-content:center;width:54px;height:54px;margin-top:-30px;border-radius:18px;background:var(--gold);box-shadow:0 0 0 4px var(--bg);transition:transform .15s}
+#tabbar .tbc-sq svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.tbc-ey{position:absolute;top:-9px;left:50%;margin-left:-13px;display:flex;gap:8px;padding:3px 5px;border-radius:10px;background:var(--gold)}
+.tbc-ey i{width:5px;height:10px;border-radius:3px;background:var(--ink)}
+.tb-create.strum .tbc-ey i{animation:tbcBlink .35s ease-in-out 2}
+@keyframes tbcBlink{50%{transform:scaleY(.15)}}
+/* Découvrir : l'anneau tourne, Médi reste immobile */
+body.beta #tabbar #tb-trouver.on .ic-f{animation:none}
+#tb-trouver .tbg{fill:none;stroke:var(--bulle-ink);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:14 86;opacity:0}
+#tb-trouver.on .tbg.b{animation:tbgB .4s linear}
+#tb-trouver.on .tbg.f{animation:tbgF .4s linear .4s}
+@keyframes tbgB{0%{opacity:1;stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:-86}}
+@keyframes tbgF{0%{opacity:1;stroke-dashoffset:-86}100%{opacity:1;stroke-dashoffset:0}}
+#tb-trouver.on .ic-f .fl{animation:tbgFill .7s ease-out}
+#tb-trouver.on .ic-f .flo path{animation:tbgRing .7s ease-out}
+@keyframes tbgFill{from{fill:var(--cream4)}}
+@keyframes tbgRing{from{stroke:var(--cream4)}}
+@media (prefers-reduced-motion:reduce){.tb-create.strum .tbc-ey i,#tb-trouver.on .tbg,#tb-trouver.on .ic-f .fl,#tb-trouver.on .ic-f .flo path{animation:none}}
 </style>
 </head>
 <body>
@@ -21761,12 +21795,13 @@ function flrHead(s) {
   n.innerHTML = !(s.parts || []).length && (s.memo || '').trim() ? flrNoteHTML(s.memo) : ''; flrNoteFit(n);
 }
 // une note : une fine séparation, puis Médi à lunettes et la note repliée sur une ligne ; toucher = la lire en entier. Pas de note : rien.
-const flrLun = z => `<svg class="flr-lun" width="${z}" height="${Math.round(z * 1.05)}" viewBox="-20 -10 240 250" aria-hidden="true"><g transform="rotate(-14 100 110)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="72" y="64" width="20" height="42" rx="10"/><rect class="e" x="124" y="64" width="20" height="42" rx="10"/><g class="l"><circle cx="82" cy="86" r="25"/><circle cx="134" cy="86" r="25"/><path d="M107 82q1-6 2 0M57 82L28 72M159 82L180 72"/></g></g></svg>`;
+// 03/12 (choix de Lucas, professeur 3) : Médi professeur dessiné au trait gris — lunettes en demi-lune au bout du nez, sourcils, grosse moustache
+const flrLun = z => `<svg class="flr-lun" width="${z}" height="${Math.round(z * 1.05)}" viewBox="-20 -10 240 250" aria-hidden="true"><g transform="rotate(-14 100 110)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="72" y="64" width="20" height="42" rx="10"/><rect class="e" x="124" y="64" width="20" height="42" rx="10"/><g class="l"><path d="M58 96 h46 a23 21 0 0 1 -46 0z M112 96 h46 a23 21 0 0 1 -46 0z"/><path d="M104 98 q4 -5 8 0"/></g><path class="w" d="M66 62 q14 -10 28 -2 M122 60 q14 -8 28 2"/><path class="m" d="M108 128 c-10 -8 -26 -8 -36 2 c-6 6 -14 8 -20 2 c2 10 14 14 24 10 c12 -4 22 -6 32 -2 c10 -4 20 -2 32 2 c10 4 22 0 24 -10 c-6 6 -14 4 -20 -2 c-10 -10 -26 -10 -36 -2z"/></g></svg>`;
 const flrNoteHTML = t => { t = String(t || '').trim(); return t ? `<button type="button" class="flr-nb" aria-expanded="false" onclick="flrNote(this)">${flrLun(32)}<span class="flr-nbb"><span class="flr-nbt">${esc(t)}</span><span class="flr-nbl">Lire</span></span></button>` : ''; };
 function flrNoteFit(root) {   // une note qui tient sur une ligne : pas de « Lire »
   requestAnimationFrame(() => (root || document).querySelectorAll('.flr-nb:not(.court)').forEach(b => { const t = b.querySelector('.flr-nbt'); if (t && t.scrollWidth <= t.clientWidth + 1 && !/\n/.test(t.textContent)) b.classList.add('court'); }));
 }
-function flrNote(b) { if (b.classList.contains('court')) return; const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); }
+function flrNote(b) { if (b.classList.contains('court')) return; const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); b.classList.remove('push'); void b.offsetWidth; b.classList.add('push'); }
 
 /* ── le lecteur d'une partie : lecteur 3B (choix de Lucas, 02/12, https://claude.ai/artifact/ERfSGjneJMZuwuTUUBwBSU) ──
    Le son de la prise en colonnes ; une bille-médiator saute de colonne en colonne au tempo, les colonnes s'allument.
@@ -22334,6 +22369,17 @@ async function dvsAdd() {
     } catch (e) { console.error(e); }
     return r;
   };
+})();
+/* 03/12 (choix de Lucas, barre 5) : la barre du bas plus basse, « Créer » = carré orange qui dépasse, avec le + et les deux yeux de Médi au-dessus
+   (il cligne des yeux au toucher) ; Découvrir : Médi ne tourne plus, seul l'anneau tourne (un reflet en fait le tour) pendant qu'il passe du gris à l'orange. Bêta. */
+(function tb5Init() {
+  if (!(typeof fsBeta === 'function' && fsBeta())) return;
+  const c = $('tb-creer');
+  if (c) c.innerHTML = '<span class="tbc-sq" aria-hidden="true"><span class="tbc-ey"><i></i><i></i></span><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span><span class="tb-l">Créer</span>';
+  const g = (d, cls) => `<g transform="rotate(-20 12 12)"><path class="tbg ${cls}" pathLength="100" d="${d}"/></g>`;
+  const RB = 'M1.6 12A10.4 3.3 0 0 1 22.4 12', RF = 'M1.6 12A10.4 3.3 0 0 0 22.4 12';
+  TBX.disc.f = `<g class="tbx-orb"><g class="flo">${TBX_RING_B}</g>${g(RB, 'b')}</g><g transform="rotate(-14 12 12)"><path class="fl" d="${TBX_PK}"/></g><g class="tbx-orb"><g class="bgs">${TBX_RING_F}</g><g class="flo">${TBX_RING_F}</g>${g(RF, 'f')}</g><path class="inks" d="M10.3 9.4v2.2M13.7 9.4v2.2" stroke-width="2.2"/><g class="flo"><path d="${TBX_ST}" style="stroke-width:1.3"/></g>`;
+  const t = $('tb-trouver'); if (t) { const s = t.querySelectorAll('svg'); if (s[1]) s[1].innerHTML = TBX.disc.f; }
 })();
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {

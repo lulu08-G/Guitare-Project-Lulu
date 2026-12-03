@@ -24,12 +24,13 @@ function flrHead(s) {
   n.innerHTML = !(s.parts || []).length && (s.memo || '').trim() ? flrNoteHTML(s.memo) : ''; flrNoteFit(n);
 }
 // une note : une fine séparation, puis Médi à lunettes et la note repliée sur une ligne ; toucher = la lire en entier. Pas de note : rien.
-const flrLun = z => `<svg class="flr-lun" width="${z}" height="${Math.round(z * 1.05)}" viewBox="-20 -10 240 250" aria-hidden="true"><g transform="rotate(-14 100 110)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="72" y="64" width="20" height="42" rx="10"/><rect class="e" x="124" y="64" width="20" height="42" rx="10"/><g class="l"><circle cx="82" cy="86" r="25"/><circle cx="134" cy="86" r="25"/><path d="M107 82q1-6 2 0M57 82L28 72M159 82L180 72"/></g></g></svg>`;
+// 03/12 (choix de Lucas, professeur 3) : Médi professeur dessiné au trait gris — lunettes en demi-lune au bout du nez, sourcils, grosse moustache
+const flrLun = z => `<svg class="flr-lun" width="${z}" height="${Math.round(z * 1.05)}" viewBox="-20 -10 240 250" aria-hidden="true"><g transform="rotate(-14 100 110)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="72" y="64" width="20" height="42" rx="10"/><rect class="e" x="124" y="64" width="20" height="42" rx="10"/><g class="l"><path d="M58 96 h46 a23 21 0 0 1 -46 0z M112 96 h46 a23 21 0 0 1 -46 0z"/><path d="M104 98 q4 -5 8 0"/></g><path class="w" d="M66 62 q14 -10 28 -2 M122 60 q14 -8 28 2"/><path class="m" d="M108 128 c-10 -8 -26 -8 -36 2 c-6 6 -14 8 -20 2 c2 10 14 14 24 10 c12 -4 22 -6 32 -2 c10 -4 20 -2 32 2 c10 4 22 0 24 -10 c-6 6 -14 4 -20 -2 c-10 -10 -26 -10 -36 -2z"/></g></svg>`;
 const flrNoteHTML = t => { t = String(t || '').trim(); return t ? `<button type="button" class="flr-nb" aria-expanded="false" onclick="flrNote(this)">${flrLun(32)}<span class="flr-nbb"><span class="flr-nbt">${esc(t)}</span><span class="flr-nbl">Lire</span></span></button>` : ''; };
 function flrNoteFit(root) {   // une note qui tient sur une ligne : pas de « Lire »
   requestAnimationFrame(() => (root || document).querySelectorAll('.flr-nb:not(.court)').forEach(b => { const t = b.querySelector('.flr-nbt'); if (t && t.scrollWidth <= t.clientWidth + 1 && !/\n/.test(t.textContent)) b.classList.add('court'); }));
 }
-function flrNote(b) { if (b.classList.contains('court')) return; const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); }
+function flrNote(b) { if (b.classList.contains('court')) return; const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); b.classList.remove('push'); void b.offsetWidth; b.classList.add('push'); }
 
 /* ── le lecteur d'une partie : lecteur 3B (choix de Lucas, 02/12, https://claude.ai/artifact/ERfSGjneJMZuwuTUUBwBSU) ──
    Le son de la prise en colonnes ; une bille-médiator saute de colonne en colonne au tempo, les colonnes s'allument.

@@ -174,3 +174,11 @@ body.beta #v-sheet.flr .flr-way.has{display:flex}
 .flr-way.fx .flr-tg:active{transform:none}
 body.beta .dvv-ver .flr-way.has{display:flex}
 .dvv-ver .ds-rh .flr-way{margin:6px 0 0}
+
+/* 03/12 (Lucas, professeur 3) : Médi de la note dessiné au trait gris, plus discret */
+.flr-lun .b{fill:none;stroke:var(--cream4);stroke-width:9}.flr-lun .e{fill:var(--cream4)}
+.flr-lun .l{fill:none;stroke:var(--cream4);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.flr-lun .w{fill:none;stroke:var(--cream4);stroke-width:8;stroke-linecap:round}.flr-lun .m{fill:var(--cream4)}
+.flr-nb.push .flr-lun .l{animation:flrPush .5s ease-in-out}
+@keyframes flrPush{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.flr-nb.push .flr-lun .l{animation:none}}
