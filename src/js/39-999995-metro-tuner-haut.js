@@ -69,6 +69,9 @@ const MTX_X = '<i class="mtx-x" aria-hidden="true"><svg viewBox="0 0 24 24"><pat
 }; }
 (function mtxInit() {
   if (!fsBeta()) return;
+  // 03/12 (audit) : l'accordeur et le métronome viennent du Coffre : c'est cet onglet qui s'allume ; l'accordeur a son ‹ retour
+  SPACE_OF.tuner = 'train'; SPACE_OF.metro = 'train';
+  { const t = document.querySelector('#v-tuner .tn-top'); if (t && !t.querySelector('.m1-back')) t.insertAdjacentHTML('afterbegin', '<button type="button" class="m1-back tn-back" onclick="go(\'cof\')" aria-label="Retour au coffre">‹</button>'); }
   mtxTools();
   const _go = go; go = function () { const r = _go.apply(this, arguments); try { mtxTools(); mtxSync(); } catch (e) {} return r; };
   mtxSync();

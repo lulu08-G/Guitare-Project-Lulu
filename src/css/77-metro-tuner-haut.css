@@ -43,3 +43,7 @@ body.mtx-m1 .m1{padding-bottom:0}
 .mtx-rs{margin-left:auto;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;border-radius:22px;background:none;color:var(--cream3);font:600 13px var(--sans);cursor:pointer}
 .mtx-rs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:370px){.mtx-rs span{display:none}}
+.tn-back{flex:none}
+/* 03/12 (audit) : zones de toucher de 44 px dans l'en-tête de la fiche */
+body.beta #v-sheet .sv-head .fs-fav.frg #sv-fav,body.beta #v-sheet .fs-fav.frg .sv-share{width:44px!important;height:44px!important;border-radius:22px}
+body.beta .fs-fav.frg{height:44px!important;border-radius:22px}

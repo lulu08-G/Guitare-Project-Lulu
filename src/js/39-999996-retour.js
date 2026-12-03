@@ -35,7 +35,8 @@ function navxGeneric() {
 
 /* ── les feuilles du bas se baissent au doigt ── */
 const NAVX_SW = [['#sh-pop .sh-box', () => shClose()], ['#fh-pop .sh-box', () => fhClose()], ['#fh-ask .sh-box', () => fhAskClose()],
-  ['#fs-grp .fsg-box', () => fsGroupsClose()], ['#cof-sh', () => cofLinkClose()], ['#create-ask .ca-box', () => createAskClose()]];
+  ['#fs-grp .fsg-box', () => fsGroupsClose()], ['#cof-sh', () => cofLinkClose()], ['#create-ask .ca-box', () => createAskClose()],
+  ['.dp-ov .dp-in', el => dpClose(el.closest('.dp-ov'))]];   // réglages, mes défis, choisir son Médi…
 function navxSwipe(el, close) {
   if (el._nsw || el._sw) return; el._nsw = 1;
   let y0 = null, x0 = 0, dy = 0, t0 = 0, moved = false;
@@ -67,7 +68,7 @@ function navxSwipe(el, close) {
 (function navxInit() {
   if (!fsBeta()) return;
   let q = 0;
-  const scan = () => { q = 0; NAVX_SW.forEach(([sel, fn]) => document.querySelectorAll(sel).forEach(el => navxSwipe(el, fn))); };
+  const scan = () => { q = 0; NAVX_SW.forEach(([sel, fn]) => document.querySelectorAll(sel).forEach(el => navxSwipe(el, () => fn(el)))); };
   new MutationObserver(() => { if (!q) q = requestAnimationFrame(scan); }).observe(document.body, {childList: true, subtree: true});
   scan();
 })();
