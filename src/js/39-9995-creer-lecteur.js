@@ -15,6 +15,7 @@ const CRL_MORE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy=
   const t = document.createElement('template'); t.innerHTML = h.trim();
   const w = t.content.firstElementChild; if (!w) return h;
   w.classList.add('solo');
+  if (!p.rec && pWay(p) === 'rh') w.classList.add('nofr');   // 03/12 (Lucas) : des flèches seules, plus de lecteur autour
   const tg = w.querySelector(':scope > .flr-tg'); if (tg) tg.remove();
   if (p.rec) { w.dataset.m = 'snd'; if (typeof FLR !== 'undefined') FLR.lire[i] = false; }
   return w.outerHTML;

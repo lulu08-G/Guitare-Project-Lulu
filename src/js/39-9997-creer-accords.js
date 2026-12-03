@@ -12,13 +12,20 @@ const CPA_TOP = ['Em', 'G', 'D', 'C', 'Am', 'E', 'A', 'Dm'];
 const CPA_ACC = () => ['Em', 'G', 'D'].map(n => { const c = findChord1(n); return c ? chordSVG({frets: c.f, fingers: c.g}, {size: .34}) : ''; }).join('');
 const CPA_ARP = '<svg class="cpa-tb" viewBox="0 0 46 34" aria-hidden="true"><g class="l"><path d="M2 3H44M2 8.6H44M2 14.2H44M2 19.8H44M2 25.4H44M2 31H44"/></g><g class="n"><circle cx="7" cy="31" r="2.8"/><circle cx="15" cy="19.8" r="2.8"/><circle cx="23" cy="14.2" r="2.8"/><circle cx="31" cy="8.6" r="2.8"/><circle cx="39" cy="14.2" r="2.8"/></g></svg>';
 
-/* ── 1. le choix, dans une partie vide ── */
+/* ── 1. le choix, dans une partie vide : un interrupteur où Médi glisse (Lucas, 03/12 : « trop gros », « une sorte de switch ») ── */
 function cpaWayHTML(p, i) {
-  const a = crArp(p);
-  return `<div class="cpa-way" role="radiogroup" aria-label="La partie se joue en accords ou en arpège">
-    <button type="button" role="radio" aria-checked="${!a}" class="${a ? '' : 'on'}" onclick="cpaWay(${i},'rh')"><span class="pv">${CPA_ACC()}</span><b>Accords</b></button>
-    <button type="button" role="radio" aria-checked="${a}" class="${a ? 'on' : ''}" onclick="cpaWay(${i},'arp')"><span class="pv">${CPA_ARP}</span><b>Arpège</b></button></div>
-    <p class="cpa-wh">À choisir avant d’ajouter : ensuite, la partie reste comme ça.</p>`;
+  const a = crArp(p), em = findChord1('Em');
+  return `<div class="cpa-sw" data-on="${a ? 1 : 0}" role="radiogroup" aria-label="La partie se joue en accords ou en arpège">
+    <span class="kn" aria-hidden="true"><span class="mk">${mediSVG('contente', {size: 22, anim: 'still'})}</span></span>
+    <button type="button" role="radio" aria-checked="${!a}" class="ac" onclick="cpaSw(${i},'rh',this)">${em ? chordSVG({frets: em.f, fingers: em.g}, {size: .3}) : ''}<b>Accords</b></button>
+    <button type="button" role="radio" aria-checked="${a}" class="ap" onclick="cpaSw(${i},'arp',this)">${typeof RF_TAB !== 'undefined' ? RF_TAB : CPA_ARP}<b>Arpège</b></button></div>
+    <p class="cpa-wh">Choisis avant d’ajouter : ensuite, la partie reste comme ça.</p>`;
+}
+function cpaSw(i, w, b) {
+  const p = draft.parts[i], sw = b.closest('.cpa-sw'); if (!p || cpaFull(p) || (w === 'arp') === crArp(p)) return;
+  sw.dataset.on = w === 'arp' ? 1 : 0; sw.classList.remove('go'); void sw.offsetWidth; sw.classList.add('go');
+  sw.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b));
+  setTimeout(() => cpaWay(i, w), 460);   // Médi glisse d'abord, puis la partie change
 }
 function cpaWay(i, w) {
   const p = draft.parts[i]; if (!p || cpaFull(p) || (w === 'arp') === crArp(p)) return;
@@ -33,7 +40,7 @@ function cpaDecorate() {
     const i = +card.dataset.i, p = draft.parts[i]; if (!p || p.collapsed) return;
     card.classList.add('cpa');
     card.querySelectorAll('.cr-swr').forEach(e => e.remove());   // l'ancien interrupteur Gratter / Arpège
-    if (cpaFull(p) || card.querySelector('.cpa-way')) return;
+    if (cpaFull(p) || card.querySelector('.cpa-sw')) return;
     const h = card.querySelector('.pc-h'); if (h) h.insertAdjacentHTML('afterend', cpaWayHTML(p, i));
   });
 }

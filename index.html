@@ -6056,6 +6056,11 @@ body.beta #v-ed .crl .flr-way.has{display:flex}
 .prn-t{flex:1;min-width:0;min-height:44px;padding:11px 12px;border:1.5px solid var(--card3);border-radius:14px;background:var(--card);color:var(--cream);font:500 14px/1.4 var(--sans);resize:none;overflow:hidden}
 .prn-t:focus{outline:none;border-color:var(--gold)}
 body.no-prof .prn .flr-lun{display:none}
+/* 03/12 (Lucas) : un rythme en flèches seul n'a plus de lecteur autour : les accords au-dessus, puis les flèches */
+.flr-way.nofr .flr-stage{border:0!important;background:none!important;padding:0!important;min-height:0!important}
+.flr-way.nofr .flr-st{gap:10px!important;padding-top:0!important;min-height:0!important}
+.flr-way.nofr .flr-ab{border:0;padding:20px 0 0;min-height:0;border-radius:0}
+.flr-way.nofr .flr-ab .cl{left:2px;top:0;padding:0;background:none;color:var(--cream2);font-size:13px}
 /* 03/12 — après un enregistrement : titre en haut, Médi ▶ à droite de la barre (choix B, bêta) */
 #fp-pop.ftb .ftb-top{display:flex;align-items:center;gap:8px;min-height:44px;padding-right:46px;margin:-4px 0 10px}
 .ftb-tt{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--cream);text-align:left;cursor:pointer}
@@ -6083,13 +6088,21 @@ body.no-prof .prn .flr-lun{display:none}
 @keyframes ftbDn{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.ftb-go.on .nt,.ftb-go.on .ftb-mi{animation:none}}
 /* 03/12 — Créer (bêta) : accords ou arpège (choisi une fois), accords 4 par ligne, « + Accord » 2A */
-.cpa-way{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 4px}
-.cpa-way button{min-height:72px;border:1.5px solid var(--card3);border-radius:18px;background:var(--card);color:var(--cream2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
-.cpa-way button.on{border-color:var(--gold);color:var(--cream);background:color-mix(in srgb,var(--gold) 8%,var(--card))}
-.cpa-way b{font:700 14px var(--sans)}
-.cpa-way .pv{display:flex;gap:2px;height:30px;align-items:center}.cpa-way .pv svg{height:30px;width:auto}
-.cpa-tb{width:44px;height:30px}.cpa-tb .l path{fill:none;stroke:var(--cream4);stroke-width:1}.cpa-tb .n circle{fill:var(--gold)}
-.cpa-wh{margin:2px 2px 10px;color:var(--cream4);font:500 11.5px var(--sans)}
+/* l'interrupteur Accords / Arpège : Médi glisse d'un côté à l'autre (03/12) */
+.cpa-sw{position:relative;display:grid;grid-template-columns:1fr 1fr;height:48px;padding:4px;margin:10px 0 4px;border-radius:24px;background:var(--bg2)}
+.cpa-sw .kn{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:20px;background:var(--card2);border:1.5px solid var(--card3);transition:transform .45s cubic-bezier(.3,1.3,.5,1),background .3s,border-color .3s}
+.cpa-sw[data-on="1"] .kn{transform:translateX(100%);border:1.5px dashed var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--card2))}
+.cpa-sw .mk{position:absolute;right:10px;top:-15px;line-height:0;transition:right .45s cubic-bezier(.3,1.3,.5,1)}
+.cpa-sw[data-on="1"] .mk{right:calc(100% - 32px)}
+.cpa-sw.go .mk svg{animation:cpaHop .45s cubic-bezier(.3,1.2,.5,1)}
+@keyframes cpaHop{0%{transform:none}40%{transform:translateY(-12px) rotate(-12deg)}100%{transform:none}}
+.cpa-sw button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border:0;background:none;color:var(--cream3);font:700 14px var(--sans);cursor:pointer;transition:color .3s}
+.cpa-sw button svg{height:24px;width:auto;flex:none}
+.cpa-sw[data-on="0"] .ac{color:var(--cream)}.cpa-sw[data-on="1"] .ap{color:var(--gold)}
+.cpa-sw .ap .rf-ic .l path{opacity:.4}.cpa-sw[data-on="1"] .ap .rf-ic .l path{opacity:.7}
+.cpa-sw button:focus-visible{outline:2px solid var(--cream);outline-offset:-2px;border-radius:20px}
+@media (prefers-reduced-motion:reduce){.cpa-sw .kn,.cpa-sw .mk{transition:none}.cpa-sw.go .mk svg{animation:none}}
+.cpa-wh{margin:2px 4px 10px;color:var(--cream4);font:500 11px var(--sans)}
 /* les accords de la partie : 4 par ligne */
 #v-ed .part-card.cpa .ed-chs{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 #v-ed .part-card.cpa .ed-ct{min-height:96px;border-radius:16px;padding:8px 2px 6px;justify-content:flex-start}
@@ -23359,6 +23372,7 @@ const CRL_MORE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy=
   const t = document.createElement('template'); t.innerHTML = h.trim();
   const w = t.content.firstElementChild; if (!w) return h;
   w.classList.add('solo');
+  if (!p.rec && pWay(p) === 'rh') w.classList.add('nofr');   // 03/12 (Lucas) : des flèches seules, plus de lecteur autour
   const tg = w.querySelector(':scope > .flr-tg'); if (tg) tg.remove();
   if (p.rec) { w.dataset.m = 'snd'; if (typeof FLR !== 'undefined') FLR.lire[i] = false; }
   return w.outerHTML;
@@ -23487,13 +23501,20 @@ const CPA_TOP = ['Em', 'G', 'D', 'C', 'Am', 'E', 'A', 'Dm'];
 const CPA_ACC = () => ['Em', 'G', 'D'].map(n => { const c = findChord1(n); return c ? chordSVG({frets: c.f, fingers: c.g}, {size: .34}) : ''; }).join('');
 const CPA_ARP = '<svg class="cpa-tb" viewBox="0 0 46 34" aria-hidden="true"><g class="l"><path d="M2 3H44M2 8.6H44M2 14.2H44M2 19.8H44M2 25.4H44M2 31H44"/></g><g class="n"><circle cx="7" cy="31" r="2.8"/><circle cx="15" cy="19.8" r="2.8"/><circle cx="23" cy="14.2" r="2.8"/><circle cx="31" cy="8.6" r="2.8"/><circle cx="39" cy="14.2" r="2.8"/></g></svg>';
 
-/* ── 1. le choix, dans une partie vide ── */
+/* ── 1. le choix, dans une partie vide : un interrupteur où Médi glisse (Lucas, 03/12 : « trop gros », « une sorte de switch ») ── */
 function cpaWayHTML(p, i) {
-  const a = crArp(p);
-  return `<div class="cpa-way" role="radiogroup" aria-label="La partie se joue en accords ou en arpège">
-    <button type="button" role="radio" aria-checked="${!a}" class="${a ? '' : 'on'}" onclick="cpaWay(${i},'rh')"><span class="pv">${CPA_ACC()}</span><b>Accords</b></button>
-    <button type="button" role="radio" aria-checked="${a}" class="${a ? 'on' : ''}" onclick="cpaWay(${i},'arp')"><span class="pv">${CPA_ARP}</span><b>Arpège</b></button></div>
-    <p class="cpa-wh">À choisir avant d’ajouter : ensuite, la partie reste comme ça.</p>`;
+  const a = crArp(p), em = findChord1('Em');
+  return `<div class="cpa-sw" data-on="${a ? 1 : 0}" role="radiogroup" aria-label="La partie se joue en accords ou en arpège">
+    <span class="kn" aria-hidden="true"><span class="mk">${mediSVG('contente', {size: 22, anim: 'still'})}</span></span>
+    <button type="button" role="radio" aria-checked="${!a}" class="ac" onclick="cpaSw(${i},'rh',this)">${em ? chordSVG({frets: em.f, fingers: em.g}, {size: .3}) : ''}<b>Accords</b></button>
+    <button type="button" role="radio" aria-checked="${a}" class="ap" onclick="cpaSw(${i},'arp',this)">${typeof RF_TAB !== 'undefined' ? RF_TAB : CPA_ARP}<b>Arpège</b></button></div>
+    <p class="cpa-wh">Choisis avant d’ajouter : ensuite, la partie reste comme ça.</p>`;
+}
+function cpaSw(i, w, b) {
+  const p = draft.parts[i], sw = b.closest('.cpa-sw'); if (!p || cpaFull(p) || (w === 'arp') === crArp(p)) return;
+  sw.dataset.on = w === 'arp' ? 1 : 0; sw.classList.remove('go'); void sw.offsetWidth; sw.classList.add('go');
+  sw.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b));
+  setTimeout(() => cpaWay(i, w), 460);   // Médi glisse d'abord, puis la partie change
 }
 function cpaWay(i, w) {
   const p = draft.parts[i]; if (!p || cpaFull(p) || (w === 'arp') === crArp(p)) return;
@@ -23508,7 +23529,7 @@ function cpaDecorate() {
     const i = +card.dataset.i, p = draft.parts[i]; if (!p || p.collapsed) return;
     card.classList.add('cpa');
     card.querySelectorAll('.cr-swr').forEach(e => e.remove());   // l'ancien interrupteur Gratter / Arpège
-    if (cpaFull(p) || card.querySelector('.cpa-way')) return;
+    if (cpaFull(p) || card.querySelector('.cpa-sw')) return;
     const h = card.querySelector('.pc-h'); if (h) h.insertAdjacentHTML('afterend', cpaWayHTML(p, i));
   });
 }
