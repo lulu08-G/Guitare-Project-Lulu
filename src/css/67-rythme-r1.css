@@ -56,3 +56,5 @@
 .r1-brush .dots i{width:6px;height:6px;border-radius:3px;background:var(--card3)}
 .r1-brush .dots i.on{background:var(--gold)}
 @media(prefers-reduced-motion:reduce){.run .r1-go .gm,.r1-brush .bm.hop,.r1-cell svg{animation:none}}
+/* 03/12 (Lucas) : plus de Médi ▶ à droite des cases */
+.r1-go{display:none!important}
