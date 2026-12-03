@@ -41,6 +41,7 @@ const L1C = {id: null, nb: -1};
   el2.src = url;
   el2.addEventListener('loadedmetadata', () => { fpPlace(); l1cPaint(); }, {once: true});
   fpPlInit(el2, m.a || 0, m.b || 0);
+  if (FP.pl) FP.pl.loop = true; if (!m.b) el2.loop = true;   // 03/12 (Lucas) : Médi ▶ joue en boucle
   FP.adj = false;
   try { const buf = await recBuffer(m.mediaId); if ($('fp-pop') === pop && buf) { const c = pop.querySelector('.flr-cols'); if (c) c.innerHTML = flrCols(fpPeaks(buf, m.a || 0, Math.min(m.b || buf.duration, buf.duration), FLR_N)); } } catch (e) {}
   fpPlace(); l1cPaint();

@@ -89,7 +89,7 @@ const flrCols = pk => Array.from({length: FLR_N}, (_, k) => `<i style="--i:${k};
 function flrWayHTML(p, i) {
   const arp = pWay(p) === 'arp';
   if (!p.rec) return flrFixHTML(p);   // pas de prise : le même lecteur, face flèches (ou arpège), Médi ne peut pas tourner
-  const st = flrAltHTML(p), d = flrDur(i, p), arw = !!FLR.lire[i], bpm = (cur && cur.bpm) || 90, alt = arp ? 'Voir l’arpège' : 'Voir les flèches';
+  const st = flrAltHTML(p), d = flrDur(i, p), arw = !!FLR.lire[i], bpm = (flrS() && flrS().bpm) || 90, alt = arp ? 'Voir l’arpège' : 'Voir les flèches';
   return `<div class="flr-way has" data-i="${i}" id="flr-w-${i}" data-m="${arw ? 'arw' : 'snd'}" style="--dz:${(120 / bpm).toFixed(3)}s">
     <button type="button" class="flr-tg" onclick="flrTg(${i})" aria-label="${arw ? 'Écouter ma prise' : alt}" data-alt="${alt}"><span class="car"><span class="hc c1">${FLR_SON}</span><span class="hc c2">${arp ? FLR_ARP : FLR_FL}</span></span><span class="mk">${flrMi(24, 'mkm')}</span></button>
     <div class="flr-stage">
@@ -103,7 +103,7 @@ function flrWayHTML(p, i) {
 }
 async function flrFill(s) {   // l'onde réelle de la prise, puis le rythme écrit (retrouvé dans la prise)
   await Promise.all((s.parts || []).map(async (p, i) => {
-    const w = $('flr-w-' + i); if (!w || !p.rec) return;
+    const w = flrW(i); if (!w || !p.rec) return;
     const buf = await recBuffer(p.rec.mediaId).catch(() => null);
     if (!buf || !cur || cur.id !== s.id || !w.isConnected) return;
     const pk = fpPeaks(buf, p.rec.start || 0, Math.min(p.rec.end || buf.duration, buf.duration), FLR_N);
@@ -122,13 +122,16 @@ async function flrFill(s) {   // l'onde réelle de la prise, puis le rythme écr
     if (!ok && w.dataset.m === 'arw') { w.dataset.m = 'snd'; FLR.lire[+w.dataset.i] = false; flrPaint(+w.dataset.i); }
   });
 }
-function flrDur(i, p) { const r = (p || (cur && cur.parts[i]) || {}).rec; return r ? Math.max(.1, (r.end || 0) - (r.start || 0)) || r.dur || 1 : 1; }
+// 03/12 : le même lecteur sert aussi dans Créer (bêta) : la fiche en cours d'écriture (draft) et ses lecteurs à elle
+const flrS = () => (typeof curView !== 'undefined' && curView === 'ed' && draft) ? draft : cur;
+const flrW = i => document.querySelector(`#v-${flrS() === cur ? 'sheet' : 'ed'} #flr-w-${i}`) || $('flr-w-' + i);
+function flrDur(i, p) { const r = (p || (flrS() && flrS().parts[i]) || {}).rec; return r ? Math.max(.1, (r.end || 0) - (r.start || 0)) || r.dur || 1 : 1; }
 function flrGeo(w) {
   const s = w.querySelector('.flr-snd'), r = s.getBoundingClientRect();
   return {r, c: [...s.querySelectorAll('.flr-cols i')].map(e => { const q = e.getBoundingClientRect(); return {x: q.left - r.left + q.width / 2, y: q.top - r.top}; })};
 }
 function flrPaint(i) {
-  const w = $('flr-w-' + i); if (!w) return;
+  const w = flrW(i); if (!w) return;
   const S = FLR.P[i] || {t: 0}, d = flrDur(i), on = !!(S.on || S.resume), t = Math.max(0, Math.min(d, S.t || 0));
   w.classList.toggle('on', on); w.classList.toggle('started', t > 0 || on);
   w.querySelector('.flr-tm').textContent = flrFmt(t) + ' / ' + flrFmt(d);
@@ -141,7 +144,7 @@ function flrPaint(i) {
   const a = G.c[k], b = G.c[Math.min(k + 1, n - 1)], x = a.x + (b.x - a.x) * u;
   let y = a.y + (b.y - a.y) * u, sx = 1, sy = 1, rot = 0;
   if (S.on && !S.drag) {   // un saut par temps, comme le métronome
-    const bt = 60 / ((cur && cur.bpm) || 90), nb = Math.floor(t / bt), v = (t % bt) / bt;
+    const bt = 60 / ((flrS() && flrS().bpm) || 90), nb = Math.floor(t / bt), v = (t % bt) / bt;
     if (nb !== S.nb) {
       S.nb = nb; const c = cols[Math.round(p)]; if (c) { c.classList.remove('land'); void c.offsetWidth; c.classList.add('land'); }
       const ds = sn.querySelector('.flr-dust'); ds.style.transform = `translate(${x - 3}px,${y - 2}px)`; ds.classList.remove('go1'); void ds.offsetWidth; ds.classList.add('go1');
@@ -154,7 +157,7 @@ function flrPaint(i) {
   ball.style.transform = `translate(${x - 6}px,${y - 12}px)`; ball.firstElementChild.style.transform = `rotate(${rot}deg) scale(${sx},${sy})`;
 }
 async function flrStart(i, t) {
-  const p = cur && cur.parts[i]; if (!p || !p.rec) return;
+  const p = flrS() && flrS().parts[i]; if (!p || !p.rec) return;
   flrHalt();   // une seule lecture à la fois : l'app (rythme, autre prise) s'arrête
   stopPlay(); if (typeof mtStop === 'function') mtStop();
   const buf = await recBuffer(p.rec.mediaId); if (!buf) { toast('Enregistrement introuvable', true); return; }
@@ -162,7 +165,8 @@ async function flrStart(i, t) {
   const a = p.rec.start || 0, d = flrDur(i), S = FLR.P[i] = FLR.P[i] || {t: 0};
   if (t != null) S.t = Math.max(0, Math.min(d - .05, t));
   if (S.t >= d - .05) S.t = 0;
-  const src = ac.createBufferSource(); src.buffer = buf; src.connect(OUT(ac)); src.start(0, a + S.t, d - S.t);
+  // 03/12 (Lucas) : Médi ▶ joue en boucle, sans blanc, jusqu'à ce qu'on l'arrête
+  const src = ac.createBufferSource(); src.buffer = buf; src.loop = true; src.loopStart = a; src.loopEnd = Math.min(buf.duration, a + d); src.connect(OUT(ac)); src.start(0, a + S.t);
   recPlay = {src, part: i, ctx: 'flr'};
   S.on = true; S.R = recPlay; S.t0 = ac.currentTime - S.t; S.ac = ac; S.nb = -1;
   flrPaint(i); cancelAnimationFrame(FLR.raf); FLR.raf = requestAnimationFrame(flrTick);
@@ -175,12 +179,7 @@ function flrTick() {
   Object.keys(FLR.P).forEach(k => {
     const S = FLR.P[k]; if (!S.on) return;
     if (recPlay !== S.R) { S.on = false; flrPaint(+k); return; }   // arrêtée par autre chose (stopPlay)
-    const d = flrDur(+k); S.t = S.ac.currentTime - S.t0;
-    if (S.t >= d) {   // fin : les colonnes s'éteignent doucement, la bille revient au début
-      S.t = 0; S.on = false; recStopPlay();
-      const w = $('flr-w-' + k); if (w) { const cs = w.querySelectorAll('.flr-cols i'); cs.forEach(c => c.classList.add('fade')); setTimeout(() => cs.forEach(c => c.classList.remove('fade')), 1200); }
-      flrPaint(+k); return;
-    }
+    const d = flrDur(+k); S.t = (S.ac.currentTime - S.t0) % d;
     flrPaint(+k); any = true;
   });
   if (any) FLR.raf = requestAnimationFrame(flrTick);
@@ -193,7 +192,7 @@ function flrToggle(i, e) {
 }
 function flrSeek(i, t) { const S = FLR.P[i] = FLR.P[i] || {t: 0}; if (S.on) flrStart(i, t); else { S.t = Math.max(0, Math.min(flrDur(i), t)); flrPaint(i); } }
 function flrTg(i) {   // Médi tourne : le son ↔ les flèches
-  const w = $('flr-w-' + i); if (!w) return;
+  const w = flrW(i); if (!w) return;
   if (FLR.P[i] && FLR.P[i].on) { recStopPlay(); flrHalt(); }
   const arw = w.dataset.m !== 'arw'; FLR.lire[i] = arw;
   w.dataset.m = arw ? 'arw' : 'snd'; w.classList.add('ready');

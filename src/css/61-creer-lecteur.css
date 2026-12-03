@@ -1,0 +1,11 @@
+/* 03/12 — le lecteur de la fiche dans Créer, et le petit Médi à gauche seulement s'il y a les deux (bêta) */
+.flr-way.solo .flr-tg{display:none}
+.cr-rh.crl-on>:not(.cr-rl):not(.crl):not(.lb3-cale):not(.cal){display:none!important}
+body.beta #v-ed .crl .flr-way{display:block;margin:6px 0 0}
+body.beta #v-ed .crl .flr-way.has{display:flex}
+#v-ed .crl .flr-way[data-m=arw] .flr-st{cursor:pointer}
+.crl-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 2px}
+.crl-l{min-height:44px;padding:0 4px;border:0;background:none;color:var(--cream3);font:600 13px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.crl-m{flex:none;width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--cream3);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.crl-m svg{width:20px;height:20px;fill:currentColor}
+.crl-m:active,.crl-l:active{color:var(--cream)}

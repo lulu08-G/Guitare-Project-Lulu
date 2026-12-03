@@ -147,18 +147,18 @@ function calPlay() {
   if (p.rec) {
     const buf = CAL.buf; if (!buf) return;
     const s = p.rec.start || 0, e = Math.min(p.rec.end || buf.duration, buf.duration); len = e - s;
-    src = ac.createBufferSource(); src.buffer = buf; src.connect(OUT(ac)); src.start(t0, s, len);
+    src = ac.createBufferSource(); src.buffer = buf; src.loop = true; src.loopStart = s; src.loopEnd = e; src.connect(OUT(ac)); src.start(t0, s);
   } else {
     const rh = calRh(p); if (!rh) return;
     const per = rhPerBar(rh.mes, rh.res), cd = 60 / ((draft.bpm || 90)) * RH_BEATS[rh.mes] / per, chs = calChs(p);
     len = rh.cells.length * cd;
     // les flèches sont jouées au fur et à mesure (un peu en avance), pour pouvoir s'arrêter net
     sched = {k: 0, run(now) {
-      for (; this.k < rh.cells.length && t0 + this.k * cd < now + .12; this.k++) {
-        const k = this.k, c = rh.cells[k]; if (!c) continue;
+      for (; t0 + this.k * cd < now + .12; this.k++) {   // en boucle
+        const k = this.k % rh.cells.length, tk = t0 + this.k * cd, c = rh.cells[k]; if (!c) continue;
         const on = pts.filter(o => o.a <= k).pop(), ch = on ? p.chords[on.c] : (chs[0] && chs[0].c); if (!ch) continue;
-        if (c.d === 'X') { try { muteHit(t0 + k * cd, ch, draft.capo, 'D', c.a); } catch (e) {} }
-        else strumChord(ch, draft.capo, c.d === 'U' ? 'U' : 'D', t0 + k * cd, c.a);
+        if (c.d === 'X') { try { muteHit(tk, ch, draft.capo, 'D', c.a); } catch (e) {} }
+        else strumChord(ch, draft.capo, c.d === 'U' ? 'U' : 'D', tk, c.a);
       } }};
   }
   CAL.play = {src, t0, len, sched}; w.classList.add('on');
@@ -166,7 +166,7 @@ function calPlay() {
   const tick = () => {
     const P = CAL.play; if (!P || !w.isConnected) return;
     if (P.sched) P.sched.run(audio().currentTime);
-    const x = (audio().currentTime - P.t0) / P.len; if (x >= 1) { calStop(); return; }
+    const r0 = (audio().currentTime - P.t0) / P.len, x = r0 < 0 ? r0 : r0 % 1;
     const r = fr.getBoundingClientRect(), z = zone.getBoundingClientRect();
     cur.hidden = x < 0; cur.style.left = (z.left - r.left + Math.max(0, x) * z.width) + 'px';
     const on = pts.filter(o => o.x <= x + .004).pop();
