@@ -9,3 +9,11 @@ body.beta #v-ed .crl .flr-way.has{display:flex}
 .crl-m{flex:none;width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--cream3);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .crl-m svg{width:20px;height:20px;fill:currentColor}
 .crl-m:active,.crl-l:active{color:var(--cream)}
+/* la note de la partie : Médi professeur + « Ajouter une note » */
+.prn{display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--card3)}
+.prn .flr-lun{flex:none;margin-top:6px}
+.prn-b{flex:1;min-height:44px;padding:0;border:0;background:none;color:var(--cream3);font:600 14px var(--sans);text-align:left;cursor:pointer}
+.prn-b:active{color:var(--cream)}
+.prn-t{flex:1;min-width:0;min-height:44px;padding:11px 12px;border:1.5px solid var(--card3);border-radius:14px;background:var(--card);color:var(--cream);font:500 14px/1.4 var(--sans);resize:none;overflow:hidden}
+.prn-t:focus{outline:none;border-color:var(--gold)}
+body.no-prof .prn .flr-lun{display:none}

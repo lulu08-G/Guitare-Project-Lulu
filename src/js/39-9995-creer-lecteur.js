@@ -53,3 +53,32 @@ function crlDecorate() {
   // on entre dans Créer : les lecteurs repartent de zéro (ceux de la fiche ont les mêmes numéros)
   const _oe = openEditor; openEditor = function () { if (typeof FLR !== 'undefined') { try { recStopPlay(); } catch (e) {} FLR.P = {}; FLR.lire = {}; } return _oe.apply(this, arguments); };
 })();
+
+/* ── 3. « Paroles, note, tablature » → Médi professeur et « Ajouter une note » (Lucas, 03/12, bêta) ──
+   La note de la partie s'écrit là où on la lira : à côté de Médi à lunettes (comme dans la fiche).
+   Paroles et tablature ne sont plus proposées ici (rien n'est effacé : une fiche qui en a les garde). */
+function crlNote(card, i) {
+  const p = draft.parts[i], d = card.querySelector('.pc-more'); if (!p) return;
+  const has = !!(p.note || '').trim();
+  const html = `<div class="prn${has ? ' on' : ''}" data-i="${i}">${typeof flrLun === 'function' ? flrLun(30) : ''}${has
+    ? `<textarea class="prn-t" rows="1" placeholder="x2, plus doux, laisser sonner…" aria-label="La note de la partie">${esc(p.note)}</textarea>`
+    : `<button type="button" class="prn-b" onclick="crlNoteOpen(${i},this)">Ajouter une note</button>`}</div>`;
+  if (d) d.outerHTML = html; else { const rh = card.querySelector('.cr-rh'); if (!rh) return; rh.insertAdjacentHTML('afterend', html); }
+  const t = card.querySelector('.prn-t'); if (t) crlNoteBind(t, i);
+}
+function crlNoteBind(t, i) {
+  const fit = () => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
+  t.addEventListener('input', () => { draft.parts[i].note = t.value; fit(); });
+  t.addEventListener('blur', () => { if (!t.value.trim()) { draft.parts[i].note = ''; renderParts(); } });
+  requestAnimationFrame(fit);
+}
+function crlNoteOpen(i, b) {
+  const box = b.closest('.prn'); box.classList.add('on');
+  b.outerHTML = '<textarea class="prn-t" rows="1" placeholder="x2, plus doux, laisser sonner…" aria-label="La note de la partie"></textarea>';
+  const t = box.querySelector('.prn-t'); crlNoteBind(t, i); t.focus();
+}
+{ const _rp = renderParts; renderParts = function () {
+  const r = _rp.apply(this, arguments);
+  try { if (crlOn() && typeof cgOn === 'function' && cgOn()) document.querySelectorAll('#parts-ed .part-card').forEach(card => { if (!draft.parts[+card.dataset.i] || draft.parts[+card.dataset.i].collapsed || card.querySelector('.prn')) return; crlNote(card, +card.dataset.i); }); } catch (e) {}
+  return r;
+}; }
