@@ -8,7 +8,7 @@ const cpaOn = () => typeof cgOn === 'function' && cgOn();
 const cpaFull = p => (p.chords || []).some(c => c.name) || !!p.rec || pWay(p) !== 'none';
 const CPA = {fam: 'maj'};
 const CPA_FAMS = [['maj', 'Majeurs'], ['min', 'Mineurs'], ['7', '7'], ['sus', 'sus'], ['add', 'add9']];
-const CPA_TOP = ['Em', 'G', 'D', 'C', 'Am', 'E', 'A', 'Dm'];
+const CPA_TOP = ['Em', 'G', 'D', 'C', 'Am', 'E', 'A'];   // 03/12 : la 8e place est la tuile Arpège ; Dm est dans « Mineurs »
 const CPA_ACC = () => ['Em', 'G', 'D'].map(n => { const c = findChord1(n); return c ? chordSVG({frets: c.f, fingers: c.g}, {size: .34}) : ''; }).join('');
 const CPA_ARP = '<svg class="cpa-tb" viewBox="0 0 46 34" aria-hidden="true"><g class="l"><path d="M2 3H44M2 8.6H44M2 14.2H44M2 19.8H44M2 25.4H44M2 31H44"/></g><g class="n"><circle cx="7" cy="31" r="2.8"/><circle cx="15" cy="19.8" r="2.8"/><circle cx="23" cy="14.2" r="2.8"/><circle cx="31" cy="8.6" r="2.8"/><circle cx="39" cy="14.2" r="2.8"/></g></svg>';
 
