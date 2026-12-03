@@ -2,7 +2,7 @@
    Maquette : https://claude.ai/artifact/QDf4PKsDfcwEWJEpnnjJy9 (E2).
    Rien d'épinglé : un bandeau où Médi montre le geste (une fiche glisse dans la place en pointillés).
    Une ou plusieurs épinglées : elles s'alignent à gauche, sans animation.
-   Appui long sur une fiche ou une prise : la page s'assombrit, les 4 places apparaissent en haut, on y glisse l'élément.
+   Appui long sur une fiche ou une prise : la page s'assombrit, Médi trace des pointillés autour d'« Épinglées », on la lâche dedans.
    Appui long sur une épinglée : on peut la changer de place, ou la lâcher ailleurs pour la retirer.
    Épingles : id de fiche, ou « m:<fiche>:<prise> » pour une prise (dans gms_prof.pins, 4 au plus). */
 const PFE_N = 4;
@@ -52,31 +52,41 @@ function pfeHold(el, pin, tap) {
   el.addEventListener('pointerup', end); el.addEventListener('pointercancel', () => { clearTimeout(t); if (drag) { drag.end(null); drag = null; } });
   el.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (el._moved) return; tap && tap(e); }, true);
 }
+// 03/12 (Lucas) : pas de cases en haut ; Médi trace des pointillés autour d'« Épinglées » et on lâche directement dedans.
+// Le reste de la page s'assombrit ; au-dessus des épinglées, une place en pointillés montre où elle va se poser.
 function pfeStart(el, pin, e0) {
-  const its = pfePins(), from = its.findIndex(it => it.pin === pin);
-  const it = pfeItem(pin); if (!it) return null;
+  const it = pfeItem(pin), sec = document.querySelector('#plus-body .pfe'); if (!it || !sec) return null;
   if (navigator.vibrate) try { navigator.vibrate(12); } catch (_) {}
-  document.body.classList.add('pfe-drag');
-  const ov = document.createElement('div'); ov.className = 'pfe-ov';
-  ov.innerHTML = `<div class="pfe-dock"><p>${from >= 0 ? 'Change-la de place, ou lâche-la ailleurs pour la retirer' : 'Lâche-la sur une place'}</p><div class="pfe-sl">${Array.from({length: PFE_N}, (_, i) => {
-    const x = its[i]; return `<span class="pfe-s${x ? ' full' : ''}${i === from ? ' me' : ''}" data-i="${i}">${x ? pfeThumb(x, 64) : ''}</span>`; }).join('')}</div></div>`;
-  document.body.appendChild(ov);
+  const box = sec.querySelector('.pfe-band,.pfe-row'), row = sec.querySelector('.pfe-row');
+  const mine = row ? [...row.querySelectorAll('.pfe-pt')].find(b => b.dataset.pin === pin) : null;
+  document.body.classList.add('pfe-drag'); sec.classList.add('pfe-dz');
+  if (box) box.insertAdjacentHTML('beforeend', `<span class="pfe-fr" aria-hidden="true"></span><span class="pfe-dm" aria-hidden="true">${mediSVG('contente', {size: 30, anim: 'still'})}</span>`);
+  const hint = document.createElement('p'); hint.className = 'pfe-hint'; hint.textContent = mine ? 'Change-la de place, ou lâche-la ailleurs pour la retirer.' : 'Lâche-la dans les pointillés.'; sec.appendChild(hint);
+  const ph = document.createElement('span'); ph.className = 'pfe-ph';
+  const r0 = sec.getBoundingClientRect(); if (r0.top < 60 || r0.bottom > innerHeight - 90) sec.scrollIntoView({behavior: 'smooth', block: 'center'});
   const gh = document.createElement('div'); gh.className = 'pfe-ghost'; gh.innerHTML = pfeThumb(it, 72); document.body.appendChild(gh);
   el.classList.add('pfe-src');
-  let over = -1;
+  let over = false, at = 0;
   const move = e => {
     gh.style.transform = `translate(${e.clientX - 36}px,${e.clientY - 46}px) rotate(-6deg)`;
-    over = -1; ov.querySelectorAll('.pfe-s').forEach((s, i) => { const r = s.getBoundingClientRect(); const on = e.clientX > r.left - 8 && e.clientX < r.right + 8 && e.clientY > r.top - 24 && e.clientY < r.bottom + 24; s.classList.toggle('over', on); if (on) over = i; });
+    const r = sec.getBoundingClientRect(); over = e.clientX > r.left - 10 && e.clientX < r.right + 10 && e.clientY > r.top - 30 && e.clientY < r.bottom + 30;
+    sec.classList.toggle('over', over);
+    if (!row) return;
+    if (!over) { ph.remove(); return; }
+    const pts = [...row.querySelectorAll('.pfe-pt')].filter(b => b !== mine);
+    at = pts.filter(b => { const q = b.getBoundingClientRect(); return e.clientX > q.left + q.width / 2; }).length;
+    at = Math.min(at, PFE_N - 1);
+    const ref = pts[at]; if (ref) { if (ph.nextSibling !== ref) row.insertBefore(ph, ref); } else if (row.lastChild !== ph) row.appendChild(ph);
   };
-  move(e0); requestAnimationFrame(() => ov.classList.add('on'));
+  move(e0);
   return {move, end(e) {
     if (e) move(e);
     const P = pfGet(); let pins = (P.pins || []).filter(p => pfeItem(p));
     const i0 = pins.indexOf(pin);
-    if (over >= 0) { if (i0 >= 0) pins.splice(i0, 1); pins.splice(Math.min(over, pins.length), 0, pin); pins = pins.slice(0, PFE_N); if (i0 < 0) toast('Épinglée.'); }
+    if (over) { if (i0 >= 0) pins.splice(i0, 1); pins.splice(Math.min(at, pins.length), 0, pin); pins = pins.slice(0, PFE_N); if (i0 < 0) toast('Épinglée.'); }
     else if (i0 >= 0 && e) { pins.splice(i0, 1); toast('Retirée de tes épinglées.'); }
     P.pins = pins; LS.set('gms_prof', P);
-    document.body.classList.remove('pfe-drag'); el.classList.remove('pfe-src'); gh.remove(); ov.remove();
+    document.body.classList.remove('pfe-drag'); el.classList.remove('pfe-src'); gh.remove();
     if (curView === 'plus') renderPlus();
   }};
 }
