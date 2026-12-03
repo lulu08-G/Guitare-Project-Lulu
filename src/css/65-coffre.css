@@ -10,7 +10,7 @@
 .cof-tool .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--card2);display:flex;align-items:center;justify-content:center}
 .cof-tool .ic.acc-w svg{width:28px;height:28px}
 .cof-met{width:28px;height:28px;overflow:visible;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.cof-met .fl{fill:var(--gold);stroke:none}.cof-met .ink{fill:var(--ink);stroke:none}.cof-met .inks{stroke:var(--ink)}
+.cof-met{stroke:var(--cream)}.cof-met .fl{fill:var(--gold);stroke:none}
 .cof-met .tbx-tick{transform-box:view-box;transform-origin:12px 15px;animation:cofTick .6s ease-in-out .5s 6 alternate}
 .cof-tool:active .cof-met .tbx-tick{animation:cofTick .3s ease-in-out 2 alternate}
 @keyframes cofTick{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}

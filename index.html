@@ -3304,8 +3304,8 @@ body.beta .acc-pill{display:inline-flex;align-items:center;gap:7px;height:40px;b
 body.beta .acc-pill:active{transform:scale(.95)}
 .acc-w{width:30px;height:30px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none}
 .acc-w svg{width:24px;height:24px;overflow:visible}
-.acc-arc{fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;opacity:.45}
-.acc-tk{fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;animation:accTk 4s ease-in-out infinite}
+.acc-arc{fill:none;stroke:var(--cream);stroke-width:1.8;stroke-linecap:round;opacity:.85}
+.acc-tk{fill:none;stroke:var(--cream);stroke-width:1.8;stroke-linecap:round;animation:accTk 4s ease-in-out infinite}
 .acc-n{fill:var(--gold);transform-origin:12px 19.4px;animation:accN 4s cubic-bezier(.45,0,.3,1) infinite}
 @keyframes accN{0%{transform:rotate(-34deg)}30%{transform:rotate(22deg)}52%{transform:rotate(-9deg)}68%,100%{transform:rotate(0)}}
 @keyframes accTk{0%,62%{opacity:.35}72%,92%{opacity:1}100%{opacity:.35}}
@@ -4848,7 +4848,7 @@ body.beta .sv-share{display:inline-flex}
 @media(min-width:900px){#sh-pop{align-items:center}.sh-box{border-radius:32px}}
 @media(prefers-reduced-motion:reduce){.sh-box{animation:none}.sh-opt:active{transform:none}}
 /* 03/12 — le logo Partager (maquette 3) : Médi sort de la boîte ; au toucher, il se tasse puis saute */
-svg .shx-e{fill:currentColor;stroke:none}
+svg .shx-f{fill:var(--gold);stroke:var(--gold)}svg .shx-e{fill:var(--ink);stroke:none}
 .shx-m,.shx-b{transform-box:fill-box}
 .shx-m{transform-origin:50% 50%}.shx-b{transform-origin:50% 100%}
 .shx-go .shx-m{animation:shxM .6s cubic-bezier(.3,1.3,.5,1)}
@@ -5755,7 +5755,7 @@ body.no-prof .prn .flr-lun{display:none}
 .cof-tool .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--card2);display:flex;align-items:center;justify-content:center}
 .cof-tool .ic.acc-w svg{width:28px;height:28px}
 .cof-met{width:28px;height:28px;overflow:visible;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.cof-met .fl{fill:var(--gold);stroke:none}.cof-met .ink{fill:var(--ink);stroke:none}.cof-met .inks{stroke:var(--ink)}
+.cof-met{stroke:var(--cream)}.cof-met .fl{fill:var(--gold);stroke:none}
 .cof-met .tbx-tick{transform-box:view-box;transform-origin:12px 15px;animation:cofTick .6s ease-in-out .5s 6 alternate}
 .cof-tool:active .cof-met .tbx-tick{animation:cofTick .3s ease-in-out 2 alternate}
 @keyframes cofTick{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
@@ -20549,7 +20549,7 @@ function faCovPhoto(id) {   // ta photo, réduite en 300 × 300 (≈ 20 Ko), gar
    Rien n'est envoyé chez nous : tout est fabriqué dans le téléphone. */
 const SH_IC = {
   // 03/12 (Lucas, maquette 3) : Médi qui sort d'une boîte ouverte, à la place de la flèche habituelle
-  share: '<path class="shx-b" d="M5 12.5v6.2a2.3 2.3 0 002.3 2.3h9.4a2.3 2.3 0 002.3-2.3v-6.2"/><g class="shx-m"><g transform="translate(12 8.4) rotate(-8) scale(.0602) translate(-100 -111)"><path vector-effect="non-scaling-stroke" d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z"/><rect class="shx-e" x="72" y="64" width="20" height="42" rx="10"/><rect class="shx-e" x="124" y="64" width="20" height="42" rx="10"/></g></g>',
+  share: '<path class="shx-b" d="M5 12.5v6.2a2.3 2.3 0 002.3 2.3h9.4a2.3 2.3 0 002.3-2.3v-6.2"/><g class="shx-m"><g transform="translate(12 8.4) rotate(-8) scale(.0602) translate(-100 -111)"><path class="shx-f" vector-effect="non-scaling-stroke" d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z"/><rect class="shx-e" x="72" y="64" width="20" height="42" rx="10"/><rect class="shx-e" x="124" y="64" width="20" height="42" rx="10"/></g></g>',
   vid: '<rect x="3" y="5.5" width="13" height="13" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/>',
   img: '<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="9" cy="9.5" r="1.8"/><path d="M20.5 15.5l-5-5-9 10"/>',
   pdf: '<path d="M6 3.5h8l4.5 4.5v12.5H6z"/><path d="M14 3.5V8h4.5M9 13h6M9 16.5h4"/>',
@@ -21997,12 +21997,11 @@ const l1cPk = (x, y, s, r = -14) => `<path transform="translate(${x} ${y}) rotat
 const L1C_IC = {
   cut: l1cPk(6.5, 6.6, .3) + l1cPk(6.5, 17.4, .3, 194) + '<path d="M9 8.6L20 16.6M9 15.4L20 7.4"/>',
   edit: l1cPk(9.5, 11, .62) + '<path d="M7.2 9.6h4.6M7.6 12.6h3"/><path d="M14.5 20.5l1-3.2 5.2-5.2 2.2 2.2-5.2 5.2z"/>',
-  share: '<path d="M9.6 21c-.8 0-5.5-5.2-5.9-9C3.3 8.2 5.8 6.3 9.6 6.3c1 0 1.9.1 2.7.4"/><path d="M12.6 11.4L20 4M14.6 4H20v5.4"/><path d="M8 11v2M11.2 11v2" stroke-width="1.7"/>',
   sheet: '<rect x="4.5" y="6" width="15" height="15" rx="2.8"/><path d="M8 6v15"/><path class="fi" d="M14 10.6c-.6 0-3.7-3.4-3.9-5.4-.1-1.9 1.6-3 3.9-3s4 1.1 3.9 3c-.2 2-3.3 5.4-3.9 5.4z"/>',
   trash: '<path d="M4.5 8.2h15M6.6 8.2l.9 12h9l.9-12M10.2 12v5M13.8 12v5"/>' + l1cPk(12, 5.2, .26, 76),
   full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>'
 };
-const l1cIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${L1C_IC[k]}</svg>`;
+const l1cIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${L1C_IC[k] || SH_IC[k]}</svg>`;   // Partager = le logo de partout (Médi orange qui sort de la boîte)
 const L1C = {id: null, nb: -1};
 
 { fpMediaPop = async function (id, el) {
@@ -22742,7 +22741,7 @@ const cofSave = () => LS.set('gms_coffre', {media: COF_BOX.media});
 const cofIsBox = s => s === COF_BOX;
 const COF_TUN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="acc-arc" d="M4 17.5 A8 8 0 0 1 20 17.5"/><path class="acc-tk" d="M12 3.6v2.6"/><g class="acc-n"><path transform="translate(7.3 9.4) scale(.047)" d="${MEDI_BODY_PATH()}"/></g></svg>`;
 function MEDI_BODY_PATH() { return typeof FS_BODY !== 'undefined' ? FS_BODY : 'M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z'; }
-const COF_MET = () => `<svg class="cof-met" viewBox="0 0 24 24" aria-hidden="true">${TBX.train.f}</svg>`;   // le métronome de l'onglet S'entraîner (Lucas, 03/12), son aiguille se balance
+const COF_MET = () => `<svg class="cof-met" viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M6.3 15h11.4L19 20.5H5z"/><path d="M9 3.5h6l4 17H5z"/><path d="M6.3 15h11.4"/><g class="tbx-tick"><path d="M12 15l3.6-10"/><circle class="fl" cx="14.6" cy="7.8" r="1.7"/></g></svg>`;   // métronome craie, socle et masse orange (Lucas, 04/12), son aiguille se balance
 
 /* ── toutes les prises : les fiches + le coffre ── */
 function cofAll() {
@@ -23227,7 +23226,7 @@ function pbTab() {
    - À droite de l'encart de Médi : « Mon carnet » : on coche plusieurs morceaux, puis le carnet en images ou en PDF
      (comme la feuille Partager de la fiche). */
 const FH_TUN = `<span class="acc-w"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="acc-arc" d="M4 17.5 A8 8 0 0 1 20 17.5"/><path class="acc-tk" d="M12 3.6v2.6"/><g class="acc-n"><path transform="translate(7.3 9.4) scale(.047)" d="${FS_BODY}"/></g></svg></span>`;
-const FH_MET = () => `<svg class="cof-met" viewBox="0 0 24 24" aria-hidden="true">${TBX.train.f}</svg>`;
+const FH_MET = () => COF_MET();
 const fhTools = () => `<span class="fh-tools"><button type="button" class="fh-t" onclick="go('tuner')" aria-label="Accordeur" title="Accordeur">${FH_TUN}</button><button type="button" class="fh-t" onclick="typeof cofMetro==='function'?cofMetro():go('metro')" aria-label="Métronome" title="Métronome">${FH_MET()}</button></span>`;
 const FH_X = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>';
 const FH_BOOK = '<svg viewBox="0 0 28 28" aria-hidden="true"><path class="pg" d="M6 4.5h13.5a2.5 2.5 0 0 1 2.5 2.5v16.5H8.5A2.5 2.5 0 0 1 6 21z"/><path class="sp" d="M6 21a2.5 2.5 0 0 1 2.5-2.5H22"/><g transform="translate(10.4 7.2) scale(.036)"><path class="pk" d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z"/></g></svg>';

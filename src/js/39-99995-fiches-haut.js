@@ -6,7 +6,7 @@
    - À droite de l'encart de Médi : « Mon carnet » : on coche plusieurs morceaux, puis le carnet en images ou en PDF
      (comme la feuille Partager de la fiche). */
 const FH_TUN = `<span class="acc-w"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="acc-arc" d="M4 17.5 A8 8 0 0 1 20 17.5"/><path class="acc-tk" d="M12 3.6v2.6"/><g class="acc-n"><path transform="translate(7.3 9.4) scale(.047)" d="${FS_BODY}"/></g></svg></span>`;
-const FH_MET = () => `<svg class="cof-met" viewBox="0 0 24 24" aria-hidden="true">${TBX.train.f}</svg>`;
+const FH_MET = () => COF_MET();
 const fhTools = () => `<span class="fh-tools"><button type="button" class="fh-t" onclick="go('tuner')" aria-label="Accordeur" title="Accordeur">${FH_TUN}</button><button type="button" class="fh-t" onclick="typeof cofMetro==='function'?cofMetro():go('metro')" aria-label="Métronome" title="Métronome">${FH_MET()}</button></span>`;
 const FH_X = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>';
 const FH_BOOK = '<svg viewBox="0 0 28 28" aria-hidden="true"><path class="pg" d="M6 4.5h13.5a2.5 2.5 0 0 1 2.5 2.5v16.5H8.5A2.5 2.5 0 0 1 6 21z"/><path class="sp" d="M6 21a2.5 2.5 0 0 1 2.5-2.5H22"/><g transform="translate(10.4 7.2) scale(.036)"><path class="pk" d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z"/></g></svg>';

@@ -9,7 +9,7 @@
    Rien n'est envoyé chez nous : tout est fabriqué dans le téléphone. */
 const SH_IC = {
   // 03/12 (Lucas, maquette 3) : Médi qui sort d'une boîte ouverte, à la place de la flèche habituelle
-  share: '<path class="shx-b" d="M5 12.5v6.2a2.3 2.3 0 002.3 2.3h9.4a2.3 2.3 0 002.3-2.3v-6.2"/><g class="shx-m"><g transform="translate(12 8.4) rotate(-8) scale(.0602) translate(-100 -111)"><path vector-effect="non-scaling-stroke" d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z"/><rect class="shx-e" x="72" y="64" width="20" height="42" rx="10"/><rect class="shx-e" x="124" y="64" width="20" height="42" rx="10"/></g></g>',
+  share: '<path class="shx-b" d="M5 12.5v6.2a2.3 2.3 0 002.3 2.3h9.4a2.3 2.3 0 002.3-2.3v-6.2"/><g class="shx-m"><g transform="translate(12 8.4) rotate(-8) scale(.0602) translate(-100 -111)"><path class="shx-f" vector-effect="non-scaling-stroke" d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z"/><rect class="shx-e" x="72" y="64" width="20" height="42" rx="10"/><rect class="shx-e" x="124" y="64" width="20" height="42" rx="10"/></g></g>',
   vid: '<rect x="3" y="5.5" width="13" height="13" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/>',
   img: '<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="9" cy="9.5" r="1.8"/><path d="M20.5 15.5l-5-5-9 10"/>',
   pdf: '<path d="M6 3.5h8l4.5 4.5v12.5H6z"/><path d="M14 3.5V8h4.5M9 13h6M9 16.5h4"/>',

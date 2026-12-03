@@ -5,8 +5,8 @@ body.beta .acc-pill{display:inline-flex;align-items:center;gap:7px;height:40px;b
 body.beta .acc-pill:active{transform:scale(.95)}
 .acc-w{width:30px;height:30px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none}
 .acc-w svg{width:24px;height:24px;overflow:visible}
-.acc-arc{fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;opacity:.45}
-.acc-tk{fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;animation:accTk 4s ease-in-out infinite}
+.acc-arc{fill:none;stroke:var(--cream);stroke-width:1.8;stroke-linecap:round;opacity:.85}
+.acc-tk{fill:none;stroke:var(--cream);stroke-width:1.8;stroke-linecap:round;animation:accTk 4s ease-in-out infinite}
 .acc-n{fill:var(--gold);transform-origin:12px 19.4px;animation:accN 4s cubic-bezier(.45,0,.3,1) infinite}
 @keyframes accN{0%{transform:rotate(-34deg)}30%{transform:rotate(22deg)}52%{transform:rotate(-9deg)}68%,100%{transform:rotate(0)}}
 @keyframes accTk{0%,62%{opacity:.35}72%,92%{opacity:1}100%{opacity:.35}}

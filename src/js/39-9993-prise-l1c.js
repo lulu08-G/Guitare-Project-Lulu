@@ -8,12 +8,11 @@ const l1cPk = (x, y, s, r = -14) => `<path transform="translate(${x} ${y}) rotat
 const L1C_IC = {
   cut: l1cPk(6.5, 6.6, .3) + l1cPk(6.5, 17.4, .3, 194) + '<path d="M9 8.6L20 16.6M9 15.4L20 7.4"/>',
   edit: l1cPk(9.5, 11, .62) + '<path d="M7.2 9.6h4.6M7.6 12.6h3"/><path d="M14.5 20.5l1-3.2 5.2-5.2 2.2 2.2-5.2 5.2z"/>',
-  share: '<path d="M9.6 21c-.8 0-5.5-5.2-5.9-9C3.3 8.2 5.8 6.3 9.6 6.3c1 0 1.9.1 2.7.4"/><path d="M12.6 11.4L20 4M14.6 4H20v5.4"/><path d="M8 11v2M11.2 11v2" stroke-width="1.7"/>',
   sheet: '<rect x="4.5" y="6" width="15" height="15" rx="2.8"/><path d="M8 6v15"/><path class="fi" d="M14 10.6c-.6 0-3.7-3.4-3.9-5.4-.1-1.9 1.6-3 3.9-3s4 1.1 3.9 3c-.2 2-3.3 5.4-3.9 5.4z"/>',
   trash: '<path d="M4.5 8.2h15M6.6 8.2l.9 12h9l.9-12M10.2 12v5M13.8 12v5"/>' + l1cPk(12, 5.2, .26, 76),
   full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>'
 };
-const l1cIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${L1C_IC[k]}</svg>`;
+const l1cIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${L1C_IC[k] || SH_IC[k]}</svg>`;   // Partager = le logo de partout (Médi orange qui sort de la boîte)
 const L1C = {id: null, nb: -1};
 
 { fpMediaPop = async function (id, el) {
