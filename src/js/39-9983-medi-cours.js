@@ -138,7 +138,7 @@ function mcrRender() { const p = document.querySelector('.mcr-pop'); if (p) p.in
 function mcrToggle(e) {
   if (e) e.stopPropagation();
   if (MCR.open) { mcrClose(); return; }
-  const host = document.querySelector('#sv-parts .mcr-host'); if (!host || !cur) return;
+  const host = document.querySelector('.mcr-host'); if (!host || !cur) return;
   MCR.list = mcrScan(cur); if (!MCR.list.length) return;
   MCR.open = true; MCR.sub = MCR.list.length === 1 ? 0 : null;
   const p = document.createElement('div'); p.className = 'mcr-pop'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Médi, mini-cours'); p.addEventListener('click', ev => ev.stopPropagation());
@@ -165,13 +165,15 @@ function mcrMur(k) { mcrClose(); go('ent'); if (typeof entGo === 'function') { E
 /* ── Médi posé sur le coin de la première partie ── */
 function mcrMount() {
   if (!(typeof fsBeta === 'function' && fsBeta()) || !cur) return;
-  const host = document.querySelector('#sv-parts .pv-block'); if (!host) return;
-  document.querySelectorAll('#sv-parts .mcr-fab').forEach(f => { if (!host.contains(f)) f.remove(); });
+  // 03/12 (choix de Lucas, F1) : Médi est à droite du titre de la fiche (en lecture), plus sur la première partie
+  const hd = $('flr-head'), host = hd && hd.offsetParent ? hd : document.querySelector('#sv-parts .pv-block'); if (!host) return;
+  document.querySelectorAll('.mcr-fab').forEach(f => { if (!host.contains(f)) f.remove(); });
+  document.querySelectorAll('.mcr-host').forEach(h => { if (h !== host) h.classList.remove('mcr-host'); });
   if (host.querySelector('.mcr-fab')) return;
   const n = mcrScan(cur).length; if (!n) return;
   const first = !MCR.seen[cur.id]; MCR.seen[cur.id] = 1;
   host.classList.add('mcr-host');
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'mcr-fab' + (first ? ' hi' : ''); b.setAttribute('aria-label', `Médi a repéré ${n} chose${n > 1 ? 's' : ''} dans ta fiche`); b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false');
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'mcr-fab' + (host === hd ? ' hd' : '') + (first ? ' hi' : ''); b.setAttribute('aria-label', `Médi a repéré ${n} chose${n > 1 ? 's' : ''} dans ta fiche`); b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false');
   b.innerHTML = mediSVG('contente', {size: 40, anim: 'still'}) + `<span class="mcr-n">${n}</span>`;
   b.onclick = mcrToggle;
   host.appendChild(b);
@@ -183,5 +185,5 @@ function mcrMount() {
   document.addEventListener('pointerdown', e => { if (MCR.open && !e.target.closest('.mcr-host')) mcrClose(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && MCR.open) mcrClose(); });
   // d'autres écrans de la fiche (lecture, modifier) peuvent refaire les parties : Médi se repose dessus
-  const pv = $('sv-parts'); if (pv) new MutationObserver(() => { if (curView === 'sheet') requestAnimationFrame(mcrMount); }).observe(pv, {childList: true});
+  setTimeout(() => ['sv-parts', 'flr-head'].forEach(id => { const pv = $(id); if (pv) new MutationObserver(() => { if (curView === 'sheet') requestAnimationFrame(mcrMount); }).observe(pv, {childList: true}); }));
 })();

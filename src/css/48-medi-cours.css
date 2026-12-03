@@ -73,3 +73,8 @@
   .mcr-fig g.mv.out{opacity:0}.mcr-fig g.mv:not(.out){transform:translate(var(--dx,0),var(--dy,0))}
   .mcr-lab .la{opacity:0}.mcr-fab:active,.mcr-r:active,.mcr-btns button:active{transform:none}
 }
+/* 03/12 (F1) : Médi à droite du titre de la fiche */
+.flr-head.mcr-host{position:relative;overflow:visible}
+.flr-head.mcr-host.mcr-open{z-index:30}
+.mcr-fab.hd{position:relative;top:auto;right:auto;flex:none;align-self:center;width:52px;height:58px;margin-right:-4px}
+.flr-head .mcr-pop{top:calc(100% + 8px);right:0}

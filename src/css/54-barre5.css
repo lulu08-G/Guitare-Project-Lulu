@@ -5,6 +5,9 @@
   body.beta #tabbar button.tb-create{flex:1 1 0;flex-direction:column;justify-content:flex-end;gap:3px;height:auto;min-height:50px;padding:0 0 6px;margin:0;border-radius:0;background:none;color:var(--gold);font:700 10.5px var(--sans)}
   body.beta #tabbar button.tb-create:active{transform:none}
   body.beta #tabbar button.tb-create:active .tbc-sq{transform:scale(.94)}
+  /* le choix « Créer » colle à la barre (plus de jour entre les deux) ; le carré passe devant */
+  body.beta #create-ask{bottom:calc(62px + env(safe-area-inset-bottom))}
+  body.beta:has(#create-ask.on) #tabbar{z-index:610}
 }
 .tbc-sq{position:relative;display:block;width:46px;height:46px;margin-top:-16px;border-radius:15px;background:var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.4);transition:transform .15s}
 #tabbar .tbc-sq svg{position:absolute;left:50%;bottom:7px;width:18px;height:18px;margin-left:-9px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
@@ -12,15 +15,4 @@
 .tbc-ey i{width:4.5px;height:9px;border-radius:3px;background:var(--ink)}
 .tb-create.strum .tbc-ey i{animation:tbcBlink .35s ease-in-out 2}
 @keyframes tbcBlink{50%{transform:scaleY(.15)}}
-/* Découvrir : l'anneau tourne, Médi reste immobile */
-body.beta #tabbar #tb-trouver.on .ic-f{animation:none}
-#tb-trouver .tbg{fill:none;stroke:var(--bulle-ink);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:14 86;opacity:0}
-#tb-trouver.on .tbg.b{animation:tbgB .4s linear}
-#tb-trouver.on .tbg.f{animation:tbgF .4s linear .4s}
-@keyframes tbgB{0%{opacity:1;stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:-86}}
-@keyframes tbgF{0%{opacity:1;stroke-dashoffset:-86}100%{opacity:1;stroke-dashoffset:0}}
-#tb-trouver.on .ic-f .fl{animation:tbgFill .7s ease-out}
-#tb-trouver.on .ic-f .flo path{animation:tbgRing .7s ease-out}
-@keyframes tbgFill{from{fill:var(--cream4)}}
-@keyframes tbgRing{from{stroke:var(--cream4)}}
-@media (prefers-reduced-motion:reduce){.tb-create.strum .tbc-ey i,#tb-trouver.on .tbg,#tb-trouver.on .ic-f .fl,#tb-trouver.on .ic-f .flo path{animation:none}}
+@media (prefers-reduced-motion:reduce){.tb-create.strum .tbc-ey i{animation:none}}

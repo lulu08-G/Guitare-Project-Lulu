@@ -5396,6 +5396,11 @@ body.beta .sv-share{display:inline-flex}
   .mcr-fig g.mv.out{opacity:0}.mcr-fig g.mv:not(.out){transform:translate(var(--dx,0),var(--dy,0))}
   .mcr-lab .la{opacity:0}.mcr-fab:active,.mcr-r:active,.mcr-btns button:active{transform:none}
 }
+/* 03/12 (F1) : Médi à droite du titre de la fiche */
+.flr-head.mcr-host{position:relative;overflow:visible}
+.flr-head.mcr-host.mcr-open{z-index:30}
+.mcr-fab.hd{position:relative;top:auto;right:auto;flex:none;align-self:center;width:52px;height:58px;margin-right:-4px}
+.flr-head .mcr-pop{top:calc(100% + 8px);right:0}
 /* La fiche en lecture + « Modifier » (chantier 2, bêta) : voir src/js/39-9984-fiche-lecture.js. Rien sans body.beta. */
 .flr-etop,.flr-head,.flr-note,.flr-way,.flr-edit{display:none}
 
@@ -5779,6 +5784,9 @@ body.beta .dvv-ver .flr-way.has{display:flex}
   body.beta #tabbar button.tb-create{flex:1 1 0;flex-direction:column;justify-content:flex-end;gap:3px;height:auto;min-height:50px;padding:0 0 6px;margin:0;border-radius:0;background:none;color:var(--gold);font:700 10.5px var(--sans)}
   body.beta #tabbar button.tb-create:active{transform:none}
   body.beta #tabbar button.tb-create:active .tbc-sq{transform:scale(.94)}
+  /* le choix « Créer » colle à la barre (plus de jour entre les deux) ; le carré passe devant */
+  body.beta #create-ask{bottom:calc(62px + env(safe-area-inset-bottom))}
+  body.beta:has(#create-ask.on) #tabbar{z-index:610}
 }
 .tbc-sq{position:relative;display:block;width:46px;height:46px;margin-top:-16px;border-radius:15px;background:var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.4);transition:transform .15s}
 #tabbar .tbc-sq svg{position:absolute;left:50%;bottom:7px;width:18px;height:18px;margin-left:-9px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
@@ -5786,18 +5794,7 @@ body.beta .dvv-ver .flr-way.has{display:flex}
 .tbc-ey i{width:4.5px;height:9px;border-radius:3px;background:var(--ink)}
 .tb-create.strum .tbc-ey i{animation:tbcBlink .35s ease-in-out 2}
 @keyframes tbcBlink{50%{transform:scaleY(.15)}}
-/* Découvrir : l'anneau tourne, Médi reste immobile */
-body.beta #tabbar #tb-trouver.on .ic-f{animation:none}
-#tb-trouver .tbg{fill:none;stroke:var(--bulle-ink);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:14 86;opacity:0}
-#tb-trouver.on .tbg.b{animation:tbgB .4s linear}
-#tb-trouver.on .tbg.f{animation:tbgF .4s linear .4s}
-@keyframes tbgB{0%{opacity:1;stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:-86}}
-@keyframes tbgF{0%{opacity:1;stroke-dashoffset:-86}100%{opacity:1;stroke-dashoffset:0}}
-#tb-trouver.on .ic-f .fl{animation:tbgFill .7s ease-out}
-#tb-trouver.on .ic-f .flo path{animation:tbgRing .7s ease-out}
-@keyframes tbgFill{from{fill:var(--cream4)}}
-@keyframes tbgRing{from{stroke:var(--cream4)}}
-@media (prefers-reduced-motion:reduce){.tb-create.strum .tbc-ey i,#tb-trouver.on .tbg,#tb-trouver.on .ic-f .fl,#tb-trouver.on .ic-f .flo path{animation:none}}
+@media (prefers-reduced-motion:reduce){.tb-create.strum .tbc-ey i{animation:none}}
 </style>
 </head>
 <body>
@@ -21722,7 +21719,7 @@ function mcrRender() { const p = document.querySelector('.mcr-pop'); if (p) p.in
 function mcrToggle(e) {
   if (e) e.stopPropagation();
   if (MCR.open) { mcrClose(); return; }
-  const host = document.querySelector('#sv-parts .mcr-host'); if (!host || !cur) return;
+  const host = document.querySelector('.mcr-host'); if (!host || !cur) return;
   MCR.list = mcrScan(cur); if (!MCR.list.length) return;
   MCR.open = true; MCR.sub = MCR.list.length === 1 ? 0 : null;
   const p = document.createElement('div'); p.className = 'mcr-pop'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Médi, mini-cours'); p.addEventListener('click', ev => ev.stopPropagation());
@@ -21749,13 +21746,15 @@ function mcrMur(k) { mcrClose(); go('ent'); if (typeof entGo === 'function') { E
 /* ── Médi posé sur le coin de la première partie ── */
 function mcrMount() {
   if (!(typeof fsBeta === 'function' && fsBeta()) || !cur) return;
-  const host = document.querySelector('#sv-parts .pv-block'); if (!host) return;
-  document.querySelectorAll('#sv-parts .mcr-fab').forEach(f => { if (!host.contains(f)) f.remove(); });
+  // 03/12 (choix de Lucas, F1) : Médi est à droite du titre de la fiche (en lecture), plus sur la première partie
+  const hd = $('flr-head'), host = hd && hd.offsetParent ? hd : document.querySelector('#sv-parts .pv-block'); if (!host) return;
+  document.querySelectorAll('.mcr-fab').forEach(f => { if (!host.contains(f)) f.remove(); });
+  document.querySelectorAll('.mcr-host').forEach(h => { if (h !== host) h.classList.remove('mcr-host'); });
   if (host.querySelector('.mcr-fab')) return;
   const n = mcrScan(cur).length; if (!n) return;
   const first = !MCR.seen[cur.id]; MCR.seen[cur.id] = 1;
   host.classList.add('mcr-host');
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'mcr-fab' + (first ? ' hi' : ''); b.setAttribute('aria-label', `Médi a repéré ${n} chose${n > 1 ? 's' : ''} dans ta fiche`); b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false');
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'mcr-fab' + (host === hd ? ' hd' : '') + (first ? ' hi' : ''); b.setAttribute('aria-label', `Médi a repéré ${n} chose${n > 1 ? 's' : ''} dans ta fiche`); b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false');
   b.innerHTML = mediSVG('contente', {size: 40, anim: 'still'}) + `<span class="mcr-n">${n}</span>`;
   b.onclick = mcrToggle;
   host.appendChild(b);
@@ -21767,7 +21766,7 @@ function mcrMount() {
   document.addEventListener('pointerdown', e => { if (MCR.open && !e.target.closest('.mcr-host')) mcrClose(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && MCR.open) mcrClose(); });
   // d'autres écrans de la fiche (lecture, modifier) peuvent refaire les parties : Médi se repose dessus
-  const pv = $('sv-parts'); if (pv) new MutationObserver(() => { if (curView === 'sheet') requestAnimationFrame(mcrMount); }).observe(pv, {childList: true});
+  setTimeout(() => ['sv-parts', 'flr-head'].forEach(id => { const pv = $(id); if (pv) new MutationObserver(() => { if (curView === 'sheet') requestAnimationFrame(mcrMount); }).observe(pv, {childList: true}); }));
 })();
 /* ═══════ LA FICHE EN LECTURE + « MODIFIER » (chantier 2, choix de Lucas du 02/12) : seulement avec ?beta ═══════
    Maquettes : https://claude.ai/artifact/28ja71dhNDa4dCWJng3CWq (section 2, 2A / 2B) et le lecteur P3 (V1 + V2)
@@ -22371,15 +22370,11 @@ async function dvsAdd() {
   };
 })();
 /* 03/12 (choix de Lucas, barre 5) : la barre du bas plus basse, « Créer » = carré orange qui dépasse, avec le + et les deux yeux de Médi au-dessus
-   (il cligne des yeux au toucher) ; Découvrir : Médi ne tourne plus, seul l'anneau tourne (un reflet en fait le tour) pendant qu'il passe du gris à l'orange. Bêta. */
+   (il cligne des yeux au toucher). Découvrir : l'ancien logo et l'ancienne animation (Lucas, 03/12). Bêta. */
 (function tb5Init() {
   if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const c = $('tb-creer');
   if (c) c.innerHTML = '<span class="tbc-sq" aria-hidden="true"><span class="tbc-ey"><i></i><i></i></span><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span><span class="tb-l">Créer</span>';
-  const g = (d, cls) => `<g transform="rotate(-20 12 12)"><path class="tbg ${cls}" pathLength="100" d="${d}"/></g>`;
-  const RB = 'M1.6 12A10.4 3.3 0 0 1 22.4 12', RF = 'M1.6 12A10.4 3.3 0 0 0 22.4 12';
-  TBX.disc.f = `<g class="tbx-orb"><g class="flo">${TBX_RING_B}</g>${g(RB, 'b')}</g><g transform="rotate(-14 12 12)"><path class="fl" d="${TBX_PK}"/></g><g class="tbx-orb"><g class="bgs">${TBX_RING_F}</g><g class="flo">${TBX_RING_F}</g>${g(RF, 'f')}</g><path class="inks" d="M10.3 9.4v2.2M13.7 9.4v2.2" stroke-width="2.2"/><g class="flo"><path d="${TBX_ST}" style="stroke-width:1.3"/></g>`;
-  const t = $('tb-trouver'); if (t) { const s = t.querySelectorAll('svg'); if (s[1]) s[1].innerHTML = TBX.disc.f; }
 })();
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
