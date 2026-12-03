@@ -5940,6 +5940,15 @@ body.beta #plus-body .prf-song,body.beta #plus-body .fp-po{-webkit-touch-callout
 .lb4-rw .cp-cell{flex:none;width:74px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:0;border-radius:12px;padding:6px 2px 4px;color:var(--cream);cursor:pointer;scroll-snap-align:start}
 .lb4-rw .cp-cell b{font:800 15px var(--display)}
 @media (prefers-reduced-motion:reduce){.lb4 .lb4-go .rd{animation:none}}
+/* 03/12 — Réglages : conseils (Médi professeur) et mini-cours (bêta) */
+.rgm{display:flex;flex-direction:column;margin:18px 0 6px}
+.rgm-h{font:800 22px var(--display);color:var(--cream);margin:0 0 10px}
+.rgm-sw.shv-sw{min-height:64px;border-radius:0;background:var(--card)}
+.rgm-sw.shv-sw:nth-of-type(1){border-radius:18px 18px 0 0;border-bottom:1px solid var(--card2)}.rgm-sw.shv-sw:last-child{border-radius:0 0 18px 18px}
+.rgm-sw span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rgm-sw b{font:700 15px var(--sans)}.rgm-sw small{color:var(--cream3);font:500 12.5px var(--sans)}
+body.no-prof .flr-lun{display:none}
+body.no-cours .mcr-fab,body.no-cours .mcr-pop{display:none!important}
 </style>
 </head>
 <body>
@@ -22796,6 +22805,26 @@ function lb4Way(w) {
   h.insertAdjacentHTML('afterend', `<div class="lb4-rows">${lb4Rows()}</div>`);
 }; }
 { const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { lb4Rec(); } catch (e) {} return r; }; }
+/* ═══════ Réglages : couper les conseils (Médi professeur) et les mini-cours (le petit Médi à pastille dans la fiche) — bêta, 03/12 (Lucas) ═══════
+   Préférences localStorage : gms_noprof, gms_nocours. Rien n'est supprimé : la note de la fiche reste, sans Médi professeur. */
+const RGM = [['gms_noprof', 'no-prof', 'Les conseils de Médi professeur', 'Médi à lunettes à côté de tes notes'], ['gms_nocours', 'no-cours', 'Les mini-cours de Médi', 'Le petit Médi à pastille dans tes fiches']];
+function rgmApply() { RGM.forEach(([k, c]) => document.body.classList.toggle(c, !!LS.get(k, false))); }
+function rgmToggle(k, b) {
+  const off = !LS.get(k, false); LS.set(k, off); rgmApply();
+  b.classList.toggle('on', !off); b.setAttribute('aria-checked', !off);
+}
+(function rgmInit() {
+  if (!(typeof fsBeta === 'function' && fsBeta())) return;
+  rgmApply();
+  if (typeof pfSettings !== 'function') return;
+  const _ps = pfSettings; pfSettings = function () {
+    const r = _ps.apply(this, arguments);
+    const sb = document.querySelector('#pf-set .pf-setb'); if (!sb) return r;
+    sb.insertAdjacentHTML('beforebegin', `<div class="rgm"><b class="rgm-h">Médi</b>${RGM.map(([k, , t, s]) => { const on = !LS.get(k, false);
+      return `<button type="button" class="shv-sw rgm-sw${on ? ' on' : ''}" role="switch" aria-checked="${on}" onclick="rgmToggle('${k}',this)"><span><b>${t}</b><small>${s}</small></span><i></i></button>`; }).join('')}</div>`);
+    return r;
+  };
+})();
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });

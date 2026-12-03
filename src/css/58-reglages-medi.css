@@ -1,0 +1,9 @@
+/* 03/12 — Réglages : conseils (Médi professeur) et mini-cours (bêta) */
+.rgm{display:flex;flex-direction:column;margin:18px 0 6px}
+.rgm-h{font:800 22px var(--display);color:var(--cream);margin:0 0 10px}
+.rgm-sw.shv-sw{min-height:64px;border-radius:0;background:var(--card)}
+.rgm-sw.shv-sw:nth-of-type(1){border-radius:18px 18px 0 0;border-bottom:1px solid var(--card2)}.rgm-sw.shv-sw:last-child{border-radius:0 0 18px 18px}
+.rgm-sw span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rgm-sw b{font:700 15px var(--sans)}.rgm-sw small{color:var(--cream3);font:500 12.5px var(--sans)}
+body.no-prof .flr-lun{display:none}
+body.no-cours .mcr-fab,body.no-cours .mcr-pop{display:none!important}
