@@ -6458,6 +6458,52 @@ body.fh-on #v-home .tile[data-fh]:active{transform:scale(.95)}
 .fh-it.on .ck{background:var(--gold);border-color:var(--gold)}
 .fh-it.on .ck svg{opacity:1}
 @media(min-width:900px){#fh-pop{align-items:center}.fh-box{border-radius:32px}}
+/* Menu Créer S1 (Médi au trait) + bandeau du carnet B3 (bêta, 03/12) */
+.ca-box button .ca-i.cr.s1 svg{width:60px;height:60px;overflow:visible}
+.s1-ic .s1-bd{fill:none;stroke:var(--cream);stroke-width:11;stroke-linejoin:round}
+.s1-ic .s1-ey{fill:var(--cream)}
+.s1-ic .s1-pb{fill:var(--gold);stroke:var(--ink);stroke-width:7}
+.s1-ic .s1-pt{fill:var(--cream);stroke:var(--ink);stroke-width:7;stroke-linejoin:round}
+.s1-ic .s1-line{fill:none;stroke:var(--gold);stroke-width:9;stroke-linecap:round;stroke-dasharray:130;stroke-dashoffset:0}
+.s1-ic .s1-sc{fill:none;stroke:var(--cream);stroke-width:8}
+.s1-ic .s1-tri{fill:var(--gold)}
+.s1-ic .s1-ft{fill:none;stroke:var(--cream);stroke-width:8;stroke-linecap:round}
+.s1-ic .s1-pen{transform-box:view-box;transform-origin:160px 180px}
+.s1-ic .s1-tri{transform-box:fill-box;transform-origin:50% 50%}
+.s1-ic.go .s1-pen{animation:s1scrib 1.1s cubic-bezier(.4,0,.4,1)}
+.s1-ic.go .s1-line{animation:s1draw 1.1s ease-out both}
+.s1-ic.go .s1-rise{animation:s1rise .7s cubic-bezier(.3,1.4,.5,1)}
+.s1-ic.go .s1-tri{animation:s1pop .6s cubic-bezier(.3,1.6,.5,1) .15s}
+.s1-ic.go .s1-look{animation:s1look 1.3s ease-in-out .3s}
+@keyframes s1scrib{0%{transform:none}15%{transform:translate(-14px,6px) rotate(-6deg)}30%{transform:translate(2px,10px)}45%{transform:translate(-10px,16px) rotate(-4deg)}60%{transform:translate(6px,18px)}80%{transform:translate(0,4px)}100%{transform:none}}
+@keyframes s1draw{from{stroke-dashoffset:130}to{stroke-dashoffset:0}}
+@keyframes s1rise{0%{transform:translateY(30px)}100%{transform:none}}
+@keyframes s1pop{40%{transform:scale(1.45)}}
+@keyframes s1look{20%,70%{transform:translate(9px,-3px)}}
+
+#resume-wrap .fh-b3{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 8px;min-height:124px;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.fh-b3:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.fh-b3 .b3-st{position:relative;width:132px;height:108px;flex:none}
+.fh-b3 .b3-st svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fh-b3 .b3-tx{flex:1;min-width:0}
+.fh-b3 .b3-tx b{display:block;font:800 18px/1.15 var(--display,var(--sans));color:var(--cream)}
+.fh-b3 .b3-tx p{margin:4px 0 9px;color:var(--cream3);font-size:13px;line-height:1.35}
+.fh-b3 .b3-btn{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:22px;background:var(--gold);color:var(--ink);font-weight:700;font-size:15px;white-space:nowrap}
+.fh-b3:active .b3-btn{transform:scale(.96)}
+.fh-b3 .b3-bd{fill:var(--gold)}.fh-b3 .b3-ey{fill:var(--ink)}
+.fh-b3 .b3-c{fill:var(--card3);stroke:var(--bg);stroke-width:2}.fh-b3 .b3-c.top{fill:var(--cream)}
+.fh-b3 .b3-po{fill:var(--cream4)}.fh-b3 .b3-ln{fill:none;stroke:var(--cream3);stroke-width:3;stroke-linecap:round}
+.fh-b3 .b3-rib{fill:none;stroke:var(--gold);stroke-width:6;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60}
+.fh-b3.done .b3-rib{stroke-dashoffset:0}
+.fh-b3 .b3-cd{transform-box:view-box;transform-origin:66px 100px}
+.fh-b3 .b3-ms{transform-box:view-box;transform-origin:66px 30px}
+.fh-b3.go .b3-cd{animation:b3fan 2.4s cubic-bezier(.4,1.3,.5,1);animation-delay:calc(var(--i) * .06s)}
+.fh-b3.go .b3-ms{animation:b3peek 2.4s ease-in-out}
+.fh-b3.go .b3-rib{animation:b3rib .5s ease-out 2s forwards}
+@keyframes b3fan{0%,100%{transform:none}25%,65%{transform:rotate(var(--r)) translateY(-4px)}}
+@keyframes b3peek{0%,100%{transform:none}20%{transform:translateY(-12px)}30%,60%{transform:translateY(-8px)}40%{transform:translate(-6px,-8px) rotate(-8deg)}52%{transform:translate(6px,-8px) rotate(8deg)}}
+@keyframes b3rib{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.fh-b3.go *,.s1-ic.go *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -24682,6 +24728,70 @@ function fhNudge() {   // le logo du carnet, à droite de l'encart de Médi (le 
   startPrintPick = fhCarnet;   // « Mon carnet » partout : le nouveau choix des morceaux
   const _rh = renderHome; renderHome = function () { const r = _rh.apply(this, arguments); try { fhDress(); fhNudge(); } catch (e) {} return r; };
   if (typeof fsNudge === 'function') { const _n = fsNudge; fsNudge = function () { const r = _n.apply(this, arguments); try { fhNudge(); } catch (e) {} return r; }; }
+})();
+/* ═══════ MENU CRÉER « S1 » + BANDEAU DU CARNET « B3 » (bêta, 03/12) ═══════
+   Maquette https://claude.ai/artifact/FW7detLRd9ihNfeEakD9yi, choix de Lucas : S1 et B3.
+   - S1 : dans « On ajoute quoi à ton carnet ? », Médi au trait (craie, sans remplissage) : le crayon gribouille une ligne
+     orange (Créer une fiche), l'écran du tuto s'allume et Médi le regarde (Créer une fiche avec un tuto). Le geste se joue
+     à chaque ouverture du menu, une seule fois.
+   - B3 : dans Mes fiches, le carrousel de conseils de Médi ET le bouton « Mon carnet » sont remplacés par un bandeau :
+     une pile de fiches, Médi passe la tête au-dessus, la pile s'ouvre en éventail, il regarde à gauche puis à droite,
+     un ruban orange les attache. Toucher le bandeau = « Mon carnet » (fhCarnet). Joué en arrivant sur Mes fiches
+     (au plus une fois toutes les 30 s), puis au toucher ; il n'y est pas avec moins de 2 fiches. */
+const s1On = () => typeof fsBeta === 'function' && fsBeta();
+const S1_BODY = typeof MEDI_BODY !== 'undefined' ? MEDI_BODY : 'M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z';
+const S1_EYES = '<g class="s1-ey"><rect x="72" y="64" width="20" height="42" rx="10"/><rect x="124" y="64" width="20" height="42" rx="10"/></g>';
+const s1Medi = (x, y, s, cls) => `<g class="${cls}"><g transform="translate(${x} ${y}) scale(${s})"><g transform="rotate(-14 100 110)"><path class="s1-bd" d="${S1_BODY}"/>${S1_EYES}</g></g></g>`;
+const S1_PEN = () => `<svg class="s1-ic" viewBox="0 0 210 210" aria-hidden="true">${s1Medi(-6, 16, .7, 's1-rise')}<g class="s1-pen"><g transform="rotate(32 160 110)"><rect class="s1-pb" x="150" y="44" width="22" height="104" rx="6"/><path class="s1-pt" d="M150 148l11 26 11-26z"/></g></g><path class="s1-line" d="M70 196 q14 -12 28 0 t28 0 t28 0 t28 0"/></svg>`;
+const S1_TUTO = () => `<svg class="s1-ic" viewBox="0 0 210 210" aria-hidden="true">${s1Medi(-10, 30, .66, 's1-look')}<rect class="s1-sc" x="98" y="46" width="102" height="74" rx="14"/><path class="s1-tri" d="M139 66v34l28-17z"/><path class="s1-ft" d="M149 120v36M128 158h42"/></svg>`;
+if (typeof caBetaHTML === 'function') {
+  const _ca = caBetaHTML;
+  caBetaHTML = function () {
+    const h = _ca.apply(this, arguments); if (!s1On()) return h;
+    return h.replace(/<span class="ca-i cr">[\s\S]*?<\/svg><\/span>/, `<span class="ca-i cr s1">${S1_PEN()}</span>`)
+            .replace(/<span class="ca-i cr">[\s\S]*?<\/svg><\/span>/, `<span class="ca-i cr s1">${S1_TUTO()}</span>`);
+  };
+}
+function s1Play() {
+  const m = $('create-ask'); if (!m) return;
+  m.querySelectorAll('.s1-ic').forEach((s, k) => { s.classList.remove('go'); void s.getBoundingClientRect(); clearTimeout(s._t);
+    s._t = setTimeout(() => { s.classList.add('go'); }, 260 + k * 350); });
+}
+if (typeof createAsk === 'function') { const _c = createAsk; createAsk = function () { const r = _c.apply(this, arguments); try { if (s1On()) s1Play(); } catch (e) {} return r; }; }
+
+/* ── B3 : le bandeau du carnet ── */
+const B3 = {last: 0};
+function b3HTML() {
+  const cards = [0, 1, 2, 3].map(i => `<g class="b3-cd" style="--i:${i};--r:${[-22, -8, 8, 22][i]}deg"><rect class="b3-c${i === 3 ? ' top' : ''}" x="40" y="${44 - i * 3}" width="52" height="60" rx="7"/>${i === 3 ? `<rect class="b3-po" x="47" y="41" width="38" height="24" rx="4"/><path class="b3-ln" d="M48 69h30M48 76h20"/>` : ''}</g>`).join('');
+  return `<section class="hm-nudge fh-b3" role="button" tabindex="0" aria-label="Mon carnet : tes fiches en images ou en PDF" onclick="fhB3Tap(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();fhB3Tap(event)}">
+    <div class="b3-st"><svg viewBox="0 0 132 108" aria-hidden="true">${s1MediB3()}${cards}<path class="b3-rib" d="M36 84 h60"/></svg></div>
+    <div class="b3-tx"><b>Ton carnet</b><p>Toutes tes fiches dans un seul carnet, à garder ou imprimer.</p><span class="b3-btn">Faire mon carnet</span></div></section>`;
+}
+function s1MediB3() { return `<g class="b3-ms"><g transform="translate(38 2) scale(.28)"><g transform="rotate(-14 100 110)"><path class="b3-bd" d="${S1_BODY}"/><g class="b3-ey"><rect x="72" y="64" width="20" height="42" rx="10"/><rect x="124" y="64" width="20" height="42" rx="10"/></g></g></g></g>`; }
+function fhB3Play() {
+  const b = document.querySelector('#resume-wrap .fh-b3'); if (!b) return;
+  b.classList.remove('go', 'done'); void b.getBoundingClientRect(); b.classList.add('go'); B3.last = Date.now();
+  clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('go'); b.classList.add('done'); }, 2700);
+}
+function fhB3Tap(e) {
+  if (e) e.stopPropagation();
+  fhB3Play(); setTimeout(() => { if (typeof fhCarnet === 'function') fhCarnet(); }, 380);
+}
+function fhB3Render() {
+  const w = $('resume-wrap'); if (!w) return;
+  if (typeof fsN !== 'undefined') clearTimeout(fsN.t);
+  if (!(typeof sheets !== 'undefined' && sheets.length >= 2)) { w.innerHTML = ''; return; }
+  if (!w.querySelector('.fh-b3')) w.innerHTML = b3HTML();
+  const home = $('v-home');
+  if (home && home.classList.contains('on') && Date.now() - B3.last > 30000) setTimeout(fhB3Play, 250);
+  else { const b = w.querySelector('.fh-b3'); if (b && !b.classList.contains('go')) b.classList.add('done'); }
+}
+(function b3Init() {
+  if (!s1On() || typeof fsNudge !== 'function') return;
+  const _n = fsNudge; fsNudge = function () { if (!s1On()) return _n.apply(this, arguments); try { fhB3Render(); } catch (e) { return _n.apply(this, arguments); } };
+  if (typeof fhNudge === 'function') fhNudge = function () {};   // l'ancien bouton « Mon carnet » n'est plus mis
+  const _g = go; go = function (v) { const r = _g.apply(this, arguments); try { if (v === 'home' && s1On()) setTimeout(() => { if (Date.now() - B3.last > 30000) fhB3Play(); }, 300); } catch (e) {} return r; };
+  if (document.querySelector('#resume-wrap .fs-nd')) fhB3Render();
 })();
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
