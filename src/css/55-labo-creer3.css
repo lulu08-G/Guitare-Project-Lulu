@@ -1,0 +1,61 @@
+/* 03/12 — Labo · Créer une fiche, écran 3 (bêta, copie du Labo seulement : #v-ed.lb3) */
+#v-ed.lb3 .mo-chosen,#v-ed.lb3 .cr-swr,#v-ed.lb3 .rb-seg,#v-ed.lb3 .pc-names,#v-ed.lb3 .drag-handle{display:none!important}
+#v-ed.lb3 .part-card .pc-h{display:flex;align-items:center;gap:4px;min-height:52px}
+#v-ed.lb3 .pc-t{font:800 19px var(--display);color:var(--cream);padding:6px 4px;border-radius:8px;cursor:text;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-ed.lb3 .part-card.collapsed .pc-t{font-size:16px;cursor:pointer}
+#v-ed.lb3 .part-card.collapsed .pc-h{cursor:pointer}
+#v-ed.lb3 .pc-name.lb3-nm{flex:1;min-width:0;font:800 19px var(--display);color:var(--cream);background:var(--card2);border:0;border-radius:10px;padding:8px 10px;box-shadow:inset 0 -2px 0 var(--gold);outline:none}
+.lb3-reo{flex:none;width:44px;height:44px;border:0;border-radius:14px;background:none;color:var(--cream3);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lb3-reo svg,.lb3-rb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lb3-reo.on,.lb3-reo:active{background:var(--card2);color:var(--gold)}
+.lb3-rb{position:fixed;z-index:700;width:250px;background:var(--card2);border:1px solid var(--border2);border-radius:18px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.55);animation:lb3In .2s ease-out}
+@keyframes lb3In{from{opacity:0;transform:translateY(-4px)}}
+.lb3-rb p{margin:4px 6px 8px;color:var(--cream3);font-size:12.5px}
+.lb3-rb .ri{display:flex;align-items:center;gap:4px;padding:2px 2px 2px 10px;border-radius:12px;min-height:48px}
+.lb3-rb .ri.on{background:var(--card3,#34303a)}
+.lb3-rb .ri b{flex:1;min-width:0;font:700 15px var(--sans);color:var(--cream);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb3-rb button{width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--cream2);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lb3-rb button:disabled{opacity:.2;cursor:default}
+.lb3-rb button:not(:disabled):active{background:var(--gold);color:var(--ink)}
+/* le rythme : R1 */
+#v-ed.lb3 .fp-tk.cg-tk{flex-direction:column;gap:2px}
+#v-ed.lb3 .fp-rh0.lb3-rec{position:relative;gap:14px;min-height:92px;padding:12px 16px 12px 12px;border-radius:20px;background:var(--gold);color:var(--ink)}
+#v-ed.lb3 .fp-rh0.lb3-rec .fp-recm{width:64px;height:64px;border-radius:32px;background:var(--ink);padding:9px}
+#v-ed.lb3 .lb3-mic{position:absolute;left:60px;top:58px;width:26px;height:26px;border-radius:13px;background:var(--cream);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px var(--gold)}
+#v-ed.lb3 .lb3-mic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+#v-ed.lb3 .fp-rh0.lb3-rec b{font:800 18px/1.15 var(--display);color:var(--ink)}
+#v-ed.lb3 .fp-rh0.lb3-rec small{font-size:12.5px;color:var(--ink)!important;opacity:.75}
+#v-ed.lb3 .cg-hand.lb3-hand{width:100%;min-height:44px;border:0;border-radius:12px;flex-direction:row;gap:6px;color:var(--cream3);font:600 13px var(--sans)}
+#v-ed.lb3 .cg-hand.lb3-hand svg{width:16px;height:16px}
+/* le bandeau B1 */
+.lb3-cale{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px;border:0;border-radius:16px;background:var(--bulle);color:var(--bulle-ink);text-align:left;cursor:pointer;min-height:64px}
+.lb3-cale .st{flex:none;display:flex;align-items:center;padding-left:2px}
+.lb3-cale .st i{width:32px;height:38px;margin-left:-5px;border-radius:9px;background:var(--card3,#34303a);color:var(--cream);font:800 12.5px/38px var(--display);font-style:normal;text-align:center;box-shadow:0 0 0 2.5px var(--bulle)}
+.lb3-cale .st i:first-child{margin-left:0;transform:rotate(-6deg)}.lb3-cale .st i:nth-child(2){transform:rotate(-2deg)}.lb3-cale .st i:nth-child(3){transform:rotate(3deg)}
+.lb3-cale .st i.n{background:var(--gold);color:var(--ink);width:30px;transform:rotate(6deg)}
+.lb3-cale .tx{flex:1;min-width:0}.lb3-cale b{display:block;font:700 14.5px var(--sans)}.lb3-cale small{font-size:12.5px;opacity:.7}
+.lb3-cale .ch{font-size:22px}
+.lb3-cale:active{transform:scale(.98)}
+/* l'infobulle d'un accord */
+#fp-pop.lb3-pop .fp-ph{align-items:center;gap:8px;padding-right:40px}
+#fp-pop.lb3-pop .fp-ph>div:first-child{flex:0 0 auto;min-width:36px}
+#fp-pop.lb3-pop .fp-ph .fp-acts{margin-left:auto}
+#fp-pop.lb3-pop .fp-ph>div:first-child small{display:none}
+#fp-pop.lb3-pop .fp-ph>div:first-child b{font:800 28px var(--display)}
+#fp-pop.lb3-pop .fp-ph .fp-act:not(.del){display:none}
+.lb3-pl{flex:none;width:44px;height:44px;border:0;border-radius:22px;background:var(--card2);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lb3-pl.on .medi{animation:lb3Hop .45s ease-in-out 2}
+@keyframes lb3Hop{50%{transform:translateY(-4px)}}
+.lb3-way{flex:none;display:flex;padding:3px;border-radius:22px;background:var(--card2)}
+.lb3-way button{height:38px;padding:0 11px;border:0;border-radius:19px;background:none;color:var(--cream3);font:700 13px var(--sans);cursor:pointer}
+.lb3-way button.on{background:var(--gold);color:var(--ink)}
+#fp-pop.lb3-pop .cg-tiles{grid-template-columns:repeat(3,1fr);gap:8px}
+#fp-pop.lb3-pop .cg-tile{background:var(--card3);min-height:100px;gap:4px;padding:10px 4px;font:700 14px var(--sans)}
+#fp-pop.lb3-pop .cg-tile svg{width:30px;height:30px}
+#fp-pop.lb3-pop .cg-tile small{color:var(--cream3);font:500 11px/1.25 var(--sans);text-align:center}
+.lb3-mod{display:flex;align-items:center;gap:14px;width:100%;margin-top:10px;padding:14px;border:0;border-radius:18px;background:var(--cream);color:var(--ink);text-align:left;cursor:pointer;min-height:68px}
+.lb3-mod svg{flex:none;width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lb3-mod svg .f{fill:currentColor;stroke:none}.lb3-mod svg .p{fill:var(--gold);stroke:var(--ink)}
+.lb3-mod b{display:block;font:800 16px var(--display)}.lb3-mod small{font-size:12.5px;opacity:.7}
+.lb3-mod:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.lb3-rb,.lb3-pl.on .medi{animation:none}}
