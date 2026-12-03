@@ -17,7 +17,14 @@ function pfeItem(pin) {
 const pfePins = () => (pfGet().pins || []).map(pfeItem).filter(Boolean);
 function pfeThumb(it, z) {
   if (!it.m) return dsPoch(it.s.title, z, 14);
-  return `<span class="pfe-tk ${it.m.kind === 'video' ? 'v' : 'a'}" style="width:${z}px;height:${z}px">${fpI(it.m.kind === 'video' ? 'cam' : 'mic')}</span>`;
+  const v = it.m.kind === 'video';   // une vidéo montre son image (Lucas, 03/12), un audio son micro
+  return `<span class="pfe-tk ${v ? 'v' : 'a'}" style="width:${z}px;height:${z}px">${v ? `<video muted playsinline preload="metadata" data-pin="${esc(it.pin)}"></video><span class="pfe-cam">${fpI('cam')}</span>` : fpI('mic')}</span>`;
+}
+async function pfeHyd(root) {
+  for (const v of root.querySelectorAll('.pfe-tk video[data-pin]')) {
+    const it = pfeItem(v.dataset.pin); if (!it || !it.m) continue;
+    try { const url = await mediaURL(it.m.mediaId); if (url && v.isConnected) v.src = url + '#t=' + (it.m.tt != null ? it.m.tt : (it.m.a || 0) + .1); } catch (e) {}
+  }
 }
 function pfeHTML() {
   const its = pfePins();
@@ -27,11 +34,12 @@ function pfeHTML() {
   return `<section class="ds-sec pfe">${head}<div class="pfe-row">${its.map(it => `<button type="button" class="pfe-pt" data-pin="${esc(it.pin)}">${pfeThumb(it, 76)}<b>${esc(it.t)}</b></button>`).join('')}</div></section>`;
 }
 function pfeMount() {
-  if (!pfeOn() || curView !== 'plus') return;
+  if (!pfeOn()) return;
   const body = $('plus-body'); if (!body || body.querySelector('.pfe')) return;
   const old = body.querySelector('.pf-pin4'), sec = old && old.closest('section');
   const html = pfeHTML();
   if (sec) sec.outerHTML = html; else { const ch = body.querySelector('.pf-chips'); if (!ch) return; ch.insertAdjacentHTML('afterend', html); }
+  pfeHyd(body.querySelector('.pfe'));
   body.querySelectorAll('.pfe-pt').forEach(b => pfeHold(b, b.dataset.pin, () => { const it = pfeItem(b.dataset.pin); if (!it) return; if (it.m) pfTake(it.s.id, it.m.id, b); else viewSheet(it.s.id); }));
 }
 // appui long → glisser ; un toucher court garde son action
@@ -64,7 +72,7 @@ function pfeStart(el, pin, e0) {
   const hint = document.createElement('p'); hint.className = 'pfe-hint'; hint.textContent = mine ? 'Change-la de place, ou lâche-la ailleurs pour la retirer.' : 'Lâche-la dans les pointillés.'; sec.appendChild(hint);
   const ph = document.createElement('span'); ph.className = 'pfe-ph';
   const r0 = sec.getBoundingClientRect(); if (r0.top < 60 || r0.bottom > innerHeight - 90) sec.scrollIntoView({behavior: 'smooth', block: 'center'});
-  const gh = document.createElement('div'); gh.className = 'pfe-ghost'; gh.innerHTML = pfeThumb(it, 72); document.body.appendChild(gh);
+  const gh = document.createElement('div'); gh.className = 'pfe-ghost'; gh.innerHTML = pfeThumb(it, 72); document.body.appendChild(gh); pfeHyd(gh);
   el.classList.add('pfe-src');
   let over = false, at = 0;
   const move = e => {
