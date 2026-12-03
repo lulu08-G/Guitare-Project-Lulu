@@ -13,7 +13,7 @@ const cofSave = () => LS.set('gms_coffre', {media: COF_BOX.media});
 const cofIsBox = s => s === COF_BOX;
 const COF_TUN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="acc-arc" d="M4 17.5 A8 8 0 0 1 20 17.5"/><path class="acc-tk" d="M12 3.6v2.6"/><g class="acc-n"><path transform="translate(7.3 9.4) scale(.047)" d="${MEDI_BODY_PATH()}"/></g></svg>`;
 function MEDI_BODY_PATH() { return typeof FS_BODY !== 'undefined' ? FS_BODY : 'M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z'; }
-const COF_MET = '<svg class="cof-met" viewBox="50 16 76 116" aria-hidden="true"><g transform="translate(46 22)"><path d="M10 104 L58 104 L46 0 L22 0 Z" class="b"/><g class="pd"><line x1="34" y1="86" x2="34" y2="12"/><rect x="27" y="30" width="14" height="12" rx="3"/></g><circle cx="34" cy="86" r="4" class="pv"/></g></svg>';
+const COF_MET = () => `<svg class="cof-met" viewBox="0 0 24 24" aria-hidden="true">${TBX.train.f}</svg>`;   // le métronome de l'onglet S'entraîner (Lucas, 03/12), son aiguille se balance
 
 /* ── toutes les prises : les fiches + le coffre ── */
 function cofAll() {
@@ -36,7 +36,7 @@ function cofHTML() {
   const kind = LS.get('gms_cof_k', 'audio');
   return `<div class="cof-tools">
       <button type="button" class="cof-tool" onclick="go('tuner')"><span class="ic acc-w">${COF_TUN}</span><span><b>Accordeur</b><small>Mi La Ré Sol Si Mi</small></span></button>
-      <button type="button" class="cof-tool" onclick="cofMetro()"><span class="ic">${COF_MET}</span><span><b>Métronome</b><small>Médi et la bande</small></span></button></div>
+      <button type="button" class="cof-tool" onclick="cofMetro()"><span class="ic">${COF_MET()}</span><span><b>Métronome</b><small>Médi et la bande</small></span></button></div>
     <div class="cof-rec"><button type="button" class="cof-rb" id="cof-rb" onclick="cofRec()"><span class="rd">${mediSVG('contente', {size: 44, anim: 'blink'})}<em></em></span><span class="tx"><b>M’enregistrer</b><small>sans créer de fiche</small></span></button>
       <div class="cof-seg" role="radiogroup" aria-label="Audio ou vidéo">${[['audio', 'Audio'], ['video', 'Vidéo']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${kind === k}" class="${kind === k ? 'on' : ''}" onclick="cofKind('${k}')">${l}</button>`).join('')}</div></div>
     <h2 class="cof-t">Mes prises</h2>
