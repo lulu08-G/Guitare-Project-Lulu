@@ -7,7 +7,6 @@
      une pile de fiches, Médi passe la tête au-dessus, la pile s'ouvre en éventail, il regarde à gauche puis à droite,
      un ruban orange les attache. Toucher le bandeau = « Mon carnet » (fhCarnet). Joué en arrivant sur Mes fiches
      (au plus une fois toutes les 30 s), puis au toucher ; il n'y est pas avec moins de 2 fiches. */
-const s1On = () => typeof fsBeta === 'function' && fsBeta();
 const S1_BODY = typeof MEDI_BODY !== 'undefined' ? MEDI_BODY : 'M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z';
 const S1_EYES = '<g class="s1-ey"><rect x="72" y="64" width="20" height="42" rx="10"/><rect x="124" y="64" width="20" height="42" rx="10"/></g>';
 const s1Medi = (x, y, s, cls) => `<g class="${cls}"><g transform="translate(${x} ${y}) scale(${s})"><g transform="rotate(-14 100 110)"><path class="s1-bd" d="${S1_BODY}"/>${S1_EYES}</g></g></g>`;
@@ -16,8 +15,7 @@ const S1_TUTO = () => `<svg class="s1-ic" viewBox="0 0 210 210" aria-hidden="tru
 if (typeof caBetaHTML === 'function') {
   const _ca = caBetaHTML;
   caBetaHTML = function () {
-    const h = _ca.apply(this, arguments); if (!s1On()) return h;
-    return h.replace(/<span class="ca-i cr">[\s\S]*?<\/svg><\/span>/, `<span class="ca-i cr s1">${S1_PEN()}</span>`)
+    const h = _ca.apply(this, arguments);    return h.replace(/<span class="ca-i cr">[\s\S]*?<\/svg><\/span>/, `<span class="ca-i cr s1">${S1_PEN()}</span>`)
             .replace(/<span class="ca-i cr">[\s\S]*?<\/svg><\/span>/, `<span class="ca-i cr s1">${S1_TUTO()}</span>`);
   };
 }
@@ -26,7 +24,7 @@ function s1Play() {
   m.querySelectorAll('.s1-ic').forEach((s, k) => { s.classList.remove('go'); void s.getBoundingClientRect(); clearTimeout(s._t);
     s._t = setTimeout(() => { s.classList.add('go'); }, 260 + k * 350); });
 }
-if (typeof createAsk === 'function') { const _c = createAsk; createAsk = function () { const r = _c.apply(this, arguments); try { if (s1On()) s1Play(); } catch (e) {} return r; }; }
+if (typeof createAsk === 'function') { const _c = createAsk; createAsk = function () { const r = _c.apply(this, arguments); try { s1Play(); } catch (e) {} return r; }; }
 
 /* ── B3 : le bandeau du carnet ── */
 const B3 = {last: 0};
@@ -56,9 +54,9 @@ function fhB3Render() {
   else { const b = w.querySelector('.fh-b3'); if (b && !b.classList.contains('go')) b.classList.add('done'); }
 }
 (function b3Init() {
-  if (!s1On() || typeof fsNudge !== 'function') return;
-  const _n = fsNudge; fsNudge = function () { if (!s1On()) return _n.apply(this, arguments); try { fhB3Render(); } catch (e) { return _n.apply(this, arguments); } };
+  if (typeof fsNudge !== 'function') return;
+  const _n = fsNudge; fsNudge = function () { try { fhB3Render(); } catch (e) { return _n.apply(this, arguments); } };
   if (typeof fhNudge === 'function') fhNudge = function () {};   // l'ancien bouton « Mon carnet » n'est plus mis
-  const _g = go; go = function (v) { const r = _g.apply(this, arguments); try { if (v === 'home' && s1On()) setTimeout(() => { if (Date.now() - B3.last > 30000) fhB3Play(); }, 300); } catch (e) {} return r; };
+  const _g = go; go = function (v) { const r = _g.apply(this, arguments); try { if (v === 'home') setTimeout(() => { if (Date.now() - B3.last > 30000) fhB3Play(); }, 300); } catch (e) {} return r; };
   if (document.querySelector('#resume-wrap .fs-nd')) fhB3Render();
 })();

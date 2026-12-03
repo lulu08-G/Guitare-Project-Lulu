@@ -3,10 +3,9 @@
    04/12 (Lucas) : on garde trois choses : « Le son de tes prises » (39-996), « Médi chante » (39-997) et l'ancien S'entraîner (vue « ent », 39-9977).
    Les réponses restent sur l'appareil (gms_labo) ; « Envoyer mes réponses » les partage en texte. */
 const LAB_Q = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
-// 04/12 (Lucas) : tout ce qui était derrière ?beta est l'appli de tout le monde (IS_BETA toujours vrai).
+// 04/12 (Lucas) : tout ce qui était derrière ?beta est l'appli de tout le monde.
 // ?beta ne garde que le mode test (IS_TEST, retenu sur l'appareil, ?beta=0 le coupe) : le Labo, le micro de débug, ?test.
 const IS_TEST = (() => { try { if (LAB_Q.has('beta')) LS.set('gms_beta', LAB_Q.get('beta') !== '0'); } catch (e) {} return !!LS.get('gms_beta', false); })();
-const IS_BETA = true;
 const LAB_OPEN = LAB_Q.has('beta') && LAB_Q.get('beta') !== '0';
 const LAB_QS = [['utile', 'Utile ?'], ['fun', 'Fun ?'], ['compris', 'Compris sans aide ?'], ['encombrant', 'Encombrant ?'], ['marche', 'Ça marche ?']];
 const TCHIK_SVG = cls => `<svg class="mt-pal ${cls || ''}" viewBox="0 0 200 200" aria-hidden="true"><g class="pv"><ellipse cx="100" cy="34" rx="70" ry="12" fill="#ffe7a3"/><ellipse cx="100" cy="50" rx="70" ry="12" fill="#ffd166"/><rect x="96" y="50" width="8" height="40" fill="#ffd166"/><circle cx="100" cy="140" r="58" fill="#ffd166"/><rect x="76" y="122" width="14" height="28" rx="7" fill="#1a0d02"/><rect x="110" y="122" width="14" height="28" rx="7" fill="#1a0d02"/></g></svg>`;

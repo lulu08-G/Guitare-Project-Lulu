@@ -7,8 +7,7 @@
    Avec ?beta&test (adresse seulement, jamais retenu sur l'appareil) : une vingtaine de guitaristes d'exemple pour tester la mise en page
    (noms longs, beaucoup d'accords, zéro cœur, 10 000 cœurs, sans pochette). Un bandeau le dit, et rien n'est jamais écrit dans le carnet. */
 const DVV_TEST = (() => { try { return !!IS_TEST && LAB_Q.has('test') && LAB_Q.get('test') !== '0'; } catch (e) { return false; } })();
-const dvvOn = () => typeof fsBeta === 'function' && fsBeta();
-const dvvTest = () => DVV_TEST && dvvOn();
+const dvvTest = () => DVV_TEST;
 
 /* ── les guitaristes d'exemple (?test seulement) : un Médi perso chacun ── */
 const DVV_U = [
@@ -104,7 +103,7 @@ function dvvHome() {
     <div class="dvv-list">${items.map(v => dvvCard(v, v.song ? moCover(v.song, 56, 12) : '')).join('')}</div>
     ${dvvTest() ? '' : '<p class="dvv-soon">Les fiches des autres guitaristes arriveront ici avec les comptes.</p>'}</section>`);
 }
-{ const _dr = dsRender; dsRender = function (...a) { const r = _dr.apply(this, a); try { if (dvvOn()) dvvHome(); } catch (e) { console.error(e); } return r; }; }
+{ const _dr = dsRender; dsRender = function (...a) { const r = _dr.apply(this, a); try { dvvHome(); } catch (e) { console.error(e); } return r; }; }
 
 /* ── D2 : la page d'un morceau ── */
 const DVV = {mode: 'lk', vers: [], sk: ''};
@@ -138,7 +137,7 @@ function dvvSong(s) {
 }
 if (typeof moSong === 'function') { const _ms = moSong; moSong = function (s) {
   const p = _ms.apply(this, arguments);   // la grande bulle s'ouvre tout de suite, avant la recherche de la pochette
-  try { if (dvvOn()) dvvSong(s); } catch (e) { console.error(e); }
+  try { dvvSong(s); } catch (e) { console.error(e); }
   return p;
 }; }
 
@@ -156,7 +155,7 @@ function dvvVerHTML(v, o) {
 }
 function dvvVerMedi(k) {
   const x = CATALOG[k]; if (!x) return;
-  const song = {k: moKey(x.t, x.a), t: x.t, a: x.a}, rh = typeof flrFixHTML === 'function' && flrOn() ? flrFixHTML({chords: dvvDistinct(x.ch).map(n => newChord(n)), rhythm: rhFromPat(x.pat)}) : typeof pRhBlocks === 'function' ? pRhBlocks(rhFromPat(x.pat), true) : '';   // 02/12 : le lecteur, face flèches
+  const song = {k: moKey(x.t, x.a), t: x.t, a: x.a}, rh = typeof flrFixHTML === 'function' ? flrFixHTML({chords: dvvDistinct(x.ch).map(n => newChord(n)), rhythm: rhFromPat(x.pat)}) : typeof pRhBlocks === 'function' ? pRhBlocks(rhFromPat(x.pat), true) : '';   // 02/12 : le lecteur, face flèches
   const v = {who: 'medi', ti: 'La version de l’appli', ch: dvvDistinct(x.ch), pr: 0};
   const o = dpOpen('ds-ver', dvvVerHTML(v, {x, song, rh, meta: dvvSub(x), auSub: 'Préparée par Médi, à vérifier à l’oreille', note: x.m}) +
     dvvDock(`id="ds-like" onclick="dsLike(${k})"`, `id="ds-add" onclick="dsAdd(${k})"`, ''), 'mp-full ds-ver dvv-ver');
@@ -186,4 +185,4 @@ function dvvLikeT(b) { const on = !b.classList.contains('on'); b.classList.toggl
   a.innerHTML = done ? DVV_OK.replace('dvv-stamp', 'dvv-stamp' + (a.dataset.dn === 'false' ? ' go' : '')) + 'Dans ton carnet · Ouvrir' : `${DVV_CARNET}Ajouter à mon carnet`; a.dataset.dn = done;
 }; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.dvv-hm'); if (b) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } });
-{ const _dv = dsVer; dsVer = function (k) { return dvvOn() ? dvvVerMedi(k) : _dv.apply(this, arguments); }; }
+dsVer = dvvVerMedi;

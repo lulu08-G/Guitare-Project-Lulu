@@ -190,7 +190,7 @@ if (typeof navCloseTop === 'function') { const _nct = navCloseTop; navCloseTop =
    (~4 kHz, 8 bits, loi µ : ~43 Ko de texte) + ce que l'accordeur affichait, dans une issue « Accordeur : écoute ».
    Le banc d'essai (hors dépôt) les rejoue. Rien n'est gardé dans l'appli. ── */
 function tnCapBtn() {
-  if (!fsBeta() || !IS_ADMIN || $('tn-cap')) return;   // 03/12 : pour Lucas seulement (?admin)
+  if (!IS_ADMIN || $('tn-cap')) return;   // 03/12 : pour Lucas seulement (?admin)
   const h = $('tuner-strings'); if (!h) return;
   h.insertAdjacentHTML('afterend', '<button type="button" class="btn btn-ghost btn-sm" id="tn-cap" style="margin-top:14px" onclick="tnCap()">Envoyer 8 s d’écoute (test)</button>');
 }

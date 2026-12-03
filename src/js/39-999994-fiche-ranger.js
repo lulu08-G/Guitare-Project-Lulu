@@ -24,13 +24,11 @@ const FRG_IC = {
   note: FRG_PICK(FRG_EY.n, '<path d="M20 9.5V3.2l3-.8v5.4"/><circle class="f" cx="19" cy="9.6" r="1.2"/><circle class="f" cx="22" cy="8" r="1.2"/>'),
   lune: FRG_PICK(FRG_EY.zz)
 };
-if (fsBeta()) Object.assign(FS_GIC, FRG_IC);
+Object.assign(FS_GIC, FRG_IC);
 const frgIc = g => fsGIcon(g.ic === 'etoile' && /par c(œ|oe)ur/i.test(g.n) ? 'par' : g.ic);
 const FRG_FAV = `<svg class="fsg-ic frg-ic" viewBox="0 0 24 24" aria-hidden="true">${FRG_IC.fav}</svg>`;
-const frgOn = () => fsBeta();
 const frgFull = () => !!(cur && (cur.favorite || (cur.groups || []).some(id => fsGroupsAll().some(g => g.id === id))));
 function frgHead() {
-  if (!frgOn()) return;
   const fav = $('sv-fav'), wrap = fav && fav.closest('.fs-fav'); if (!wrap) return;
   const sh = document.querySelector('#v-sheet .sv-share');
   if (sh && sh.parentNode !== wrap) wrap.appendChild(sh);
@@ -45,7 +43,6 @@ function frgHead() {
 
 { const _g = fsGroups; fsGroups = function (e) { FRG.nw = false; FRG.fresh = true; return _g.apply(this, arguments); }; }
 { const _r = fsGroupsRender; fsGroupsRender = function () {
-  if (!frgOn()) return _r.apply(this, arguments);
   const m = $('fs-grp'); if (!m || !cur) return;
   const gs = fsGroupsAll(), mine = cur.groups || [];
   const row = (on, ic, n, act) => `<button type="button" class="fsg-row${on ? ' on' : ''}" aria-pressed="${on}" onclick="${act}">${ic}<span>${esc(n)}</span><i class="fsg-ck" aria-hidden="true"></i></button>`;
@@ -78,7 +75,7 @@ async function frgNew() {
 // 03/12 (Lucas) : dans la fiche, un arpège prend la place d'un accord par mesure (4 au plus, une rangée)
 { const _d = rfSheetDress; rfSheetDress = function () {
   const r = _d.apply(this, arguments);
-  try { if (fsBeta() && cur) (cur.parts || []).forEach((p, i) => { const row = document.querySelector('#pvb-' + i + ' .chords-row'); if (!row) return;
+  try { if (cur) (cur.parts || []).forEach((p, i) => { const row = document.querySelector('#pvb-' + i + ' .chords-row'); if (!row) return;
     row.querySelectorAll('.chord-cell').forEach((el, j) => { const c = p.chords[j]; if (!rfIs(c) || !el.classList.contains('rf')) return;
       const n = Math.max(1, Math.min(4, Math.ceil(((c.arpN || []).length || rfSpm(c)) / rfSpm(c)))); el.style.gridColumn = 'span ' + n; el.classList.toggle('rf1', n === 1); }); }); } catch (e) {}
   return r;

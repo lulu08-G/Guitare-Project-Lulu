@@ -5,7 +5,6 @@
      toucher la pochette = changer la pochette.
    - À droite de l'encart de Médi : « Mon carnet » : on coche plusieurs morceaux, puis le carnet en images ou en PDF
      (comme la feuille Partager de la fiche). */
-const fhOn = () => typeof fsBeta === 'function' && fsBeta();
 const FH_TUN = `<span class="acc-w"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="acc-arc" d="M4 17.5 A8 8 0 0 1 20 17.5"/><path class="acc-tk" d="M12 3.6v2.6"/><g class="acc-n"><path transform="translate(7.3 9.4) scale(.047)" d="${FS_BODY}"/></g></svg></span>`;
 const FH_MET = () => `<svg class="cof-met" viewBox="0 0 24 24" aria-hidden="true">${TBX.train.f}</svg>`;
 const fhTools = () => `<span class="fh-tools"><button type="button" class="fh-t" onclick="go('tuner')" aria-label="Accordeur" title="Accordeur">${FH_TUN}</button><button type="button" class="fh-t" onclick="typeof cofMetro==='function'?cofMetro():go('metro')" aria-label="Métronome" title="Métronome">${FH_MET()}</button></span>`;
@@ -115,7 +114,6 @@ function fhNudge() {   // le logo du carnet, à droite de l'encart de Médi (le 
 }
 
 (function fhInit() {
-  if (!fhOn()) return;
   document.body.classList.add('fh-on');
   ['#v-home .hm-top', '#v-disc .hm-top'].forEach(q => { const t = document.querySelector(q); if (t && !t.querySelector('.fh-tools')) t.insertAdjacentHTML('beforeend', fhTools()); });
   startPrintPick = fhCarnet;   // « Mon carnet » partout : le nouveau choix des morceaux

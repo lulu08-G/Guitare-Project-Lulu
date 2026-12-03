@@ -115,7 +115,7 @@ function renderParts() {
     return `<div class="part-card pc ${p.collapsed ? 'collapsed' : ''} ${solo ? 'solo' : ''}" data-i="${i}">${head}
       <div class="pc-b">
         ${edChordsHTML(p, i)}
-        ${typeof crOn === 'function' && crOn() ? crRhHTML(p, i) : bare || solo ? '' : `<div class="ed-lab in"><b>Rythme</b></div>${rbHTML('draft', i)}`}
+        ${crRhHTML(p, i)}
         ${edMoreHTML(p, i)}
       </div></div>`;
   }).join('');
@@ -161,12 +161,8 @@ function edBar() {
     edPeaks(p.rec.mediaId).then(pk => { const e = $('ed-pk'); if (e && pk && draft && edRp() === i) e.innerHTML = edWaveBars(pk, 'done'); });
   } else {
     const bareP = p && wayOf(p) === 'rh' && !rhHas(p.rhythm);
-    if (typeof fbOn === 'function' && fbOn()) h = `<div class="ed-rcard b"><button type="button" class="ed-recb" onclick="edRecStart()">${FP_RECM}<span><b>Enregistre ton rythme</b><small>c’est lui qui jouera sur la fiche</small></span></button>
+    h = `<div class="ed-rcard b"><button type="button" class="ed-recb" onclick="edRecStart()">${FP_RECM}<span><b>Enregistre ton rythme</b><small>c’est lui qui jouera sur la fiche</small></span></button>
       ${bareP ? `<div class="ed-alt b"><button type="button" onclick="weOpen('draft',${i})">Saisir le rythme à la main</button><button type="button" onclick="weOpen('draft',${i},'arp')">Arpège</button></div>` : ''}</div>`;   // bêta : comme sur la fiche (Médi est déjà en haut)
-    else h = `<div class="ed-rcard">${mediBulle('concentree', 'Gratte deux mesures comme tu le sens. J’écoute et je te le note.', {size: 64, anim: 'tilt'})}
-      <button type="button" class="ed-rec" onclick="edRecStart()"><span class="ed-rec-dot" aria-hidden="true"></span><b>Enregistrer mon rythme</b></button>
-      <div class="ed-cells" aria-hidden="true">${['1','et','2','et','3','et','4','et'].map((c, k) => `<span class="${k % 2 ? 'o' : ''}"><i></i>${c}</span>`).join('')}</div>
-      ${bareP ? `<div class="ed-alt"><button type="button" onclick="weOpen('draft',${i})">Saisir à la main</button><button type="button" onclick="weOpen('draft',${i},'arp')">Arpège</button></div>` : ''}</div>`;
   }
   host.innerHTML = pick + h;
   const st = rc && rc.inline && (rc.stage === 'count' || rc.stage === 'rec') ? rc.stage : (p && p.rec ? 'done' : 'idle');

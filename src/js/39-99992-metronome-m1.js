@@ -4,7 +4,6 @@
    dessous, une case par demi-temps pour Médi (le clic), Boum (grosse caisse sur 1 et 3 et les « et », caisse claire sur 2 et 4)
    et Basile (la basse, à appeler) : toucher une case pose ou retire un coup. Tout passe par le moteur unique (mtPlay).
    Réglages gardés dans gms_mm. L'ancien métronome reste dans le Labo, « Les anciennes pages ». */
-const m1On = () => typeof fsBeta === 'function' && fsBeta();
 const M1_SIG = {'2/4': {n: 4, sub: 2}, '3/4': {n: 6, sub: 2}, '4/4': {n: 8, sub: 2}, '6/8': {n: 6, sub: 3}};
 const M1_DEF = (n, sub) => ({m: Array.from({length: n}, (_, k) => k % sub ? 0 : 1), b: Array.from({length: n}, (_, k) => k % sub ? 0 : 1), s: Array.from({length: n}, (_, k) => k === 0 || k === n / 2 ? 1 : 0)});
 const MET1 = Object.assign({bpm: 90, sig: '4/4', pat: {}, bas: false}, LS.get('gms_mm', {}) || {});
@@ -87,7 +86,6 @@ function m1Vis(i, d, h) {
 
 /* ── branchements ── */
 (function m1Init() {
-  if (!m1On()) return;
   const lab = $('v-labo'); if (!lab) return;
   const v = document.createElement('div'); v.className = 'view'; v.id = 'v-m1';
   v.innerHTML = '<div class="wrap-narrow m1" id="m1-body"></div>'; lab.parentNode.insertBefore(v, lab);

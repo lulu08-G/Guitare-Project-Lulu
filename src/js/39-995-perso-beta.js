@@ -628,7 +628,6 @@ function fpCamFile() {
 
 /* ── au lancement : le bas de la fiche remplace le bloc « Perso » (et le mode gaucher) ── */
 (function fpInit() {
-  if (!fsBeta()) return;
   const more = $('sv-more'); if (!more) return;
   more.insertAdjacentHTML('afterend', '<div id="fp-perso" class="fp-perso"></div><section class="fp-sec fp-tutos" id="fp-tutos"><div class="fp-sh"><div><b>Tutos</b></div></div><div id="fp-tplayer"></div><div id="fp-tlist" class="fp-tlist"></div></section>');
   const tu = $('sv-tuto'); if (tu) $('fp-tplayer').appendChild(tu);   // le tuto se lit en bas de la fiche, plus en haut

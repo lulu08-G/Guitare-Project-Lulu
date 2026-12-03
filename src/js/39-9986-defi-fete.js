@@ -5,7 +5,7 @@
    ton Médi arrive, saute deux fois, puis sa bulle ; « Super ! » (ou « Le mettre » s'il y a une pièce à gagner) et « Voir tous mes défis ».
    Remplace dfCheck (39-9973) : même logique de « déjà vu », seul le dessin change. */
 (function dffInit() {
-  if (!(typeof mpOn === 'function' && mpOn()) || typeof dfCheck !== 'function') return;
+  if (typeof dfCheck !== 'function') return;
   const R = (n, w) => Array.from({length: n}, (_, k) => { const a = k * 360 / n, p = d => [150 + 160 * Math.cos((a + d) * Math.PI / 180), 150 + 160 * Math.sin((a + d) * Math.PI / 180)].map(x => x.toFixed(1)).join(' ');
     return `<path d="M150 150 L${p(-w)} L${p(w)} Z"/>`; }).join('');
   const STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C11 7 13 9 20 10C13 11 11 13 10 20C9 13 7 11 0 10C7 9 9 7 10 0Z"/></svg>';
@@ -13,7 +13,7 @@
     .map(([x, y, s, d]) => `<i class="dff-tw" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;animation-delay:${d}s">${STAR}</i>`).join('');
   const FLAME = `<svg viewBox="0 0 24 24" aria-hidden="true">${typeof DF_IC !== 'undefined' && DF_IC.fire || ''}</svg>`;
   dfCheck = function () {
-    if (!mpOn() || !mpGet()) return;
+    if (!mpGet()) return;
     const s = dfSt(), cur = {}; DF.forEach(d => cur[d.k] = dfTier(d));
     s.seen = s.seen || {};
     if (!DF._sync) { DF._sync = true; DF.forEach(d => { if (d.k !== 'jours') s.seen[d.k] = Math.max(s.seen[d.k] || 0, cur[d.k]); }); dfSave(s); }

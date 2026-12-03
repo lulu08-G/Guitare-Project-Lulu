@@ -7,7 +7,6 @@
    - 2B Modifier : classe `flr-ed`, la vue actuelle de la fiche bêta, avec « Modifier » en titre et « Terminé » pour revenir.
    Le son : une seule lecture à la fois, la prise passe par `recPlay` (ctx 'flr'), donc `stopPlay()` l'arrête. */
 const FLR = {mode: 'lire', id: null, lire: {}, P: {}, raf: 0};
-const flrOn = () => typeof fsBeta === 'function' && fsBeta();
 const flrFmt = s => { s = Math.max(0, s || 0); return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
 const FLR_IC = {
   pen: '<path d="M4.5 19.5h3.8L19 8.8 15.2 5 4.5 15.7z"/><path d="M13.4 6.8l3.8 3.8"/>'
@@ -244,7 +243,6 @@ function flrDone() { flrSet('lire'); }
 
 /* ── autour de viewSheet : lecture par défaut à chaque ouverture d'une fiche ── */
 (function flrInit() {
-  if (!flrOn()) return;
   const head = document.querySelector('#v-sheet .sv-head'), btns = head && head.querySelector('.sv-btns'), hero = document.querySelector('#v-sheet .sv-hero'), body = document.querySelector('#v-sheet .sv-body');
   if (!head || !btns || !hero || !body) return;
   head.insertAdjacentHTML('beforebegin', `<div class="flr-etop"><h2>Modifier</h2><button type="button" class="flr-done" onclick="flrDone()">Terminé</button></div>`);

@@ -70,6 +70,5 @@ function cpaPickFam(k) {
 }; }
 
 (function cpaInit() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { cpaDecorate(); } catch (e) {} return r; };
 })();

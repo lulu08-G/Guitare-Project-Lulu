@@ -33,5 +33,5 @@ function onbRender() {
 function onbEnd() {
   LS.set('gms_onboarded', true); const el = $('onb'); if (el) el.remove();
   // 02/12 (testeurs) : avec le lien de test, l'appli s'ouvrait sur le Labo derrière l'accueil ; un nouvel utilisateur arrive sur ses fiches
-  if (typeof fsBeta === 'function' && fsBeta() && typeof go === 'function' && curView === 'labo') go('home');
+  if (typeof go === 'function' && curView === 'labo') go('home');
 }

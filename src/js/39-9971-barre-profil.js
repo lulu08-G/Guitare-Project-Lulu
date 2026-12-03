@@ -15,7 +15,6 @@ const TBX = {
     f: '<g class="tb-head"><g transform="rotate(-14 12 12)"><path class="fl" d="M12 20.5c-.9 0-6.5-6.4-6.9-10.1C4.7 6.7 7.9 4 12 4s7.3 2.7 6.9 6.4c-.4 3.7-6 10.1-6.9 10.1z"/><path class="inks" d="M10.2 9v2.6M14.2 9v2.6" stroke-width="2.4"/></g></g>'}
 };
 (function tbxInit() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const set = (btn, nl, k, lab) => {
     const b = $(btn); if (b) { const s = b.querySelectorAll('svg'); if (s[0]) s[0].innerHTML = TBX[k].o; if (s[1]) s[1].innerHTML = TBX[k].f; if (lab) { const sp = b.querySelector('span'); if (sp) sp.textContent = lab; } }
     const n = $(nl); if (n) { const sv = n.querySelector('svg'); if (sv) { sv.innerHTML = TBX[k].o; sv.classList.add('tbx'); } if (lab) n.lastChild.textContent = lab; }

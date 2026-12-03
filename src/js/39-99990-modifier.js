@@ -4,7 +4,7 @@
    Mes prises et Tutos) ; « Terminé » / Enregistrer ramène à la fiche en lecture. Plus de Garder, cœur, Partager, ⋯ ni En rythme ici.
    L'ancien S'entraîner reste dans le Labo (?beta). */
 function flrEdit() {
-  if (!cur || !fsBeta()) { flrSet('modif'); return; }
+  if (!cur) { flrSet('modif'); return; }
   stopPlay(); if (typeof flrHalt === 'function') flrHalt();
   editSheet(cur.id);
   const t = $('ed-title'); if (t) t.textContent = 'Modifier';

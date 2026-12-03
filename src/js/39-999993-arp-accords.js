@@ -57,7 +57,7 @@ function rfaSayHTML(runs) {
     <div class="rfa-bt"><button type="button" class="rf-b" onclick="rfaNo()">Laisser</button><button type="button" class="rf-ok" onclick="rfaCut()">Couper</button></div></div>`;
 }
 function rfaDress() {
-  const h = $('rf-sh'), c = rfC(); if (!h || !c || !fsBeta()) return;
+  const h = $('rf-sh'), c = rfC(); if (!h || !c) return;
   const ms = rfaMeasures(c);
   const gw0 = h.querySelector('.rf-gw');
   if (!ms.some(m => m.has) && gw0) gw0.insertAdjacentHTML('beforebegin', `<p class="rfa-lb">Les accords que j’entends</p><p class="rfa-wait">Écris quelques notes, je te dis quel accord c’est.</p>`);
@@ -98,7 +98,7 @@ function rfaCut() {
 { const _w = cpaWay; cpaWay = function (i, w) {
   const p = draft && draft.parts[i], was = p && cpmArp(p);
   const r = _w.apply(this, arguments);
-  if (w === 'arp' && p && !was && fsBeta()) {
+  if (w === 'arp' && p && !was) {
     const k = p.chords.findIndex(c => rfIs(c) && !rfHas(c));
     if (k >= 0) setTimeout(() => rfOpen(i, k), 80);
   }
@@ -108,11 +108,11 @@ function rfaCut() {
 const rfaHasCh = p => !!(p && (p.chords || []).some(c => !rfIs(c) && c.name));
 { const _h = cpaWayHTML; cpaWayHTML = function (p, i) {
   let s = _h.apply(this, arguments);
-  if (fsBeta() && !cpmArp(p) && rfaHasCh(p)) s = s.replace('class="cpa-sw"', 'class="cpa-sw rfa-lock"').replace('class="ap"', 'class="ap" aria-disabled="true"');
+  if (!cpmArp(p) && rfaHasCh(p)) s = s.replace('class="cpa-sw"', 'class="cpa-sw rfa-lock"').replace('class="ap"', 'class="ap" aria-disabled="true"');
   return s;
 }; }
 { const _s = cpaSw; cpaSw = function (i, w, b) {
   const p = draft && draft.parts[i];
-  if (fsBeta() && w === 'arp' && p && !cpmArp(p) && rfaHasCh(p)) { toast('Cette partie a déjà des accords. Pour un arpège, ajoute une autre partie.'); return; }
+  if (w === 'arp' && p && !cpmArp(p) && rfaHasCh(p)) { toast('Cette partie a déjà des accords. Pour un arpège, ajoute une autre partie.'); return; }
   return _s.apply(this, arguments);
 }; }

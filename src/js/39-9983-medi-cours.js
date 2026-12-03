@@ -164,7 +164,7 @@ function mcrMur(k) { mcrClose(); go('ent'); if (typeof entGo === 'function') { E
 
 /* ── Médi posé sur le coin de la première partie ── */
 function mcrMount() {
-  if (!(typeof fsBeta === 'function' && fsBeta()) || !cur) return;
+  if (!cur) return;
   // 03/12 (choix de Lucas, F1) : Médi est à droite du titre de la fiche (en lecture), plus sur la première partie
   const hd = $('flr-head'), host = hd && hd.offsetParent ? hd : document.querySelector('#sv-parts .pv-block'); if (!host) return;
   document.querySelectorAll('.mcr-fab').forEach(f => { if (!host.contains(f)) f.remove(); });
@@ -179,7 +179,6 @@ function mcrMount() {
   host.appendChild(b);
 }
 (function mcrInit() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const sv = viewSheet;
   viewSheet = async function (id, k) { mcrClose(); const r = await sv.apply(this, arguments); mcrMount(); return r; };
   document.addEventListener('pointerdown', e => { if (MCR.open && !e.target.closest('.mcr-host')) mcrClose(); });

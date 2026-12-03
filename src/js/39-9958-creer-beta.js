@@ -24,17 +24,16 @@ function caBetaHTML() {
 }
 
 const CR = {tuto: false, tab: 'yt', vid: null, lock: null, pre: null};
-function crOn() { return typeof fbOn === 'function' && fbOn(); }
 function crHint() {
   let h = $('cr-hint'); const ta = document.querySelector('#v-ed .ed-ta');
-  if (!crOn() || !ta) { if (h) h.remove(); return; }
+  if (!ta) { if (h) h.remove(); return; }
   if (!h) { ta.insertAdjacentHTML('afterend', '<div id="cr-hint"></div>'); h = $('cr-hint'); }
   const n = draft ? draft.parts.reduce((a, p) => a + p.chords.length, 0) : 0;
   h.innerHTML = n ? '' : `<div class="cr-said">${mediSVG('curieuse', {size: 40})}<p>Écris le titre, puis touche « + Accord » pour noter les accords dans l’ordre où tu les joues.</p></div>`;
 }
 // l'écran ne se met pas en veille pendant qu'on note (Lucas, 29/11)
 async function crWake() {
-  const want = crOn() && typeof curView !== 'undefined' && curView === 'ed' && !document.hidden;
+  const want = typeof curView !== 'undefined' && curView === 'ed' && !document.hidden;
   try {
     if (want && !CR.lock && navigator.wakeLock) { CR.lock = await navigator.wakeLock.request('screen'); CR.lock.addEventListener('release', () => { CR.lock = null; }); }
     else if (!want && CR.lock) { const l = CR.lock; CR.lock = null; await l.release(); }
@@ -42,14 +41,14 @@ async function crWake() {
 }
 document.addEventListener('visibilitychange', crWake);
 { const _go = go; go = function (...a) { const r = _go.apply(this, a); try { crWake(); if (a[0] !== 'ed') crTutoOff(); else { crHint(); crTutRender(); } } catch (e) {} return r; }; }
-{ const _rp = renderParts; renderParts = function (...a) { const r = _rp.apply(this, a); try { if (crOn() && curView === 'ed') { crHint(); crTutRender(); } } catch (e) {} return r; }; }
+{ const _rp = renderParts; renderParts = function (...a) { const r = _rp.apply(this, a); try { if (curView === 'ed') { crHint(); crTutRender(); } } catch (e) {} return r; }; }
 { const _ns = newSheet; newSheet = function (...a) { CR.tuto = false; CR.vid = null; crTutoRender(); return _ns.apply(this, a); }; }
 
 /* ── la fiche en cours de création utilise les outils de la fiche (enregistreur, prises, bulle des tutos) ──
    Pendant qu'ils sont ouverts, « cur » désigne le brouillon ; rien n'est enregistré avant « Terminé ». */
 const CRE = {on: false, cur0: null};
 function crEditEnter() {
-  if (CRE.on || !crOn() || curView !== 'ed' || !draft) return;
+  if (CRE.on || curView !== 'ed' || !draft) return;
   draft.title = ($('f-title').value || '').trim() || draft.title; draft.artist = ($('f-artist').value || '').trim() || draft.artist;
   CRE.on = true; CRE.cur0 = cur; cur = draft;
 }
@@ -63,7 +62,7 @@ const crEditLater = () => setTimeout(() => { if (CRE.on && !$('fp-pop') && !$('f
 { const _v = viewSheet; viewSheet = function (...a) { if (CRE.on) { crEditEnd(); return; } return _v.apply(this, a); }; }
 { const _c = fpPopClose; fpPopClose = function (quiet) { const r = _c.apply(this, arguments); if (!quiet && CRE.on) crEditLater(); return r; }; }
 { const _c = ftClose; ftClose = function (...a) { const r = _c.apply(this, a); if (CRE.on) setTimeout(crEditLater, 340); return r; }; }
-for (const k of ['fpRec', 'fpTakePop']) { const _f = window[k]; window[k] = function (...a) { if (crOn() && curView === 'ed') crEditEnter(); return _f.apply(this, a); }; }
+for (const k of ['fpRec', 'fpTakePop']) { const _f = window[k]; window[k] = function (...a) { if (curView === 'ed') crEditEnter(); return _f.apply(this, a); }; }
 
 /* ── une partie complète : accords puis rythme, dans la même carte ── */
 function crRhHTML(p, i) {
@@ -73,7 +72,6 @@ function crRhHTML(p, i) {
 // « Ajouter une partie » : toujours le même bouton, avec Médi
 const CR_NEXT = ['Refrain', 'Couplet', 'Pont', 'Intro', 'Solo', 'Fin'];
 { const _q = renderQuickParts; renderQuickParts = function () {
-  if (!crOn()) return _q.apply(this, arguments);
   // même carte que « Un tuto pour l'apprendre ? » juste en dessous (Lucas, 30/11), avec son Médi et son « + » orange
   $('qc-parts').innerHTML = `<button type="button" class="fp-dash cr-addp" onclick="crAddPart()" aria-label="Ajouter une partie">${mediSVG('contente', {size: 40})}<span>Une autre partie ? Refrain, pont, solo… je la mets à la suite.</span><i aria-hidden="true">+</i></button>`;
 }; }
@@ -89,7 +87,6 @@ function crAddPart() {
 /* ── le panneau « + Accord » : compact (P1 retouché) ── */
 const CR_FAMS = [['top', 'Courants'], ['maj', 'Majeurs'], ['min', 'Mineurs'], ['7', '7'], ['sus', 'sus'], ['add', 'add9']];
 { const _s = edCpSheet; edCpSheet = function (gy) {
-  if (!crOn()) return _s.apply(this, arguments);
   let host = $('cp-sheet');
   if (!host) { host = document.createElement('div'); host.id = 'cp-sheet'; document.body.appendChild(host); }
   const open = cp.ed && curView === 'ed';
@@ -137,12 +134,12 @@ function crSwipe(el, close) {
   el.addEventListener('click', e => { if (el._noClick) { e.stopPropagation(); e.preventDefault(); } }, true);
 }
 // la bulle des tutos se ferme aussi en la glissant vers le bas (Lucas, 30/11)
-{ const _m = ftMount; ftMount = function (...a) { const had = !!$('ft'); const r = _m.apply(this, a); const f = $('ft'); if (!had && f && crOn()) crSwipe(f, ftClose); return r; }; }
+{ const _m = ftMount; ftMount = function (...a) { const had = !!$('ft'); const r = _m.apply(this, a); const f = $('ft'); if (!had && f) crSwipe(f, ftClose); return r; }; }
 
 /* ── les tutos de la fiche en cours : le bloc de la fiche ── */
 function crTutRender() {
   let h = $('cr-tut'); const tl = document.querySelector('#v-ed .ed-tl');
-  if (!crOn() || !tl || !draft) { if (h) h.remove(); return; }
+  if (!tl || !draft) { if (h) h.remove(); return; }
   if (!h) { tl.insertAdjacentHTML('afterend', '<section id="cr-tut" class="fp-sec"></section>'); h = $('cr-tut'); }
   const ls = draft.links || [];
   h.innerHTML = `<div class="fp-sh"><div><b>Tutos</b></div>${ls.length ? `<button type="button" class="ft-find" onclick="crTutOpen()">${FT_LOUPE}Chercher</button>` : ''}</div>

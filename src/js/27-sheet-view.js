@@ -45,22 +45,19 @@ async function viewSheet(id, keepPart) {
   $('v-sheet').classList.toggle('one', nPts < 2);             // une seule partie : pas d'onglets
   $('v-sheet').classList.toggle('all', svAll);
   $('v-sheet').classList.toggle('compact', nCh > SV_COMPACT);
-  $('v-sheet').classList.toggle('fb', typeof fbOn === 'function' && fbOn());   // fiche bêta : accords avec leur doigté
+  $('v-sheet').classList.add('fb');   // fiche bêta : accords avec leur doigté
   tabsHost.innerHTML = nPts < 2 ? '' : `<button type="button" class="sv-tab ${svAll?'on':''}" data-idx="-1" onclick="svShowPart(-1)">Tout</button>` + (s.parts||[]).map((p, i) =>
     `<button type="button" class="sv-tab ${!svAll && i===svPart?'on':''}" data-idx="${i}" onclick="svShowPart(${i})">${esc(p.name || 'Partie ' + (i+1))}</button>`).join('');
-  const fbw = typeof fbOn === 'function' && fbOn();   // la fiche bêta (?beta) : 39-96 et 39-99
   partsHost.innerHTML = (s.parts||[]).map((p, i) => {
     let body = '';
     if (p.chords.length) {
-      const shown = fbw && FB.simp ? p.chords.map(fsSimp) : p.chords;   // « Simplifier » : des doigtés sans barré (affichage seulement)
+      const shown = FB.simp ? p.chords.map(fsSimp) : p.chords;   // « Simplifier » : des doigtés sans barré (affichage seulement)
       body += `<div class="chords-row">` +
         shown.map((c, j) => `<div class="chord-cell${c.simp ? ' simp' : ''}${(c.name || '').length > 5 ? ' xl' : (c.name || '').length > 3 ? ' lg' : ''}"${c.simp ? ` title="À la place de ${esc(c.orig)}"` : ''}>${chordSVG(c, {size:2.2})}<div class="cn">${esc(c.name)}</div></div>`).join('') + `</div>`;
     }
     const way = pWay(p);   // rythme OU arpège : une ligne « Rythme » / « Arpège » avec son ▶
-    if (fbw && (way !== 'none' || p.rec)) body += fbWayHTML(p, i);
-    if (fbw) body += fpTakesRow(p, i);   // les prises du rythme de la partie (39-995)
-    else if (way !== 'none') body += `<div class="pv-way"><span class="pv-wl">${way === 'arp' ? 'Arpège' : 'Rythme'}</span><div class="sv-rh" id="rh-view-${i}">${svWayHTML(p, {chord: p.chords[0]})}</div>
-      <button type="button" class="pv-pl" data-i="${i}" onclick="svCardPlay(${i},event)" aria-label="${p.rec ? 'Écouter ma prise' : way === 'arp' ? 'Jouer l’arpège' : 'Jouer le rythme'}">${RH_PLAY_SVG}</button></div>`;
+    if (way !== 'none' || p.rec) body += fbWayHTML(p, i);
+    body += fpTakesRow(p, i);   // les prises du rythme de la partie (39-995)
     let more = '';   // détails d'une partie : visibles quand elle est seule à l'écran, cachés en vue « Tout »
     if (p.note) more += `<div class="pv-note">${esc(p.note)}</div>`;
     const staff = tabStaffSVG(p.chords, false);
@@ -73,16 +70,11 @@ async function viewSheet(id, keepPart) {
     return `<div class="pv-block ${i===svPart?'on':''}" data-idx="${i}" id="pvb-${i}" ${svAll ? `onclick="svPick(${i})"` : ''}>
       <div class="pv-hdr"><div class="pv-name">${esc(p.name || 'Partie ' + (i+1))}${rep > 1 ? `<span class="pv-rep">×${rep}</span>` : ''}</div>
         ${p.rec ? `<span class="pv-take has"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg>Ma prise</span>` : ''}
-        ${fbw ? fsSimpBtn(p) : `<div class="hm-menu pv-menu" id="pvm-${i}"><button type="button" class="pv-edit" onclick="pvMenu(${i},event)" aria-label="Modifier cette partie" aria-haspopup="true">modifier</button>
-          <div class="pop" onclick="event.stopPropagation()">
-            <button type="button" onclick="pvMenuClose();editSheet(cur.id)">Changer les accords</button>
-            <button type="button" onclick="pvMenuClose();rbEditCur(${i})">${pWay(p) === 'arp' ? 'Changer l’arpège' : 'Saisir le rythme à la main'}</button>
-            ${p.rec ? `<button type="button" onclick="pvMenuClose();svWayPlay(${i})">Écouter la guitare de l’app</button>` : ''}
-          </div></div>`}</div>
+        ${fsSimpBtn(p)}</div>
       <div class="pv-body">${body}</div>
     </div>`;
   }).join('');
-  if (typeof fbOn === 'function' && fbOn()) fbAfter(s);
+  fbAfter(s);
   $('opt-lefty').checked = document.body.classList.contains('lefty');
   $('v-sheet').classList.toggle('lyr-on', !!s.showLyrics); // paroles cachées par défaut
   $('sv-coffre').innerHTML = coffreViewHTML(s);
@@ -286,7 +278,7 @@ function rhRenderPlayer(i, step, k) {
   const ci = (step != null && k != null && r && n) ? Math.floor(k / rhPerBar(r.mes, r.res)) % n : -1;
   if (el && p) el.innerHTML = svWayHTML(p, step == null ? {chord: p.chords[0]} : {cursor: step, chord: p.chords[ci]});   // arpège : la basse suit l'accord en cours
   // fiche bêta statique : les accords ne s'allument pas (Lucas, 29/11 : « c'est fait pour être une fiche statique », seul « En rythme » les colore)
-  const hl = !(typeof fbOn === 'function' && fbOn() && !(typeof FB !== 'undefined' && FB.live));
+  const hl = !(!(typeof FB !== 'undefined' && FB.live));
   document.querySelectorAll(`#pvb-${i} .chord-cell`).forEach((c, j) => c.classList.toggle('now', hl && j === ci));
   if (step != null) {   // anim calée sur l'horloge audio : ce rendu est déclenché par la file de temps du moteur
     mPulse(el && el.querySelector('.rgc.lit'));
@@ -303,7 +295,7 @@ function playPartRhythm(i, band) {
   if (rhPlaying('v' + i) && (!band || rhP.band)) { rhStop(); return; }
   const arp = pWay(p) === 'arp', chs = p.chords.length ? p.chords : [newChord('Em')];
   // bêta : la lecture part du 1er coup joué, pas d'un silence (Lucas, 29/11 : « une petite latence » ; ex. reggae : le 1er coup est sur le « et »)
-  const r0 = rhNorm(pRh(p)), k0 = typeof fbOn === 'function' && fbOn() && r0 && !arp ? Math.max(0, r0.cells.findIndex(Boolean)) : 0;
+  const r0 = rhNorm(pRh(p)), k0 = r0 && !arp ? Math.max(0, r0.cells.findIndex(Boolean)) : 0;
   rhStart(pRh(p), cur.bpm || 90, chs[0], cur.capo, (step, k) => rhRenderPlayer(i, step, k), Object.assign({key: 'v' + i, chords: chs, band: !!band}, k0 ? {k0} : {}, arp ? {cellFn: arpCellFn(p.arp, cur.capo)} : {}));
   svSync();
 }

@@ -6,7 +6,6 @@
    Appui long sur une épinglée : on peut la changer de place, ou la lâcher ailleurs pour la retirer.
    Épingles : id de fiche, ou « m:<fiche>:<prise> » pour une prise (dans gms_prof.pins, 4 au plus). */
 const PFE_N = 4;
-const pfeOn = () => typeof fsBeta === 'function' && fsBeta();
 function pfeItem(pin) {
   if (pin.startsWith('m:')) {
     const [, sid, mid] = pin.split(':'), s = sheets.find(x => x.id === sid), m = s && (s.media || []).find(x => x.id === mid);
@@ -34,7 +33,6 @@ function pfeHTML() {
   return `<section class="ds-sec pfe">${head}<div class="pfe-row">${its.map(it => `<button type="button" class="pfe-pt" data-pin="${esc(it.pin)}">${pfeThumb(it, 76)}<b>${esc(it.t)}</b></button>`).join('')}</div></section>`;
 }
 function pfeMount() {
-  if (!pfeOn()) return;
   const body = $('plus-body'); if (!body || body.querySelector('.pfe')) return;
   const old = body.querySelector('.pf-pin4'), sec = old && old.closest('section');
   const html = pfeHTML();
@@ -99,7 +97,6 @@ function pfeStart(el, pin, e0) {
   }};
 }
 if (typeof pfBind === 'function') { const _pb = pfBind; pfBind = function () {
-  if (!pfeOn()) return _pb.apply(this, arguments);
   // Mes fiches : un toucher ouvre la fiche, un appui long fait glisser
   document.querySelectorAll('#plus-body .pf-grid:not(.tk) .prf-song').forEach(b => pfeHold(b, b.dataset.id, () => viewSheet(b.dataset.id)));
   // Mes prises : un toucher lit la prise, un appui long fait glisser

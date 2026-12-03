@@ -37,7 +37,6 @@ function shRhDraw(x, r, ox, oy, inner) {
   return L.rows.length * SH_RH_ROW;
 }
 { const _d = shDraw; shDraw = function (s) {
-  if (typeof fsBeta === 'function' && !fsBeta()) return _d.apply(this, arguments);
   try {
     const W = 1080, P = 72, COLS = 4, cw = (W - P * 2) / COLS, CH = 300, inner = W - P * 2;
     const simp = typeof FB !== 'undefined' && FB.simp && typeof fsSimp === 'function';

@@ -11,8 +11,8 @@ function mtxTools() {
 }
 function mtxSync() {
   const v = typeof curView !== 'undefined' ? curView : '', b = document.body;
-  b.classList.toggle('mtx-m1', fsBeta() && v === 'm1');
-  b.classList.toggle('mtx-tn', fsBeta() && v === 'tuner');
+  b.classList.toggle('mtx-m1', v === 'm1');
+  b.classList.toggle('mtx-tn', v === 'tuner');
 }
 /* 03/12 (Lucas) : Boum et Basile se retirent (× à côté du nom) et se rappellent en un toucher ;
    un petit encart pour la note de Basile (Mi, La, Ré, Sol, comme l'ancien métronome) ; « Réinitialiser » sous la grille. */
@@ -39,13 +39,12 @@ function m1Note(i) {
   MTX.note = i; mtxSave(); metroState.bassString = i;
   document.querySelectorAll('.mtx-nt button').forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-checked', k === i); });
 }
-{ const _p = m1Pat; m1Pat = function () { const p = _p.apply(this, arguments); return fsBeta() && !MTX.boum ? Object.assign({}, p, {b: p.b.map(() => 0)}) : p; }; }
+{ const _p = m1Pat; m1Pat = function () { const p = _p.apply(this, arguments); return !MTX.boum ? Object.assign({}, p, {b: p.b.map(() => 0)}) : p; }; }
 { const _s = m1Start; m1Start = function () { if (typeof metroState !== 'undefined') metroState.bassString = MTX.note || 0; return _s.apply(this, arguments); }; }
 const MTX_X = '<i class="mtx-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></i>';
 // Médi = lecture
 { const _h = m1HTML; m1HTML = function () {
   let s = _h.apply(this, arguments);
-  if (!fsBeta()) return s;
   s = s.replace(/<div class="m1-gol">[\s\S]*<\/div>$/, '');
   s = s.replace('<div class="m1-medi" id="m1-medi">', `<button type="button" class="m1-medi m1-mb${MET1.play ? ' on' : ''}" id="m1-medi" onclick="m1Toggle()" aria-label="${MET1.play ? 'Arrêter' : 'Lancer'} le métronome">`);
   s = s.replace(/(<button type="button" class="m1-medi[^>]*>[\s\S]*?<\/svg>)<\/div>/, `$1<span class="m1-pa" id="m1-play" aria-hidden="true">${M1_PLAY}</span></button>`);
@@ -68,7 +67,6 @@ const MTX_X = '<i class="mtx-x" aria-hidden="true"><svg viewBox="0 0 24 24"><pat
   return r;
 }; }
 (function mtxInit() {
-  if (!fsBeta()) return;
   // 03/12 (audit) : l'accordeur et le métronome viennent du Coffre : c'est cet onglet qui s'allume ; l'accordeur a son ‹ retour
   SPACE_OF.tuner = 'train'; SPACE_OF.metro = 'train';
   { const t = document.querySelector('#v-tuner .tn-top'); if (t && !t.querySelector('.m1-back')) t.insertAdjacentHTML('afterbegin', '<button type="button" class="m1-back tn-back" onclick="go(\'cof\')" aria-label="Retour au coffre">‹</button>'); }

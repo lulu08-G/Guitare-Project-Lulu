@@ -137,7 +137,6 @@ function cgWeDress() {
 
 /* ── branchements (bêta, Créer seulement) ── */
 (function cgInit() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const _pop = crChordPop; crChordPop = function (pi, ci) {
     const r = _pop.apply(this, arguments);
     try { if (cgOn() && curView === 'ed') { const p = $('fp-pop'); if (p && !p.querySelector('.cg-row')) p.insertAdjacentHTML('beforeend', cgRowHTML(pi, ci)); } } catch (e) {}

@@ -152,7 +152,6 @@ async function shImage() {
 
 /* ── Au lancement : le petit logo en haut à droite de la fiche ── */
 (function shInit() {
-  if (!fsBeta()) return;
   const menu = $('sv-menu'); if (!menu) return;
   menu.insertAdjacentHTML('beforebegin', `<button type="button" class="btn-icon sv-share" onclick="shOpen(event)" aria-label="Partager la fiche" title="Partager">${shIc('share')}</button>`);
 })();

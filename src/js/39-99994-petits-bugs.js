@@ -6,7 +6,6 @@
    3. L'infobulle d'un accord : une case « Arpège » parmi les embellissements (l'accord est égrené, les notes une à une : ch.eg),
       « Modifier l'accord » entre le nom et la poubelle, et une poubelle refaite.
    4. L'onglet Coffre : le coffre aux yeux de Médi (C4, https://claude.ai/artifact/86GjYWs2QUuZ8vrCeGztkT). */
-const pbOn = () => typeof fsBeta === 'function' && fsBeta();
 const pbNm = c => esc(((typeof FB !== 'undefined' && FB.simp && typeof fsSimp === 'function') ? fsSimp(c) : c).name || '?');
 
 /* ── 1. les accords calés, dans la fiche ── */
@@ -111,9 +110,8 @@ function pbTab() {
 }
 
 (function pbInit() {
-  if (!pbOn()) return;
   pbInit1();
   const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { if (typeof cgOn === 'function' && cgOn()) { pbRecBig(); pbEgMark(); } } catch (e) {} return r; };
   const _pop = crChordPop; crChordPop = function (pi, ci) { const r = _pop.apply(this, arguments); try { pbPop(pi, ci); } catch (e) {} return r; };
-  if (typeof cofOn === 'function' && cofOn()) pbTab();
+  pbTab();
 })();

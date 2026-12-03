@@ -105,7 +105,6 @@ const MP_PRE = [
 ];
 // les couleurs spéciales, à gagner avec les défis (MP_MATS[i] = [nom, valeur, aperçu CSS])
 const MP_MATS = [['Doré', 'or', 'linear-gradient(135deg,#fff3c2,#ffcf4a 45%,#d9962a 70%,#ffe08a)'], ['Holographique', 'holo', 'linear-gradient(135deg,#ff9fd8,#9fe8ff 35%,#fff39a 65%,#c3a8ff)'], ['Néon', 'neon', 'radial-gradient(circle,#1b1730 52%,#7fe0c0 56%,#1b1730 70%)'], ['Nuit étoilée', 'nuit', 'radial-gradient(circle at 30% 30%,#fff7d6 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,#fff7d6 0 2px,transparent 3px),#1c2346']];
-const mpOn = () => typeof fsBeta === 'function' && fsBeta();
 const mpGet = () => LS.get('gms_medi', null);
 const mpMe = o => { const m = mpGet() || MP_PRE[3]; return Object.assign({}, m, {aura: typeof dfAura === 'function' ? dfAura() : 0}, o || {}); };
 // ton Médi dans un rond (petites têtes : jamais animé)

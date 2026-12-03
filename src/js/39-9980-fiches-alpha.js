@@ -3,7 +3,6 @@
    sans les boutons grille / liste ; « Changer la pochette » dans le menu ⋯ de chaque fiche (les éditions de l'album trouvées
    chez Apple, la pochette de Médi, ou ta photo). Le capo comme C1, mais discret et pâle (https://claude.ai/artifact/DvFqqQHkUhVbEdmCrX8gYc).
    La pochette choisie est rangée dans la fiche : s.song.artD (adresse ou petite image), s.song.medi = 1 pour la pochette de Médi. */
-const faOn = () => typeof fbOn === 'function' && fbOn();
 const faSong = s => s.song || {k: moKey(s.title, s.artist), t: s.title, a: s.artist};
 function faCover(s, px, rad) { const so = faSong(s); return so.medi ? moPochMedi(s.title, px, rad) : moCover(Object.assign({}, so, {t: s.title, a: s.artist}), px, rad); }
 const faCapo = c => c > 0 ? `<span class="fa-capo">capo ${c}</span>` : '<span class="fa-capo no">sans capo</span>';
@@ -55,7 +54,6 @@ function faCovPhoto(id) {   // ta photo, réduite en 300 × 300 (≈ 20 Ko), gar
 
 /* ── branchements (bêta) ── */
 (function faInit() {
-  if (!faOn()) return;
   document.body.classList.add('fa-on');
   const _rh = renderHome; renderHome = function () { const r = _rh.apply(this, arguments); try { faDress(); } catch (e) {} return r; };
   const _nct = navCloseTop; navCloseTop = function () { if ($('fa-cov') && !$('fa-cov').classList.contains('off')) { dpClose($('fa-cov')); return true; } return _nct.apply(this, arguments); };

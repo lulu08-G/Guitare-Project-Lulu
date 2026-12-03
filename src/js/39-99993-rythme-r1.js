@@ -4,7 +4,6 @@
    au-dessus, les temps dessous ; Médi = ▶ à droite (il danse, une bille-médiator saute de case en case au tempo, sans son
    de synthèse) ; dessous, Médi porte l'outil en chapeau : on le touche, il tourne et passe au suivant (Coup, Fort, Claqué, Gomme).
    Les données et les gestes restent ceux de l'éditeur (weRibDown / weApplyCell : toucher, glisser sur plusieurs cases). */
-const r1On = () => typeof fsBeta === 'function' && fsBeta();
 const R1_AR = {D: '<svg viewBox="0 0 22 34" aria-hidden="true"><path d="M11 3V30M3 22l8 8 8-8"/></svg>', U: '<svg viewBox="0 0 22 34" aria-hidden="true"><path d="M11 31V4M3 12l8-8 8 8"/></svg>', X: '<svg viewBox="0 0 22 34" aria-hidden="true"><path d="M4 10l14 14M18 10L4 24"/></svg>'};
 const R1_TOOLS = [['coup', 'Coup', 'bas sur les temps, haut sur les « et »', '<svg viewBox="0 0 16 20"><path d="M5 2v15M1.5 13.5L5 17l3.5-3.5M11 18V3M7.5 6.5L11 3l3.5 3.5"/></svg>'],
   ['fort', 'Fort', 'le coup accentué', '<svg viewBox="0 0 16 20" style="stroke-width:3.6"><path d="M8 2v15M3.5 12.5L8 17l4.5-4.5"/></svg>'],
@@ -96,7 +95,6 @@ function r1Stop() {
 }
 
 (function r1Init() {
-  if (!r1On()) return;
   const _wr = weRender; weRender = function () {
     if (!we || we.kind !== 'rh') { r1Stop(); const w = $('we'); if (w) w.classList.remove('r1-we'); return _wr.apply(this, arguments); }
     const sh = $('we-sheet'); if (!sh || !wePart()) return;

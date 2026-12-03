@@ -216,7 +216,6 @@ function rfSheetDress() {
 }
 
 (function rfInit() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { rfDecorate(); rfCalDress(); } catch (e) {} return r; };
   const _vs = viewSheet; viewSheet = async function () { const r = await _vs.apply(this, arguments); try { rfSheetDress(); } catch (e) {} return r; };
   // Médi ne fait pas de mini-cours sur un arpège (ce n'est pas un doigté)

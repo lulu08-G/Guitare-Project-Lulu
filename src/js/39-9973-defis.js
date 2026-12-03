@@ -79,7 +79,7 @@ function dfOpen() {
 
 /* ── un défi réussi : le badge tombe comme un tampon, ton Médi saute avec sa nouvelle pièce ── */
 function dfCheck() {
-  if (!mpOn() || !mpGet()) return;
+  if (!mpGet()) return;
   const s = dfSt(), cur = {}; DF.forEach(d => cur[d.k] = dfTier(d));
   // 1re vérification de la session (les fiches viennent d'être chargées) : ce qui a été gagné avant ne fait pas la fête ;
   // seuls les jours d'affilée (gagnés en ouvrant l'appli) peuvent la faire tout de suite
@@ -97,7 +97,6 @@ function dfCheck() {
 function dfWear(p) { LS.set('gms_medi', Object.assign({}, mpGet() || MP_PRE[3], p)); dpClose($('df-win')); toast('Ton Médi le porte.'); if (curView === 'plus') renderPlus(); }
 
 (function dfInit() {
-  if (!mpOn()) return;
   dfDay();
   // toute 1re ouverture : les jours d'affilée déjà comptés ne font pas la fête
   { const s = dfSt(); if (!s.seen) { s.seen = {jours: dfTier(DF[0])}; dfSave(s); } }

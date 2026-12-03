@@ -141,7 +141,7 @@ function crChSwap(pi, ci, v) {
   const nc = newChord(v); nc.id = old.id; nc.arp = old.arp || []; cs[ci] = nc;
   renderParts(); playChord(nc, draft.capo); setTimeout(() => crChordPop(pi, ci), 40);
 }
-{ const _o = openChordEditor; openChordEditor = function (pi, ci) { if (crOn() && curView === 'ed' && ci >= 0) { crChordPop(pi, ci); return; } return _o.apply(this, arguments); }; }
+{ const _o = openChordEditor; openChordEditor = function (pi, ci) { if (curView === 'ed' && ci >= 0) { crChordPop(pi, ci); return; } return _o.apply(this, arguments); }; }
 
 /* ── une partie : « Gratter · Arpège » ── */
 const crArp = p => p && p.way === 'arp';
@@ -303,7 +303,7 @@ function caReadApply(i, fix) {
 { const _rp = renderParts; renderParts = function (...a) {
   const r = _rp.apply(this, a);
   try {
-    if (crOn() && draft) document.querySelectorAll('#parts-ed .part-card').forEach(card => {
+    if (draft) document.querySelectorAll('#parts-ed .part-card').forEach(card => {
       const i = +card.dataset.i, p = draft.parts[i], b = card.querySelector('.pc-b'); if (!p || !b) return;
       card.classList.toggle('cr-arpm', crArp(p));
       b.insertAdjacentHTML('afterbegin', crWayTabs(p, i));

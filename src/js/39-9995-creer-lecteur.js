@@ -5,13 +5,12 @@
       le lecteur de la fiche. Dessous, l'autre façon en une ligne : « ou le saisir à la main » (s'il y a une prise)
       ou « ou enregistrer mon rythme » (s'il y a un rythme à la main). Toucher les flèches les modifie ; ⋯ = la prise
       (rogner, renommer, supprimer…). Avec les deux, Médi apparaît à gauche et on passe de l'un à l'autre. */
-const crlOn = () => typeof fsBeta === 'function' && fsBeta();
 const CRL_MORE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>';
 
 // 1. le petit Médi à gauche, seulement s'il y a les deux
 { const _w = flrWayHTML; flrWayHTML = function (p, i) {
   const h = _w.apply(this, arguments);
-  if (!crlOn() || !h || (p.rec && pWay(p) !== 'none')) return h;
+  if (!h || (p.rec && pWay(p) !== 'none')) return h;
   const t = document.createElement('template'); t.innerHTML = h.trim();
   const w = t.content.firstElementChild; if (!w) return h;
   w.classList.add('solo');
@@ -23,7 +22,7 @@ const CRL_MORE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy=
 
 // 2. dans Créer : le lecteur à la place des prises et du bandeau
 function crlDecorate() {
-  if (!crlOn() || typeof cgOn !== 'function' || !cgOn()) return;
+  if (typeof cgOn !== 'function' || !cgOn()) return;
   const bpm = (draft && draft.bpm) || 90;
   document.querySelectorAll('#parts-ed .part-card').forEach(card => {
     const i = +card.dataset.i, p = draft.parts[i], rh = card.querySelector('.cr-rh');
@@ -49,7 +48,6 @@ function crlDecorate() {
   });
 }
 (function crlInit() {
-  if (!crlOn()) return;
   const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { crlDecorate(); } catch (e) {} return r; };
   // on entre dans Créer : les lecteurs repartent de zéro (ceux de la fiche ont les mêmes numéros)
   const _oe = openEditor; openEditor = function () { if (typeof FLR !== 'undefined') { try { recStopPlay(); } catch (e) {} FLR.P = {}; FLR.lire = {}; } return _oe.apply(this, arguments); };
@@ -80,6 +78,6 @@ function crlNoteOpen(i, b) {
 }
 { const _rp = renderParts; renderParts = function () {
   const r = _rp.apply(this, arguments);
-  try { if (crlOn() && typeof cgOn === 'function' && cgOn()) document.querySelectorAll('#parts-ed .part-card').forEach(card => { if (!draft.parts[+card.dataset.i] || draft.parts[+card.dataset.i].collapsed || card.querySelector('.prn')) return; crlNote(card, +card.dataset.i); }); } catch (e) {}
+  try { if (typeof cgOn === 'function' && cgOn()) document.querySelectorAll('#parts-ed .part-card').forEach(card => { if (!draft.parts[+card.dataset.i] || draft.parts[+card.dataset.i].collapsed || card.querySelector('.prn')) return; crlNote(card, +card.dataset.i); }); } catch (e) {}
   return r;
 }; }

@@ -27,9 +27,9 @@ function navxGeneric() {
   return false;
 }
 { const _n = navCloseTop; navCloseTop = function () {
-  if (fsBeta()) for (const [sel, fn] of NAVX) { const el = document.querySelector(sel); if (el && navxVis(el)) { try { fn(); } catch (e) {} return true; } }
+  for (const [sel, fn] of NAVX) { const el = document.querySelector(sel); if (el && navxVis(el)) { try { fn(); } catch (e) {} return true; } }
   if (_n.apply(this, arguments)) return true;
-  return fsBeta() ? navxGeneric() : false;
+  return navxGeneric();
 }; }
 
 /* ── les feuilles du bas se baissent au doigt ── */
@@ -65,7 +65,6 @@ function navxSwipe(el, close) {
   el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
 }
 (function navxInit() {
-  if (!fsBeta()) return;
   let q = 0;
   const scan = () => { q = 0; NAVX_SW.forEach(([sel, fn]) => document.querySelectorAll(sel).forEach(el => navxSwipe(el, () => fn(el)))); };
   new MutationObserver(() => { if (!q) q = requestAnimationFrame(scan); }).observe(document.body, {childList: true, subtree: true});

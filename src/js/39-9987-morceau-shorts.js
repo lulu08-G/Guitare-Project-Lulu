@@ -9,7 +9,6 @@
    - sinon : « Chercher sur YouTube » (ouvre la recherche) et « Coller un lien ». Rien d'inventé.
    Toucher un Short : il se lit ici (lecteur officiel de YouTube, sans cookies). Un lien TikTok / Instagram s'ouvre dans son appli. */
 const DVS = {sk: '', s: null};
-const dvsOn = () => typeof dvvOn === 'function' && dvvOn();
 const dvsCache = () => LS.get('gms_shorts', {});
 const dvsLnk = () => LS.get('gms_shorts_lnk', {});
 const dvsQ = s => `${s.t} ${typeof moA1 === 'function' ? moA1(s.a) : s.a || ''} guitare tuto`;
@@ -70,7 +69,7 @@ async function dvsAdd() {
   if (id && typeof ytMeta === 'function') { const m = await ytMeta(id); if (m && m.t) { v.t = m.t; LS.set('gms_shorts_lnk', L); dvsRow(); } }
 }
 (function dvsInit() {
-  if (!dvsOn() || typeof dvvSong !== 'function') return;
+  if (typeof dvvSong !== 'function') return;
   const _ds = dvvSong;
   dvvSong = function (s) {
     const r = _ds.apply(this, arguments);

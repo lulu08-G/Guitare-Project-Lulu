@@ -6,7 +6,6 @@
    - Une prise faite ici se relie ensuite à un morceau (juste le titre), à une de mes fiches (elle va dans ses prises),
      ou à rien. Les prises libres sont rangées dans gms_coffre (le son ou la vidéo dans IndexedDB « media », comme les autres).
    L'ancien S'entraîner (vue « ent ») et l'ancienne fiche « Modifier » sont dans le Labo, « Les anciennes pages ». */
-const cofOn = () => typeof fsBeta === 'function' && fsBeta();
 const COF = {live: false, rec: false, cur0: null, last: null, link: null};
 const COF_BOX = Object.assign({id: 'coffre', title: 'Mon coffre', artist: '', parts: [], media: [], bpm: 90, capo: 0}, (() => { try { return {media: (LS.get('gms_coffre', {}) || {}).media || []}; } catch (e) { return {}; } })());
 const cofSave = () => LS.set('gms_coffre', {media: COF_BOX.media});
@@ -62,7 +61,7 @@ async function cofHydrate(h) {
   }
 }
 function cofKind(k) { LS.set('gms_cof_k', k); document.querySelectorAll('.cof-seg button').forEach(b => { const on = b.textContent === (k === 'audio' ? 'Audio' : 'Vidéo'); b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); }
-function cofMetro() { go(typeof m1On === 'function' && m1On() ? 'm1' : 'metro'); }
+function cofMetro() { go('m1'); }
 
 /* ── s'enregistrer sans fiche : l'enregistreur des fiches, sur la boîte du coffre ── */
 function cofRec() {
@@ -136,7 +135,6 @@ async function cofLinkSave() {
 
 /* ── branchements ── */
 (function cofInit() {
-  if (!cofOn()) return;
   const lab = $('v-labo'); if (!lab) return;
   const v = document.createElement('div'); v.className = 'view'; v.id = 'v-cof';
   v.innerHTML = '<div class="wrap-narrow cof" id="cof-body"></div>'; lab.parentNode.insertBefore(v, lab);

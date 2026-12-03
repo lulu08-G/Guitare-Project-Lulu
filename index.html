@@ -13254,7 +13254,7 @@ function renderGreeting() {
 const hmN = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/[-–—]/g, ' ').replace(/\s+/g, ' ').trim();
 function renderHome() {
   renderGreeting();
-  if (fsBeta() && (homeFilter === 'know' || homeFilter === 'learn')) homeFilter = 'all';
+  if ((homeFilter === 'know' || homeFilter === 'learn')) homeFilter = 'all';
   const q = hmN($('q').value);
   const recentIds = new Set(sheets.slice().sort((a,b) => (b.updatedAt||0) - (a.updatedAt||0)).slice(0, 8).map(s => s.id));
   document.querySelectorAll('#home-filters .filt').forEach(b => b.classList.toggle('on', b.dataset.f === homeFilter));
@@ -13278,10 +13278,7 @@ function renderHome() {
     const old = !selMode && !q && homeFilter === 'all' && sheets.length > 2 ? sheets
       .map(s => ({s, t: seen[s.id] || s.updatedAt || now})).filter(x => now - x.t >= 4 * DAY)
       .sort((x, y) => (y.s.favorite ? 1 : 0) - (x.s.favorite ? 1 : 0) || x.t - y.t)[0] : null;
-    if (fsBeta()) { fsFilters(); fsNudge(old && {s: old.s, d: Math.floor((now - old.t) / DAY)}, !selMode && !q && sheets.length > 0); }
-    else $('resume-wrap').innerHTML = old ? `<section class="hm-nudge">${mediSVG('neutre', {size: 52, anim: 'vivant', label: 'Médi cherche un morceau à rejouer'})}
-      <div><p>${esc(old.s.title)} t’attend depuis ${Math.floor((now - old.t) / DAY)} jours. Cinq minutes ce soir ?</p>
-      <button type="button" class="btn btn-primary btn-sm" onclick="viewSheet('${old.s.id}')">Le rejouer</button></div></section>` : ''; }
+    fsFilters(); fsNudge(old && {s: old.s, d: Math.floor((now - old.t) / DAY)}, !selMode && !q && sheets.length > 0); }
   const g = $('home-grid');
   if (!list.length) {
     const q0 = q, favE = !q0 && homeFilter === 'fav', knE = !q0 && homeFilter === 'know', leE = !q0 && homeFilter === 'learn', recE = !q0 && homeFilter === 'recent';
@@ -13530,22 +13527,19 @@ async function viewSheet(id, keepPart) {
   $('v-sheet').classList.toggle('one', nPts < 2);             // une seule partie : pas d'onglets
   $('v-sheet').classList.toggle('all', svAll);
   $('v-sheet').classList.toggle('compact', nCh > SV_COMPACT);
-  $('v-sheet').classList.toggle('fb', typeof fbOn === 'function' && fbOn());   // fiche bêta : accords avec leur doigté
+  $('v-sheet').classList.add('fb');   // fiche bêta : accords avec leur doigté
   tabsHost.innerHTML = nPts < 2 ? '' : `<button type="button" class="sv-tab ${svAll?'on':''}" data-idx="-1" onclick="svShowPart(-1)">Tout</button>` + (s.parts||[]).map((p, i) =>
     `<button type="button" class="sv-tab ${!svAll && i===svPart?'on':''}" data-idx="${i}" onclick="svShowPart(${i})">${esc(p.name || 'Partie ' + (i+1))}</button>`).join('');
-  const fbw = typeof fbOn === 'function' && fbOn();   // la fiche bêta (?beta) : 39-96 et 39-99
   partsHost.innerHTML = (s.parts||[]).map((p, i) => {
     let body = '';
     if (p.chords.length) {
-      const shown = fbw && FB.simp ? p.chords.map(fsSimp) : p.chords;   // « Simplifier » : des doigtés sans barré (affichage seulement)
+      const shown = FB.simp ? p.chords.map(fsSimp) : p.chords;   // « Simplifier » : des doigtés sans barré (affichage seulement)
       body += `<div class="chords-row">` +
         shown.map((c, j) => `<div class="chord-cell${c.simp ? ' simp' : ''}${(c.name || '').length > 5 ? ' xl' : (c.name || '').length > 3 ? ' lg' : ''}"${c.simp ? ` title="À la place de ${esc(c.orig)}"` : ''}>${chordSVG(c, {size:2.2})}<div class="cn">${esc(c.name)}</div></div>`).join('') + `</div>`;
     }
     const way = pWay(p);   // rythme OU arpège : une ligne « Rythme » / « Arpège » avec son ▶
-    if (fbw && (way !== 'none' || p.rec)) body += fbWayHTML(p, i);
-    if (fbw) body += fpTakesRow(p, i);   // les prises du rythme de la partie (39-995)
-    else if (way !== 'none') body += `<div class="pv-way"><span class="pv-wl">${way === 'arp' ? 'Arpège' : 'Rythme'}</span><div class="sv-rh" id="rh-view-${i}">${svWayHTML(p, {chord: p.chords[0]})}</div>
-      <button type="button" class="pv-pl" data-i="${i}" onclick="svCardPlay(${i},event)" aria-label="${p.rec ? 'Écouter ma prise' : way === 'arp' ? 'Jouer l’arpège' : 'Jouer le rythme'}">${RH_PLAY_SVG}</button></div>`;
+    if (way !== 'none' || p.rec) body += fbWayHTML(p, i);
+    body += fpTakesRow(p, i);   // les prises du rythme de la partie (39-995)
     let more = '';   // détails d'une partie : visibles quand elle est seule à l'écran, cachés en vue « Tout »
     if (p.note) more += `<div class="pv-note">${esc(p.note)}</div>`;
     const staff = tabStaffSVG(p.chords, false);
@@ -13558,16 +13552,11 @@ async function viewSheet(id, keepPart) {
     return `<div class="pv-block ${i===svPart?'on':''}" data-idx="${i}" id="pvb-${i}" ${svAll ? `onclick="svPick(${i})"` : ''}>
       <div class="pv-hdr"><div class="pv-name">${esc(p.name || 'Partie ' + (i+1))}${rep > 1 ? `<span class="pv-rep">×${rep}</span>` : ''}</div>
         ${p.rec ? `<span class="pv-take has"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg>Ma prise</span>` : ''}
-        ${fbw ? fsSimpBtn(p) : `<div class="hm-menu pv-menu" id="pvm-${i}"><button type="button" class="pv-edit" onclick="pvMenu(${i},event)" aria-label="Modifier cette partie" aria-haspopup="true">modifier</button>
-          <div class="pop" onclick="event.stopPropagation()">
-            <button type="button" onclick="pvMenuClose();editSheet(cur.id)">Changer les accords</button>
-            <button type="button" onclick="pvMenuClose();rbEditCur(${i})">${pWay(p) === 'arp' ? 'Changer l’arpège' : 'Saisir le rythme à la main'}</button>
-            ${p.rec ? `<button type="button" onclick="pvMenuClose();svWayPlay(${i})">Écouter la guitare de l’app</button>` : ''}
-          </div></div>`}</div>
+        ${fsSimpBtn(p)}</div>
       <div class="pv-body">${body}</div>
     </div>`;
   }).join('');
-  if (typeof fbOn === 'function' && fbOn()) fbAfter(s);
+  fbAfter(s);
   $('opt-lefty').checked = document.body.classList.contains('lefty');
   $('v-sheet').classList.toggle('lyr-on', !!s.showLyrics); // paroles cachées par défaut
   $('sv-coffre').innerHTML = coffreViewHTML(s);
@@ -13771,7 +13760,7 @@ function rhRenderPlayer(i, step, k) {
   const ci = (step != null && k != null && r && n) ? Math.floor(k / rhPerBar(r.mes, r.res)) % n : -1;
   if (el && p) el.innerHTML = svWayHTML(p, step == null ? {chord: p.chords[0]} : {cursor: step, chord: p.chords[ci]});   // arpège : la basse suit l'accord en cours
   // fiche bêta statique : les accords ne s'allument pas (Lucas, 29/11 : « c'est fait pour être une fiche statique », seul « En rythme » les colore)
-  const hl = !(typeof fbOn === 'function' && fbOn() && !(typeof FB !== 'undefined' && FB.live));
+  const hl = !(!(typeof FB !== 'undefined' && FB.live));
   document.querySelectorAll(`#pvb-${i} .chord-cell`).forEach((c, j) => c.classList.toggle('now', hl && j === ci));
   if (step != null) {   // anim calée sur l'horloge audio : ce rendu est déclenché par la file de temps du moteur
     mPulse(el && el.querySelector('.rgc.lit'));
@@ -13788,7 +13777,7 @@ function playPartRhythm(i, band) {
   if (rhPlaying('v' + i) && (!band || rhP.band)) { rhStop(); return; }
   const arp = pWay(p) === 'arp', chs = p.chords.length ? p.chords : [newChord('Em')];
   // bêta : la lecture part du 1er coup joué, pas d'un silence (Lucas, 29/11 : « une petite latence » ; ex. reggae : le 1er coup est sur le « et »)
-  const r0 = rhNorm(pRh(p)), k0 = typeof fbOn === 'function' && fbOn() && r0 && !arp ? Math.max(0, r0.cells.findIndex(Boolean)) : 0;
+  const r0 = rhNorm(pRh(p)), k0 = r0 && !arp ? Math.max(0, r0.cells.findIndex(Boolean)) : 0;
   rhStart(pRh(p), cur.bpm || 90, chs[0], cur.capo, (step, k) => rhRenderPlayer(i, step, k), Object.assign({key: 'v' + i, chords: chs, band: !!band}, k0 ? {k0} : {}, arp ? {cellFn: arpCellFn(p.arp, cur.capo)} : {}));
   svSync();
 }
@@ -14014,7 +14003,7 @@ function createAsk(e) {
   let m = $('create-ask');
   if (!m) {
     m = document.createElement('div'); m.id = 'create-ask'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Créer une fiche');
-    m.innerHTML = typeof caBetaHTML === 'function' && typeof fbOn === 'function' && fbOn() ? caBetaHTML() : `<div class="ca-box" onclick="event.stopPropagation()"><div class="ca-grab"></div>
+    m.innerHTML = typeof caBetaHTML === 'function' ? caBetaHTML() : `<div class="ca-box" onclick="event.stopPropagation()"><div class="ca-grab"></div>
       <div class="ca-medi">${mediSVG('contente', {size: 84, anim: 'jump'})}</div>
       <div class="ca-hd"><h3>On garde quel morceau ?</h3><p>Tu peux toujours ajouter un tuto plus tard.</p></div>
       <button type="button" onclick="createAskClose();newSheet()"><span class="ca-i"><svg viewBox="0 0 28 28"><rect x="6" y="3" width="16" height="22" rx="3.5"/><path d="M10 10 H18 M10 15 H18 M10 20 H14"/></svg></span><span><b>Une fiche</b><small>Tu sais déjà le jouer. Accords et rythme, c’est noté en une minute.</small></span></button>
@@ -14430,7 +14419,7 @@ function renderParts() {
     return `<div class="part-card pc ${p.collapsed ? 'collapsed' : ''} ${solo ? 'solo' : ''}" data-i="${i}">${head}
       <div class="pc-b">
         ${edChordsHTML(p, i)}
-        ${typeof crOn === 'function' && crOn() ? crRhHTML(p, i) : bare || solo ? '' : `<div class="ed-lab in"><b>Rythme</b></div>${rbHTML('draft', i)}`}
+        ${crRhHTML(p, i)}
         ${edMoreHTML(p, i)}
       </div></div>`;
   }).join('');
@@ -14476,12 +14465,8 @@ function edBar() {
     edPeaks(p.rec.mediaId).then(pk => { const e = $('ed-pk'); if (e && pk && draft && edRp() === i) e.innerHTML = edWaveBars(pk, 'done'); });
   } else {
     const bareP = p && wayOf(p) === 'rh' && !rhHas(p.rhythm);
-    if (typeof fbOn === 'function' && fbOn()) h = `<div class="ed-rcard b"><button type="button" class="ed-recb" onclick="edRecStart()">${FP_RECM}<span><b>Enregistre ton rythme</b><small>c’est lui qui jouera sur la fiche</small></span></button>
+    h = `<div class="ed-rcard b"><button type="button" class="ed-recb" onclick="edRecStart()">${FP_RECM}<span><b>Enregistre ton rythme</b><small>c’est lui qui jouera sur la fiche</small></span></button>
       ${bareP ? `<div class="ed-alt b"><button type="button" onclick="weOpen('draft',${i})">Saisir le rythme à la main</button><button type="button" onclick="weOpen('draft',${i},'arp')">Arpège</button></div>` : ''}</div>`;   // bêta : comme sur la fiche (Médi est déjà en haut)
-    else h = `<div class="ed-rcard">${mediBulle('concentree', 'Gratte deux mesures comme tu le sens. J’écoute et je te le note.', {size: 64, anim: 'tilt'})}
-      <button type="button" class="ed-rec" onclick="edRecStart()"><span class="ed-rec-dot" aria-hidden="true"></span><b>Enregistrer mon rythme</b></button>
-      <div class="ed-cells" aria-hidden="true">${['1','et','2','et','3','et','4','et'].map((c, k) => `<span class="${k % 2 ? 'o' : ''}"><i></i>${c}</span>`).join('')}</div>
-      ${bareP ? `<div class="ed-alt"><button type="button" onclick="weOpen('draft',${i})">Saisir à la main</button><button type="button" onclick="weOpen('draft',${i},'arp')">Arpège</button></div>` : ''}</div>`;
   }
   host.innerHTML = pick + h;
   const st = rc && rc.inline && (rc.stage === 'count' || rc.stage === 'rec') ? rc.stage : (p && p.rec ? 'done' : 'idle');
@@ -15011,10 +14996,10 @@ function ceInlineHTML() {
 function ceInlineAdd() {
   const c = ceState.chord;
   if (c.frets.every(f => f === -1)) { toast('Place au moins un doigt ou une corde à vide', true); return; }
-  if (!c.name.trim()) c.name = typeof fbOn === 'function' && fbOn() ? 'Perso' : 'Mon accord';   // bêta (Lucas, 30/11) : un nom court
+  if (!c.name.trim()) c.name = 'Perso';   // bêta (Lucas, 30/11) : un nom court
   draft.parts[ceState.pi].chords.push(c);
   ceState = {pi: ceState.pi, ci: -1, chord: newChord(''), arpMode: false, inline: true};
-  if (typeof fbOn === 'function' && fbOn()) { const pi = ceState.pi; cp.ed = false; cp.tab = cp.last || 'top'; renderParts(); edChordFly(pi); return; }   // bêta (Lucas, 29/11) : comme un accord de la grille : le panneau se ferme, l'accord vole
+  { const pi = ceState.pi; cp.ed = false; cp.tab = cp.last || 'top'; renderParts(); edChordFly(pi); return; }   // bêta (Lucas, 29/11) : comme un accord de la grille : le panneau se ferme, l'accord vole
   toast('Accord ajouté'); renderParts();
 }
 function closeCE() { $('m-chord').classList.add('hide'); ceState = null; }
@@ -15506,7 +15491,7 @@ function buildPrintPages() {
   const list = sheets.filter(s => selIds.has(s.id)), th = (pLight() ? 'pf-nb' : 'pf-app') + ' pf2' + (printOpts.size === 'grande' ? ' pf-big' : '');
   let pages = [], pageNo = 0;
   // bêta (Lucas, 27/11) : le cadre et la phrase sur le côté sur chaque page ; sans sommaire, l'en-tête du sommaire ouvre le carnet (ou la fiche seule)
-  const ov = fsBeta(), hasToc = toc && list.length > 1;
+  const ov = true, hasToc = toc && list.length > 1;
   const frm = ov ? '<div class="pf-frm"></div><div class="pf-side"><b>Guitar Memory</b> · Mes morceaux</div>' : '';
   const head = ov && !hasToc ? `<div class="pf-toc-h pf-ov-h"><div><small>${list.length > 1 ? `Mon carnet de guitare · ${list.length} morceaux` : 'Ma fiche de guitare'}</small><h2>${list.length > 1 ? 'Mes morceaux' : 'Mon morceau'}</h2></div>${pMedi('clin', 84)}</div>` : '';
   if (hasToc) {
@@ -15565,7 +15550,7 @@ function doPrint() {
    L'arpège = les six cordes en lignes (1 = Mi aigu en haut … 6 = Mi grave en bas), un point par note, gros point = la basse. */
 function pPrintWay(p, h, mini) {
   const w = pWay(p);
-  return w === 'rh' ? pRhBlocks(p.rhythm, mini, typeof fbOn === 'function' && fbOn() && typeof L26 !== 'undefined' && L26.coups === 'fleche') : w === 'arp' ? pArpLines(p, mini) : '';
+  return w === 'rh' ? pRhBlocks(p.rhythm, mini, typeof L26 !== 'undefined' && L26.coups === 'fleche') : w === 'arp' ? pArpLines(p, mini) : '';
 }
 const pF = v => Math.round(v * 10) / 10;
 // le compte sous une case : le chiffre sur le temps, « et » au milieu du temps, un point ailleurs (6/8 : 1 à 6)
@@ -15791,7 +15776,7 @@ function onbRender() {
 function onbEnd() {
   LS.set('gms_onboarded', true); const el = $('onb'); if (el) el.remove();
   // 02/12 (testeurs) : avec le lien de test, l'appli s'ouvrait sur le Labo derrière l'accueil ; un nouvel utilisateur arrive sur ses fiches
-  if (typeof fsBeta === 'function' && fsBeta() && typeof go === 'function' && curView === 'labo') go('home');
+  if (typeof go === 'function' && curView === 'labo') go('home');
 }
 /* ═══════ ANIMATIONS CLÉS DE LA REFONTE (planche « Ce qui bouge », validée le 18/11/2026) ═══════
    Lancement : Médi tombe, s'écrase, rebondit, le nom apparaît (une fois par ouverture).
@@ -15828,10 +15813,9 @@ function animRangee(title, chords) {
    04/12 (Lucas) : on garde trois choses : « Le son de tes prises » (39-996), « Médi chante » (39-997) et l'ancien S'entraîner (vue « ent », 39-9977).
    Les réponses restent sur l'appareil (gms_labo) ; « Envoyer mes réponses » les partage en texte. */
 const LAB_Q = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
-// 04/12 (Lucas) : tout ce qui était derrière ?beta est l'appli de tout le monde (IS_BETA toujours vrai).
+// 04/12 (Lucas) : tout ce qui était derrière ?beta est l'appli de tout le monde.
 // ?beta ne garde que le mode test (IS_TEST, retenu sur l'appareil, ?beta=0 le coupe) : le Labo, le micro de débug, ?test.
 const IS_TEST = (() => { try { if (LAB_Q.has('beta')) LS.set('gms_beta', LAB_Q.get('beta') !== '0'); } catch (e) {} return !!LS.get('gms_beta', false); })();
-const IS_BETA = true;
 const LAB_OPEN = LAB_Q.has('beta') && LAB_Q.get('beta') !== '0';
 const LAB_QS = [['utile', 'Utile ?'], ['fun', 'Fun ?'], ['compris', 'Compris sans aide ?'], ['encombrant', 'Encombrant ?'], ['marche', 'Ça marche ?']];
 const TCHIK_SVG = cls => `<svg class="mt-pal ${cls || ''}" viewBox="0 0 200 200" aria-hidden="true"><g class="pv"><ellipse cx="100" cy="34" rx="70" ry="12" fill="#ffe7a3"/><ellipse cx="100" cy="50" rx="70" ry="12" fill="#ffd166"/><rect x="96" y="50" width="8" height="40" fill="#ffd166"/><circle cx="100" cy="140" r="58" fill="#ffd166"/><rect x="76" y="122" width="14" height="28" rx="7" fill="#1a0d02"/><rect x="110" y="122" width="14" height="28" rx="7" fill="#1a0d02"/></g></svg>`;
@@ -17080,7 +17064,6 @@ function l26HomeHTML() {
    · les cases haut / bas restent dessous, repliées. Les dessins viennent du Labo (39-95-labo-26-11.js). */
 const FB = {i: -1, pos: {}, want: null, live: !!LS.get('gms_fb_live', false), simp: !!LS.get('gms_fb_simp', false), band: LS.get('gms_fb_band', true) !== false, draw: LS.get('gms_fb_draw', 'saute'), adraw: LS.get('gms_fb_adraw', 'accord'), D: {}, tls: {}, bandT: null};
 const fbKind = p => pWay(p) === 'arp' && !p.rec ? FB.adraw : FB.draw;   // le dessin choisi (rythme ou arpège)
-const fbOn = () => typeof IS_BETA !== 'undefined' && IS_BETA;
 
 // la bande qui joue le rythme de la partie (une mesure, rejouée en boucle par le moteur)
 function grBandOwn(rh) {
@@ -17786,7 +17769,6 @@ function l26Band() {
    - « Mes fiches » plus petit, le PDF retiré du haut ;
    - filtres : Tout · Favoris (« Je sais / J'apprends » cachés) ;
    - l'encart de Médi qui défile tout seul (6 s, fondu doux) ou au doigt : « Le rejouer » et « Mon carnet ». */
-function fsBeta() { try { return IS_BETA; } catch (e) { return !!LS.get('gms_beta', false); } }
 const FS_BODY = 'M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z';
 function accPill() {
   return `<button type="button" class="acc-pill" onclick="go('tuner')" aria-label="Accordeur"><span class="acc-w"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="acc-arc" d="M4 17.5 A8 8 0 0 1 20 17.5"/><path class="acc-tk" d="M12 3.6v2.6"/><g class="acc-n"><path transform="translate(7.3 9.4) scale(.047)" d="${FS_BODY}"/></g></svg></span>Accordeur</button>`;
@@ -17871,7 +17853,6 @@ function fsSwipe(nd) {
 }
 // au lancement : la classe sur <body> et les pilules dans les en-têtes fixes
 (function fsInit() {
-  if (!fsBeta()) return;
   document.body.classList.add('beta');
   const hm = $('hm-menu'); if (hm) hm.insertAdjacentHTML('beforebegin', accPill());
   const dt = document.querySelector('#v-disc .hm-top .tun-btn'); if (dt) dt.insertAdjacentHTML('beforebegin', accPill());
@@ -18006,7 +17987,6 @@ function fsGroupDots() {
 
 /* ── Au lancement : l'en-tête et l'encart de la fiche ── */
 (function fsSheetInit() {
-  if (!fsBeta()) return;
   const fav = $('sv-fav'); if (!fav) return;
   const wrap = document.createElement('span'); wrap.className = 'fs-fav';
   fav.parentNode.insertBefore(wrap, fav); wrap.appendChild(fav);
@@ -18653,7 +18633,6 @@ function fpCamFile() {
 
 /* ── au lancement : le bas de la fiche remplace le bloc « Perso » (et le mode gaucher) ── */
 (function fpInit() {
-  if (!fsBeta()) return;
   const more = $('sv-more'); if (!more) return;
   more.insertAdjacentHTML('afterend', '<div id="fp-perso" class="fp-perso"></div><section class="fp-sec fp-tutos" id="fp-tutos"><div class="fp-sh"><div><b>Tutos</b></div></div><div id="fp-tplayer"></div><div id="fp-tlist" class="fp-tlist"></div></section>');
   const tu = $('sv-tuto'); if (tu) $('fp-tplayer').appendChild(tu);   // le tuto se lit en bas de la fiche, plus en haut
@@ -19044,7 +19023,7 @@ async function ftAdd() {
 const GW_SEL = ['.sv-carnet .ft-keep', '#v-sheet .fs-pl:not(.on) .fs-pm2', '.fs-live:not(.on) .fs-live-k', '.fb-stage:not(.playing) .fb-hint .fs-pm', '.fp-rh0 .fp-recm', '.fp-recb .ft-rec', '.ft-find .ft-loupe'];
 const GW = {i: 0};
 setInterval(() => {
-  if (document.hidden || typeof fbOn !== 'function' || !fbOn() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if ($('fp-pop') || $('ft') || $('fp-cam')) return;
   const sh = $('v-sheet'); if (!sh || !sh.classList.contains('on')) return;
   const vis = GW_SEL.flatMap(s => [...document.querySelectorAll(s)]).filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.bottom > 40 && r.top < innerHeight - 40; });
@@ -19096,17 +19075,16 @@ function caBetaHTML() {
 }
 
 const CR = {tuto: false, tab: 'yt', vid: null, lock: null, pre: null};
-function crOn() { return typeof fbOn === 'function' && fbOn(); }
 function crHint() {
   let h = $('cr-hint'); const ta = document.querySelector('#v-ed .ed-ta');
-  if (!crOn() || !ta) { if (h) h.remove(); return; }
+  if (!ta) { if (h) h.remove(); return; }
   if (!h) { ta.insertAdjacentHTML('afterend', '<div id="cr-hint"></div>'); h = $('cr-hint'); }
   const n = draft ? draft.parts.reduce((a, p) => a + p.chords.length, 0) : 0;
   h.innerHTML = n ? '' : `<div class="cr-said">${mediSVG('curieuse', {size: 40})}<p>Écris le titre, puis touche « + Accord » pour noter les accords dans l’ordre où tu les joues.</p></div>`;
 }
 // l'écran ne se met pas en veille pendant qu'on note (Lucas, 29/11)
 async function crWake() {
-  const want = crOn() && typeof curView !== 'undefined' && curView === 'ed' && !document.hidden;
+  const want = typeof curView !== 'undefined' && curView === 'ed' && !document.hidden;
   try {
     if (want && !CR.lock && navigator.wakeLock) { CR.lock = await navigator.wakeLock.request('screen'); CR.lock.addEventListener('release', () => { CR.lock = null; }); }
     else if (!want && CR.lock) { const l = CR.lock; CR.lock = null; await l.release(); }
@@ -19114,14 +19092,14 @@ async function crWake() {
 }
 document.addEventListener('visibilitychange', crWake);
 { const _go = go; go = function (...a) { const r = _go.apply(this, a); try { crWake(); if (a[0] !== 'ed') crTutoOff(); else { crHint(); crTutRender(); } } catch (e) {} return r; }; }
-{ const _rp = renderParts; renderParts = function (...a) { const r = _rp.apply(this, a); try { if (crOn() && curView === 'ed') { crHint(); crTutRender(); } } catch (e) {} return r; }; }
+{ const _rp = renderParts; renderParts = function (...a) { const r = _rp.apply(this, a); try { if (curView === 'ed') { crHint(); crTutRender(); } } catch (e) {} return r; }; }
 { const _ns = newSheet; newSheet = function (...a) { CR.tuto = false; CR.vid = null; crTutoRender(); return _ns.apply(this, a); }; }
 
 /* ── la fiche en cours de création utilise les outils de la fiche (enregistreur, prises, bulle des tutos) ──
    Pendant qu'ils sont ouverts, « cur » désigne le brouillon ; rien n'est enregistré avant « Terminé ». */
 const CRE = {on: false, cur0: null};
 function crEditEnter() {
-  if (CRE.on || !crOn() || curView !== 'ed' || !draft) return;
+  if (CRE.on || curView !== 'ed' || !draft) return;
   draft.title = ($('f-title').value || '').trim() || draft.title; draft.artist = ($('f-artist').value || '').trim() || draft.artist;
   CRE.on = true; CRE.cur0 = cur; cur = draft;
 }
@@ -19135,7 +19113,7 @@ const crEditLater = () => setTimeout(() => { if (CRE.on && !$('fp-pop') && !$('f
 { const _v = viewSheet; viewSheet = function (...a) { if (CRE.on) { crEditEnd(); return; } return _v.apply(this, a); }; }
 { const _c = fpPopClose; fpPopClose = function (quiet) { const r = _c.apply(this, arguments); if (!quiet && CRE.on) crEditLater(); return r; }; }
 { const _c = ftClose; ftClose = function (...a) { const r = _c.apply(this, a); if (CRE.on) setTimeout(crEditLater, 340); return r; }; }
-for (const k of ['fpRec', 'fpTakePop']) { const _f = window[k]; window[k] = function (...a) { if (crOn() && curView === 'ed') crEditEnter(); return _f.apply(this, a); }; }
+for (const k of ['fpRec', 'fpTakePop']) { const _f = window[k]; window[k] = function (...a) { if (curView === 'ed') crEditEnter(); return _f.apply(this, a); }; }
 
 /* ── une partie complète : accords puis rythme, dans la même carte ── */
 function crRhHTML(p, i) {
@@ -19145,7 +19123,6 @@ function crRhHTML(p, i) {
 // « Ajouter une partie » : toujours le même bouton, avec Médi
 const CR_NEXT = ['Refrain', 'Couplet', 'Pont', 'Intro', 'Solo', 'Fin'];
 { const _q = renderQuickParts; renderQuickParts = function () {
-  if (!crOn()) return _q.apply(this, arguments);
   // même carte que « Un tuto pour l'apprendre ? » juste en dessous (Lucas, 30/11), avec son Médi et son « + » orange
   $('qc-parts').innerHTML = `<button type="button" class="fp-dash cr-addp" onclick="crAddPart()" aria-label="Ajouter une partie">${mediSVG('contente', {size: 40})}<span>Une autre partie ? Refrain, pont, solo… je la mets à la suite.</span><i aria-hidden="true">+</i></button>`;
 }; }
@@ -19161,7 +19138,6 @@ function crAddPart() {
 /* ── le panneau « + Accord » : compact (P1 retouché) ── */
 const CR_FAMS = [['top', 'Courants'], ['maj', 'Majeurs'], ['min', 'Mineurs'], ['7', '7'], ['sus', 'sus'], ['add', 'add9']];
 { const _s = edCpSheet; edCpSheet = function (gy) {
-  if (!crOn()) return _s.apply(this, arguments);
   let host = $('cp-sheet');
   if (!host) { host = document.createElement('div'); host.id = 'cp-sheet'; document.body.appendChild(host); }
   const open = cp.ed && curView === 'ed';
@@ -19209,12 +19185,12 @@ function crSwipe(el, close) {
   el.addEventListener('click', e => { if (el._noClick) { e.stopPropagation(); e.preventDefault(); } }, true);
 }
 // la bulle des tutos se ferme aussi en la glissant vers le bas (Lucas, 30/11)
-{ const _m = ftMount; ftMount = function (...a) { const had = !!$('ft'); const r = _m.apply(this, a); const f = $('ft'); if (!had && f && crOn()) crSwipe(f, ftClose); return r; }; }
+{ const _m = ftMount; ftMount = function (...a) { const had = !!$('ft'); const r = _m.apply(this, a); const f = $('ft'); if (!had && f) crSwipe(f, ftClose); return r; }; }
 
 /* ── les tutos de la fiche en cours : le bloc de la fiche ── */
 function crTutRender() {
   let h = $('cr-tut'); const tl = document.querySelector('#v-ed .ed-tl');
-  if (!crOn() || !tl || !draft) { if (h) h.remove(); return; }
+  if (!tl || !draft) { if (h) h.remove(); return; }
   if (!h) { tl.insertAdjacentHTML('afterend', '<section id="cr-tut" class="fp-sec"></section>'); h = $('cr-tut'); }
   const ls = draft.links || [];
   h.innerHTML = `<div class="fp-sh"><div><b>Tutos</b></div>${ls.length ? `<button type="button" class="ft-find" onclick="crTutOpen()">${FT_LOUPE}Chercher</button>` : ''}</div>
@@ -19465,7 +19441,7 @@ function crChSwap(pi, ci, v) {
   const nc = newChord(v); nc.id = old.id; nc.arp = old.arp || []; cs[ci] = nc;
   renderParts(); playChord(nc, draft.capo); setTimeout(() => crChordPop(pi, ci), 40);
 }
-{ const _o = openChordEditor; openChordEditor = function (pi, ci) { if (crOn() && curView === 'ed' && ci >= 0) { crChordPop(pi, ci); return; } return _o.apply(this, arguments); }; }
+{ const _o = openChordEditor; openChordEditor = function (pi, ci) { if (curView === 'ed' && ci >= 0) { crChordPop(pi, ci); return; } return _o.apply(this, arguments); }; }
 
 /* ── une partie : « Gratter · Arpège » ── */
 const crArp = p => p && p.way === 'arp';
@@ -19627,7 +19603,7 @@ function caReadApply(i, fix) {
 { const _rp = renderParts; renderParts = function (...a) {
   const r = _rp.apply(this, a);
   try {
-    if (crOn() && draft) document.querySelectorAll('#parts-ed .part-card').forEach(card => {
+    if (draft) document.querySelectorAll('#parts-ed .part-card').forEach(card => {
       const i = +card.dataset.i, p = draft.parts[i], b = card.querySelector('.pc-b'); if (!p || !b) return;
       card.classList.toggle('cr-arpm', crArp(p));
       b.insertAdjacentHTML('afterbegin', crWayTabs(p, i));
@@ -19953,7 +19929,6 @@ const TBX = {
     f: '<g class="tb-head"><g transform="rotate(-14 12 12)"><path class="fl" d="M12 20.5c-.9 0-6.5-6.4-6.9-10.1C4.7 6.7 7.9 4 12 4s7.3 2.7 6.9 6.4c-.4 3.7-6 10.1-6.9 10.1z"/><path class="inks" d="M10.2 9v2.6M14.2 9v2.6" stroke-width="2.4"/></g></g>'}
 };
 (function tbxInit() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const set = (btn, nl, k, lab) => {
     const b = $(btn); if (b) { const s = b.querySelectorAll('svg'); if (s[0]) s[0].innerHTML = TBX[k].o; if (s[1]) s[1].innerHTML = TBX[k].f; if (lab) { const sp = b.querySelector('span'); if (sp) sp.textContent = lab; } }
     const n = $(nl); if (n) { const sv = n.querySelector('svg'); if (sv) { sv.innerHTML = TBX[k].o; sv.classList.add('tbx'); } if (lab) n.lastChild.textContent = lab; }
@@ -20068,7 +20043,6 @@ const MP_PRE = [
 ];
 // les couleurs spéciales, à gagner avec les défis (MP_MATS[i] = [nom, valeur, aperçu CSS])
 const MP_MATS = [['Doré', 'or', 'linear-gradient(135deg,#fff3c2,#ffcf4a 45%,#d9962a 70%,#ffe08a)'], ['Holographique', 'holo', 'linear-gradient(135deg,#ff9fd8,#9fe8ff 35%,#fff39a 65%,#c3a8ff)'], ['Néon', 'neon', 'radial-gradient(circle,#1b1730 52%,#7fe0c0 56%,#1b1730 70%)'], ['Nuit étoilée', 'nuit', 'radial-gradient(circle at 30% 30%,#fff7d6 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,#fff7d6 0 2px,transparent 3px),#1c2346']];
-const mpOn = () => typeof fsBeta === 'function' && fsBeta();
 const mpGet = () => LS.get('gms_medi', null);
 const mpMe = o => { const m = mpGet() || MP_PRE[3]; return Object.assign({}, m, {aura: typeof dfAura === 'function' ? dfAura() : 0}, o || {}); };
 // ton Médi dans un rond (petites têtes : jamais animé)
@@ -20232,7 +20206,7 @@ function dfOpen() {
 
 /* ── un défi réussi : le badge tombe comme un tampon, ton Médi saute avec sa nouvelle pièce ── */
 function dfCheck() {
-  if (!mpOn() || !mpGet()) return;
+  if (!mpGet()) return;
   const s = dfSt(), cur = {}; DF.forEach(d => cur[d.k] = dfTier(d));
   // 1re vérification de la session (les fiches viennent d'être chargées) : ce qui a été gagné avant ne fait pas la fête ;
   // seuls les jours d'affilée (gagnés en ouvrant l'appli) peuvent la faire tout de suite
@@ -20250,7 +20224,6 @@ function dfCheck() {
 function dfWear(p) { LS.set('gms_medi', Object.assign({}, mpGet() || MP_PRE[3], p)); dpClose($('df-win')); toast('Ton Médi le porte.'); if (curView === 'plus') renderPlus(); }
 
 (function dfInit() {
-  if (!mpOn()) return;
   dfDay();
   // toute 1re ouverture : les jours d'affilée déjà comptés ne font pas la fête
   { const s = dfSt(); if (!s.seen) { s.seen = {jours: dfTier(DF[0])}; dfSave(s); } }
@@ -20420,9 +20393,8 @@ function pfSettings() {
 }
 
 (function dsInit() {
-  if (!mpOn()) return;
-  const rd = renderDisc; renderDisc = function () { if (!mpOn()) return rd.apply(this, arguments); dsRender(); };
-  const rp = renderPlus; renderPlus = function () { if (!mpOn() || PF.raw) return rp.apply(this, arguments); pfRender(); };
+  const rd = renderDisc; renderDisc = function () { dsRender(); };
+  const rp = renderPlus; renderPlus = function () { if (PF.raw) return rp.apply(this, arguments); pfRender(); };
   document.body.classList.add('ds-beta');
   const q = $('disc-q'); if (q) q.placeholder = 'Un morceau, un artiste…';
   // nouvelle installation : après les écrans d'accueil, on choisit son Médi
@@ -20653,7 +20625,7 @@ const moCat = k => CATALOG.findIndex(x => moKey(x.t, x.a) === k);
 const moMine = k => sheets.filter(s => (s.song && s.song.k === k) || moKey(s.title, s.artist) === k);
 
 /* ── la vague 1 des fiches de l'équipe, rangées dans l'ordre des recherches (bêta seulement) ── */
-if (fbOn()) {
+{
   const have = new Set(CATALOG.map(x => moKey(x.t, x.a)));
   if (typeof CATALOG_V1 !== 'undefined') CATALOG_V1.forEach(x => { const k = moKey(x.t, x.a); if (!have.has(k)) { have.add(k); CATALOG.push(x); } });
   const rk = new Map(MO_200.map(s => [moKey(s.t, s.a), s.r]));
@@ -20694,7 +20666,7 @@ function moCover(r, s = 44, rad = 10) {
   return u ? moImg(u, r.t, s, rad) : dsPoch(r ? r.t : '', s, rad);
 }
 // en bêta, les pochettes de Médi des morceaux connus deviennent les vraies (Découvrir, Profil…)
-if (fbOn()) dsPoch = function (seed, s = 64, r = 14, joy) {
+dsPoch = function (seed, s = 64, r = 14, joy) {
   const k = MO_CVT.get(moN(String(seed || '').replace(/^the /i, '')));
   const u = k && (moCovU(k, moPx(s)) || moBig(moArts()[k], moPx(s)));
   return u ? moImg(u, seed, s, r, 'ds-pc') : moPochMedi(seed, s, r, joy);
@@ -20848,7 +20820,7 @@ function moPick(inp, i) {
 /* ── Créer : le titre choisit le morceau ── */
 function moEdLink() {
   let h = $('mo-link'); const ta = $('f-artist');
-  if (!crOn() || !ta || typeof draft === 'undefined' || !draft) { if (h) h.remove(); return; }
+  if (!ta || typeof draft === 'undefined' || !draft) { if (h) h.remove(); return; }
   if (!h) { (ta.closest('.ed-ta') || ta).insertAdjacentHTML('afterend', '<div id="mo-link"></div>'); h = $('mo-link'); }
   const s = draft.song;
   document.body.classList.remove('mo-said');
@@ -20883,30 +20855,29 @@ function moTeamRhythm(k) {
   draft._moSaid = 1; renderParts(); moEdLink(); toast('Le rythme de la fiche de l’équipe est sur ta partie.');
 }
 function moEdAttach() {
-  if (!crOn()) return;
   moAttach($('f-title'), {after: el => el, onPick: s => moSetSong(s)});
   const t = $('f-title'); if (t && !t._moIn) { t._moIn = 1; t.addEventListener('input', () => { if (draft && draft.song && moN(t.value) !== moN(draft.song.t)) { delete draft.song; delete draft._moSaid; moEdLink(); } }); }
 }
-{ const _rp = renderParts; renderParts = function (...a) { const r = _rp.apply(this, a); try { if (crOn() && curView === 'ed') { moEdAttach(); moEdLink(); } } catch (e) {} return r; }; }
+{ const _rp = renderParts; renderParts = function (...a) { const r = _rp.apply(this, a); try { if (curView === 'ed') { moEdAttach(); moEdLink(); } } catch (e) {} return r; }; }
 { const _oe = openEditor; openEditor = function (...a) { const r = _oe.apply(this, a); try { moEdAttach(); moEdLink(); } catch (e) {} return r; }; }
 // une fiche tapée sans choisir dans la liste : si le titre est un morceau connu de l'appli, elle se range avec lui
 { const _sv = saveSheet; saveSheet = async function (...a) {
-  try { if (crOn() && draft && !draft.song) { const t = $('f-title').value, ar = $('f-artist').value, n = moN(t);
+  try { if (draft && !draft.song) { const t = $('f-title').value, ar = $('f-artist').value, n = moN(t);
     const m = CATALOG.find(x => moN(x.t) === n && (!ar.trim() || moKey(x.t, x.a) === moKey(t, ar))) || MO_200.find(x => moN(x.t) === n && (!ar.trim() || moKey(x.t, x.a) === moKey(t, ar)));
     if (m) draft.song = {k: moKey(m.t, m.a), t: m.t, a: m.a, src: 'mo', art: moArts()[moKey(m.t, m.a)] || ''}; } } catch (e) {}
   if (draft) delete draft._moSaid;
   return _sv.apply(this, a);
 }; }
 // les fiches de l'équipe ajoutées au carnet gardent leur morceau
-{ const _ca = catAdd; catAdd = async function (x) { const sh = await _ca(x); try { if (fbOn()) { const k = moKey(x.t, x.a); sh.song = {k, t: x.t, a: x.a, src: 'cat', art: moArts()[k] || ''}; await DB.put('sheets', sh); } } catch (e) {} return sh; }; }
+{ const _ca = catAdd; catAdd = async function (x) { const sh = await _ca(x); try { { const k = moKey(x.t, x.a); sh.song = {k, t: x.t, a: x.a, src: 'cat', art: moArts()[k] || ''}; await DB.put('sheets', sh); } } catch (e) {} return sh; }; }
 
 /* ── Créer avec un tuto : le premier écran aussi ── */
-{ const _pr = crPreRender; crPreRender = function (...a) { const r = _pr.apply(this, a); try { if (crOn() && CR.pre && CR.pre.step !== 2) moAttach($('cr-pre-q'), {onPick: s => { if (!CR.pre) return; CR.pre.song = s; if (s) { CR.pre.q = s.t; CR.pre.a = s.a || ''; $('cr-pre-q').value = s.t; $('cr-pre-a').value = s.a || ''; crPreGo(); } else $('cr-pre-a').focus(); }}); } catch (e) {} return r; }; }
+{ const _pr = crPreRender; crPreRender = function (...a) { const r = _pr.apply(this, a); try { if (CR.pre && CR.pre.step !== 2) moAttach($('cr-pre-q'), {onPick: s => { if (!CR.pre) return; CR.pre.song = s; if (s) { CR.pre.q = s.t; CR.pre.a = s.a || ''; $('cr-pre-q').value = s.t; $('cr-pre-a').value = s.a || ''; crPreGo(); } else $('cr-pre-a').focus(); }}); } catch (e) {} return r; }; }
 { const _pd = crPreDone; crPreDone = function (...a) { const s = CR.pre && CR.pre.song; const r = _pd.apply(this, a); try { if (s && draft) moSetSong(s); } catch (e) {} return r; }; }
 
 /* ── Découvrir : la recherche ouvre la page du morceau ── */
 function moDiscAttach() {
-  const q = $('disc-q'); if (!q || !crOn()) return;
+  const q = $('disc-q'); if (!q) return;
   moAttach(q, {after: el => el.closest('.search-bar') || el, ownLabel: 'Chercher les tutos', onPick: (s, r) => { q.blur(); if (s) moSong(s); else discGo(r.t, ''); }});
 }
 { const _dr = dsRender; dsRender = function (...a) { const r = _dr.apply(this, a); try { moDiscAttach();
@@ -21157,7 +21128,7 @@ if (typeof navCloseTop === 'function') { const _nct = navCloseTop; navCloseTop =
    (~4 kHz, 8 bits, loi µ : ~43 Ko de texte) + ce que l'accordeur affichait, dans une issue « Accordeur : écoute ».
    Le banc d'essai (hors dépôt) les rejoue. Rien n'est gardé dans l'appli. ── */
 function tnCapBtn() {
-  if (!fsBeta() || !IS_ADMIN || $('tn-cap')) return;   // 03/12 : pour Lucas seulement (?admin)
+  if (!IS_ADMIN || $('tn-cap')) return;   // 03/12 : pour Lucas seulement (?admin)
   const h = $('tuner-strings'); if (!h) return;
   h.insertAdjacentHTML('afterend', '<button type="button" class="btn btn-ghost btn-sm" id="tn-cap" style="margin-top:14px" onclick="tnCap()">Envoyer 8 s d’écoute (test)</button>');
 }
@@ -21420,7 +21391,6 @@ function entDcHTML() {
 
 /* ── branchements ── */
 (function entInit() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const lab = $('v-labo'); if (!lab) return;
   const v = document.createElement('div'); v.className = 'view'; v.id = 'v-ent';
   v.innerHTML = '<div class="wrap-narrow lab ent" id="ent-body"></div>'; lab.parentNode.insertBefore(v, lab);
@@ -21584,7 +21554,6 @@ function cgWeDress() {
 
 /* ── branchements (bêta, Créer seulement) ── */
 (function cgInit() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const _pop = crChordPop; crChordPop = function (pi, ci) {
     const r = _pop.apply(this, arguments);
     try { if (cgOn() && curView === 'ed') { const p = $('fp-pop'); if (p && !p.querySelector('.cg-row')) p.insertAdjacentHTML('beforeend', cgRowHTML(pi, ci)); } } catch (e) {}
@@ -21598,7 +21567,6 @@ function cgWeDress() {
    sans les boutons grille / liste ; « Changer la pochette » dans le menu ⋯ de chaque fiche (les éditions de l'album trouvées
    chez Apple, la pochette de Médi, ou ta photo). Le capo comme C1, mais discret et pâle (https://claude.ai/artifact/DvFqqQHkUhVbEdmCrX8gYc).
    La pochette choisie est rangée dans la fiche : s.song.artD (adresse ou petite image), s.song.medi = 1 pour la pochette de Médi. */
-const faOn = () => typeof fbOn === 'function' && fbOn();
 const faSong = s => s.song || {k: moKey(s.title, s.artist), t: s.title, a: s.artist};
 function faCover(s, px, rad) { const so = faSong(s); return so.medi ? moPochMedi(s.title, px, rad) : moCover(Object.assign({}, so, {t: s.title, a: s.artist}), px, rad); }
 const faCapo = c => c > 0 ? `<span class="fa-capo">capo ${c}</span>` : '<span class="fa-capo no">sans capo</span>';
@@ -21650,7 +21618,6 @@ function faCovPhoto(id) {   // ta photo, réduite en 300 × 300 (≈ 20 Ko), gar
 
 /* ── branchements (bêta) ── */
 (function faInit() {
-  if (!faOn()) return;
   document.body.classList.add('fa-on');
   const _rh = renderHome; renderHome = function () { const r = _rh.apply(this, arguments); try { faDress(); } catch (e) {} return r; };
   const _nct = navCloseTop; navCloseTop = function () { if ($('fa-cov') && !$('fa-cov').classList.contains('off')) { dpClose($('fa-cov')); return true; } return _nct.apply(this, arguments); };
@@ -21809,7 +21776,6 @@ async function shImage() {
 
 /* ── Au lancement : le petit logo en haut à droite de la fiche ── */
 (function shInit() {
-  if (!fsBeta()) return;
   const menu = $('sv-menu'); if (!menu) return;
   menu.insertAdjacentHTML('beforebegin', `<button type="button" class="btn-icon sv-share" onclick="shOpen(event)" aria-label="Partager la fiche" title="Partager">${shIc('share')}</button>`);
 })();
@@ -22219,7 +22185,7 @@ function mcrMur(k) { mcrClose(); go('ent'); if (typeof entGo === 'function') { E
 
 /* ── Médi posé sur le coin de la première partie ── */
 function mcrMount() {
-  if (!(typeof fsBeta === 'function' && fsBeta()) || !cur) return;
+  if (!cur) return;
   // 03/12 (choix de Lucas, F1) : Médi est à droite du titre de la fiche (en lecture), plus sur la première partie
   const hd = $('flr-head'), host = hd && hd.offsetParent ? hd : document.querySelector('#sv-parts .pv-block'); if (!host) return;
   document.querySelectorAll('.mcr-fab').forEach(f => { if (!host.contains(f)) f.remove(); });
@@ -22234,7 +22200,6 @@ function mcrMount() {
   host.appendChild(b);
 }
 (function mcrInit() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const sv = viewSheet;
   viewSheet = async function (id, k) { mcrClose(); const r = await sv.apply(this, arguments); mcrMount(); return r; };
   document.addEventListener('pointerdown', e => { if (MCR.open && !e.target.closest('.mcr-host')) mcrClose(); });
@@ -22251,7 +22216,6 @@ function mcrMount() {
    - 2B Modifier : classe `flr-ed`, la vue actuelle de la fiche bêta, avec « Modifier » en titre et « Terminé » pour revenir.
    Le son : une seule lecture à la fois, la prise passe par `recPlay` (ctx 'flr'), donc `stopPlay()` l'arrête. */
 const FLR = {mode: 'lire', id: null, lire: {}, P: {}, raf: 0};
-const flrOn = () => typeof fsBeta === 'function' && fsBeta();
 const flrFmt = s => { s = Math.max(0, s || 0); return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
 const FLR_IC = {
   pen: '<path d="M4.5 19.5h3.8L19 8.8 15.2 5 4.5 15.7z"/><path d="M13.4 6.8l3.8 3.8"/>'
@@ -22488,7 +22452,6 @@ function flrDone() { flrSet('lire'); }
 
 /* ── autour de viewSheet : lecture par défaut à chaque ouverture d'une fiche ── */
 (function flrInit() {
-  if (!flrOn()) return;
   const head = document.querySelector('#v-sheet .sv-head'), btns = head && head.querySelector('.sv-btns'), hero = document.querySelector('#v-sheet .sv-hero'), body = document.querySelector('#v-sheet .sv-body');
   if (!head || !btns || !hero || !body) return;
   head.insertAdjacentHTML('beforebegin', `<div class="flr-etop"><h2>Modifier</h2><button type="button" class="flr-done" onclick="flrDone()">Terminé</button></div>`);
@@ -22530,8 +22493,7 @@ function flrDone() { flrSet('lire'); }
    Avec ?beta&test (adresse seulement, jamais retenu sur l'appareil) : une vingtaine de guitaristes d'exemple pour tester la mise en page
    (noms longs, beaucoup d'accords, zéro cœur, 10 000 cœurs, sans pochette). Un bandeau le dit, et rien n'est jamais écrit dans le carnet. */
 const DVV_TEST = (() => { try { return !!IS_TEST && LAB_Q.has('test') && LAB_Q.get('test') !== '0'; } catch (e) { return false; } })();
-const dvvOn = () => typeof fsBeta === 'function' && fsBeta();
-const dvvTest = () => DVV_TEST && dvvOn();
+const dvvTest = () => DVV_TEST;
 
 /* ── les guitaristes d'exemple (?test seulement) : un Médi perso chacun ── */
 const DVV_U = [
@@ -22627,7 +22589,7 @@ function dvvHome() {
     <div class="dvv-list">${items.map(v => dvvCard(v, v.song ? moCover(v.song, 56, 12) : '')).join('')}</div>
     ${dvvTest() ? '' : '<p class="dvv-soon">Les fiches des autres guitaristes arriveront ici avec les comptes.</p>'}</section>`);
 }
-{ const _dr = dsRender; dsRender = function (...a) { const r = _dr.apply(this, a); try { if (dvvOn()) dvvHome(); } catch (e) { console.error(e); } return r; }; }
+{ const _dr = dsRender; dsRender = function (...a) { const r = _dr.apply(this, a); try { dvvHome(); } catch (e) { console.error(e); } return r; }; }
 
 /* ── D2 : la page d'un morceau ── */
 const DVV = {mode: 'lk', vers: [], sk: ''};
@@ -22661,7 +22623,7 @@ function dvvSong(s) {
 }
 if (typeof moSong === 'function') { const _ms = moSong; moSong = function (s) {
   const p = _ms.apply(this, arguments);   // la grande bulle s'ouvre tout de suite, avant la recherche de la pochette
-  try { if (dvvOn()) dvvSong(s); } catch (e) { console.error(e); }
+  try { dvvSong(s); } catch (e) { console.error(e); }
   return p;
 }; }
 
@@ -22679,7 +22641,7 @@ function dvvVerHTML(v, o) {
 }
 function dvvVerMedi(k) {
   const x = CATALOG[k]; if (!x) return;
-  const song = {k: moKey(x.t, x.a), t: x.t, a: x.a}, rh = typeof flrFixHTML === 'function' && flrOn() ? flrFixHTML({chords: dvvDistinct(x.ch).map(n => newChord(n)), rhythm: rhFromPat(x.pat)}) : typeof pRhBlocks === 'function' ? pRhBlocks(rhFromPat(x.pat), true) : '';   // 02/12 : le lecteur, face flèches
+  const song = {k: moKey(x.t, x.a), t: x.t, a: x.a}, rh = typeof flrFixHTML === 'function' ? flrFixHTML({chords: dvvDistinct(x.ch).map(n => newChord(n)), rhythm: rhFromPat(x.pat)}) : typeof pRhBlocks === 'function' ? pRhBlocks(rhFromPat(x.pat), true) : '';   // 02/12 : le lecteur, face flèches
   const v = {who: 'medi', ti: 'La version de l’appli', ch: dvvDistinct(x.ch), pr: 0};
   const o = dpOpen('ds-ver', dvvVerHTML(v, {x, song, rh, meta: dvvSub(x), auSub: 'Préparée par Médi, à vérifier à l’oreille', note: x.m}) +
     dvvDock(`id="ds-like" onclick="dsLike(${k})"`, `id="ds-add" onclick="dsAdd(${k})"`, ''), 'mp-full ds-ver dvv-ver');
@@ -22709,7 +22671,7 @@ function dvvLikeT(b) { const on = !b.classList.contains('on'); b.classList.toggl
   a.innerHTML = done ? DVV_OK.replace('dvv-stamp', 'dvv-stamp' + (a.dataset.dn === 'false' ? ' go' : '')) + 'Dans ton carnet · Ouvrir' : `${DVV_CARNET}Ajouter à mon carnet`; a.dataset.dn = done;
 }; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.dvv-hm'); if (b) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } });
-{ const _dv = dsVer; dsVer = function (k) { return dvvOn() ? dvvVerMedi(k) : _dv.apply(this, arguments); }; }
+dsVer = dvvVerMedi;
 /* ═══════ La fête d'un défi réussi, refaite (bêta, 02/12, retour vocal n° 3) ═══════
    Maquette validée par Lucas : B1 refait (« B1b ») sur https://claude.ai/artifact/UEuEy4LsXCygt5VWxYuaTZ
    Plus de confettis : le badge tombe en tournant et rebondit, trois cercles partent, des rayons pâles tournent derrière,
@@ -22717,7 +22679,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
    ton Médi arrive, saute deux fois, puis sa bulle ; « Super ! » (ou « Le mettre » s'il y a une pièce à gagner) et « Voir tous mes défis ».
    Remplace dfCheck (39-9973) : même logique de « déjà vu », seul le dessin change. */
 (function dffInit() {
-  if (!(typeof mpOn === 'function' && mpOn()) || typeof dfCheck !== 'function') return;
+  if (typeof dfCheck !== 'function') return;
   const R = (n, w) => Array.from({length: n}, (_, k) => { const a = k * 360 / n, p = d => [150 + 160 * Math.cos((a + d) * Math.PI / 180), 150 + 160 * Math.sin((a + d) * Math.PI / 180)].map(x => x.toFixed(1)).join(' ');
     return `<path d="M150 150 L${p(-w)} L${p(w)} Z"/>`; }).join('');
   const STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C11 7 13 9 20 10C13 11 11 13 10 20C9 13 7 11 0 10C7 9 9 7 10 0Z"/></svg>';
@@ -22725,7 +22687,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
     .map(([x, y, s, d]) => `<i class="dff-tw" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;animation-delay:${d}s">${STAR}</i>`).join('');
   const FLAME = `<svg viewBox="0 0 24 24" aria-hidden="true">${typeof DF_IC !== 'undefined' && DF_IC.fire || ''}</svg>`;
   dfCheck = function () {
-    if (!mpOn() || !mpGet()) return;
+    if (!mpGet()) return;
     const s = dfSt(), cur = {}; DF.forEach(d => cur[d.k] = dfTier(d));
     s.seen = s.seen || {};
     if (!DF._sync) { DF._sync = true; DF.forEach(d => { if (d.k !== 'jours') s.seen[d.k] = Math.max(s.seen[d.k] || 0, cur[d.k]); }); dfSave(s); }
@@ -22763,7 +22725,6 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
    - sinon : « Chercher sur YouTube » (ouvre la recherche) et « Coller un lien ». Rien d'inventé.
    Toucher un Short : il se lit ici (lecteur officiel de YouTube, sans cookies). Un lien TikTok / Instagram s'ouvre dans son appli. */
 const DVS = {sk: '', s: null};
-const dvsOn = () => typeof dvvOn === 'function' && dvvOn();
 const dvsCache = () => LS.get('gms_shorts', {});
 const dvsLnk = () => LS.get('gms_shorts_lnk', {});
 const dvsQ = s => `${s.t} ${typeof moA1 === 'function' ? moA1(s.a) : s.a || ''} guitare tuto`;
@@ -22824,7 +22785,7 @@ async function dvsAdd() {
   if (id && typeof ytMeta === 'function') { const m = await ytMeta(id); if (m && m.t) { v.t = m.t; LS.set('gms_shorts_lnk', L); dvsRow(); } }
 }
 (function dvsInit() {
-  if (!dvsOn() || typeof dvvSong !== 'function') return;
+  if (typeof dvvSong !== 'function') return;
   const _ds = dvvSong;
   dvvSong = function (s) {
     const r = _ds.apply(this, arguments);
@@ -22845,7 +22806,6 @@ async function dvsAdd() {
 /* 03/12 (choix de Lucas, barre 5) : la barre du bas plus basse, « Créer » = carré orange qui dépasse, avec le + et les deux yeux de Médi au-dessus
    (il cligne des yeux au toucher). Découvrir : l'ancien logo et l'ancienne animation (Lucas, 03/12). Bêta. */
 (function tb5Init() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const c = $('tb-creer');
   if (c) c.innerHTML = '<span class="tbc-sq" aria-hidden="true"><span class="tbc-ey"><i></i><i></i></span><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span><span class="tb-l">Créer</span>';
 })();
@@ -22957,7 +22917,6 @@ function lb3Way(pi, ci, w) {
 }
 
 (function lb3Init() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { lb3Decorate(); } catch (e) {} return r; };
   const _pop = crChordPop; crChordPop = function (pi, ci) { const r = _pop.apply(this, arguments); try { if (lb3On()) lb3Pop(pi, ci); } catch (e) {} return r; };
   // une partie ajoutée se déplie, les autres se replient
@@ -22975,7 +22934,6 @@ function lb3Way(pi, ci, w) {
    Appui long sur une épinglée : on peut la changer de place, ou la lâcher ailleurs pour la retirer.
    Épingles : id de fiche, ou « m:<fiche>:<prise> » pour une prise (dans gms_prof.pins, 4 au plus). */
 const PFE_N = 4;
-const pfeOn = () => typeof fsBeta === 'function' && fsBeta();
 function pfeItem(pin) {
   if (pin.startsWith('m:')) {
     const [, sid, mid] = pin.split(':'), s = sheets.find(x => x.id === sid), m = s && (s.media || []).find(x => x.id === mid);
@@ -23003,7 +22961,6 @@ function pfeHTML() {
   return `<section class="ds-sec pfe">${head}<div class="pfe-row">${its.map(it => `<button type="button" class="pfe-pt" data-pin="${esc(it.pin)}">${pfeThumb(it, 76)}<b>${esc(it.t)}</b></button>`).join('')}</div></section>`;
 }
 function pfeMount() {
-  if (!pfeOn()) return;
   const body = $('plus-body'); if (!body || body.querySelector('.pfe')) return;
   const old = body.querySelector('.pf-pin4'), sec = old && old.closest('section');
   const html = pfeHTML();
@@ -23068,7 +23025,6 @@ function pfeStart(el, pin, e0) {
   }};
 }
 if (typeof pfBind === 'function') { const _pb = pfBind; pfBind = function () {
-  if (!pfeOn()) return _pb.apply(this, arguments);
   // Mes fiches : un toucher ouvre la fiche, un appui long fait glisser
   document.querySelectorAll('#plus-body .pf-grid:not(.tk) .prf-song').forEach(b => pfeHold(b, b.dataset.id, () => viewSheet(b.dataset.id)));
   // Mes prises : un toucher lit la prise, un appui long fait glisser
@@ -23140,11 +23096,9 @@ const L1C_IC = {
   full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>'
 };
 const l1cIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${L1C_IC[k]}</svg>`;
-const l1cOn = () => typeof fsBeta === 'function' && fsBeta();
 const L1C = {id: null, nb: -1};
 
 { const _mp = fpMediaPop; fpMediaPop = async function (id, el) {
-  if (!l1cOn()) return _mp.apply(this, arguments);
   const m = (cur.media || []).find(x => x.id === id); if (!m) return;
   stopPlay();
   const v = m.kind === 'video', d = m.b ? m.b - (m.a || 0) : (m.dur || 0);
@@ -23391,7 +23345,6 @@ function calStop() {
 }
 
 (function calInit() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const _rp = renderParts; renderParts = function () {
     const r = _rp.apply(this, arguments);
     try {
@@ -23416,13 +23369,12 @@ function calStop() {
       le lecteur de la fiche. Dessous, l'autre façon en une ligne : « ou le saisir à la main » (s'il y a une prise)
       ou « ou enregistrer mon rythme » (s'il y a un rythme à la main). Toucher les flèches les modifie ; ⋯ = la prise
       (rogner, renommer, supprimer…). Avec les deux, Médi apparaît à gauche et on passe de l'un à l'autre. */
-const crlOn = () => typeof fsBeta === 'function' && fsBeta();
 const CRL_MORE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>';
 
 // 1. le petit Médi à gauche, seulement s'il y a les deux
 { const _w = flrWayHTML; flrWayHTML = function (p, i) {
   const h = _w.apply(this, arguments);
-  if (!crlOn() || !h || (p.rec && pWay(p) !== 'none')) return h;
+  if (!h || (p.rec && pWay(p) !== 'none')) return h;
   const t = document.createElement('template'); t.innerHTML = h.trim();
   const w = t.content.firstElementChild; if (!w) return h;
   w.classList.add('solo');
@@ -23434,7 +23386,7 @@ const CRL_MORE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy=
 
 // 2. dans Créer : le lecteur à la place des prises et du bandeau
 function crlDecorate() {
-  if (!crlOn() || typeof cgOn !== 'function' || !cgOn()) return;
+  if (typeof cgOn !== 'function' || !cgOn()) return;
   const bpm = (draft && draft.bpm) || 90;
   document.querySelectorAll('#parts-ed .part-card').forEach(card => {
     const i = +card.dataset.i, p = draft.parts[i], rh = card.querySelector('.cr-rh');
@@ -23460,7 +23412,6 @@ function crlDecorate() {
   });
 }
 (function crlInit() {
-  if (!crlOn()) return;
   const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { crlDecorate(); } catch (e) {} return r; };
   // on entre dans Créer : les lecteurs repartent de zéro (ceux de la fiche ont les mêmes numéros)
   const _oe = openEditor; openEditor = function () { if (typeof FLR !== 'undefined') { try { recStopPlay(); } catch (e) {} FLR.P = {}; FLR.lire = {}; } return _oe.apply(this, arguments); };
@@ -23491,7 +23442,7 @@ function crlNoteOpen(i, b) {
 }
 { const _rp = renderParts; renderParts = function () {
   const r = _rp.apply(this, arguments);
-  try { if (crlOn() && typeof cgOn === 'function' && cgOn()) document.querySelectorAll('#parts-ed .part-card').forEach(card => { if (!draft.parts[+card.dataset.i] || draft.parts[+card.dataset.i].collapsed || card.querySelector('.prn')) return; crlNote(card, +card.dataset.i); }); } catch (e) {}
+  try { if (typeof cgOn === 'function' && cgOn()) document.querySelectorAll('#parts-ed .part-card').forEach(card => { if (!draft.parts[+card.dataset.i] || draft.parts[+card.dataset.i].collapsed || card.querySelector('.prn')) return; crlNote(card, +card.dataset.i); }); } catch (e) {}
   return r;
 }; }
 /* ═══════ Après un enregistrement : le titre tout en haut, Médi ▶ à droite de la barre (choix B de Lucas, 03/12, bêta) ═══════
@@ -23500,7 +23451,6 @@ function crlNoteOpen(i, b) {
    - la bulle de Médi au-dessus de la barre, qui pointe vers Médi : un seul Médi à l'écran ;
    - à droite de la barre de rognage, Médi = ▶ (pastille ▶ / pause), il danse pendant l'écoute ; l'écoute tourne en boucle.
    Aussi pour « Rogner » depuis le menu d'une prise (sans le titre). */
-const ftbOn = () => typeof fsBeta === 'function' && fsBeta();
 const FTB_PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg>';
 const FTB_GO = () => `<button type="button" class="ftb-go" onclick="fpToggle()" aria-label="Écouter en boucle">${fpMedi('ftb-mi')}<span class="nt" aria-hidden="true">♪</span><span class="bd" aria-hidden="true"><svg class="ip" viewBox="0 0 24 24"><path d="M8 4.5l12 7.5-12 7.5z"/></svg><svg class="iz" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg></span></button>`;
 function ftbDress(withTitle) {
@@ -23536,7 +23486,6 @@ function ftbName(b) {
   const box = b.parentNode; box.innerHTML = ''; box.append(inp, ok); inp.focus(); inp.select();
 }
 (function ftbInit() {
-  if (!ftbOn()) return;
   const _fa = fpAfter; fpAfter = async function () { const r = await _fa.apply(this, arguments); try { if ($('fp-pop') && $('fp-pop').classList.contains('fp-after')) ftbDress(true); } catch (e) {} return r; };
   const _to = fpTrimOpen; fpTrimOpen = function () { const r = _to.apply(this, arguments); try { ftbDress(false); } catch (e) {} return r; };
   const _pb = fpPlBtn; fpPlBtn = function (on) { const r = _pb.apply(this, arguments); const g = document.querySelector('#fp-pop .ftb-go'); if (g) { g.classList.toggle('on', !!on); g.setAttribute('aria-label', on ? 'Pause' : 'Écouter en boucle'); } return r; };
@@ -23613,7 +23562,6 @@ function cpaPickFam(k) {
 }; }
 
 (function cpaInit() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { cpaDecorate(); } catch (e) {} return r; };
 })();
 /* ═══════ Un arpège parmi les accords (bêta, 03/12, choix de Lucas : section 3 de la maquette 5gVq9otiSZZSuu1z7rMAsa) ═══════
@@ -23834,7 +23782,6 @@ function rfSheetDress() {
 }
 
 (function rfInit() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { rfDecorate(); rfCalDress(); } catch (e) {} return r; };
   const _vs = viewSheet; viewSheet = async function () { const r = await _vs.apply(this, arguments); try { rfSheetDress(); } catch (e) {} return r; };
   // Médi ne fait pas de mini-cours sur un arpège (ce n'est pas un doigté)
@@ -23846,7 +23793,7 @@ function rfSheetDress() {
    Pendant l'enregistrement, « cur » désigne le brouillon (crEditEnter, 39-9958) : rien n'est gardé avant « Terminé ». */
 function crMpRender() {
   let h = $('cr-mp'); const tut = $('cr-tut');
-  if (!(typeof crOn === 'function' && crOn()) || curView !== 'ed' || !draft || !tut) { if (h) h.remove(); return; }
+  if (curView !== 'ed' || !draft || !tut) { if (h) h.remove(); return; }
   if (!h) { tut.insertAdjacentHTML('beforebegin', '<section id="cr-mp" class="fp-sec"></section>'); h = $('cr-mp'); }
   const ms = (draft.media || []).filter(m => m.kind === 'video' || m.kind === 'audio').slice().sort((a, b) => (b.at || 0) - (a.at || 0));
   h.innerHTML = `<div class="fp-sh"><div><b>Mes prises</b><small>${ms.length ? 'pour toi, et pour ton profil' : 'un audio ou une vidéo du morceau'}</small></div><button type="button" class="fp-recb" onclick="crMpRec(this)">${FT_REC}Enregistrer</button></div>`
@@ -23861,10 +23808,9 @@ function crMpRec(el) {
     <button type="button" onclick="fpRecGo('video')">${FP_RECM}<b>${fpI('cam')}Vidéo</b><small>mes prises</small></button></div>`, 'fp-rp fp-pick');
 }
 (function crMpInit() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const _t = crTutRender; crTutRender = function () { const r = _t.apply(this, arguments); try { crMpRender(); } catch (e) {} return r; };
   // une pochette touchée dans Créer : la prise du brouillon
-  const _m = fpMediaPop; fpMediaPop = function () { if (typeof crOn === 'function' && crOn() && curView === 'ed') crEditEnter(); return _m.apply(this, arguments); };
+  const _m = fpMediaPop; fpMediaPop = function () { if (curView === 'ed') crEditEnter(); return _m.apply(this, arguments); };
 })();
 /* ═══════ MODIFIER = L'ÉCRAN DE CRÉER (bêta, 03/12, maquette A validée par Lucas) ═══════
    Maquette : https://claude.ai/artifact/Xs6p6VbLygom2bTsdYEjnM (section 1, A).
@@ -23872,7 +23818,7 @@ function crMpRec(el) {
    Mes prises et Tutos) ; « Terminé » / Enregistrer ramène à la fiche en lecture. Plus de Garder, cœur, Partager, ⋯ ni En rythme ici.
    L'ancien S'entraîner reste dans le Labo (?beta). */
 function flrEdit() {
-  if (!cur || !fsBeta()) { flrSet('modif'); return; }
+  if (!cur) { flrSet('modif'); return; }
   stopPlay(); if (typeof flrHalt === 'function') flrHalt();
   editSheet(cur.id);
   const t = $('ed-title'); if (t) t.textContent = 'Modifier';
@@ -23885,7 +23831,6 @@ function flrEdit() {
    - Une prise faite ici se relie ensuite à un morceau (juste le titre), à une de mes fiches (elle va dans ses prises),
      ou à rien. Les prises libres sont rangées dans gms_coffre (le son ou la vidéo dans IndexedDB « media », comme les autres).
    L'ancien S'entraîner (vue « ent ») et l'ancienne fiche « Modifier » sont dans le Labo, « Les anciennes pages ». */
-const cofOn = () => typeof fsBeta === 'function' && fsBeta();
 const COF = {live: false, rec: false, cur0: null, last: null, link: null};
 const COF_BOX = Object.assign({id: 'coffre', title: 'Mon coffre', artist: '', parts: [], media: [], bpm: 90, capo: 0}, (() => { try { return {media: (LS.get('gms_coffre', {}) || {}).media || []}; } catch (e) { return {}; } })());
 const cofSave = () => LS.set('gms_coffre', {media: COF_BOX.media});
@@ -23941,7 +23886,7 @@ async function cofHydrate(h) {
   }
 }
 function cofKind(k) { LS.set('gms_cof_k', k); document.querySelectorAll('.cof-seg button').forEach(b => { const on = b.textContent === (k === 'audio' ? 'Audio' : 'Vidéo'); b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); }
-function cofMetro() { go(typeof m1On === 'function' && m1On() ? 'm1' : 'metro'); }
+function cofMetro() { go('m1'); }
 
 /* ── s'enregistrer sans fiche : l'enregistreur des fiches, sur la boîte du coffre ── */
 function cofRec() {
@@ -24015,7 +23960,6 @@ async function cofLinkSave() {
 
 /* ── branchements ── */
 (function cofInit() {
-  if (!cofOn()) return;
   const lab = $('v-labo'); if (!lab) return;
   const v = document.createElement('div'); v.className = 'view'; v.id = 'v-cof';
   v.innerHTML = '<div class="wrap-narrow cof" id="cof-body"></div>'; lab.parentNode.insertBefore(v, lab);
@@ -24050,7 +23994,6 @@ async function cofLinkSave() {
    dessous, une case par demi-temps pour Médi (le clic), Boum (grosse caisse sur 1 et 3 et les « et », caisse claire sur 2 et 4)
    et Basile (la basse, à appeler) : toucher une case pose ou retire un coup. Tout passe par le moteur unique (mtPlay).
    Réglages gardés dans gms_mm. L'ancien métronome reste dans le Labo, « Les anciennes pages ». */
-const m1On = () => typeof fsBeta === 'function' && fsBeta();
 const M1_SIG = {'2/4': {n: 4, sub: 2}, '3/4': {n: 6, sub: 2}, '4/4': {n: 8, sub: 2}, '6/8': {n: 6, sub: 3}};
 const M1_DEF = (n, sub) => ({m: Array.from({length: n}, (_, k) => k % sub ? 0 : 1), b: Array.from({length: n}, (_, k) => k % sub ? 0 : 1), s: Array.from({length: n}, (_, k) => k === 0 || k === n / 2 ? 1 : 0)});
 const MET1 = Object.assign({bpm: 90, sig: '4/4', pat: {}, bas: false}, LS.get('gms_mm', {}) || {});
@@ -24133,7 +24076,6 @@ function m1Vis(i, d, h) {
 
 /* ── branchements ── */
 (function m1Init() {
-  if (!m1On()) return;
   const lab = $('v-labo'); if (!lab) return;
   const v = document.createElement('div'); v.className = 'view'; v.id = 'v-m1';
   v.innerHTML = '<div class="wrap-narrow m1" id="m1-body"></div>'; lab.parentNode.insertBefore(v, lab);
@@ -24153,7 +24095,6 @@ function m1Vis(i, d, h) {
    au-dessus, les temps dessous ; Médi = ▶ à droite (il danse, une bille-médiator saute de case en case au tempo, sans son
    de synthèse) ; dessous, Médi porte l'outil en chapeau : on le touche, il tourne et passe au suivant (Coup, Fort, Claqué, Gomme).
    Les données et les gestes restent ceux de l'éditeur (weRibDown / weApplyCell : toucher, glisser sur plusieurs cases). */
-const r1On = () => typeof fsBeta === 'function' && fsBeta();
 const R1_AR = {D: '<svg viewBox="0 0 22 34" aria-hidden="true"><path d="M11 3V30M3 22l8 8 8-8"/></svg>', U: '<svg viewBox="0 0 22 34" aria-hidden="true"><path d="M11 31V4M3 12l8-8 8 8"/></svg>', X: '<svg viewBox="0 0 22 34" aria-hidden="true"><path d="M4 10l14 14M18 10L4 24"/></svg>'};
 const R1_TOOLS = [['coup', 'Coup', 'bas sur les temps, haut sur les « et »', '<svg viewBox="0 0 16 20"><path d="M5 2v15M1.5 13.5L5 17l3.5-3.5M11 18V3M7.5 6.5L11 3l3.5 3.5"/></svg>'],
   ['fort', 'Fort', 'le coup accentué', '<svg viewBox="0 0 16 20" style="stroke-width:3.6"><path d="M8 2v15M3.5 12.5L8 17l4.5-4.5"/></svg>'],
@@ -24245,7 +24186,6 @@ function r1Stop() {
 }
 
 (function r1Init() {
-  if (!r1On()) return;
   const _wr = weRender; weRender = function () {
     if (!we || we.kind !== 'rh') { r1Stop(); const w = $('we'); if (w) w.classList.remove('r1-we'); return _wr.apply(this, arguments); }
     const sh = $('we-sheet'); if (!sh || !wePart()) return;
@@ -24265,7 +24205,6 @@ function r1Stop() {
    3. L'infobulle d'un accord : une case « Arpège » parmi les embellissements (l'accord est égrené, les notes une à une : ch.eg),
       « Modifier l'accord » entre le nom et la poubelle, et une poubelle refaite.
    4. L'onglet Coffre : le coffre aux yeux de Médi (C4, https://claude.ai/artifact/86GjYWs2QUuZ8vrCeGztkT). */
-const pbOn = () => typeof fsBeta === 'function' && fsBeta();
 const pbNm = c => esc(((typeof FB !== 'undefined' && FB.simp && typeof fsSimp === 'function') ? fsSimp(c) : c).name || '?');
 
 /* ── 1. les accords calés, dans la fiche ── */
@@ -24370,11 +24309,10 @@ function pbTab() {
 }
 
 (function pbInit() {
-  if (!pbOn()) return;
   pbInit1();
   const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { if (typeof cgOn === 'function' && cgOn()) { pbRecBig(); pbEgMark(); } } catch (e) {} return r; };
   const _pop = crChordPop; crChordPop = function (pi, ci) { const r = _pop.apply(this, arguments); try { pbPop(pi, ci); } catch (e) {} return r; };
-  if (typeof cofOn === 'function' && cofOn()) pbTab();
+  pbTab();
 })();
 /* ═══════ DÉCOUVRIR ET MES FICHES : LE HAUT, LA LISTE, LE CARNET (bêta, 03/12, demandes de Lucas) ═══════
    - En haut de Découvrir et de Mes fiches, la même chose : deux pastilles, l'accordeur et le métronome (les logos de l'appli),
@@ -24383,7 +24321,6 @@ function pbTab() {
      toucher la pochette = changer la pochette.
    - À droite de l'encart de Médi : « Mon carnet » : on coche plusieurs morceaux, puis le carnet en images ou en PDF
      (comme la feuille Partager de la fiche). */
-const fhOn = () => typeof fsBeta === 'function' && fsBeta();
 const FH_TUN = `<span class="acc-w"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="acc-arc" d="M4 17.5 A8 8 0 0 1 20 17.5"/><path class="acc-tk" d="M12 3.6v2.6"/><g class="acc-n"><path transform="translate(7.3 9.4) scale(.047)" d="${FS_BODY}"/></g></svg></span>`;
 const FH_MET = () => `<svg class="cof-met" viewBox="0 0 24 24" aria-hidden="true">${TBX.train.f}</svg>`;
 const fhTools = () => `<span class="fh-tools"><button type="button" class="fh-t" onclick="go('tuner')" aria-label="Accordeur" title="Accordeur">${FH_TUN}</button><button type="button" class="fh-t" onclick="typeof cofMetro==='function'?cofMetro():go('metro')" aria-label="Métronome" title="Métronome">${FH_MET()}</button></span>`;
@@ -24493,7 +24430,6 @@ function fhNudge() {   // le logo du carnet, à droite de l'encart de Médi (le 
 }
 
 (function fhInit() {
-  if (!fhOn()) return;
   document.body.classList.add('fh-on');
   ['#v-home .hm-top', '#v-disc .hm-top'].forEach(q => { const t = document.querySelector(q); if (t && !t.querySelector('.fh-tools')) t.insertAdjacentHTML('beforeend', fhTools()); });
   startPrintPick = fhCarnet;   // « Mon carnet » partout : le nouveau choix des morceaux
@@ -24509,7 +24445,6 @@ function fhNudge() {   // le logo du carnet, à droite de l'encart de Médi (le 
      une pile de fiches, Médi passe la tête au-dessus, la pile s'ouvre en éventail, il regarde à gauche puis à droite,
      un ruban orange les attache. Toucher le bandeau = « Mon carnet » (fhCarnet). Joué en arrivant sur Mes fiches
      (au plus une fois toutes les 30 s), puis au toucher ; il n'y est pas avec moins de 2 fiches. */
-const s1On = () => typeof fsBeta === 'function' && fsBeta();
 const S1_BODY = typeof MEDI_BODY !== 'undefined' ? MEDI_BODY : 'M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z';
 const S1_EYES = '<g class="s1-ey"><rect x="72" y="64" width="20" height="42" rx="10"/><rect x="124" y="64" width="20" height="42" rx="10"/></g>';
 const s1Medi = (x, y, s, cls) => `<g class="${cls}"><g transform="translate(${x} ${y}) scale(${s})"><g transform="rotate(-14 100 110)"><path class="s1-bd" d="${S1_BODY}"/>${S1_EYES}</g></g></g>`;
@@ -24518,8 +24453,7 @@ const S1_TUTO = () => `<svg class="s1-ic" viewBox="0 0 210 210" aria-hidden="tru
 if (typeof caBetaHTML === 'function') {
   const _ca = caBetaHTML;
   caBetaHTML = function () {
-    const h = _ca.apply(this, arguments); if (!s1On()) return h;
-    return h.replace(/<span class="ca-i cr">[\s\S]*?<\/svg><\/span>/, `<span class="ca-i cr s1">${S1_PEN()}</span>`)
+    const h = _ca.apply(this, arguments);    return h.replace(/<span class="ca-i cr">[\s\S]*?<\/svg><\/span>/, `<span class="ca-i cr s1">${S1_PEN()}</span>`)
             .replace(/<span class="ca-i cr">[\s\S]*?<\/svg><\/span>/, `<span class="ca-i cr s1">${S1_TUTO()}</span>`);
   };
 }
@@ -24528,7 +24462,7 @@ function s1Play() {
   m.querySelectorAll('.s1-ic').forEach((s, k) => { s.classList.remove('go'); void s.getBoundingClientRect(); clearTimeout(s._t);
     s._t = setTimeout(() => { s.classList.add('go'); }, 260 + k * 350); });
 }
-if (typeof createAsk === 'function') { const _c = createAsk; createAsk = function () { const r = _c.apply(this, arguments); try { if (s1On()) s1Play(); } catch (e) {} return r; }; }
+if (typeof createAsk === 'function') { const _c = createAsk; createAsk = function () { const r = _c.apply(this, arguments); try { s1Play(); } catch (e) {} return r; }; }
 
 /* ── B3 : le bandeau du carnet ── */
 const B3 = {last: 0};
@@ -24558,10 +24492,10 @@ function fhB3Render() {
   else { const b = w.querySelector('.fh-b3'); if (b && !b.classList.contains('go')) b.classList.add('done'); }
 }
 (function b3Init() {
-  if (!s1On() || typeof fsNudge !== 'function') return;
-  const _n = fsNudge; fsNudge = function () { if (!s1On()) return _n.apply(this, arguments); try { fhB3Render(); } catch (e) { return _n.apply(this, arguments); } };
+  if (typeof fsNudge !== 'function') return;
+  const _n = fsNudge; fsNudge = function () { try { fhB3Render(); } catch (e) { return _n.apply(this, arguments); } };
   if (typeof fhNudge === 'function') fhNudge = function () {};   // l'ancien bouton « Mon carnet » n'est plus mis
-  const _g = go; go = function (v) { const r = _g.apply(this, arguments); try { if (v === 'home' && s1On()) setTimeout(() => { if (Date.now() - B3.last > 30000) fhB3Play(); }, 300); } catch (e) {} return r; };
+  const _g = go; go = function (v) { const r = _g.apply(this, arguments); try { if (v === 'home') setTimeout(() => { if (Date.now() - B3.last > 30000) fhB3Play(); }, 300); } catch (e) {} return r; };
   if (document.querySelector('#resume-wrap .fs-nd')) fhB3Render();
 })();
 /* ═══════ Créer (bêta, 03/12, retour de Lucas) : la partie en Arpège = le nouvel arpège, et on peut revenir aux accords ═══════
@@ -24665,7 +24599,6 @@ function shRhDraw(x, r, ox, oy, inner) {
   return L.rows.length * SH_RH_ROW;
 }
 { const _d = shDraw; shDraw = function (s) {
-  if (typeof fsBeta === 'function' && !fsBeta()) return _d.apply(this, arguments);
   try {
     const W = 1080, P = 72, COLS = 4, cw = (W - P * 2) / COLS, CH = 300, inner = W - P * 2;
     const simp = typeof FB !== 'undefined' && FB.simp && typeof fsSimp === 'function';
@@ -24782,7 +24715,7 @@ function p2Dress() {
   });
 }
 (function p2Init() {
-  if (!(typeof fsBeta === 'function' && fsBeta()) || typeof MutationObserver !== 'function') return;
+  if (typeof MutationObserver !== 'function') return;
   let q = 0; new MutationObserver(() => { if (q) return; q = requestAnimationFrame(() => { q = 0; try { p2Dress(); } catch (e) {} }); }).observe(document.body, {childList: true, subtree: true});
   p2Dress();
 })();
@@ -24791,7 +24724,6 @@ function p2Dress() {
    que « Partager » dans une fiche, mais on choisit d'abord la prise (audio ou vidéo, du Coffre ou d'une fiche), puis :
    « En vidéo » (l'écran 6B : accords si la prise a une fiche, Médi en signature) ou « Le fichier tel quel ». */
 const CSH = {sid: null, mid: null, cur0: null};
-const cshOn = () => typeof fsBeta === 'function' && fsBeta();
 function cshFind() { const o = cofAll().find(o => o.s.id === CSH.sid && o.m.id === CSH.mid); return o || null; }
 function cshOpen(e) {
   if (e) e.stopPropagation();
@@ -24837,7 +24769,6 @@ async function cshFile() {
   } catch (e) { toast('Je n’ai pas pu partager cette prise.', true); }
 }
 (function cshInit() {
-  if (!cshOn()) return;
   const t = document.querySelector('.nav-tools');
   if (t && !t.querySelector('.csh-btn')) t.insertAdjacentHTML('beforeend', `<button type="button" class="btn-icon csh-btn" onclick="cshOpen(event)" aria-label="Partager une prise" title="Partager">${shIc('share')}</button>`);
   const sync = () => document.body.classList.toggle('csh-cof', typeof curView !== 'undefined' && curView === 'cof');
@@ -24905,7 +24836,7 @@ function rfaSayHTML(runs) {
     <div class="rfa-bt"><button type="button" class="rf-b" onclick="rfaNo()">Laisser</button><button type="button" class="rf-ok" onclick="rfaCut()">Couper</button></div></div>`;
 }
 function rfaDress() {
-  const h = $('rf-sh'), c = rfC(); if (!h || !c || !fsBeta()) return;
+  const h = $('rf-sh'), c = rfC(); if (!h || !c) return;
   const ms = rfaMeasures(c);
   const gw0 = h.querySelector('.rf-gw');
   if (!ms.some(m => m.has) && gw0) gw0.insertAdjacentHTML('beforebegin', `<p class="rfa-lb">Les accords que j’entends</p><p class="rfa-wait">Écris quelques notes, je te dis quel accord c’est.</p>`);
@@ -24946,7 +24877,7 @@ function rfaCut() {
 { const _w = cpaWay; cpaWay = function (i, w) {
   const p = draft && draft.parts[i], was = p && cpmArp(p);
   const r = _w.apply(this, arguments);
-  if (w === 'arp' && p && !was && fsBeta()) {
+  if (w === 'arp' && p && !was) {
     const k = p.chords.findIndex(c => rfIs(c) && !rfHas(c));
     if (k >= 0) setTimeout(() => rfOpen(i, k), 80);
   }
@@ -24956,12 +24887,12 @@ function rfaCut() {
 const rfaHasCh = p => !!(p && (p.chords || []).some(c => !rfIs(c) && c.name));
 { const _h = cpaWayHTML; cpaWayHTML = function (p, i) {
   let s = _h.apply(this, arguments);
-  if (fsBeta() && !cpmArp(p) && rfaHasCh(p)) s = s.replace('class="cpa-sw"', 'class="cpa-sw rfa-lock"').replace('class="ap"', 'class="ap" aria-disabled="true"');
+  if (!cpmArp(p) && rfaHasCh(p)) s = s.replace('class="cpa-sw"', 'class="cpa-sw rfa-lock"').replace('class="ap"', 'class="ap" aria-disabled="true"');
   return s;
 }; }
 { const _s = cpaSw; cpaSw = function (i, w, b) {
   const p = draft && draft.parts[i];
-  if (fsBeta() && w === 'arp' && p && !cpmArp(p) && rfaHasCh(p)) { toast('Cette partie a déjà des accords. Pour un arpège, ajoute une autre partie.'); return; }
+  if (w === 'arp' && p && !cpmArp(p) && rfaHasCh(p)) { toast('Cette partie a déjà des accords. Pour un arpège, ajoute une autre partie.'); return; }
   return _s.apply(this, arguments);
 }; }
 /* ═══════ La fiche (bêta, 03/12, Lucas : « plus épuré, simple à comprendre et cohérent ») ═══════
@@ -24990,13 +24921,11 @@ const FRG_IC = {
   note: FRG_PICK(FRG_EY.n, '<path d="M20 9.5V3.2l3-.8v5.4"/><circle class="f" cx="19" cy="9.6" r="1.2"/><circle class="f" cx="22" cy="8" r="1.2"/>'),
   lune: FRG_PICK(FRG_EY.zz)
 };
-if (fsBeta()) Object.assign(FS_GIC, FRG_IC);
+Object.assign(FS_GIC, FRG_IC);
 const frgIc = g => fsGIcon(g.ic === 'etoile' && /par c(œ|oe)ur/i.test(g.n) ? 'par' : g.ic);
 const FRG_FAV = `<svg class="fsg-ic frg-ic" viewBox="0 0 24 24" aria-hidden="true">${FRG_IC.fav}</svg>`;
-const frgOn = () => fsBeta();
 const frgFull = () => !!(cur && (cur.favorite || (cur.groups || []).some(id => fsGroupsAll().some(g => g.id === id))));
 function frgHead() {
-  if (!frgOn()) return;
   const fav = $('sv-fav'), wrap = fav && fav.closest('.fs-fav'); if (!wrap) return;
   const sh = document.querySelector('#v-sheet .sv-share');
   if (sh && sh.parentNode !== wrap) wrap.appendChild(sh);
@@ -25011,7 +24940,6 @@ function frgHead() {
 
 { const _g = fsGroups; fsGroups = function (e) { FRG.nw = false; FRG.fresh = true; return _g.apply(this, arguments); }; }
 { const _r = fsGroupsRender; fsGroupsRender = function () {
-  if (!frgOn()) return _r.apply(this, arguments);
   const m = $('fs-grp'); if (!m || !cur) return;
   const gs = fsGroupsAll(), mine = cur.groups || [];
   const row = (on, ic, n, act) => `<button type="button" class="fsg-row${on ? ' on' : ''}" aria-pressed="${on}" onclick="${act}">${ic}<span>${esc(n)}</span><i class="fsg-ck" aria-hidden="true"></i></button>`;
@@ -25044,7 +24972,7 @@ async function frgNew() {
 // 03/12 (Lucas) : dans la fiche, un arpège prend la place d'un accord par mesure (4 au plus, une rangée)
 { const _d = rfSheetDress; rfSheetDress = function () {
   const r = _d.apply(this, arguments);
-  try { if (fsBeta() && cur) (cur.parts || []).forEach((p, i) => { const row = document.querySelector('#pvb-' + i + ' .chords-row'); if (!row) return;
+  try { if (cur) (cur.parts || []).forEach((p, i) => { const row = document.querySelector('#pvb-' + i + ' .chords-row'); if (!row) return;
     row.querySelectorAll('.chord-cell').forEach((el, j) => { const c = p.chords[j]; if (!rfIs(c) || !el.classList.contains('rf')) return;
       const n = Math.max(1, Math.min(4, Math.ceil(((c.arpN || []).length || rfSpm(c)) / rfSpm(c)))); el.style.gridColumn = 'span ' + n; el.classList.toggle('rf1', n === 1); }); }); } catch (e) {}
   return r;
@@ -25062,8 +24990,8 @@ function mtxTools() {
 }
 function mtxSync() {
   const v = typeof curView !== 'undefined' ? curView : '', b = document.body;
-  b.classList.toggle('mtx-m1', fsBeta() && v === 'm1');
-  b.classList.toggle('mtx-tn', fsBeta() && v === 'tuner');
+  b.classList.toggle('mtx-m1', v === 'm1');
+  b.classList.toggle('mtx-tn', v === 'tuner');
 }
 /* 03/12 (Lucas) : Boum et Basile se retirent (× à côté du nom) et se rappellent en un toucher ;
    un petit encart pour la note de Basile (Mi, La, Ré, Sol, comme l'ancien métronome) ; « Réinitialiser » sous la grille. */
@@ -25090,13 +25018,12 @@ function m1Note(i) {
   MTX.note = i; mtxSave(); metroState.bassString = i;
   document.querySelectorAll('.mtx-nt button').forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-checked', k === i); });
 }
-{ const _p = m1Pat; m1Pat = function () { const p = _p.apply(this, arguments); return fsBeta() && !MTX.boum ? Object.assign({}, p, {b: p.b.map(() => 0)}) : p; }; }
+{ const _p = m1Pat; m1Pat = function () { const p = _p.apply(this, arguments); return !MTX.boum ? Object.assign({}, p, {b: p.b.map(() => 0)}) : p; }; }
 { const _s = m1Start; m1Start = function () { if (typeof metroState !== 'undefined') metroState.bassString = MTX.note || 0; return _s.apply(this, arguments); }; }
 const MTX_X = '<i class="mtx-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></i>';
 // Médi = lecture
 { const _h = m1HTML; m1HTML = function () {
   let s = _h.apply(this, arguments);
-  if (!fsBeta()) return s;
   s = s.replace(/<div class="m1-gol">[\s\S]*<\/div>$/, '');
   s = s.replace('<div class="m1-medi" id="m1-medi">', `<button type="button" class="m1-medi m1-mb${MET1.play ? ' on' : ''}" id="m1-medi" onclick="m1Toggle()" aria-label="${MET1.play ? 'Arrêter' : 'Lancer'} le métronome">`);
   s = s.replace(/(<button type="button" class="m1-medi[^>]*>[\s\S]*?<\/svg>)<\/div>/, `$1<span class="m1-pa" id="m1-play" aria-hidden="true">${M1_PLAY}</span></button>`);
@@ -25119,7 +25046,6 @@ const MTX_X = '<i class="mtx-x" aria-hidden="true"><svg viewBox="0 0 24 24"><pat
   return r;
 }; }
 (function mtxInit() {
-  if (!fsBeta()) return;
   // 03/12 (audit) : l'accordeur et le métronome viennent du Coffre : c'est cet onglet qui s'allume ; l'accordeur a son ‹ retour
   SPACE_OF.tuner = 'train'; SPACE_OF.metro = 'train';
   { const t = document.querySelector('#v-tuner .tn-top'); if (t && !t.querySelector('.m1-back')) t.insertAdjacentHTML('afterbegin', '<button type="button" class="m1-back tn-back" onclick="go(\'cof\')" aria-label="Retour au coffre">‹</button>'); }
@@ -25156,9 +25082,9 @@ function navxGeneric() {
   return false;
 }
 { const _n = navCloseTop; navCloseTop = function () {
-  if (fsBeta()) for (const [sel, fn] of NAVX) { const el = document.querySelector(sel); if (el && navxVis(el)) { try { fn(); } catch (e) {} return true; } }
+  for (const [sel, fn] of NAVX) { const el = document.querySelector(sel); if (el && navxVis(el)) { try { fn(); } catch (e) {} return true; } }
   if (_n.apply(this, arguments)) return true;
-  return fsBeta() ? navxGeneric() : false;
+  return navxGeneric();
 }; }
 
 /* ── les feuilles du bas se baissent au doigt ── */
@@ -25194,7 +25120,6 @@ function navxSwipe(el, close) {
   el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
 }
 (function navxInit() {
-  if (!fsBeta()) return;
   let q = 0;
   const scan = () => { q = 0; NAVX_SW.forEach(([sel, fn]) => document.querySelectorAll(sel).forEach(el => navxSwipe(el, () => fn(el)))); };
   new MutationObserver(() => { if (!q) q = requestAnimationFrame(scan); }).observe(document.body, {childList: true, subtree: true});
@@ -25205,7 +25130,7 @@ function navxSwipe(el, close) {
    11 : l'accordeur n'a plus l'ancien bandeau de Répét' (« Débloque ton jeu », Murs / Suites / Rythmes, ancien bouton).
    15 : « Mes prises » vide dans la fiche en lecture : la carte « Filme-toi » (comme dans Créer). */
 { const _o = dpOpen; dpOpen = function () {
-  if (fsBeta()) { const t = $('toast'); if (t) { clearTimeout(t._t); t.classList.remove('show'); } }
+  { const t = $('toast'); if (t) { clearTimeout(t._t); t.classList.remove('show'); } }
   return _o.apply(this, arguments);
 }; }
 // 11 : l'accordeur et le métronome allument l'onglet Coffre (SPACE_OF = 'train'), mais sans l'ancien bandeau de Répét'

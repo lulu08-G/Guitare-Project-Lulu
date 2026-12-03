@@ -128,7 +128,6 @@ function fsGroupDots() {
 
 /* ── Au lancement : l'en-tête et l'encart de la fiche ── */
 (function fsSheetInit() {
-  if (!fsBeta()) return;
   const fav = $('sv-fav'); if (!fav) return;
   const wrap = document.createElement('span'); wrap.className = 'fs-fav';
   fav.parentNode.insertBefore(wrap, fav); wrap.appendChild(fav);

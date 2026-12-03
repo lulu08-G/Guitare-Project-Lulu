@@ -3,7 +3,7 @@
    11 : l'accordeur n'a plus l'ancien bandeau de Répét' (« Débloque ton jeu », Murs / Suites / Rythmes, ancien bouton).
    15 : « Mes prises » vide dans la fiche en lecture : la carte « Filme-toi » (comme dans Créer). */
 { const _o = dpOpen; dpOpen = function () {
-  if (fsBeta()) { const t = $('toast'); if (t) { clearTimeout(t._t); t.classList.remove('show'); } }
+  { const t = $('toast'); if (t) { clearTimeout(t._t); t.classList.remove('show'); } }
   return _o.apply(this, arguments);
 }; }
 // 11 : l'accordeur et le métronome allument l'onglet Coffre (SPACE_OF = 'train'), mais sans l'ancien bandeau de Répét'

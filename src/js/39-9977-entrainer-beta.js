@@ -219,7 +219,6 @@ function entDcHTML() {
 
 /* ── branchements ── */
 (function entInit() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const lab = $('v-labo'); if (!lab) return;
   const v = document.createElement('div'); v.className = 'view'; v.id = 'v-ent';
   v.innerHTML = '<div class="wrap-narrow lab ent" id="ent-body"></div>'; lab.parentNode.insertBefore(v, lab);

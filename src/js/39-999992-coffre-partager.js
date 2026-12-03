@@ -3,7 +3,6 @@
    que « Partager » dans une fiche, mais on choisit d'abord la prise (audio ou vidéo, du Coffre ou d'une fiche), puis :
    « En vidéo » (l'écran 6B : accords si la prise a une fiche, Médi en signature) ou « Le fichier tel quel ». */
 const CSH = {sid: null, mid: null, cur0: null};
-const cshOn = () => typeof fsBeta === 'function' && fsBeta();
 function cshFind() { const o = cofAll().find(o => o.s.id === CSH.sid && o.m.id === CSH.mid); return o || null; }
 function cshOpen(e) {
   if (e) e.stopPropagation();
@@ -49,7 +48,6 @@ async function cshFile() {
   } catch (e) { toast('Je n’ai pas pu partager cette prise.', true); }
 }
 (function cshInit() {
-  if (!cshOn()) return;
   const t = document.querySelector('.nav-tools');
   if (t && !t.querySelector('.csh-btn')) t.insertAdjacentHTML('beforeend', `<button type="button" class="btn-icon csh-btn" onclick="cshOpen(event)" aria-label="Partager une prise" title="Partager">${shIc('share')}</button>`);
   const sync = () => document.body.classList.toggle('csh-cof', typeof curView !== 'undefined' && curView === 'cof');

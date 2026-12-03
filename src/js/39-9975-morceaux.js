@@ -219,7 +219,7 @@ const moCat = k => CATALOG.findIndex(x => moKey(x.t, x.a) === k);
 const moMine = k => sheets.filter(s => (s.song && s.song.k === k) || moKey(s.title, s.artist) === k);
 
 /* ── la vague 1 des fiches de l'équipe, rangées dans l'ordre des recherches (bêta seulement) ── */
-if (fbOn()) {
+{
   const have = new Set(CATALOG.map(x => moKey(x.t, x.a)));
   if (typeof CATALOG_V1 !== 'undefined') CATALOG_V1.forEach(x => { const k = moKey(x.t, x.a); if (!have.has(k)) { have.add(k); CATALOG.push(x); } });
   const rk = new Map(MO_200.map(s => [moKey(s.t, s.a), s.r]));
@@ -260,7 +260,7 @@ function moCover(r, s = 44, rad = 10) {
   return u ? moImg(u, r.t, s, rad) : dsPoch(r ? r.t : '', s, rad);
 }
 // en bêta, les pochettes de Médi des morceaux connus deviennent les vraies (Découvrir, Profil…)
-if (fbOn()) dsPoch = function (seed, s = 64, r = 14, joy) {
+dsPoch = function (seed, s = 64, r = 14, joy) {
   const k = MO_CVT.get(moN(String(seed || '').replace(/^the /i, '')));
   const u = k && (moCovU(k, moPx(s)) || moBig(moArts()[k], moPx(s)));
   return u ? moImg(u, seed, s, r, 'ds-pc') : moPochMedi(seed, s, r, joy);
@@ -414,7 +414,7 @@ function moPick(inp, i) {
 /* ── Créer : le titre choisit le morceau ── */
 function moEdLink() {
   let h = $('mo-link'); const ta = $('f-artist');
-  if (!crOn() || !ta || typeof draft === 'undefined' || !draft) { if (h) h.remove(); return; }
+  if (!ta || typeof draft === 'undefined' || !draft) { if (h) h.remove(); return; }
   if (!h) { (ta.closest('.ed-ta') || ta).insertAdjacentHTML('afterend', '<div id="mo-link"></div>'); h = $('mo-link'); }
   const s = draft.song;
   document.body.classList.remove('mo-said');
@@ -449,30 +449,29 @@ function moTeamRhythm(k) {
   draft._moSaid = 1; renderParts(); moEdLink(); toast('Le rythme de la fiche de l’équipe est sur ta partie.');
 }
 function moEdAttach() {
-  if (!crOn()) return;
   moAttach($('f-title'), {after: el => el, onPick: s => moSetSong(s)});
   const t = $('f-title'); if (t && !t._moIn) { t._moIn = 1; t.addEventListener('input', () => { if (draft && draft.song && moN(t.value) !== moN(draft.song.t)) { delete draft.song; delete draft._moSaid; moEdLink(); } }); }
 }
-{ const _rp = renderParts; renderParts = function (...a) { const r = _rp.apply(this, a); try { if (crOn() && curView === 'ed') { moEdAttach(); moEdLink(); } } catch (e) {} return r; }; }
+{ const _rp = renderParts; renderParts = function (...a) { const r = _rp.apply(this, a); try { if (curView === 'ed') { moEdAttach(); moEdLink(); } } catch (e) {} return r; }; }
 { const _oe = openEditor; openEditor = function (...a) { const r = _oe.apply(this, a); try { moEdAttach(); moEdLink(); } catch (e) {} return r; }; }
 // une fiche tapée sans choisir dans la liste : si le titre est un morceau connu de l'appli, elle se range avec lui
 { const _sv = saveSheet; saveSheet = async function (...a) {
-  try { if (crOn() && draft && !draft.song) { const t = $('f-title').value, ar = $('f-artist').value, n = moN(t);
+  try { if (draft && !draft.song) { const t = $('f-title').value, ar = $('f-artist').value, n = moN(t);
     const m = CATALOG.find(x => moN(x.t) === n && (!ar.trim() || moKey(x.t, x.a) === moKey(t, ar))) || MO_200.find(x => moN(x.t) === n && (!ar.trim() || moKey(x.t, x.a) === moKey(t, ar)));
     if (m) draft.song = {k: moKey(m.t, m.a), t: m.t, a: m.a, src: 'mo', art: moArts()[moKey(m.t, m.a)] || ''}; } } catch (e) {}
   if (draft) delete draft._moSaid;
   return _sv.apply(this, a);
 }; }
 // les fiches de l'équipe ajoutées au carnet gardent leur morceau
-{ const _ca = catAdd; catAdd = async function (x) { const sh = await _ca(x); try { if (fbOn()) { const k = moKey(x.t, x.a); sh.song = {k, t: x.t, a: x.a, src: 'cat', art: moArts()[k] || ''}; await DB.put('sheets', sh); } } catch (e) {} return sh; }; }
+{ const _ca = catAdd; catAdd = async function (x) { const sh = await _ca(x); try { { const k = moKey(x.t, x.a); sh.song = {k, t: x.t, a: x.a, src: 'cat', art: moArts()[k] || ''}; await DB.put('sheets', sh); } } catch (e) {} return sh; }; }
 
 /* ── Créer avec un tuto : le premier écran aussi ── */
-{ const _pr = crPreRender; crPreRender = function (...a) { const r = _pr.apply(this, a); try { if (crOn() && CR.pre && CR.pre.step !== 2) moAttach($('cr-pre-q'), {onPick: s => { if (!CR.pre) return; CR.pre.song = s; if (s) { CR.pre.q = s.t; CR.pre.a = s.a || ''; $('cr-pre-q').value = s.t; $('cr-pre-a').value = s.a || ''; crPreGo(); } else $('cr-pre-a').focus(); }}); } catch (e) {} return r; }; }
+{ const _pr = crPreRender; crPreRender = function (...a) { const r = _pr.apply(this, a); try { if (CR.pre && CR.pre.step !== 2) moAttach($('cr-pre-q'), {onPick: s => { if (!CR.pre) return; CR.pre.song = s; if (s) { CR.pre.q = s.t; CR.pre.a = s.a || ''; $('cr-pre-q').value = s.t; $('cr-pre-a').value = s.a || ''; crPreGo(); } else $('cr-pre-a').focus(); }}); } catch (e) {} return r; }; }
 { const _pd = crPreDone; crPreDone = function (...a) { const s = CR.pre && CR.pre.song; const r = _pd.apply(this, a); try { if (s && draft) moSetSong(s); } catch (e) {} return r; }; }
 
 /* ── Découvrir : la recherche ouvre la page du morceau ── */
 function moDiscAttach() {
-  const q = $('disc-q'); if (!q || !crOn()) return;
+  const q = $('disc-q'); if (!q) return;
   moAttach(q, {after: el => el.closest('.search-bar') || el, ownLabel: 'Chercher les tutos', onPick: (s, r) => { q.blur(); if (s) moSong(s); else discGo(r.t, ''); }});
 }
 { const _dr = dsRender; dsRender = function (...a) { const r = _dr.apply(this, a); try { moDiscAttach();

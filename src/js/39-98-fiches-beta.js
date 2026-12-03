@@ -4,7 +4,6 @@
    - « Mes fiches » plus petit, le PDF retiré du haut ;
    - filtres : Tout · Favoris (« Je sais / J'apprends » cachés) ;
    - l'encart de Médi qui défile tout seul (6 s, fondu doux) ou au doigt : « Le rejouer » et « Mon carnet ». */
-function fsBeta() { try { return IS_BETA; } catch (e) { return !!LS.get('gms_beta', false); } }
 const FS_BODY = 'M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z';
 function accPill() {
   return `<button type="button" class="acc-pill" onclick="go('tuner')" aria-label="Accordeur"><span class="acc-w"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="acc-arc" d="M4 17.5 A8 8 0 0 1 20 17.5"/><path class="acc-tk" d="M12 3.6v2.6"/><g class="acc-n"><path transform="translate(7.3 9.4) scale(.047)" d="${FS_BODY}"/></g></svg></span>Accordeur</button>`;
@@ -89,7 +88,6 @@ function fsSwipe(nd) {
 }
 // au lancement : la classe sur <body> et les pilules dans les en-têtes fixes
 (function fsInit() {
-  if (!fsBeta()) return;
   document.body.classList.add('beta');
   const hm = $('hm-menu'); if (hm) hm.insertAdjacentHTML('beforebegin', accPill());
   const dt = document.querySelector('#v-disc .hm-top .tun-btn'); if (dt) dt.insertAdjacentHTML('beforebegin', accPill());

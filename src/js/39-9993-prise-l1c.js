@@ -14,11 +14,9 @@ const L1C_IC = {
   full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>'
 };
 const l1cIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${L1C_IC[k]}</svg>`;
-const l1cOn = () => typeof fsBeta === 'function' && fsBeta();
 const L1C = {id: null, nb: -1};
 
 { const _mp = fpMediaPop; fpMediaPop = async function (id, el) {
-  if (!l1cOn()) return _mp.apply(this, arguments);
   const m = (cur.media || []).find(x => x.id === id); if (!m) return;
   stopPlay();
   const v = m.kind === 'video', d = m.b ? m.b - (m.a || 0) : (m.dur || 0);

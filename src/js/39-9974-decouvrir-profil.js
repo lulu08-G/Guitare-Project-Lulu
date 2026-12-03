@@ -160,9 +160,8 @@ function pfSettings() {
 }
 
 (function dsInit() {
-  if (!mpOn()) return;
-  const rd = renderDisc; renderDisc = function () { if (!mpOn()) return rd.apply(this, arguments); dsRender(); };
-  const rp = renderPlus; renderPlus = function () { if (!mpOn() || PF.raw) return rp.apply(this, arguments); pfRender(); };
+  const rd = renderDisc; renderDisc = function () { dsRender(); };
+  const rp = renderPlus; renderPlus = function () { if (PF.raw) return rp.apply(this, arguments); pfRender(); };
   document.body.classList.add('ds-beta');
   const q = $('disc-q'); if (q) q.placeholder = 'Un morceau, un artiste…';
   // nouvelle installation : après les écrans d'accueil, on choisit son Médi

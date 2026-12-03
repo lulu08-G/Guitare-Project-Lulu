@@ -37,7 +37,7 @@ function p2Dress() {
   });
 }
 (function p2Init() {
-  if (!(typeof fsBeta === 'function' && fsBeta()) || typeof MutationObserver !== 'function') return;
+  if (typeof MutationObserver !== 'function') return;
   let q = 0; new MutationObserver(() => { if (q) return; q = requestAnimationFrame(() => { q = 0; try { p2Dress(); } catch (e) {} }); }).observe(document.body, {childList: true, subtree: true});
   p2Dress();
 })();

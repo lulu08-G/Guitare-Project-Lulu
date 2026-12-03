@@ -106,7 +106,6 @@ function lb3Way(pi, ci, w) {
 }
 
 (function lb3Init() {
-  if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { lb3Decorate(); } catch (e) {} return r; };
   const _pop = crChordPop; crChordPop = function (pi, ci) { const r = _pop.apply(this, arguments); try { if (lb3On()) lb3Pop(pi, ci); } catch (e) {} return r; };
   // une partie ajoutée se déplie, les autres se replient
