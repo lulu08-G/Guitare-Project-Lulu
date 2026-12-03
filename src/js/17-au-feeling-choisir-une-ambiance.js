@@ -316,9 +316,6 @@ const EFFECTS = [
  {id:'ghost',  n:'Note fantôme (étouffé)', acc:'tous', pat:'DUXUDUXU', ou:'temps 2 et 4', niv:2,
   expl:'Main gauche relâche l\'accord, la main droite frappe quand même : le "chuck" qui donne le groove. Dans une tab : label @x.'},
 ];
-const AMB_LOOK = {joyeux:['☀️','#e0a030'], triste:['🌧️','#5f86b0'], melancolique:['🍂','#b8743a'], energique:['⚡','#c8503a'],
-  feu:['🔥','#d0602a'], reveur:['☁️','#9c86ae'], blues:['🎷','#4f7f9a'], epique:['⛰️','#7c8a5c'],
-  romantique:['🌹','#c4607a'], latino:['💃','#d08a2a'], roadtrip:['🚗','#4f8f8a'], riffs:['🎸','#c8783a'], ouverts:['✨','#8a7aaa']};
 const feel = {amb:null, prog:null, easy:{}, kind:'rh', rh:'feucamp', arp:'montee', fx:null, bpm:90, click:true, bar:-1, rf:'all', rm:'both'};
 const feelNames = p => (feel.easy[p.id] && p.facile) ? p.facile : p.ch;
 const feelAmbOf = id => AMBIANCES.find(a => a.id === id) || FEEL_SECS.find(a => a.id === id);

@@ -9,7 +9,6 @@ const cpaFull = p => (p.chords || []).some(c => c.name) || !!p.rec || pWay(p) !=
 const CPA = {fam: 'maj'};
 const CPA_FAMS = [['maj', 'Majeurs'], ['min', 'Mineurs'], ['7', '7'], ['sus', 'sus'], ['add', 'add9']];
 const CPA_TOP = ['Em', 'G', 'D', 'C', 'Am', 'E', 'A'];   // 03/12 : la 8e place est la tuile Arpège ; Dm est dans « Mineurs »
-const CPA_ACC = () => ['Em', 'G', 'D'].map(n => { const c = findChord1(n); return c ? chordSVG({frets: c.f, fingers: c.g}, {size: .34}) : ''; }).join('');
 const CPA_ARP = '<svg class="cpa-tb" viewBox="0 0 46 34" aria-hidden="true"><g class="l"><path d="M2 3H44M2 8.6H44M2 14.2H44M2 19.8H44M2 25.4H44M2 31H44"/></g><g class="n"><circle cx="7" cy="31" r="2.8"/><circle cx="15" cy="19.8" r="2.8"/><circle cx="23" cy="14.2" r="2.8"/><circle cx="31" cy="8.6" r="2.8"/><circle cx="39" cy="14.2" r="2.8"/></g></svg>';
 
 /* ── 1. le choix, dans une partie vide : un interrupteur où Médi glisse (Lucas, 03/12 : « trop gros », « une sorte de switch ») ── */
@@ -47,7 +46,6 @@ function cpaDecorate() {
 
 /* ── 2A. « + Accord » ── */
 const cpaCell = (c, z) => `<button type="button" class="cp-cell" onclick="cpPick('ed','${esc(c.n)}')" aria-label="Ajouter ${esc(c.n)}"><b>${esc(c.n)}</b>${chordSVG({frets: c.f, fingers: c.g}, {size: z})}</button>`;
-function cpaFam() { const top = new Set(CPA_TOP); return LIB.filter(c => c.fam === CPA.fam && !top.has(c.n) && libVis(c)).map(cpaCell.bind(null)).join(''); }
 function cpaPickFam(k) {
   CPA.fam = k;
   document.querySelectorAll('#cp-sheet .cpa-fams button').forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });

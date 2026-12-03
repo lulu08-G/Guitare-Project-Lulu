@@ -18,10 +18,6 @@ const TN_MIC_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7"
 const TN_MIC_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v3"/></svg>Écouter ma guitare';
 // état de l'accordeur : auto (corde la plus proche) ou corde choisie ; cordes justes ; aide de Médi
 const tn = {pop: -1, hear: -1, hearT: 0, armed: '', lock: -1, lockOn: 0, lastT: 0, lastF: 0, farT: 0, init: false, auto: true, target: 0, tuned: new Set(), wrong: 0, wrongT: 0, okT: 0, silentT: 0, expr: '', helpK: '', helpOff: false, helped: {}};
-async function toggleTuner() {
-  if (tunerStream) { stopTuner(); return; }
-  return startTuner();
-}
 // 02/12 : comme les accordeurs connus, on écoute dès que la page s'ouvre (plus de bouton « Écouter »)
 let tnStarting = false;
 async function startTuner() {
@@ -189,12 +185,6 @@ function yinRun(x, rate, near) {
   if (tau > 1 && tau < tMax) { const a = d[tau - 1], b = d[tau], c = d[tau + 1], den = a + c - 2 * b; if (den > 0) T = tau + (a - c) / (2 * den); }
   const f = rate / T;
   return f > 55 && f < 1100 ? f : null;
-}
-function freqToNote(freq) {
-  const midi = 69 + 12*Math.log2(freq/440);
-  const rounded = Math.round(midi);
-  const cents = Math.round((midi - rounded)*100);
-  return {name: NOTE_NAMES[((rounded%12)+12)%12] + (Math.floor(rounded/12)-1), cents};
 }
 function closestString(freq) {
   let best = null, bestDiff = Infinity;

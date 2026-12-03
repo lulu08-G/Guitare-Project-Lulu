@@ -36,7 +36,6 @@ const fpMedi = (cls, eyes) => `<svg class="fp-medi ${cls || ''}" viewBox="-20 -1
 const FP_SIT = fpMedi('fp-sit');   // Médi assis sur la prise qui joue sur la fiche
 const FP_HOLLOW = `<svg class="fp-hol" viewBox="-20 -10 240 250" aria-hidden="true"><path transform="rotate(-14 100 110)" d="${MEDI_BODY}"/></svg>`;
 const FP_PLAY = fbMediLogo('<path class="tri" d="M62.6 76L130.5 111L62.6 146Z"/>');
-const fpRecIco = stop => `<svg class="fp-rec" viewBox="-20 -10 240 250" aria-hidden="true"><path class="mb" d="${MEDI_BODY}"/>${stop ? '<rect class="rd" x="78" y="70" width="44" height="44" rx="10"/>' : '<circle class="rd" cx="100" cy="92" r="26"/>'}</svg>`;
 // le bouton d'enregistrement : couché pour lancer, il se relève quand ça enregistre, le rond orange vif bat (Lucas, 27/11)
 const FP_RECM = `<svg class="fp-recm" viewBox="-20 -10 240 250" aria-hidden="true"><g class="pk"><path class="mb" d="${MEDI_BODY}"/><circle class="rd" cx="100" cy="92" r="26"/></g></svg>`;
 // l'interrupteur maison : le médiator posé sur une corde (comme « En rythme »)
@@ -164,12 +163,6 @@ async function fpBestFrame(url, dur, a, b) {   // entre a et b si la vidéo est 
   return best;
 }
 // un tuto : un YouTube passe en haut de la fiche (lu dans l'appli), un autre lien s'ouvre à côté
-async function fpTuto(k) {
-  const s = cur, l = s && (s.links || [])[k]; if (!l) return;
-  if (!ytId(l.url)) { window.open(l.url, '_blank', 'noopener'); return; }
-  if (svTutoLink(s) !== l) { s.links.splice(k, 1); s.links.unshift(l); await fpSave(); svTutoRender(); fpTutos(); }
-  const t = $('fp-tplayer'); if (t) t.scrollIntoView({behavior: 'smooth', block: 'center'});   // il se lit en bas, là où on l'a touché
-}
 async function fpSave() { cur.updatedAt = Date.now(); await DB.put('sheets', clone(cur)); }
 
 /* ── l'infobulle (une prise, l'enregistreur) ── */
@@ -244,7 +237,6 @@ function fpPopClose(quiet) {
   if (p) p.remove(); if (d) d.remove();
   FP.anchor = null; FP.T = null;
 }
-const fpMore = items => `<div class="fp-mo"><button type="button" class="fp-dots" onclick="this.parentNode.classList.toggle('open')" aria-label="Plus" aria-haspopup="true">${fpI('dots')}</button><div class="fp-mm">${items.map(([l, fn, c]) => `<button type="button"${c ? ` class="${c}"` : ''} onclick="${fn}">${l}</button>`).join('')}</div></div>`;
 // le tempo de lecture : Médi glisse sur la barre ; le petit trait = le tempo d'origine
 const FP_R0 = .5, FP_R1 = 1.25;
 const fpTempoHTML = () => `<div class="fp-tempo"><span class="l">Tempo</span><div class="fp-sl" role="slider" tabindex="0" aria-label="Tempo de lecture" aria-valuemin="50" aria-valuemax="125" onpointerdown="fpTempoDown(event)" onkeydown="fpTempoKey(event)"><i class="tr"></i><i class="tf"></i><i class="o" style="left:${((1 - FP_R0) / (FP_R1 - FP_R0) * 100).toFixed(1)}%"></i><span class="th">${fpMedi('')}</span></div><b class="v"></b></div>`;

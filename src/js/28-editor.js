@@ -5,7 +5,6 @@ const OPT_DEFS = [
 ];
 /* Décision provisoire (Lucas) : titre seul obligatoire. Passer à true pour exiger aussi l'artiste. */
 const REQUIRE_ARTIST = false;
-const QUICK_CHORDS = ['Am','C','G','D','Em','F','E','A7','Dm','A'];
 const QUICK_PARTS = ['Intro','Couplet','Refrain','Pont','Fin'];
 // le « + » : deux façons de créer une fiche
 function createAsk(e) {

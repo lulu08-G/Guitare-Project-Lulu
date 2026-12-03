@@ -101,7 +101,6 @@ function refreshPrintPreview() {
    en grand et son rythme, les notes dans la bulle de Médi, pied de page avec Médi. Styles : 26-impression.css. */
 const pLight = () => (!printOpts || printOpts.theme === 'nb') && 'nb';   // 'nb' : les doigtés au trait noir (02-, 03-)
 // les accords d'une partie : leurs noms en grand (les doigtés sont une fois en haut de la fiche)
-const pSeq = (p, sm) => !p.chords.length ? '' : `<div class="pf-seq${sm ? ' sm' : ''}">${p.chords.map(c => `<span>${esc(c.name)}</span>`).join('')}</div>`;
 const pMedi = (expr, size) => mediSVG(expr, {size, anim: 'still'});
 const pFoot = (left, n) => `<div class="pf-foot"><span class="pf-brand">${pMedi('contente', 18)}<b>Guitar Memory</b>${left ? `<i>${esc(left)}</i>` : ''}</span>${n ? `<span class="pf-n">${n}</span>` : ''}</div>`;
 function buildPrintPages() {
@@ -235,41 +234,4 @@ function pRiffs(p, rfs) {
   const l = (p.chords || []).filter(c => c.rf && Array.isArray(c.arpN) && c.arpN.some(a => a && a.length)); if (!l.length || typeof rfTabSVG !== 'function') return '';
   return `<div class="pf2-rfs">${l.map(c => `<div class="pf2-rf"><b>*${rfs.indexOf(c) + 1} ${esc(c.name || 'Arpège')}</b>${rfTabSVG(c, {num: 1, gx: 18, gy: 10})}</div>`).join('')}</div>`;
 }
-function pUniqueChords(s) {
-  const seen = new Set(), out = [];
-  (s.parts || []).forEach(p => p.chords.forEach(c => { if (c.rf) return; if (!seen.has(c.name)) { seen.add(c.name); out.push(c); } }));
-  return out;
-}
-const pBubble = (txt, lyr) => `<div class="pf-say">${pMedi('neutre', 22)}<div class="pf-b${lyr ? ' lyr' : ''}">${lyr ? lyricsPreviewHTML(txt) : esc(txt)}</div></div>`;
-function pHead(s, compact) {
-  const chips = [s.capo > 0 ? `<span class="pf-chip o">Capo <b>${s.capo}</b></span>` : `<span class="pf-chip">Sans capo</span>`, s.bpm ? `<span class="pf-chip">Tempo <b>${s.bpm}</b></span>` : '',
-    s.tuning && s.tuning !== 'Standard' ? `<span class="pf-chip">${esc(s.tuning)}</span>` : '', s.difficulty && !compact ? `<span class="pf-chip">${esc(dispDiff(s.difficulty))}</span>` : ''].join('');
-  return `<div class="pf-head${compact ? ' sm' : ''}"><div class="pf-ht"><div class="pf-title">${esc(s.title)}</div>${s.artist && s.artist !== '—' ? `<div class="pf-artist">${esc(s.artist)}</div>` : ''}${chips ? `<div class="pf-chips">${chips}</div>` : ''}</div>${pMedi('contente', compact ? 48 : 64)}</div>`;
-}
-function printSheetHTML(s, compact) {
-  const uniq = pUniqueChords(s);
-  return `${pHead(s, compact)}
-    ${uniq.length ? `<div class="pf-dg"><div class="pf-lbl">Les accords</div><div class="pf-dgs">${uniq.map(c => `<div class="pf-d">${chordSVG(c, {size: compact ? .8 : 1, light: pLight()})}<b>${esc(c.name)}</b></div>`).join('')}</div></div>` : ''}
-    ${(s.parts||[]).map((p, i) => {
-      const staff = pWay(p) === 'arp' ? '' : tabStaffSVG(p.chords, pLight()), rep = +(p.repeat || p.reps || 0);
-      return `<div class="pf-part">
-        <div class="pf-pt"><b>${esc(p.name || 'Partie ' + (i + 1))}</b>${rep > 1 ? `<span class="pf-chip">×${rep}</span>` : ''}</div>
-        ${pSeq(p, compact)}
-        ${pHas(p) ? `<div class="pf-way">${pPrintWay(p, compact ? 74 : 88)}</div>` : ''}
-        ${staff && !compact ? `<div class="pf-tab">${staff}</div>` : ''}
-        ${p.tabText && !compact ? `<div class="p-ascii">${esc(p.tabText)}</div>` : ''}
-        ${typeof p.lyrics === 'string' && p.lyrics.trim() && !compact ? pBubble(p.lyrics, true) : ''}
-        ${p.note ? pBubble(p.note) : ''}
-      </div>`;
-    }).join('')}
-    ${s.memo && !compact ? pBubble(s.memo) : ''}`;
-}
 // le cahier : une ligne par partie (accords en grand + rythme), les doigtés en petit une seule fois
-function printCahierHTML(s) {
-  const uniq = pUniqueChords(s);
-  return `<div class="pf-cahier">${pHead(s, true)}
-    ${uniq.length ? `<div class="pf-dgs sm">${uniq.map(c => `<div class="pf-d">${chordSVG(c, {size: .55, light: pLight()})}<b>${esc(c.name)}</b></div>`).join('')}</div>` : ''}
-    ${(s.parts||[]).map((p, i) => `<div class="pf-row"><span class="pf-i">${i + 1}</span><b class="pf-rn">${esc(p.name || 'Partie ' + (i + 1))}</b>
-      ${pSeq(p, true) || '<div class="pf-seq sm">—</div>'}
-      ${pHas(p) ? `<div class="pf-rw">${pPrintWay(p, 62, true)}</div>` : ''}</div>`).join('')}</div>`;
-}

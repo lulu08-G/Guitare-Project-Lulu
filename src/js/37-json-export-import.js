@@ -61,10 +61,5 @@ async function restoreBackup(d) {
   renderHome(); toast(`Sauvegarde restaurée : ${add} ajoutée${add > 1 ? 's' : ''}, ${upd} mise${upd > 1 ? 's' : ''} à jour`);
 }
 // rappel discret dans Fiches : jamais sauvegardé, ou plus de 14 jours et des fiches ont changé
-function backupDue() {
-  if (sheets.length < 3) return false;
-  const at = LS.get('gms_backup_at', 0), lastEdit = Math.max(0, ...sheets.map(s => s.updatedAt || 0));
-  return !at || (Date.now() - at > 14 * 864e5 && lastEdit > at);
-}
 // demande au navigateur de ne pas effacer les données de l'app quand il manque de place
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()); } catch (e) {}

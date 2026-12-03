@@ -81,8 +81,6 @@ function mpSVG(st, size, o = {}) {
     <g transform="rotate(-14 100 110)">${back}${extra}<path d="${MP_BODY}" fill="${fill}" ${stroke2}/><g clip-path="url(#${id})">${M ? nuitStars : mot}${st.out === 'sangle' ? '' : O}</g>${st.out === 'sangle' ? O : ''}${glassesHide ? '' : E}${A}${H}</g></svg>`;
 }
 // O est dessiné dans le corps (découpé), sauf la sangle qui dépasse
-const mpPick = a => a[Math.floor(Math.random() * a.length)];
-const mpFree = l => l.filter(x => !x[2]);
 
 /* ── les Médis de départ : une sélection faite à la main (jamais l'orange de l'appli, qui reste celle du guide) ── */
 const MP_PRE = [

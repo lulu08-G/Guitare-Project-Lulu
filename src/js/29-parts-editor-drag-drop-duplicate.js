@@ -45,11 +45,6 @@ function edCapoHTML() {
     <button type="button" onclick="edCapoStep(1)" aria-label="Capo plus haut" ${v >= 9 ? 'disabled' : ''}>+</button></div>`;
 }
 // « Liens et enregistrements » : ouvre les Médias (vidéos, tutos, prises audio) dans « Plus d'options » et y amène
-function edOpenCoffre(target) {
-  if (!draft.blocks.coffre) { draft.blocks.coffre = true; renderOptBlocks(); }
-  $('more-opts').open = true;
-  setTimeout(() => { const t = $(target); if (t) { t.scrollIntoView({block: 'center', behavior: 'smooth'}); if (t.tagName === 'INPUT') t.focus(); } }, 60);
-}
 function edClose() { if (edDirty()) { edLeaveAsk(() => go('home')); return; } rcCleanup(); stopPlay(); edBarReset(); edClean(); go('home'); }
 const edOK = () => !!($('f-title').value.trim() && draft && draft.parts.some(p => p.chords.length));
 function edSyncSave() {

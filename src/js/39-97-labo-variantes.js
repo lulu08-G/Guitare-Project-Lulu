@@ -39,8 +39,6 @@ function l26VibSub(D, k, x0, x1, ph, hits, on) {
 /* la façon de noter les doigts de l'arpège : 4 notations comparées dans le Labo (P 1 2 3, p i m a, points, cordes) ;
    Lucas a tranché le 26/11 : « garder de 1 à 6 » = la corde à pincer (6 = Mi grave … 1 = Mi aigu). Les autres
    restent dans l26Mark au cas où. */
-const L26_NOTA_LEG = {chiffres: 'P pouce · 1 index · 2 majeur · 3 annulaire', lettres: 'p pouce · i index · m majeur · a annulaire',
-  points: '● pouce · • index · •• majeur · ••• annulaire', cordes: 'La corde à pincer : 6 = Mi grave … 1 = Mi aigu'};
 L26.nota = 'cordes';   // tranché par Lucas dans le Labo (26/11) : « garder de 1 à 6 » (6 = Mi grave … 1 = Mi aigu)
 function l26Mark(n, x, y, cls) {   // le doigt (ou la corde) d'une note, centré sur x, y
   const md = L26.nota, i = {p: 0, i: 1, m: 2, a: 3}[n.f];
@@ -285,11 +283,6 @@ function l26CoupHTML(h, x, mid, gap) {
   return `<rect x="${l26f(x - 5)}" y="${y0 - 2}" width="10" height="${y1 - y0 + 4}" rx="5" class="l26-ko"/>
     <path d="M${l26f(x)} ${up ? y1 : y0}V${tip}M${l26f(x - a)} ${l26f(tip + s * a)}L${l26f(x)} ${tip}L${l26f(x + a)} ${l26f(tip + s * a)}" class="l26-cm"/>`;
 }
-function l26Coups(k) {
-  const was = l26Playing(); L26.coups = k; LS.set('gms_l26_coup', k);
-  document.querySelectorAll('#v-labo .l26-mchips button').forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-  if (L26.tl && $('l26-draw') && L26.style === 'saute') { L26.live = l26Mount($('l26-draw'), 'saute', L26.tl); if (was) l26Loop(); }
-}
 
 /* la bande sur le dessin (Lucas, 26/11 : « quand on ajoute la bande, Boum et Basile sont à gauche de la frise, sans que
    ça prenne plus de place ; quand ils interviennent, les cordes vibrent de leur couleur ; à plusieurs en même temps, on
@@ -313,10 +306,6 @@ function l26BandEv(tl) {   // ce que joue la bande, posé sur la ligne du temps 
   return (tl._bev = ev.sort((a, b) => a.t - b.t));
 }
 const l26PalSVG = (svg, x, y, w, h) => svg.replace('<svg class="mt-pal ', `<svg x="${x}" y="${y}" width="${w}" height="${h}" overflow="visible" class="l26-pal `);
-function l26CvibSet(k) {
-  L26.cvib = k; LS.set('gms_l26_cvib', k);
-  document.querySelectorAll('#v-labo .l26-vchips button').forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-}
 
 // la fiche « En rythme » (Lucas, 27/11, choix A) : chaque mesure (= un accord) posée sur sa bulle, une teinte sur deux ;
 // dans la mesure, chaque groupe de coups (entre deux silences) a sa couleur, dans le même ordre d'une mesure à l'autre
@@ -403,30 +392,9 @@ L26_DRAW.saute = {
 // les choix proposés (test du son, test de l'arpège, fiche bêta) ; les avis du Labo reprennent ces noms
 const L26_RH_STYLES = [['saute', 'Cordes + Médi saute'], ['mix', 'Mélange'], ['gratte', 'Médi gratte'], ['bashaut', 'Bas en bas, haut en haut'], ['respire', 'Les cordes respirent'], ['rebond', 'Rebond seul'], ['cordes', 'Cordes seules'], ['rosace', 'Rosace']];
 const L26_ARP_STYLES = [['accord', 'Sur l’accord'], ['arp', 'Les cordes'], ['apince', 'Médi pince'], ['chemin', 'Le chemin'], ['tombe', 'Les notes tombent']];
-const L26_VSAY = {
-  gratte: 'Je gratte les cordes à chaque coup : vers le bas ou vers le haut. En pointillé, ta main passe sans toucher.',
-  bashaut: 'Un bas tombe sur les cordes graves, un haut sur les aiguës. Seules les cordes touchées vibrent.',
-  saute: 'Je saute sur chacun de tes coups. Plus la marque est haute, plus tu as frappé fort.',
-  respire: 'Les cordes s’écartent quand c’est fort et se resserrent quand le son s’éteint.',
-  arp: 'Chaque note fait vibrer sa corde, et la basse sonne plus longtemps. La lettre, c’est le doigt.',
-  apince: 'Je saute de corde en corde avec toi : plus je monte, plus c’est aigu.',
-  chemin: 'Le trait montre le chemin de l’arpège : il monte vers les aigus et revient au pouce.',
-  tombe: 'Les notes tombent sur leur corde : pince quand elles touchent la ligne.',
-  accord: 'Garde ce doigté : la corde qui s’allume, c’est celle à pincer, avec ce doigt.'
-};
 LAB_TESTS26[0].ask = L26_RH_STYLES.map(s => s[1]);
 LAB_TESTS26[1].ask = L26_ARP_STYLES.map(s => s[1]); LAB_TESTS26[1].askq = 'Lequel tu préfères ?';
 LAB_TESTS26[0].d = 'Huit dessins du son : lequel se lit le mieux en jouant ?';
 LAB_TESTS26[1].d = 'Cinq façons de dessiner l’arpège.';
-const l26ChipsHTML = (list, cur, fn) => `<div class="l26-chips" role="tablist">${list.map(([k, l]) => `<button type="button" role="tab" aria-selected="${cur === k}" class="${cur === k ? 'on' : ''}" data-k="${k}" onclick="${fn}('${k}')">${l}</button>`).join('')}</div>`;
-function l26ChipsOn(k) { document.querySelectorAll('#v-labo .l26-chips:not(.l26-mchips):not(.l26-vchips) button').forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); }
 // la légende des doigts sous l'arpège, et le choix de la notation (dessin « Sur l'accord » : Labo et fiche bêta)
-const l26ArpLeg = k => L26_NOTA_LEG[k === 'accord' ? L26.nota : 'lettres'];
 // « Avec la bande » dans le Labo (même réglage que la fiche bêta) : le dessin se refait (Boum et Basile à gauche) et la lecture repart
-function l26Band() {
-  FB.band = !FB.band; LS.set('gms_fb_band', FB.band);
-  document.querySelectorAll('#v-labo .l26-bandb').forEach(b => { b.classList.toggle('on', FB.band); b.setAttribute('aria-pressed', FB.band); });
-  const was = l26Playing(); if (was) l26Stop();
-  if (L26.tl && $('l26-draw')) L26.live = l26Mount($('l26-draw'), L26.style, L26.tl);
-  if (was) l26SonPlay();
-}

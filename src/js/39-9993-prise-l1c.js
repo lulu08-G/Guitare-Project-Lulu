@@ -16,7 +16,7 @@ const L1C_IC = {
 const l1cIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${L1C_IC[k]}</svg>`;
 const L1C = {id: null, nb: -1};
 
-{ const _mp = fpMediaPop; fpMediaPop = async function (id, el) {
+{ fpMediaPop = async function (id, el) {
   const m = (cur.media || []).find(x => x.id === id); if (!m) return;
   stopPlay();
   const v = m.kind === 'video', d = m.b ? m.b - (m.a || 0) : (m.dur || 0);

@@ -490,4 +490,4 @@ const COURS = [
   {k:'ear',       t:'Entraîner l’oreille',     m:5, f:lessonEar},
 ];
 /* Cours : trois états. 'list' = carte héro + leçons à la carte ; 'lesson' = une leçon ; 'path' = le parcours guidé détaillé */
-let coursView = 'list', coursAll = false;
+let coursView = 'list';

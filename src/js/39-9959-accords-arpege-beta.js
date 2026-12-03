@@ -201,7 +201,6 @@ function caArpHTML(p, i) {
   const all = n > 1 ? `<div class="ca-all">${p.chords.map((c, j) => `<button type="button" class="ca-card${j === m ? ' on' : ''}" onclick="caPick(${i},${j})"><span class="ca-ch2"><b>${esc(c.name || '?')}</b>${chordSVG(c, {size: .42})}</span>${caMini(p, j)}</button>`).join('')}</div>` : '';
   return `${row}${nav}<div class="ca-ed">${left}<div class="ca-gw">${caGrid(p, i, m)}</div></div>${pick}${add}${all}${caRecHTML(p, i)}`;
 }
-const caHas = (p, k, n, ch) => arpStepNotes(p.arp.steps[k], ch, p.arp.bass, k).some(o => o.si === caSi(n));
 const caFretAt = (p, k, n, ch) => { const o = arpStepNotes(p.arp.steps[k], ch, p.arp.bass, k).find(o => o.si === caSi(n)); return o ? o.fret : null; };
 // l'accord principal de la mesure, d'après ses notes : la case la plus jouée sur chaque corde (Lucas, 30/11)
 function caChordFrom(ch) {

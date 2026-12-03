@@ -70,7 +70,6 @@ function fpTrimDown(e) {
   const px = t => r.left + t / T.D * r.width, hit = e.target.closest && e.target.closest('.hd');
   const da = Math.abs(e.clientX - px(T.a)), db = Math.abs(e.clientX - px(T.b));
   const h = hit ? (hit.classList.contains('s') ? 's' : 'e') : Math.min(da, db) <= 22 ? (da <= db ? 's' : 'e') : null;
-  const P0 = FP.pl;
   const scrub = ev => { const P = FP.pl; if (!P) return; try { P.el.currentTime = Math.max(T.a, Math.min(T.b - .05, at(ev))); } catch (_) {} fpPlPaint(); };
   const trim = ev => {
     const t = at(ev);

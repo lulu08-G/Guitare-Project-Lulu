@@ -70,8 +70,7 @@ function crRhHTML(p, i) {
   return `<div class="cr-rh"><span class="cr-rl">Rythme</span>${has ? rbHTML('draft', i) : ''}${fpTakesRow(p, i)}${has || p.rec ? '' : `<div class="ed-alt b"><button type="button" onclick="weOpen('draft',${i})">Saisir à la main</button><button type="button" onclick="weOpen('draft',${i},'arp')">Arpège</button></div>`}</div>`;
 }
 // « Ajouter une partie » : toujours le même bouton, avec Médi
-const CR_NEXT = ['Refrain', 'Couplet', 'Pont', 'Intro', 'Solo', 'Fin'];
-{ const _q = renderQuickParts; renderQuickParts = function () {
+{ renderQuickParts = function () {
   // même carte que « Un tuto pour l'apprendre ? » juste en dessous (Lucas, 30/11), avec son Médi et son « + » orange
   $('qc-parts').innerHTML = `<button type="button" class="fp-dash cr-addp" onclick="crAddPart()" aria-label="Ajouter une partie">${mediSVG('contente', {size: 40})}<span>Une autre partie ? Refrain, pont, solo… je la mets à la suite.</span><i aria-hidden="true">+</i></button>`;
 }; }

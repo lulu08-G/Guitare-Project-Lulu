@@ -8,7 +8,6 @@ LAB_TESTS27.push({id: 'l27-medi', t: 'Médi chante', d: 'Touche Médi : une note
 const MN = {v: 1, last: -1};
 const MN_NOTES = [['La', 220], ['Do', 261.63], ['Ré', 293.66], ['Mi', 329.63], ['Sol', 392], ['La', 440], ['Do', 523.25], ['Ré', 587.33], ['Mi', 659.25]];
 const MN_V = [[1, 'L’arc'], [2, 'La portée'], [3, 'Les cordes'], [4, 'La bulle de Médi'], [5, 'L’onde']];   // 02/12 : la note qui saute, en cinq variantes sobres (orange et craie, plus de feu d'artifice)
-const MN_COL = ['#ff8a2a', '#ffb877', '#b9a7ff', '#7fe0c0', '#8fc8ff'];
 const mnGlyph = two => two
   ? '<svg viewBox="0 0 30 32" aria-hidden="true"><path d="M9 6 L27 2 V22" /><ellipse cx="6" cy="25" rx="5.2" ry="4" transform="rotate(-20 6 25)"/><ellipse cx="23" cy="21" rx="5.2" ry="4" transform="rotate(-20 23 21)"/><path d="M9 6 V25 M27 2 V21" /></svg>'
   : '<svg viewBox="0 0 24 32" aria-hidden="true"><ellipse cx="8" cy="25" rx="6" ry="4.6" transform="rotate(-20 8 25)"/><path d="M13 24 V3 Q15 9 22 12" /></svg>';
@@ -65,13 +64,3 @@ function mnTap() {   // 02/12 : cinq variantes sobres de la note qui saute (oran
   }
 }
 // le petit feu d'artifice : des éclats qui partent en étoile et s'éteignent
-function mnBurst(st, x, y, v) {
-  const n = v === 3 ? 14 : 9;
-  for (let i = 0; i < n; i++) {
-    const a = i / n * Math.PI * 2 + Math.random() * .3, d = (v === 3 ? 34 : 24) + Math.random() * 14, s = document.createElement('i');
-    s.className = 'mn-sp v' + v; s.style.left = x + 'px'; s.style.top = y + 'px';
-    s.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px'); s.style.setProperty('--dy', (Math.sin(a) * d + (v === 3 ? 10 : 0)).toFixed(1) + 'px');
-    s.style.setProperty('--a', (a * 180 / Math.PI).toFixed(0) + 'deg'); s.style.setProperty('--c', MN_COL[(i + (v === 3 ? 1 : 0)) % MN_COL.length]);
-    st.appendChild(s); s.addEventListener('animationend', () => s.remove());
-  }
-}

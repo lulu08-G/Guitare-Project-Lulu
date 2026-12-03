@@ -6,9 +6,6 @@
    - « Enregistrer mon rythme » = R3A : le lecteur de la fiche en pointillés (vide), Médi avec un petit rond rouge à droite ;
      dessous, sur une seule ligne : « Enregistrer mon rythme » et « ou le saisir à la main ».
    Le vrai Créer n'est jamais touché. */
-const LB4_WAVE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7v6M10 4v12M15 7v6"/></svg>';
-const LB4_TAB = '<svg class="lb4-tab" viewBox="0 0 70 36" aria-hidden="true"><g class="l">' + [0, 1, 2, 3, 4, 5].map(i => `<path d="M2 ${3 + i * 6}H68"/>`).join('') + '</g>'
-  + [[8, 5, '0'], [20, 4, '2'], [32, 3, '2'], [44, 2, '1'], [56, 1, '0']].map(([x, s, t]) => `<text x="${x}" y="${5.5 + s * 6}">${t}</text>`).join('') + '</svg>';
 const LB4_H = [.35, .6, .85, .5, .95, .45, .7, 1, .55, .4, .85, .6, .35, .9, .5, .75, .45, .65, .95, .5, .4, .8, .55, .7, .9, .45, .6, .85];
 
 /* ── R3A ── (03/12, Lucas : plus de petit Médi à gauche, la barre en pointillés et Médi au rond rouge suffisent) */

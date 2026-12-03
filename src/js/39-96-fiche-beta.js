@@ -27,8 +27,6 @@ function grBandOwn(rh) {
    « En rythme » (FB.live) : le dessin animé. On touche le dessin pour jouer / mettre en pause (plus de bouton ▶),
    « avec la bande » en petit en haut à droite, les flèches haut / bas en petit en bas à gauche. Plus de menu « Dessin »
    ni de cases repliées. La bande se règle aussi sur ta prise, même quand la partie est un arpège. */
-const FB_ARW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4.5 15.5 8 19l3.5-3.5M16 20V5M12.5 8.5 16 5l3.5 3.5"/></svg>';
-const fbArwBtn = () => `<button type="button" class="fb-arw${L26.coups === 'fleche' ? ' on' : ''}" onclick="fbArrows(event)" aria-pressed="${L26.coups === 'fleche'}" aria-label="Montrer le sens des coups (flèches haut / bas)" title="Flèches haut / bas">${FB_ARW}</button>`;
 // le ▶ de la fiche statique (Lucas, 27/11) : à droite du rythme, dans une bulle comme celle de Médi ; le triangle, c'est
 // Médi lui-même couché, la pointe vers la droite. Il joue ta prise si elle existe, sinon le rythme de l'app.
 // le logo ▶ choisi par Lucas (27/11, « Médi couché ») : le médiator orange foncé, pointe vers la droite, et le ▶ orange vif
@@ -39,7 +37,6 @@ const FB_PLAYO = `<svg class="fs-pm fs-pm2" viewBox="-20 -10 240 250" aria-hidde
   + `<g class="eyes"><rect class="me" x="72" y="64" width="20" height="42" rx="10"/><rect class="me" x="124" y="64" width="20" height="42" rx="10"/></g></g>`
   + `<path class="tri" d="M62.6 76L130.5 111L62.6 146Z"/></g></svg>`;
 // en lecture, sur la fiche statique, le bouton devient Médi qui danse sur le tempo (Lucas, 27/11) ; le toucher met en pause
-const fbDanceHTML_old = () => `<span class="fs-dance" style="--beat:${(60 / ((cur && cur.bpm) || 90)).toFixed(3)}s">${mediSVG('contente', {size: 40, anim: 'dance', label: 'Médi danse : touche pour la pause'})}</span>`;
 const FB_PAUSEO = fbMediLogo('<rect class="tri" x="62" y="80" width="17" height="62" rx="6"/><rect class="tri" x="96" y="80" width="17" height="62" rx="6"/>');
 function fbStaticHTML(p, i) {
   const w = pWay(p);
@@ -77,8 +74,6 @@ async function fbTkFill(s) {
     if (FB_TKRH[k] && el && cur && cur.id === s.id) el.outerHTML = fbStaticHTML(p, i);
   }
 }
-const FB_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.4"/><rect x="13.5" y="5" width="4" height="14" rx="1.4"/></svg>';
-const FB_PLAYI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 001.5.9l10.4-6.5a1 1 0 000-1.8L9.5 4.6A1 1 0 008 5.5z"/></svg>';
 function fbWayHTML(p, i) {
   if (!FB.live) return fbStaticHTML(p, i);
   const arp = pWay(p) === 'arp', band = !arp || p.rec, arw = !arp || p.rec;

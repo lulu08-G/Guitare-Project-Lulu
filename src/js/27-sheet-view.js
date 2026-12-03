@@ -4,21 +4,6 @@ let svAll = false; // vue « Tout » : le morceau entier, parties empilées
 const SV_COMPACT = 12; // au-delà, accords en noms seuls
 // rythme d'une partie dans la fiche (en vue « Tout » la taille mini est réglée par le CSS) : seul point d'appel de l'affichage du rythme
 // vue « temps par temps » pour l'impression : une case par subdivision (1 + 2 + 3 + 4 +), une flèche par case
-function rhTimeHTML(rh, cursor) {
-  rh = rhNorm(rh); const per = rhPerBar(rh.mes, rh.res), beats = rh.mes === '6/8' ? 6 : (parseInt(rh.mes) || 4), sub = Math.max(1, Math.round(per / beats));
-  const lab = pos => pos % sub === 0 ? pos / sub + 1 : sub === 2 ? '+' : sub === 4 ? ['e', '+', 'a'][pos % sub - 1] : '·';
-  let h = '<div class="rt">';
-  for (let b = 0; b * per < rh.cells.length; b++) {
-    h += `<div class="rt-bar" style="--n:${per}">`;
-    for (let k = b * per; k < (b + 1) * per; k++) {
-      const c = rh.cells[k], pos = k % per;
-      const g = !c ? '<circle class="o" cx="8" cy="11" r="1.6"/>' : c.d === 'X' ? '<path class="x" d="M3.5 6.5l9 9m0 -9l-9 9"/>' : c.d === 'U' ? '<path class="u" d="M8 20v-17m-5 6l5 -7l5 7"/>' : '<path class="d" d="M8 2v17m-5 -6l5 7l5 -7"/>';
-      h += `<span class="rt-c${pos % sub === 0 ? ' b' : ''}${k === cursor ? ' on' : ''}"><i>${lab(pos)}</i><svg viewBox="0 0 16 22" aria-hidden="true">${g}</svg></span>`;
-    }
-    h += '</div>';
-  }
-  return h + '</div>';
-}
 // rythme d'une partie dans la fiche et le mode jeu : le composant Grille (rhythmSVG) ; arpège : son ruban
 const svWayHTML = (p, opt) => pWayHTML(p, false, Object.assign({mini: svAll}, opt));
 const hasLyr = p => !!(p && typeof p.lyrics === 'string' && p.lyrics.trim());
@@ -313,7 +298,6 @@ function svCardPlay(i, e) {   // ▶ d'une carte : ma prise si elle existe, sino
   if (i !== svPart) { svPart = i; svPick2(); }
   recPlayToggle(i);
 }
-function pvMenu(i, e) { e.stopPropagation(); const m = $('pvm-' + i), was = m.classList.contains('open'); pvMenuClose(); m.classList.toggle('open', !was); }
 function pvMenuClose() { document.querySelectorAll('.pv-menu.open').forEach(m => m.classList.remove('open')); }
 document.addEventListener('click', pvMenuClose);
 // tempo : petit réglage ouvert depuis le chiffre sous le titre

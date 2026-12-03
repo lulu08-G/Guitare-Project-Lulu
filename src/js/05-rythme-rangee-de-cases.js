@@ -23,7 +23,6 @@ function rhArrow(d, a) {
    le surlignage du coup en cours soit un simple changement de classe (.lit). */
 const rhGeo = (mini, edit) => mini ? {W:32, H:34, yT:5, yB:29, l:6, x:3.4, w:[1.5, 2.2, 3]} : edit ? {W:44, H:60, yT:9, yB:51, l:9, x:4.8, w:[2.2, 3.2, 4.4]} : {W:32, H:56, yT:8, yB:48, l:8, x:4.4, w:[1.9, 2.8, 3.8]};
 const rhN = v => Math.round(v*100)/100;
-const rhLerp = (a, b, t) => [a[0] + (b[0] - a[0])*t, a[1] + (b[1] - a[1])*t];
 function rhCellSVG(c, dir, g) {   // une flèche droite par case : ↓ bas, ↑ haut, ✕ étouffé ; case vide = petit repère
   const {W, H, yT, yB} = g, x = W/2, hd = Math.min(W*.24, 7);
   let s = `<svg class="rgs" viewBox="0 0 ${W} ${H}" aria-hidden="true">`;

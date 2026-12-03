@@ -235,7 +235,6 @@ function metroTapTempo() {
 }
 function metroChangeSig(sig) { metroState.sig = sig; buildMetroPattern(); metroVis = []; renderMetroLights(); renderMetroGrid(); }
 function metroSelectPreset(key) { metroState.preset = key; buildMetroPattern(); renderMetroPresetSelect(); renderMetroGrid(); }
-function metroToggleCell(i, key) { metroState.pattern[i][key] = !metroState.pattern[i][key]; renderMetroGrid(); }
 function metroToggleLayer(key) { metroState.layers[key] = !metroState.layers[key]; renderMetroLayerButtons(); renderMetroGrid(); }
 function metroSetImpro(on) {
   metroState.improMode = on;

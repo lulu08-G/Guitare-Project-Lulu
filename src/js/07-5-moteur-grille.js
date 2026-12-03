@@ -78,7 +78,6 @@ function grFromRhythm(rh, chords) {   // une partie de fiche (ou un rythme d'exe
   g.gtr = rh.cells; g.n = rh.cells.length; g.swing = rh.swing || 0; g.chords = chords || [];
   return g;
 }
-const grFromPat = (pat, mes, res, bars) => grFromRhythm(rhFromPat(pat, mes, res, bars));
 // la bande d'un style (motifs du métronome), ramenée à la résolution de la grille ; Basile joue sur la grosse caisse
 // (et sur le 1 avec o.one) ; o.drums = {k, s, h} pour un motif écrit à la main
 function grBand(g, style, o) {

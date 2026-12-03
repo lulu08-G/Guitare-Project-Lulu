@@ -98,12 +98,6 @@ function lb3Pop(pi, ci) {
   });
   pop.insertAdjacentHTML('beforeend', `<button type="button" class="lb3-mod" onclick="cmaOpen(${pi},${ci})">${LB3_MOD}<span><b>Modifier l’accord</b><small>Change les doigts sur le manche</small></span></button>`);
 }
-function lb3Way(pi, ci, w) {
-  const p = draft.parts[pi]; if (!p || (w === 'arp') === crArp(p)) return;
-  document.querySelectorAll('.lb3-way button').forEach(b => { const on = (b.textContent === 'Arpège') === (w === 'arp'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-  crWay(pi, w, null);
-  setTimeout(() => { if (typeof fpPopClose === 'function') fpPopClose(true); setTimeout(() => crChordPop(pi, ci), 60); }, 460);
-}
 
 (function lb3Init() {
   const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { lb3Decorate(); } catch (e) {} return r; };
