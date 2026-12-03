@@ -6560,6 +6560,8 @@ body.fh-on #v-home .tile[data-fh]:active{transform:scale(.95)}
 @keyframes p2Nod{25%,75%{transform:rotate(-6deg)}50%{transform:rotate(4deg)}}
 @keyframes p2Blink{0%,96%,100%{transform:none}98%{transform:scaleY(.12)}}
 @media (prefers-reduced-motion:reduce){.p2-ic *{animation:none!important}}
+.p2-none .fp-sh .fp-recb[hidden]{display:none!important}
+body.beta #v-sheet.flr .p2-rec{display:none!important}
 </style>
 </head>
 <body>
@@ -25052,7 +25054,20 @@ const p2Io = typeof IntersectionObserver === 'function' ? new IntersectionObserv
   if (Date.now() - (P2.t[k] || 0) < 20000) { s.classList.add('done'); return; }
   P2.t[k] = Date.now(); s.classList.add('go'); setTimeout(() => { s.classList.remove('go'); s.classList.add('done'); }, 2600);
 }), {threshold: .7}) : null;
+// 03/12 (Lucas : « standardiser ») : Mes prises vide = la même carte que les tutos (pointillés, Médi, « + »), plus de
+// bouton « Enregistrer » en haut tant qu'il n'y a pas de prise ; le « + » ouvre le même choix (audio / vidéo).
+function p2RecCard() {
+  document.querySelectorAll('.fp-sec').forEach(sec => {
+    const b = sec.querySelector('.fp-sh .fp-recb'), e = sec.querySelector(':scope > .fp-empty');
+    if (!b || !e || !/Filme-toi/.test(e.textContent || '')) return;
+    const fn = (b.getAttribute('onclick') || '').replace(/"/g, '&quot;');
+    e.insertAdjacentHTML('afterend', `<button type="button" class="fp-dash p2 p2d p2-rec" onclick="${fn}" aria-label="Enregistrer une prise">${P2_PRISE()}<span>Filme-toi une fois : dans trois mois, tu sauras comment tu le jouais.</span><i aria-hidden="true">+</i></button>`);
+    e.remove(); b.hidden = true; sec.classList.add('p2-none');
+    const s = sec.querySelector('.p2-rec svg.p2-ic'); s.dataset.p2 = 'p'; if (p2Io) p2Io.observe(s); else s.classList.add('done');
+  });
+}
 function p2Dress() {
+  p2RecCard();
   document.querySelectorAll('.fp-empty:not(.p2d), .fp-dash:not(.p2d)').forEach(el => {
     el.classList.add('p2d');
     const t = el.textContent || '', k = /Filme-toi/.test(t) ? 'p' : /Un tuto pour/.test(t) ? 't' : '';

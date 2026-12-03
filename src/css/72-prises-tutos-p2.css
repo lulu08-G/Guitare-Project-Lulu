@@ -24,3 +24,5 @@
 @keyframes p2Nod{25%,75%{transform:rotate(-6deg)}50%{transform:rotate(4deg)}}
 @keyframes p2Blink{0%,96%,100%{transform:none}98%{transform:scaleY(.12)}}
 @media (prefers-reduced-motion:reduce){.p2-ic *{animation:none!important}}
+.p2-none .fp-sh .fp-recb[hidden]{display:none!important}
+body.beta #v-sheet.flr .p2-rec{display:none!important}
