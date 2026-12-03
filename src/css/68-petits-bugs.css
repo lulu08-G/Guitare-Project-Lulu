@@ -1,0 +1,38 @@
+/* ═══════ PETITES CORRECTIONS (bêta, 03/12) ═══════ */
+/* 1. les accords calés : sur la prise, posés sur le cadre ; sur les flèches, un bloc par accord */
+.pb-pins{position:absolute;left:10px;right:10px;top:-10px;height:30px;pointer-events:none}
+.pb-pins b{position:absolute;top:0;transform:translateX(-7px);padding:0 5px;background:var(--card);font:800 13px/1.3 var(--display);color:var(--cream);white-space:nowrap}
+.pb-pins b::after{content:'';position:absolute;left:6px;top:17px;width:2px;height:12px;border-radius:1px;background:var(--gold)}
+.pb-pins b.rf{border-left-style:dashed}
+.pb-cal{display:flex;gap:6px;width:100%;margin-top:8px}
+.pb-cal .pb-seg{min-width:0;padding:12px 5px 6px}
+.pb-cal .pb-seg .cl{left:8px}
+.pb-cal .pb-seg.rf{border-style:dashed;border-color:var(--gold)}
+.flr-way.nofr .pb-cal .pb-seg{border:0;padding:14px 0 0}
+.flr-way.nofr .pb-cal .pb-seg .cl{left:0;top:-4px;padding:0}
+/* 2. le gros « Enregistrer mon rythme » sous les flèches */
+.pb-rec.lb4{display:flex;align-items:stretch;width:100%;margin-top:10px;padding:0;border:0;background:none;color:var(--cream);cursor:pointer}
+.pb-rec .lb4-bd{height:44px}
+.pb-rec .lb4-fr{padding:10px 50px 10px 10px}
+.crl-row .pb-lb{padding-left:4px}
+/* 3. l'infobulle d'un accord */
+#fp-pop.pb-pop .fp-ph{padding-right:44px}
+.pb-mod{display:flex;align-items:center;gap:6px;min-height:44px;margin-left:auto;padding:0 14px 0 12px;border:0;border-radius:22px;background:var(--cream);color:var(--ink);font:700 13.5px var(--sans);white-space:nowrap;cursor:pointer}
+.pb-mod svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pb-mod:active{transform:scale(.96)}
+#fp-pop.pb-pop .fp-ph .fp-acts{margin-left:6px}
+#fp-pop.pb-pop .fp-act.pb-del{width:44px;height:44px;border-radius:22px;background:var(--card2);color:var(--cream2);display:flex;align-items:center;justify-content:center}
+#fp-pop.pb-pop .fp-act.pb-del svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#fp-pop.pb-pop .fp-act.pb-del:active{color:var(--terra)}
+#fp-pop.lb3-pop .cg-tile.pb-arp.on{box-shadow:inset 0 0 0 2px var(--gold)}
+#fp-pop .cg-chip svg circle{stroke:none}
+#parts-ed .pb-egi{position:absolute;left:6px;bottom:6px;width:20px;height:20px;pointer-events:none}
+#parts-ed .pb-egi svg{width:20px;height:20px;fill:none}
+/* 4. l'onglet Coffre (C4) */
+#tabbar .pbc-lid,#tabbar .pbc-eyes{transform-box:view-box}
+#tabbar .pbc-lid{transform-origin:12px 11px}#tabbar .pbc-eyes{transform-origin:12px 15px}
+#tb-train.on .pbc-lid{animation:pbcLid .9s cubic-bezier(.3,1.3,.5,1)}
+#tb-train.on .pbc-eyes{animation:pbcEye .9s ease}
+@keyframes pbcLid{0%{transform:none}35%{transform:translateY(-3px) rotate(-6deg)}65%{transform:translateY(-.6px)}100%{transform:none}}
+@keyframes pbcEye{0%{transform:none}30%{transform:translateY(-1.2px)}50%{transform:translateY(-1.2px) scaleY(.15)}70%,100%{transform:none}}
+@media(prefers-reduced-motion:reduce){#tb-train.on .pbc-lid,#tb-train.on .pbc-eyes{animation:none}}
