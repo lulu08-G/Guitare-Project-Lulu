@@ -102,3 +102,15 @@ function rfaCut() {
   }
   return r;
 }; }
+// 03/12 (Lucas) : une partie qui a déjà des accords ne passe plus en arpège (l'inverse reste possible)
+const rfaHasCh = p => !!(p && (p.chords || []).some(c => !rfIs(c) && c.name));
+{ const _h = cpaWayHTML; cpaWayHTML = function (p, i) {
+  let s = _h.apply(this, arguments);
+  if (fsBeta() && !cpmArp(p) && rfaHasCh(p)) s = s.replace('class="cpa-sw"', 'class="cpa-sw rfa-lock"').replace('class="ap"', 'class="ap" aria-disabled="true"');
+  return s;
+}; }
+{ const _s = cpaSw; cpaSw = function (i, w, b) {
+  const p = draft && draft.parts[i];
+  if (fsBeta() && w === 'arp' && p && !cpmArp(p) && rfaHasCh(p)) { toast('Cette partie a déjà des accords. Pour un arpège, ajoute une autre partie.'); return; }
+  return _s.apply(this, arguments);
+}; }

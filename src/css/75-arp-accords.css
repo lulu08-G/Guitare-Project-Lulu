@@ -10,3 +10,4 @@
 .rfa-bt{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
 @media (prefers-reduced-motion:reduce){.rfa-m b.nw{animation:none}}
 .rfa-wait{display:flex;align-items:center;min-height:30px;margin:0 2px 2px;color:var(--cream4);font:500 13px var(--sans)}
+.cpa-sw.rfa-lock .ap{opacity:.4}

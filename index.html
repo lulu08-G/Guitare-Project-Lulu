@@ -6601,6 +6601,25 @@ body.csh-cof .nav-tools .csh-btn{display:flex;align-items:center;justify-content
 .rfa-bt{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
 @media (prefers-reduced-motion:reduce){.rfa-m b.nw{animation:none}}
 .rfa-wait{display:flex;align-items:center;min-height:30px;margin:0 2px 2px;color:var(--cream4);font:500 13px var(--sans)}
+.cpa-sw.rfa-lock .ap{opacity:.4}
+/* 03/12 — la fiche : un cœur + Partager dans la même pastille, « Ranger » en une liste, l'arpège aligné (bêta) */
+body.beta .fs-fav.frg{gap:2px;padding:0 3px}
+body.beta .fs-fav.frg .fs-plus,body.beta .fs-fav.frg .fs-gdots{display:none!important}
+body.beta #v-sheet .sv-head .fs-fav.frg #sv-fav,body.beta #v-sheet .fs-fav.frg .sv-share{width:40px!important;height:40px!important;border-radius:20px;background:none;color:var(--cream);display:inline-flex;align-items:center;justify-content:center}
+body.beta #v-sheet .sv-head .fs-fav.frg #sv-fav.on{color:var(--gold)}
+body.beta #v-sheet .fs-fav.frg .sv-share svg,body.beta #v-sheet .sv-head .fs-fav.frg #sv-fav svg{width:21px!important;height:21px!important}
+.frg-box .fsg-list{gap:6px}
+.frg-add{color:var(--cream2);background:none;border:1.5px dashed var(--card3)}
+.frg-plus{width:20px;flex:none!important;text-align:center;color:var(--gold);font:700 20px/1 var(--sans)}
+.frg-in{display:flex;gap:8px}
+.frg-in input{flex:1;min-width:0;height:52px;border-radius:16px;border:1.5px solid var(--gold);background:var(--card2);color:var(--cream);padding:0 14px;font:500 15px var(--sans)}
+.frg-in input:focus{outline:none}
+.frg-ok{height:52px;padding:0 18px;border:0;border-radius:16px;background:var(--gold);color:var(--ink);font:700 15px var(--sans);cursor:pointer}
+.frg-done{height:48px;margin-top:4px;border:0;border-radius:24px;background:var(--card3);color:var(--cream);font:700 15px var(--sans);cursor:pointer}
+/* la fiche en lecture : un arpège prend deux places, son dessin centré à la hauteur des doigtés */
+body.beta #v-sheet.fb .chords-row .chord-cell.rf{grid-column:span 2;align-self:stretch;justify-content:flex-start}
+body.beta #v-sheet.fb .chords-row .chord-cell.rf .rft{margin:auto 0;width:100%;max-width:150px}
+body.beta #v-sheet.fb .chords-row .chord-cell.rf .cn{font-size:23px!important}
 </style>
 </head>
 <body>
@@ -25306,6 +25325,68 @@ function rfaCut() {
   }
   return r;
 }; }
+// 03/12 (Lucas) : une partie qui a déjà des accords ne passe plus en arpège (l'inverse reste possible)
+const rfaHasCh = p => !!(p && (p.chords || []).some(c => !rfIs(c) && c.name));
+{ const _h = cpaWayHTML; cpaWayHTML = function (p, i) {
+  let s = _h.apply(this, arguments);
+  if (fsBeta() && !cpmArp(p) && rfaHasCh(p)) s = s.replace('class="cpa-sw"', 'class="cpa-sw rfa-lock"').replace('class="ap"', 'class="ap" aria-disabled="true"');
+  return s;
+}; }
+{ const _s = cpaSw; cpaSw = function (i, w, b) {
+  const p = draft && draft.parts[i];
+  if (fsBeta() && w === 'arp' && p && !cpmArp(p) && rfaHasCh(p)) { toast('Cette partie a déjà des accords. Pour un arpège, ajoute une autre partie.'); return; }
+  return _s.apply(this, arguments);
+}; }
+/* ═══════ La fiche (bêta, 03/12, Lucas : « plus épuré, simple à comprendre et cohérent ») ═══════
+   - En haut : un seul cœur (plus de « + » ni de petits logos de groupes) et Partager, côte à côte dans la même pastille.
+     Le cœur s'ouvre sur « Ranger » ; il est plein dès que la fiche est dans les favoris ou dans un groupe.
+   - « Ranger » : une seule liste de cases à cocher (Favoris, tes groupes, puis les idées de groupes pas encore créées) ;
+     cocher une idée crée le groupe. « + Nouveau groupe » s'ouvre sur place (un nom, c'est tout : plus de choix de logo).
+   - La fiche en lecture : un arpège prend deux places, aligné sur les doigtés, son nom n'est plus coupé. */
+const FRG_SUG = [['À apprendre', 'cible'], ['À étudier', 'livre'], ['Feu de camp', 'feu'], ['Je connais par cœur', 'etoile']];
+const FRG = {nw: false};
+const frgOn = () => fsBeta();
+const frgFull = () => !!(cur && (cur.favorite || (cur.groups || []).some(id => fsGroupsAll().some(g => g.id === id))));
+function frgHead() {
+  if (!frgOn()) return;
+  const fav = $('sv-fav'), wrap = fav && fav.closest('.fs-fav'); if (!wrap) return;
+  const sh = document.querySelector('#v-sheet .sv-share');
+  if (sh && sh.parentNode !== wrap) wrap.appendChild(sh);
+  if (!fav._frg) { fav._frg = 1; fav.setAttribute('onclick', 'fsGroups(event)'); fav.setAttribute('aria-label', 'Ranger la fiche : favoris et groupes'); fav.setAttribute('title', 'Ranger'); }
+  wrap.classList.add('frg');
+  const on = frgFull(); fav.classList.toggle('on', on);
+  const svg = fav.querySelector('svg'); if (svg) svg.setAttribute('fill', on ? 'currentColor' : 'none');
+}
+{ const _f = svRenderFavBtn; svRenderFavBtn = function () { const r = _f.apply(this, arguments); try { frgHead(); } catch (e) {} return r; }; }
+{ const _d = fsGroupDots; fsGroupDots = function () { const r = _d.apply(this, arguments); try { frgHead(); } catch (e) {} return r; }; }
+{ const _v = viewSheet; viewSheet = function () { const r = _v.apply(this, arguments); Promise.resolve(r).then(() => { try { frgHead(); } catch (e) {} }); return r; }; }
+
+{ const _g = fsGroups; fsGroups = function (e) { FRG.nw = false; return _g.apply(this, arguments); }; }
+{ const _r = fsGroupsRender; fsGroupsRender = function () {
+  if (!frgOn()) return _r.apply(this, arguments);
+  const m = $('fs-grp'); if (!m || !cur) return;
+  const gs = fsGroupsAll(), mine = cur.groups || [];
+  const row = (on, ic, n, act) => `<button type="button" class="fsg-row${on ? ' on' : ''}" aria-pressed="${on}" onclick="${act}">${ic}<span>${esc(n)}</span><i class="fsg-ck" aria-hidden="true"></i></button>`;
+  const sug = FRG_SUG.filter(([n]) => !gs.some(g => g.n.toLowerCase() === n.toLowerCase()));
+  const q = n => n.replace(/'/g, '\\\'');
+  m.innerHTML = `<div class="fsg-box frg-box"><div class="ca-grab"></div>
+    <h3>Ranger « ${esc(cur.title)} »</h3>
+    <div class="fsg-list">${row(!!cur.favorite, FS_HEART_O, 'Favoris', 'fsFavTog()')}
+      ${gs.map(g => row(mine.includes(g.id), fsGIcon(g.ic), g.n, `fsGroupTog('${g.id}')`)).join('')}
+      ${sug.map(([n, ic]) => row(false, fsGIcon(ic), n, `frgSug('${q(n)}','${ic}')`)).join('')}
+      ${FRG.nw ? `<div class="frg-in"><input id="fsg-n" type="text" maxlength="24" placeholder="Le nom du groupe" onkeydown="if(event.key==='Enter')frgNew()"><button type="button" class="frg-ok" onclick="frgNew()">Créer</button></div>`
+        : `<button type="button" class="fsg-row frg-add" onclick="frgAdd()"><span class="frg-plus" aria-hidden="true">+</span><span>Nouveau groupe</span></button>`}</div>
+    <button type="button" class="frg-done" onclick="fsGroupsClose()">OK</button></div>`;
+  if (FRG.nw) { const i = $('fsg-n'); if (i) i.focus(); }
+}; }
+function frgAdd() { FRG.nw = true; fsGroupsRender(); }
+async function frgSug(n, ic) { await fsGroupNew(n, ic); }
+async function frgNew() {
+  const el = $('fsg-n'), n = el ? el.value.trim() : ''; if (!n) { if (el) el.focus(); return; }
+  FRG.nw = false; await fsGroupNew(n, 'etoile');
+}
+// Favoris coché / décoché dans la liste : le cœur du haut suit
+{ const _t = fsFavTog; fsFavTog = async function () { await _t.apply(this, arguments); try { frgHead(); } catch (e) {} }; }
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });
