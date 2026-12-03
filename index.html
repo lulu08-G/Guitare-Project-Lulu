@@ -5988,6 +5988,50 @@ body.no-cours .mcr-fab,body.no-cours .mcr-pop{display:none!important}
 .l1c-tp .fp-sl .tf{height:2px;background:var(--cream4)}
 .l1c-tp .fp-sl .th{transform-origin:50% 100%;scale:.8;opacity:.9}
 #fp-pop.l1c .flr-way.has{display:flex}
+/* 03/12 — Labo · Créer : caler les accords sur le rythme (« 6 »), sur place dans la partie */
+.part-card.cal-on .cr-rh > :not(.cal){display:none!important}
+.cal{display:flex;flex-direction:column;padding:2px 0 4px}
+.cal-hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.cal-hd svg{flex:none}
+.cal-hd p{position:relative;margin:0;padding:9px 12px;border-radius:16px;background:var(--bulle);color:var(--bulle-ink);font:500 13px/1.35 var(--sans)}
+.cal-hd p::before{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:0;border-right-color:var(--bulle)}
+.cal-lb{margin:0 2px 8px;color:var(--cream3);font:600 12px var(--sans)}
+.cal-chg{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin-bottom:12px;scrollbar-width:none}
+.cal-chg::-webkit-scrollbar{display:none}
+.cal-ch{flex:none;min-width:58px;min-height:76px;padding:6px 6px 4px;border:1.5px solid var(--card3);border-radius:14px;background:var(--card2);color:var(--cream);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.cal-ch b{font:800 16px var(--display)}
+.cal-ch svg{pointer-events:none}
+.cal-ch.drag{opacity:.35;border-style:dashed}
+.cal-gh{position:fixed;left:0;top:0;z-index:300;min-width:52px;height:40px;padding:0 12px;border-radius:20px;background:var(--gold);color:var(--bg);font:800 18px/40px var(--display);text-align:center;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.cal-fr{position:relative;min-height:96px;margin-top:14px;padding:16px 56px 14px 12px;border:1.5px solid var(--card3);border-radius:18px;background:var(--card);transition:border-color .15s}
+.cal.dragging .cal-fr{border-style:dashed;border-color:var(--cream4)}
+.cal-fr.over{border-color:var(--gold)!important}
+.cal-wv{display:flex;align-items:center;gap:2px;height:64px}
+.cal-wv i{flex:1;min-width:0;height:calc(var(--h) * 1px);border-radius:2px;background:var(--cream4);opacity:.75}
+.cal-ar{display:flex;align-items:center;height:64px}
+.cal-ar .cell{flex:1;min-width:0;height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:var(--cream2)}
+.cal-ar .cell svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cal-ar .cell .rest{width:4px;height:4px;border-radius:2px;background:var(--cream4)}
+.cal-ar .cell.hit{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold)}
+.cal-ar .sep{flex:none;width:1px;height:36px;background:var(--card3);margin:0 2px}
+.cal-pins{position:absolute;left:12px;right:56px;top:-13px;height:26px;pointer-events:none}
+.cal-pin{position:absolute;top:0;transform:translateX(-50%);min-width:44px;height:26px;padding:0 8px;border:0;border-radius:13px;background:var(--card3);color:var(--cream);font:800 13px/26px var(--display);cursor:pointer;pointer-events:auto;white-space:nowrap}
+.cal-pin::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:14px;margin-left:-.75px;background:var(--card3)}
+.cal-pin.new{animation:calPop .35s ease-out}
+.cal-pin.on{background:var(--gold);color:var(--bg)}.cal-pin.on::after{background:var(--gold)}
+@keyframes calPop{0%{transform:translateX(-50%) translateY(-10px) scale(.6)}70%{transform:translateX(-50%) translateY(2px) scale(1.08)}100%{transform:translateX(-50%)}}
+.cal-cur{position:absolute;top:8px;bottom:8px;width:2px;margin-left:-1px;border-radius:1px;background:var(--gold);pointer-events:none}
+.cal-go{position:absolute;right:6px;top:50%;margin-top:-24px;width:48px;height:48px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cal-go .bd{position:absolute;right:2px;bottom:3px;width:18px;height:18px;border-radius:9px;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2.5px var(--card)}
+.cal-go .bd svg{fill:currentColor}.cal-go .iz,.cal.on .cal-go .ip{display:none}.cal.on .cal-go .iz{display:block}
+.cal.on .cal-go>svg{animation:calDance .5s ease-in-out infinite alternate}
+@keyframes calDance{from{transform:rotate(-6deg) translateY(0)}to{transform:rotate(6deg) translateY(-3px)}}
+.cal-hint{margin:12px 2px 0;color:var(--cream3);font:500 12px/1.4 var(--sans)}
+.cal-ft{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+.cal-ft button{min-height:44px;padding:0 18px;border-radius:22px;font:700 14px var(--sans);cursor:pointer}
+.cal-cl{border:1.5px solid var(--card3);background:none;color:var(--cream2)}.cal-cl:disabled{opacity:.4;cursor:default}
+.cal-ok{border:0;background:var(--gold);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){.cal-pin.new,.cal.on .cal-go>svg{animation:none}}
 </style>
 </head>
 <body>
@@ -22627,7 +22671,7 @@ function lb3Decorate() {
     }
   });
 }
-function lb3Cale() { toast('Bientôt : tu glisseras tes accords sur ton rythme. Ce n’est pas obligatoire.'); }
+function lb3Cale() { const b = window.event && window.event.target && window.event.target.closest('.part-card'); if (b && typeof calOpen === 'function') calOpen(+b.dataset.i); }
 function lb3Open(i) { draft.parts.forEach((p, k) => { p.collapsed = k !== i; }); renderParts(); }
 function lb3Name(i, t) {
   const p = draft.parts[i]; if (!p) return;
@@ -22965,6 +23009,209 @@ function l1cPaint() {
 }
 { const _pp = fpPlPaint; fpPlPaint = function () { const r = _pp.apply(this, arguments); if ($('l1c-w')) l1cPaint(); return r; }; }
 { const _pb = fpPlBtn; fpPlBtn = function (on) { const r = _pb.apply(this, arguments); const w = $('l1c-w'); if (w) { w.classList.toggle('on', on); const g = w.querySelector('.flr-go'); if (g) g.setAttribute('aria-label', on ? 'Mettre en pause' : 'Lire ma prise'); } return r; }; }
+/* ═══════ LABO · CRÉER : caler les accords sur le rythme (« 6 », validé par Lucas le 03/12 : « nickel ») ═══════
+   Maquette : https://claude.ai/artifact/QDf4PKsDfcwEWJEpnnjJy9 (6a sur ta prise, 6m sur les flèches).
+   Le bandeau B1 « Cale tes accords sur le rythme » ouvre ce mode sur place (pas de nouvelle fenêtre) :
+   les accords de la partie en haut, le lecteur de la partie dessous. On prend un accord et on le glisse sur le lecteur :
+   - sur une prise : pendant que le doigt bouge, on entend la prise à cet endroit ; on lâche, l'accord se pose sur le cadre ;
+   - sur les flèches (rythme saisi à la main) : l'accord se pose sur la flèche, chaque flèche sonne au passage.
+   Toucher un accord posé le retire. Médi (▶) rejoue tout. Rangé dans la partie : p.cal = {k: 'snd'|'arw', pts: [{c, x, a}]}
+   (c = numéro de l'accord dans la partie, x = position 0..1, a = numéro de la flèche).
+   SEULEMENT dans la copie du Labo (draft._lab) : le vrai Créer n'est jamais touché. */
+const CAL = {i: null, buf: null, play: null, snipT: 0, raf: 0};
+const CAL_N = 44;
+const calP = () => CAL.i != null && draft && draft.parts[CAL.i];
+const calChs = p => (p.chords || []).map((c, k) => ({c, k})).filter(o => o.c && o.c.name);
+function calPts(p) {
+  const k = p.rec ? 'snd' : 'arw';
+  if (!p.cal || p.cal.k !== k) p.cal = {k, pts: []};
+  p.cal.pts = p.cal.pts.filter(o => p.chords[o.c] && p.chords[o.c].name);
+  return p.cal.pts;
+}
+function calRh(p) { const r = rhNorm(JSON.parse(JSON.stringify(p.rhythm || null))); return r && r.cells.length ? r : null; }
+
+function calOpen(i) {
+  if (!lb3Lab()) return;
+  calStop(); CAL.i = i; CAL.buf = null;
+  const p = draft.parts[i]; if (!p) return;
+  draft.parts.forEach((q, k) => { q.collapsed = k !== i; });
+  renderParts();
+  const card = document.querySelector(`#parts-ed .part-card[data-i="${i}"]`); if (card) card.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function calClose() { calStop(); CAL.i = null; CAL.buf = null; renderParts(); }
+function calClear() { const p = calP(); if (!p) return; calStop(); calPts(p).length = 0; calPins(); }
+
+function calHTML(p) {
+  const snd = !!p.rec, rh = snd ? null : calRh(p);
+  const chips = calChs(p).map(({c, k}) => `<button type="button" class="cal-ch" data-c="${k}" aria-label="Glisser ${esc(c.name)} sur le rythme"><b>${esc(c.name)}</b>${chordSVG(c, {size: .42})}</button>`).join('');
+  let inner = '';
+  if (snd) inner = `<span class="cal-wv">${Array.from({length: CAL_N}, () => '<i style="--h:10"></i>').join('')}</span>`;
+  else if (rh) {
+    const per = rhPerBar(rh.mes, rh.res);
+    inner = `<span class="cal-ar">${rh.cells.map((c, k) => (k && k % per === 0 ? '<i class="sep"></i>' : '') + `<span class="cell" data-a="${k}">${!c ? '<span class="rest"></span>' : c.d === 'X' ? '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>' : FLR_AR(c.d === 'U')}</span>`).join('')}</span>`;
+  }
+  return `<div class="cal" id="cal-w" data-k="${snd ? 'snd' : 'arw'}">
+    <div class="cal-hd">${mediSVG('contente', {size: 34, anim: 'blink'})}<p>${snd ? 'Glisse un accord sur ta prise : tu entends l’endroit où est ton doigt.' : 'Glisse un accord sur une flèche : il se pose dessus.'}</p></div>
+    <p class="cal-lb">Tes accords</p><div class="cal-chg">${chips}</div>
+    <p class="cal-lb">Ton rythme</p>
+    <div class="cal-fr"><span class="cal-pins"></span>${inner}<span class="cal-cur" hidden></span>
+      <button type="button" class="cal-go" onclick="calToggle()" aria-label="Rejouer avec les accords">${mediSVG('contente', {size: 34, anim: 'still'})}<span class="bd"><svg class="ip" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5l12 7.5-12 7.5z"/></svg><svg class="iz" width="9" height="9" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg></span></button></div>
+    <p class="cal-hint">Touche un accord posé pour le retirer.</p>
+    <div class="cal-ft"><button type="button" class="cal-cl" onclick="calClear()">Tout retirer</button><button type="button" class="cal-ok" onclick="calClose()">C’est calé</button></div>
+  </div>`;
+}
+function calMount() {
+  const p = calP(); if (!p) return;
+  const card = document.querySelector(`#parts-ed .part-card[data-i="${CAL.i}"]`), rh = card && card.querySelector('.cr-rh');
+  if (!rh) return;
+  card.classList.add('cal-on'); rh.insertAdjacentHTML('beforeend', calHTML(p));
+  const w = $('cal-w');
+  w.querySelectorAll('.cal-ch').forEach(b => calDrag(b, +b.dataset.c));
+  calPins();
+  if (p.rec) recBuffer(p.rec.mediaId).then(buf => {
+    if (!buf || !w.isConnected) return; CAL.buf = buf;
+    const s = p.rec.start || 0, e = Math.min(p.rec.end || buf.duration, buf.duration), pk = fpPeaks(buf, s, e, CAL_N);
+    w.querySelectorAll('.cal-wv i').forEach((c, k) => c.style.setProperty('--h', Math.round(6 + pk[k] * 34)));
+  }).catch(() => {});
+}
+// les accords posés, sur le cadre
+function calPins() {
+  const p = calP(), w = $('cal-w'); if (!p || !w) return;
+  const pts = calPts(p).sort((a, b) => a.x - b.x);
+  w.querySelector('.cal-pins').innerHTML = pts.map((o, j) => `<button type="button" class="cal-pin" style="left:${(o.x * 100).toFixed(2)}%" data-j="${j}" aria-label="Retirer ${esc(p.chords[o.c].name)}">${esc(p.chords[o.c].name)}</button>`).join('');
+  w.querySelectorAll('.cal-pin').forEach(b => b.onclick = () => { calPts(p).splice(+b.dataset.j, 1); calPins(); });
+  const bd = w.querySelector('.cal-cl'); if (bd) bd.disabled = !pts.length;
+}
+// position sur le cadre (0..1) ; pour les flèches, la flèche sous le doigt
+function calAt(e) {
+  const w = $('cal-w'), fr = w && w.querySelector('.cal-fr'); if (!fr) return null;
+  const r = fr.getBoundingClientRect();
+  if (e.clientY < r.top - 36 || e.clientY > r.bottom + 36 || e.clientX < r.left - 10 || e.clientX > r.right + 10) return null;
+  if (w.dataset.k === 'snd') {
+    const wv = fr.querySelector('.cal-wv').getBoundingClientRect();
+    return {x: Math.max(0, Math.min(1, (e.clientX - wv.left) / wv.width)), px: Math.max(wv.left, Math.min(wv.right, e.clientX)) - r.left};
+  }
+  const cells = [...fr.querySelectorAll('.cell')]; if (!cells.length) return null;
+  let best = 0, bd = 1e9; cells.forEach((c, k) => { const q = c.getBoundingClientRect(), d = Math.abs(q.left + q.width / 2 - e.clientX); if (d < bd) { bd = d; best = k; } });
+  const q = cells[best].getBoundingClientRect(), wr = fr.querySelector('.cal-ar').getBoundingClientRect();
+  return {a: best, x: (q.left + q.width / 2 - wr.left) / wr.width, px: q.left + q.width / 2 - r.left};
+}
+// on entend la prise là où est le doigt (un petit bout, pas plus d'une fois tous les 160 ms)
+function calSnip(x) {
+  const p = calP(), buf = CAL.buf; if (!p || !buf) return;
+  const now = performance.now(); if (now - CAL.snipT < 160) return; CAL.snipT = now;
+  const ac = audio(); if (ac.state === 'suspended') ac.resume();
+  const s = p.rec.start || 0, e = Math.min(p.rec.end || buf.duration, buf.duration), t = s + x * (e - s);
+  const src = ac.createBufferSource(), g = ac.createGain(), t0 = ac.currentTime + .01;
+  src.buffer = buf; g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(1, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + .24);
+  src.connect(g); g.connect(OUT(ac)); src.start(t0, Math.max(0, Math.min(buf.duration - .05, t)), .26);
+}
+function calStrum(ch, cell) {
+  if (!ch || !cell) return; const ac = audio(); if (ac.state === 'suspended') ac.resume();
+  if (cell.d === 'X') { try { muteHit(ac.currentTime + .01, ch, draft.capo, 'D', 1); } catch (e) {} return; }
+  strumChord(ch, draft.capo, cell.d === 'U' ? 'U' : 'D', ac.currentTime + .01, 1);
+}
+function calDrag(btn, ci) {
+  btn.addEventListener('dragstart', e => e.preventDefault());
+  btn.addEventListener('contextmenu', e => e.preventDefault());
+  btn.addEventListener('pointerdown', e => {
+    if (e.button) return; e.preventDefault(); calStop();
+    const p = calP(), ch = p && p.chords[ci], w = $('cal-w'); if (!ch || !w) return;
+    try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+    const rh = w.dataset.k === 'arw' ? calRh(p) : null, fr = w.querySelector('.cal-fr'), cur = w.querySelector('.cal-cur');
+    const gh = document.createElement('div'); gh.className = 'cal-gh'; gh.textContent = ch.name; document.body.appendChild(gh);
+    btn.classList.add('drag'); w.classList.add('dragging');
+    let at = null, lastA = -1, moved = false;
+    const move = ev => {
+      if (Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) > 4) moved = true;
+      gh.style.transform = `translate(${ev.clientX - 26}px,${ev.clientY - 52}px)`;
+      at = calAt(ev); fr.classList.toggle('over', !!at); cur.hidden = !at;
+      fr.querySelectorAll('.cell.hit').forEach(c => c.classList.remove('hit'));
+      if (!at) { lastA = -1; return; }
+      cur.style.left = at.px + 'px';
+      if (rh) { const c = fr.querySelectorAll('.cell')[at.a]; if (c) c.classList.add('hit'); if (at.a !== lastA) { lastA = at.a; calStrum(ch, rh.cells[at.a]); } }
+      else calSnip(at.x);
+    };
+    const up = ev => {
+      btn.removeEventListener('pointermove', move); btn.removeEventListener('pointerup', up); btn.removeEventListener('pointercancel', up);
+      gh.remove(); btn.classList.remove('drag'); w.classList.remove('dragging'); fr.classList.remove('over'); cur.hidden = true;
+      fr.querySelectorAll('.cell.hit').forEach(c => c.classList.remove('hit'));
+      if (ev.type === 'pointerup' && at) {
+        const pts = calPts(p), near = rh ? pts.findIndex(o => o.a === at.a) : pts.findIndex(o => Math.abs(o.x - at.x) < .025);
+        const o = {c: ci, x: +at.x.toFixed(4)}; if (rh) o.a = at.a;
+        if (near >= 0) pts.splice(near, 1, o); else pts.push(o);
+        calPins();
+        const pin = [...w.querySelectorAll('.cal-pin')].find(b => Math.abs(parseFloat(b.style.left) - o.x * 100) < .01); if (pin) pin.classList.add('new');
+      } else if (!moved) { try { playChord(ch, draft.capo); } catch (_) {} }   // un simple toucher : on entend l'accord
+    };
+    btn.addEventListener('pointermove', move); btn.addEventListener('pointerup', up); btn.addEventListener('pointercancel', up);
+    move(e);
+  });
+}
+// Médi rejoue : la prise (ou les flèches avec les accords posés) ; l'accord en cours s'allume sur le cadre
+function calToggle() { if (CAL.play) { calStop(); return; } calPlay(); }
+function calPlay() {
+  const p = calP(), w = $('cal-w'); if (!p || !w) return;
+  stopPlay(); const ac = audio(); if (ac.state === 'suspended') ac.resume();
+  const pts = calPts(p).slice().sort((a, b) => a.x - b.x), t0 = ac.currentTime + .06;
+  let len, src = null, sched = null;
+  if (p.rec) {
+    const buf = CAL.buf; if (!buf) return;
+    const s = p.rec.start || 0, e = Math.min(p.rec.end || buf.duration, buf.duration); len = e - s;
+    src = ac.createBufferSource(); src.buffer = buf; src.connect(OUT(ac)); src.start(t0, s, len);
+  } else {
+    const rh = calRh(p); if (!rh) return;
+    const per = rhPerBar(rh.mes, rh.res), cd = 60 / ((draft.bpm || 90)) * RH_BEATS[rh.mes] / per, chs = calChs(p);
+    len = rh.cells.length * cd;
+    // les flèches sont jouées au fur et à mesure (un peu en avance), pour pouvoir s'arrêter net
+    sched = {k: 0, run(now) {
+      for (; this.k < rh.cells.length && t0 + this.k * cd < now + .12; this.k++) {
+        const k = this.k, c = rh.cells[k]; if (!c) continue;
+        const on = pts.filter(o => o.a <= k).pop(), ch = on ? p.chords[on.c] : (chs[0] && chs[0].c); if (!ch) continue;
+        if (c.d === 'X') { try { muteHit(t0 + k * cd, ch, draft.capo, 'D', c.a); } catch (e) {} }
+        else strumChord(ch, draft.capo, c.d === 'U' ? 'U' : 'D', t0 + k * cd, c.a);
+      } }};
+  }
+  CAL.play = {src, t0, len, sched}; w.classList.add('on');
+  const cur = w.querySelector('.cal-cur'), fr = w.querySelector('.cal-fr'), zone = fr.querySelector('.cal-wv,.cal-ar');
+  const tick = () => {
+    const P = CAL.play; if (!P || !w.isConnected) return;
+    if (P.sched) P.sched.run(audio().currentTime);
+    const x = (audio().currentTime - P.t0) / P.len; if (x >= 1) { calStop(); return; }
+    const r = fr.getBoundingClientRect(), z = zone.getBoundingClientRect();
+    cur.hidden = x < 0; cur.style.left = (z.left - r.left + Math.max(0, x) * z.width) + 'px';
+    const on = pts.filter(o => o.x <= x + .004).pop();
+    w.querySelectorAll('.cal-pin').forEach(b => b.classList.toggle('on', !!on && Math.abs(parseFloat(b.style.left) - on.x * 100) < .01));
+    CAL.raf = requestAnimationFrame(tick);
+  };
+  tick();
+}
+function calStop() {
+  cancelAnimationFrame(CAL.raf);
+  const P = CAL.play; CAL.play = null;
+  if (P && P.src) try { P.src.stop(); P.src.disconnect(); } catch (e) {}
+  const w = $('cal-w'); if (w) { w.classList.remove('on'); const c = w.querySelector('.cal-cur'); if (c) c.hidden = true; w.querySelectorAll('.cal-pin.on').forEach(b => b.classList.remove('on')); }
+}
+
+(function calInit() {
+  if (!(typeof fsBeta === 'function' && fsBeta())) return;
+  const _rp = renderParts; renderParts = function () {
+    const r = _rp.apply(this, arguments);
+    try {
+      if (!lb3Lab()) { CAL.i = null; return r; }
+      document.querySelectorAll('#parts-ed .part-card').forEach(card => {
+        const i = +card.dataset.i, p = draft.parts[i], b = card.querySelector('.lb3-cale'); if (!b || !p) return;
+        b.onclick = () => calOpen(i);
+        const n = p.cal && p.cal.k === (p.rec ? 'snd' : 'arw') ? p.cal.pts.filter(o => p.chords[o.c] && p.chords[o.c].name).length : 0;
+        const sm = b.querySelector('.tx small'); if (sm && n) sm.textContent = n > 1 ? `${n} accords calés · touche pour changer` : '1 accord calé · touche pour changer';
+      });
+      if (CAL.i != null && draft.parts[CAL.i] && !draft.parts[CAL.i].collapsed) calMount(); else if (CAL.i != null) { calStop(); CAL.i = null; }
+    } catch (e) {}
+    return r;
+  };
+  // on quitte l'éditeur : le calage se referme
+  const _go = go; go = function (v) { if (v !== 'ed' && CAL.i != null) { calStop(); CAL.i = null; } return _go.apply(this, arguments); };
+})();
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });

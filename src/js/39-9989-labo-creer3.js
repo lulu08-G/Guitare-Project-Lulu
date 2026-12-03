@@ -48,7 +48,7 @@ function lb3Decorate() {
     }
   });
 }
-function lb3Cale() { toast('Bientôt : tu glisseras tes accords sur ton rythme. Ce n’est pas obligatoire.'); }
+function lb3Cale() { const b = window.event && window.event.target && window.event.target.closest('.part-card'); if (b && typeof calOpen === 'function') calOpen(+b.dataset.i); }
 function lb3Open(i) { draft.parts.forEach((p, k) => { p.collapsed = k !== i; }); renderParts(); }
 function lb3Name(i, t) {
   const p = draft.parts[i]; if (!p) return;

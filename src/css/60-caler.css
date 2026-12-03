@@ -1,0 +1,44 @@
+/* 03/12 — Labo · Créer : caler les accords sur le rythme (« 6 »), sur place dans la partie */
+.part-card.cal-on .cr-rh > :not(.cal){display:none!important}
+.cal{display:flex;flex-direction:column;padding:2px 0 4px}
+.cal-hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.cal-hd svg{flex:none}
+.cal-hd p{position:relative;margin:0;padding:9px 12px;border-radius:16px;background:var(--bulle);color:var(--bulle-ink);font:500 13px/1.35 var(--sans)}
+.cal-hd p::before{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:0;border-right-color:var(--bulle)}
+.cal-lb{margin:0 2px 8px;color:var(--cream3);font:600 12px var(--sans)}
+.cal-chg{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin-bottom:12px;scrollbar-width:none}
+.cal-chg::-webkit-scrollbar{display:none}
+.cal-ch{flex:none;min-width:58px;min-height:76px;padding:6px 6px 4px;border:1.5px solid var(--card3);border-radius:14px;background:var(--card2);color:var(--cream);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.cal-ch b{font:800 16px var(--display)}
+.cal-ch svg{pointer-events:none}
+.cal-ch.drag{opacity:.35;border-style:dashed}
+.cal-gh{position:fixed;left:0;top:0;z-index:300;min-width:52px;height:40px;padding:0 12px;border-radius:20px;background:var(--gold);color:var(--bg);font:800 18px/40px var(--display);text-align:center;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.cal-fr{position:relative;min-height:96px;margin-top:14px;padding:16px 56px 14px 12px;border:1.5px solid var(--card3);border-radius:18px;background:var(--card);transition:border-color .15s}
+.cal.dragging .cal-fr{border-style:dashed;border-color:var(--cream4)}
+.cal-fr.over{border-color:var(--gold)!important}
+.cal-wv{display:flex;align-items:center;gap:2px;height:64px}
+.cal-wv i{flex:1;min-width:0;height:calc(var(--h) * 1px);border-radius:2px;background:var(--cream4);opacity:.75}
+.cal-ar{display:flex;align-items:center;height:64px}
+.cal-ar .cell{flex:1;min-width:0;height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:var(--cream2)}
+.cal-ar .cell svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cal-ar .cell .rest{width:4px;height:4px;border-radius:2px;background:var(--cream4)}
+.cal-ar .cell.hit{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold)}
+.cal-ar .sep{flex:none;width:1px;height:36px;background:var(--card3);margin:0 2px}
+.cal-pins{position:absolute;left:12px;right:56px;top:-13px;height:26px;pointer-events:none}
+.cal-pin{position:absolute;top:0;transform:translateX(-50%);min-width:44px;height:26px;padding:0 8px;border:0;border-radius:13px;background:var(--card3);color:var(--cream);font:800 13px/26px var(--display);cursor:pointer;pointer-events:auto;white-space:nowrap}
+.cal-pin::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:14px;margin-left:-.75px;background:var(--card3)}
+.cal-pin.new{animation:calPop .35s ease-out}
+.cal-pin.on{background:var(--gold);color:var(--bg)}.cal-pin.on::after{background:var(--gold)}
+@keyframes calPop{0%{transform:translateX(-50%) translateY(-10px) scale(.6)}70%{transform:translateX(-50%) translateY(2px) scale(1.08)}100%{transform:translateX(-50%)}}
+.cal-cur{position:absolute;top:8px;bottom:8px;width:2px;margin-left:-1px;border-radius:1px;background:var(--gold);pointer-events:none}
+.cal-go{position:absolute;right:6px;top:50%;margin-top:-24px;width:48px;height:48px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cal-go .bd{position:absolute;right:2px;bottom:3px;width:18px;height:18px;border-radius:9px;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2.5px var(--card)}
+.cal-go .bd svg{fill:currentColor}.cal-go .iz,.cal.on .cal-go .ip{display:none}.cal.on .cal-go .iz{display:block}
+.cal.on .cal-go>svg{animation:calDance .5s ease-in-out infinite alternate}
+@keyframes calDance{from{transform:rotate(-6deg) translateY(0)}to{transform:rotate(6deg) translateY(-3px)}}
+.cal-hint{margin:12px 2px 0;color:var(--cream3);font:500 12px/1.4 var(--sans)}
+.cal-ft{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+.cal-ft button{min-height:44px;padding:0 18px;border-radius:22px;font:700 14px var(--sans);cursor:pointer}
+.cal-cl{border:1.5px solid var(--card3);background:none;color:var(--cream2)}.cal-cl:disabled{opacity:.4;cursor:default}
+.cal-ok{border:0;background:var(--gold);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){.cal-pin.new,.cal.on .cal-go>svg{animation:none}}
