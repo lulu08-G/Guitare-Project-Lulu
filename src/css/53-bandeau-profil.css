@@ -23,20 +23,5 @@
 .dvv-ver .dvv-b2 .ds-add.done .dvv-stamp .ds-i{stroke:var(--gold)}
 @keyframes dvvStamp{0%{transform:scale(2) rotate(-30deg);opacity:0}100%{transform:rotate(-12deg);opacity:1}}
 @media(prefers-reduced-motion:reduce){.dvv-hm.pop .medi,.dvv-hm.pop .dvv-fl,.dvv-hm.pop .dvv-bh,.dvv-stamp.go{animation:none}}
-/* Profil 2 */
-.pf-cover.pf2{position:relative;overflow:hidden;text-align:center;padding:20px 16px 16px;margin-bottom:20px}
-.pf2 .pf-halo{position:absolute;left:50%;top:10px;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:color-mix(in srgb,var(--tint) 24%,var(--card));pointer-events:none}
-.pf2 .pf-medi{position:relative;display:block;margin:0 auto}
-.pf2 .pf-shd{position:relative;display:block;width:72px;height:10px;margin:0 auto 12px;border-radius:50%;background:color-mix(in srgb,var(--tint) 6%,var(--bg))}
-.pf2 .pf-bdg{position:absolute;right:12px;top:14px;margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;min-width:44px;border:0;background:none;padding:0;cursor:pointer}
-.pf2 .pf-bdg>span{display:block}
-.pf2 .pf-bdg.none{opacity:.75}
-.pf2 .pf-bdg small{font-size:11px;color:var(--cream3)}
-.pf2 .pf-id{position:relative;align-items:center;padding:0}
-.pf2 .pf-nm,.pf2 .pf-bio{justify-content:center;text-align:center}
-.pf2 .pf-chips{position:relative;justify-content:center;margin:14px 0 0}
-.pf2 .pf-chip{height:44px;border-radius:22px;padding:0 15px;font-size:14px;background:color-mix(in srgb,var(--tint) 7%,var(--bg))}
-.pf2 .pf-chip.fl{background:var(--acc-soft)}
-.pf2 .pf-bdg:focus-visible{outline:2px solid var(--cream);outline-offset:2px;border-radius:12px}
 .dvv-ver .ds-act.dvv-dock.dvv-b2{padding-left:12px}
 .dvv-hm .medi{overflow:visible}

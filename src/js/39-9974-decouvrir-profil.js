@@ -88,11 +88,11 @@ function pfRender() {
   const pin4 = pins.concat(sheets.filter(s => !pins.includes(s)).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))).slice(0, 4);
   const tint = me.mat ? '#ffd84a' : me.col;
   let h = `<div class="pf-tool"><button type="button" class="pf-gear" onclick="pfSettings()" aria-label="Réglages">${dsIc('gear', 20)}</button></div>
-    <section class="pf-cover pf2" style="--tint:${tint}"><span class="pf-halo"></span><button type="button" class="pf-medi" onclick="mpEdOpen()" aria-label="Habiller mon Médi">${mpSVG(me, 104, {anim: 1})}</button><span class="pf-shd"></span>
-      <button type="button" class="pf-bdg${dfTop(3).length ? '' : ' none'}" onclick="dfOpen()" aria-label="Mes badges">${dfTop(3).map((d, i) => `<span style="transform:rotate(${[-8, 6, -4][i]}deg)">${dfBadge(d, 42)}</span>`).join('') || `<span>${dfBadge(DF[0], 42, 0)}</span><small>Tes badges</small>`}</button>
+    <section class="pf-cover" style="--tint:${tint}"><div class="pf-ch"><button type="button" class="pf-medi" onclick="mpEdOpen()" aria-label="Habiller mon Médi">${mpSVG(me, 104, {anim: 1})}</button>
       <div class="pf-id"><button type="button" class="pf-nm${P.n ? '' : ' ph'}" onclick="pfEdit('n')">${esc(P.n || 'Ton nom')}${dsIc('edit', 13)}</button>
-      <button type="button" class="pf-bio${P.bio ? '' : ' ph'}" onclick="pfEdit('bio')">${esc(P.bio || 'Une phrase sur toi et ta guitare')}</button></div>
-      <div class="pf-chips"><button type="button" class="pf-chip fl" onclick="dfOpen()">${dsIc('fire', 15)}${n} jour${n > 1 ? 's' : ''} d’affilée</button><button type="button" class="pf-chip" onclick="dfOpen()">Mes défis${dsIc('rt', 13)}</button></div></section>`;
+      <button type="button" class="pf-bio${P.bio ? '' : ' ph'}" onclick="pfEdit('bio')">${esc(P.bio || 'Une phrase sur toi et ta guitare')}</button></div></div>
+      <div class="pf-bdg">${dfTop().map((d, i) => `<span style="transform:rotate(${[-8, 5, -3, 7][i]}deg)">${dfBadge(d, 54)}</span>`).join('') || '<small>Tes badges de défis s’afficheront ici.</small>'}</div></section>
+    <div class="pf-chips"><button type="button" class="pf-chip fl" onclick="dfOpen()">${dsIc('fire', 15)}${n} jour${n > 1 ? 's' : ''} d’affilée</button><button type="button" class="pf-chip" onclick="dfOpen()">Mes défis${dsIc('rt', 13)}</button></div>`;
   if (pin4.length) h += `<section class="ds-sec"><div class="ds-sh"><h2>Mes 4 morceaux</h2><small>appui long pour épingler</small></div><div class="pf-pin4">${pin4.map(s => `<button type="button" class="prf-song" data-id="${s.id}">${dsPoch(s.title, 72, 12, (P.pins || []).includes(s.id))}<b>${esc(s.title)}</b></button>`).join('')}</div></section>`;
   const media = sheets.flatMap(s => (s.media || []).filter(m => /video|audio/.test(m.type || m.kind || '') || m.mediaId).map(m => ({s, m})));
   h += `<div class="pf-tabs" role="tablist"><button type="button" role="tab" aria-selected="${PF.tab === 0}" class="${PF.tab === 0 ? 'on' : ''}" onclick="PF.tab=0;renderPlus()">Mes morceaux</button><button type="button" role="tab" aria-selected="${PF.tab === 1}" class="${PF.tab === 1 ? 'on' : ''}" onclick="PF.tab=1;renderPlus()">Mes prises</button></div>`;
