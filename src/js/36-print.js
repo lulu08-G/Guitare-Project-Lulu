@@ -143,10 +143,11 @@ function pSongHTML(s, no) {
   return `<div class="pf-song">
     <div class="pf2-h">${no ? `<span class="pf-i">${no}</span>` : ''}<div class="pf2-ht"><b>${esc(s.title)}</b>${s.artist && s.artist !== '—' ? `<i>${esc(s.artist)}</i>` : ''}</div>${chips ? `<div class="pf-chips">${chips}</div>` : ''}</div>
     <div class="pf2-c">${parts.map((p, i) => {
-      const rep = +(p.repeat || p.reps || 0);
+      const rfs = pRfAll(parts), rep = +(p.repeat || p.reps || 0);
       return `<div class="pf2-row">${one ? '' : `<div class="pf2-pn"><b>${esc(p.name || 'Partie ' + (i + 1))}</b>${rep > 1 ? `<span>×${rep}</span>` : ''}</div>`}
-        <div class="pf2-b"><div class="pf2-line"><div class="pf2-chs">${p.chords.map(c => `<div class="pf2-ch"><b>${esc(c.name)}</b>${chordSVG(c, {size: big ? .9 : .75, light: pLight()})}</div>`).join('') || '<span class="pf2-no">—</span>'}</div>
+        <div class="pf2-b"><div class="pf2-line"><div class="pf2-chs">${p.chords.map(c => c.rf ? `<div class="pf2-ch rf"><b>${esc(c.name || 'Arpège')}<sup>*${rfs.indexOf(c) + 1}</sup></b></div>` : `<div class="pf2-ch"><b>${esc(c.name)}</b>${chordSVG(c, {size: big ? .9 : .75, light: pLight()})}</div>`).join('') || '<span class="pf2-no">—</span>'}</div>
         ${pHas(p) ? `<div class="pf2-way">${pPrintWay(p, 0, true)}</div>` : ''}</div>
+        ${pRiffs(p, rfs)}
         ${p.note ? `<div class="pf2-note">${esc(p.note)}</div>` : ''}</div></div>`;
     }).join('')}
     ${s.memo ? `<div class="pf2-row pf2-memo">${pMedi('neutre', 18)}<span>${esc(s.memo)}</span></div>` : ''}</div>
@@ -228,9 +229,15 @@ function pArpLines(p, mini) {
   return `<div class="pfa-w">${out}${mini ? '' : '<div class="pfa-lg">1 = Mi aigu (en haut) … 6 = Mi grave (en bas). Gros point = la basse, au pouce.</div>'}</div>`;
 }
 // les accords du morceau, une seule fois (dans l'ordre d'apparition)
+// 03/12 : un arpège glissé parmi les accords (39-9998) : un astérisque à sa place, ses notes sous la partie
+const pRfAll = parts => (parts || []).flatMap(p => (p.chords || []).filter(c => c.rf));
+function pRiffs(p, rfs) {
+  const l = (p.chords || []).filter(c => c.rf && Array.isArray(c.arpN) && c.arpN.some(a => a && a.length)); if (!l.length || typeof rfTabSVG !== 'function') return '';
+  return `<div class="pf2-rfs">${l.map(c => `<div class="pf2-rf"><b>*${rfs.indexOf(c) + 1} ${esc(c.name || 'Arpège')}</b>${rfTabSVG(c, {num: 1, gx: 18, gy: 10})}</div>`).join('')}</div>`;
+}
 function pUniqueChords(s) {
   const seen = new Set(), out = [];
-  (s.parts || []).forEach(p => p.chords.forEach(c => { if (!seen.has(c.name)) { seen.add(c.name); out.push(c); } }));
+  (s.parts || []).forEach(p => p.chords.forEach(c => { if (c.rf) return; if (!seen.has(c.name)) { seen.add(c.name); out.push(c); } }));
   return out;
 }
 const pBubble = (txt, lyr) => `<div class="pf-say">${pMedi('neutre', 22)}<div class="pf-b${lyr ? ' lyr' : ''}">${lyr ? lyricsPreviewHTML(txt) : esc(txt)}</div></div>`;

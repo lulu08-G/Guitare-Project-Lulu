@@ -5921,6 +5921,11 @@ body.pfe-drag #plus-body .pfe-src{opacity:.5}
 .pfe-cam .fp-ic{width:13px!important;height:13px!important}
 /* espacements (Lucas, 03/12) : épinglées → onglets 24 px, onglets → fiches 12 px */
 body.beta #plus-body .pf-tabs{margin:6px 0 -6px}
+/* 03/12 (Lucas) : en glissant, la 4e place sortait du cadre : pendant le glisser, les épinglées se serrent pour tenir dedans */
+.pfe-dz .pfe-row>.pfe-pt,.pfe-dz .pfe-row>.pfe-ph{flex:1 1 0;min-width:0;width:auto;max-width:80px}
+.pfe-dz .pfe-row>.pfe-pt .ds-pc,.pfe-dz .pfe-row>.pfe-pt .pfe-tk{width:100%!important;height:auto!important;aspect-ratio:1}
+.pfe-dz .pfe-row>.pfe-ph{height:auto;aspect-ratio:1;align-self:flex-start}
+.pfe-dz .pfe-row>.pfe-pt.pfe-src{display:none}
 /* 03/12 — Labo · Créer : A2D (« + Accord ») et R3A (enregistrer en pointillés), copie du Labo seulement */
 /* R3A */
 #v-ed.lb3 .fp-rh0.lb3-rec.lb4{display:flex;align-items:stretch;gap:8px;width:100%;min-height:0;padding:0;border-radius:0;background:none;color:var(--cream);cursor:pointer}
@@ -6105,6 +6110,76 @@ body.no-prof .prn .flr-lun{display:none}
 .cpa-fams{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;scrollbar-width:none}.cpa-fams::-webkit-scrollbar{display:none}
 .cpa-fams button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:20px;background:var(--card3);color:var(--cream2);font:600 13px var(--sans);cursor:pointer}
 .cpa-fams button.on{background:var(--cream);color:var(--bg)}
+/* 03/12 — un arpège parmi les accords (bêta) : tuile, notes, calage, fiche, PDF */
+.rf-ic{width:44px;height:32px}.rf-ic .l path{fill:none;stroke:var(--gold);stroke-width:1;opacity:.55}.rf-ic .n circle{fill:var(--gold)}
+.rft .l path{fill:none;stroke:var(--cream4);stroke-width:1}
+.rft .n{fill:var(--gold)}
+.rft .t{fill:var(--bg);font-family:var(--sans);font-weight:800;text-anchor:middle}
+/* « + Accord » : la tuile Arpège */
+.cpa-g .cp-cell.rf{background:none;border:1.5px dashed var(--gold);color:var(--gold)}
+.cpa-g .cp-cell.rf b{font-size:14px;color:var(--gold)}
+/* dans la partie */
+#v-ed .part-card.cpa .ed-ct.rf{background:none;border:1.5px dashed var(--gold);justify-content:center;gap:4px}
+#v-ed .part-card.cpa .ed-ct.rf b{font-size:14px;color:var(--gold)}
+#v-ed .part-card.cpa .ed-ct.rf em{color:var(--gold);opacity:.8}
+#v-ed .part-card.cpa .ed-ct.rf.full{background:color-mix(in srgb,var(--gold) 10%,var(--card2));border-style:solid}
+#v-ed .part-card.cpa .ed-ct.rf.full b{color:var(--cream)}
+#v-ed .part-card.cpa .ed-ct.rf .rft{width:min(100%,52px);height:auto}
+/* les notes : feuille du bas */
+.rf-bg{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.55);opacity:0;transition:opacity .2s}
+.rf-bg.on{opacity:1}
+.rf-sh{position:fixed;left:0;right:0;bottom:0;z-index:901;max-width:560px;margin:0 auto;max-height:88vh;overflow-y:auto;padding:10px 16px calc(16px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:var(--card);transform:translateY(100%);transition:transform .22s var(--ease-out)}
+.rf-sh.on{transform:none}
+.rf-grab{display:block;width:40px;height:4px;border-radius:2px;background:var(--card3);margin:0 auto 12px}
+.rf-say{margin-bottom:10px}
+.rf-hd{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.rf-nm{flex:1;min-width:0;min-height:44px;padding:0 4px;border:0;border-bottom:1.5px dashed var(--card3);background:none;color:var(--cream);font:800 22px var(--display)}
+.rf-nm:focus{outline:none;border-bottom-color:var(--gold)}
+.rf-gw{overflow-x:auto;margin:0 -4px;padding:0 4px 4px;scrollbar-width:thin}
+.rf-grid{display:block;touch-action:pan-x}
+.rf-grid .col{fill:var(--bg2)}.rf-grid .col.et{fill:none}.rf-grid .col.on{fill:color-mix(in srgb,var(--gold) 14%,var(--card))}
+.rf-grid .str{stroke:var(--cream4)}
+.rf-grid .sn{fill:var(--cream4);font:600 11px var(--sans);text-anchor:middle}
+.rf-grid .nt{fill:var(--gold)}
+.rf-grid .nf{fill:var(--bg);font:800 13px var(--sans);text-anchor:middle;pointer-events:none}
+.rf-grid .ct{fill:var(--cream3);font:700 11px var(--sans);text-anchor:middle}.rf-grid .ct.et{fill:var(--cream4);font-weight:500}
+.rf-grid .selc{fill:none;stroke:var(--gold);stroke-width:2.5}
+.rf-grid .hit{cursor:pointer}
+.rf-pick p{margin:10px 2px 8px;color:var(--cream2);font:600 13px var(--sans)}
+.rf-pb{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.rf-pb::-webkit-scrollbar{display:none}
+.rf-pb button{flex:none;width:44px;height:44px;border:0;border-radius:14px;background:var(--card3);color:var(--cream);font:800 16px var(--display);cursor:pointer}
+.rf-pb button.x{color:var(--cream3)}
+.rf-pb button.on{background:var(--gold);color:var(--bg)}
+.rf-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+.rf-b{min-height:44px;padding:0 14px;border:0;border-radius:22px;background:var(--card3);color:var(--cream2);font:600 14px var(--sans);cursor:pointer}
+.rf-b:disabled{opacity:.4;cursor:default}
+.rf-ok{min-height:44px;padding:0 22px;border:0;border-radius:22px;background:var(--gold);color:var(--bg);font:700 15px var(--sans);cursor:pointer}
+/* calage */
+.cal-ch.rf{border:1.5px dashed var(--gold);background:none}
+.cal-ch.rf b{font-size:13px;color:var(--gold)}
+.cal-pin.rf{background:none;border:1.5px dashed var(--gold);color:var(--gold);line-height:23px}
+.cal-pin.rf::after{background:var(--gold)}
+.cal-pin.rf.on{background:var(--gold);color:var(--bg);border-style:solid}
+/* sur les flèches : une petite mesure en pause, à toucher */
+.flr-ab.rf .cl{color:var(--gold)}
+.rf-ps{display:flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;padding:0 6px;border:1.5px dashed var(--gold);border-radius:12px;background:none;cursor:pointer}
+.rf-ps .rf-ic{width:36px;height:26px}
+.rf-tip{position:fixed;z-index:950;max-width:calc(100vw - 16px);overflow-x:auto;padding:10px 12px;border-radius:16px;background:var(--card2);box-shadow:var(--shadow);pointer-events:none}
+.rf-tip b{display:block;margin-bottom:6px;font:800 15px var(--display);color:var(--cream)}
+.rf-tip em{font:500 12px var(--sans);color:var(--cream3)}
+.rf-tip .rft{display:block}
+/* la fiche : ses notes à la place du doigté */
+.chords-row .chord-cell.rf{justify-content:center}
+.chords-row .chord-cell.rf .rft{max-width:100%;height:auto}
+.chords-row .chord-cell.rf .cn{color:var(--gold)}
+/* PDF */
+.pf2-ch.rf b{color:var(--p-acc-txt)}
+.pf2-ch.rf sup{font-size:.6em;margin-left:1px}
+.pf2-rfs{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:6px}
+.pf2-rf b{display:block;margin-bottom:3px;font:700 12px var(--sans);color:var(--p-acc-txt)}
+.pg .rft .l path{stroke:var(--p-mist)}
+.pg .rft .n{fill:var(--p-bg)}
+.pg .rft .t{fill:var(--p-ink)}
 </style>
 </head>
 <body>
@@ -14989,10 +15064,11 @@ function pSongHTML(s, no) {
   return `<div class="pf-song">
     <div class="pf2-h">${no ? `<span class="pf-i">${no}</span>` : ''}<div class="pf2-ht"><b>${esc(s.title)}</b>${s.artist && s.artist !== '—' ? `<i>${esc(s.artist)}</i>` : ''}</div>${chips ? `<div class="pf-chips">${chips}</div>` : ''}</div>
     <div class="pf2-c">${parts.map((p, i) => {
-      const rep = +(p.repeat || p.reps || 0);
+      const rfs = pRfAll(parts), rep = +(p.repeat || p.reps || 0);
       return `<div class="pf2-row">${one ? '' : `<div class="pf2-pn"><b>${esc(p.name || 'Partie ' + (i + 1))}</b>${rep > 1 ? `<span>×${rep}</span>` : ''}</div>`}
-        <div class="pf2-b"><div class="pf2-line"><div class="pf2-chs">${p.chords.map(c => `<div class="pf2-ch"><b>${esc(c.name)}</b>${chordSVG(c, {size: big ? .9 : .75, light: pLight()})}</div>`).join('') || '<span class="pf2-no">—</span>'}</div>
+        <div class="pf2-b"><div class="pf2-line"><div class="pf2-chs">${p.chords.map(c => c.rf ? `<div class="pf2-ch rf"><b>${esc(c.name || 'Arpège')}<sup>*${rfs.indexOf(c) + 1}</sup></b></div>` : `<div class="pf2-ch"><b>${esc(c.name)}</b>${chordSVG(c, {size: big ? .9 : .75, light: pLight()})}</div>`).join('') || '<span class="pf2-no">—</span>'}</div>
         ${pHas(p) ? `<div class="pf2-way">${pPrintWay(p, 0, true)}</div>` : ''}</div>
+        ${pRiffs(p, rfs)}
         ${p.note ? `<div class="pf2-note">${esc(p.note)}</div>` : ''}</div></div>`;
     }).join('')}
     ${s.memo ? `<div class="pf2-row pf2-memo">${pMedi('neutre', 18)}<span>${esc(s.memo)}</span></div>` : ''}</div>
@@ -15074,9 +15150,15 @@ function pArpLines(p, mini) {
   return `<div class="pfa-w">${out}${mini ? '' : '<div class="pfa-lg">1 = Mi aigu (en haut) … 6 = Mi grave (en bas). Gros point = la basse, au pouce.</div>'}</div>`;
 }
 // les accords du morceau, une seule fois (dans l'ordre d'apparition)
+// 03/12 : un arpège glissé parmi les accords (39-9998) : un astérisque à sa place, ses notes sous la partie
+const pRfAll = parts => (parts || []).flatMap(p => (p.chords || []).filter(c => c.rf));
+function pRiffs(p, rfs) {
+  const l = (p.chords || []).filter(c => c.rf && Array.isArray(c.arpN) && c.arpN.some(a => a && a.length)); if (!l.length || typeof rfTabSVG !== 'function') return '';
+  return `<div class="pf2-rfs">${l.map(c => `<div class="pf2-rf"><b>*${rfs.indexOf(c) + 1} ${esc(c.name || 'Arpège')}</b>${rfTabSVG(c, {num: 1, gx: 18, gy: 10})}</div>`).join('')}</div>`;
+}
 function pUniqueChords(s) {
   const seen = new Set(), out = [];
-  (s.parts || []).forEach(p => p.chords.forEach(c => { if (!seen.has(c.name)) { seen.add(c.name); out.push(c); } }));
+  (s.parts || []).forEach(p => p.chords.forEach(c => { if (c.rf) return; if (!seen.has(c.name)) { seen.add(c.name); out.push(c); } }));
   return out;
 }
 const pBubble = (txt, lyr) => `<div class="pf-say">${pMedi('neutre', 22)}<div class="pf-b${lyr ? ' lyr' : ''}">${lyr ? lyricsPreviewHTML(txt) : esc(txt)}</div></div>`;
@@ -23458,6 +23540,239 @@ function cpaPickFam(k) {
 (function cpaInit() {
   if (!(typeof fsBeta === 'function' && fsBeta())) return;
   const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { cpaDecorate(); } catch (e) {} return r; };
+})();
+/* ═══════ Un arpège parmi les accords (bêta, 03/12, choix de Lucas : section 3 de la maquette 5gVq9otiSZZSuu1z7rMAsa) ═══════
+   Dans une partie en accords, « + Accord » propose d'abord « Arpège » : un accord vide qui se pose comme les autres
+   (où on veut dans la suite, plusieurs fois si besoin). Pointillés orange tant qu'il est vide ; une fois écrit, il garde
+   son petit aperçu et peut être renommé (« Riff »). Le toucher ouvre ses notes : six cordes, case par case (pas de son
+   de synthèse : Lucas les retire de l'appli).
+   Rangé comme un accord : {name, rf: 1, arpN: [[{s, f}]…], frets: tout à -1} (s = corde, 0 = Mi grave ; f = case).
+   - Sur une prise : il se cale comme un accord (39-9994), étiquette orange en pointillés.
+   - Sur les flèches : absent par défaut ; s'il est glissé sur les flèches au calage, il devient une petite mesure en
+     pause, à toucher (ou survoler) pour voir ses notes en infobulle.
+   - PDF : un astérisque à sa place dans la ligne des accords, et ses notes en dessous (36-print.js).
+   - Ni dans les doigtés de la fiche, ni dans la liste des accords du PDF, ni dans les mini-cours de Médi. */
+const rfIs = c => !!(c && c.rf);
+const rfHas = c => rfIs(c) && Array.isArray(c.arpN) && c.arpN.some(a => a && a.length);
+const RF = {pi: 0, ci: 0, sel: null};
+const RF_TAB = '<svg class="rf-ic" viewBox="0 0 46 34" aria-hidden="true"><g class="l"><path d="M2 3H44M2 8.6H44M2 14.2H44M2 19.8H44M2 25.4H44M2 31H44"/></g><g class="n"><circle cx="7" cy="31" r="2.8"/><circle cx="15" cy="19.8" r="2.8"/><circle cx="23" cy="14.2" r="2.8"/><circle cx="31" cy="8.6" r="2.8"/><circle cx="39" cy="14.2" r="2.8"/></g></svg>';
+function rfNew() {
+  const c = newChord(''); c.name = 'Arpège'; c.rf = 1; c.arpN = Array.from({length: 8}, () => []); return c;
+}
+// les notes, en tablature : corde 1 (Mi aigu) en haut ; num = les cases écrites, sinon des points
+function rfTabSVG(c, o = {}) {
+  const N = (c && c.arpN) || [], n = Math.max(1, N.length), gx = o.gx || 16, gy = o.gy || 7, ox = 3, oy = o.num ? 6 : 4, W = ox * 2 + n * gx, H = oy * 2 + 5 * gy;
+  let s = `<svg class="rft${o.cls ? ' ' + o.cls : ''}" viewBox="0 0 ${W} ${H}" width="${o.w || W}" aria-hidden="true"><g class="l">`;
+  for (let r = 0; r < 6; r++) s += `<path d="M${ox} ${oy + r * gy}H${W - ox}"/>`;
+  s += '</g>';
+  N.forEach((st, k) => (st || []).forEach(x => {
+    const cx = ox + (k + .5) * gx, cy = oy + (5 - x.s) * gy;
+    s += o.num ? `<rect class="n" x="${cx - gy * .62}" y="${cy - gy * .62}" width="${gy * 1.24}" height="${gy * 1.24}" rx="${gy * .3}"/><text class="t" x="${cx}" y="${cy + gy * .36}" font-size="${gy}">${x.f}</text>`
+      : `<circle class="n" cx="${cx}" cy="${cy}" r="${Math.min(gx, gy) * .36}"/>`;
+  }));
+  return s + '</svg>';
+}
+
+/* ── 1. « + Accord » : la tuile « Arpège » en tête des plus joués (parties en accords seulement) ── */
+{ const _s = edCpSheet; edCpSheet = function () {
+  _s.apply(this, arguments);
+  if (!(typeof cpaOn === 'function' && cpaOn()) || cp.tab === 'mine') return;
+  const g = document.querySelector('#cp-sheet .cpa-g.top'), p = draft && draft.parts[cp.pi]; if (!g || !p || crArp(p) || g.querySelector('.rf')) return;
+  g.insertAdjacentHTML('afterbegin', `<button type="button" class="cp-cell rf" onclick="rfAdd()" aria-label="Ajouter un arpège parmi les accords">${RF_TAB}<b>Arpège</b></button>`);
+  const last = g.lastElementChild; if (last && g.children.length > 8) last.remove();   // toujours deux rangées
+}; }
+function rfAdd() {
+  const pi = Math.min(cp.pi, draft.parts.length - 1), p = draft.parts[pi]; if (!p) return;
+  const c = rfNew(); p.chords.push(c); cp.ed = false;
+  renderParts(); setTimeout(() => rfOpen(pi, p.chords.length - 1), 60);
+}
+
+/* ── 2. dans la partie : la tuile (pointillés orange vide, aperçu une fois écrite) ── */
+function rfDecorate() {
+  if (!(typeof cpaOn === 'function' && cpaOn())) return;
+  document.querySelectorAll('#parts-ed .part-card').forEach(card => {
+    const p = draft.parts[+card.dataset.i]; if (!p || !p.chords.some(rfIs)) return;
+    card.querySelectorAll('.ed-chs .ed-ct:not(.add)').forEach((el, ci) => {
+      const c = p.chords[ci]; if (!rfIs(c)) return;
+      const x = el.querySelector('.ed-ctx'), full = rfHas(c);
+      el.classList.add('rf'); el.classList.toggle('full', full); el.classList.remove('todo');
+      el.title = 'Écrire les notes';
+      el.innerHTML = `<b>${esc(c.name || 'Arpège')}</b>${full ? rfTabSVG(c, {gx: 7, gy: 5, w: 52}) : RF_TAB}${full ? '' : '<em>à écrire</em>'}`;
+      if (x) el.prepend(x);
+    });
+  });
+}
+{ const _pop = crChordPop; crChordPop = function (pi, ci) {
+  const c = draft && draft.parts[pi] && draft.parts[pi].chords[ci];
+  if (rfIs(c)) { rfOpen(pi, ci); return; }
+  return _pop.apply(this, arguments);
+}; }
+
+/* ── 3. ses notes : six cordes, case par case ── */
+function rfC() { const p = draft && draft.parts[RF.pi]; return p && p.chords[RF.ci]; }
+function rfOpen(pi, ci) {
+  RF.pi = pi; RF.ci = ci; RF.sel = null;
+  const c = rfC(); if (!rfIs(c)) return;
+  if (!Array.isArray(c.arpN) || !c.arpN.length) c.arpN = Array.from({length: 8}, () => []);
+  let h = $('rf-sh');
+  if (!h) { document.body.insertAdjacentHTML('beforeend', '<div class="rf-bg" id="rf-bg" onclick="rfClose()"></div><div class="rf-sh" id="rf-sh" role="dialog" aria-modal="true" aria-label="Les notes de l’arpège"></div>'); h = $('rf-sh'); }
+  rfRender();
+  requestAnimationFrame(() => { $('rf-bg').classList.add('on'); h.classList.add('on'); });
+}
+function rfClose() {
+  const h = $('rf-sh'), b = $('rf-bg'); if (!h) return;
+  const c = rfC(); if (c) { const nm = h.querySelector('.rf-nm'); if (nm) c.name = (nm.value.trim() || 'Arpège').slice(0, 12); }
+  h.classList.remove('on'); b.classList.remove('on');
+  setTimeout(() => { h.remove(); b.remove(); }, 220);
+  renderParts();
+}
+function rfGrid(c) {
+  const N = c.arpN, n = N.length, gx = 38, gy = 30, ox = 22, oy = 18, W = ox + n * gx + 6, H = oy + 5 * gy + 30, sel = RF.sel;
+  let s = `<svg class="rf-grid" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" onclick="rfTap(event)" role="img" aria-label="Six cordes : touche une corde au bon moment">`;
+  for (let k = 0; k < n; k++) s += `<rect x="${ox + k * gx + 2}" y="4" width="${gx - 4}" height="${5 * gy + 28}" rx="9" class="col${k % 2 ? ' et' : ''}${sel && sel.k === k ? ' on' : ''}"/>`;
+  for (let r = 0; r < 6; r++) { const y = oy + r * gy; s += `<line x1="${ox}" y1="${y}" x2="${W - 4}" y2="${y}" class="str" stroke-width="${(1 + r * .3).toFixed(2)}"/><text x="${ox - 12}" y="${y + 4}" class="sn">${r + 1}</text>`; }
+  for (let k = 0; k < n; k++) {
+    (N[k] || []).forEach(o => { const x = ox + (k + .5) * gx, y = oy + (5 - o.s) * gy; s += `<rect x="${x - 13}" y="${y - 12}" width="26" height="24" rx="8" class="nt"/><text x="${x}" y="${y + 5}" class="nf">${o.f}</text>`; });
+    for (let r = 0; r < 6; r++) s += `<rect class="hit" data-k="${k}" data-n="${r + 1}" x="${ox + k * gx}" y="${oy + r * gy - gy / 2}" width="${gx}" height="${gy}" fill="transparent"/>`;
+    s += `<text x="${ox + (k + .5) * gx}" y="${H - 6}" class="ct${k % 2 ? ' et' : ''}">${k % 2 ? 'et' : (k / 2) % 4 + 1}</text>`;
+  }
+  if (sel) s += `<circle cx="${ox + (sel.k + .5) * gx}" cy="${oy + (sel.n - 1) * gy}" r="14" class="selc"/>`;
+  return s + '</svg>';
+}
+function rfRender() {
+  const h = $('rf-sh'), c = rfC(); if (!h || !c) return;
+  const p = draft.parts[RF.pi], n = p.chords.length, sel = RF.sel;
+  const at = sel ? ((c.arpN[sel.k] || []).find(o => o.s === 6 - sel.n) || {}).f : null;
+  const pick = sel ? `<div class="rf-pick"><p>Corde ${sel.n}, sur le ${sel.k % 2 ? ((sel.k - 1) / 2) % 4 + 1 + ' et' : (sel.k / 2) % 4 + 1} : quelle case ?</p><div class="rf-pb">${['x', 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(v => `<button type="button" class="${v === 'x' ? 'x' : ''}${at === v ? ' on' : ''}" onclick="rfSet(${v === 'x' ? "'x'" : v})" aria-label="${v === 'x' ? 'Pas de note' : 'Case ' + v}">${v === 'x' ? '×' : v}</button>`).join('')}</div></div>` : '';
+  const acts = [];
+  if (RF.ci > 0) acts.push(['lt', 'Le mettre avant', 'rfMove(-1)']);
+  if (RF.ci < n - 1) acts.push(['rt', 'Le mettre après', 'rfMove(1)']);
+  acts.push(['trash', 'Retirer', 'rfDel()']);
+  const nm = h.querySelector('.rf-nm'), name = nm ? nm.value : c.name;
+  const sc = h.querySelector('.rf-gw'), left = sc ? sc.scrollLeft : 0;
+  h.innerHTML = `<span class="rf-grab" aria-hidden="true"></span>
+    ${mediBulle('contente', 'Touche une corde au bon moment, puis choisis la case.', {size: 32, anim: 'blink', cls: 'rf-say'})}
+    <div class="rf-hd"><input class="rf-nm" value="${esc(name || 'Arpège')}" maxlength="12" aria-label="Le nom de l’arpège" onfocus="this.select()">${fpActs(acts)}</div>
+    <div class="rf-gw">${rfGrid(c)}</div>${pick}
+    <div class="rf-ft"><button type="button" class="rf-b" onclick="rfClear()"${rfHas(c) ? '' : ' disabled'}>Effacer</button>${c.arpN.length < 32 ? '<button type="button" class="rf-b" onclick="rfMore()">+ 8 notes</button>' : '<span></span>'}<button type="button" class="rf-ok" onclick="rfClose()">Garder</button></div>`;
+  const g2 = h.querySelector('.rf-gw'); if (g2) g2.scrollLeft = left;
+}
+function rfTap(e) {
+  const hit = e.target.closest('.hit'); if (!hit) return;
+  const k = +hit.dataset.k, n = +hit.dataset.n, s = RF.sel;
+  RF.sel = s && s.k === k && s.n === n ? null : {k, n};
+  rfRender();
+  const pk = document.querySelector('#rf-sh .rf-pick'); if (pk) pk.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+}
+function rfSet(v) {
+  const c = rfC(), s = RF.sel; if (!c || !s) return;
+  const si = 6 - s.n, st = (c.arpN[s.k] || []).filter(o => o.s !== si);
+  if (v !== 'x') st.push({s: si, f: v});
+  c.arpN[s.k] = st; RF.sel = null; rfRender();
+}
+function rfClear() { const c = rfC(); if (!c) return; c.arpN = c.arpN.map(() => []); RF.sel = null; rfRender(); }
+function rfMore() { const c = rfC(); if (!c || c.arpN.length >= 32) return; for (let k = 0; k < 8; k++) c.arpN.push([]); rfRender(); const g = document.querySelector('#rf-sh .rf-gw'); if (g) g.scrollLeft = g.scrollWidth; }
+function rfMove(d) {
+  const cs = draft.parts[RF.pi].chords, j = RF.ci + d; if (j < 0 || j >= cs.length) return;
+  const nm = document.querySelector('#rf-sh .rf-nm'); if (nm) cs[RF.ci].name = (nm.value.trim() || 'Arpège').slice(0, 12);
+  [cs[RF.ci], cs[j]] = [cs[j], cs[RF.ci]]; RF.ci = j; rfRender(); renderParts();
+}
+function rfDel() {
+  const pi = RF.pi, ci = RF.ci, cs = draft.parts[pi].chords, c = cs.splice(ci, 1)[0];
+  const h = $('rf-sh'), b = $('rf-bg'); if (h) { h.classList.remove('on'); b.classList.remove('on'); setTimeout(() => { h.remove(); b.remove(); }, 220); }
+  renderParts();
+  toast((c.name || 'Arpège') + ' retiré', false, () => { draft.parts[pi].chords.splice(ci, 0, c); renderParts(); });
+}
+
+/* ── 4. caler : sur la prise comme un accord ; sur les flèches, il devient une mesure en pause ── */
+{ const _cp = calPins; calPins = function () {
+  const r = _cp.apply(this, arguments);
+  try { const p = calP(), w = $('cal-w'); if (p && w) w.querySelectorAll('.cal-pin').forEach((b, j) => { const o = calPts(p)[j]; if (o && rfIs(p.chords[o.c])) b.classList.add('rf'); }); } catch (e) {}
+  return r;
+}; }
+function rfCalDress() {
+  const p = typeof calP === 'function' && calP(), w = $('cal-w'); if (!p || !w) return;
+  w.querySelectorAll('.cal-ch').forEach(b => { const c = p.chords[+b.dataset.c]; if (!rfIs(c) || b.classList.contains('rf')) return;
+    b.classList.add('rf'); const sv = b.querySelector('svg'); if (sv) sv.outerHTML = rfHas(c) ? rfTabSVG(c, {gx: 6, gy: 4.4, w: 42}) : RF_TAB; });
+}
+// sur les flèches : l'arpège n'y est que s'il a été glissé dessus
+const rfInArw = (p, k) => !!(p.cal && p.cal.k === 'arw' && (p.cal.pts || []).some(o => o.c === k));
+{ const _a = flrAltHTML; flrAltHTML = function (p) {
+  if (!p || pWay(p) === 'arp' || !(p.chords || []).some(rfIs)) return _a.apply(this, arguments);
+  let out = '', seg = [];
+  const flush = () => { if (seg.length) out += _a.call(this, Object.assign({}, p, {chords: seg})); seg = []; };
+  p.chords.forEach((c, k) => {
+    if (!rfIs(c)) { seg.push(c); return; }
+    if (!rfInArw(p, k)) return;
+    flush();
+    out += `<div class="flr-ab rf"><span class="cl">${esc(c.name || 'Arpège')}</span><button type="button" class="rf-ps" onclick="rfTip(this,event)" onpointerenter="if(event.pointerType==='mouse')rfTip(this,event,1)" onpointerleave="if(event.pointerType==='mouse')rfTipOff()" data-pi="${esc(c.id || '')}" aria-label="Voir les notes de ${esc(c.name || 'l’arpège')}">${RF_TAB}</button></div>`;
+  });
+  flush();
+  return out || _a.call(this, Object.assign({}, p, {chords: p.chords.filter(c => !rfIs(c))}));
+}; }
+function rfFind(id) {
+  const ss = [typeof draft !== 'undefined' && draft, typeof cur !== 'undefined' && cur].filter(Boolean);
+  for (const s of ss) for (const p of s.parts || []) for (const c of p.chords || []) if (c.id === id) return c;
+  return null;
+}
+function rfTip(b, e, hover) {
+  if (e) e.stopPropagation();
+  const t0 = $('rf-tip'); if (t0 && t0._b === b && !hover) { rfTipOff(); return; }
+  rfTipOff();
+  const c = rfFind(b.dataset.pi); if (!c) return;
+  document.body.insertAdjacentHTML('beforeend', `<div class="rf-tip" id="rf-tip" role="tooltip"><b>${esc(c.name || 'Arpège')}</b>${rfHas(c) ? rfTabSVG(c, {num: 1, gx: 20, gy: 11}) : '<em>Pas encore de notes</em>'}</div>`);
+  const t = $('rf-tip'), r = b.getBoundingClientRect(), tw = t.offsetWidth, th = t.offsetHeight;
+  t._b = b;
+  t.style.left = Math.max(8, Math.min(innerWidth - tw - 8, r.left + r.width / 2 - tw / 2)) + 'px';
+  t.style.top = (r.top - th - 10 < 8 ? r.bottom + 10 : r.top - th - 10) + 'px';
+  setTimeout(() => document.addEventListener('pointerdown', rfTipOut, {once: true}), 0);
+}
+function rfTipOut(e) { if (!(e.target.closest && e.target.closest('.rf-ps'))) rfTipOff(); }
+function rfTipOff() { const t = $('rf-tip'); if (t) t.remove(); }
+
+/* ── 5. la fiche : à la place du doigté, ses notes ── */
+function rfSheetDress() {
+  const s = typeof cur !== 'undefined' && cur; if (!s) return;
+  (s.parts || []).forEach((p, i) => {
+    if (!(p.chords || []).some(rfIs)) return;
+    const b = $('pvb-' + i), row = b && b.querySelector('.chords-row'); if (!row) return;
+    row.querySelectorAll('.chord-cell').forEach((el, j) => { const c = p.chords[j]; if (!rfIs(c) || el.classList.contains('rf')) return;
+      el.classList.add('rf'); el.innerHTML = `${rfHas(c) ? rfTabSVG(c, {num: 1, gx: 14, gy: 8, cls: 'big'}) : RF_TAB}<div class="cn">${esc(c.name || 'Arpège')}</div>`; });
+  });
+}
+
+(function rfInit() {
+  if (!(typeof fsBeta === 'function' && fsBeta())) return;
+  const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { rfDecorate(); rfCalDress(); } catch (e) {} return r; };
+  const _vs = viewSheet; viewSheet = async function () { const r = await _vs.apply(this, arguments); try { rfSheetDress(); } catch (e) {} return r; };
+  // Médi ne fait pas de mini-cours sur un arpège (ce n'est pas un doigté)
+  if (typeof mcrScan === 'function') { const _m = mcrScan; mcrScan = function (s) { return _m.call(this, s && Object.assign({}, s, {parts: (s.parts || []).map(p => Object.assign({}, p, {chords: (p.chords || []).filter(c => !rfIs(c))}))})); }; }
+  addEventListener('scroll', rfTipOff, {passive: true, capture: true});
+})();
+/* ═══════ Créer (bêta, 03/12, Lucas : « je ne vois pas où ajouter mes prises ») : « Mes prises » juste au-dessus des Tutos ═══════
+   Le même bloc que dans la fiche (pochettes, « Enregistrer » : audio ou vidéo). Le rythme, lui, s'enregistre dans sa partie.
+   Pendant l'enregistrement, « cur » désigne le brouillon (crEditEnter, 39-9958) : rien n'est gardé avant « Terminé ». */
+function crMpRender() {
+  let h = $('cr-mp'); const tut = $('cr-tut');
+  if (!(typeof crOn === 'function' && crOn()) || curView !== 'ed' || !draft || !tut) { if (h) h.remove(); return; }
+  if (!h) { tut.insertAdjacentHTML('beforebegin', '<section id="cr-mp" class="fp-sec"></section>'); h = $('cr-mp'); }
+  const ms = (draft.media || []).filter(m => m.kind === 'video' || m.kind === 'audio').slice().sort((a, b) => (b.at || 0) - (a.at || 0));
+  h.innerHTML = `<div class="fp-sh"><div><b>Mes prises</b><small>${ms.length ? 'pour toi, et pour ton profil' : 'un audio ou une vidéo du morceau'}</small></div><button type="button" class="fp-recb" onclick="crMpRec(this)">${FT_REC}Enregistrer</button></div>`
+    + (ms.length ? `<div class="fp-grid">${ms.map(fpPoch).join('')}</div>`
+      : `<div class="fp-empty">${mediSVG('curieuse', {size: 40})}<p>Filme-toi une fois : dans trois mois, tu sauras comment tu le jouais.</p></div>`);
+  fpHydrate(h);
+}
+function crMpRec(el) {
+  crEditEnter(); stopPlay();
+  fpPopOpen(el, `<div class="fp-rr top">${fpMedi('fp-idle')}<p class="fp-said">Un audio ou une vidéo du morceau, pour tes prises et ton profil.</p></div>
+    <div class="fp-three two"><button type="button" onclick="fpRecGo('audio')">${FP_RECM}<b>${fpI('mic')}Audio</b><small>mes prises</small></button><i class="sep" aria-hidden="true"></i>
+    <button type="button" onclick="fpRecGo('video')">${FP_RECM}<b>${fpI('cam')}Vidéo</b><small>mes prises</small></button></div>`, 'fp-rp fp-pick');
+}
+(function crMpInit() {
+  if (!(typeof fsBeta === 'function' && fsBeta())) return;
+  const _t = crTutRender; crTutRender = function () { const r = _t.apply(this, arguments); try { crMpRender(); } catch (e) {} return r; };
+  // une pochette touchée dans Créer : la prise du brouillon
+  const _m = fpMediaPop; fpMediaPop = function () { if (typeof crOn === 'function' && crOn() && curView === 'ed') crEditEnter(); return _m.apply(this, arguments); };
 })();
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {

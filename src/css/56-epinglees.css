@@ -49,3 +49,8 @@ body.pfe-drag #plus-body .pfe-src{opacity:.5}
 .pfe-cam .fp-ic{width:13px!important;height:13px!important}
 /* espacements (Lucas, 03/12) : épinglées → onglets 24 px, onglets → fiches 12 px */
 body.beta #plus-body .pf-tabs{margin:6px 0 -6px}
+/* 03/12 (Lucas) : en glissant, la 4e place sortait du cadre : pendant le glisser, les épinglées se serrent pour tenir dedans */
+.pfe-dz .pfe-row>.pfe-pt,.pfe-dz .pfe-row>.pfe-ph{flex:1 1 0;min-width:0;width:auto;max-width:80px}
+.pfe-dz .pfe-row>.pfe-pt .ds-pc,.pfe-dz .pfe-row>.pfe-pt .pfe-tk{width:100%!important;height:auto!important;aspect-ratio:1}
+.pfe-dz .pfe-row>.pfe-ph{height:auto;aspect-ratio:1;align-self:flex-start}
+.pfe-dz .pfe-row>.pfe-pt.pfe-src{display:none}

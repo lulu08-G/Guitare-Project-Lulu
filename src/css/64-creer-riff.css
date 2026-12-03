@@ -1,0 +1,70 @@
+/* 03/12 — un arpège parmi les accords (bêta) : tuile, notes, calage, fiche, PDF */
+.rf-ic{width:44px;height:32px}.rf-ic .l path{fill:none;stroke:var(--gold);stroke-width:1;opacity:.55}.rf-ic .n circle{fill:var(--gold)}
+.rft .l path{fill:none;stroke:var(--cream4);stroke-width:1}
+.rft .n{fill:var(--gold)}
+.rft .t{fill:var(--bg);font-family:var(--sans);font-weight:800;text-anchor:middle}
+/* « + Accord » : la tuile Arpège */
+.cpa-g .cp-cell.rf{background:none;border:1.5px dashed var(--gold);color:var(--gold)}
+.cpa-g .cp-cell.rf b{font-size:14px;color:var(--gold)}
+/* dans la partie */
+#v-ed .part-card.cpa .ed-ct.rf{background:none;border:1.5px dashed var(--gold);justify-content:center;gap:4px}
+#v-ed .part-card.cpa .ed-ct.rf b{font-size:14px;color:var(--gold)}
+#v-ed .part-card.cpa .ed-ct.rf em{color:var(--gold);opacity:.8}
+#v-ed .part-card.cpa .ed-ct.rf.full{background:color-mix(in srgb,var(--gold) 10%,var(--card2));border-style:solid}
+#v-ed .part-card.cpa .ed-ct.rf.full b{color:var(--cream)}
+#v-ed .part-card.cpa .ed-ct.rf .rft{width:min(100%,52px);height:auto}
+/* les notes : feuille du bas */
+.rf-bg{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.55);opacity:0;transition:opacity .2s}
+.rf-bg.on{opacity:1}
+.rf-sh{position:fixed;left:0;right:0;bottom:0;z-index:901;max-width:560px;margin:0 auto;max-height:88vh;overflow-y:auto;padding:10px 16px calc(16px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:var(--card);transform:translateY(100%);transition:transform .22s var(--ease-out)}
+.rf-sh.on{transform:none}
+.rf-grab{display:block;width:40px;height:4px;border-radius:2px;background:var(--card3);margin:0 auto 12px}
+.rf-say{margin-bottom:10px}
+.rf-hd{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.rf-nm{flex:1;min-width:0;min-height:44px;padding:0 4px;border:0;border-bottom:1.5px dashed var(--card3);background:none;color:var(--cream);font:800 22px var(--display)}
+.rf-nm:focus{outline:none;border-bottom-color:var(--gold)}
+.rf-gw{overflow-x:auto;margin:0 -4px;padding:0 4px 4px;scrollbar-width:thin}
+.rf-grid{display:block;touch-action:pan-x}
+.rf-grid .col{fill:var(--bg2)}.rf-grid .col.et{fill:none}.rf-grid .col.on{fill:color-mix(in srgb,var(--gold) 14%,var(--card))}
+.rf-grid .str{stroke:var(--cream4)}
+.rf-grid .sn{fill:var(--cream4);font:600 11px var(--sans);text-anchor:middle}
+.rf-grid .nt{fill:var(--gold)}
+.rf-grid .nf{fill:var(--bg);font:800 13px var(--sans);text-anchor:middle;pointer-events:none}
+.rf-grid .ct{fill:var(--cream3);font:700 11px var(--sans);text-anchor:middle}.rf-grid .ct.et{fill:var(--cream4);font-weight:500}
+.rf-grid .selc{fill:none;stroke:var(--gold);stroke-width:2.5}
+.rf-grid .hit{cursor:pointer}
+.rf-pick p{margin:10px 2px 8px;color:var(--cream2);font:600 13px var(--sans)}
+.rf-pb{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.rf-pb::-webkit-scrollbar{display:none}
+.rf-pb button{flex:none;width:44px;height:44px;border:0;border-radius:14px;background:var(--card3);color:var(--cream);font:800 16px var(--display);cursor:pointer}
+.rf-pb button.x{color:var(--cream3)}
+.rf-pb button.on{background:var(--gold);color:var(--bg)}
+.rf-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+.rf-b{min-height:44px;padding:0 14px;border:0;border-radius:22px;background:var(--card3);color:var(--cream2);font:600 14px var(--sans);cursor:pointer}
+.rf-b:disabled{opacity:.4;cursor:default}
+.rf-ok{min-height:44px;padding:0 22px;border:0;border-radius:22px;background:var(--gold);color:var(--bg);font:700 15px var(--sans);cursor:pointer}
+/* calage */
+.cal-ch.rf{border:1.5px dashed var(--gold);background:none}
+.cal-ch.rf b{font-size:13px;color:var(--gold)}
+.cal-pin.rf{background:none;border:1.5px dashed var(--gold);color:var(--gold);line-height:23px}
+.cal-pin.rf::after{background:var(--gold)}
+.cal-pin.rf.on{background:var(--gold);color:var(--bg);border-style:solid}
+/* sur les flèches : une petite mesure en pause, à toucher */
+.flr-ab.rf .cl{color:var(--gold)}
+.rf-ps{display:flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;padding:0 6px;border:1.5px dashed var(--gold);border-radius:12px;background:none;cursor:pointer}
+.rf-ps .rf-ic{width:36px;height:26px}
+.rf-tip{position:fixed;z-index:950;max-width:calc(100vw - 16px);overflow-x:auto;padding:10px 12px;border-radius:16px;background:var(--card2);box-shadow:var(--shadow);pointer-events:none}
+.rf-tip b{display:block;margin-bottom:6px;font:800 15px var(--display);color:var(--cream)}
+.rf-tip em{font:500 12px var(--sans);color:var(--cream3)}
+.rf-tip .rft{display:block}
+/* la fiche : ses notes à la place du doigté */
+.chords-row .chord-cell.rf{justify-content:center}
+.chords-row .chord-cell.rf .rft{max-width:100%;height:auto}
+.chords-row .chord-cell.rf .cn{color:var(--gold)}
+/* PDF */
+.pf2-ch.rf b{color:var(--p-acc-txt)}
+.pf2-ch.rf sup{font-size:.6em;margin-left:1px}
+.pf2-rfs{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:6px}
+.pf2-rf b{display:block;margin-bottom:3px;font:700 12px var(--sans);color:var(--p-acc-txt)}
+.pg .rft .l path{stroke:var(--p-mist)}
+.pg .rft .n{fill:var(--p-bg)}
+.pg .rft .t{fill:var(--p-ink)}
