@@ -6193,6 +6193,129 @@ body.no-prof .prn .flr-lun{display:none}
 .pg .rft .l path{stroke:var(--p-mist)}
 .pg .rft .n{fill:var(--p-bg)}
 .pg .rft .t{fill:var(--p-ink)}
+/* ═══════ MON COFFRE (bêta, 03/12) : haut de C1 (outils + M'enregistrer), bas de C2 (prises par jour) ═══════ */
+.cof{padding-top:14px;padding-bottom:110px}
+.cof-h h1{margin:4px 2px 14px;font:800 28px var(--display);color:var(--cream);letter-spacing:-.01em}
+.cof-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cof-tool{display:flex;align-items:center;gap:10px;min-height:72px;padding:10px 12px;border:0;border-radius:18px;background:var(--card);color:var(--cream);text-align:left;cursor:pointer;min-width:0}
+.cof-tool:active{transform:scale(.97)}
+.cof-tool b{display:block;font:800 16px var(--display)}
+.cof-tool small{display:block;font:500 11.5px var(--sans);color:var(--cream3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cof-tool>span:last-child{min-width:0}
+.cof-tool .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--card2);display:flex;align-items:center;justify-content:center}
+.cof-tool .ic.acc-w svg{width:28px;height:28px}
+.cof-met{width:30px;height:34px;overflow:visible}
+.cof-met .b{fill:none;stroke:var(--gold);stroke-width:7;stroke-linejoin:round}
+.cof-met .pd line{stroke:var(--cream);stroke-width:6;stroke-linecap:round}
+.cof-met .pd rect{fill:var(--gold)}
+.cof-met .pv{fill:var(--cream)}
+.cof-met .pd{transform-origin:34px 86px;animation:cofPend 2.4s ease-in-out infinite}
+@keyframes cofPend{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+/* M'enregistrer : la carte claire, Médi et le rond rouge */
+.cof-rec{margin-top:12px;display:flex;align-items:center;gap:8px;padding:10px 12px 10px 10px;border-radius:22px;background:var(--cream);color:var(--bg)}
+.cof-rb{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:56px;padding:2px 4px;border:0;background:none;color:inherit;text-align:left;cursor:pointer;border-radius:16px}
+.cof-rb:active{transform:scale(.97)}
+.cof-rb .rd{position:relative;flex:none;display:flex}
+.cof-rb .rd em{position:absolute;right:-3px;bottom:1px;width:16px;height:16px;border-radius:8px;background:var(--terra);border:2.5px solid var(--cream);animation:cofPulse 1.6s ease-in-out infinite}
+@keyframes cofPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.cof-rb b{display:block;font:800 19px var(--display)}
+.cof-rb small{display:block;font:500 12.5px var(--sans);color:var(--cream4)}
+.cof-seg{flex:none;display:flex;background:var(--cream2);border-radius:18px;padding:3px}
+.cof-seg button{min-height:38px;min-width:44px;padding:0 10px;border:0;border-radius:15px;background:none;font:700 12px var(--sans);color:var(--bg);cursor:pointer}
+.cof-seg button.on{background:var(--bg);color:var(--cream)}
+/* les prises, par jour */
+.cof-t{margin:22px 2px 0;font:800 20px var(--display);color:var(--cream)}
+.cof-day{font:700 13px var(--sans);color:var(--cream3);margin:14px 2px 8px}
+.cof-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cof-g .fp-po{padding:5px 5px 8px;border-radius:16px}
+.cof-g .fp-th{height:auto;aspect-ratio:1;border-radius:12px}
+.cof-g .fp-po b{font-size:12.5px}
+.cof .fp-empty{margin-top:10px}
+.cof-lab{display:block;margin:26px auto 0;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:none;color:var(--cream3);font:600 13px var(--sans);cursor:pointer}
+/* relier une prise */
+.cof-sh .cof-nm{display:block;width:100%}
+.cof-ll{margin:16px 2px 2px;font:700 13px var(--sans);color:var(--cream3)}
+.cof-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 12px;margin-top:8px;border:1.5px solid transparent;border-radius:16px;background:var(--card2);color:var(--cream);text-align:left;cursor:pointer}
+.cof-opt.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--card2))}
+.cof-opt .oi{flex:none;width:36px;height:36px;border-radius:11px;background:var(--card3);display:flex;align-items:center;justify-content:center}
+.cof-opt .oi svg{width:20px;height:20px;fill:none;stroke:var(--cream);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cof-opt .oi .medi svg,.cof-opt .oi>svg.medi{stroke:none}
+.cof-opt .oi .dsh{width:16px;height:2px;border-radius:1px;background:var(--cream3)}
+.cof-opt .ot{flex:1;min-width:0}
+.cof-opt b{display:block;font:700 14.5px var(--sans)}
+.cof-opt small{display:block;font:500 12px var(--sans);color:var(--cream3)}
+.cof-opt .rdo{flex:none;width:22px;height:22px;border-radius:11px;border:2px solid var(--cream4);box-sizing:border-box;transition:border .18s}
+.cof-opt.on .rdo{border:7px solid var(--gold)}
+.cof-q{display:block;width:100%;box-sizing:border-box;margin-top:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--card3);border-radius:14px;background:var(--bg);color:var(--cream);font:500 15px var(--sans)}
+.cof-q:focus{outline:none;border-color:var(--gold)}
+.cof-res button{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 6px;border:0;border-radius:12px;background:none;color:var(--cream);text-align:left;cursor:pointer}
+.cof-res button.on{background:var(--acc-soft)}
+.cof-res button>:first-child{flex:none;width:40px;height:40px;border-radius:9px;overflow:hidden}
+.cof-res b{display:block;font:700 14px var(--sans)}
+.cof-res small{display:block;font:500 12px var(--sans);color:var(--cream3)}
+.cof-shs{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none}
+.cof-shs button{flex:none;width:76px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:5px;border:1.5px solid transparent;border-radius:14px;background:none;color:var(--cream);cursor:pointer}
+.cof-shs button.on{border-color:var(--gold)}
+.cof-shs button>:first-child{width:56px;height:56px;border-radius:12px;overflow:hidden}
+.cof-shs b{width:100%;font:600 11.5px var(--sans);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cof-ok{display:block;width:100%;min-height:50px;margin-top:16px;border-radius:25px;font-size:16px}
+@media(prefers-reduced-motion:reduce){.cof-met .pd,.cof-rb .rd em{animation:none}}
+/* ═══════ MÉTRONOME M1 (bêta, 03/12) ═══════ */
+#v-m1{--m1-boum:#8b95ff;--m1-boum2:#c9ceff}
+.m1{padding-top:4px;padding-bottom:120px}
+.m1-top{display:flex;height:44px}
+.m1-back{width:44px;height:44px;border:0;border-radius:22px;background:var(--card);color:var(--cream2);font:600 24px/1 var(--sans);cursor:pointer}
+.m1-medi{display:flex;justify-content:center;margin-top:-30px;transform-origin:50% 100%}
+.m1-bpm{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0 4px}
+.m1-rb{width:52px;height:52px;border:0;border-radius:26px;background:var(--card2);color:var(--cream);font:600 26px var(--sans);cursor:pointer;touch-action:manipulation;user-select:none}
+.m1-rb:active{transform:scale(.94)}
+.m1-big{min-width:110px;text-align:center}
+.m1-big b{display:block;font:800 64px/1 var(--display);color:var(--cream)}
+.m1-big small{display:block;margin-top:2px;font:600 12px var(--sans);color:var(--cream3);letter-spacing:.04em}
+.m1-tap{display:block;margin:4px auto 0;min-height:44px;padding:0 18px;border:1.5px dashed var(--card3);border-radius:22px;background:none;color:var(--cream2);font:600 13px var(--sans);cursor:pointer}
+.m1-tap:active{border-color:var(--gold);color:var(--gold)}
+/* les temps et les « et » */
+.m1-beats{display:flex;align-items:flex-end;justify-content:space-around;padding:0 4px;margin:18px 0 6px}
+.m1-bt{display:flex;flex-direction:column;align-items:center;gap:6px;width:36px}
+.m1-bt i{display:block;border-radius:50%;background:var(--card3);transition:background .06s,transform .06s}
+.m1-bt.t i{width:30px;height:30px}
+.m1-bt.e i{width:14px;height:14px;margin-bottom:8px}
+.m1-bt b{font:800 14px var(--display);color:var(--cream2)}
+.m1-bt.e b{font:500 11px var(--sans);color:var(--cream4)}
+.m1-bt.now i{background:var(--gold);transform:scale(1.15)}
+.m1-bt.t.ac i{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--gold)}
+.m1-chips{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.m1-chips button{min-height:40px;min-width:52px;padding:0 13px;border:0;border-radius:20px;background:var(--card2);color:var(--cream2);font:600 13px var(--sans);cursor:pointer}
+.m1-chips button.on{background:var(--cream);color:var(--bg)}
+/* la grille */
+.m1-gr{background:var(--card);border-radius:20px;padding:12px 10px 10px}
+.m1-hd{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;margin:0 0 6px 68px}
+.m1-hd span{text-align:center;font:800 12px var(--display);color:var(--cream2)}
+.m1-hd span.e{font:500 10px var(--sans);color:var(--cream4)}
+.m1-row{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.m1-row:last-child{margin-bottom:0}
+.m1-who{flex:none;width:62px;display:flex;align-items:center;gap:5px;font:700 11.5px var(--sans);color:var(--cream2)}
+.m1-who svg{flex:none;transform-origin:50% 100%}
+.m1-cells{flex:1;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px}
+.m1-cl{height:44px;padding:0;border:0;border-radius:9px;background:var(--card2);cursor:pointer;touch-action:manipulation}
+.m1-cl.e{height:32px;align-self:center;opacity:.85}
+.m1-cl.on.m{background:var(--gold)}
+.m1-cl.on.b{background:var(--m1-boum)}
+.m1-cl.on.s{background:var(--basile)}
+.m1-cl.now{outline:2px solid var(--cream);outline-offset:1px}
+.m1-cl:active{transform:scale(.92)}
+.m1-row.off .m1-who{opacity:.5}
+.m1-call{flex:1;min-height:44px;padding:0 12px;border:1.5px dashed var(--card3);border-radius:10px;background:none;color:var(--cream2);font:600 12.5px var(--sans);text-align:left;cursor:pointer}
+.m1-boum .bd{fill:var(--m1-boum)}.m1-boum .tp{fill:var(--m1-boum2)}
+.m1-basile .bd{fill:var(--basile)}.m1-basile .ea{fill:#2f9e8a}
+.m1-boum .ey,.m1-basile .ey{fill:var(--ink)}
+/* lancer */
+.m1-gol{display:flex;justify-content:center;margin-top:18px}
+.m1-play{width:72px;height:72px;border:0;border-radius:36px;background:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.m1-play:active{transform:scale(.94)}
+.m1-play svg{width:28px;height:28px;fill:var(--ink)}
+.m1-play .ps,.m1-play.on .pl{display:none}
+.m1-play.on .ps{display:inline}
 </style>
 </head>
 <body>
@@ -23794,6 +23917,310 @@ function crMpRec(el) {
   const _t = crTutRender; crTutRender = function () { const r = _t.apply(this, arguments); try { crMpRender(); } catch (e) {} return r; };
   // une pochette touchée dans Créer : la prise du brouillon
   const _m = fpMediaPop; fpMediaPop = function () { if (typeof crOn === 'function' && crOn() && curView === 'ed') crEditEnter(); return _m.apply(this, arguments); };
+})();
+/* ═══════ MODIFIER = L'ÉCRAN DE CRÉER (bêta, 03/12, maquette A validée par Lucas) ═══════
+   Maquette : https://claude.ai/artifact/Xs6p6VbLygom2bTsdYEjnM (section 1, A).
+   Dans la fiche en lecture, « Modifier » ouvre l'éditeur de Créer sur cette fiche (accords avec « + », rythme comme dans Créer,
+   Mes prises et Tutos) ; « Terminé » / Enregistrer ramène à la fiche en lecture. Plus de Garder, cœur, Partager, ⋯ ni En rythme ici.
+   Les anciennes pages (l'ancienne fiche « Modifier », l'ancien S'entraîner) restent dans le Labo, « Les anciennes pages ». */
+function flrEdit() {
+  if (!cur || !fsBeta()) { flrSet('modif'); return; }
+  stopPlay(); if (typeof flrHalt === 'function') flrHalt();
+  editSheet(cur.id);
+  const t = $('ed-title'); if (t) t.textContent = 'Modifier';
+}
+
+/* ── Labo : « Les anciennes pages » ── */
+const OLD_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/></svg>';
+function oldCardHTML() {
+  return `<button type="button" class="lsn-card old-card" onclick="oldOpen()"><span class="lsn-ci">${OLD_IC}</span><span class="lsn-cc"><small>À part</small><b>Les anciennes pages</b><small>L’ancienne fiche « Modifier », l’ancien S’entraîner, l’ancien métronome</small></span><i aria-hidden="true">›</i></button>`;
+}
+function oldOpen() {
+  const mine = sheets.slice(0, 30).map(s => `<button type="button" class="lbc-pick" onclick="oldFiche('${s.id}')"><b>${esc(s.title)}</b><small>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</small></button>`).join('');
+  dpOpen('old-pages', `<div class="lbc-st"><div class="lbc-hi">${mediSVG('contente', {size: 44, anim: 'still'})}<p>Les pages d’avant, gardées pour comparer. Elles marchent encore.</p></div>
+    <button type="button" class="mp-btn dk mo-wide" onclick="dpClose($('old-pages'));go('ent')">L’ancien S’entraîner</button>
+    <button type="button" class="mp-btn dk mo-wide" onclick="dpClose($('old-pages'));MET1.old=true;go('metro')">L’ancien métronome</button>
+    <b class="lbc-h">L’ancienne fiche « Modifier » : choisis une fiche</b><div class="lbc-list">${mine}</div></div>`, 'mp-full');
+}
+async function oldFiche(id) {
+  dpClose($('old-pages'));
+  await viewSheet(id); flrSet('modif');
+}
+(function oldInit() {
+  if (!fsBeta()) return;
+  const _home = rpHomeHTML; rpHomeHTML = function () { const h = _home.apply(this, arguments); return h.replace('<div class="rp-tabs"', oldCardHTML() + '<div class="rp-tabs"'); };
+})();
+/* ═══════ MON COFFRE (bêta, 03/12, choix de Lucas : le haut de C1, le bas de C2) : à la place de S'entraîner ═══════
+   Maquette : https://claude.ai/artifact/Xs6p6VbLygom2bTsdYEjnM (section 3).
+   - En haut (C1) : « Mon coffre », les deux outils (accordeur, métronome : les logos actuels de l'appli),
+     puis « M'enregistrer » (audio ou vidéo) sans créer de fiche.
+   - En bas (C2) : toutes les prises (celles des fiches et celles du coffre), rangées par jour, en pochettes.
+   - Une prise faite ici se relie ensuite à un morceau (juste le titre), à une de mes fiches (elle va dans ses prises),
+     ou à rien. Les prises libres sont rangées dans gms_coffre (le son ou la vidéo dans IndexedDB « media », comme les autres).
+   L'ancien S'entraîner (vue « ent ») et l'ancienne fiche « Modifier » sont dans le Labo, « Les anciennes pages ». */
+const cofOn = () => typeof fsBeta === 'function' && fsBeta();
+const COF = {live: false, rec: false, cur0: null, last: null, link: null};
+const COF_BOX = Object.assign({id: 'coffre', title: 'Mon coffre', artist: '', parts: [], media: [], bpm: 90, capo: 0}, (() => { try { return {media: (LS.get('gms_coffre', {}) || {}).media || []}; } catch (e) { return {}; } })());
+const cofSave = () => LS.set('gms_coffre', {media: COF_BOX.media});
+const cofIsBox = s => s === COF_BOX;
+const COF_TUN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="acc-arc" d="M4 17.5 A8 8 0 0 1 20 17.5"/><path class="acc-tk" d="M12 3.6v2.6"/><g class="acc-n"><path transform="translate(7.3 9.4) scale(.047)" d="${MEDI_BODY_PATH()}"/></g></svg>`;
+function MEDI_BODY_PATH() { return typeof FS_BODY !== 'undefined' ? FS_BODY : 'M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z'; }
+const COF_MET = '<svg class="cof-met" viewBox="50 16 76 116" aria-hidden="true"><g transform="translate(46 22)"><path d="M10 104 L58 104 L46 0 L22 0 Z" class="b"/><g class="pd"><line x1="34" y1="86" x2="34" y2="12"/><rect x="27" y="30" width="14" height="12" rx="3"/></g><circle cx="34" cy="86" r="4" class="pv"/></g></svg>';
+
+/* ── toutes les prises : les fiches + le coffre ── */
+function cofAll() {
+  const out = (COF_BOX.media || []).map(m => ({s: COF_BOX, m}));
+  (sheets || []).forEach(s => (s.media || []).forEach(m => { if (m.kind === 'video' || m.kind === 'audio') out.push({s, m}); }));
+  return out.sort((a, b) => (b.m.at || 0) - (a.m.at || 0));
+}
+function cofDay(at) {
+  const d0 = new Date(); d0.setHours(0, 0, 0, 0); const t = d0.getTime(), D = 864e5;
+  return at >= t ? 'Aujourd’hui' : at >= t - D ? 'Hier' : at >= t - 6 * D ? 'Cette semaine' : at >= t - 30 * D ? 'Ce mois-ci' : 'Plus tôt';
+}
+const cofLbl = ({s, m}) => cofIsBox(s) ? (m.song ? m.song.t : 'sans lien') : s.title;
+function cofTile(o) {
+  const {s, m} = o;
+  return fpPoch(m).replace(/onclick="[^"]*"/, `onclick="cofTake('${s.id}','${m.id}',this)"`).replace(/<small>[^<]*<\/small>(?![\s\S]*<small>)/, `<small>${esc(cofLbl(o))}</small>`);
+}
+function cofHTML() {
+  const all = cofAll(), groups = [];
+  all.forEach(o => { const k = cofDay(o.m.at || 0), g = groups[groups.length - 1]; if (g && g.k === k) g.l.push(o); else groups.push({k, l: [o]}); });
+  const kind = LS.get('gms_cof_k', 'audio');
+  return `<div class="cof-tools">
+      <button type="button" class="cof-tool" onclick="go('tuner')"><span class="ic acc-w">${COF_TUN}</span><span><b>Accordeur</b><small>Mi La Ré Sol Si Mi</small></span></button>
+      <button type="button" class="cof-tool" onclick="cofMetro()"><span class="ic">${COF_MET}</span><span><b>Métronome</b><small>Médi et la bande</small></span></button></div>
+    <div class="cof-rec"><button type="button" class="cof-rb" id="cof-rb" onclick="cofRec()"><span class="rd">${mediSVG('contente', {size: 44, anim: 'blink'})}<em></em></span><span class="tx"><b>M’enregistrer</b><small>sans créer de fiche</small></span></button>
+      <div class="cof-seg" role="radiogroup" aria-label="Audio ou vidéo">${[['audio', 'Audio'], ['video', 'Vidéo']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${kind === k}" class="${kind === k ? 'on' : ''}" onclick="cofKind('${k}')">${l}</button>`).join('')}</div></div>
+    <h2 class="cof-t">Mes prises</h2>
+    ${all.length ? groups.map(g => `<p class="cof-day">${g.k}</p><div class="cof-g">${g.l.map(cofTile).join('')}</div>`).join('')
+      : `<div class="fp-empty">${mediSVG('curieuse', {size: 40})}<p>Joue, et garde-le ici : un audio ou une vidéo, avec ou sans fiche.</p></div>`}
+    <button type="button" class="cof-lab" onclick="go('labo')">Le labo de tests ›</button>`;
+}
+function cofRender() {
+  const h = $('cof-body'); if (!h) return;
+  if (cofIsBox(cur) && !COF.rec && !FP.R && !$('fp-pop') && !$('fp-cam')) cur = COF.cur0;   // la prise est rangée : la fiche d'avant redevient la fiche en cours
+  h.innerHTML = cofHTML();
+  cofHydrate(h);
+}
+async function cofHydrate(h) {
+  const map = {}; cofAll().forEach(o => { map[o.m.mediaId] = o.m; });
+  for (const th of h.querySelectorAll('.fp-th[data-mid]')) {
+    const m = map[th.dataset.mid]; const url = await mediaURL(th.dataset.mid).catch(() => null); if (!url || !th.isConnected) continue;
+    const du = th.querySelector('.fp-du');
+    if (th.dataset.k === 'video') { const v = th.querySelector('video'); if (v) v.src = url + '#t=' + (m && m.tt != null ? m.tt : .1); }
+    else try { const buf = await recBuffer(th.dataset.mid), pk = fpPeaks(buf, m && m.a || 0, Math.min(m && m.b || buf.duration, buf.duration), 14);
+      const w = th.querySelector('.pw'); if (w) w.setAttribute('d', 'M8 88' + pk.map((x, k) => ` L${(11 + k * 5).toFixed(0)} ${(88 - 3 - x * 14).toFixed(1)} L${(13.5 + k * 5).toFixed(1)} 88`).join(''));
+      if (du && !du.textContent) du.textContent = fpDur(buf.duration); } catch (e) {}
+  }
+}
+function cofKind(k) { LS.set('gms_cof_k', k); document.querySelectorAll('.cof-seg button').forEach(b => { const on = b.textContent === (k === 'audio' ? 'Audio' : 'Vidéo'); b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); }
+function cofMetro() { go(typeof m1On === 'function' && m1On() ? 'm1' : 'metro'); }
+
+/* ── s'enregistrer sans fiche : l'enregistreur des fiches, sur la boîte du coffre ── */
+function cofRec() {
+  stopPlay();
+  if (!cofIsBox(cur)) COF.cur0 = cur;
+  cur = COF_BOX; COF.rec = true; COF.live = false;
+  const k = LS.get('gms_cof_k', 'audio');
+  if (k === 'video') fpCamOpen(); else fpRecAudio('audio', $('cof-rb'), null);
+}
+function cofTake(sid, mid, el) {
+  stopPlay();
+  const s = sid === 'coffre' ? COF_BOX : sheets.find(x => x.id === sid); if (!s) return;
+  if (!cofIsBox(cur) && cur !== s) COF.cur0 = cur;
+  cur = s; COF.live = true; COF.last = sid === 'coffre' ? mid : null; fpMediaPop(mid, el);
+}
+
+/* ── relier une prise : un morceau, une de mes fiches, ou rien ── */
+function cofLinkOpen(mid) {
+  const m = COF_BOX.media.find(x => x.id === mid); if (!m) return;
+  COF.link = {mid, k: m.song ? 'song' : 'none', q: m.song ? m.song.t : '', song: m.song || null, sid: null};
+  let h = $('cof-sh');
+  if (!h) { document.body.insertAdjacentHTML('beforeend', '<div class="rf-bg" id="cof-bg" onclick="cofLinkClose()"></div><div class="rf-sh cof-sh" id="cof-sh" role="dialog" aria-modal="true" aria-label="Relier ta prise"></div>'); h = $('cof-sh'); }
+  cofLinkRender();
+  requestAnimationFrame(() => { $('cof-bg').classList.add('on'); h.classList.add('on'); });
+}
+function cofLinkClose() {
+  const h = $('cof-sh'), b = $('cof-bg'); if (!h) return;
+  h.classList.remove('on'); b.classList.remove('on'); setTimeout(() => { h.remove(); b.remove(); }, 220); COF.link = null;
+}
+function cofCat() { const c = typeof CATALOG !== 'undefined' ? CATALOG : typeof CATALOG_V1 !== 'undefined' ? CATALOG_V1 : []; return c.filter(x => x && x.t); }
+function cofLinkRender() {
+  const h = $('cof-sh'), L = COF.link; if (!h || !L) return;
+  const m = COF_BOX.media.find(x => x.id === L.mid); if (!m) return;
+  const N = s => (typeof hmN === 'function' ? hmN(s) : String(s || '').toLowerCase());
+  const q = N(L.q), seen = new Set();
+  const res = !q ? [] : cofCat().filter(x => N(x.t + ' ' + (x.a || '')).includes(q)).filter(x => { const k = N(x.t); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 4);
+  const opt = (k, ic, b, s) => `<button type="button" class="cof-opt${L.k === k ? ' on' : ''}" role="radio" aria-checked="${L.k === k}" onclick="cofLinkK('${k}')"><span class="oi">${ic}</span><span class="ot"><b>${b}</b><small>${s}</small></span><span class="rdo" aria-hidden="true"></span></button>`;
+  const shs = (sheets || []).filter(s => s.title).slice(0, 12);
+  h.innerHTML = `<span class="rf-grab" aria-hidden="true"></span>
+    <input class="rf-nm cof-nm" value="${esc(m.name || 'Ma prise')}" maxlength="40" aria-label="Le nom de la prise" onfocus="this.select()">
+    <p class="cof-ll">La relier à…</p>
+    ${opt('song', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>', 'Un morceau', 'sans fiche, juste le titre')}
+    ${L.k === 'song' ? `<input class="cof-q" id="cof-q" value="${esc(L.q)}" placeholder="Cherche un titre" aria-label="Le titre du morceau" oninput="COF.link.q=this.value;COF.link.song=this.value.trim()?{t:this.value.trim()}:null;cofLinkRes()">
+      <div class="cof-res" id="cof-res">${cofResHTML(res)}</div>` : ''}
+    ${opt('sheet', mediSVG('contente', {size: 22, anim: 'still'}), 'Une de mes fiches', 'elle ira dans ses prises')}
+    ${L.k === 'sheet' ? `<div class="cof-shs">${shs.map(s => `<button type="button" class="${L.sid === s.id ? 'on' : ''}" onclick="COF.link.sid='${s.id}';cofLinkRender()">${typeof dsPoch === 'function' ? dsPoch(s.title, 56, 12) : ''}<b>${esc(s.title)}</b></button>`).join('')}</div>` : ''}
+    ${opt('none', '<span class="dsh"></span>', 'Rien', 'je la garde comme ça')}
+    <button type="button" class="rf-ok cof-ok" onclick="cofLinkSave()">Garder</button>`;
+}
+function cofResHTML(res) {
+  const L = COF.link;
+  return res.map(x => `<button type="button" class="${L.song && L.song.t === x.t ? 'on' : ''}" onclick="COF.link.song={t:${esc(JSON.stringify(x.t))},a:${esc(JSON.stringify(x.a || ''))}};COF.link.q=COF.link.song.t;cofLinkRender()">${typeof dsPoch === 'function' ? dsPoch(x.t, 40, 9) : ''}<span><b>${esc(x.t)}</b><small>${esc(x.a || '')}</small></span></button>`).join('');
+}
+function cofLinkRes() {
+  const r = $('cof-res'); if (!r) return; const L = COF.link, N = s => (typeof hmN === 'function' ? hmN(s) : String(s || '').toLowerCase()), q = N(L.q), seen = new Set();
+  r.innerHTML = !q ? '' : cofResHTML(cofCat().filter(x => N(x.t + ' ' + (x.a || '')).includes(q)).filter(x => { const k = N(x.t); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 4));
+}
+function cofLinkK(k) { const nm = document.querySelector('#cof-sh .cof-nm'), m = COF_BOX.media.find(x => x.id === COF.link.mid); if (nm && m) m.name = nm.value.trim().slice(0, 40) || m.name; COF.link.k = k; cofLinkRender(); if (k === 'song') { const q = $('cof-q'); if (q) q.focus(); } }
+async function cofLinkSave() {
+  const L = COF.link; if (!L) return;
+  const i = COF_BOX.media.findIndex(x => x.id === L.mid); if (i < 0) { cofLinkClose(); return; }
+  const m = COF_BOX.media[i], nm = document.querySelector('#cof-sh .cof-nm'); if (nm && nm.value.trim()) m.name = nm.value.trim().slice(0, 40);
+  if (L.k === 'sheet') {
+    const s = sheets.find(x => x.id === L.sid); if (!s) { toast('Choisis une fiche', true); return; }
+    COF_BOX.media.splice(i, 1); delete m.song; s.media = s.media || []; s.media.push(m); s.updatedAt = Date.now();
+    await DB.put('sheets', clone(s)); cofSave(); cofLinkClose(); toast('Rangée dans ' + s.title); cofRender(); return;
+  }
+  if (L.k === 'song' && L.song && L.song.t) m.song = L.song; else delete m.song;
+  cofSave(); cofLinkClose(); toast('Ta prise est gardée'); cofRender();
+}
+
+/* ── branchements ── */
+(function cofInit() {
+  if (!cofOn()) return;
+  const lab = $('v-labo'); if (!lab) return;
+  const v = document.createElement('div'); v.className = 'view'; v.id = 'v-cof';
+  v.innerHTML = '<div class="wrap-narrow cof" id="cof-body"></div>'; lab.parentNode.insertBefore(v, lab);
+  SPACE_OF.cof = 'train'; VIEW_TITLE.cof = 'Mon coffre';
+  if (!NAV_KEEP.includes('cof')) NAV_KEEP.push('cof');
+  document.querySelectorAll('#tb-train span, #tb-train > :not(svg)').forEach(e => { if (/entra/i.test(e.textContent)) e.textContent = 'Coffre'; });
+  const nl = $('nl-train'); if (nl && nl.lastChild && nl.lastChild.nodeType === 3) nl.lastChild.textContent = 'Coffre';
+  goTrain = function () { go('cof'); };
+  const _go = go; go = function (w) {
+    if (curView === 'cof' && w !== 'cof') { if (cofIsBox(cur)) cur = COF.cur0; cofLinkClose(); }
+    const r = _go.apply(this, arguments); if (w === 'cof' && curView === 'cof') cofRender(); return r;
+  };
+  const _sub = renderSubnav; renderSubnav = function (w) { if (w === 'cof') { curView = w; document.querySelectorAll('.subnav,.tr-head').forEach(e => e.remove()); return; } return _sub.apply(this, arguments); };
+  // la boîte du coffre n'est pas une fiche : on la garde à part
+  const _fs = fpSave; fpSave = async function () { if (cofIsBox(cur)) { cofSave(); return; } return _fs.apply(this, arguments); };
+  const _vs = viewSheet; viewSheet = function (id) {
+    if (id === 'coffre' || cofIsBox(cur) && id === COF_BOX.id) {
+      const wasRec = COF.rec; COF.rec = false; cur = COF.cur0;
+      if (curView !== 'cof') go('cof'); else cofRender();
+      const m = wasRec ? COF_BOX.media[COF_BOX.media.length - 1] : COF_BOX.media.find(x => x.id === COF.last);
+      if (m) setTimeout(() => cofLinkOpen(m.id), wasRec ? 250 : 60);   // juste enregistrée (ou « Sa fiche » d'une prise libre) : la relier
+      return Promise.resolve();
+    }
+    return _vs.apply(this, arguments);
+  };
+  if (typeof fpPerso === 'function') { const _p = fpPerso; fpPerso = function () { if (curView === 'cof') { COF.live = false; if (!$('fp-pop')) cofRender(); return; } return _p.apply(this, arguments); }; }
+  // l'enregistrement abandonné : la fiche d'avant redevient la fiche en cours
+  const _pc = fpPopClose; fpPopClose = function () { const r = _pc.apply(this, arguments); if (curView === 'cof' && COF.rec) setTimeout(() => { if (COF.rec && !FP.R && !$('fp-pop') && !$('fp-cam')) { COF.rec = false; cofRender(); } }, 400); return r; };
+})();
+/* ═══════ MÉTRONOME M1 (bêta, 03/12, validé par Lucas) ═══════
+   Maquette : https://claude.ai/artifact/Xs6p6VbLygom2bTsdYEjnM (section 2, M1).
+   Médi au centre saute à chaque temps ; − / + et « Tape le tempo » ; les temps et les « et » ; 2/4, 3/4, 4/4, 6/8 ;
+   dessous, une case par demi-temps pour Médi (le clic), Boum (grosse caisse sur 1 et 3 et les « et », caisse claire sur 2 et 4)
+   et Basile (la basse, à appeler) : toucher une case pose ou retire un coup. Tout passe par le moteur unique (mtPlay).
+   Réglages gardés dans gms_mm. L'ancien métronome reste dans le Labo, « Les anciennes pages ». */
+const m1On = () => typeof fsBeta === 'function' && fsBeta();
+const M1_SIG = {'2/4': {n: 4, sub: 2}, '3/4': {n: 6, sub: 2}, '4/4': {n: 8, sub: 2}, '6/8': {n: 6, sub: 3}};
+const M1_DEF = (n, sub) => ({m: Array.from({length: n}, (_, k) => k % sub ? 0 : 1), b: Array.from({length: n}, (_, k) => k % sub ? 0 : 1), s: Array.from({length: n}, (_, k) => k === 0 || k === n / 2 ? 1 : 0)});
+const MET1 = Object.assign({bpm: 90, sig: '4/4', pat: {}, bas: false}, LS.get('gms_mm', {}) || {});
+MET1.play = false; MET1.taps = [];
+const m1Save = () => LS.set('gms_mm', {bpm: MET1.bpm, sig: MET1.sig, pat: MET1.pat, bas: MET1.bas});
+const m1Cfg = () => M1_SIG[MET1.sig] || M1_SIG['4/4'];
+function m1Pat() {
+  const n = m1Cfg().n, p = MET1.pat[MET1.sig];
+  if (!p || ['m', 'b', 's'].some(r => !p[r] || p[r].length !== n)) MET1.pat[MET1.sig] = M1_DEF(n, m1Cfg().sub);
+  return MET1.pat[MET1.sig];
+}
+const m1Beat = k => k % m1Cfg().sub === 0;   // un temps (grand rond) ou un « et » (petit)
+const m1Lbl = k => MET1.sig === '6/8' ? String(k + 1) : m1Beat(k) ? String(k / 2 + 1) : 'et';
+const M1_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M7.5 4.8l12 7.2-12 7.2z"/><g class="ps"><rect x="6" y="5" width="4.4" height="14" rx="1.6"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.6"/></g></svg>';
+const m1Boum = z => `<svg class="m1-boum" width="${z}" height="${z}" viewBox="0 0 200 200" aria-hidden="true"><rect x="24" y="56" width="152" height="128" rx="30" class="bd"/><ellipse cx="100" cy="58" rx="76" ry="22" class="tp"/><rect x="70" y="96" width="18" height="36" rx="9" class="ey"/><rect x="112" y="96" width="18" height="36" rx="9" class="ey"/></svg>`;
+const m1Basile = z => `<svg class="m1-basile" width="${Math.round(z * .64)}" height="${z}" viewBox="20 0 160 250" aria-hidden="true"><circle cx="52" cy="62" r="11" class="ea"/><circle cx="148" cy="62" r="11" class="ea"/><rect x="52" y="30" width="96" height="210" rx="48" class="bd"/><rect x="74" y="92" width="18" height="36" rx="9" class="ey"/><rect x="108" y="92" width="18" height="36" rx="9" class="ey"/></svg>`;
+
+function m1HTML() {
+  const c = m1Cfg(), p = m1Pat(), K = [...Array(c.n).keys()];
+  const cells = r => `<div class="m1-cells" style="--n:${c.n}">${K.map(k => `<button type="button" class="m1-cl ${r}${m1Beat(k) ? '' : ' e'}${p[r][k] ? ' on' : ''}" data-k="${k}" aria-pressed="${!!p[r][k]}" aria-label="${r === 'm' ? 'Médi' : r === 'b' ? 'Boum' : 'Basile'}, ${m1Lbl(k)}" onclick="m1Cell('${r}',${k})"></button>`).join('')}</div>`;
+  return `<div class="m1-top"><button type="button" class="m1-back" onclick="go('cof')" aria-label="Retour au coffre">‹</button></div>
+    <div class="m1-medi" id="m1-medi">${mediSVG('contente', {size: 96, anim: 'blink'})}</div>
+    <div class="m1-bpm"><button type="button" class="m1-rb" aria-label="Moins vite" onpointerdown="m1Hold(-1,event)">−</button><div class="m1-big" aria-live="polite"><b id="m1-n">${MET1.bpm}</b><small>BPM</small></div><button type="button" class="m1-rb" aria-label="Plus vite" onpointerdown="m1Hold(1,event)">+</button></div>
+    <button type="button" class="m1-tap" onclick="m1Tap()">Tape le tempo</button>
+    <div class="m1-beats" id="m1-beats">${K.map(k => `<div class="m1-bt ${m1Beat(k) ? 't' : 'e'}${k === 0 ? ' ac' : ''}" data-k="${k}"><i></i><b>${m1Lbl(k)}</b></div>`).join('')}</div>
+    <div class="m1-chips" role="radiogroup" aria-label="La mesure">${Object.keys(M1_SIG).map(s => `<button type="button" role="radio" aria-checked="${s === MET1.sig}" class="${s === MET1.sig ? 'on' : ''}" onclick="m1Sig('${s}')">${s}</button>`).join('')}</div>
+    <div class="m1-gr" id="m1-gr"><div class="m1-hd" style="--n:${c.n}">${K.map(k => `<span class="${m1Beat(k) ? '' : 'e'}">${m1Lbl(k)}</span>`).join('')}</div>
+      <div class="m1-row"><span class="m1-who">${mediSVG('contente', {size: 22, anim: 'still'})}Médi</span>${cells('m')}</div>
+      <div class="m1-row"><span class="m1-who">${m1Boum(26)}Boum</span>${cells('b')}</div>
+      <div class="m1-row${MET1.bas ? '' : ' off'}"><span class="m1-who">${m1Basile(26)}Basile</span>${MET1.bas ? cells('s') : '<button type="button" class="m1-call" onclick="m1Call()">Appeler Basile (la basse)</button>'}</div></div>
+    <div class="m1-gol"><button type="button" class="m1-play${MET1.play ? ' on' : ''}" id="m1-play" onclick="m1Toggle()" aria-label="${MET1.play ? 'Arrêter' : 'Lancer'}">${M1_PLAY}</button></div>`;
+}
+function m1Render() { const h = $('m1-body'); if (h) h.innerHTML = m1HTML(); }
+function m1Cell(r, k) { const p = m1Pat(); p[r][k] = p[r][k] ? 0 : 1; m1Save(); const b = document.querySelector(`.m1-cl.${r}[data-k="${k}"]`); if (b) { b.classList.toggle('on', !!p[r][k]); b.setAttribute('aria-pressed', !!p[r][k]); } }
+function m1Call() { MET1.bas = true; m1Save(); m1Render(); const s = document.querySelector('.m1-basile'); if (s) metroBump(s, 10, 420, .12); }
+function m1Sig(s) { MET1.sig = s; m1Save(); const was = MET1.play; if (was) m1Stop(); m1Render(); if (was) m1Start(); }
+function m1Set(v) { MET1.bpm = Math.max(30, Math.min(240, Math.round(v))); const n = $('m1-n'); if (n) n.textContent = MET1.bpm; m1Save(); }
+function m1Hold(d, e) {
+  e.preventDefault(); m1Set(MET1.bpm + d);
+  let t = setTimeout(function rep() { m1Set(MET1.bpm + d); t = setTimeout(rep, 70); }, 420);
+  const up = () => { clearTimeout(t); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+}
+function m1Tap() {
+  const now = performance.now(); MET1.taps = MET1.taps.filter(t => now - t < 2500); MET1.taps.push(now);
+  metroBump($('m1-medi'), 8, 300, .1);
+  if (MET1.taps.length < 2) return;
+  const d = (MET1.taps[MET1.taps.length - 1] - MET1.taps[0]) / (MET1.taps.length - 1);
+  m1Set(60000 / d * (MET1.sig === '6/8' ? 1 : 1));
+}
+function m1Toggle() { MET1.play ? m1Stop() : m1Start(); }
+function m1Start() {
+  stopPlay(); MET1.play = true; m1Paint();
+  const c = m1Cfg();
+  mtPlay({owner: 'm1', dur: () => 60 / MET1.bpm / c.sub,
+    step: (k, t) => {
+      const i = k % c.n, p = m1Pat(), h = {};
+      if (p.m[i]) { metroClick(t, i === 0); h.m = 1; }
+      if (p.b[i]) { const sn = m1Beat(i) && (i / c.sub) % 2 === 1; sn ? metroSnare(t) : metroKick(t); h.b = sn ? 2 : 1; }
+      if (MET1.bas && p.s[i]) { metroBass(t); h.s = 1; }
+      return h;
+    },
+    vis: (k, t, d, T, h) => m1Vis(k % c.n, d, h || {}),
+    onKill: () => { MET1.play = false; m1Paint(); }});
+}
+function m1Stop() { mtStop('m1'); MET1.play = false; m1Paint(); }
+function m1Paint() {
+  const b = $('m1-play'); if (b) { b.classList.toggle('on', MET1.play); b.setAttribute('aria-label', MET1.play ? 'Arrêter' : 'Lancer'); }
+  if (!MET1.play) document.querySelectorAll('#v-m1 .now').forEach(e => e.classList.remove('now'));
+}
+function m1Vis(i, d, h) {
+  const v = $('v-m1'); if (!v) return;
+  v.querySelectorAll('.now').forEach(e => e.classList.remove('now'));
+  v.querySelectorAll(`.m1-bt[data-k="${i}"], .m1-cl[data-k="${i}"]`).forEach(e => e.classList.add('now'));
+  const ms = Math.max(160, Math.min(420, d * 1000 * 1.6));
+  if (m1Beat(i)) metroBump($('m1-medi'), i === 0 ? 14 : 10, ms, i === 0 ? .14 : .08);
+  if (h.b) metroBump(v.querySelector('.m1-row .m1-boum'), h.b === 2 ? 5 : 3, ms, .1);
+  if (h.s) metroBump(v.querySelector('.m1-row .m1-basile'), 4, ms, .1);
+}
+
+/* ── branchements ── */
+(function m1Init() {
+  if (!m1On()) return;
+  const lab = $('v-labo'); if (!lab) return;
+  const v = document.createElement('div'); v.className = 'view'; v.id = 'v-m1';
+  v.innerHTML = '<div class="wrap-narrow m1" id="m1-body"></div>'; lab.parentNode.insertBefore(v, lab);
+  SPACE_OF.m1 = 'train'; VIEW_TITLE.m1 = 'Métronome';
+  if (!NAV_KEEP.includes('m1')) NAV_KEEP.push('m1');
+  const _go = go; go = function (w) {
+    if (w === 'metro' && !MET1.old) w = 'm1';            // le nouveau métronome remplace l'ancien (l'ancien : Labo, anciennes pages)
+    MET1.old = false;
+    if (curView === 'm1' && w !== 'm1' && MET1.play) m1Stop();
+    const r = _go.call(this, w, ...[].slice.call(arguments, 1)); if (w === 'm1' && curView === 'm1') m1Render(); return r;
+  };
+  const _sub = renderSubnav; renderSubnav = function (w) { if (w === 'm1') { curView = w; document.querySelectorAll('.subnav,.tr-head').forEach(e => e.remove()); return; } return _sub.apply(this, arguments); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden && MET1.play) m1Stop(); });
 })();
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {

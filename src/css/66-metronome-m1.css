@@ -1,0 +1,56 @@
+/* ═══════ MÉTRONOME M1 (bêta, 03/12) ═══════ */
+#v-m1{--m1-boum:#8b95ff;--m1-boum2:#c9ceff}
+.m1{padding-top:4px;padding-bottom:120px}
+.m1-top{display:flex;height:44px}
+.m1-back{width:44px;height:44px;border:0;border-radius:22px;background:var(--card);color:var(--cream2);font:600 24px/1 var(--sans);cursor:pointer}
+.m1-medi{display:flex;justify-content:center;margin-top:-30px;transform-origin:50% 100%}
+.m1-bpm{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0 4px}
+.m1-rb{width:52px;height:52px;border:0;border-radius:26px;background:var(--card2);color:var(--cream);font:600 26px var(--sans);cursor:pointer;touch-action:manipulation;user-select:none}
+.m1-rb:active{transform:scale(.94)}
+.m1-big{min-width:110px;text-align:center}
+.m1-big b{display:block;font:800 64px/1 var(--display);color:var(--cream)}
+.m1-big small{display:block;margin-top:2px;font:600 12px var(--sans);color:var(--cream3);letter-spacing:.04em}
+.m1-tap{display:block;margin:4px auto 0;min-height:44px;padding:0 18px;border:1.5px dashed var(--card3);border-radius:22px;background:none;color:var(--cream2);font:600 13px var(--sans);cursor:pointer}
+.m1-tap:active{border-color:var(--gold);color:var(--gold)}
+/* les temps et les « et » */
+.m1-beats{display:flex;align-items:flex-end;justify-content:space-around;padding:0 4px;margin:18px 0 6px}
+.m1-bt{display:flex;flex-direction:column;align-items:center;gap:6px;width:36px}
+.m1-bt i{display:block;border-radius:50%;background:var(--card3);transition:background .06s,transform .06s}
+.m1-bt.t i{width:30px;height:30px}
+.m1-bt.e i{width:14px;height:14px;margin-bottom:8px}
+.m1-bt b{font:800 14px var(--display);color:var(--cream2)}
+.m1-bt.e b{font:500 11px var(--sans);color:var(--cream4)}
+.m1-bt.now i{background:var(--gold);transform:scale(1.15)}
+.m1-bt.t.ac i{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--gold)}
+.m1-chips{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.m1-chips button{min-height:40px;min-width:52px;padding:0 13px;border:0;border-radius:20px;background:var(--card2);color:var(--cream2);font:600 13px var(--sans);cursor:pointer}
+.m1-chips button.on{background:var(--cream);color:var(--bg)}
+/* la grille */
+.m1-gr{background:var(--card);border-radius:20px;padding:12px 10px 10px}
+.m1-hd{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;margin:0 0 6px 68px}
+.m1-hd span{text-align:center;font:800 12px var(--display);color:var(--cream2)}
+.m1-hd span.e{font:500 10px var(--sans);color:var(--cream4)}
+.m1-row{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.m1-row:last-child{margin-bottom:0}
+.m1-who{flex:none;width:62px;display:flex;align-items:center;gap:5px;font:700 11.5px var(--sans);color:var(--cream2)}
+.m1-who svg{flex:none;transform-origin:50% 100%}
+.m1-cells{flex:1;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px}
+.m1-cl{height:44px;padding:0;border:0;border-radius:9px;background:var(--card2);cursor:pointer;touch-action:manipulation}
+.m1-cl.e{height:32px;align-self:center;opacity:.85}
+.m1-cl.on.m{background:var(--gold)}
+.m1-cl.on.b{background:var(--m1-boum)}
+.m1-cl.on.s{background:var(--basile)}
+.m1-cl.now{outline:2px solid var(--cream);outline-offset:1px}
+.m1-cl:active{transform:scale(.92)}
+.m1-row.off .m1-who{opacity:.5}
+.m1-call{flex:1;min-height:44px;padding:0 12px;border:1.5px dashed var(--card3);border-radius:10px;background:none;color:var(--cream2);font:600 12.5px var(--sans);text-align:left;cursor:pointer}
+.m1-boum .bd{fill:var(--m1-boum)}.m1-boum .tp{fill:var(--m1-boum2)}
+.m1-basile .bd{fill:var(--basile)}.m1-basile .ea{fill:#2f9e8a}
+.m1-boum .ey,.m1-basile .ey{fill:var(--ink)}
+/* lancer */
+.m1-gol{display:flex;justify-content:center;margin-top:18px}
+.m1-play{width:72px;height:72px;border:0;border-radius:36px;background:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.m1-play:active{transform:scale(.94)}
+.m1-play svg{width:28px;height:28px;fill:var(--ink)}
+.m1-play .ps,.m1-play.on .pl{display:none}
+.m1-play.on .ps{display:inline}

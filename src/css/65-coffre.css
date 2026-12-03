@@ -1,0 +1,67 @@
+/* ═══════ MON COFFRE (bêta, 03/12) : haut de C1 (outils + M'enregistrer), bas de C2 (prises par jour) ═══════ */
+.cof{padding-top:14px;padding-bottom:110px}
+.cof-h h1{margin:4px 2px 14px;font:800 28px var(--display);color:var(--cream);letter-spacing:-.01em}
+.cof-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cof-tool{display:flex;align-items:center;gap:10px;min-height:72px;padding:10px 12px;border:0;border-radius:18px;background:var(--card);color:var(--cream);text-align:left;cursor:pointer;min-width:0}
+.cof-tool:active{transform:scale(.97)}
+.cof-tool b{display:block;font:800 16px var(--display)}
+.cof-tool small{display:block;font:500 11.5px var(--sans);color:var(--cream3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cof-tool>span:last-child{min-width:0}
+.cof-tool .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--card2);display:flex;align-items:center;justify-content:center}
+.cof-tool .ic.acc-w svg{width:28px;height:28px}
+.cof-met{width:30px;height:34px;overflow:visible}
+.cof-met .b{fill:none;stroke:var(--gold);stroke-width:7;stroke-linejoin:round}
+.cof-met .pd line{stroke:var(--cream);stroke-width:6;stroke-linecap:round}
+.cof-met .pd rect{fill:var(--gold)}
+.cof-met .pv{fill:var(--cream)}
+.cof-met .pd{transform-origin:34px 86px;animation:cofPend 2.4s ease-in-out infinite}
+@keyframes cofPend{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+/* M'enregistrer : la carte claire, Médi et le rond rouge */
+.cof-rec{margin-top:12px;display:flex;align-items:center;gap:8px;padding:10px 12px 10px 10px;border-radius:22px;background:var(--cream);color:var(--bg)}
+.cof-rb{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:56px;padding:2px 4px;border:0;background:none;color:inherit;text-align:left;cursor:pointer;border-radius:16px}
+.cof-rb:active{transform:scale(.97)}
+.cof-rb .rd{position:relative;flex:none;display:flex}
+.cof-rb .rd em{position:absolute;right:-3px;bottom:1px;width:16px;height:16px;border-radius:8px;background:var(--terra);border:2.5px solid var(--cream);animation:cofPulse 1.6s ease-in-out infinite}
+@keyframes cofPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.cof-rb b{display:block;font:800 19px var(--display)}
+.cof-rb small{display:block;font:500 12.5px var(--sans);color:var(--cream4)}
+.cof-seg{flex:none;display:flex;background:var(--cream2);border-radius:18px;padding:3px}
+.cof-seg button{min-height:38px;min-width:44px;padding:0 10px;border:0;border-radius:15px;background:none;font:700 12px var(--sans);color:var(--bg);cursor:pointer}
+.cof-seg button.on{background:var(--bg);color:var(--cream)}
+/* les prises, par jour */
+.cof-t{margin:22px 2px 0;font:800 20px var(--display);color:var(--cream)}
+.cof-day{font:700 13px var(--sans);color:var(--cream3);margin:14px 2px 8px}
+.cof-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cof-g .fp-po{padding:5px 5px 8px;border-radius:16px}
+.cof-g .fp-th{height:auto;aspect-ratio:1;border-radius:12px}
+.cof-g .fp-po b{font-size:12.5px}
+.cof .fp-empty{margin-top:10px}
+.cof-lab{display:block;margin:26px auto 0;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:none;color:var(--cream3);font:600 13px var(--sans);cursor:pointer}
+/* relier une prise */
+.cof-sh .cof-nm{display:block;width:100%}
+.cof-ll{margin:16px 2px 2px;font:700 13px var(--sans);color:var(--cream3)}
+.cof-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 12px;margin-top:8px;border:1.5px solid transparent;border-radius:16px;background:var(--card2);color:var(--cream);text-align:left;cursor:pointer}
+.cof-opt.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--card2))}
+.cof-opt .oi{flex:none;width:36px;height:36px;border-radius:11px;background:var(--card3);display:flex;align-items:center;justify-content:center}
+.cof-opt .oi svg{width:20px;height:20px;fill:none;stroke:var(--cream);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cof-opt .oi .medi svg,.cof-opt .oi>svg.medi{stroke:none}
+.cof-opt .oi .dsh{width:16px;height:2px;border-radius:1px;background:var(--cream3)}
+.cof-opt .ot{flex:1;min-width:0}
+.cof-opt b{display:block;font:700 14.5px var(--sans)}
+.cof-opt small{display:block;font:500 12px var(--sans);color:var(--cream3)}
+.cof-opt .rdo{flex:none;width:22px;height:22px;border-radius:11px;border:2px solid var(--cream4);box-sizing:border-box;transition:border .18s}
+.cof-opt.on .rdo{border:7px solid var(--gold)}
+.cof-q{display:block;width:100%;box-sizing:border-box;margin-top:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--card3);border-radius:14px;background:var(--bg);color:var(--cream);font:500 15px var(--sans)}
+.cof-q:focus{outline:none;border-color:var(--gold)}
+.cof-res button{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 6px;border:0;border-radius:12px;background:none;color:var(--cream);text-align:left;cursor:pointer}
+.cof-res button.on{background:var(--acc-soft)}
+.cof-res button>:first-child{flex:none;width:40px;height:40px;border-radius:9px;overflow:hidden}
+.cof-res b{display:block;font:700 14px var(--sans)}
+.cof-res small{display:block;font:500 12px var(--sans);color:var(--cream3)}
+.cof-shs{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none}
+.cof-shs button{flex:none;width:76px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:5px;border:1.5px solid transparent;border-radius:14px;background:none;color:var(--cream);cursor:pointer}
+.cof-shs button.on{border-color:var(--gold)}
+.cof-shs button>:first-child{width:56px;height:56px;border-radius:12px;overflow:hidden}
+.cof-shs b{width:100%;font:600 11.5px var(--sans);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cof-ok{display:block;width:100%;min-height:50px;margin-top:16px;border-radius:25px;font-size:16px}
+@media(prefers-reduced-motion:reduce){.cof-met .pd,.cof-rb .rd em{animation:none}}
