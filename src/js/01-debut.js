@@ -132,10 +132,14 @@ const LIB = [
   {n:'D/F#',   f:[2,0,0,2,3,2],    g:[1,0,0,2,4,3],  fam:'maj'},
   {n:'Gsus2',  f:[3,0,0,0,3,3],    g:[2,0,0,0,3,4],  fam:'sus'},
   {n:'G6',     f:[3,2,0,0,0,0],    g:[2,1,0,0,0,0],  fam:'maj'},
+  {n:'G/B',    f:[-1,2,0,0,3,3],   g:[0,1,0,0,3,4],  fam:'maj'},   // 03/12 (Lucas) : basses qui descendent
+  {n:'Am/G',   f:[3,0,2,2,1,0],    g:[4,0,2,3,1,0],  fam:'maj'},
   {n:'Em7 (ancre)',    f:[0,2,2,0,3,3],  g:[0,1,2,0,3,4], fam:'7'},
   {n:'G (ancre)',      f:[3,2,0,0,3,3],  g:[2,1,0,0,3,4], fam:'maj'},
   {n:'A7sus4 (ancre)', f:[-1,0,2,2,3,3], g:[0,0,1,2,3,4], fam:'sus'},
 ];
+// les variantes « (ancre) » servent aux ambiances (17-au-feeling), pas aux listes où l'on choisit un accord (03/12, Lucas)
+const libVis = c => !c.n.includes('(ancre)');
 const MAGIC = ['G','C','D','Em'];
 const ESSENTIAL = ['Am','E','A','Dm','F','B7'];
 const ENH_MAP = {'C#':'Db','Db':'C#','D#':'Eb','Eb':'D#','F#':'Gb','Gb':'F#','G#':'Ab','Ab':'G#','A#':'Bb','Bb':'A#'};

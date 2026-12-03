@@ -14,3 +14,16 @@ body.beta .cof-seg button{min-height:44px}
 .rf-sig button.on{background:var(--cream);color:var(--bg)}
 .rf-grid .rf-bar{stroke:var(--cream3);stroke-width:1.5;opacity:.55}
 body.beta .rf-ok{background:var(--cream);color:var(--bg)}
+/* 03/12, 2e tour (choix de Lucas) : les derniers petits boutons en 44 px */
+body.beta .pf-bio{min-height:44px}
+body.beta #v-ed .pc-t{min-height:44px;display:flex;align-items:center}
+body.beta #more-opts .btn,body.beta #more-opts .add-btn{min-height:44px}
+body.beta #more-opts .btn-icon{min-width:44px;min-height:44px}
+body.beta #more-opts .rm{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+/* rythme à la main : accords en ligne tant qu'ils ne sont pas calés ; la mesure en pastille */
+.r1-chs{font:800 15px var(--display);color:var(--cream);margin:0 2px -2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r1-chn.cal b{overflow:visible;text-overflow:clip}
+.r1-calh{margin:0 2px;font:500 12.5px var(--sans);color:var(--cream3);line-height:1.35}
+.r1-more.r1-sig{display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:22px;background:var(--card3);color:var(--cream);text-decoration:none;white-space:nowrap}
+.r1-sig svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.r1-sig[aria-expanded="true"] svg{transform:rotate(180deg)}

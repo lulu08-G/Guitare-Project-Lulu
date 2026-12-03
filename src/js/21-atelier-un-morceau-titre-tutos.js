@@ -303,7 +303,7 @@ const AT_ENH = {'E#':'F','B#':'C','Fb':'E','Cb':'B'};
 const cp = {at:false, ed:false, pi:0, tab:'top', names:false};   // cp.pi : partie de l'éditeur de fiche qui reçoit les accords
 const CP_TOP = ['Em','C','G','D','Am','E','A','Dm','F','A7','D7','E7','Cadd9','Dsus4'];
 const CP_TABS = [['top','Les plus utilisés'],['mine','Créer mon accord'],['maj','Majeurs'],['min','Mineurs'],['7','Septièmes'],['sus','Sus'],['add','Add9']];
-function cpList() { return cp.tab === 'top' ? CP_TOP.map(findChord1).filter(Boolean) : LIB.filter(c => c.fam === cp.tab); }
+function cpList() { return cp.tab === 'top' ? CP_TOP.map(findChord1).filter(Boolean) : LIB.filter(c => c.fam === cp.tab && libVis(c)); }
 function cpTarget(ctx) { return ctx === 'at' ? (at.s ? atPart().chords : []) : (draft && draft.parts[cp.pi] ? draft.parts[cp.pi].chords : []); }
 function cpHTML(ctx) {
   if (ctx === 'at' && !at.s) return '';

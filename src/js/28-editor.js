@@ -156,7 +156,7 @@ function renderOptBlocks() {
 
     <div class="part-sub" style="margin-top:18px"><span class="part-sub-t">Nos videos</span></div>
     <div class="media-list" id="draft-media-video" style="margin-bottom:8px"></div>
-    <button class="add-btn" onclick="document.getElementById('media-in-video').click()">+ Ajouter une video</button>
+    <button class="add-btn" onclick="document.getElementById('media-in-video').click()">+ Ajouter une vidéo</button>
     <input type="file" id="media-in-video" accept="video/*" style="display:none" onchange="addMediaFile(this,'video')">
 
     <div class="part-sub" style="margin-top:18px"><span class="part-sub-t">Variations de rythme</span></div>

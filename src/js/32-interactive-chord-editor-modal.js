@@ -113,7 +113,7 @@ function ceName(v) {
 }
 function renderCEHits(v) {
   const q = String(v||'').toLowerCase().trim();
-  const hits = q ? LIB.filter(c => c.n.toLowerCase().startsWith(q)).slice(0, 14) : LIB.slice(0, 14);
+  const hits = q ? LIB.filter(c => libVis(c) && c.n.toLowerCase().startsWith(q)).slice(0, 14) : LIB.filter(libVis).slice(0, 14);
   const h = $('ce-hits'); if (!h) return;
   h.innerHTML = hits.map(c => `<button class="lib-hit" onclick="ceApplyLib('${c.n}')">${c.n}</button>`).join('');
 }

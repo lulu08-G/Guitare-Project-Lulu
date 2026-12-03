@@ -78,8 +78,10 @@ const CR_NEXT = ['Refrain', 'Couplet', 'Pont', 'Intro', 'Solo', 'Fin'];
   $('qc-parts').innerHTML = `<button type="button" class="fp-dash cr-addp" onclick="crAddPart()" aria-label="Ajouter une partie">${mediSVG('contente', {size: 40})}<span>Une autre partie ? Refrain, pont, solo… je la mets à la suite.</span><i aria-hidden="true">+</i></button>`;
 }; }
 function crAddPart() {
-  if (draft.parts.length === 1 && !draft.parts[0].name) draft.parts[0].name = 'Couplet';
-  const used = new Set(draft.parts.map(p => p.name)), n = CR_NEXT.find(x => !used.has(x)) || 'Partie ' + (draft.parts.length + 1);
+  // 03/12 (Lucas) : Partie 1, Partie 2, Partie 3… dans l'ordre d'ajout, renommables au toucher comme avant
+  if (draft.parts.length === 1 && !draft.parts[0].name) draft.parts[0].name = 'Partie 1';
+  const used = new Set(draft.parts.map(p => p.name)); let k = draft.parts.length + 1; while (used.has('Partie ' + k)) k++;
+  const n = 'Partie ' + k;
   draft.parts.push(newPart(n)); edNaming.clear(); renderParts();
   setTimeout(() => { const c = document.querySelectorAll('#parts-ed .part-card'), l = c[c.length - 1]; if (l) l.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 30);
 }

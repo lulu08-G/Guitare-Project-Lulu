@@ -101,7 +101,7 @@ function renderParts() {
     const custom = !!p.name && !PC_NAMES.includes(p.name), nameOn = custom || edNaming.has(p.id);
     const nameInp = `<input class="pc-name" value="${esc(p.name)}" oninput="draft.parts[${i}].name=this.value" onchange="renderParts()" placeholder="Nom de la partie" aria-label="Nom de la partie">`;
     const chips = `<div class="pc-names" role="group" aria-label="Nom de la partie">${PC_NAMES.map(n => `<button type="button" class="pc-chip${p.name === n ? ' on' : ''}" aria-pressed="${p.name === n}" onclick="edPartName(${i},'${n}')">${n}</button>`).join('')}<button type="button" class="pc-chip${nameOn ? ' on' : ''}" aria-pressed="${nameOn}" onclick="edNameStart(${i})">${custom ? esc(p.name) : 'Autre…'}</button></div>${nameOn ? nameInp : ''}`;
-    const title = esc(p.name || (solo ? 'Partie du morceau' : 'Partie ' + (i + 1)));
+    const title = esc(p.name || 'Partie ' + (i + 1));
     const bare = wayOf(p) === 'rh' && !rhHas(p.rhythm);   // pas encore de rythme : le gros bouton « Enregistrer mon rythme » suffit
     const head = solo
       ? (p.name ? `<div class="pc-h"><b class="pc-t">${title}</b></div>${chips}` : '')

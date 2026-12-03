@@ -47,11 +47,11 @@ function cpaDecorate() {
 
 /* ── 2A. « + Accord » ── */
 const cpaCell = (c, z) => `<button type="button" class="cp-cell" onclick="cpPick('ed','${esc(c.n)}')" aria-label="Ajouter ${esc(c.n)}"><b>${esc(c.n)}</b>${chordSVG({frets: c.f, fingers: c.g}, {size: z})}</button>`;
-function cpaFam() { const top = new Set(CPA_TOP); return LIB.filter(c => c.fam === CPA.fam && !top.has(c.n)).map(cpaCell.bind(null)).join(''); }
+function cpaFam() { const top = new Set(CPA_TOP); return LIB.filter(c => c.fam === CPA.fam && !top.has(c.n) && libVis(c)).map(cpaCell.bind(null)).join(''); }
 function cpaPickFam(k) {
   CPA.fam = k;
   document.querySelectorAll('#cp-sheet .cpa-fams button').forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-  const g = document.querySelector('#cp-sheet .cpa-g.fam'); if (g) g.innerHTML = LIB.filter(c => c.fam === k && !CPA_TOP.includes(c.n)).map(c => cpaCell(c, .62)).join('');
+  const g = document.querySelector('#cp-sheet .cpa-g.fam'); if (g) g.innerHTML = LIB.filter(c => c.fam === k && !CPA_TOP.includes(c.n) && libVis(c)).map(c => cpaCell(c, .62)).join('');
 }
 { const _s = edCpSheet; edCpSheet = function () {
   _s.apply(this, arguments);
@@ -62,7 +62,7 @@ function cpaPickFam(k) {
   const h = inn.querySelector('.cr-cph');
   const big = `<button type="button" class="cpa-big" onclick="cmaOpen(cp.pi,-1)">${mediSVG('contente', {size: 38, anim: 'still'})}<span><b>Créer mon accord</b><small>Pose tes doigts sur le manche</small></span></button>`;
   const top = CPA_TOP.map(findChord1).filter(Boolean).map(c => cpaCell(c, .74)).join('');
-  const fam = LIB.filter(c => c.fam === CPA.fam && !CPA_TOP.includes(c.n)).map(c => cpaCell(c, .62)).join('');
+  const fam = LIB.filter(c => c.fam === CPA.fam && !CPA_TOP.includes(c.n) && libVis(c)).map(c => cpaCell(c, .62)).join('');
   const html = `${big}<p class="cpa-l">Les plus joués</p><div class="cpa-g top">${top}</div>
     <p class="cpa-l">Les autres</p><div class="cpa-fams" role="tablist">${CPA_FAMS.map(([k, l]) => `<button type="button" role="tab" data-k="${k}" aria-selected="${CPA.fam === k}" class="${CPA.fam === k ? 'on' : ''}" onclick="cpaPickFam('${k}')">${l}</button>`).join('')}</div>
     <div class="cpa-g fam">${fam}</div>`;

@@ -21,14 +21,18 @@ function r1Rows(r) {   // une ligne par mesure ; 12 ou 16 cases : coupée en deu
   return {rows, spb};
 }
 function r1Bar(r) {
-  const p = wePart(), {rows, spb} = r1Rows(r), ch = p.chords.length ? p.chords : [];
-  const per = Math.ceil(ch.length / rows.length) || 0;
-  return rows.map((row, ri) => {
-    const cs = ch.slice(ri * per, ri * per + per);
-    return `<div class="r1-row">${cs.length ? `<div class="r1-chn" style="--n:${cs.length}">${cs.map(c => `<b>${esc(c.name || '?')}</b>`).join('')}</div>` : ''}
+  const p = wePart(), {rows, spb} = r1Rows(r), ch = p.chords.filter(c => c && c.name);
+  // 03/12 (Lucas) : pas calés = une simple ligne « G · C · D · Em » ; calés sur les flèches = chacun sur sa case
+  const n = r.cells.length, pts = !p.rec && typeof pbCal === 'function' ? pbCal(p, 'arw') : null;
+  const at = pts ? pts.map(o => ({c: p.chords[o.c], a: o.a != null ? o.a : Math.min(n - 1, Math.round(o.x * n))})) : null;
+  const line = !at && ch.length ? `<div class="r1-chs">${ch.map(c => esc(c.name)).join(' · ')}</div>` : '';
+  const hint = !at && ch.length > 1 ? `<p class="r1-calh">Cale tes accords pour les poser sur les bons temps.</p>` : '';
+  return line + rows.map((row, ri) => {
+    const cs = at ? at.filter(o => o.a >= row.k0 && o.a < row.k0 + row.n) : [];
+    return `<div class="r1-row">${cs.length ? `<div class="r1-chn cal" style="--n:${row.n}">${cs.map(o => `<b style="grid-column:${o.a - row.k0 + 1}">${esc(o.c.name || '?')}</b>`).join('')}</div>` : ''}
       <div class="r1-bar" style="--n:${row.n}">${Array.from({length: row.n}, (_, j) => { const k = row.k0 + j, o = k % spb; return `<div class="rgc r1-cell${o ? ' e' : ''}" data-k="${k}" tabindex="0" role="button" aria-label="${r1Lbl(spb, o, Math.floor((k % (RH_BEATS[r.mes] * spb)) / spb))}">${r1Cell(r.cells[k])}</div>`; }).join('')}</div>
       <div class="r1-cts" style="--n:${row.n}">${Array.from({length: row.n}, (_, j) => { const k = row.k0 + j, o = k % spb; return `<span class="${o ? 'e' : ''}">${r1Lbl(spb, o, Math.floor((k % (RH_BEATS[r.mes] * spb)) / spb))}</span>`; }).join('')}</div></div>`;
-  }).join('');
+  }).join('') + hint;
 }
 function r1HTML() {
   const p = wePart(), s = weSheet(), r = rhNorm(p.rhythm), t = R1_TOOLS.findIndex(x => x[0] === we.tool), T = R1_TOOLS[t < 0 ? 0 : t], N = R1_TOOLS[((t < 0 ? 0 : t) + 1) % R1_TOOLS.length];
@@ -39,7 +43,7 @@ function r1HTML() {
         <div class="r1-rib" id="we-rib" onpointerdown="weRibDown(event)" onpointermove="weRibMove(event)" onpointerup="weRibUp()" onpointercancel="weRibUp()" onkeydown="weRibKey(event)">${r1Bar(r)}<span class="r1-ball" id="r1-ball">${R1_PICK}</span></div>
         <button type="button" class="r1-go" onclick="r1Toggle()" aria-label="${R1.run ? 'Arrêter' : 'Médi relit le rythme'}"><span class="gm">${mediSVG('contente', {size: 40, anim: 'blink'})}</span><span class="bd"><svg class="ip" viewBox="0 0 24 24"><path d="M8 4.5l12 7.5-12 7.5z"/></svg><svg class="iz" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></button></div>
         <div class="r1-tmp"><span class="r1-bars"><button type="button" class="r1-more" onclick="weBars(${r.bars > 1 ? -1 : 1})">${r.bars > 1 ? '− une mesure' : '+ une mesure'}</button>
-          <button type="button" class="r1-more" onclick="we.sets=!we.sets;$('we-sets').hidden=!we.sets" aria-expanded="${!!we.sets}">${r.mes} · ${rbRN[r.res]}</button></span>
+          <button type="button" class="r1-more r1-sig" onclick="we.sets=!we.sets;$('we-sets').hidden=!we.sets;this.setAttribute('aria-expanded',we.sets)" aria-expanded="${!!we.sets}">${r.mes} · ${rbRN[r.res]}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></span>
           <span class="r1-tc" role="group" aria-label="Tempo"><button type="button" onclick="weBpm(-1)" aria-label="Moins vite">−</button><b id="we-bpm">${s.bpm || 90}</b><button type="button" onclick="weBpm(1)" aria-label="Plus vite">+</button></span></div>
         <div class="rb-sels r1-sets" id="we-sets" ${we.sets ? '' : 'hidden'}>
           <label>Mesure<select onchange="weOpt('mes',this.value)">${['4/4', '3/4', '6/8'].map(m => `<option ${r.mes === m ? 'selected' : ''}>${m}</option>`).join('')}</select></label>

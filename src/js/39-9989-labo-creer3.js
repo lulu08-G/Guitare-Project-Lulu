@@ -25,7 +25,7 @@ function lb3Decorate() {
     const i = +card.dataset.i, p = draft.parts[i]; if (!p) return;
     card.querySelectorAll('.pc-names').forEach(e => e.remove());
     let h = card.querySelector('.pc-h');
-    if (!h) { card.insertAdjacentHTML('afterbegin', `<div class="pc-h"><b class="pc-t">${esc(p.name || 'Partie du morceau')}</b></div>`); h = card.querySelector('.pc-h'); }
+    if (!h) { card.insertAdjacentHTML('afterbegin', `<div class="pc-h"><b class="pc-t">${esc(p.name || 'Partie ' + (i + 1))}</b></div>`); h = card.querySelector('.pc-h'); }
     if (many && !h.querySelector('.lb3-reo')) h.insertAdjacentHTML('afterbegin', `<button type="button" class="lb3-reo" onclick="lb3Reo(${i},this,event)" aria-label="Changer l’ordre des parties">${LB3_REO}</button>`);
     const t = h.querySelector('.pc-t');
     if (t && !p.collapsed) { t.setAttribute('role', 'button'); t.tabIndex = 0; t.title = 'Toucher pour renommer'; t.onclick = e => { e.stopPropagation(); lb3Name(i, t); }; }

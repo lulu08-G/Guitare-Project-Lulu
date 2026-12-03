@@ -117,7 +117,7 @@ function crChordPop(pi, ci) {
   acts.push(['trash', 'Retirer', `crChDel(${pi},${ci})`]);
   const vs = crChVariants(ch);
   fpPopOpen(el, `<div class="fp-ph"><div><b>${esc(ch.name || '?')}</b><small>${CR_ORD[ci] || (ci + 1) + 'e'} accord ${part}</small></div>${fpActs(acts)}</div>
-    ${vs.length > 1 ? `<div class="cr-chv-l">Autres façons de le jouer</div><div class="cr-chv">${vs.map(v => { const c2 = v === ch.name ? ch : newChord(v); return `<button type="button" class="${v === ch.name ? 'on' : ''}" onclick="crChSwap(${pi},${ci},'${esc(v)}')" aria-label="Jouer ${esc(v)} à la place">${chordSVG(c2, {size: .5})}<span>${esc(v)}</span></button>`; }).join('')}</div>` : ''}
+    ${vs.length > 1 ? `<div class="cr-chv-l">Pour changer de couleur</div><div class="cr-chv">${vs.map(v => { const c2 = v === ch.name ? ch : newChord(v); return `<button type="button" class="${v === ch.name ? 'on' : ''}" onclick="crChSwap(${pi},${ci},'${esc(v)}')" aria-label="Jouer ${esc(v)} à la place">${chordSVG(c2, {size: .5})}<span>${esc(v)}</span></button>`; }).join('')}</div>` : ''}
     <div class="cr-chb"><button type="button" class="fs-pl cr-chp" onclick="crChPlay(${pi},${ci},this)" aria-label="Écouter ${esc(ch.name || 'l’accord')}">${FB_PLAYO}</button><button type="button" class="cr-chf" onclick="cmaOpen(${pi},${ci})">${fpI('shape')}Changer les doigts</button></div>`, 'cr-chpop');
 }
 function crChPlay(pi, ci, b) {

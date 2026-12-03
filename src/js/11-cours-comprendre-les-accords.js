@@ -251,7 +251,7 @@ function lessonDissect() {
   const ivs = uniq.map(pc => (pc - p.pc + 12) % 12).sort((a, b) => a - b);
   return H('Ce que tes doigts jouent vraiment') +
     P('Prends un accord que tu connais par cœur et regarde ce que fait chaque corde. Choisis-en un :') +
-    `<div class="cours-ctrl"><div class="fg"><label>Accord</label><select onchange="coursSt.dec=this.value;renderCoursLesson()">${LIB.map(c => `<option ${c.n===lib.n?'selected':''}>${c.n}</option>`).join('')}</select></div>
+    `<div class="cours-ctrl"><div class="fg"><label>Accord</label><select onchange="coursSt.dec=this.value;renderCoursLesson()">${LIB.filter(libVis).map(c => `<option ${c.n===lib.n?'selected':''}>${c.n}</option>`).join('')}</select></div>
       ${playBtn(`onclick="playName('${lib.n}')"`, 'Gratter')}${playBtn(`onclick="playName('${lib.n}',true)"`, 'Corde par corde')}</div>` +
     `<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
       <div class="chord-cell"><div class="cn" style="font-size:24px">${lib.n}</div>${chordSVG(ch, {size:1.4})}</div>

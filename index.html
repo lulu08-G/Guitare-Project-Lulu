@@ -6701,6 +6701,19 @@ body.beta .cof-seg button{min-height:44px}
 .rf-sig button.on{background:var(--cream);color:var(--bg)}
 .rf-grid .rf-bar{stroke:var(--cream3);stroke-width:1.5;opacity:.55}
 body.beta .rf-ok{background:var(--cream);color:var(--bg)}
+/* 03/12, 2e tour (choix de Lucas) : les derniers petits boutons en 44 px */
+body.beta .pf-bio{min-height:44px}
+body.beta #v-ed .pc-t{min-height:44px;display:flex;align-items:center}
+body.beta #more-opts .btn,body.beta #more-opts .add-btn{min-height:44px}
+body.beta #more-opts .btn-icon{min-width:44px;min-height:44px}
+body.beta #more-opts .rm{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+/* rythme à la main : accords en ligne tant qu'ils ne sont pas calés ; la mesure en pastille */
+.r1-chs{font:800 15px var(--display);color:var(--cream);margin:0 2px -2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r1-chn.cal b{overflow:visible;text-overflow:clip}
+.r1-calh{margin:0 2px;font:500 12.5px var(--sans);color:var(--cream3);line-height:1.35}
+.r1-more.r1-sig{display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:22px;background:var(--card3);color:var(--cream);text-decoration:none;white-space:nowrap}
+.r1-sig svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.r1-sig[aria-expanded="true"] svg{transform:rotate(180deg)}
 </style>
 </head>
 <body>
@@ -7300,10 +7313,14 @@ const LIB = [
   {n:'D/F#',   f:[2,0,0,2,3,2],    g:[1,0,0,2,4,3],  fam:'maj'},
   {n:'Gsus2',  f:[3,0,0,0,3,3],    g:[2,0,0,0,3,4],  fam:'sus'},
   {n:'G6',     f:[3,2,0,0,0,0],    g:[2,1,0,0,0,0],  fam:'maj'},
+  {n:'G/B',    f:[-1,2,0,0,3,3],   g:[0,1,0,0,3,4],  fam:'maj'},   // 03/12 (Lucas) : basses qui descendent
+  {n:'Am/G',   f:[3,0,2,2,1,0],    g:[4,0,2,3,1,0],  fam:'maj'},
   {n:'Em7 (ancre)',    f:[0,2,2,0,3,3],  g:[0,1,2,0,3,4], fam:'7'},
   {n:'G (ancre)',      f:[3,2,0,0,3,3],  g:[2,1,0,0,3,4], fam:'maj'},
   {n:'A7sus4 (ancre)', f:[-1,0,2,2,3,3], g:[0,0,1,2,3,4], fam:'sus'},
 ];
+// les variantes « (ancre) » servent aux ambiances (17-au-feeling), pas aux listes où l'on choisit un accord (03/12, Lucas)
+const libVis = c => !c.n.includes('(ancre)');
 const MAGIC = ['G','C','D','Em'];
 const ESSENTIAL = ['Am','E','A','Dm','F','B7'];
 const ENH_MAP = {'C#':'Db','Db':'C#','D#':'Eb','Eb':'D#','F#':'Gb','Gb':'F#','G#':'Ab','Ab':'G#','A#':'Bb','Bb':'A#'};
@@ -9272,7 +9289,7 @@ function lessonDissect() {
   const ivs = uniq.map(pc => (pc - p.pc + 12) % 12).sort((a, b) => a - b);
   return H('Ce que tes doigts jouent vraiment') +
     P('Prends un accord que tu connais par cœur et regarde ce que fait chaque corde. Choisis-en un :') +
-    `<div class="cours-ctrl"><div class="fg"><label>Accord</label><select onchange="coursSt.dec=this.value;renderCoursLesson()">${LIB.map(c => `<option ${c.n===lib.n?'selected':''}>${c.n}</option>`).join('')}</select></div>
+    `<div class="cours-ctrl"><div class="fg"><label>Accord</label><select onchange="coursSt.dec=this.value;renderCoursLesson()">${LIB.filter(libVis).map(c => `<option ${c.n===lib.n?'selected':''}>${c.n}</option>`).join('')}</select></div>
       ${playBtn(`onclick="playName('${lib.n}')"`, 'Gratter')}${playBtn(`onclick="playName('${lib.n}',true)"`, 'Corde par corde')}</div>` +
     `<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
       <div class="chord-cell"><div class="cn" style="font-size:24px">${lib.n}</div>${chordSVG(ch, {size:1.4})}</div>
@@ -12386,7 +12403,7 @@ const AT_ENH = {'E#':'F','B#':'C','Fb':'E','Cb':'B'};
 const cp = {at:false, ed:false, pi:0, tab:'top', names:false};   // cp.pi : partie de l'éditeur de fiche qui reçoit les accords
 const CP_TOP = ['Em','C','G','D','Am','E','A','Dm','F','A7','D7','E7','Cadd9','Dsus4'];
 const CP_TABS = [['top','Les plus utilisés'],['mine','Créer mon accord'],['maj','Majeurs'],['min','Mineurs'],['7','Septièmes'],['sus','Sus'],['add','Add9']];
-function cpList() { return cp.tab === 'top' ? CP_TOP.map(findChord1).filter(Boolean) : LIB.filter(c => c.fam === cp.tab); }
+function cpList() { return cp.tab === 'top' ? CP_TOP.map(findChord1).filter(Boolean) : LIB.filter(c => c.fam === cp.tab && libVis(c)); }
 function cpTarget(ctx) { return ctx === 'at' ? (at.s ? atPart().chords : []) : (draft && draft.parts[cp.pi] ? draft.parts[cp.pi].chords : []); }
 function cpHTML(ctx) {
   if (ctx === 'at' && !at.s) return '';
@@ -14202,7 +14219,7 @@ function renderOptBlocks() {
 
     <div class="part-sub" style="margin-top:18px"><span class="part-sub-t">Nos videos</span></div>
     <div class="media-list" id="draft-media-video" style="margin-bottom:8px"></div>
-    <button class="add-btn" onclick="document.getElementById('media-in-video').click()">+ Ajouter une video</button>
+    <button class="add-btn" onclick="document.getElementById('media-in-video').click()">+ Ajouter une vidéo</button>
     <input type="file" id="media-in-video" accept="video/*" style="display:none" onchange="addMediaFile(this,'video')">
 
     <div class="part-sub" style="margin-top:18px"><span class="part-sub-t">Variations de rythme</span></div>
@@ -14461,7 +14478,7 @@ function renderParts() {
     const custom = !!p.name && !PC_NAMES.includes(p.name), nameOn = custom || edNaming.has(p.id);
     const nameInp = `<input class="pc-name" value="${esc(p.name)}" oninput="draft.parts[${i}].name=this.value" onchange="renderParts()" placeholder="Nom de la partie" aria-label="Nom de la partie">`;
     const chips = `<div class="pc-names" role="group" aria-label="Nom de la partie">${PC_NAMES.map(n => `<button type="button" class="pc-chip${p.name === n ? ' on' : ''}" aria-pressed="${p.name === n}" onclick="edPartName(${i},'${n}')">${n}</button>`).join('')}<button type="button" class="pc-chip${nameOn ? ' on' : ''}" aria-pressed="${nameOn}" onclick="edNameStart(${i})">${custom ? esc(p.name) : 'Autre…'}</button></div>${nameOn ? nameInp : ''}`;
-    const title = esc(p.name || (solo ? 'Partie du morceau' : 'Partie ' + (i + 1)));
+    const title = esc(p.name || 'Partie ' + (i + 1));
     const bare = wayOf(p) === 'rh' && !rhHas(p.rhythm);   // pas encore de rythme : le gros bouton « Enregistrer mon rythme » suffit
     const head = solo
       ? (p.name ? `<div class="pc-h"><b class="pc-t">${title}</b></div>${chips}` : '')
@@ -15148,7 +15165,7 @@ function ceName(v) {
 }
 function renderCEHits(v) {
   const q = String(v||'').toLowerCase().trim();
-  const hits = q ? LIB.filter(c => c.n.toLowerCase().startsWith(q)).slice(0, 14) : LIB.slice(0, 14);
+  const hits = q ? LIB.filter(c => libVis(c) && c.n.toLowerCase().startsWith(q)).slice(0, 14) : LIB.filter(libVis).slice(0, 14);
   const h = $('ce-hits'); if (!h) return;
   h.innerHTML = hits.map(c => `<button class="lib-hit" onclick="ceApplyLib('${c.n}')">${c.n}</button>`).join('');
 }
@@ -15339,10 +15356,10 @@ function renderLib() {   // refonte : familles en puces, une grille de doigtés 
   if (libFilter === 'all' && !renderLib._init) { libFilter = 'ess'; renderLib._init = true; }
   const card = c => `<button type="button" class="lib-c2" onclick="playChord(newChord('${c.n}'), 0)" aria-label="Écouter ${c.n}"><b>${c.n}</b>${chordSVG(newChord(c.n), {size: 1})}</button>`;
   const grid = l => `<div class="lib-g2">${l.map(card).join('') || '<p class="lib-none">Rien ici.</p>'}</div>`;
-  if (q) { const hits = LIB.filter(c => c.n.toLowerCase().includes(q)); body.innerHTML = `<p class="lib-n">${hits.length} accord${hits.length > 1 ? 's' : ''}</p>` + grid(hits); return; }
+  if (q) { const hits = LIB.filter(c => libVis(c) && c.n.toLowerCase().includes(q)); body.innerHTML = `<p class="lib-n">${hits.length} accord${hits.length > 1 ? 's' : ''}</p>` + grid(hits); return; }
   const fams = [['ess', 'Les essentiels'], ['min', 'Mineurs'], ['7', 'Septièmes'], ['barre', 'Barrés'], ['sus', 'Sus'], ['add', 'Add9'], ['maj', 'Majeurs'], ['all', 'Tous']];
   const ess = [...MAGIC, ...ESSENTIAL].map(findChord).filter(Boolean);
-  const list = libFilter === 'ess' ? ess : LIB.filter(c => libFilter === 'all' ? true : libFilter === 'barre' ? !!c.barre : libFilter === '7' ? c.fam === '7' : c.fam === libFilter);
+  const list = libFilter === 'ess' ? ess : LIB.filter(libVis).filter(c => libFilter === 'all' ? true : libFilter === 'barre' ? !!c.barre : libFilter === '7' ? c.fam === '7' : c.fam === libFilter);
   body.innerHTML = `<div class="lib-chips">${fams.map(([k, l]) => `<button type="button" class="${libFilter === k ? 'on' : ''}" aria-pressed="${libFilter === k}" onclick="libFilter='${k}';renderLib()">${l}</button>`).join('')}</div>
     ${mediBulle('neutre', 'Touche un accord pour l’entendre. Pas trouvé ? Dans une fiche, « Créer mon accord » : tu poses tes doigts, je le reconnais.', {size: 44, cls: 'lib-medi'})}
     ${grid(list)}`;
@@ -19419,8 +19436,10 @@ const CR_NEXT = ['Refrain', 'Couplet', 'Pont', 'Intro', 'Solo', 'Fin'];
   $('qc-parts').innerHTML = `<button type="button" class="fp-dash cr-addp" onclick="crAddPart()" aria-label="Ajouter une partie">${mediSVG('contente', {size: 40})}<span>Une autre partie ? Refrain, pont, solo… je la mets à la suite.</span><i aria-hidden="true">+</i></button>`;
 }; }
 function crAddPart() {
-  if (draft.parts.length === 1 && !draft.parts[0].name) draft.parts[0].name = 'Couplet';
-  const used = new Set(draft.parts.map(p => p.name)), n = CR_NEXT.find(x => !used.has(x)) || 'Partie ' + (draft.parts.length + 1);
+  // 03/12 (Lucas) : Partie 1, Partie 2, Partie 3… dans l'ordre d'ajout, renommables au toucher comme avant
+  if (draft.parts.length === 1 && !draft.parts[0].name) draft.parts[0].name = 'Partie 1';
+  const used = new Set(draft.parts.map(p => p.name)); let k = draft.parts.length + 1; while (used.has('Partie ' + k)) k++;
+  const n = 'Partie ' + k;
   draft.parts.push(newPart(n)); edNaming.clear(); renderParts();
   setTimeout(() => { const c = document.querySelectorAll('#parts-ed .part-card'), l = c[c.length - 1]; if (l) l.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 30);
 }
@@ -19708,7 +19727,7 @@ function crChordPop(pi, ci) {
   acts.push(['trash', 'Retirer', `crChDel(${pi},${ci})`]);
   const vs = crChVariants(ch);
   fpPopOpen(el, `<div class="fp-ph"><div><b>${esc(ch.name || '?')}</b><small>${CR_ORD[ci] || (ci + 1) + 'e'} accord ${part}</small></div>${fpActs(acts)}</div>
-    ${vs.length > 1 ? `<div class="cr-chv-l">Autres façons de le jouer</div><div class="cr-chv">${vs.map(v => { const c2 = v === ch.name ? ch : newChord(v); return `<button type="button" class="${v === ch.name ? 'on' : ''}" onclick="crChSwap(${pi},${ci},'${esc(v)}')" aria-label="Jouer ${esc(v)} à la place">${chordSVG(c2, {size: .5})}<span>${esc(v)}</span></button>`; }).join('')}</div>` : ''}
+    ${vs.length > 1 ? `<div class="cr-chv-l">Pour changer de couleur</div><div class="cr-chv">${vs.map(v => { const c2 = v === ch.name ? ch : newChord(v); return `<button type="button" class="${v === ch.name ? 'on' : ''}" onclick="crChSwap(${pi},${ci},'${esc(v)}')" aria-label="Jouer ${esc(v)} à la place">${chordSVG(c2, {size: .5})}<span>${esc(v)}</span></button>`; }).join('')}</div>` : ''}
     <div class="cr-chb"><button type="button" class="fs-pl cr-chp" onclick="crChPlay(${pi},${ci},this)" aria-label="Écouter ${esc(ch.name || 'l’accord')}">${FB_PLAYO}</button><button type="button" class="cr-chf" onclick="cmaOpen(${pi},${ci})">${fpI('shape')}Changer les doigts</button></div>`, 'cr-chpop');
 }
 function crChPlay(pi, ci, b) {
@@ -23331,7 +23350,7 @@ function lb3Decorate() {
     const i = +card.dataset.i, p = draft.parts[i]; if (!p) return;
     card.querySelectorAll('.pc-names').forEach(e => e.remove());
     let h = card.querySelector('.pc-h');
-    if (!h) { card.insertAdjacentHTML('afterbegin', `<div class="pc-h"><b class="pc-t">${esc(p.name || 'Partie du morceau')}</b></div>`); h = card.querySelector('.pc-h'); }
+    if (!h) { card.insertAdjacentHTML('afterbegin', `<div class="pc-h"><b class="pc-t">${esc(p.name || 'Partie ' + (i + 1))}</b></div>`); h = card.querySelector('.pc-h'); }
     if (many && !h.querySelector('.lb3-reo')) h.insertAdjacentHTML('afterbegin', `<button type="button" class="lb3-reo" onclick="lb3Reo(${i},this,event)" aria-label="Changer l’ordre des parties">${LB3_REO}</button>`);
     const t = h.querySelector('.pc-t');
     if (t && !p.collapsed) { t.setAttribute('role', 'button'); t.tabIndex = 0; t.title = 'Toucher pour renommer'; t.onclick = e => { e.stopPropagation(); lb3Name(i, t); }; }
@@ -24051,11 +24070,11 @@ function cpaDecorate() {
 
 /* ── 2A. « + Accord » ── */
 const cpaCell = (c, z) => `<button type="button" class="cp-cell" onclick="cpPick('ed','${esc(c.n)}')" aria-label="Ajouter ${esc(c.n)}"><b>${esc(c.n)}</b>${chordSVG({frets: c.f, fingers: c.g}, {size: z})}</button>`;
-function cpaFam() { const top = new Set(CPA_TOP); return LIB.filter(c => c.fam === CPA.fam && !top.has(c.n)).map(cpaCell.bind(null)).join(''); }
+function cpaFam() { const top = new Set(CPA_TOP); return LIB.filter(c => c.fam === CPA.fam && !top.has(c.n) && libVis(c)).map(cpaCell.bind(null)).join(''); }
 function cpaPickFam(k) {
   CPA.fam = k;
   document.querySelectorAll('#cp-sheet .cpa-fams button').forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-  const g = document.querySelector('#cp-sheet .cpa-g.fam'); if (g) g.innerHTML = LIB.filter(c => c.fam === k && !CPA_TOP.includes(c.n)).map(c => cpaCell(c, .62)).join('');
+  const g = document.querySelector('#cp-sheet .cpa-g.fam'); if (g) g.innerHTML = LIB.filter(c => c.fam === k && !CPA_TOP.includes(c.n) && libVis(c)).map(c => cpaCell(c, .62)).join('');
 }
 { const _s = edCpSheet; edCpSheet = function () {
   _s.apply(this, arguments);
@@ -24066,7 +24085,7 @@ function cpaPickFam(k) {
   const h = inn.querySelector('.cr-cph');
   const big = `<button type="button" class="cpa-big" onclick="cmaOpen(cp.pi,-1)">${mediSVG('contente', {size: 38, anim: 'still'})}<span><b>Créer mon accord</b><small>Pose tes doigts sur le manche</small></span></button>`;
   const top = CPA_TOP.map(findChord1).filter(Boolean).map(c => cpaCell(c, .74)).join('');
-  const fam = LIB.filter(c => c.fam === CPA.fam && !CPA_TOP.includes(c.n)).map(c => cpaCell(c, .62)).join('');
+  const fam = LIB.filter(c => c.fam === CPA.fam && !CPA_TOP.includes(c.n) && libVis(c)).map(c => cpaCell(c, .62)).join('');
   const html = `${big}<p class="cpa-l">Les plus joués</p><div class="cpa-g top">${top}</div>
     <p class="cpa-l">Les autres</p><div class="cpa-fams" role="tablist">${CPA_FAMS.map(([k, l]) => `<button type="button" role="tab" data-k="${k}" aria-selected="${CPA.fam === k}" class="${CPA.fam === k ? 'on' : ''}" onclick="cpaPickFam('${k}')">${l}</button>`).join('')}</div>
     <div class="cpa-g fam">${fam}</div>`;
@@ -24654,14 +24673,18 @@ function r1Rows(r) {   // une ligne par mesure ; 12 ou 16 cases : coupée en deu
   return {rows, spb};
 }
 function r1Bar(r) {
-  const p = wePart(), {rows, spb} = r1Rows(r), ch = p.chords.length ? p.chords : [];
-  const per = Math.ceil(ch.length / rows.length) || 0;
-  return rows.map((row, ri) => {
-    const cs = ch.slice(ri * per, ri * per + per);
-    return `<div class="r1-row">${cs.length ? `<div class="r1-chn" style="--n:${cs.length}">${cs.map(c => `<b>${esc(c.name || '?')}</b>`).join('')}</div>` : ''}
+  const p = wePart(), {rows, spb} = r1Rows(r), ch = p.chords.filter(c => c && c.name);
+  // 03/12 (Lucas) : pas calés = une simple ligne « G · C · D · Em » ; calés sur les flèches = chacun sur sa case
+  const n = r.cells.length, pts = !p.rec && typeof pbCal === 'function' ? pbCal(p, 'arw') : null;
+  const at = pts ? pts.map(o => ({c: p.chords[o.c], a: o.a != null ? o.a : Math.min(n - 1, Math.round(o.x * n))})) : null;
+  const line = !at && ch.length ? `<div class="r1-chs">${ch.map(c => esc(c.name)).join(' · ')}</div>` : '';
+  const hint = !at && ch.length > 1 ? `<p class="r1-calh">Cale tes accords pour les poser sur les bons temps.</p>` : '';
+  return line + rows.map((row, ri) => {
+    const cs = at ? at.filter(o => o.a >= row.k0 && o.a < row.k0 + row.n) : [];
+    return `<div class="r1-row">${cs.length ? `<div class="r1-chn cal" style="--n:${row.n}">${cs.map(o => `<b style="grid-column:${o.a - row.k0 + 1}">${esc(o.c.name || '?')}</b>`).join('')}</div>` : ''}
       <div class="r1-bar" style="--n:${row.n}">${Array.from({length: row.n}, (_, j) => { const k = row.k0 + j, o = k % spb; return `<div class="rgc r1-cell${o ? ' e' : ''}" data-k="${k}" tabindex="0" role="button" aria-label="${r1Lbl(spb, o, Math.floor((k % (RH_BEATS[r.mes] * spb)) / spb))}">${r1Cell(r.cells[k])}</div>`; }).join('')}</div>
       <div class="r1-cts" style="--n:${row.n}">${Array.from({length: row.n}, (_, j) => { const k = row.k0 + j, o = k % spb; return `<span class="${o ? 'e' : ''}">${r1Lbl(spb, o, Math.floor((k % (RH_BEATS[r.mes] * spb)) / spb))}</span>`; }).join('')}</div></div>`;
-  }).join('');
+  }).join('') + hint;
 }
 function r1HTML() {
   const p = wePart(), s = weSheet(), r = rhNorm(p.rhythm), t = R1_TOOLS.findIndex(x => x[0] === we.tool), T = R1_TOOLS[t < 0 ? 0 : t], N = R1_TOOLS[((t < 0 ? 0 : t) + 1) % R1_TOOLS.length];
@@ -24672,7 +24695,7 @@ function r1HTML() {
         <div class="r1-rib" id="we-rib" onpointerdown="weRibDown(event)" onpointermove="weRibMove(event)" onpointerup="weRibUp()" onpointercancel="weRibUp()" onkeydown="weRibKey(event)">${r1Bar(r)}<span class="r1-ball" id="r1-ball">${R1_PICK}</span></div>
         <button type="button" class="r1-go" onclick="r1Toggle()" aria-label="${R1.run ? 'Arrêter' : 'Médi relit le rythme'}"><span class="gm">${mediSVG('contente', {size: 40, anim: 'blink'})}</span><span class="bd"><svg class="ip" viewBox="0 0 24 24"><path d="M8 4.5l12 7.5-12 7.5z"/></svg><svg class="iz" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span></button></div>
         <div class="r1-tmp"><span class="r1-bars"><button type="button" class="r1-more" onclick="weBars(${r.bars > 1 ? -1 : 1})">${r.bars > 1 ? '− une mesure' : '+ une mesure'}</button>
-          <button type="button" class="r1-more" onclick="we.sets=!we.sets;$('we-sets').hidden=!we.sets" aria-expanded="${!!we.sets}">${r.mes} · ${rbRN[r.res]}</button></span>
+          <button type="button" class="r1-more r1-sig" onclick="we.sets=!we.sets;$('we-sets').hidden=!we.sets;this.setAttribute('aria-expanded',we.sets)" aria-expanded="${!!we.sets}">${r.mes} · ${rbRN[r.res]}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></span>
           <span class="r1-tc" role="group" aria-label="Tempo"><button type="button" onclick="weBpm(-1)" aria-label="Moins vite">−</button><b id="we-bpm">${s.bpm || 90}</b><button type="button" onclick="weBpm(1)" aria-label="Plus vite">+</button></span></div>
         <div class="rb-sels r1-sets" id="we-sets" ${we.sets ? '' : 'hidden'}>
           <label>Mesure<select onchange="weOpt('mes',this.value)">${['4/4', '3/4', '6/8'].map(m => `<option ${r.mes === m ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
@@ -25694,6 +25717,33 @@ function navxSwipe(el, close) {
   if (fsBeta() && (v === 'tuner' || v === 'metro' || v === 'm1')) { curView = v; document.querySelectorAll('.subnav,.tr-head').forEach(e => e.remove()); return; }
   return _r.apply(this, arguments);
 }; }
+
+/* ── 03/12, 2e tour (choix de Lucas) : une pochette qui ne vient pas → la pochette de Médi, partout ── */
+// image vide ou toute d'une couleur, image cassée sans « error », ou image qui n'arrive pas (réseau lent, hors ligne)
+{ const _e = moCvErr; moCvErr = function (el) { if (el && el.parentNode) return _e.apply(this, arguments); }; }
+{ const _l = moCvLoad; moCvLoad = function (el) {
+  if (!el.naturalWidth || el.naturalWidth < 8) return moCvErr(el);
+  try {
+    const n = 16, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d', {willReadFrequently: true});
+    g.drawImage(el, 0, 0, n, n); const d = g.getImageData(0, 0, n, n).data; let lo = 765, hi = 0;
+    for (let i = 0; i < d.length; i += 4) { const v = d[i] + d[i + 1] + d[i + 2]; if (v < lo) lo = v; if (v > hi) hi = v; }
+    if (hi - lo < 30) return moCvErr(el);   // une seule couleur : pas une vraie pochette
+  } catch (e) {}
+  const r = _l.apply(this, arguments);
+  // le cadre : 7 % de la pochette elle-même (en %, le padding suit la largeur du parent : dans Mon carnet l'image disparaissait)
+  if (el.classList.contains('mo-fr')) el.style.padding = Math.max(2, Math.round((+el.getAttribute('width') || el.clientWidth || 44) * .07)) + 'px';
+  return r;
+}; }
+setInterval(() => {
+  const now = Date.now(), off = navigator.onLine === false;
+  document.querySelectorAll('img.mo-cv').forEach(el => {
+    if (el.complete) { if (!el.naturalWidth && el.getAttribute('src')) moCvErr(el); return; }
+    if (!el.offsetParent) return;
+    const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;   // pas encore à l'écran (chargement paresseux)
+    el._t0 = el._t0 || now;
+    if (off || now - el._t0 > 6000) moCvErr(el);
+  });
+}, 2000);
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });
