@@ -1,0 +1,26 @@
+/* 03/12 — après un enregistrement : titre en haut, Médi ▶ à droite de la barre (choix B, bêta) */
+#fp-pop.ftb .ftb-top{display:flex;align-items:center;gap:8px;min-height:44px;padding-right:46px;margin:-4px 0 10px}
+.ftb-tt{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--cream);text-align:left;cursor:pointer}
+.ftb-tt b{font:800 24px/1.1 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ftb-tt svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--cream4);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ftb-in{flex:1;min-width:0;height:44px;padding:0 2px;border:0;border-bottom:2px solid var(--gold);background:none;color:var(--cream);font:800 24px var(--display);outline:none}
+.ftb-ok{flex:none;min-width:52px;height:44px;border:0;border-radius:22px;background:var(--gold);color:var(--bg);font:700 14px var(--sans);cursor:pointer}
+/* la bulle sans Médi, qui pointe vers Médi ▶ en bas à droite */
+#fp-pop.ftb .ftb-say .fp-medi{display:none}
+#fp-pop.ftb .ftb-say{display:block;margin-bottom:14px}
+#fp-pop.ftb .ftb-say .fp-said{position:relative;display:block;border-radius:16px;font-size:13.5px;padding:9px 12px;margin-right:4px}
+#fp-pop.ftb .ftb-say .fp-said::after{content:"";position:absolute;right:20px;bottom:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--bulle)}
+#fp-pop.ftb .fp-vid~.ftb-say .fp-said::after,#fp-pop.ftb .ftb-say:has(~.fp-vid) .fp-said::after{display:none}
+.ftb-row{display:flex;align-items:flex-start;gap:4px}
+.ftb-col{flex:1;min-width:0}
+.ftb-col .fp-trim{margin-right:12px}
+.ftb-go{position:relative;flex:none;width:52px;height:62px;margin-top:8px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ftb-go .ftb-mi{width:42px;height:44px}
+.ftb-go .bd{position:absolute;right:2px;bottom:6px;width:20px;height:20px;border-radius:10px;background:var(--gold);box-shadow:0 0 0 2.5px var(--card2);display:flex;align-items:center;justify-content:center}
+.ftb-go .bd svg{width:9px;height:9px;fill:var(--bg)}.ftb-go .iz,.ftb-go.on .ip{display:none}.ftb-go.on .iz{display:block}
+.ftb-go .nt{position:absolute;top:2px;left:4px;color:var(--gold);font:700 14px var(--sans);opacity:0}
+.ftb-go.on .nt{animation:ftbNt 1s ease-out infinite}
+.ftb-go.on .ftb-mi{animation:ftbDn .45s ease-in-out infinite alternate}
+@keyframes ftbNt{from{transform:translateY(6px);opacity:0}40%{opacity:1}to{transform:translate(-6px,-14px);opacity:0}}
+@keyframes ftbDn{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.ftb-go.on .nt,.ftb-go.on .ftb-mi{animation:none}}
