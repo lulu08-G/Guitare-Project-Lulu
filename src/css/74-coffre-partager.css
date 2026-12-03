@@ -1,0 +1,8 @@
+/* Mon coffre : Partager en haut à droite (03/12) */
+.csh-btn{display:none}
+body.csh-cof .nav-tools .tun-btn,body.csh-cof .nav-tools .vol-btn{display:none!important}
+body.csh-cof .nav-tools .csh-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px}
+.csh-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.csh-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-height:min(38vh,320px);overflow-y:auto;margin:2px -4px 6px;padding:4px}
+.csh-g .fp-po{position:relative;border-radius:16px;outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s}
+.csh-g .fp-po.sel{outline-color:var(--gold)}
