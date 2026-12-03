@@ -72,7 +72,7 @@ function dvvVersions(sk) {
 }
 function dvvOpen(i) {   // toucher une version : la tienne ouvre ta fiche, celle de Médi et les exemples ouvrent D3
   const v = DVV_REG.get(i); if (!v) return;
-  if (v.kind === 'me') dsGoSheet(v.id); else if (v.kind === 'medi') dsVer(v.k); else dvvVerTest(v);
+  if (v.kind === 'me') dsGoSheet(v.id); else if (v.kind === 'medi') dvvVerMedi(v.k); else dvvVerTest(v);
 }
 
 /* ── D1 : l'accueil, plus rangé ── */
@@ -185,4 +185,3 @@ function dvvLikeT(b) { const on = !b.classList.contains('on'); b.classList.toggl
   a.innerHTML = done ? DVV_OK.replace('dvv-stamp', 'dvv-stamp' + (a.dataset.dn === 'false' ? ' go' : '')) + 'Dans ton carnet · Ouvrir' : `${DVV_CARNET}Ajouter à mon carnet`; a.dataset.dn = done;
 }; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.dvv-hm'); if (b) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } });
-dsVer = dvvVerMedi;

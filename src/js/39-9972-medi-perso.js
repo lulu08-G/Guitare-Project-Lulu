@@ -131,24 +131,48 @@ function mpPickOpen(then) {
   const o = dpOpen('mp-pick', `<div class="mp-pk">
     <h2>Choisis ton Médi</h2>
     ${mediBulle('contente', 'J’en ai sorti trois pour toi. Prends celui qui te ressemble, tu pourras l’habiller après.', {size: 46})}
-    <div class="mp-pick3" id="mp-pk3"></div>
+    <div class="mp-car" id="mp-pk3"></div>
     <div class="mp-row"><button type="button" class="mp-btn dk" onclick="mpRoll()">D’autres</button><button type="button" class="mp-btn or" onclick="mpTake()">C’est lui</button></div>
     <button type="button" class="mp-link" onclick="mpTake(1)">Je l’habille moi-même</button></div>`, 'mp-full');
   // fermée sans choisir : on garde le Médi sélectionné, pour ne jamais rester sans Médi
   o._onClose = () => { if (!mpGet()) LS.set('gms_medi', Object.assign({}, MP.picks[Math.max(0, MP.sel)])); if (then) setTimeout(then, 280); };
+  // C2 (04/12) : un carrousel, un grand Médi, les deux autres dépassent ; glisser ou toucher un côté
+  const g = $('mp-pk3');
+  g.setAttribute('aria-roledescription', 'carrousel');
+  g.insertAdjacentHTML('afterend', `<div class="mp-name" id="mp-name" aria-live="polite"></div><div class="mp-cdots" aria-hidden="true"><i></i><i></i><i></i></div>`);
+  let x0 = null;
+  g.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  g.addEventListener('pointerup', e => {
+    if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 30) return mpTurn(dx < 0 ? 1 : -1);
+    const b = g.getBoundingClientRect(), rx = (e.clientX - b.left) / b.width;
+    if (rx < .3) mpTurn(-1); else if (rx > .7) mpTurn(1); else mpHop();
+  });
+  g.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') mpTurn(-1); if (e.key === 'ArrowRight') mpTurn(1); });
+  g.tabIndex = 0;
   mpPkRender();
 }
-const mpPkHTML = (s, i) => `<button type="button" class="mp-c${i === MP.sel ? ' on' : ''}" onclick="mpSel(${i})" aria-label="Médi ${i + 1}" aria-pressed="${i === MP.sel}">${mpSVG(s, 78)}</button>`;
-function mpPkRender() { const g = $('mp-pk3'); if (g) g.innerHTML = MP.picks.map(mpPkHTML).join(''); }
-function mpSel(i) { MP.sel = i; mpPkRender(); }
+const MP_LOOK = {bob: 'le rêveur', bonnet: 'le frileux', beret: 'l’artiste', audio: 'le DJ', casq: 'le cool', hdf: 'le magicien', band: 'le rebelle', cowboy: 'le cow-boy', cour: 'le roi', flamme: 'le champion'};
+const MP_LOOK2 = {pipe: 'le sage', sol: 'la star', moust: 'le moustachu', micro: 'le chanteur', harmo: 'le bluesman', fleur: 'le rêveur', ronde: 'le savant', badge: 'le fan', guit: 'le musicien'};
+const mpName = s => { const c = MP_COLS.find(x => x[1] === s.col); return `${c ? c[0] : 'Médi'}<small>${MP_LOOK[s.hat] || MP_LOOK2[s.acc] || 'le classique'}</small>`; };
+function mpTurn(d) { MP.sel = (MP.sel + d + 3) % 3; mpPkRender(); }
+function mpHop() { const c = document.querySelector('#mp-pk3 .mp-it.c'); if (!c) return; c.classList.remove('hop'); void c.offsetWidth; c.classList.add('hop'); }
+function mpPkRender() {
+  const g = $('mp-pk3'); if (!g) return;
+  if (!g.children.length || g.children.length !== 3) g.innerHTML = MP.picks.map((p, i) => `<div class="mp-it" data-i="${i}">${mpSVG(p, 150)}</div>`).join('');
+  [...g.children].forEach((it, i) => {
+    let d = (i - MP.sel + 3) % 3; if (d === 2) d = -1;
+    it.classList.toggle('c', d === 0); it.style.setProperty('--d', d);
+    it.setAttribute('aria-hidden', d !== 0);
+  });
+  const s = MP.picks[MP.sel], n = $('mp-name'); if (n && s) n.innerHTML = mpName(s);
+  document.querySelectorAll('.mp-cdots i').forEach((x, i) => x.classList.toggle('on', i === MP.sel));
+}
 function mpRoll() {
   const pool = MP_PRE.filter(p => !MP.picks.includes(p)).sort(() => Math.random() - .5);
-  MP.picks = pool.slice(0, 3); MP.sel = 0;
-  const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  [...document.querySelectorAll('#mp-pk3 .mp-c')].forEach((b, i) => setTimeout(() => {
-    b.classList.add('spin');
-    setTimeout(() => { b.outerHTML = mpPkHTML(MP.picks[i], i).replace('class="mp-c', 'class="mp-c spin'); }, red ? 0 : 230);
-  }, red ? 0 : i * 120));
+  const g = $('mp-pk3'); if (!g) return;
+  g.classList.add('roll');
+  setTimeout(() => { MP.picks = pool.slice(0, 3); MP.sel = 0; g.innerHTML = ''; mpPkRender(); g.classList.remove('roll'); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260);
 }
 function mpTake(dress) {
   LS.set('gms_medi', Object.assign({}, MP.picks[Math.max(0, MP.sel)]));

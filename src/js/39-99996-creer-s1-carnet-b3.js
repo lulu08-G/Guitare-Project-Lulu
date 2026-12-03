@@ -46,7 +46,6 @@ function fhB3Tap(e) {
 }
 function fhB3Render() {
   const w = $('resume-wrap'); if (!w) return;
-  if (typeof fsN !== 'undefined') clearTimeout(fsN.t);
   if (!(typeof sheets !== 'undefined' && sheets.length >= 2)) { w.innerHTML = ''; return; }
   if (!w.querySelector('.fh-b3')) w.innerHTML = b3HTML();
   const home = $('v-home');
@@ -54,9 +53,5 @@ function fhB3Render() {
   else { const b = w.querySelector('.fh-b3'); if (b && !b.classList.contains('go')) b.classList.add('done'); }
 }
 (function b3Init() {
-  if (typeof fsNudge !== 'function') return;
-  const _n = fsNudge; fsNudge = function () { try { fhB3Render(); } catch (e) { return _n.apply(this, arguments); } };
-  if (typeof fhNudge === 'function') fhNudge = function () {};   // l'ancien bouton « Mon carnet » n'est plus mis
   const _g = go; go = function (v) { const r = _g.apply(this, arguments); try { if (v === 'home') setTimeout(() => { if (Date.now() - B3.last > 30000) fhB3Play(); }, 300); } catch (e) {} return r; };
-  if (document.querySelector('#resume-wrap .fs-nd')) fhB3Render();
 })();

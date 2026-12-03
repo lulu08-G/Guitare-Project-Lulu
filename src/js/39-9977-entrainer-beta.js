@@ -225,7 +225,6 @@ function entDcHTML() {
   SPACE_OF.ent = 'train'; SPACE_OF.labo = 'train'; VIEW_TITLE.ent = 'S’entraîner';   // 02/12 : le Labo s'ouvre depuis S'entraîner, c'est cet onglet qui s'allume (plus Profil)
   if (!NAV_KEEP.includes('ent')) NAV_KEEP.push('ent');
   if (ENT.bpm) rp.bpm = ENT.bpm;
-  goTrain = function () { if (curView === 'ent') { entGo('home'); return; } go('ent'); };
   const _go = go; go = function (w) { const r = _go.apply(this, arguments); if (w === 'ent' && curView === 'ent') { rp.band = false; rp.view = 'home'; rp.g = null; ENT.view = 'home'; ENT.sheet = null; ENT.anim = true; entRender(); } return r; };
   const _rr = rpRender; rpRender = function (keep) { if (entOn()) return entRender(keep); return _rr.apply(this, arguments); };
   const _room = rpRoomHTML; rpRoomHTML = function (o) { if (!entOn()) return _room.apply(this, arguments); return _room(Object.assign({}, o, {solo: true})).replace(/<span class="rp-pause">[^<]*<\/span>/, ''); };

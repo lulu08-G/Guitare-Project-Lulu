@@ -8,7 +8,6 @@ function toggleSelectMode() {
   if (!selMode) selIds.clear();
   renderHome();
 }
-function startPrintPick() { if (!selMode) { selMode = true; selIds.clear(); } renderHome(); const b = $('cahier-bar'); if (b && b.scrollIntoView) b.scrollIntoView({block: 'nearest'}); }
 function selAll() { const all = sheets.every(s => selIds.has(s.id)); selIds.clear(); if (!all) sheets.forEach(s => selIds.add(s.id)); renderHome(); }
 function printSheet(id) { selIds = new Set([id]); openPrintModal(); }
 function closePrintModal() { $('m-print').classList.add('hide'); if (!selMode && selIds.size) { selIds.clear(); renderHome(); } }
@@ -44,12 +43,7 @@ function renderHome() {
   $('filt-all').textContent = sheets.length ? `Toutes · ${sheets.length}` : 'Toutes';
   { const nk = sheets.filter(sheetKnow).length, fk = $('filt-know'), fl = $('filt-learn');
     if (fk) fk.textContent = `Je sais · ${nk}`; if (fl) fl.textContent = `J’apprends · ${sheets.length - nk}`; }
-  { // Médi propose un morceau à retravailler : pas ouvert depuis au moins 4 jours (les favoris d'abord)
-    const seen = LS.get('gms_seen', {}), now = Date.now(), DAY = 864e5;
-    const old = !selMode && !q && homeFilter === 'all' && sheets.length > 2 ? sheets
-      .map(s => ({s, t: seen[s.id] || s.updatedAt || now})).filter(x => now - x.t >= 4 * DAY)
-      .sort((x, y) => (y.s.favorite ? 1 : 0) - (x.s.favorite ? 1 : 0) || x.t - y.t)[0] : null;
-    fsFilters(); fsNudge(old && {s: old.s, d: Math.floor((now - old.t) / DAY)}, !selMode && !q && sheets.length > 0); }
+  fsFilters(); fhB3Render();   // le bandeau « Ton carnet » (B3)
   const g = $('home-grid');
   if (!list.length) {
     const q0 = q, favE = !q0 && homeFilter === 'fav', knE = !q0 && homeFilter === 'know', leE = !q0 && homeFilter === 'learn', recE = !q0 && homeFilter === 'recent';

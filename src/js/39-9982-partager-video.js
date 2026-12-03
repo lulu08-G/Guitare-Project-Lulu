@@ -230,4 +230,3 @@ async function shvShare() {
   const ext = /mp4/.test(blob.type) ? 'mp4' : 'webm';
   if (await shSend(blob, shFile(cur, ext), cur.title || 'Ma prise')) toast('La vidéo est prête.');
 }
-shVideo = shvOpen;

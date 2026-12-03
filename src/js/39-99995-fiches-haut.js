@@ -106,17 +106,9 @@ async function fhSend() {
   for (const f of files) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); await new Promise(r => setTimeout(r, 250)); }
   fhClose(); toast(files.length > 1 ? 'Les images sont dans tes téléchargements.' : 'L’image est dans tes téléchargements.');
 }
-function fhNudge() {   // le logo du carnet, à droite de l'encart de Médi (le message « Mon carnet » du carrousel n'est plus utile)
-  const nd = document.querySelector('#resume-wrap .fs-nd'); if (!nd || nd.querySelector('.fh-cb')) return;
-  const sl = [...nd.querySelectorAll('.fs-sl')], cs = sl.find(x => /startPrintPick/.test(x.innerHTML));
-  if (cs && sl.length > 1) { const on = cs.classList.contains('on'); cs.remove(); if (on) { const f = nd.querySelector('.fs-sl'); if (f) { f.classList.add('on'); f.removeAttribute('aria-hidden'); } } }
-  nd.insertAdjacentHTML('beforeend', `<button type="button" class="fh-cb" onclick="event.stopPropagation();fhCarnet()" aria-label="Créer mon carnet">${FH_BOOK}<span>Mon carnet</span></button>`);
-}
 
 (function fhInit() {
   document.body.classList.add('fh-on');
   ['#v-home .hm-top', '#v-disc .hm-top'].forEach(q => { const t = document.querySelector(q); if (t && !t.querySelector('.fh-tools')) t.insertAdjacentHTML('beforeend', fhTools()); });
-  startPrintPick = fhCarnet;   // « Mon carnet » partout : le nouveau choix des morceaux
-  const _rh = renderHome; renderHome = function () { const r = _rh.apply(this, arguments); try { fhDress(); fhNudge(); } catch (e) {} return r; };
-  if (typeof fsNudge === 'function') { const _n = fsNudge; fsNudge = function () { const r = _n.apply(this, arguments); try { fhNudge(); } catch (e) {} return r; }; }
+  const _rh = renderHome; renderHome = function () { const r = _rh.apply(this, arguments); try { fhDress(); } catch (e) {} return r; };
 })();

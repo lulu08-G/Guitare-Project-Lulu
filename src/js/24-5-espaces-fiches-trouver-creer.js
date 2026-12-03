@@ -19,7 +19,7 @@ function tbPill(sp) {
   pill.style.opacity = sp === 'creer' ? 0 : 1;
 }
 addEventListener('resize', () => { tbPillOn = false; const on = document.querySelector('#tabbar button.on'); if (on) tbPill(on.id.slice(3)); });
-function goTrain() { go(SPACE_OF[curView] === 'train' ? curView : 'blocs'); }
+function goTrain() { go('cof'); }   // l'onglet Coffre
 let curView = 'home';
 // 04/12 : plus de sous-navigation « Débloque ton jeu » (l'ancien S'entraîner) : on retient la vue, c'est tout
 function renderSubnav(v) { curView = v; }

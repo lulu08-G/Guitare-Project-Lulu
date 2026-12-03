@@ -31,7 +31,7 @@ function shOpen(e) {
   const nt = shTakes(cur).length + (typeof fpTakes === 'function' ? (cur.parts || []).flatMap(fpTakes).length : 0);   // + les prises du rythme
   const opt = (k, b, s, act, off) => `<button type="button" class="sh-opt${off ? ' off' : ''}"${off ? ' disabled' : ` onclick="${act}"`}><span class="sh-k">${shIc(k)}</span><span class="sh-t"><b>${b}</b><small>${s}</small></span>${off ? '' : '<span class="sh-go" aria-hidden="true">›</span>'}</button>`;
   m.innerHTML = `<div class="sh-box"><div class="ca-grab"></div><h3>Partager</h3>
-    ${opt('vid', 'Ma prise en vidéo', nt ? 'Pour TikTok, Reels, Shorts · accords à l’écran' : 'Enregistre d’abord une prise dans la fiche', 'shClose();shVideo()', !nt)}
+    ${opt('vid', 'Ma prise en vidéo', nt ? 'Pour TikTok, Reels, Shorts · accords à l’écran' : 'Enregistre d’abord une prise dans la fiche', 'shClose();shvOpen()', !nt)}
     ${opt('img', 'La fiche en image', 'Pour WhatsApp, un ami, une story', 'shImage()')}
     ${opt('pdf', 'La fiche en PDF', 'À imprimer, comme « Mon carnet »', 'shClose();printOne()')}
     ${opt('link', 'Le lien de la fiche', 'Bientôt, avec les comptes', '', true)}
@@ -39,8 +39,6 @@ function shOpen(e) {
   m.classList.add('on');
 }
 function shClose() { const m = $('sh-pop'); if (m) m.classList.remove('on'); }
-// remplacée par la vidéo de la prise (6B) quand elle sera là
-function shVideo() { toast('La vidéo de ta prise arrive très vite.'); }
 
 /* ── Envoyer un fichier : le menu Partager du téléphone, sinon un téléchargement ── */
 async function shSend(blob, name, title) {

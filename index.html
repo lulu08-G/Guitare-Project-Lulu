@@ -12275,7 +12275,7 @@ function tbPill(sp) {
   pill.style.opacity = sp === 'creer' ? 0 : 1;
 }
 addEventListener('resize', () => { tbPillOn = false; const on = document.querySelector('#tabbar button.on'); if (on) tbPill(on.id.slice(3)); });
-function goTrain() { go(SPACE_OF[curView] === 'train' ? curView : 'blocs'); }
+function goTrain() { go('cof'); }   // l'onglet Coffre
 let curView = 'home';
 // 04/12 : plus de sous-navigation « Débloque ton jeu » (l'ancien S'entraîner) : on retient la vue, c'est tout
 function renderSubnav(v) { curView = v; }
@@ -12641,7 +12641,6 @@ function toggleSelectMode() {
   if (!selMode) selIds.clear();
   renderHome();
 }
-function startPrintPick() { if (!selMode) { selMode = true; selIds.clear(); } renderHome(); const b = $('cahier-bar'); if (b && b.scrollIntoView) b.scrollIntoView({block: 'nearest'}); }
 function selAll() { const all = sheets.every(s => selIds.has(s.id)); selIds.clear(); if (!all) sheets.forEach(s => selIds.add(s.id)); renderHome(); }
 function printSheet(id) { selIds = new Set([id]); openPrintModal(); }
 function closePrintModal() { $('m-print').classList.add('hide'); if (!selMode && selIds.size) { selIds.clear(); renderHome(); } }
@@ -12677,12 +12676,7 @@ function renderHome() {
   $('filt-all').textContent = sheets.length ? `Toutes · ${sheets.length}` : 'Toutes';
   { const nk = sheets.filter(sheetKnow).length, fk = $('filt-know'), fl = $('filt-learn');
     if (fk) fk.textContent = `Je sais · ${nk}`; if (fl) fl.textContent = `J’apprends · ${sheets.length - nk}`; }
-  { // Médi propose un morceau à retravailler : pas ouvert depuis au moins 4 jours (les favoris d'abord)
-    const seen = LS.get('gms_seen', {}), now = Date.now(), DAY = 864e5;
-    const old = !selMode && !q && homeFilter === 'all' && sheets.length > 2 ? sheets
-      .map(s => ({s, t: seen[s.id] || s.updatedAt || now})).filter(x => now - x.t >= 4 * DAY)
-      .sort((x, y) => (y.s.favorite ? 1 : 0) - (x.s.favorite ? 1 : 0) || x.t - y.t)[0] : null;
-    fsFilters(); fsNudge(old && {s: old.s, d: Math.floor((now - old.t) / DAY)}, !selMode && !q && sheets.length > 0); }
+  fsFilters(); fhB3Render();   // le bandeau « Ton carnet » (B3)
   const g = $('home-grid');
   if (!list.length) {
     const q0 = q, favE = !q0 && homeFilter === 'fav', knE = !q0 && homeFilter === 'know', leE = !q0 && homeFilter === 'learn', recE = !q0 && homeFilter === 'recent';
@@ -13461,9 +13455,8 @@ function quickPart(name) { if (draft.parts.length === 1 && !draft.parts[0].name)
 // une fiche neuve n'a qu'une partie sans nom ; « + Ajouter une partie » la nomme « Couplet » et en ajoute une 2e
 function startParts() { if (!draft.parts[0].name) draft.parts[0].name = 'Couplet'; edNaming.clear(); draft.parts.push(newPart('Refrain')); renderParts(); }
 function renderQuickParts() {
-  $('qc-parts').innerHTML = draft.parts.length === 1
-    ? `<button type="button" class="ed-addp" onclick="startParts()">+ Ajouter une partie</button>`
-    : `<span class="lbl">+ Partie :</span>` + QUICK_PARTS.map(n => `<button type="button" onclick="quickPart('${n}')">${n}</button>`).join('') + `<button type="button" onclick="quickPartCustom()">+ Autre…</button>`;
+  // même carte que « Un tuto pour l'apprendre ? » juste en dessous (Lucas, 30/11), avec son Médi et son « + » orange
+  $('qc-parts').innerHTML = `<button type="button" class="fp-dash cr-addp" onclick="crAddPart()" aria-label="Ajouter une partie">${mediSVG('contente', {size: 40})}<span>Une autre partie ? Refrain, pont, solo… je la mets à la suite.</span><i aria-hidden="true">+</i></button>`;
 }
 function quickPartCustom() {
   const n = (prompt('Nom de la partie ?', '') || '').trim();
@@ -14972,36 +14965,19 @@ async function restoreBackup(d) {
 // rappel discret dans Fiches : jamais sauvegardé, ou plus de 14 jours et des fiches ont changé
 // demande au navigateur de ne pas effacer les données de l'app quand il manque de place
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()); } catch (e) {}
-/* ═══════ PREMIER LANCEMENT : 3 écrans pour comprendre l'app (une seule fois, nouvelle installation) ═══════ */
-// refonte du 18/11 : Médi se présente (3 écrans)
-const ONB = [
-  ['Salut,<br>moi c’est Médi.', 'Je garde les morceaux que tu apprends sur le tas, et je t’aide à passer les murs de la guitare.', 'medi'],
-  ['Une fiche<br>par morceau.', 'Les accords et ton rythme, lisibles d’un coup d’œil pendant que tu joues. Le rythme, tu l’enregistres en grattant.', 'fiche'],
-  ['Passe tes murs.', 'Changer d’accord sans casser le rythme, le barré, les arpèges… En vidéos courtes, dans l’ordre que tu veux.', 'murs']];
-function onbArt(k) {
-  if (k === 'medi') return `<div class="onb-m">${mediSVG('clin', {size: 160, anim: 'breathe'})}</div>`;
-  if (k === 'fiche') {
-    const pat = ['d', '', 'd', 'u', '', 'u', 'd', 'u'], ar = a => a === 'd' ? '<svg viewBox="0 0 16 22"><path class="d" d="M8 2 V19 M2.5 13.5 L8 19 L13.5 13.5"/></svg>' : a === 'u' ? '<svg viewBox="0 0 16 22"><path d="M8 20 V3 M2.5 8.5 L8 3 L13.5 8.5"/></svg>' : '';
-    return `<div class="onb-f"><div class="onb-fc"><div class="onb-fh"><b>Wonderwall</b><small>capo 2</small></div><div class="onb-fa"><span>Em7</span><span>G</span><span>Dsus4</span></div><div class="onb-fr">${pat.map(ar).map(x => `<i>${x}</i>`).join('')}</div></div><div class="onb-fm">${mediSVG('contente', {size: 76, anim: 'breathe'})}</div></div>`;
-  }
-  const br = (w, on, t) => `<span style="width:${w}px" class="${on ? 'on' : ''}">${t}</span>`;
-  return `<div class="onb-w">${mediSVG('contente', {size: 86, anim: 'jump'})}<div>${br(130, 1, 'Changer d’accord')}${br(110, 1, 'Le rythme')}</div><div>${br(90, 0, 'Le barré')}${br(100, 0, 'Arpèges')}${br(70, 0, '…')}</div><div>${br(120, 0, 'Embellir')}${br(140, 0, 'Vraies chansons')}</div></div>`;
-}
-let onbI = 0;
+/* ═══════ PREMIER LANCEMENT : Médi se présente (une seule fois, nouvelle installation) ═══════ */
 function onbShow() {
   if ($('onb')) return;
   const el = document.createElement('div');
   el.id = 'onb'; el.className = 'onb'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Bienvenue');
-  document.body.appendChild(el); onbI = 0; onbRender();
+  document.body.appendChild(el); onbRender();
 }
+// 04/12 (choix B) : un seul écran d’accueil qui sert aussi de connexion (Google, e-mail, « Plus tard ») ; sans Supabase branché, « C’est parti »
 function onbRender() {
-  const [t, d, art] = ONB[onbI], last = onbI === ONB.length - 1;
-  $('onb').innerHTML = `<div class="onb-card onb2">
-    <div class="onb-top">${last ? '' : '<button type="button" class="onb-skip" onclick="onbEnd()">Passer</button>'}</div>
-    <div class="onb-mid"><div class="onb-art">${onbArt(art)}</div>
-    <div class="onb-tx"><h2>${t}</h2><p>${d}</p></div></div>
-    <div class="onb-bot"><div class="onb-dots" aria-label="Écran ${onbI + 1} sur ${ONB.length}">${ONB.map((_, i) => `<i class="${i === onbI ? 'on' : ''}"></i>`).join('')}</div>
-    <button type="button" class="onb-next" onclick="${last ? 'onbEnd()' : 'onbI++;onbRender()'}">${last ? 'C’est parti' : 'Suivant'}</button></div>
+  $('onb').innerHTML = `<div class="onb-card onb2 onbB">
+    <div class="onb-mid"><div class="onb-art onbB-m">${mediSVG('clin', {size: 150, anim: 'wake'})}</div>
+    <div class="onb-tx"><h2>Salut,<br>moi c’est Médi.</h2><p>Je garde les morceaux que tu apprends sur le tas : tes accords, ton rythme, tes prises. Et je t’aide à passer les murs de la guitare.</p></div></div>
+    <div class="onb-bot">${sbOn() ? sbBtnsHTML('onb', 'onbEnd', 'onbEnd()') : '<button type="button" class="onb-next" onclick="onbEnd()">C’est parti</button>'}</div>
   </div>`;
 }
 function onbEnd() {
@@ -16770,70 +16746,6 @@ function fsFilters() {
     return `<button type="button" class="filt fsg-f${homeFilter === k ? ' on' : ''}" data-f="${k}" onclick="setHomeFilter('${k}')">${fsGIcon(g.ic)}${esc(g.n)} · ${n}</button>`; }).join(''));
 }
 // l'encart de Médi : un ou plusieurs messages qui défilent
-const fsN = {i: 0, t: null};
-function fsNudge(old, carnet) {
-  const w = $('resume-wrap'); if (!w) return;
-  clearTimeout(fsN.t);
-  const sl = [];
-  if (old) sl.push(`<p>${esc(old.s.title)} t’attend depuis ${old.d} jours. Cinq minutes ce soir ?</p><button type="button" class="btn btn-primary btn-sm" onclick="viewSheet('${old.s.id}')">Le rejouer</button>`);
-  if (carnet) sl.push(`<p>Tes morceaux dans un carnet : à imprimer, ou à garder sans internet.</p><button type="button" class="btn btn-primary btn-sm" onclick="startPrintPick()">Mon carnet</button>`);
-  // toujours plusieurs messages (Lucas, 29/11 : « le carrousel ne marche plus » : avec toutes les fiches ouvertes récemment, il n'en restait qu'un)
-  if (carnet || old) {
-    sl.push(`<p>Avant de jouer, un petit tour d’accordeur : ta fiche sonnera juste.</p><button type="button" class="btn btn-primary btn-sm" onclick="go('tuner')">Accordeur</button>`);
-    sl.push(`<p>Un passage te bloque ? Il y a sûrement un mur pour ça.</p><button type="button" class="btn btn-primary btn-sm" onclick="go('blocs')">Débloquer</button>`);
-  }
-  if (!sl.length) { w.innerHTML = ''; return; }
-  fsN.i = 0;
-  w.innerHTML = `<section class="hm-nudge fs-nd">${mediSVG('neutre', {size: 52, anim: 'vivant', label: 'Médi'})}<div class="fs-vp">${sl.map((h, k) => `<div class="fs-sl${k ? '' : ' on'}"${k ? ' aria-hidden="true"' : ''}>${h}</div>`).join('')}</div></section>`;
-  if (sl.length > 1) fsSwipe(w.querySelector('.fs-nd'));
-  fsNext();
-}
-function fsNext() {
-  clearTimeout(fsN.t);
-  fsN.t = setTimeout(() => {
-    const nd = document.querySelector('#resume-wrap .fs-nd');
-    if (!nd || nd.querySelectorAll('.fs-sl').length < 2) return;
-    if (document.hidden || !$('v-home').classList.contains('on') || nd.matches(':hover')) return fsNext();
-    fsShow(nd, fsN.i + 1, 1, true);
-  }, 8000);   // 8 s (bilan des experts, point 22)
-}
-// le carrousel (Lucas, 27/11) : le message sort en fondu en glissant un peu (dir 1 = vers la gauche), le suivant arrive en fondu de l'autre côté
-function fsShow(nd, n, dir, auto) {
-  const sl = [...nd.querySelectorAll('.fs-sl')], old = sl[fsN.i];
-  dir = dir || 1;
-  fsN.i = (n + sl.length) % sl.length;
-  const nw = sl[fsN.i]; if (nw === old) return fsNext();
-  clearTimeout(nw._t); nw.classList.remove('out-l', 'out-r', 'drag');
-  nw.style.transition = 'none'; nw.style.transform = `translateX(${dir > 0 ? 12 : -12}px)`; void nw.offsetWidth; nw.style.transition = ''; nw.style.transform = '';
-  nw.classList.add('on'); nw.removeAttribute('aria-hidden');
-  old.classList.remove('on', 'drag'); old.style.transform = ''; old.style.opacity = ''; old.classList.add(dir > 0 ? 'out-l' : 'out-r'); old.setAttribute('aria-hidden', 'true');
-  clearTimeout(old._t); old._t = setTimeout(() => old.classList.remove('out-l', 'out-r'), 500);
-  const m = nd.querySelector('svg.medi');
-  if (m && !auto) { m.classList.remove('nod'); void m.getBoundingClientRect(); m.classList.add('nod', 'look');
-    setTimeout(() => m.classList.remove('nod'), 950); setTimeout(() => m.classList.remove('look'), 1300); }
-  fsNext();
-}
-// au doigt : le message suit un peu le doigt en s'effaçant ; lâché assez loin, le suivant arrive
-function fsSwipe(nd) {
-  let x0 = null, dx = 0, moved = false;
-  const cur = () => nd.querySelectorAll('.fs-sl')[fsN.i];
-  nd.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; moved = false; });
-  nd.addEventListener('pointermove', e => {
-    if (x0 == null) return; dx = e.clientX - x0;
-    if (!moved && Math.abs(dx) > 10) { moved = true; clearTimeout(fsN.t); cur().classList.add('drag'); try { nd.setPointerCapture(e.pointerId); } catch (_) {} }
-    if (!moved) return;
-    const c = cur(); c.style.transform = `translateX(${Math.max(-12, Math.min(12, dx * .25)).toFixed(1)}px)`; c.style.opacity = Math.max(0, 1 - Math.abs(dx) / 90).toFixed(2);
-  });
-  const end = () => {
-    if (x0 == null) return; x0 = null; if (!moved) return;
-    const c = cur(); c.classList.remove('drag');
-    if (Math.abs(dx) > 40) fsShow(nd, fsN.i + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
-    else { c.style.transform = ''; c.style.opacity = ''; fsNext(); }   // pas assez loin : il revient
-    nd._noClick = true; setTimeout(() => nd._noClick = false, 0);
-  };
-  nd.addEventListener('pointerup', end); nd.addEventListener('pointercancel', end);
-  nd.addEventListener('click', e => { if (nd._noClick) { e.stopPropagation(); e.preventDefault(); } }, true);
-}
 // au lancement : la classe sur <body> et les pilules dans les en-têtes fixes
 (function fsInit() {
   document.body.classList.add('beta');
@@ -18094,10 +18006,6 @@ function crRhHTML(p, i) {
   return `<div class="cr-rh"><span class="cr-rl">Rythme</span>${has ? rbHTML('draft', i) : ''}${fpTakesRow(p, i)}${has || p.rec ? '' : `<div class="ed-alt b"><button type="button" onclick="weOpen('draft',${i})">Saisir à la main</button><button type="button" onclick="weOpen('draft',${i},'arp')">Arpège</button></div>`}</div>`;
 }
 // « Ajouter une partie » : toujours le même bouton, avec Médi
-{ renderQuickParts = function () {
-  // même carte que « Un tuto pour l'apprendre ? » juste en dessous (Lucas, 30/11), avec son Médi et son « + » orange
-  $('qc-parts').innerHTML = `<button type="button" class="fp-dash cr-addp" onclick="crAddPart()" aria-label="Ajouter une partie">${mediSVG('contente', {size: 40})}<span>Une autre partie ? Refrain, pont, solo… je la mets à la suite.</span><i aria-hidden="true">+</i></button>`;
-}; }
 function crAddPart() {
   // 03/12 (Lucas) : Partie 1, Partie 2, Partie 3… dans l'ordre d'ajout, renommables au toucher comme avant
   if (draft.parts.length === 1 && !draft.parts[0].name) draft.parts[0].name = 'Partie 1';
@@ -19029,24 +18937,48 @@ function mpPickOpen(then) {
   const o = dpOpen('mp-pick', `<div class="mp-pk">
     <h2>Choisis ton Médi</h2>
     ${mediBulle('contente', 'J’en ai sorti trois pour toi. Prends celui qui te ressemble, tu pourras l’habiller après.', {size: 46})}
-    <div class="mp-pick3" id="mp-pk3"></div>
+    <div class="mp-car" id="mp-pk3"></div>
     <div class="mp-row"><button type="button" class="mp-btn dk" onclick="mpRoll()">D’autres</button><button type="button" class="mp-btn or" onclick="mpTake()">C’est lui</button></div>
     <button type="button" class="mp-link" onclick="mpTake(1)">Je l’habille moi-même</button></div>`, 'mp-full');
   // fermée sans choisir : on garde le Médi sélectionné, pour ne jamais rester sans Médi
   o._onClose = () => { if (!mpGet()) LS.set('gms_medi', Object.assign({}, MP.picks[Math.max(0, MP.sel)])); if (then) setTimeout(then, 280); };
+  // C2 (04/12) : un carrousel, un grand Médi, les deux autres dépassent ; glisser ou toucher un côté
+  const g = $('mp-pk3');
+  g.setAttribute('aria-roledescription', 'carrousel');
+  g.insertAdjacentHTML('afterend', `<div class="mp-name" id="mp-name" aria-live="polite"></div><div class="mp-cdots" aria-hidden="true"><i></i><i></i><i></i></div>`);
+  let x0 = null;
+  g.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  g.addEventListener('pointerup', e => {
+    if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 30) return mpTurn(dx < 0 ? 1 : -1);
+    const b = g.getBoundingClientRect(), rx = (e.clientX - b.left) / b.width;
+    if (rx < .3) mpTurn(-1); else if (rx > .7) mpTurn(1); else mpHop();
+  });
+  g.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') mpTurn(-1); if (e.key === 'ArrowRight') mpTurn(1); });
+  g.tabIndex = 0;
   mpPkRender();
 }
-const mpPkHTML = (s, i) => `<button type="button" class="mp-c${i === MP.sel ? ' on' : ''}" onclick="mpSel(${i})" aria-label="Médi ${i + 1}" aria-pressed="${i === MP.sel}">${mpSVG(s, 78)}</button>`;
-function mpPkRender() { const g = $('mp-pk3'); if (g) g.innerHTML = MP.picks.map(mpPkHTML).join(''); }
-function mpSel(i) { MP.sel = i; mpPkRender(); }
+const MP_LOOK = {bob: 'le rêveur', bonnet: 'le frileux', beret: 'l’artiste', audio: 'le DJ', casq: 'le cool', hdf: 'le magicien', band: 'le rebelle', cowboy: 'le cow-boy', cour: 'le roi', flamme: 'le champion'};
+const MP_LOOK2 = {pipe: 'le sage', sol: 'la star', moust: 'le moustachu', micro: 'le chanteur', harmo: 'le bluesman', fleur: 'le rêveur', ronde: 'le savant', badge: 'le fan', guit: 'le musicien'};
+const mpName = s => { const c = MP_COLS.find(x => x[1] === s.col); return `${c ? c[0] : 'Médi'}<small>${MP_LOOK[s.hat] || MP_LOOK2[s.acc] || 'le classique'}</small>`; };
+function mpTurn(d) { MP.sel = (MP.sel + d + 3) % 3; mpPkRender(); }
+function mpHop() { const c = document.querySelector('#mp-pk3 .mp-it.c'); if (!c) return; c.classList.remove('hop'); void c.offsetWidth; c.classList.add('hop'); }
+function mpPkRender() {
+  const g = $('mp-pk3'); if (!g) return;
+  if (!g.children.length || g.children.length !== 3) g.innerHTML = MP.picks.map((p, i) => `<div class="mp-it" data-i="${i}">${mpSVG(p, 150)}</div>`).join('');
+  [...g.children].forEach((it, i) => {
+    let d = (i - MP.sel + 3) % 3; if (d === 2) d = -1;
+    it.classList.toggle('c', d === 0); it.style.setProperty('--d', d);
+    it.setAttribute('aria-hidden', d !== 0);
+  });
+  const s = MP.picks[MP.sel], n = $('mp-name'); if (n && s) n.innerHTML = mpName(s);
+  document.querySelectorAll('.mp-cdots i').forEach((x, i) => x.classList.toggle('on', i === MP.sel));
+}
 function mpRoll() {
   const pool = MP_PRE.filter(p => !MP.picks.includes(p)).sort(() => Math.random() - .5);
-  MP.picks = pool.slice(0, 3); MP.sel = 0;
-  const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  [...document.querySelectorAll('#mp-pk3 .mp-c')].forEach((b, i) => setTimeout(() => {
-    b.classList.add('spin');
-    setTimeout(() => { b.outerHTML = mpPkHTML(MP.picks[i], i).replace('class="mp-c', 'class="mp-c spin'); }, red ? 0 : 230);
-  }, red ? 0 : i * 120));
+  const g = $('mp-pk3'); if (!g) return;
+  g.classList.add('roll');
+  setTimeout(() => { MP.picks = pool.slice(0, 3); MP.sel = 0; g.innerHTML = ''; mpPkRender(); g.classList.remove('roll'); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260);
 }
 function mpTake(dress) {
   LS.set('gms_medi', Object.assign({}, MP.picks[Math.max(0, MP.sel)]));
@@ -19164,22 +19096,6 @@ function dfOpen() {
 }
 
 /* ── un défi réussi : le badge tombe comme un tampon, ton Médi saute avec sa nouvelle pièce ── */
-function dfCheck() {
-  if (!mpGet()) return;
-  const s = dfSt(), cur = {}; DF.forEach(d => cur[d.k] = dfTier(d));
-  // 1re vérification de la session (les fiches viennent d'être chargées) : ce qui a été gagné avant ne fait pas la fête ;
-  // seuls les jours d'affilée (gagnés en ouvrant l'appli) peuvent la faire tout de suite
-  s.seen = s.seen || {};
-  if (!DF._sync) { DF._sync = true; DF.forEach(d => { if (d.k !== 'jours') s.seen[d.k] = Math.max(s.seen[d.k] || 0, cur[d.k]); }); dfSave(s); }
-  const d = DF.find(x => cur[x.k] > (s.seen[x.k] || 0)); if (!d || document.querySelector('.dp-ov')) return;
-  const t = cur[d.k], rw = d.rw[t - 1]; s.seen[d.k] = t; dfSave(s);
-  const piece = rw && rw[1] ? (['or', 'neon', 'holo', 'nuit'].includes(rw[1]) ? {mat: rw[1]} : rw[1] === 'et' ? {eye: 'et'} : {[MP_HATS.some(h => h[1] === rw[1]) ? 'hat' : MP_OUTS.some(h => h[1] === rw[1]) ? 'out' : 'acc']: rw[1]}) : {};
-  const say = rw ? `${rw[0]} : c’est à toi. Tu le mets tout de suite ?` : 'Un badge de plus sur ton carnet. Continue comme ça.';
-  const o = dpOpen('df-win', `<div class="df-win"><div class="df-slam">${dfBadge(d, 112, t)}</div><b class="df-wt">${d.n} : ${d.t[t - 1]}${d.u}</b>
-    <div class="df-wm">${mpSVG(mpMe(piece), 124, {anim: 1})}</div>${mediBulle('contente', say, {size: 40})}
-    <div class="mp-row">${rw && rw[1] ? `<button type="button" class="mp-btn dk" onclick="dpClose($('df-win'))">Plus tard</button><button type="button" class="mp-btn or" onclick="dfWear(${JSON.stringify(piece).replace(/"/g, '&quot;')})">Le mettre</button>` : `<button type="button" class="mp-btn or" onclick="dpClose($('df-win'))">Super</button>`}</div></div>`, 'mp-full df-wino');
-  return o;
-}
 function dfWear(p) { LS.set('gms_medi', Object.assign({}, mpGet() || MP_PRE[3], p)); dpClose($('df-win')); toast('Ton Médi le porte.'); if (curView === 'plus') renderPlus(); }
 
 (function dfInit() {
@@ -19226,28 +19142,9 @@ function dsRender() {
 }
 
 /* ── un morceau, ses versions ── */
-function dsSong(k) {
-  const x = CATALOG[k]; if (!x) return;
-  const mine = dsMine(x), lk = dsLikes().includes('cat:' + x.t);
-  dpOpen('ds-song', `<div class="ds-head">${dsPoch(x.t, 92, 18, true)}<div><h2>${esc(x.t)}</h2><small>${esc(x.a)}${x.capo ? ` · capo ${x.capo}` : ' · sans capo'}</small><small><b>1</b> version pour l’instant</small></div></div>
-    <div class="ds-best"><div class="ds-bh">${mediSVG('contente', {size: 26})}<b>La plus gardée</b><small>la version de l’appli</small></div>
-      <div class="ds-bc">${[...new Set(x.ch)].map(esc).join(' · ')}</div>
-      <div class="ds-bs"><span>${dsIc('heart', 14)}${lk ? 1 : 0}</span><span>${dsIc('carnet', 14)}${mine ? 'dans ton carnet' : 'pas encore dans ton carnet'}</span><button type="button" class="mp-btn cr" onclick="dsVer(${k})">Ouvrir</button></div></div>
-    ${mine ? `<button type="button" class="ds-last" onclick="dsGoSheet('${mine.id}')">${dsPoch(mine.title, 42, 10)}<span class="t"><small>Ta version</small><b>${esc(mine.title)}</b></span>${dsIc('rt', 16)}</button>` : ''}
-    <button type="button" class="ds-last" onclick="dpClose($('ds-song'));discGo('${dsQ(x.t)}','${dsQ(x.a)}')"><span class="ds-mur">${dsIc('play', 18)}</span><span class="t"><small>Les tutos</small><b>Apprendre ${esc(x.t)} en vidéo</b></span>${dsIc('rt', 16)}</button>`, 'mp-full');
-}
 function dsGoSheet(id) { document.querySelectorAll('.dp-ov').forEach(dpClose); viewSheet(id); }
 
 /* ── une version ouverte : statique comme le PDF, ♥ et « Ajouter à mon carnet » ── */
-function dsVer(k) {
-  const x = CATALOG[k]; if (!x) return;
-  const rh = typeof pRhBlocks === 'function' ? pRhBlocks(rhFromPat(x.pat), true) : '';
-  const o = dpOpen('ds-ver', `<h2 class="ds-vt">${esc(x.t)}</h2><small class="ds-vs">${esc(x.a)}${x.capo ? ` · capo ${x.capo}` : ' · sans capo'} · tempo ${x.bpm}</small>
-    <div class="ds-who">${mediSVG('contente', {size: 34})}<span><b>La version de l’appli</b><small>préparée par Médi, à vérifier à l’oreille</small></span></div>
-    <div class="ds-part"><div class="ds-dgs">${[...new Set(x.ch)].map(n => `<div class="ds-dg"><b>${esc(n)}</b>${chordSVG(newChord(n), {size: .72})}</div>`).join('')}</div><div class="ds-rh">${rh}</div><p>${esc(x.m)}</p></div>
-    <div class="ds-act"><button type="button" class="ds-like" id="ds-like" aria-pressed="false" onclick="dsLike(${k})">${dsIc('heart', 20)}J’aime</button><button type="button" class="ds-add" id="ds-add" onclick="dsAdd(${k})"></button></div>`, 'mp-full ds-vero');
-  dsVerSync(k); return o;
-}
 function dsVerSync(k) {
   const x = CATALOG[k], mine = dsMine(x), lk = dsLikes().includes('cat:' + x.t), a = $('ds-add'), l = $('ds-like');
   if (l) { l.classList.toggle('on', lk); l.setAttribute('aria-pressed', lk); }
@@ -19843,7 +19740,7 @@ function moDiscAttach() {
   document.querySelectorAll('#disc-body .ds-sh h2').forEach(h => { if (/plus gardés/.test(h.textContent)) h.textContent = 'Les plus joués à la guitare'; });
   const b = document.querySelector('#disc-body .ds-say .bulle'); if (b) b.textContent = 'Ce soir, on joue quoi ? Voilà les morceaux les plus joués à la guitare.'; } catch (e) {} return r; }; }
 // la page d'un morceau de l'appli passe par la même page
-dsSong = k => { const x = CATALOG[k]; if (x) moSong({k: moKey(x.t, x.a), t: x.t, a: x.a, src: 'cat'}); };
+function dsSong(k) { const x = CATALOG[k]; if (x) moSong({k: moKey(x.t, x.a), t: x.t, a: x.a, src: 'cat'}); }
 
 /* ── la page d'un morceau ── */
 async function moSong(s) {
@@ -19856,7 +19753,7 @@ async function moSong(s) {
   let h = `<div class="ds-head mo-head"><span id="mo-hcv">${moCover(s, 96, 16)}</span><div><h2>${esc(s.t)}</h2><small>${esc(s.a)}${s.y ? ' · ' + esc(s.y) : ''}${x ? (x.capo ? ` · capo ${x.capo}` : ' · sans capo') : ''}</small>${lis}</div></div>`;
   if (x) h += `<div class="ds-best"><div class="ds-bh">${mediSVG('contente', {size: 26})}<b>La version de l’équipe</b><small>préparée par Médi</small></div>
       <div class="ds-bc">${[...new Set(x.ch)].map(esc).join(' · ')}</div>
-      <div class="ds-bs"><span>${dsIc('heart', 14)}${lk ? 1 : 0}</span><span>${dsIc('carnet', 14)}${mine.length ? 'dans ton carnet' : 'pas encore dans ton carnet'}</span><button type="button" class="mp-btn cr" onclick="dsVer(${k})">Ouvrir</button></div></div>`;
+      <div class="ds-bs"><span>${dsIc('heart', 14)}${lk ? 1 : 0}</span><span>${dsIc('carnet', 14)}${mine.length ? 'dans ton carnet' : 'pas encore dans ton carnet'}</span><button type="button" class="mp-btn cr" onclick="dvvVerMedi(${k})">Ouvrir</button></div></div>`;
   h += mine.map(m => `<button type="button" class="ds-last" onclick="dsGoSheet('${m.id}')">${moCover(m.song || {t: m.title}, 42, 10)}<span class="t"><small>Ta version</small><b>${esc(m.title)}</b></span>${dsIc('rt', 16)}</button>`).join('');
   if (!x && !mine.length) {
     h += `<div class="mo-say">${mediSVG('curieuse', {size: 42})}<div><p>Personne ne l’a encore écrite. On la fait ensemble avec un tuto ? Tu notes les accords pendant qu’il joue.</p></div></div>
@@ -20356,7 +20253,6 @@ function entDcHTML() {
   SPACE_OF.ent = 'train'; SPACE_OF.labo = 'train'; VIEW_TITLE.ent = 'S’entraîner';   // 02/12 : le Labo s'ouvre depuis S'entraîner, c'est cet onglet qui s'allume (plus Profil)
   if (!NAV_KEEP.includes('ent')) NAV_KEEP.push('ent');
   if (ENT.bpm) rp.bpm = ENT.bpm;
-  goTrain = function () { if (curView === 'ent') { entGo('home'); return; } go('ent'); };
   const _go = go; go = function (w) { const r = _go.apply(this, arguments); if (w === 'ent' && curView === 'ent') { rp.band = false; rp.view = 'home'; rp.g = null; ENT.view = 'home'; ENT.sheet = null; ENT.anim = true; entRender(); } return r; };
   const _rr = rpRender; rpRender = function (keep) { if (entOn()) return entRender(keep); return _rr.apply(this, arguments); };
   const _room = rpRoomHTML; rpRoomHTML = function (o) { if (!entOn()) return _room.apply(this, arguments); return _room(Object.assign({}, o, {solo: true})).replace(/<span class="rp-pause">[^<]*<\/span>/, ''); };
@@ -20423,7 +20319,7 @@ function cgRender() {
     <div class="cg-neck">${cgNeck(ch)}</div>
     <p class="cg-step">${step || (done ? esc(cgTxt(CG)) : '')}</p>
     <div class="cg-at">${CG_AT.map(([v, l]) => `<button type="button" class="${CG.at === v ? 'on' : ''}" onclick="CG.at='${v}';cgRender()">${l}</button>`).join('')}</div>
-    <div class="cg-act"><button type="button" class="cg-pl" onclick="cgPlay()" ${done ? '' : 'disabled'} aria-label="Écouter">${FB_PLAYO}</button><button type="button" class="cg-ok" onclick="cgKeep()" ${done ? '' : 'disabled'}>Garder</button></div></div>`;
+    <div class="cg-act"><button type="button" class="cg-ok" onclick="cgKeep()" ${done ? '' : 'disabled'}>Garder</button></div></div>`;
   fpPopOpen(crChEl(CG.pi, CG.ci), html, 'cg-pop');
 }
 function cgNeck(ch) {   // le manche vu comme une tab : corde 1 (aiguë) en haut ; les points de l'accord, puis le geste en orange
@@ -20456,19 +20352,6 @@ function cgTap(s, f) {
   else if (f === CG.a) return;
   else CG.b = f;
   cgRender();
-  if (CG.b != null) cgPlay();
-}
-function cgPlay() {   // l'accord, puis le geste sur sa corde
-  const ch = cgCh(); if (!ch || !CG.s || CG.b == null) return;
-  const capo = draft.capo || 0, ac = audio(); if (ac.state === 'suspended') ac.resume();
-  const t = ac.currentTime + .05, si = 6 - CG.s, a = CG.a == null ? CG.b : CG.a;
-  try { strumChord(ch, capo, 'D', t, 1); } catch (e) {}
-  const t2 = t + .5;
-  if (CG.t === 'v') { for (let k = 0; k < 6; k++) pluck(fretFreq(si, CG.b, capo) * (k % 2 ? 1.012 : .992), t2 + k * .09, .25, .1); return; }
-  if (CG.t === 'b') { pluck(fretFreq(si, CG.b, capo), t2, .3, .2); pluck(fretFreq(si, CG.b + 2, capo), t2 + .2, .7, .18); return; }
-  pluck(fretFreq(si, a, capo), t2, .35, .22);
-  if (CG.t === 's') { const d = CG.b > a ? 1 : -1; for (let f = a + d; f !== CG.b; f += d) pluck(fretFreq(si, f, capo), t2 + .06 * Math.abs(f - a), .1, .05); }
-  pluck(fretFreq(si, CG.b, capo), t2 + (CG.t === 's' ? .06 * Math.abs(CG.b - a) + .04 : .18), .7, .16);
 }
 function cgKeep() {
   const ch = cgCh(); if (!ch || !CG.s || CG.b == null) return;
@@ -20614,7 +20497,7 @@ function shOpen(e) {
   const nt = shTakes(cur).length + (typeof fpTakes === 'function' ? (cur.parts || []).flatMap(fpTakes).length : 0);   // + les prises du rythme
   const opt = (k, b, s, act, off) => `<button type="button" class="sh-opt${off ? ' off' : ''}"${off ? ' disabled' : ` onclick="${act}"`}><span class="sh-k">${shIc(k)}</span><span class="sh-t"><b>${b}</b><small>${s}</small></span>${off ? '' : '<span class="sh-go" aria-hidden="true">›</span>'}</button>`;
   m.innerHTML = `<div class="sh-box"><div class="ca-grab"></div><h3>Partager</h3>
-    ${opt('vid', 'Ma prise en vidéo', nt ? 'Pour TikTok, Reels, Shorts · accords à l’écran' : 'Enregistre d’abord une prise dans la fiche', 'shClose();shVideo()', !nt)}
+    ${opt('vid', 'Ma prise en vidéo', nt ? 'Pour TikTok, Reels, Shorts · accords à l’écran' : 'Enregistre d’abord une prise dans la fiche', 'shClose();shvOpen()', !nt)}
     ${opt('img', 'La fiche en image', 'Pour WhatsApp, un ami, une story', 'shImage()')}
     ${opt('pdf', 'La fiche en PDF', 'À imprimer, comme « Mon carnet »', 'shClose();printOne()')}
     ${opt('link', 'Le lien de la fiche', 'Bientôt, avec les comptes', '', true)}
@@ -20622,8 +20505,6 @@ function shOpen(e) {
   m.classList.add('on');
 }
 function shClose() { const m = $('sh-pop'); if (m) m.classList.remove('on'); }
-// remplacée par la vidéo de la prise (6B) quand elle sera là
-function shVideo() { toast('La vidéo de ta prise arrive très vite.'); }
 
 /* ── Envoyer un fichier : le menu Partager du téléphone, sinon un téléchargement ── */
 async function shSend(blob, name, title) {
@@ -20977,7 +20858,6 @@ async function shvShare() {
   const ext = /mp4/.test(blob.type) ? 'mp4' : 'webm';
   if (await shSend(blob, shFile(cur, ext), cur.title || 'Ma prise')) toast('La vidéo est prête.');
 }
-shVideo = shvOpen;
 /* ═══════ MÉDI DANS CHAQUE FICHE : UN MINI-COURS (bêta, 02/12) ═══════
    Choix de Lucas sur la maquette https://claude.ai/artifact/28ja71dhNDa4dCWJng3CWq (section 3, variantes 3A + 3B).
    3A : un petit Médi est posé sur le coin de la première partie, avec une pastille (le nombre de choses à voir).
@@ -21517,7 +21397,7 @@ function dvvVersions(sk) {
 }
 function dvvOpen(i) {   // toucher une version : la tienne ouvre ta fiche, celle de Médi et les exemples ouvrent D3
   const v = DVV_REG.get(i); if (!v) return;
-  if (v.kind === 'me') dsGoSheet(v.id); else if (v.kind === 'medi') dsVer(v.k); else dvvVerTest(v);
+  if (v.kind === 'me') dsGoSheet(v.id); else if (v.kind === 'medi') dvvVerMedi(v.k); else dvvVerTest(v);
 }
 
 /* ── D1 : l'accueil, plus rangé ── */
@@ -21630,49 +21510,46 @@ function dvvLikeT(b) { const on = !b.classList.contains('on'); b.classList.toggl
   a.innerHTML = done ? DVV_OK.replace('dvv-stamp', 'dvv-stamp' + (a.dataset.dn === 'false' ? ' go' : '')) + 'Dans ton carnet · Ouvrir' : `${DVV_CARNET}Ajouter à mon carnet`; a.dataset.dn = done;
 }; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.dvv-hm'); if (b) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } });
-dsVer = dvvVerMedi;
 /* ═══════ La fête d'un défi réussi, refaite (bêta, 02/12, retour vocal n° 3) ═══════
    Maquette validée par Lucas : B1 refait (« B1b ») sur https://claude.ai/artifact/UEuEy4LsXCygt5VWxYuaTZ
    Plus de confettis : le badge tombe en tournant et rebondit, trois cercles partent, des rayons pâles tournent derrière,
    le badge flotte avec un reflet, quelques étoiles scintillent ; le chiffre défile, les points de niveau et la barre se remplissent ;
    ton Médi arrive, saute deux fois, puis sa bulle ; « Super ! » (ou « Le mettre » s'il y a une pièce à gagner) et « Voir tous mes défis ».
    Remplace dfCheck (39-9973) : même logique de « déjà vu », seul le dessin change. */
-(function dffInit() {
-  if (typeof dfCheck !== 'function') return;
+function dfCheck() {
   const R = (n, w) => Array.from({length: n}, (_, k) => { const a = k * 360 / n, p = d => [150 + 160 * Math.cos((a + d) * Math.PI / 180), 150 + 160 * Math.sin((a + d) * Math.PI / 180)].map(x => x.toFixed(1)).join(' ');
     return `<path d="M150 150 L${p(-w)} L${p(w)} Z"/>`; }).join('');
   const STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C11 7 13 9 20 10C13 11 11 13 10 20C9 13 7 11 0 10C7 9 9 7 10 0Z"/></svg>';
   const STARS = [[40, 40, 16, 0], [250, 30, 12, .7], [268, 170, 18, 1.3], [28, 190, 12, 1.9], [150, 4, 10, 2.4], [210, 220, 10, .4]]
     .map(([x, y, s, d]) => `<i class="dff-tw" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;animation-delay:${d}s">${STAR}</i>`).join('');
   const FLAME = `<svg viewBox="0 0 24 24" aria-hidden="true">${typeof DF_IC !== 'undefined' && DF_IC.fire || ''}</svg>`;
-  dfCheck = function () {
-    if (!mpGet()) return;
-    const s = dfSt(), cur = {}; DF.forEach(d => cur[d.k] = dfTier(d));
-    s.seen = s.seen || {};
-    if (!DF._sync) { DF._sync = true; DF.forEach(d => { if (d.k !== 'jours') s.seen[d.k] = Math.max(s.seen[d.k] || 0, cur[d.k]); }); dfSave(s); }
-    const d = DF.find(x => cur[x.k] > (s.seen[x.k] || 0)); if (!d || document.querySelector('.dp-ov')) return;
-    const t = cur[d.k], rw = d.rw[t - 1]; s.seen[d.k] = t; dfSave(s);
-    const piece = rw && rw[1] ? (['or', 'neon', 'holo', 'nuit'].includes(rw[1]) ? {mat: rw[1]} : rw[1] === 'et' ? {eye: 'et'} : {[MP_HATS.some(h => h[1] === rw[1]) ? 'hat' : MP_OUTS.some(h => h[1] === rw[1]) ? 'out' : 'acc']: rw[1]}) : {};
-    const say = rw ? `${rw[0]} : c’est à toi. Tu le mets tout de suite ?` : t === 1 ? 'Un badge de plus dans ton carnet. Il y reste pour de bon.' : 'Un niveau de plus. Ça se voit que tu joues.';
-    const was = t > 1 ? d.t[t - 2] : 0, now = d.t[t - 1], v = dfVal(d.k), nxt = t < 3 ? d.t[t] : null;
-    const pc = nxt ? Math.max(4, Math.min(100, Math.round((v - now) / (nxt - now) * 100))) : 100;
-    const pips = [0, 1, 2].map(i => `<span>${i < t ? `<i class="${i === t - 1 ? 'nw' : ''}" style="background:${d.col}"></i>` : ''}</span>`).join('');
-    const o = dpOpen('df-win', `<div class="dff" style="--c:${d.col}">
-      <p class="dff-k">Défi réussi</p>
-      <div class="dff-st"><div class="dff-rays"><div class="dff-br"><svg class="r1" viewBox="0 0 300 300" aria-hidden="true">${R(12, 5)}</svg><svg class="r2" viewBox="0 0 300 300" aria-hidden="true">${R(8, 9)}</svg></div></div>
-        <i class="dff-ring"></i><i class="dff-ring b"></i><i class="dff-ring c"></i>${STARS}
-        <div class="dff-drop"><div class="dff-fl"><div class="dff-disc">${dfBadge(d, 150, t)}<i class="dff-sh"></i></div></div></div></div>
-      <div class="dff-pips dff-in">${pips}</div>
-      <h2 class="dff-t dff-in">${esc(d.n)} : <span class="dff-odo"><span>${was}${esc(d.u)}<br>${now}${esc(d.u)}</span></span></h2>
-      <div class="dff-pg dff-in">${nxt ? `<div class="dff-bar"><i style="--w:${pc}%"></i></div><p>${v} sur ${nxt} pour le niveau ${t + 1}</p>` : '<p>Niveau maximum. Chapeau.</p>'}</div>
-      <div class="dff-sp"></div>
-      <div class="dff-me"><div class="dff-hop"><div class="dff-sw">${mpSVG(mpMe(piece), 70)}</div></div><p class="dff-say">${esc(say)}</p></div>
-      ${rw && rw[1] ? `<button type="button" class="dff-go" onclick="dfWear(${JSON.stringify(piece).replace(/"/g, '&quot;')})">Le mettre<i></i></button><button type="button" class="dff-more" onclick="dpClose($('df-win'))">Plus tard</button>`
-        : `<button type="button" class="dff-go" onclick="dpClose($('df-win'))">Super !<i></i></button><button type="button" class="dff-more" onclick="dpClose($('df-win'));setTimeout(dfOpen,280)">${FLAME}Voir tous mes défis</button>`}
-    </div>`, 'mp-full dff-ov');
-    return o;
-  };
-})();
+
+  if (!mpGet()) return;
+  const s = dfSt(), cur = {}; DF.forEach(d => cur[d.k] = dfTier(d));
+  s.seen = s.seen || {};
+  if (!DF._sync) { DF._sync = true; DF.forEach(d => { if (d.k !== 'jours') s.seen[d.k] = Math.max(s.seen[d.k] || 0, cur[d.k]); }); dfSave(s); }
+  const d = DF.find(x => cur[x.k] > (s.seen[x.k] || 0)); if (!d || document.querySelector('.dp-ov')) return;
+  const t = cur[d.k], rw = d.rw[t - 1]; s.seen[d.k] = t; dfSave(s);
+  const piece = rw && rw[1] ? (['or', 'neon', 'holo', 'nuit'].includes(rw[1]) ? {mat: rw[1]} : rw[1] === 'et' ? {eye: 'et'} : {[MP_HATS.some(h => h[1] === rw[1]) ? 'hat' : MP_OUTS.some(h => h[1] === rw[1]) ? 'out' : 'acc']: rw[1]}) : {};
+  const say = rw ? `${rw[0]} : c’est à toi. Tu le mets tout de suite ?` : t === 1 ? 'Un badge de plus dans ton carnet. Il y reste pour de bon.' : 'Un niveau de plus. Ça se voit que tu joues.';
+  const was = t > 1 ? d.t[t - 2] : 0, now = d.t[t - 1], v = dfVal(d.k), nxt = t < 3 ? d.t[t] : null;
+  const pc = nxt ? Math.max(4, Math.min(100, Math.round((v - now) / (nxt - now) * 100))) : 100;
+  const pips = [0, 1, 2].map(i => `<span>${i < t ? `<i class="${i === t - 1 ? 'nw' : ''}" style="background:${d.col}"></i>` : ''}</span>`).join('');
+  const o = dpOpen('df-win', `<div class="dff" style="--c:${d.col}">
+    <p class="dff-k">Défi réussi</p>
+    <div class="dff-st"><div class="dff-rays"><div class="dff-br"><svg class="r1" viewBox="0 0 300 300" aria-hidden="true">${R(12, 5)}</svg><svg class="r2" viewBox="0 0 300 300" aria-hidden="true">${R(8, 9)}</svg></div></div>
+      <i class="dff-ring"></i><i class="dff-ring b"></i><i class="dff-ring c"></i>${STARS}
+      <div class="dff-drop"><div class="dff-fl"><div class="dff-disc">${dfBadge(d, 150, t)}<i class="dff-sh"></i></div></div></div></div>
+    <div class="dff-pips dff-in">${pips}</div>
+    <h2 class="dff-t dff-in">${esc(d.n)} : <span class="dff-odo"><span>${was}${esc(d.u)}<br>${now}${esc(d.u)}</span></span></h2>
+    <div class="dff-pg dff-in">${nxt ? `<div class="dff-bar"><i style="--w:${pc}%"></i></div><p>${v} sur ${nxt} pour le niveau ${t + 1}</p>` : '<p>Niveau maximum. Chapeau.</p>'}</div>
+    <div class="dff-sp"></div>
+    <div class="dff-me"><div class="dff-hop"><div class="dff-sw">${mpSVG(mpMe(piece), 70)}</div></div><p class="dff-say">${esc(say)}</p></div>
+    ${rw && rw[1] ? `<button type="button" class="dff-go" onclick="dfWear(${JSON.stringify(piece).replace(/"/g, '&quot;')})">Le mettre<i></i></button><button type="button" class="dff-more" onclick="dpClose($('df-win'))">Plus tard</button>`
+      : `<button type="button" class="dff-go" onclick="dpClose($('df-win'))">Super !<i></i></button><button type="button" class="dff-more" onclick="dpClose($('df-win'));setTimeout(dfOpen,280)">${FLAME}Voir tous mes défis</button>`}
+  </div>`, 'mp-full dff-ov');
+  return o;
+}
 /* ═══════ La page d'un morceau, V4a (bêta, 02/12, retour vocal n° 9) ═══════
    Maquette validée par Lucas : V4a sur https://claude.ai/artifact/UEuEy4LsXCygt5VWxYuaTZ
    En haut « Apprendre en 1 minute » : une rangée de Shorts YouTube (titre posé sur l'image, sans le nom de la chaîne), puis les versions,
@@ -22479,9 +22356,10 @@ function cpaDecorate() {
   document.querySelectorAll('#parts-ed .part-card').forEach(card => {
     const i = +card.dataset.i, p = draft.parts[i]; if (!p || p.collapsed) return;
     card.classList.add('cpa');
-    card.querySelectorAll('.cr-swr').forEach(e => e.remove());   // l'ancien interrupteur Gratter / Arpège
-    if (cpaFull(p) || card.querySelector('.cpa-sw')) return;
-    const h = card.querySelector('.pc-h'); if (h) h.insertAdjacentHTML('afterend', cpaWayHTML(p, i));
+    card.querySelectorAll('.cr-swr, .cpa-wh').forEach(e => e.remove());
+    if (!card.querySelector('.cpa-sw')) { const h = card.querySelector('.pc-h'); if (h) h.insertAdjacentHTML('afterend', cpaWayHTML(p, i)); }
+    const add = card.querySelector('.ed-ct.add');
+    if (add && p.arpm) { add.classList.add('cpm-add'); add.innerHTML = '<span>+</span>Arpège'; add.setAttribute('aria-expanded', 'false'); }
   });
 }
 
@@ -22914,7 +22792,6 @@ async function cofLinkSave() {
   if (!NAV_KEEP.includes('cof')) NAV_KEEP.push('cof');
   document.querySelectorAll('#tb-train span, #tb-train > :not(svg)').forEach(e => { if (/entra/i.test(e.textContent)) e.textContent = 'Coffre'; });
   const nl = $('nl-train'); if (nl && nl.lastChild && nl.lastChild.nodeType === 3) nl.lastChild.textContent = 'Coffre';
-  goTrain = function () { go('cof'); };
   const _go = go; go = function (w) {
     if (curView === 'cof' && w !== 'cof') { if (cofIsBox(cur)) cur = COF.cur0; cofLinkClose(); }
     const r = _go.apply(this, arguments); if (w === 'cof' && curView === 'cof') cofRender(); return r;
@@ -23369,19 +23246,11 @@ async function fhSend() {
   for (const f of files) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); await new Promise(r => setTimeout(r, 250)); }
   fhClose(); toast(files.length > 1 ? 'Les images sont dans tes téléchargements.' : 'L’image est dans tes téléchargements.');
 }
-function fhNudge() {   // le logo du carnet, à droite de l'encart de Médi (le message « Mon carnet » du carrousel n'est plus utile)
-  const nd = document.querySelector('#resume-wrap .fs-nd'); if (!nd || nd.querySelector('.fh-cb')) return;
-  const sl = [...nd.querySelectorAll('.fs-sl')], cs = sl.find(x => /startPrintPick/.test(x.innerHTML));
-  if (cs && sl.length > 1) { const on = cs.classList.contains('on'); cs.remove(); if (on) { const f = nd.querySelector('.fs-sl'); if (f) { f.classList.add('on'); f.removeAttribute('aria-hidden'); } } }
-  nd.insertAdjacentHTML('beforeend', `<button type="button" class="fh-cb" onclick="event.stopPropagation();fhCarnet()" aria-label="Créer mon carnet">${FH_BOOK}<span>Mon carnet</span></button>`);
-}
 
 (function fhInit() {
   document.body.classList.add('fh-on');
   ['#v-home .hm-top', '#v-disc .hm-top'].forEach(q => { const t = document.querySelector(q); if (t && !t.querySelector('.fh-tools')) t.insertAdjacentHTML('beforeend', fhTools()); });
-  startPrintPick = fhCarnet;   // « Mon carnet » partout : le nouveau choix des morceaux
-  const _rh = renderHome; renderHome = function () { const r = _rh.apply(this, arguments); try { fhDress(); fhNudge(); } catch (e) {} return r; };
-  if (typeof fsNudge === 'function') { const _n = fsNudge; fsNudge = function () { const r = _n.apply(this, arguments); try { fhNudge(); } catch (e) {} return r; }; }
+  const _rh = renderHome; renderHome = function () { const r = _rh.apply(this, arguments); try { fhDress(); } catch (e) {} return r; };
 })();
 /* ═══════ MENU CRÉER « S1 » + BANDEAU DU CARNET « B3 » (bêta, 03/12) ═══════
    Maquette https://claude.ai/artifact/FW7detLRd9ihNfeEakD9yi, choix de Lucas : S1 et B3.
@@ -23431,7 +23300,6 @@ function fhB3Tap(e) {
 }
 function fhB3Render() {
   const w = $('resume-wrap'); if (!w) return;
-  if (typeof fsN !== 'undefined') clearTimeout(fsN.t);
   if (!(typeof sheets !== 'undefined' && sheets.length >= 2)) { w.innerHTML = ''; return; }
   if (!w.querySelector('.fh-b3')) w.innerHTML = b3HTML();
   const home = $('v-home');
@@ -23439,11 +23307,7 @@ function fhB3Render() {
   else { const b = w.querySelector('.fh-b3'); if (b && !b.classList.contains('go')) b.classList.add('done'); }
 }
 (function b3Init() {
-  if (typeof fsNudge !== 'function') return;
-  const _n = fsNudge; fsNudge = function () { try { fhB3Render(); } catch (e) { return _n.apply(this, arguments); } };
-  if (typeof fhNudge === 'function') fhNudge = function () {};   // l'ancien bouton « Mon carnet » n'est plus mis
   const _g = go; go = function (v) { const r = _g.apply(this, arguments); try { if (v === 'home') setTimeout(() => { if (Date.now() - B3.last > 30000) fhB3Play(); }, 300); } catch (e) {} return r; };
-  if (document.querySelector('#resume-wrap .fs-nd')) fhB3Render();
 })();
 /* ═══════ Créer (bêta, 03/12, retour de Lucas) : la partie en Arpège = le nouvel arpège, et on peut revenir aux accords ═══════
    - « Arpège » ne passe plus par l'ancien éditeur (mesures, six lignes sous la partie) : la partie garde son rythme
@@ -23479,17 +23343,6 @@ cpaWay = function (i, w) {
   }
   if (typeof CA !== 'undefined') CA.sel = null;
   renderParts();
-};
-cpaDecorate = function () {
-  if (!cpaOn()) return;
-  document.querySelectorAll('#parts-ed .part-card').forEach(card => {
-    const i = +card.dataset.i, p = draft.parts[i]; if (!p || p.collapsed) return;
-    card.classList.add('cpa');
-    card.querySelectorAll('.cr-swr, .cpa-wh').forEach(e => e.remove());
-    if (!card.querySelector('.cpa-sw')) { const h = card.querySelector('.pc-h'); if (h) h.insertAdjacentHTML('afterend', cpaWayHTML(p, i)); }
-    const add = card.querySelector('.ed-ct.add');
-    if (add && p.arpm) { add.classList.add('cpm-add'); add.innerHTML = '<span>+</span>Arpège'; add.setAttribute('aria-expanded', 'false'); }
-  });
 };
 // « + Arpège » : un arpège de plus, ouvert tout de suite
 { const _t = cpToggle; cpToggle = function (ctx, pi) {
@@ -23612,7 +23465,6 @@ function cgqHTML() {
 
 /* 03/12 (Lucas) : dans les embellissements, plus de bouton ▶ ni de sons de synthèse (ni en touchant le manche, ni
    Médi « Écouter » à côté du nom de l'accord) ; et la corbeille ne passe plus sous la croix de l'infobulle. */
-cgPlay = function () {};
 { const _r = cgRender; cgRender = function () {
   const r = _r.apply(this, arguments);
   try { const pl = document.querySelector('#fp-pop .cg-pl'); if (pl) pl.remove(); } catch (e) {}
@@ -24238,57 +24090,6 @@ function sbSetHTML() {
   return `<section class="mo-g sb-set"><h2>Mon compte</h2><div class="mo-box">${row}</div></section>`;
 }
 if (sbOn() && SB.s) sbFresh();
-/* ═══════ Première ouverture (04/12, choix de Lucas sur https://claude.ai/artifact/1j7kRRWJSofry2BSmgLuJU) ═══════
-   B : un seul écran d'accueil qui sert aussi de connexion (Google, e-mail, « Plus tard ») ; sans Supabase branché, juste « C'est parti ».
-   C2 : « Choisis ton Médi » en carrousel (un grand Médi, les deux autres dépassent sur les côtés, glisser ou toucher un côté). */
-onbRender = function () {
-  $('onb').innerHTML = `<div class="onb-card onb2 onbB">
-    <div class="onb-mid"><div class="onb-art onbB-m">${mediSVG('clin', {size: 150, anim: 'wake'})}</div>
-    <div class="onb-tx"><h2>Salut,<br>moi c’est Médi.</h2><p>Je garde les morceaux que tu apprends sur le tas : tes accords, ton rythme, tes prises. Et je t’aide à passer les murs de la guitare.</p></div></div>
-    <div class="onb-bot">${sbOn() ? sbBtnsHTML('onb', 'onbEnd', 'onbEnd()') : '<button type="button" class="onb-next" onclick="onbEnd()">C’est parti</button>'}</div>
-  </div>`;
-};
-
-/* ── C2 : le carrousel ── */
-const MP_LOOK = {bob: 'le rêveur', bonnet: 'le frileux', beret: 'l’artiste', audio: 'le DJ', casq: 'le cool', hdf: 'le magicien', band: 'le rebelle', cowboy: 'le cow-boy', cour: 'le roi', flamme: 'le champion'};
-const MP_LOOK2 = {pipe: 'le sage', sol: 'la star', moust: 'le moustachu', micro: 'le chanteur', harmo: 'le bluesman', fleur: 'le rêveur', ronde: 'le savant', badge: 'le fan', guit: 'le musicien'};
-const mpName = s => { const c = MP_COLS.find(x => x[1] === s.col); return `${c ? c[0] : 'Médi'}<small>${MP_LOOK[s.hat] || MP_LOOK2[s.acc] || 'le classique'}</small>`; };
-{ const _open = mpPickOpen; mpPickOpen = function () {
-  const r = _open.apply(this, arguments), g = $('mp-pk3'); if (!g) return r;
-  g.className = 'mp-car'; g.setAttribute('aria-roledescription', 'carrousel');
-  g.insertAdjacentHTML('afterend', `<div class="mp-name" id="mp-name" aria-live="polite"></div><div class="mp-cdots" aria-hidden="true"><i></i><i></i><i></i></div>`);
-  let x0 = null;
-  g.addEventListener('pointerdown', e => { x0 = e.clientX; });
-  g.addEventListener('pointerup', e => {
-    if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
-    if (Math.abs(dx) > 30) return mpTurn(dx < 0 ? 1 : -1);
-    const b = g.getBoundingClientRect(), rx = (e.clientX - b.left) / b.width;
-    if (rx < .3) mpTurn(-1); else if (rx > .7) mpTurn(1); else mpHop();
-  });
-  g.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') mpTurn(-1); if (e.key === 'ArrowRight') mpTurn(1); });
-  g.tabIndex = 0;
-  mpPkRender(); return r;
-}; }
-function mpTurn(d) { MP.sel = (MP.sel + d + 3) % 3; mpPkRender(); }
-function mpHop() { const c = document.querySelector('#mp-pk3 .mp-it.c'); if (!c) return; c.classList.remove('hop'); void c.offsetWidth; c.classList.add('hop'); }
-mpPkRender = function () {
-  const g = $('mp-pk3'); if (!g) return;
-  if (!g.children.length || g.children.length !== 3) g.innerHTML = MP.picks.map((p, i) => `<div class="mp-it" data-i="${i}">${mpSVG(p, 150)}</div>`).join('');
-  [...g.children].forEach((it, i) => {
-    let d = (i - MP.sel + 3) % 3; if (d === 2) d = -1;
-    it.classList.toggle('c', d === 0); it.style.setProperty('--d', d);
-    it.setAttribute('aria-hidden', d !== 0);
-  });
-  const s = MP.picks[MP.sel], n = $('mp-name'); if (n && s) n.innerHTML = mpName(s);
-  document.querySelectorAll('.mp-cdots i').forEach((x, i) => x.classList.toggle('on', i === MP.sel));
-};
-mpSel = function (i) { MP.sel = i; mpPkRender(); };
-mpRoll = function () {
-  const pool = MP_PRE.filter(p => !MP.picks.includes(p)).sort(() => Math.random() - .5);
-  const g = $('mp-pk3'); if (!g) return;
-  g.classList.add('roll');
-  setTimeout(() => { MP.picks = pool.slice(0, 3); MP.sel = 0; g.innerHTML = ''; mpPkRender(); g.classList.remove('roll'); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260);
-};
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });

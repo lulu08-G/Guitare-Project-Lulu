@@ -142,7 +142,6 @@ async function cofLinkSave() {
   if (!NAV_KEEP.includes('cof')) NAV_KEEP.push('cof');
   document.querySelectorAll('#tb-train span, #tb-train > :not(svg)').forEach(e => { if (/entra/i.test(e.textContent)) e.textContent = 'Coffre'; });
   const nl = $('nl-train'); if (nl && nl.lastChild && nl.lastChild.nodeType === 3) nl.lastChild.textContent = 'Coffre';
-  goTrain = function () { go('cof'); };
   const _go = go; go = function (w) {
     if (curView === 'cof' && w !== 'cof') { if (cofIsBox(cur)) cur = COF.cur0; cofLinkClose(); }
     const r = _go.apply(this, arguments); if (w === 'cof' && curView === 'cof') cofRender(); return r;

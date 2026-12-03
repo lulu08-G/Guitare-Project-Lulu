@@ -478,7 +478,7 @@ function moDiscAttach() {
   document.querySelectorAll('#disc-body .ds-sh h2').forEach(h => { if (/plus gardés/.test(h.textContent)) h.textContent = 'Les plus joués à la guitare'; });
   const b = document.querySelector('#disc-body .ds-say .bulle'); if (b) b.textContent = 'Ce soir, on joue quoi ? Voilà les morceaux les plus joués à la guitare.'; } catch (e) {} return r; }; }
 // la page d'un morceau de l'appli passe par la même page
-dsSong = k => { const x = CATALOG[k]; if (x) moSong({k: moKey(x.t, x.a), t: x.t, a: x.a, src: 'cat'}); };
+function dsSong(k) { const x = CATALOG[k]; if (x) moSong({k: moKey(x.t, x.a), t: x.t, a: x.a, src: 'cat'}); }
 
 /* ── la page d'un morceau ── */
 async function moSong(s) {
@@ -491,7 +491,7 @@ async function moSong(s) {
   let h = `<div class="ds-head mo-head"><span id="mo-hcv">${moCover(s, 96, 16)}</span><div><h2>${esc(s.t)}</h2><small>${esc(s.a)}${s.y ? ' · ' + esc(s.y) : ''}${x ? (x.capo ? ` · capo ${x.capo}` : ' · sans capo') : ''}</small>${lis}</div></div>`;
   if (x) h += `<div class="ds-best"><div class="ds-bh">${mediSVG('contente', {size: 26})}<b>La version de l’équipe</b><small>préparée par Médi</small></div>
       <div class="ds-bc">${[...new Set(x.ch)].map(esc).join(' · ')}</div>
-      <div class="ds-bs"><span>${dsIc('heart', 14)}${lk ? 1 : 0}</span><span>${dsIc('carnet', 14)}${mine.length ? 'dans ton carnet' : 'pas encore dans ton carnet'}</span><button type="button" class="mp-btn cr" onclick="dsVer(${k})">Ouvrir</button></div></div>`;
+      <div class="ds-bs"><span>${dsIc('heart', 14)}${lk ? 1 : 0}</span><span>${dsIc('carnet', 14)}${mine.length ? 'dans ton carnet' : 'pas encore dans ton carnet'}</span><button type="button" class="mp-btn cr" onclick="dvvVerMedi(${k})">Ouvrir</button></div></div>`;
   h += mine.map(m => `<button type="button" class="ds-last" onclick="dsGoSheet('${m.id}')">${moCover(m.song || {t: m.title}, 42, 10)}<span class="t"><small>Ta version</small><b>${esc(m.title)}</b></span>${dsIc('rt', 16)}</button>`).join('');
   if (!x && !mine.length) {
     h += `<div class="mo-say">${mediSVG('curieuse', {size: 42})}<div><p>Personne ne l’a encore écrite. On la fait ensemble avec un tuto ? Tu notes les accords pendant qu’il joue.</p></div></div>
