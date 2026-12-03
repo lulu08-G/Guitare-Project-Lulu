@@ -6252,6 +6252,48 @@ body.beta #more-opts .rm{min-height:44px;min-width:44px;display:inline-flex;alig
 .r1-more.r1-sig{display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:22px;background:var(--card3);color:var(--cream);text-decoration:none;white-space:nowrap}
 .r1-sig svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .r1-sig[aria-expanded="true"] svg{transform:rotate(180deg)}
+/* Première ouverture B + connexion (04/12) */
+.onbB .onb-mid{gap:20px}
+.onbB .onbB-m{height:200px}
+.medi.a-wake .mv{animation:mdWake 1.6s cubic-bezier(.3,1.2,.5,1) both}
+@keyframes mdWake{0%,35%{transform:translateY(40px) rotate(70deg) scale(.9)}60%{transform:translateY(-18px) rotate(-6deg)}80%{transform:scale(1.06,.94)}100%{transform:none}}
+.sb-btns{display:flex;flex-direction:column;gap:10px;width:100%}
+.sb-g,.sb-m{min-height:52px;border-radius:26px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font:600 16px var(--sans);border:0;cursor:pointer}
+.sb-g{background:#fff;color:#1f1f1f}.sb-g svg{width:20px;height:20px}
+.sb-m{background:var(--card2);color:var(--cream)}.sb-m svg{width:20px;height:20px;fill:none;stroke:var(--cream);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sb-later{min-height:44px;background:none;border:0;color:var(--cream3);font:600 14.5px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sb-note{margin:0;color:var(--cream3);font-size:12px;line-height:1.45;text-align:center}
+.sb-set .sb-in{padding:12px}.sb-set .sb-note{margin-top:2px}
+.sb-me .mo-i{background:none;overflow:visible}
+/* e-mail + code (maquette E) */
+.sbm{position:fixed;inset:0;z-index:2100;background:var(--bg);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 20px calc(env(safe-area-inset-bottom,0px) + 22px)}
+.sbm-top{height:48px}.sbm-back svg{width:24px;height:24px;fill:none;stroke:var(--cream);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sbm-mid{flex:1;display:flex;flex-direction:column;gap:16px;padding-top:24px;max-width:440px;width:100%;margin:0 auto}
+.sbm h2{margin:0;font:800 30px/1.05 var(--display);color:var(--cream)}
+.sbm-in{min-height:54px;border-radius:16px;background:var(--card);border:1.5px solid var(--card3);color:var(--cream);font:500 17px var(--sans);padding:0 16px;outline:none}
+.sbm-in:focus{border-color:var(--gold)}
+.sbm-code{position:relative;display:flex;gap:8px;justify-content:center;cursor:text}
+.sbm-code span{width:46px;height:58px;border-radius:14px;background:var(--card);display:flex;align-items:center;justify-content:center;font:800 26px var(--display);color:var(--cream)}
+.sbm-code span.cur{box-shadow:inset 0 0 0 2px var(--gold)}
+.sbm-code input{position:absolute;inset:0;opacity:0;width:100%;font-size:16px}
+.sbm-again{align-self:center;min-height:44px;background:none;border:0;color:var(--cream3);font:600 14.5px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sbm-go{min-height:54px;border-radius:27px;border:0;background:var(--gold);color:var(--ink);font:800 17px var(--display);max-width:440px;width:100%;margin:0 auto;cursor:pointer}
+.sbm-go:disabled{opacity:.6}
+/* C2 : le carrousel de « Choisis ton Médi » */
+.mp-car{position:relative;height:270px;overflow:hidden;touch-action:pan-y;outline:none;margin:0 -16px}
+.mp-car:after{content:"";position:absolute;left:50%;bottom:6px;width:160px;height:18px;margin-left:-80px;border-radius:50%;background:var(--card)}
+.mp-it{position:absolute;left:50%;bottom:16px;z-index:1;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.2,.5,1),opacity .35s;transform:translateX(calc(-50% + var(--d) * 150px)) scale(.62);opacity:.6;cursor:pointer}
+.mp-it.c{transform:translateX(-50%);opacity:1;z-index:2}
+.mp-it.c.hop{animation:mpHop .55s cubic-bezier(.3,1.3,.5,1)}
+@keyframes mpHop{0%,100%{transform:translateX(-50%)}30%{transform:translateX(-50%) scale(1.1,.9)}60%{transform:translateX(-50%) translateY(-26px) scale(.95,1.06)}}
+.mp-car.roll .mp-it{opacity:0;transform:translateX(calc(-50% + var(--d) * 150px)) scale(.3);transition-duration:.25s}
+.mp-name{font:800 24px var(--display);text-align:center;color:var(--cream);min-height:30px}
+.mp-name small{display:block;font:500 13.5px var(--sans);color:var(--cream3);margin-top:2px}
+.mp-cdots{display:flex;gap:6px;justify-content:center}
+.mp-cdots i{width:8px;height:8px;border-radius:4px;background:var(--card3);transition:width .3s}
+.mp-cdots i.on{width:22px;background:var(--gold)}
+@media(prefers-reduced-motion:reduce){.medi.a-wake .mv,.mp-it.c.hop{animation:none}.mp-it{transition:none}}
+.onbB .sb-note{font-size:12.5px;color:var(--cream3);max-width:none}.onbB .sb-later{font-size:14.5px}
 </style>
 </head>
 <body>
@@ -12255,7 +12297,7 @@ function renderPlus() {
   const grp = (t, rows) => `<section class="mo-g"><h2>${t}</h2><div class="mo-box">${rows.join('')}</div></section>`;
   const at = LS.get('gms_backup_at', 0), days = at ? Math.floor((Date.now() - at) / 864e5) : -1;
   const bk = days < 0 ? 'Jamais sauvegardé sur cet appareil' : days === 0 ? 'Dernière sauvegarde : aujourd’hui' : `Dernière sauvegarde : il y a ${days} jour${days > 1 ? 's' : ''}`;
-  let h = typeof rgmHTML === 'function' ? rgmHTML() : '';
+  let h = (typeof sbSetHTML === 'function' ? sbSetHTML() : '') + (typeof rgmHTML === 'function' ? rgmHTML() : '');
   h += grp('Outils', [
     row("go('tuner')", `<span class="mo-i rg-i"><span class="acc-w">${COF_TUN}</span></span>`, 'Accordeur', 'Accorde ta guitare au micro'),
     row("go('metro')", `<span class="mo-i rg-i">${COF_MET()}</span>`, 'Métronome', 'Le tempo, avec Boum et Basile'),
@@ -24065,6 +24107,188 @@ setInterval(() => {
     if (off || now - el._t0 > 6000) moCvErr(el);
   });
 }, 2000);
+/* ═══════ Comptes (04/12, choix de Lucas : Supabase) : connexion Google, ou e-mail + code à 6 chiffres (sans mot de passe).
+   Sans SDK : l'API d'auth de Supabase en fetch. SB_URL / SB_KEY = l'adresse du projet et sa clé publique « anon » : elle est faite pour être
+   dans l'appli (elle désigne le projet, elle ne donne aucun droit) ; ce sont les règles RLS de Supabase qui protègent les données.
+   Tant qu'elles sont vides, aucun bouton de connexion n'apparaît nulle part. Session : localStorage gms_session. ═══════ */
+const SB_URL = '';   // https://<projet>.supabase.co (à remplir quand le projet existe)
+const SB_KEY = '';   // clé publique « anon » du projet
+const sbOn = () => !!(SB_URL && SB_KEY);
+const SB = {s: LS.get('gms_session', null)};
+const sbUser = () => SB.s && SB.s.user || null;
+async function sbFetch(path, o = {}) {
+  const h = {apikey: SB_KEY, 'Content-Type': 'application/json'};
+  if (o.auth && SB.s) h.Authorization = 'Bearer ' + SB.s.access_token;
+  const r = await fetch(SB_URL + path, {method: o.method || 'GET', headers: h, body: o.body ? JSON.stringify(o.body) : undefined});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(j.msg || j.error_description || j.message || 'Erreur ' + r.status), {status: r.status, code: j.error_code || j.code});
+  return j;
+}
+function sbKeep(j) {
+  SB.s = {access_token: j.access_token, refresh_token: j.refresh_token, exp: Date.now() + (+j.expires_in || 3600) * 1000, user: j.user || (SB.s && SB.s.user) || null};
+  LS.set('gms_session', SB.s);
+}
+function sbForget() { SB.s = null; LS.set('gms_session', null); }
+// la session dure une heure : on la renouvelle à l'ouverture et avant chaque appel qui en a besoin
+async function sbFresh() {
+  if (!sbOn() || !SB.s) return null;
+  if (SB.s.exp - Date.now() > 60e3) return SB.s;
+  try { sbKeep(await sbFetch('/auth/v1/token?grant_type=refresh_token', {method: 'POST', body: {refresh_token: SB.s.refresh_token}})); }
+  catch (e) { if (e.status === 400 || e.status === 401) sbForget(); return null; }   // hors ligne : on garde la session, elle sera renouvelée plus tard
+  return SB.s;
+}
+
+/* ── Google : on part sur la page de Google, Supabase nous renvoie ici avec la session dans l'adresse (#access_token=…) ── */
+function sbGoogle(from) {
+  if (!sbOn()) return;
+  if (!navigator.onLine) { toast('Il faut internet pour te connecter.', true); return; }
+  if (from === 'onb') LS.set('gms_onboarded', true);
+  LS.set('gms_sb_from', from || '');
+  location.href = `${SB_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(location.origin + location.pathname + location.search)}`;
+}
+(function sbBack() {
+  const h = location.hash || '';
+  if (!/access_token=|error_description=/.test(h)) return;
+  const q = new URLSearchParams(h.slice(1)), from = LS.get('gms_sb_from', '');
+  history.replaceState(null, '', location.pathname + location.search);
+  LS.set('gms_sb_from', '');
+  const after = msg => setTimeout(() => { toast(msg); if (from === 'onb' && typeof mpGet === 'function' && !mpGet()) mpPickOpen(); }, 900);
+  if (!q.get('access_token')) { after('La connexion n’a pas marché. Tu pourras réessayer depuis ton profil.'); return; }
+  sbKeep({access_token: q.get('access_token'), refresh_token: q.get('refresh_token'), expires_in: q.get('expires_in')});
+  sbFetch('/auth/v1/user', {auth: 1}).then(u => { SB.s.user = u; LS.set('gms_session', SB.s); }).catch(() => {});
+  after('Te voilà connecté.');
+})();
+
+/* ── E-mail : on reçoit un code à 6 chiffres (maquette E). Le modèle d'e-mail de Supabase doit contenir {{ .Token }}. ── */
+const SBM = {mail: '', then: null};
+function sbMail(then) {
+  if (!sbOn()) return;
+  SBM.then = then || null;
+  let o = $('sbm'); if (o) o.remove();
+  o = document.createElement('div'); o.id = 'sbm'; o.className = 'sbm'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Connexion avec mon e-mail');
+  document.body.appendChild(o); sbmMail();
+}
+function sbmClose() { const o = $('sbm'); if (o) o.remove(); }
+const sbmTop = back => `<div class="sbm-top"><button type="button" class="btn-icon sbm-back" onclick="${back}" aria-label="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>`;
+function sbmMail() {
+  $('sbm').innerHTML = `${sbmTop('sbmClose()')}<div class="sbm-mid"><h2>Ton e-mail</h2>
+    <div class="medi-row">${mediSVG('curieuse', {size: 40})}<div class="bulle" id="sbm-say">Je t’envoie un code. Pas de mot de passe à retenir.</div></div>
+    <input id="sbm-in" class="sbm-in" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="ton e-mail" value="${esc(SBM.mail)}" onkeydown="if(event.key==='Enter')sbmSend()"></div>
+    <button type="button" class="sbm-go" id="sbm-go" onclick="sbmSend()">Recevoir le code</button>`;
+  setTimeout(() => { const i = $('sbm-in'); if (i) i.focus(); }, 60);
+}
+async function sbmSend() {
+  const v = ($('sbm-in') ? $('sbm-in').value : SBM.mail).trim(), say = $('sbm-say');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { if (say) say.textContent = 'Il manque quelque chose dans ton e-mail.'; return; }
+  SBM.mail = v; const b = $('sbm-go'); if (b) { b.disabled = true; b.textContent = 'J’envoie…'; }
+  try { await sbFetch('/auth/v1/otp', {method: 'POST', body: {email: v, create_user: true}}); sbmCode(); }
+  catch (e) {
+    if (b) { b.disabled = false; b.textContent = 'Recevoir le code'; }
+    if (say) say.textContent = e.status === 429 ? 'Trop d’envois d’un coup. Attends une minute et réessaie.' : navigator.onLine ? 'Je n’arrive pas à envoyer le code. Réessaie dans un instant.' : 'Il faut internet pour recevoir le code.';
+  }
+}
+function sbmCode() {
+  $('sbm').innerHTML = `${sbmTop('sbmMail()')}<div class="sbm-mid"><h2>Le code</h2>
+    <div class="medi-row">${mediSVG('concentree', {size: 40})}<div class="bulle" id="sbm-say">Regarde tes e-mails : six chiffres, de ma part.</div></div>
+    <label class="sbm-code" for="sbm-c">${'<span></span>'.repeat(6)}<input id="sbm-c" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Le code à 6 chiffres" oninput="sbmTyped(this)"></label>
+    <button type="button" class="sbm-again" onclick="sbmSend()">Renvoyer le code</button></div>
+    <button type="button" class="sbm-go" id="sbm-go" onclick="sbmCheck()">Terminé</button>`;
+  sbmTyped($('sbm-c')); setTimeout(() => $('sbm-c') && $('sbm-c').focus(), 60);
+}
+function sbmTyped(i) {
+  i.value = i.value.replace(/\D/g, '').slice(0, 6);
+  [...document.querySelectorAll('#sbm .sbm-code span')].forEach((s, k) => { s.textContent = i.value[k] || ''; s.classList.toggle('cur', k === Math.min(i.value.length, 5)); });
+  if (i.value.length === 6) sbmCheck();
+}
+async function sbmCheck() {
+  const i = $('sbm-c'), say = $('sbm-say'), b = $('sbm-go');
+  if (!i || i.value.length < 6) { if (say) say.textContent = 'Il me faut les six chiffres.'; return; }
+  if (b) b.disabled = true;
+  try {
+    sbKeep(await sbFetch('/auth/v1/verify', {method: 'POST', body: {type: 'email', email: SBM.mail, token: i.value}}));
+    sbmClose(); toast('Te voilà connecté.'); const t = SBM.then; SBM.then = null; if (t) t();
+  } catch (e) {
+    if (b) b.disabled = false; i.value = ''; sbmTyped(i);
+    if (say) say.textContent = e.status === 403 || e.status === 400 ? 'Ce code ne marche pas, ou il a expiré. Vérifie, ou demande-en un autre.' : 'Je n’arrive pas à vérifier le code. Réessaie dans un instant.';
+  }
+}
+
+/* ── Les boutons de connexion (accueil B, réglages) ── */
+const SB_G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+const SB_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg>';
+function sbBtnsHTML(from, then, later) {
+  return `<div class="sb-btns"><button type="button" class="sb-g" onclick="sbGoogle('${from}')">${SB_G}Continuer avec Google</button>
+    <button type="button" class="sb-m" onclick="sbMail(${then})">${SB_MAIL}Continuer avec mon e-mail</button>
+    ${later ? `<button type="button" class="sb-later" onclick="${later}">Plus tard, je reste sur ce téléphone</button>` : ''}
+    <p class="sb-note">Ton compte garde tes fiches et tes prises à l’abri, et les ramène sur un autre téléphone.</p></div>`;
+}
+async function sbOut() {
+  try { await sbFresh(); if (SB.s) await sbFetch('/auth/v1/logout', {method: 'POST', auth: 1}); } catch (e) {}
+  sbForget(); toast('Tu es déconnecté. Tes fiches restent sur ce téléphone.');
+  if ($('pf-set')) { dpClose($('pf-set')); setTimeout(pfSettings, 280); }
+}
+// la section « Mon compte » en tête des réglages du Profil (renderPlus, 24-5) ; rien tant que Supabase n'est pas branché
+function sbSetHTML() {
+  if (!sbOn()) return '';
+  const u = sbUser(), re = "dpClose($('pf-set'));setTimeout(pfSettings,280)";
+  const row = u
+    ? `<div class="mo-row sb-me"><span class="mo-i">${mpAvatar(mpMe(), 32)}</span><span class="mo-t"><b>Connecté</b><small>${esc(u.email || '')}</small></span></div>
+       <button type="button" class="mo-row" onclick="sbOut()"><span class="mo-t"><b>Me déconnecter</b><small>Tes fiches restent sur ce téléphone</small></span></button>`
+    : `<div class="sb-in">${sbBtnsHTML('set', `()=>{${re}}`, '')}</div>`;
+  return `<section class="mo-g sb-set"><h2>Mon compte</h2><div class="mo-box">${row}</div></section>`;
+}
+if (sbOn() && SB.s) sbFresh();
+/* ═══════ Première ouverture (04/12, choix de Lucas sur https://claude.ai/artifact/1j7kRRWJSofry2BSmgLuJU) ═══════
+   B : un seul écran d'accueil qui sert aussi de connexion (Google, e-mail, « Plus tard ») ; sans Supabase branché, juste « C'est parti ».
+   C2 : « Choisis ton Médi » en carrousel (un grand Médi, les deux autres dépassent sur les côtés, glisser ou toucher un côté). */
+onbRender = function () {
+  $('onb').innerHTML = `<div class="onb-card onb2 onbB">
+    <div class="onb-mid"><div class="onb-art onbB-m">${mediSVG('clin', {size: 150, anim: 'wake'})}</div>
+    <div class="onb-tx"><h2>Salut,<br>moi c’est Médi.</h2><p>Je garde les morceaux que tu apprends sur le tas : tes accords, ton rythme, tes prises. Et je t’aide à passer les murs de la guitare.</p></div></div>
+    <div class="onb-bot">${sbOn() ? sbBtnsHTML('onb', 'onbEnd', 'onbEnd()') : '<button type="button" class="onb-next" onclick="onbEnd()">C’est parti</button>'}</div>
+  </div>`;
+};
+
+/* ── C2 : le carrousel ── */
+const MP_LOOK = {bob: 'le rêveur', bonnet: 'le frileux', beret: 'l’artiste', audio: 'le DJ', casq: 'le cool', hdf: 'le magicien', band: 'le rebelle', cowboy: 'le cow-boy', cour: 'le roi', flamme: 'le champion'};
+const MP_LOOK2 = {pipe: 'le sage', sol: 'la star', moust: 'le moustachu', micro: 'le chanteur', harmo: 'le bluesman', fleur: 'le rêveur', ronde: 'le savant', badge: 'le fan', guit: 'le musicien'};
+const mpName = s => { const c = MP_COLS.find(x => x[1] === s.col); return `${c ? c[0] : 'Médi'}<small>${MP_LOOK[s.hat] || MP_LOOK2[s.acc] || 'le classique'}</small>`; };
+{ const _open = mpPickOpen; mpPickOpen = function () {
+  const r = _open.apply(this, arguments), g = $('mp-pk3'); if (!g) return r;
+  g.className = 'mp-car'; g.setAttribute('aria-roledescription', 'carrousel');
+  g.insertAdjacentHTML('afterend', `<div class="mp-name" id="mp-name" aria-live="polite"></div><div class="mp-cdots" aria-hidden="true"><i></i><i></i><i></i></div>`);
+  let x0 = null;
+  g.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  g.addEventListener('pointerup', e => {
+    if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 30) return mpTurn(dx < 0 ? 1 : -1);
+    const b = g.getBoundingClientRect(), rx = (e.clientX - b.left) / b.width;
+    if (rx < .3) mpTurn(-1); else if (rx > .7) mpTurn(1); else mpHop();
+  });
+  g.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') mpTurn(-1); if (e.key === 'ArrowRight') mpTurn(1); });
+  g.tabIndex = 0;
+  mpPkRender(); return r;
+}; }
+function mpTurn(d) { MP.sel = (MP.sel + d + 3) % 3; mpPkRender(); }
+function mpHop() { const c = document.querySelector('#mp-pk3 .mp-it.c'); if (!c) return; c.classList.remove('hop'); void c.offsetWidth; c.classList.add('hop'); }
+mpPkRender = function () {
+  const g = $('mp-pk3'); if (!g) return;
+  if (!g.children.length || g.children.length !== 3) g.innerHTML = MP.picks.map((p, i) => `<div class="mp-it" data-i="${i}">${mpSVG(p, 150)}</div>`).join('');
+  [...g.children].forEach((it, i) => {
+    let d = (i - MP.sel + 3) % 3; if (d === 2) d = -1;
+    it.classList.toggle('c', d === 0); it.style.setProperty('--d', d);
+    it.setAttribute('aria-hidden', d !== 0);
+  });
+  const s = MP.picks[MP.sel], n = $('mp-name'); if (n && s) n.innerHTML = mpName(s);
+  document.querySelectorAll('.mp-cdots i').forEach((x, i) => x.classList.toggle('on', i === MP.sel));
+};
+mpSel = function (i) { MP.sel = i; mpPkRender(); };
+mpRoll = function () {
+  const pool = MP_PRE.filter(p => !MP.picks.includes(p)).sort(() => Math.random() - .5);
+  const g = $('mp-pk3'); if (!g) return;
+  g.classList.add('roll');
+  setTimeout(() => { MP.picks = pool.slice(0, 3); MP.sel = 0; g.innerHTML = ''; mpPkRender(); g.classList.remove('roll'); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260);
+};
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });

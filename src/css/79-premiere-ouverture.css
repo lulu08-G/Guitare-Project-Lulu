@@ -1,0 +1,42 @@
+/* Première ouverture B + connexion (04/12) */
+.onbB .onb-mid{gap:20px}
+.onbB .onbB-m{height:200px}
+.medi.a-wake .mv{animation:mdWake 1.6s cubic-bezier(.3,1.2,.5,1) both}
+@keyframes mdWake{0%,35%{transform:translateY(40px) rotate(70deg) scale(.9)}60%{transform:translateY(-18px) rotate(-6deg)}80%{transform:scale(1.06,.94)}100%{transform:none}}
+.sb-btns{display:flex;flex-direction:column;gap:10px;width:100%}
+.sb-g,.sb-m{min-height:52px;border-radius:26px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font:600 16px var(--sans);border:0;cursor:pointer}
+.sb-g{background:#fff;color:#1f1f1f}.sb-g svg{width:20px;height:20px}
+.sb-m{background:var(--card2);color:var(--cream)}.sb-m svg{width:20px;height:20px;fill:none;stroke:var(--cream);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sb-later{min-height:44px;background:none;border:0;color:var(--cream3);font:600 14.5px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sb-note{margin:0;color:var(--cream3);font-size:12px;line-height:1.45;text-align:center}
+.sb-set .sb-in{padding:12px}.sb-set .sb-note{margin-top:2px}
+.sb-me .mo-i{background:none;overflow:visible}
+/* e-mail + code (maquette E) */
+.sbm{position:fixed;inset:0;z-index:2100;background:var(--bg);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 20px calc(env(safe-area-inset-bottom,0px) + 22px)}
+.sbm-top{height:48px}.sbm-back svg{width:24px;height:24px;fill:none;stroke:var(--cream);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sbm-mid{flex:1;display:flex;flex-direction:column;gap:16px;padding-top:24px;max-width:440px;width:100%;margin:0 auto}
+.sbm h2{margin:0;font:800 30px/1.05 var(--display);color:var(--cream)}
+.sbm-in{min-height:54px;border-radius:16px;background:var(--card);border:1.5px solid var(--card3);color:var(--cream);font:500 17px var(--sans);padding:0 16px;outline:none}
+.sbm-in:focus{border-color:var(--gold)}
+.sbm-code{position:relative;display:flex;gap:8px;justify-content:center;cursor:text}
+.sbm-code span{width:46px;height:58px;border-radius:14px;background:var(--card);display:flex;align-items:center;justify-content:center;font:800 26px var(--display);color:var(--cream)}
+.sbm-code span.cur{box-shadow:inset 0 0 0 2px var(--gold)}
+.sbm-code input{position:absolute;inset:0;opacity:0;width:100%;font-size:16px}
+.sbm-again{align-self:center;min-height:44px;background:none;border:0;color:var(--cream3);font:600 14.5px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sbm-go{min-height:54px;border-radius:27px;border:0;background:var(--gold);color:var(--ink);font:800 17px var(--display);max-width:440px;width:100%;margin:0 auto;cursor:pointer}
+.sbm-go:disabled{opacity:.6}
+/* C2 : le carrousel de « Choisis ton Médi » */
+.mp-car{position:relative;height:270px;overflow:hidden;touch-action:pan-y;outline:none;margin:0 -16px}
+.mp-car:after{content:"";position:absolute;left:50%;bottom:6px;width:160px;height:18px;margin-left:-80px;border-radius:50%;background:var(--card)}
+.mp-it{position:absolute;left:50%;bottom:16px;z-index:1;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.2,.5,1),opacity .35s;transform:translateX(calc(-50% + var(--d) * 150px)) scale(.62);opacity:.6;cursor:pointer}
+.mp-it.c{transform:translateX(-50%);opacity:1;z-index:2}
+.mp-it.c.hop{animation:mpHop .55s cubic-bezier(.3,1.3,.5,1)}
+@keyframes mpHop{0%,100%{transform:translateX(-50%)}30%{transform:translateX(-50%) scale(1.1,.9)}60%{transform:translateX(-50%) translateY(-26px) scale(.95,1.06)}}
+.mp-car.roll .mp-it{opacity:0;transform:translateX(calc(-50% + var(--d) * 150px)) scale(.3);transition-duration:.25s}
+.mp-name{font:800 24px var(--display);text-align:center;color:var(--cream);min-height:30px}
+.mp-name small{display:block;font:500 13.5px var(--sans);color:var(--cream3);margin-top:2px}
+.mp-cdots{display:flex;gap:6px;justify-content:center}
+.mp-cdots i{width:8px;height:8px;border-radius:4px;background:var(--card3);transition:width .3s}
+.mp-cdots i.on{width:22px;background:var(--gold)}
+@media(prefers-reduced-motion:reduce){.medi.a-wake .mv,.mp-it.c.hop{animation:none}.mp-it{transition:none}}
+.onbB .sb-note{font-size:12.5px;color:var(--cream3);max-width:none}.onbB .sb-later{font-size:14.5px}
