@@ -192,3 +192,15 @@ body.beta #tabbar #tb-trouver.on .ic-f{animation:tbxSpin .7s ease-in-out}
 body.beta #tabbar #tb-trouver.on .tbx-orb{animation:none}
 @keyframes tbxSpin{0%{transform:rotateY(0);filter:grayscale(1) brightness(.75)}24.9%{filter:grayscale(1) brightness(.75)}25%{transform:rotateY(90deg);filter:none}100%{transform:rotateY(360deg);filter:none}}
 @media (prefers-reduced-motion:reduce){body.beta #tabbar #tb-trouver.on .ic-f{animation:none}}
+/* 03/12 (profil 1, pastilles 1) */
+.pf-cover.p1{position:relative}
+.pf-cover.p1 .pf-gear{position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:22px;border:0;background:none;color:var(--cream2);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:1}
+.pf-cover.p1 .pf-id{padding-right:34px}
+h2.pf-nm{margin:0;cursor:default}
+.pf-bio .ds-i{flex:none;color:var(--cream3)}
+.pf-chips.q1{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 24px}
+.pf-chips.q1 .pf-chip{justify-content:center;height:52px;border-radius:26px;font:800 14px var(--display);white-space:nowrap;padding:0 10px}
+.pf-chips.q1 .pf-chip.fl{background:var(--bulle);color:var(--gold3)}
+.pf-chips.q1 .pf-chip.fl b{font-size:22px;color:var(--gold);margin-right:1px}
+.pf-chips.q1 .pf-chip.fl .ds-i{color:var(--gold)}
+.pf-chips.q1 .pf-chip:not(.fl){color:var(--cream)}.pf-chips.q1 .pf-chip:not(.fl) .ds-i{color:var(--cream3)}

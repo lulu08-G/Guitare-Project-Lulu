@@ -87,16 +87,17 @@ function pfRender() {
   const pins = (P.pins || []).map(id => sheets.find(s => s.id === id)).filter(Boolean);
   const pin4 = pins.concat(sheets.filter(s => !pins.includes(s)).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))).slice(0, 4);
   const tint = me.mat ? '#ffd84a' : me.col;
-  let h = `<div class="pf-tool"><button type="button" class="pf-gear" onclick="pfSettings()" aria-label="Réglages">${dsIc('gear', 20)}</button></div>
-    <section class="pf-cover" style="--tint:${tint}"><div class="pf-ch"><button type="button" class="pf-medi" onclick="mpEdOpen()" aria-label="Habiller mon Médi">${mpSVG(me, 104, {anim: 1})}</button>
-      <div class="pf-id"><button type="button" class="pf-nm${P.n ? '' : ' ph'}" onclick="pfEdit('n')">${esc(P.n || 'Ton nom')}${dsIc('edit', 13)}</button>
-      <button type="button" class="pf-bio${P.bio ? '' : ' ph'}" onclick="pfEdit('bio')">${esc(P.bio || 'Une phrase sur toi et ta guitare')}</button></div></div>
+  // 03/12 (choix de Lucas, profil 1 + pastilles 1) : la molette dans le coin de la carte ; le nom n'a plus de stylo (il viendra du compte), le stylo passe sur la phrase ;
+  // les deux pastilles égales et centrées ; « Mes fiches » au lieu de « Mes morceaux »
+  let h = `<section class="pf-cover p1" style="--tint:${tint}"><button type="button" class="pf-gear" onclick="pfSettings()" aria-label="Réglages">${dsIc('gear', 20)}</button><div class="pf-ch"><button type="button" class="pf-medi" onclick="mpEdOpen()" aria-label="Habiller mon Médi">${mpSVG(me, 104, {anim: 1})}</button>
+      <div class="pf-id"><h2 class="pf-nm${P.n ? '' : ' ph'}">${esc(P.n || 'Ton nom')}</h2>
+      <button type="button" class="pf-bio${P.bio ? '' : ' ph'}" onclick="pfEdit('bio')"><span>${esc(P.bio || 'Une phrase sur toi et ta guitare')}</span>${dsIc('edit', 13)}</button></div></div>
       <div class="pf-bdg">${dfTop().map((d, i) => `<span style="transform:rotate(${[-8, 5, -3, 7][i]}deg)">${dfBadge(d, 54)}</span>`).join('') || '<small>Tes badges de défis s’afficheront ici.</small>'}</div></section>
-    <div class="pf-chips"><button type="button" class="pf-chip fl" onclick="dfOpen()">${dsIc('fire', 15)}${n} jour${n > 1 ? 's' : ''} d’affilée</button><button type="button" class="pf-chip" onclick="dfOpen()">Mes défis${dsIc('rt', 13)}</button></div>`;
+    <div class="pf-chips q1"><button type="button" class="pf-chip fl" onclick="dfOpen()">${dsIc('fire', 18)}<b>${n}</b>jour${n > 1 ? 's' : ''} d’affilée</button><button type="button" class="pf-chip" onclick="dfOpen()">Mes défis${dsIc('rt', 14)}</button></div>`;
   if (pin4.length) h += `<section class="ds-sec"><div class="ds-sh"><h2>Mes 4 morceaux</h2><small>appui long pour épingler</small></div><div class="pf-pin4">${pin4.map(s => `<button type="button" class="prf-song" data-id="${s.id}">${dsPoch(s.title, 72, 12, (P.pins || []).includes(s.id))}<b>${esc(s.title)}</b></button>`).join('')}</div></section>`;
   const media = sheets.flatMap(s => (s.media || []).filter(m => /video|audio/.test(m.type || m.kind || '') || m.mediaId).map(m => ({s, m})));
-  h += `<div class="pf-tabs" role="tablist"><button type="button" role="tab" aria-selected="${PF.tab === 0}" class="${PF.tab === 0 ? 'on' : ''}" onclick="PF.tab=0;renderPlus()">Mes morceaux</button><button type="button" role="tab" aria-selected="${PF.tab === 1}" class="${PF.tab === 1 ? 'on' : ''}" onclick="PF.tab=1;renderPlus()">Mes prises</button></div>`;
-  if (PF.tab === 0) h += sheets.length ? `<div class="pf-grid">${sheets.slice().sort((a, b) => (a.title || '').localeCompare(b.title || '')).map(s => `<button type="button" class="prf-song" data-id="${s.id}">${dsPoch(s.title, 96, 14)}<b>${esc(s.title)}</b></button>`).join('')}</div>` : `<p class="pf-empty">Tes morceaux arriveront ici.</p>`;
+  h += `<div class="pf-tabs" role="tablist"><button type="button" role="tab" aria-selected="${PF.tab === 0}" class="${PF.tab === 0 ? 'on' : ''}" onclick="PF.tab=0;renderPlus()">Mes fiches</button><button type="button" role="tab" aria-selected="${PF.tab === 1}" class="${PF.tab === 1 ? 'on' : ''}" onclick="PF.tab=1;renderPlus()">Mes prises</button></div>`;
+  if (PF.tab === 0) h += sheets.length ? `<div class="pf-grid">${sheets.slice().sort((a, b) => (a.title || '').localeCompare(b.title || '')).map(s => `<button type="button" class="prf-song" data-id="${s.id}">${dsPoch(s.title, 96, 14)}<b>${esc(s.title)}</b></button>`).join('')}</div>` : `<p class="pf-empty">Tes fiches arriveront ici.</p>`;
   else h += media.length ? `<div class="pf-grid tk">${media.sort((a, b) => (b.m.at || 0) - (a.m.at || 0)).map(({s, m}) => fpPoch(m).replace(/onclick="[^"]*"/, `onclick="pfTake('${s.id}','${m.id}',this)"`).replace('</small>', ` · ${esc(s.title)}</small>`)).join('')}</div>` : `<p class="pf-empty">Tes prises audio et vidéo arriveront ici. Enregistre-les depuis une fiche.</p>`;
   $('plus-body').innerHTML = h;
   pfBind(); if (PF.tab === 1) pfHydrate(media);
