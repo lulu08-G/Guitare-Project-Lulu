@@ -6077,6 +6077,34 @@ body.no-prof .prn .flr-lun{display:none}
 @keyframes ftbNt{from{transform:translateY(6px);opacity:0}40%{opacity:1}to{transform:translate(-6px,-14px);opacity:0}}
 @keyframes ftbDn{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.ftb-go.on .nt,.ftb-go.on .ftb-mi{animation:none}}
+/* 03/12 — Créer (bêta) : accords ou arpège (choisi une fois), accords 4 par ligne, « + Accord » 2A */
+.cpa-way{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 4px}
+.cpa-way button{min-height:72px;border:1.5px solid var(--card3);border-radius:18px;background:var(--card);color:var(--cream2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.cpa-way button.on{border-color:var(--gold);color:var(--cream);background:color-mix(in srgb,var(--gold) 8%,var(--card))}
+.cpa-way b{font:700 14px var(--sans)}
+.cpa-way .pv{display:flex;gap:2px;height:30px;align-items:center}.cpa-way .pv svg{height:30px;width:auto}
+.cpa-tb{width:44px;height:30px}.cpa-tb .l path{fill:none;stroke:var(--cream4);stroke-width:1}.cpa-tb .n circle{fill:var(--gold)}
+.cpa-wh{margin:2px 2px 10px;color:var(--cream4);font:500 11.5px var(--sans)}
+/* les accords de la partie : 4 par ligne */
+#v-ed .part-card.cpa .ed-chs{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#v-ed .part-card.cpa .ed-ct{min-height:96px;border-radius:16px;padding:8px 2px 6px;justify-content:flex-start}
+#v-ed .part-card.cpa .ed-ct b{font:800 19px var(--display)}
+#v-ed .part-card.cpa .ed-ct svg{width:min(100%,50px)}
+#v-ed .part-card.cpa .ed-ct.add{justify-content:center;font-size:12px}
+#v-ed .part-card.cpa .ed-ct em{font-size:10px}
+/* « + Accord » 2A */
+.cpa-cp .cpa-big{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:2px 0 4px;padding:8px 14px;border:0;border-radius:20px;background:var(--cream);color:var(--bg);text-align:left;cursor:pointer}
+.cpa-cp .cpa-big b{display:block;font:800 17px var(--display)}.cpa-cp .cpa-big small{font:500 12px var(--sans);color:color-mix(in srgb,var(--bg) 65%,var(--cream))}
+.cpa-l{margin:14px 2px 8px;color:var(--cream3);font:600 12px var(--sans)}
+.cpa-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cpa-g .cp-cell{min-height:96px;border:0;border-radius:16px;background:var(--card);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 2px;cursor:pointer}
+.cpa-g.top .cp-cell{min-height:104px}
+.cpa-g .cp-cell b{font:800 17px var(--display)}
+.cpa-g .cp-cell svg{width:min(100%,56px);height:auto;pointer-events:none}
+.cpa-g .cp-cell:active{background:var(--card2)}
+.cpa-fams{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;scrollbar-width:none}.cpa-fams::-webkit-scrollbar{display:none}
+.cpa-fams button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:20px;background:var(--card3);color:var(--cream2);font:600 13px var(--sans);cursor:pointer}
+.cpa-fams button.on{background:var(--cream);color:var(--bg)}
 </style>
 </head>
 <body>
@@ -22759,8 +22787,7 @@ function lb3Pop(pi, ci) {
   const ph = pop.querySelector('.fp-ph');
   if (ph) {
     const a = crArp(p);
-    ph.querySelector('div').insertAdjacentHTML('afterend', `<button type="button" class="lb3-pl" onclick="crChPlay(${pi},${ci},this)" aria-label="Écouter ${esc(ch.name || 'l’accord')}">${mediSVG('contente', {size: 26, anim: 'still'})}</button>
-      <div class="lb3-way" role="group" aria-label="Accord ou arpège"><button type="button" class="${a ? '' : 'on'}" aria-pressed="${!a}" onclick="lb3Way(${pi},${ci},'rh')">Accord</button><button type="button" class="${a ? 'on' : ''}" aria-pressed="${a}" onclick="lb3Way(${pi},${ci},'arp')">Arpège</button></div>`);
+    ph.querySelector('div').insertAdjacentHTML('afterend', `<button type="button" class="lb3-pl" onclick="crChPlay(${pi},${ci},this)" aria-label="Écouter ${esc(ch.name || 'l’accord')}">${mediSVG('contente', {size: 26, anim: 'still'})}</button>`);
   }
   pop.querySelectorAll('.cg-tile').forEach(t => {
     const k = (t.getAttribute('onclick') || '').match(/'(\w)'\)$/); if (k && LB3_TIP[k[1]] && !t.querySelector('small')) t.insertAdjacentHTML('beforeend', `<small>${LB3_TIP[k[1]]}</small>`);
@@ -22926,31 +22953,7 @@ function lb4Rec() {
   });
 }
 
-/* ── A2D ── */
-const LB4_FAMS = [['top', 'Courants'], ['7', '7'], ['min', 'Mineurs'], ['maj', 'Majeurs'], ['sus', 'sus'], ['add', 'add9']];
-function lb4Rows() {
-  const keep = cp.tab, seen = new Set();
-  const rows = LB4_FAMS.map(([k]) => { cp.tab = k; return cpList().filter(c => !seen.has(c.n) && seen.add(c.n)); }).filter(r => r.length);
-  cp.tab = keep;
-  return rows.map(r => `<div class="lb4-rw">${r.map(c => `<button type="button" class="cp-cell" onclick="cpPick('ed','${esc(c.n)}')" aria-label="Ajouter ${esc(c.n)}"><b>${esc(c.n)}</b>${chordSVG({frets: c.f, fingers: c.g}, {size: .55})}</button>`).join('')}</div>`).join('');
-}
-function lb4Way(w) {
-  const p = draft && draft.parts[cp.pi]; if (!p || (w === 'arp') === crArp(p)) return;
-  document.querySelectorAll('.lb4-ad button').forEach(b => b.classList.toggle('on', (b.dataset.w === 'arp') === (w === 'arp')));
-  crWay(cp.pi, w); setTimeout(() => { if (cp.ed) edCpSheet(); }, 460);
-}
-{ const _s = edCpSheet; edCpSheet = function () {
-  _s.apply(this, arguments);
-  if (!lb3Lab() || cp.tab === 'mine') return;
-  const host = $('cp-sheet'), inn = host && host.querySelector('.cr-cp'); if (!inn || !host.classList.contains('on')) return;
-  const p = draft.parts[cp.pi], a = crArp(p), mini = ['Em', 'G', 'D'].map(n => { const c = findChord1(n); return c ? chordSVG({frets: c.f, fingers: c.g}, {size: .38}) : ''; }).join('');
-  inn.classList.add('lb4-cp');
-  inn.querySelector('.cr-fams')?.remove(); inn.querySelector('.cr-g4')?.remove();
-  const h = inn.querySelector('.cr-cph');
-  h.insertAdjacentHTML('beforebegin', `<div class="lb4-ad" role="group" aria-label="Accords ou arpège"><button type="button" data-w="rh" class="${a ? '' : 'on'}" aria-pressed="${!a}" onclick="lb4Way('rh')"><span class="pv">${mini}</span><b>Des accords</b></button>`
-    + `<button type="button" data-w="arp" class="${a ? 'on' : ''}" aria-pressed="${a}" onclick="lb4Way('arp')"><span class="pv">${LB4_TAB}</span><b>Un arpège</b></button></div>`);
-  h.insertAdjacentHTML('afterend', `<div class="lb4-rows">${lb4Rows()}</div>`);
-}; }
+/* ── A2D : remplacé le 03/12 par 2A (39-9997-creer-accords.js), choix de Lucas ── */
 { const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { lb4Rec(); } catch (e) {} return r; }; }
 /* ═══════ Réglages : couper les conseils (Médi professeur) et les mini-cours (le petit Médi à pastille dans la fiche) — bêta, 03/12 (Lucas) ═══════
    Préférences localStorage : gms_noprof, gms_nocours. Coupés, les conseils (Médi à lunettes et sa note) ne s'affichent plus ; rien n'est effacé, ils reviennent si on rallume. */
@@ -23387,6 +23390,74 @@ function ftbName(b) {
   const _fa = fpAfter; fpAfter = async function () { const r = await _fa.apply(this, arguments); try { if ($('fp-pop') && $('fp-pop').classList.contains('fp-after')) ftbDress(true); } catch (e) {} return r; };
   const _to = fpTrimOpen; fpTrimOpen = function () { const r = _to.apply(this, arguments); try { ftbDress(false); } catch (e) {} return r; };
   const _pb = fpPlBtn; fpPlBtn = function (on) { const r = _pb.apply(this, arguments); const g = document.querySelector('#fp-pop .ftb-go'); if (g) { g.classList.toggle('on', !!on); g.setAttribute('aria-label', on ? 'Pause' : 'Écouter en boucle'); } return r; };
+})();
+/* ═══════ Créer (bêta) : accords OU arpège, choisi une fois ; « + Accord » en 2A — choix de Lucas, 03/12 ═══════
+   Maquette : https://claude.ai/artifact/5gVq9otiSZZSuu1z7rMAsa (1 et 2A).
+   - Une partie vide propose « Accords » ou « Arpège ». Dès qu'elle a un accord, une prise ou un rythme, le choix
+     disparaît : on ne peut plus changer, sauf en vidant la partie.
+   - Les accords de la partie : 4 par ligne, simples et lisibles.
+   - « + Accord » : « Créer mon accord » en gros bouton, « Les plus joués » en grand, puis une famille à la fois. */
+const cpaOn = () => typeof cgOn === 'function' && cgOn();
+const cpaFull = p => (p.chords || []).some(c => c.name) || !!p.rec || pWay(p) !== 'none';
+const CPA = {fam: 'maj'};
+const CPA_FAMS = [['maj', 'Majeurs'], ['min', 'Mineurs'], ['7', '7'], ['sus', 'sus'], ['add', 'add9']];
+const CPA_TOP = ['Em', 'G', 'D', 'C', 'Am', 'E', 'A', 'Dm'];
+const CPA_ACC = () => ['Em', 'G', 'D'].map(n => { const c = findChord1(n); return c ? chordSVG({frets: c.f, fingers: c.g}, {size: .34}) : ''; }).join('');
+const CPA_ARP = '<svg class="cpa-tb" viewBox="0 0 46 34" aria-hidden="true"><g class="l"><path d="M2 3H44M2 8.6H44M2 14.2H44M2 19.8H44M2 25.4H44M2 31H44"/></g><g class="n"><circle cx="7" cy="31" r="2.8"/><circle cx="15" cy="19.8" r="2.8"/><circle cx="23" cy="14.2" r="2.8"/><circle cx="31" cy="8.6" r="2.8"/><circle cx="39" cy="14.2" r="2.8"/></g></svg>';
+
+/* ── 1. le choix, dans une partie vide ── */
+function cpaWayHTML(p, i) {
+  const a = crArp(p);
+  return `<div class="cpa-way" role="radiogroup" aria-label="La partie se joue en accords ou en arpège">
+    <button type="button" role="radio" aria-checked="${!a}" class="${a ? '' : 'on'}" onclick="cpaWay(${i},'rh')"><span class="pv">${CPA_ACC()}</span><b>Accords</b></button>
+    <button type="button" role="radio" aria-checked="${a}" class="${a ? 'on' : ''}" onclick="cpaWay(${i},'arp')"><span class="pv">${CPA_ARP}</span><b>Arpège</b></button></div>
+    <p class="cpa-wh">À choisir avant d’ajouter : ensuite, la partie reste comme ça.</p>`;
+}
+function cpaWay(i, w) {
+  const p = draft.parts[i]; if (!p || cpaFull(p) || (w === 'arp') === crArp(p)) return;
+  if (w === 'arp') { p.way = 'arp'; if (!p.arp || !Array.isArray(p.arp.steps)) p.arp = arpEmpty(); if (!p.chords.length) p.chords.push(newChord('')); }
+  else { p.way = 'rh'; p.chords = p.chords.filter(c => c.name); }
+  if (typeof CA !== 'undefined') CA.sel = null;
+  renderParts();
+}
+function cpaDecorate() {
+  if (!cpaOn()) return;
+  document.querySelectorAll('#parts-ed .part-card').forEach(card => {
+    const i = +card.dataset.i, p = draft.parts[i]; if (!p || p.collapsed) return;
+    card.classList.add('cpa');
+    card.querySelectorAll('.cr-swr').forEach(e => e.remove());   // l'ancien interrupteur Gratter / Arpège
+    if (cpaFull(p) || card.querySelector('.cpa-way')) return;
+    const h = card.querySelector('.pc-h'); if (h) h.insertAdjacentHTML('afterend', cpaWayHTML(p, i));
+  });
+}
+
+/* ── 2A. « + Accord » ── */
+const cpaCell = (c, z) => `<button type="button" class="cp-cell" onclick="cpPick('ed','${esc(c.n)}')" aria-label="Ajouter ${esc(c.n)}"><b>${esc(c.n)}</b>${chordSVG({frets: c.f, fingers: c.g}, {size: z})}</button>`;
+function cpaFam() { const top = new Set(CPA_TOP); return LIB.filter(c => c.fam === CPA.fam && !top.has(c.n)).map(cpaCell.bind(null)).join(''); }
+function cpaPickFam(k) {
+  CPA.fam = k;
+  document.querySelectorAll('#cp-sheet .cpa-fams button').forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  const g = document.querySelector('#cp-sheet .cpa-g.fam'); if (g) g.innerHTML = LIB.filter(c => c.fam === k && !CPA_TOP.includes(c.n)).map(c => cpaCell(c, .62)).join('');
+}
+{ const _s = edCpSheet; edCpSheet = function () {
+  _s.apply(this, arguments);
+  if (!cpaOn() || cp.tab === 'mine') return;
+  const host = $('cp-sheet'), inn = host && host.querySelector('.cr-cp'); if (!inn || !host.classList.contains('on')) return;
+  inn.classList.add('cpa-cp');
+  inn.querySelectorAll('.cr-fams,.cr-g4,.lb4-ad,.lb4-rows').forEach(e => e.remove());
+  const h = inn.querySelector('.cr-cph');
+  const big = `<button type="button" class="cpa-big" onclick="cmaOpen(cp.pi,-1)">${mediSVG('contente', {size: 38, anim: 'still'})}<span><b>Créer mon accord</b><small>Pose tes doigts sur le manche</small></span></button>`;
+  const top = CPA_TOP.map(findChord1).filter(Boolean).map(c => cpaCell(c, .74)).join('');
+  const fam = LIB.filter(c => c.fam === CPA.fam && !CPA_TOP.includes(c.n)).map(c => cpaCell(c, .62)).join('');
+  const html = `${big}<p class="cpa-l">Les plus joués</p><div class="cpa-g top">${top}</div>
+    <p class="cpa-l">Les autres</p><div class="cpa-fams" role="tablist">${CPA_FAMS.map(([k, l]) => `<button type="button" role="tab" data-k="${k}" aria-selected="${CPA.fam === k}" class="${CPA.fam === k ? 'on' : ''}" onclick="cpaPickFam('${k}')">${l}</button>`).join('')}</div>
+    <div class="cpa-g fam">${fam}</div>`;
+  if (h) h.outerHTML = html; else inn.insertAdjacentHTML('beforeend', html);
+}; }
+
+(function cpaInit() {
+  if (!(typeof fsBeta === 'function' && fsBeta())) return;
+  const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { cpaDecorate(); } catch (e) {} return r; };
 })();
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {

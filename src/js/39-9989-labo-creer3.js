@@ -91,8 +91,7 @@ function lb3Pop(pi, ci) {
   const ph = pop.querySelector('.fp-ph');
   if (ph) {
     const a = crArp(p);
-    ph.querySelector('div').insertAdjacentHTML('afterend', `<button type="button" class="lb3-pl" onclick="crChPlay(${pi},${ci},this)" aria-label="Écouter ${esc(ch.name || 'l’accord')}">${mediSVG('contente', {size: 26, anim: 'still'})}</button>
-      <div class="lb3-way" role="group" aria-label="Accord ou arpège"><button type="button" class="${a ? '' : 'on'}" aria-pressed="${!a}" onclick="lb3Way(${pi},${ci},'rh')">Accord</button><button type="button" class="${a ? 'on' : ''}" aria-pressed="${a}" onclick="lb3Way(${pi},${ci},'arp')">Arpège</button></div>`);
+    ph.querySelector('div').insertAdjacentHTML('afterend', `<button type="button" class="lb3-pl" onclick="crChPlay(${pi},${ci},this)" aria-label="Écouter ${esc(ch.name || 'l’accord')}">${mediSVG('contente', {size: 26, anim: 'still'})}</button>`);
   }
   pop.querySelectorAll('.cg-tile').forEach(t => {
     const k = (t.getAttribute('onclick') || '').match(/'(\w)'\)$/); if (k && LB3_TIP[k[1]] && !t.querySelector('small')) t.insertAdjacentHTML('beforeend', `<small>${LB3_TIP[k[1]]}</small>`);

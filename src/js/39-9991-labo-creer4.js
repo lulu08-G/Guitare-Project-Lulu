@@ -28,29 +28,5 @@ function lb4Rec() {
   });
 }
 
-/* ── A2D ── */
-const LB4_FAMS = [['top', 'Courants'], ['7', '7'], ['min', 'Mineurs'], ['maj', 'Majeurs'], ['sus', 'sus'], ['add', 'add9']];
-function lb4Rows() {
-  const keep = cp.tab, seen = new Set();
-  const rows = LB4_FAMS.map(([k]) => { cp.tab = k; return cpList().filter(c => !seen.has(c.n) && seen.add(c.n)); }).filter(r => r.length);
-  cp.tab = keep;
-  return rows.map(r => `<div class="lb4-rw">${r.map(c => `<button type="button" class="cp-cell" onclick="cpPick('ed','${esc(c.n)}')" aria-label="Ajouter ${esc(c.n)}"><b>${esc(c.n)}</b>${chordSVG({frets: c.f, fingers: c.g}, {size: .55})}</button>`).join('')}</div>`).join('');
-}
-function lb4Way(w) {
-  const p = draft && draft.parts[cp.pi]; if (!p || (w === 'arp') === crArp(p)) return;
-  document.querySelectorAll('.lb4-ad button').forEach(b => b.classList.toggle('on', (b.dataset.w === 'arp') === (w === 'arp')));
-  crWay(cp.pi, w); setTimeout(() => { if (cp.ed) edCpSheet(); }, 460);
-}
-{ const _s = edCpSheet; edCpSheet = function () {
-  _s.apply(this, arguments);
-  if (!lb3Lab() || cp.tab === 'mine') return;
-  const host = $('cp-sheet'), inn = host && host.querySelector('.cr-cp'); if (!inn || !host.classList.contains('on')) return;
-  const p = draft.parts[cp.pi], a = crArp(p), mini = ['Em', 'G', 'D'].map(n => { const c = findChord1(n); return c ? chordSVG({frets: c.f, fingers: c.g}, {size: .38}) : ''; }).join('');
-  inn.classList.add('lb4-cp');
-  inn.querySelector('.cr-fams')?.remove(); inn.querySelector('.cr-g4')?.remove();
-  const h = inn.querySelector('.cr-cph');
-  h.insertAdjacentHTML('beforebegin', `<div class="lb4-ad" role="group" aria-label="Accords ou arpège"><button type="button" data-w="rh" class="${a ? '' : 'on'}" aria-pressed="${!a}" onclick="lb4Way('rh')"><span class="pv">${mini}</span><b>Des accords</b></button>`
-    + `<button type="button" data-w="arp" class="${a ? 'on' : ''}" aria-pressed="${a}" onclick="lb4Way('arp')"><span class="pv">${LB4_TAB}</span><b>Un arpège</b></button></div>`);
-  h.insertAdjacentHTML('afterend', `<div class="lb4-rows">${lb4Rows()}</div>`);
-}; }
+/* ── A2D : remplacé le 03/12 par 2A (39-9997-creer-accords.js), choix de Lucas ── */
 { const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { lb4Rec(); } catch (e) {} return r; }; }
