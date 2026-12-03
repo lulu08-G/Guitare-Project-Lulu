@@ -1,0 +1,26 @@
+/* 03/12 — le lecteur d'une prise, L1C (bêta) */
+#fp-pop.l1c{padding-top:12px}
+.l1c-top{display:flex;align-items:center;gap:10px;padding-right:46px;margin-bottom:12px}
+.l1c-md{flex:none;display:flex}
+.l1c-bb{position:relative;flex:1;min-width:0;display:flex;justify-content:space-between;padding:2px 4px;border-radius:18px;background:var(--bulle);color:var(--bulle-ink)}
+.l1c-bb::before{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:0;border-right-color:var(--bulle)}
+.l1c-t{flex:1;min-width:0;max-width:48px;height:44px;border:0;border-radius:14px;background:none;color:var(--bulle-ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.l1c-t svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.l1c-t svg .fi{fill:currentColor;stroke:none}
+.l1c-t:active{background:color-mix(in srgb,var(--bulle-ink) 14%,transparent)}
+.l1c-nm{display:flex;flex-direction:column;gap:2px;margin:0 2px 10px}
+.l1c-nm .fp-nm b{font:800 19px var(--display)}
+.l1c-nm .fp-meta{color:var(--cream3);font-size:12px}
+.l1c-vid{position:relative;margin-bottom:12px}
+.l1c-fs{position:absolute;right:8px;top:8px;width:40px;height:40px;border:0;border-radius:20px;background:rgba(18,16,20,.6);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.l1c-fs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.l1c-pl{margin:0}
+.l1c-pl .flr-snd{cursor:pointer;touch-action:none}
+/* le tempo, discret : une fine ligne, sans fond */
+.l1c-tp .fp-tempo{background:none;padding:0 4px;min-height:40px;margin-top:6px;gap:10px}
+.l1c-tp .fp-tempo .l{font:600 11px var(--sans);color:var(--cream4)}
+.l1c-tp .fp-tempo .v{font:700 14px var(--display);color:var(--cream3);min-width:30px;text-align:right}
+.l1c-tp .fp-sl .tr{height:2px}
+.l1c-tp .fp-sl .tf{height:2px;background:var(--cream4)}
+.l1c-tp .fp-sl .th{transform-origin:50% 100%;scale:.8;opacity:.9}
+#fp-pop.l1c .flr-way.has{display:flex}
