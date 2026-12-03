@@ -15,3 +15,10 @@
 .cg-at.cgq .cgq-bar button.on{color:var(--gold)}
 .cg-at.cgq .cgq-all{background:var(--bg);color:var(--cream2);border-radius:14px;min-height:44px}
 .cg-at.cgq .cgq-all.on{background:var(--gold);color:var(--ink)}
+/* plus de ▶ : « Garder » prend toute la ligne ; la corbeille à gauche de la croix, jamais dessous */
+#fp-pop .cg-act .cg-pl{display:none}
+#fp-pop .cg-act .cg-ok{flex:1}
+#fp-pop.pb-pop .fp-ph{padding-right:52px}
+#fp-pop.pb-pop .fp-ph .pb-mod{flex:none}
+@media (max-width:350px){#fp-pop.pb-pop .fp-ph .pb-mod{padding:0 10px;font-size:12.5px}}
+#fp-pop.pb-pop .fp-ph .pb-mod span{overflow:hidden;text-overflow:ellipsis}

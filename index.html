@@ -6534,6 +6534,13 @@ body.fh-on #v-home .tile[data-fh]:active{transform:scale(.95)}
 .cg-at.cgq .cgq-bar button.on{color:var(--gold)}
 .cg-at.cgq .cgq-all{background:var(--bg);color:var(--cream2);border-radius:14px;min-height:44px}
 .cg-at.cgq .cgq-all.on{background:var(--gold);color:var(--ink)}
+/* plus de ▶ : « Garder » prend toute la ligne ; la corbeille à gauche de la croix, jamais dessous */
+#fp-pop .cg-act .cg-pl{display:none}
+#fp-pop .cg-act .cg-ok{flex:1}
+#fp-pop.pb-pop .fp-ph{padding-right:52px}
+#fp-pop.pb-pop .fp-ph .pb-mod{flex:none}
+@media (max-width:350px){#fp-pop.pb-pop .fp-ph .pb-mod{padding:0 10px;font-size:12.5px}}
+#fp-pop.pb-pop .fp-ph .pb-mod span{overflow:hidden;text-overflow:ellipsis}
 /* Mes prises / Tutos vides : Médi au trait P2 (03/12) */
 .p2 svg.p2-ic{flex:none;width:52px;height:52px;overflow:visible}
 .fp-dash.p2 svg.p2-ic{width:48px;height:48px}
@@ -25037,6 +25044,20 @@ function cgqHTML() {
 { const _r = cgRender; cgRender = function () {
   const r = _r.apply(this, arguments);
   try { const q = document.querySelector('#fp-pop .cg-at'); if (q) { q.classList.add('cgq'); q.innerHTML = cgqHTML(); } } catch (e) {}
+  return r;
+}; }
+
+/* 03/12 (Lucas) : dans les embellissements, plus de bouton ▶ ni de sons de synthèse (ni en touchant le manche, ni
+   Médi « Écouter » à côté du nom de l'accord) ; et la corbeille ne passe plus sous la croix de l'infobulle. */
+cgPlay = function () {};
+{ const _r = cgRender; cgRender = function () {
+  const r = _r.apply(this, arguments);
+  try { const pl = document.querySelector('#fp-pop .cg-pl'); if (pl) pl.remove(); } catch (e) {}
+  return r;
+}; }
+{ const _p = crChordPop; crChordPop = function () {
+  const r = _p.apply(this, arguments);
+  try { const pl = document.querySelector('#fp-pop .lb3-pl'); if (pl) pl.remove(); } catch (e) {}
   return r;
 }; }
 /* ═══════ Mes prises / Tutos vides : Médi au trait « P2 » (bêta, 03/12, choix de Lucas) ═══════
