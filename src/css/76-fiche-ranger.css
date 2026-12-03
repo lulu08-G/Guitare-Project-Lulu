@@ -12,7 +12,11 @@ body.beta #v-sheet .fs-fav.frg .sv-share svg,body.beta #v-sheet .sv-head .fs-fav
 .frg-in input:focus{outline:none}
 .frg-ok{height:52px;padding:0 18px;border:0;border-radius:16px;background:var(--gold);color:var(--ink);font:700 15px var(--sans);cursor:pointer}
 .frg-done{height:48px;margin-top:4px;border:0;border-radius:24px;background:var(--card3);color:var(--cream);font:700 15px var(--sans);cursor:pointer}
-/* la fiche en lecture : un arpège prend deux places, son dessin centré à la hauteur des doigtés */
-body.beta #v-sheet.fb .chords-row .chord-cell.rf{grid-column:span 2;align-self:stretch;justify-content:flex-start}
-body.beta #v-sheet.fb .chords-row .chord-cell.rf .rft{margin:auto 0;width:100%;max-width:150px}
+/* la fiche en lecture : un arpège prend la place d'un accord par mesure, son dessin centré à la hauteur des doigtés */
+body.beta #v-sheet.fb .chords-row .chord-cell.rf{align-self:stretch;justify-content:flex-start}
+body.beta #v-sheet.fb .chords-row .chord-cell.rf .rft{margin:auto 0;width:100%;height:auto;max-width:none}
 body.beta #v-sheet.fb .chords-row .chord-cell.rf .cn{font-size:23px!important}
+.frg-ic .k{fill:var(--card2);stroke:none}
+.frg-ic .f{fill:currentColor;stroke:none}
+.fsg-row .fsg-ic{width:24px;height:24px;stroke-width:1.6}
+body.beta #v-sheet.fb .chords-row .chord-cell.rf.rf1 .cn{font-size:17px!important}
