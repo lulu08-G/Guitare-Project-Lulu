@@ -10,7 +10,7 @@ const URL = 'file://' + path.resolve(__dirname, '../index.html');
   for (const [w, h, n] of [[390, 844, 'téléphone'], [1200, 800, 'PC']]) {
     const ctx = await b.newContext({viewport: {width: w, height: h}, acceptDownloads: true}), p = await ctx.newPage();
     p.on('pageerror', e => fail(`${n} : ${e.message}`));
-    p.on('console', m => { if (m.type() === 'error' && !/ERR_|Failed to load resource/.test(m.text())) fail(`${n} console : ${m.text()}`); });
+    p.on('console', m => { if (m.type() === 'error' && !/ERR_|Failed to load resource|Access to font at 'file:/.test(m.text())) fail(`${n} console : ${m.text()}`); });
     await p.goto(URL); await p.waitForTimeout(1500);
     const scrollX = async lieu => { if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) fail(`${n} : défilement horizontal (${lieu})`); };
     for (const v of ['disc', 'home', 'cof', 'plus', 'tuner', 'metro', 'lib', 'ent', 'labo', 'blocs', 'exo', 'cours', 'atelier', 'privacy', 'admin']) {

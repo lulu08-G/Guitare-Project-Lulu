@@ -200,7 +200,7 @@ function svExit() { stopPlay(); go('home'); }
 function origURL(u) {
   u = String(u || '').trim(); if (!u) return '';
   if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
-  return /^https?:\/\/[^\s]+\.[^\s]+/i.test(u) ? u : '';
+  return /^https?:\/\/[^\s]+\.[^\s]+/i.test(u) ? safeUrl(u) : '';
 }
 function svOriginal() {
   if (!cur) return;
@@ -432,7 +432,7 @@ function coffreViewHTML(s) {
       if (top && l === top) return `<div class="coffre-empty">${esc(l.title && l.title !== 'Video' ? l.title : 'Le tuto')} se lit en haut de la fiche.</div>`;
       return id
         ? `<div class="yt-embed" style="margin-bottom:10px"><iframe src="https://www.youtube.com/embed/${id}" title="${esc(l.title||'Video')}" allowfullscreen loading="lazy"></iframe></div>`
-        : `<a class="link-card" href="${esc(l.url)}" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg><span class="lc-t">${esc(l.title || l.url)}</span></a>`;
+        : `<a class="link-card" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg><span class="lc-t">${esc(l.title || l.url)}</span></a>`;
     }).join('');
   } else h += `<div class="coffre-empty">Aucun tuto enregistré.</div>`;
   h += resourcesHTML(s) + `</div>`;

@@ -29,25 +29,36 @@ async function sbFresh() {
   return SB.s;
 }
 
-/* ── Google : on part sur la page de Google, Supabase nous renvoie ici avec la session dans l'adresse (#access_token=…) ── */
-function sbGoogle(from) {
+/* ── Google, en PKCE : on part sur la page de Google avec une empreinte d'un secret tiré au hasard et gardé sur l'appareil ;
+   Supabase nous renvoie un code (?code=…) qui ne s'échange contre la session qu'avec ce secret. Un lien piégé qui contiendrait
+   la session de quelqu'un d'autre (#access_token=…) n'est jamais accepté. ── */
+const sbB64 = a => btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+async function sbGoogle(from) {
   if (!sbOn()) return;
   if (!navigator.onLine) { toast('Il faut internet pour te connecter.', true); return; }
+  const v = sbB64(crypto.getRandomValues(new Uint8Array(48)));
+  let ch = v, m = 'plain';
+  try { ch = sbB64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v))); m = 's256'; } catch (e) {}
+  LS.set('gms_sb_pkce', {v, t: Date.now()});
   if (from === 'onb') LS.set('gms_onboarded', true);
   LS.set('gms_sb_from', from || '');
-  location.href = `${SB_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(location.origin + location.pathname + location.search)}`;
+  location.href = `${SB_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(location.origin + location.pathname)}&code_challenge=${ch}&code_challenge_method=${m}`;
 }
 (function sbBack() {
-  const h = location.hash || '';
-  if (!/access_token=|error_description=/.test(h)) return;
-  const q = new URLSearchParams(h.slice(1)), from = LS.get('gms_sb_from', '');
-  history.replaceState(null, '', location.pathname + location.search);
-  LS.set('gms_sb_from', '');
-  const after = msg => setTimeout(() => { toast(msg); if (from === 'onb' && typeof mpGet === 'function' && !mpGet()) mpPickOpen(); }, 900);
-  if (!q.get('access_token')) { after('La connexion n’a pas marché. Tu pourras réessayer depuis ton profil.'); return; }
-  sbKeep({access_token: q.get('access_token'), refresh_token: q.get('refresh_token'), expires_in: q.get('expires_in')});
-  sbFetch('/auth/v1/user', {auth: 1}).then(u => { SB.s.user = u; LS.set('gms_session', SB.s); }).catch(() => {});
-  after('Te voilà connecté.');
+  const q = new URLSearchParams(location.search), hq = new URLSearchParams((location.hash || '').slice(1));
+  const code = q.get('code'), err = q.get('error_description') || hq.get('error_description'), stray = hq.get('access_token');
+  if (!code && !err && !stray) return;
+  ['code', 'error', 'error_code', 'error_description', 'state'].forEach(k => q.delete(k));
+  history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));   // le code et les erreurs ne restent pas dans l'adresse
+  const pk = LS.get('gms_sb_pkce', null), from = LS.get('gms_sb_from', '');
+  LS.set('gms_sb_pkce', null); LS.set('gms_sb_from', '');
+  if (!sbOn()) return;
+  const after = msg => setTimeout(() => { toast(msg); if (from === 'onb' && !mpGet()) mpPickOpen(); }, 900);
+  // une connexion qu'on n'a pas demandée d'ici (pas de secret, ou plus de 15 min) : on ignore
+  if (!code || !pk || !pk.v || Date.now() - pk.t > 15 * 60e3) { if (pk) after('La connexion n’a pas marché. Tu pourras réessayer depuis ton profil.'); return; }
+  sbFetch('/auth/v1/token?grant_type=pkce', {method: 'POST', body: {auth_code: code, code_verifier: pk.v}})
+    .then(j => { sbKeep(j); after('Te voilà connecté.'); })
+    .catch(() => after('La connexion n’a pas marché. Tu pourras réessayer depuis ton profil.'));
 })();
 
 /* ── E-mail : on reçoit un code à 6 chiffres (maquette E). Le modèle d'e-mail de Supabase doit contenir {{ .Token }}. ── */

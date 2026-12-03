@@ -50,7 +50,7 @@ async function dvsFetch(sk, s, key) {
 function dvsYT() { const s = DVS.s; if (!s) return; window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(dvsQ(s) + ' #shorts'), '_blank', 'noopener'); }
 function dvsPlay(j) {
   const v = DVS.l && DVS.l[j]; if (!v) return;
-  if (!v.id) { window.open(v.url, '_blank', 'noopener'); return; }
+  if (!v.id) { const u = safeUrl(v.url); if (u) window.open(u, '_blank', 'noopener'); return; }
   dpOpen('dvs-play', `<div class="dvs-vid"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="${esc(v.t || 'Short YouTube')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>${v.t ? `<p class="dvs-vt">${esc(v.t)}</p>` : ''}`, 'mp-full dvs-pov');
 }
 function dvsPaste() {

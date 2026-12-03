@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<!-- Ce que la page a le droit de charger (04/12, audit de sécurité) : seulement l’appli et les services qu’elle utilise vraiment. Un nouveau service = l’ajouter ici. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://itunes.apple.com https://api.deezer.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.mzstatic.com https://*.dzcdn.net https://i.ytimg.com https://*.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' data: blob: https://itunes.apple.com https://api.deezer.com https://*.mzstatic.com https://*.dzcdn.net https://www.youtube.com https://noembed.com https://www.googleapis.com https://api.github.com https://api.audd.io https://*.supabase.co; frame-src https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Guitar Memory</title>
 <meta name="description" content="Retiens tes morceaux appris sur le tas et passe les murs de la guitare.">
@@ -13,8 +15,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Polices gardées dans l’appli (04/12) : plus d’appel à Google Fonts (vie privée, hors ligne dès la 1re ouverture, pas d’attente d’un autre serveur).
+   Inter et Bricolage Grotesque, licence SIL OFL 1.1 (voir fonts/LICENCES.md), polices variables, alphabets latin + latin étendu. */
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600 800;font-display:swap;src:url(fonts/bricolage-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600 800;font-display:swap;src:url(fonts/bricolage-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
   /* ── IDENTITÉ « Studio » : fond sombre neutre, surfaces à peine relevées, un seul accent orange ── */
   --bg:#0f0f11; --bg2:#151517; --card:#19191c; --card2:#232327; --card3:#2e2e33;
@@ -6695,6 +6704,8 @@ body.beta #more-opts .rm{min-height:44px;min-width:44px;display:inline-flex;alig
 /* ── UTILS ── */
 const $ = id => document.getElementById(id);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+// un lien qu'on ouvre ou qu'on met dans href : seulement http(s) (jamais javascript:, data:…) ; sinon ''
+const safeUrl = u => { u = String(u || '').trim(); return /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u : ''; };
 const esc = s => s == null ? '' : String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const clone = o => JSON.parse(JSON.stringify(o));
 /* ── MOUVEMENT (helpers) : tout est transform/opacity ; rien si « réduire les animations » ── */
@@ -11590,7 +11601,7 @@ function atClose() { at.play = null; $('at-player').className = ''; $('at-player
 function atYT(func, args) { const f = $('at-ytf'); if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({event:'command', func, args:args || []}), '*'); }
 function atYTListen() { const f = $('at-ytf'); if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({event:'listening', id:1, channel:'widget'}), '*'); }
 window.addEventListener('message', e => {
-  if (!/youtube\.com$/.test(e.origin || '')) return;
+  if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin || '')) return;
   try { const d = JSON.parse(e.data); if (d.info && typeof d.info.currentTime === 'number') at.t = d.info.currentTime; } catch (x) {}
 });
 function atSeek(dt) { atYT('seekTo', [Math.max(0, at.t + dt), true]); at.t = Math.max(0, at.t + dt); }
@@ -11705,7 +11716,7 @@ function atRenderFiche() {
 function atRenderPins() {
   const el = $('at-pins'); if (!el) return;
   const l = atPins();
-  el.innerHTML = l.length ? l.map(x => `<div class="at-pinrow"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title || x.url)} ↗</a><button type="button" onclick="atUnpin('${x.id}')" aria-label="Retirer ce tuto">✕</button></div>`).join('') : `<div class="at-note">Rien d’épinglé : appuie sur la punaise d’un tuto.</div>`;
+  el.innerHTML = l.length ? l.map(x => `<div class="at-pinrow"><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.title || x.url)} ↗</a><button type="button" onclick="atUnpin('${x.id}')" aria-label="Retirer ce tuto">✕</button></div>`).join('') : `<div class="at-note">Rien d’épinglé : appuie sur la punaise d’un tuto.</div>`;
 }
 function atUnpin(id) { at.s.links = at.s.links.filter(l => l.id !== id); atMark(); atRenderPins(); atRenderTutos(); atSeg(); }
 function atPartGo(i) { at.pi = i; at.sel = -1; atRenderFiche(); atRenderCopy(); }
@@ -12242,7 +12253,9 @@ function navMark(v) {
 }
 // pastille de la barre du bas : glisse sous l'onglet actif (transform seul)
 let tbPillOn = false;
-function tbPill(sp) {
+// mesurée à l'image suivante : lire la position juste après avoir changé de page forçait le navigateur à tout recalculer d'un coup
+function tbPill(sp) { cancelAnimationFrame(tbPill.r); tbPill.r = requestAnimationFrame(() => tbPillNow(sp)); }
+function tbPillNow(sp) {
   const pill = $('tb-pill'), b = $('tb-' + (sp || (typeof curView !== 'undefined' && SPACE_OF[curView]) || 'fiches')); if (!pill || !b || !b.offsetWidth) return;
   const x = b.offsetLeft + b.offsetWidth/2 - 14;
   if (!tbPillOn) { pill.classList.add('nt'); pill.style.transform = `translateX(${x}px)`; void pill.offsetWidth; pill.classList.remove('nt'); tbPillOn = true; }
@@ -13055,7 +13068,7 @@ function svExit() { stopPlay(); go('home'); }
 function origURL(u) {
   u = String(u || '').trim(); if (!u) return '';
   if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
-  return /^https?:\/\/[^\s]+\.[^\s]+/i.test(u) ? u : '';
+  return /^https?:\/\/[^\s]+\.[^\s]+/i.test(u) ? safeUrl(u) : '';
 }
 function svOriginal() {
   if (!cur) return;
@@ -13287,7 +13300,7 @@ function coffreViewHTML(s) {
       if (top && l === top) return `<div class="coffre-empty">${esc(l.title && l.title !== 'Video' ? l.title : 'Le tuto')} se lit en haut de la fiche.</div>`;
       return id
         ? `<div class="yt-embed" style="margin-bottom:10px"><iframe src="https://www.youtube.com/embed/${id}" title="${esc(l.title||'Video')}" allowfullscreen loading="lazy"></iframe></div>`
-        : `<a class="link-card" href="${esc(l.url)}" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg><span class="lc-t">${esc(l.title || l.url)}</span></a>`;
+        : `<a class="link-card" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg><span class="lc-t">${esc(l.title || l.url)}</span></a>`;
     }).join('');
   } else h += `<div class="coffre-empty">Aucun tuto enregistré.</div>`;
   h += resourcesHTML(s) + `</div>`;
@@ -14875,6 +14888,19 @@ function exportSel() {
   a.click(); URL.revokeObjectURL(a.href);
   toast(`${list.length} fiche${list.length > 1 ? 's' : ''} exportée${list.length > 1 ? 's' : ''}, sans les médias`);
 }
+// un fichier importé peut venir de n'importe où : on n'en garde qu'une fiche bien formée (textes en texte, listes en listes, liens en http(s))
+const txtCut = (v, n) => v == null ? '' : String(v).slice(0, n);
+function sheetClean(s) {
+  if (!s || typeof s !== 'object' || Array.isArray(s)) return null;
+  try { s = JSON.parse(JSON.stringify(s)); } catch (e) { return null; }
+  s.id = txtCut(s.id, 80); s.title = txtCut(s.title, 200); s.artist = txtCut(s.artist, 200); s.memo = txtCut(s.memo, 20000);
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x);
+  s.parts = (Array.isArray(s.parts) ? s.parts : []).filter(obj);
+  s.parts.forEach(p => { p.name = txtCut(p.name, 200); if (p.note != null) p.note = txtCut(p.note, 20000); p.chords = (Array.isArray(p.chords) ? p.chords : []).filter(obj); p.chords.forEach(c => { c.name = txtCut(c.name, 40); }); });
+  s.links = (Array.isArray(s.links) ? s.links : []).filter(l => obj(l) && safeUrl(l.url)).map(l => Object.assign(l, {url: safeUrl(l.url), title: txtCut(l.title, 200)}));
+  s.media = (Array.isArray(s.media) ? s.media : []).filter(obj);
+  return s;
+}
 function importJSON(inp) {
   const f = inp.files[0]; if (!f) return;
   const r = new FileReader();
@@ -14886,7 +14912,7 @@ function importJSON(inp) {
       if (!Array.isArray(list)) throw 0;
       let n = 0;
       for (const raw of list) {
-        const s = {...newSheet_(), ...raw, id: uid(), updatedAt: Date.now()};
+        const s = sheetClean({...newSheet_(), ...(raw && typeof raw === 'object' ? raw : {}), id: uid(), updatedAt: Date.now()}); if (!s) continue;
         s.media = []; s.tabImage = null; (s.parts||[]).forEach(p => { delete p.rec; delete p.recAlt; });
         if (titleTaken(s.title)) s.title = uniqueTitle(s.title);
         if (!s.parts || !s.parts.length) s.parts = [newPart('')];
@@ -14916,10 +14942,11 @@ async function backupAll() {
 }
 async function restoreBackup(d) {
   const ids = new Set(sheets.map(s => s.id));
-  for (const m of d.media || []) if (m && m.id && m.data) { const blob = await (await fetch(m.data)).blob(); await DB.put('media', {id: m.id, blob, type: m.type || blob.type}); }
+  for (const m of Array.isArray(d.media) ? d.media : []) if (m && typeof m.id === 'string' && typeof m.data === 'string' && m.data.startsWith('data:')) { const blob = await (await fetch(m.data)).blob(); await DB.put('media', {id: m.id, blob, type: m.type || blob.type}); }
   let add = 0, upd = 0;
-  for (const s of d.sheets) {
-    if (!s || !s.id) continue;
+  for (const raw of d.sheets) {
+    if (!raw || !raw.id) continue;
+    const s = sheetClean(raw); if (!s) continue;
     if (ids.has(s.id)) { const k = sheets.findIndex(x => x.id === s.id); sheets[k] = s; upd++; } else { sheets.push(s); add++; }
     await DB.put('sheets', s);
   }
@@ -17728,7 +17755,7 @@ function ftOpen() {
 }
 function ftOpenLink(id) {
   const l = (cur.links || []).find(x => x.id === id); if (!l) return;
-  if (ftLinkV(l).k === 'web') { window.open(l.url, '_blank', 'noopener'); return; }
+  if (ftLinkV(l).k === 'web') { const u = safeUrl(l.url); if (u) window.open(u, '_blank', 'noopener'); return; }
   stopPlay(); fpPopClose(true);
   FT.q = ftQ0(); FT.vid = ftLinkV(l); FT.from = 'fiche'; FT.play = false;
   ftMount(); ftDraw();
@@ -19466,17 +19493,26 @@ function moImg(u, seed, s, rad, cls = '') {   // l'image ; si elle ne charge pas
 // pour que les coins arrondis ne coupent que le fond et jamais le cadre de l'image
 const MO_FR = new Map();
 function moCvLoad(el) {
+  if (!el.naturalWidth || el.naturalWidth < 8) return moCvErr(el);
   const u = el.currentSrc || el.src; let f = MO_FR.get(u);
-  if (f === undefined) try {
-    const n = 120, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d', {willReadFrequently: true});
-    g.drawImage(el, 0, 0, n, n); const d = g.getImageData(0, 0, n, n).data, px = [];
-    for (let i = 0; i < n; i++) for (const [x, y] of [[i, 0], [i, n - 1], [0, i], [n - 1, i]]) { const o = (y * n + x) * 4; px.push([d[o], d[o + 1], d[o + 2]]); }
-    const lt = px.filter(p => p[0] + p[1] + p[2] > 600);   // pixels clairs du tour
-    const m = [0, 1, 2].map(j => lt.reduce((a, p) => a + p[j], 0) / (lt.length || 1));
-    f = lt.length / px.length > .85 ? `rgb(${m.map(Math.round).join(',')})` : '';   // tour clair presque partout = un cadre
+  if (f === undefined) try {   // une seule fois par image : le résultat est gardé (les listes se redessinent souvent)
+    const c = document.createElement('canvas'), g = c.getContext('2d', {willReadFrequently: true});
+    // une seule couleur (image vide d'un service) : pas une vraie pochette
+    c.width = c.height = 16; g.drawImage(el, 0, 0, 16, 16); const q = g.getImageData(0, 0, 16, 16).data; let lo = 765, hi = 0;
+    for (let i = 0; i < q.length; i += 4) { const v = q[i] + q[i + 1] + q[i + 2]; if (v < lo) lo = v; if (v > hi) hi = v; }
+    if (hi - lo < 30) f = null;
+    else {
+      const n = 120; c.width = c.height = n; g.drawImage(el, 0, 0, n, n); const d = g.getImageData(0, 0, n, n).data, px = [];
+      for (let i = 0; i < n; i++) for (const [x, y] of [[i, 0], [i, n - 1], [0, i], [n - 1, i]]) { const o = (y * n + x) * 4; px.push([d[o], d[o + 1], d[o + 2]]); }
+      const lt = px.filter(p => p[0] + p[1] + p[2] > 600);   // pixels clairs du tour
+      const m = [0, 1, 2].map(j => lt.reduce((a, p) => a + p[j], 0) / (lt.length || 1));
+      f = lt.length / px.length > .85 ? `rgb(${m.map(Math.round).join(',')})` : '';   // tour clair presque partout = un cadre
+    }
   } catch (e) { f = ''; }
   MO_FR.set(u, f);
-  if (f) { el.classList.add('mo-fr'); el.style.backgroundColor = f; }
+  if (f === null) return moCvErr(el);
+  // le cadre : posée sur un fond de sa couleur, avec 7 % de marge (en px : en %, le padding suit la largeur du parent)
+  if (f) { el.classList.add('mo-fr'); el.style.backgroundColor = f; el.style.padding = Math.max(2, Math.round((+el.getAttribute('width') || el.clientWidth || 44) * .07)) + 'px'; }
 }
 function moCvErr(el) { const s = +el.getAttribute('width') || 44, r = parseFloat(el.style.borderRadius) || 10; el.outerHTML = moPochMedi(el.dataset.t || '', s, r); }
 function moCover(r, s = 44, rad = 10) {
@@ -19508,13 +19544,34 @@ function moLocal(q) {
   MO_200.forEach(x => { if (hit(x.t, x.a)) add({t: x.t, a: x.a, src: 'mo'}); });
   return out;
 }
+/* Apple et Deezer ne répondent qu'en JSONP (un script qui s'exécute) : on le fait tourner dans un cadre isolé (sandbox, sans accès à
+   l'appli, à ses données ni à la session), qui ne renvoie que du texte JSON. Ainsi un script de ces serveurs ne peut rien lire ici. */
+const MO_BOX = {f: null, ready: null, w: new Map()};
+function moBox() {
+  if (MO_BOX.ready) return MO_BOX.ready;
+  return MO_BOX.ready = new Promise(ok => {
+    const f = document.createElement('iframe');
+    f.setAttribute('sandbox', 'allow-scripts'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.title = 'recherche';
+    f.style.cssText = 'position:absolute;width:0;height:0;border:0;visibility:hidden';
+    f.srcdoc = `<script>addEventListener('message',e=>{if(e.source!==parent)return;const d=e.data||{},id=d.id,u=String(d.url||'');
+if(!['https://itunes.apple.com/','https://api.deezer.com/'].some(p=>u.startsWith(p)))return;const cb='c'+id,s=document.createElement('script');
+const end=r=>{delete window[cb];s.remove();parent.postMessage(r,'*')};window[cb]=j=>{let t='';try{t=JSON.stringify(j)}catch(x){}end({id,j:t})};
+s.onerror=()=>end({id,err:1});s.src=u+'&callback='+cb;document.head.appendChild(s)})<\/script>`;
+    f.onload = () => ok(f);
+    document.body.appendChild(f); MO_BOX.f = f;
+  });
+}
+addEventListener('message', e => {
+  if (!MO_BOX.f || e.source !== MO_BOX.f.contentWindow) return;
+  const d = e.data || {}, w = MO_BOX.w.get(d.id); if (!w) return;
+  MO_BOX.w.delete(d.id);
+  if (d.err || typeof d.j !== 'string') w.ko(new Error('net')); else try { w.ok(JSON.parse(d.j)); } catch (x) { w.ko(x); }
+});
 function moJsonp(url, ms = 4500) {
   return new Promise((ok, ko) => {
-    const cb = 'moCb' + (++MO.n), s = document.createElement('script');
-    const end = () => { clearTimeout(tm); try { delete window[cb]; } catch (e) { window[cb] = undefined; } s.remove(); };
-    const tm = setTimeout(() => { end(); ko(new Error('timeout')); }, ms);
-    window[cb] = d => { end(); ok(d); }; s.onerror = () => { end(); ko(new Error('net')); };
-    s.src = url + '&callback=' + cb; document.head.appendChild(s);
+    const id = ++MO.n, tm = setTimeout(() => { MO_BOX.w.delete(id); ko(new Error('timeout')); }, ms);
+    MO_BOX.w.set(id, {ok: d => { clearTimeout(tm); ok(d); }, ko: x => { clearTimeout(tm); ko(x); }});
+    moBox().then(f => f.contentWindow.postMessage({id, url}, '*'));
   });
 }
 // on interroge Apple et Deezer ensemble, plus les artistes de Deezer ; on écarte ce qui n'a rien à voir avec ce qu'on a tapé
@@ -19712,7 +19769,7 @@ async function moSong(s) {
   const st = moCovU(s.k, 300);   // pochette d'Apple connue : le lien va chez Apple Music (c'est leur image)
   if (st && !s.artD) { s.art = st; if (s.src !== 'it' || !s.url) { s.url = 'https://music.apple.com/fr/search?term=' + encodeURIComponent(s.t + ' ' + moA1(s.a)); s.src = 'it'; } }
   if (!s.art) s.art = moArts()[s.k] || '';
-  const lis = s.url ? `<a class="mo-lis" href="${esc(s.url)}" target="_blank" rel="noopener">Écouter sur ${s.src === 'dz' ? 'Deezer' : 'Apple Music'} ›</a>` : '';
+  const lis = s.url ? `<a class="mo-lis" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">Écouter sur ${s.src === 'dz' ? 'Deezer' : 'Apple Music'} ›</a>` : '';
   let h = `<div class="ds-head mo-head"><span id="mo-hcv">${moCover(s, 96, 16)}</span><div><h2>${esc(s.t)}</h2><small>${esc(s.a)}${s.y ? ' · ' + esc(s.y) : ''}${x ? (x.capo ? ` · capo ${x.capo}` : ' · sans capo') : ''}</small>${lis}</div></div>`;
   if (x) h += `<div class="ds-best"><div class="ds-bh">${mediSVG('contente', {size: 26})}<b>La version de l’équipe</b><small>préparée par Médi</small></div>
       <div class="ds-bc">${[...new Set(x.ch)].map(esc).join(' · ')}</div>
@@ -19732,7 +19789,7 @@ async function moSong(s) {
   if (!s.art && navigator.onLine !== false) try {   // la vraie pochette, si on la trouve
     const r = (await moOnline(s.t + ' ' + moA1(s.a))).songs.find(r => moKey(r.t, r.a) === s.k);
     if (r && r.art) { moArtSave(s.k, r.art); const c = $('mo-hcv'); if (c) c.innerHTML = moCover({...s, art: r.art}, 96, 16);
-      if (r.url && !s.url) { const d = document.querySelector('#ds-song .mo-head > div'); if (d && !d.querySelector('.mo-lis')) d.insertAdjacentHTML('beforeend', `<a class="mo-lis" href="${esc(r.url)}" target="_blank" rel="noopener">Écouter sur ${r.src === 'dz' ? 'Deezer' : 'Apple Music'} ›</a>`); } }
+      if (r.url && !s.url) { const d = document.querySelector('#ds-song .mo-head > div'); if (d && !d.querySelector('.mo-lis')) d.insertAdjacentHTML('beforeend', `<a class="mo-lis" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">Écouter sur ${r.src === 'dz' ? 'Deezer' : 'Apple Music'} ›</a>`); } }
   } catch (e) {}
 }
 const MO_ARGS = [];
@@ -21565,7 +21622,7 @@ async function dvsFetch(sk, s, key) {
 function dvsYT() { const s = DVS.s; if (!s) return; window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(dvsQ(s) + ' #shorts'), '_blank', 'noopener'); }
 function dvsPlay(j) {
   const v = DVS.l && DVS.l[j]; if (!v) return;
-  if (!v.id) { window.open(v.url, '_blank', 'noopener'); return; }
+  if (!v.id) { const u = safeUrl(v.url); if (u) window.open(u, '_blank', 'noopener'); return; }
   dpOpen('dvs-play', `<div class="dvs-vid"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="${esc(v.t || 'Short YouTube')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>${v.t ? `<p class="dvs-vt">${esc(v.t)}</p>` : ''}`, 'mp-full dvs-pov');
 }
 function dvsPaste() {
@@ -23896,20 +23953,8 @@ function navxSwipe(el, close) {
 /* ── 03/12, 2e tour (choix de Lucas) : une pochette qui ne vient pas → la pochette de Médi, partout ── */
 // image vide ou toute d'une couleur, image cassée sans « error », ou image qui n'arrive pas (réseau lent, hors ligne)
 { const _e = moCvErr; moCvErr = function (el) { if (el && el.parentNode) return _e.apply(this, arguments); }; }
-{ const _l = moCvLoad; moCvLoad = function (el) {
-  if (!el.naturalWidth || el.naturalWidth < 8) return moCvErr(el);
-  try {
-    const n = 16, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d', {willReadFrequently: true});
-    g.drawImage(el, 0, 0, n, n); const d = g.getImageData(0, 0, n, n).data; let lo = 765, hi = 0;
-    for (let i = 0; i < d.length; i += 4) { const v = d[i] + d[i + 1] + d[i + 2]; if (v < lo) lo = v; if (v > hi) hi = v; }
-    if (hi - lo < 30) return moCvErr(el);   // une seule couleur : pas une vraie pochette
-  } catch (e) {}
-  const r = _l.apply(this, arguments);
-  // le cadre : 7 % de la pochette elle-même (en %, le padding suit la largeur du parent : dans Mon carnet l'image disparaissait)
-  if (el.classList.contains('mo-fr')) el.style.padding = Math.max(2, Math.round((+el.getAttribute('width') || el.clientWidth || 44) * .07)) + 'px';
-  return r;
-}; }
 setInterval(() => {
+  if (document.hidden) return;
   const now = Date.now(), off = navigator.onLine === false;
   document.querySelectorAll('img.mo-cv').forEach(el => {
     if (el.complete) { if (!el.naturalWidth && el.getAttribute('src')) moCvErr(el); return; }
@@ -23950,25 +23995,36 @@ async function sbFresh() {
   return SB.s;
 }
 
-/* ── Google : on part sur la page de Google, Supabase nous renvoie ici avec la session dans l'adresse (#access_token=…) ── */
-function sbGoogle(from) {
+/* ── Google, en PKCE : on part sur la page de Google avec une empreinte d'un secret tiré au hasard et gardé sur l'appareil ;
+   Supabase nous renvoie un code (?code=…) qui ne s'échange contre la session qu'avec ce secret. Un lien piégé qui contiendrait
+   la session de quelqu'un d'autre (#access_token=…) n'est jamais accepté. ── */
+const sbB64 = a => btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+async function sbGoogle(from) {
   if (!sbOn()) return;
   if (!navigator.onLine) { toast('Il faut internet pour te connecter.', true); return; }
+  const v = sbB64(crypto.getRandomValues(new Uint8Array(48)));
+  let ch = v, m = 'plain';
+  try { ch = sbB64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v))); m = 's256'; } catch (e) {}
+  LS.set('gms_sb_pkce', {v, t: Date.now()});
   if (from === 'onb') LS.set('gms_onboarded', true);
   LS.set('gms_sb_from', from || '');
-  location.href = `${SB_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(location.origin + location.pathname + location.search)}`;
+  location.href = `${SB_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(location.origin + location.pathname)}&code_challenge=${ch}&code_challenge_method=${m}`;
 }
 (function sbBack() {
-  const h = location.hash || '';
-  if (!/access_token=|error_description=/.test(h)) return;
-  const q = new URLSearchParams(h.slice(1)), from = LS.get('gms_sb_from', '');
-  history.replaceState(null, '', location.pathname + location.search);
-  LS.set('gms_sb_from', '');
-  const after = msg => setTimeout(() => { toast(msg); if (from === 'onb' && typeof mpGet === 'function' && !mpGet()) mpPickOpen(); }, 900);
-  if (!q.get('access_token')) { after('La connexion n’a pas marché. Tu pourras réessayer depuis ton profil.'); return; }
-  sbKeep({access_token: q.get('access_token'), refresh_token: q.get('refresh_token'), expires_in: q.get('expires_in')});
-  sbFetch('/auth/v1/user', {auth: 1}).then(u => { SB.s.user = u; LS.set('gms_session', SB.s); }).catch(() => {});
-  after('Te voilà connecté.');
+  const q = new URLSearchParams(location.search), hq = new URLSearchParams((location.hash || '').slice(1));
+  const code = q.get('code'), err = q.get('error_description') || hq.get('error_description'), stray = hq.get('access_token');
+  if (!code && !err && !stray) return;
+  ['code', 'error', 'error_code', 'error_description', 'state'].forEach(k => q.delete(k));
+  history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));   // le code et les erreurs ne restent pas dans l'adresse
+  const pk = LS.get('gms_sb_pkce', null), from = LS.get('gms_sb_from', '');
+  LS.set('gms_sb_pkce', null); LS.set('gms_sb_from', '');
+  if (!sbOn()) return;
+  const after = msg => setTimeout(() => { toast(msg); if (from === 'onb' && !mpGet()) mpPickOpen(); }, 900);
+  // une connexion qu'on n'a pas demandée d'ici (pas de secret, ou plus de 15 min) : on ignore
+  if (!code || !pk || !pk.v || Date.now() - pk.t > 15 * 60e3) { if (pk) after('La connexion n’a pas marché. Tu pourras réessayer depuis ton profil.'); return; }
+  sbFetch('/auth/v1/token?grant_type=pkce', {method: 'POST', body: {auth_code: code, code_verifier: pk.v}})
+    .then(j => { sbKeep(j); after('Te voilà connecté.'); })
+    .catch(() => after('La connexion n’a pas marché. Tu pourras réessayer depuis ton profil.'));
 })();
 
 /* ── E-mail : on reçoit un code à 6 chiffres (maquette E). Le modèle d'e-mail de Supabase doit contenir {{ .Token }}. ── */

@@ -10,6 +10,19 @@ function exportSel() {
   a.click(); URL.revokeObjectURL(a.href);
   toast(`${list.length} fiche${list.length > 1 ? 's' : ''} exportée${list.length > 1 ? 's' : ''}, sans les médias`);
 }
+// un fichier importé peut venir de n'importe où : on n'en garde qu'une fiche bien formée (textes en texte, listes en listes, liens en http(s))
+const txtCut = (v, n) => v == null ? '' : String(v).slice(0, n);
+function sheetClean(s) {
+  if (!s || typeof s !== 'object' || Array.isArray(s)) return null;
+  try { s = JSON.parse(JSON.stringify(s)); } catch (e) { return null; }
+  s.id = txtCut(s.id, 80); s.title = txtCut(s.title, 200); s.artist = txtCut(s.artist, 200); s.memo = txtCut(s.memo, 20000);
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x);
+  s.parts = (Array.isArray(s.parts) ? s.parts : []).filter(obj);
+  s.parts.forEach(p => { p.name = txtCut(p.name, 200); if (p.note != null) p.note = txtCut(p.note, 20000); p.chords = (Array.isArray(p.chords) ? p.chords : []).filter(obj); p.chords.forEach(c => { c.name = txtCut(c.name, 40); }); });
+  s.links = (Array.isArray(s.links) ? s.links : []).filter(l => obj(l) && safeUrl(l.url)).map(l => Object.assign(l, {url: safeUrl(l.url), title: txtCut(l.title, 200)}));
+  s.media = (Array.isArray(s.media) ? s.media : []).filter(obj);
+  return s;
+}
 function importJSON(inp) {
   const f = inp.files[0]; if (!f) return;
   const r = new FileReader();
@@ -21,7 +34,7 @@ function importJSON(inp) {
       if (!Array.isArray(list)) throw 0;
       let n = 0;
       for (const raw of list) {
-        const s = {...newSheet_(), ...raw, id: uid(), updatedAt: Date.now()};
+        const s = sheetClean({...newSheet_(), ...(raw && typeof raw === 'object' ? raw : {}), id: uid(), updatedAt: Date.now()}); if (!s) continue;
         s.media = []; s.tabImage = null; (s.parts||[]).forEach(p => { delete p.rec; delete p.recAlt; });
         if (titleTaken(s.title)) s.title = uniqueTitle(s.title);
         if (!s.parts || !s.parts.length) s.parts = [newPart('')];
@@ -51,10 +64,11 @@ async function backupAll() {
 }
 async function restoreBackup(d) {
   const ids = new Set(sheets.map(s => s.id));
-  for (const m of d.media || []) if (m && m.id && m.data) { const blob = await (await fetch(m.data)).blob(); await DB.put('media', {id: m.id, blob, type: m.type || blob.type}); }
+  for (const m of Array.isArray(d.media) ? d.media : []) if (m && typeof m.id === 'string' && typeof m.data === 'string' && m.data.startsWith('data:')) { const blob = await (await fetch(m.data)).blob(); await DB.put('media', {id: m.id, blob, type: m.type || blob.type}); }
   let add = 0, upd = 0;
-  for (const s of d.sheets) {
-    if (!s || !s.id) continue;
+  for (const raw of d.sheets) {
+    if (!raw || !raw.id) continue;
+    const s = sheetClean(raw); if (!s) continue;
     if (ids.has(s.id)) { const k = sheets.findIndex(x => x.id === s.id); sheets[k] = s; upd++; } else { sheets.push(s); add++; }
     await DB.put('sheets', s);
   }

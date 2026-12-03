@@ -18,7 +18,7 @@ Le code est prêt (`src/js/39-999998-compte.js`). Tant que l'adresse et la clé 
 3. Recopier l'ID client et le secret client dans Supabase (Providers › Google), activer.
 
 ## 4. Les adresses de retour
-Authentication › URL Configuration : ajouter l'adresse où l'appli est en ligne (celle de GitHub Pages), pour que Google renvoie bien dans l'appli.
+Authentication › URL Configuration : dans « Redirect URLs », ajouter l'adresse exacte où l'appli est en ligne (celle de GitHub Pages, avec et sans `index.html`), pour que Google renvoie bien dans l'appli. La connexion Google passe par un code à usage unique (PKCE) : rien d'autre à régler.
 
 ## 5. Me donner deux choses
 Dans Project Settings › API : la **Project URL** et la clé **anon public**. Ce sont les seules à mettre dans l'appli : la clé `service_role` ne doit **jamais** être donnée ni mise dans le code.

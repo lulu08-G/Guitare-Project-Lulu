@@ -11,7 +11,9 @@ function navMark(v) {
 }
 // pastille de la barre du bas : glisse sous l'onglet actif (transform seul)
 let tbPillOn = false;
-function tbPill(sp) {
+// mesurée à l'image suivante : lire la position juste après avoir changé de page forçait le navigateur à tout recalculer d'un coup
+function tbPill(sp) { cancelAnimationFrame(tbPill.r); tbPill.r = requestAnimationFrame(() => tbPillNow(sp)); }
+function tbPillNow(sp) {
   const pill = $('tb-pill'), b = $('tb-' + (sp || (typeof curView !== 'undefined' && SPACE_OF[curView]) || 'fiches')); if (!pill || !b || !b.offsetWidth) return;
   const x = b.offsetLeft + b.offsetWidth/2 - 14;
   if (!tbPillOn) { pill.classList.add('nt'); pill.style.transform = `translateX(${x}px)`; void pill.offsetWidth; pill.classList.remove('nt'); tbPillOn = true; }

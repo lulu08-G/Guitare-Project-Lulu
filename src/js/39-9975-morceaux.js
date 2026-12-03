@@ -241,17 +241,26 @@ function moImg(u, seed, s, rad, cls = '') {   // l'image ; si elle ne charge pas
 // pour que les coins arrondis ne coupent que le fond et jamais le cadre de l'image
 const MO_FR = new Map();
 function moCvLoad(el) {
+  if (!el.naturalWidth || el.naturalWidth < 8) return moCvErr(el);
   const u = el.currentSrc || el.src; let f = MO_FR.get(u);
-  if (f === undefined) try {
-    const n = 120, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d', {willReadFrequently: true});
-    g.drawImage(el, 0, 0, n, n); const d = g.getImageData(0, 0, n, n).data, px = [];
-    for (let i = 0; i < n; i++) for (const [x, y] of [[i, 0], [i, n - 1], [0, i], [n - 1, i]]) { const o = (y * n + x) * 4; px.push([d[o], d[o + 1], d[o + 2]]); }
-    const lt = px.filter(p => p[0] + p[1] + p[2] > 600);   // pixels clairs du tour
-    const m = [0, 1, 2].map(j => lt.reduce((a, p) => a + p[j], 0) / (lt.length || 1));
-    f = lt.length / px.length > .85 ? `rgb(${m.map(Math.round).join(',')})` : '';   // tour clair presque partout = un cadre
+  if (f === undefined) try {   // une seule fois par image : le résultat est gardé (les listes se redessinent souvent)
+    const c = document.createElement('canvas'), g = c.getContext('2d', {willReadFrequently: true});
+    // une seule couleur (image vide d'un service) : pas une vraie pochette
+    c.width = c.height = 16; g.drawImage(el, 0, 0, 16, 16); const q = g.getImageData(0, 0, 16, 16).data; let lo = 765, hi = 0;
+    for (let i = 0; i < q.length; i += 4) { const v = q[i] + q[i + 1] + q[i + 2]; if (v < lo) lo = v; if (v > hi) hi = v; }
+    if (hi - lo < 30) f = null;
+    else {
+      const n = 120; c.width = c.height = n; g.drawImage(el, 0, 0, n, n); const d = g.getImageData(0, 0, n, n).data, px = [];
+      for (let i = 0; i < n; i++) for (const [x, y] of [[i, 0], [i, n - 1], [0, i], [n - 1, i]]) { const o = (y * n + x) * 4; px.push([d[o], d[o + 1], d[o + 2]]); }
+      const lt = px.filter(p => p[0] + p[1] + p[2] > 600);   // pixels clairs du tour
+      const m = [0, 1, 2].map(j => lt.reduce((a, p) => a + p[j], 0) / (lt.length || 1));
+      f = lt.length / px.length > .85 ? `rgb(${m.map(Math.round).join(',')})` : '';   // tour clair presque partout = un cadre
+    }
   } catch (e) { f = ''; }
   MO_FR.set(u, f);
-  if (f) { el.classList.add('mo-fr'); el.style.backgroundColor = f; }
+  if (f === null) return moCvErr(el);
+  // le cadre : posée sur un fond de sa couleur, avec 7 % de marge (en px : en %, le padding suit la largeur du parent)
+  if (f) { el.classList.add('mo-fr'); el.style.backgroundColor = f; el.style.padding = Math.max(2, Math.round((+el.getAttribute('width') || el.clientWidth || 44) * .07)) + 'px'; }
 }
 function moCvErr(el) { const s = +el.getAttribute('width') || 44, r = parseFloat(el.style.borderRadius) || 10; el.outerHTML = moPochMedi(el.dataset.t || '', s, r); }
 function moCover(r, s = 44, rad = 10) {
@@ -283,13 +292,34 @@ function moLocal(q) {
   MO_200.forEach(x => { if (hit(x.t, x.a)) add({t: x.t, a: x.a, src: 'mo'}); });
   return out;
 }
+/* Apple et Deezer ne répondent qu'en JSONP (un script qui s'exécute) : on le fait tourner dans un cadre isolé (sandbox, sans accès à
+   l'appli, à ses données ni à la session), qui ne renvoie que du texte JSON. Ainsi un script de ces serveurs ne peut rien lire ici. */
+const MO_BOX = {f: null, ready: null, w: new Map()};
+function moBox() {
+  if (MO_BOX.ready) return MO_BOX.ready;
+  return MO_BOX.ready = new Promise(ok => {
+    const f = document.createElement('iframe');
+    f.setAttribute('sandbox', 'allow-scripts'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.title = 'recherche';
+    f.style.cssText = 'position:absolute;width:0;height:0;border:0;visibility:hidden';
+    f.srcdoc = `<script>addEventListener('message',e=>{if(e.source!==parent)return;const d=e.data||{},id=d.id,u=String(d.url||'');
+if(!['https://itunes.apple.com/','https://api.deezer.com/'].some(p=>u.startsWith(p)))return;const cb='c'+id,s=document.createElement('script');
+const end=r=>{delete window[cb];s.remove();parent.postMessage(r,'*')};window[cb]=j=>{let t='';try{t=JSON.stringify(j)}catch(x){}end({id,j:t})};
+s.onerror=()=>end({id,err:1});s.src=u+'&callback='+cb;document.head.appendChild(s)})<\/script>`;
+    f.onload = () => ok(f);
+    document.body.appendChild(f); MO_BOX.f = f;
+  });
+}
+addEventListener('message', e => {
+  if (!MO_BOX.f || e.source !== MO_BOX.f.contentWindow) return;
+  const d = e.data || {}, w = MO_BOX.w.get(d.id); if (!w) return;
+  MO_BOX.w.delete(d.id);
+  if (d.err || typeof d.j !== 'string') w.ko(new Error('net')); else try { w.ok(JSON.parse(d.j)); } catch (x) { w.ko(x); }
+});
 function moJsonp(url, ms = 4500) {
   return new Promise((ok, ko) => {
-    const cb = 'moCb' + (++MO.n), s = document.createElement('script');
-    const end = () => { clearTimeout(tm); try { delete window[cb]; } catch (e) { window[cb] = undefined; } s.remove(); };
-    const tm = setTimeout(() => { end(); ko(new Error('timeout')); }, ms);
-    window[cb] = d => { end(); ok(d); }; s.onerror = () => { end(); ko(new Error('net')); };
-    s.src = url + '&callback=' + cb; document.head.appendChild(s);
+    const id = ++MO.n, tm = setTimeout(() => { MO_BOX.w.delete(id); ko(new Error('timeout')); }, ms);
+    MO_BOX.w.set(id, {ok: d => { clearTimeout(tm); ok(d); }, ko: x => { clearTimeout(tm); ko(x); }});
+    moBox().then(f => f.contentWindow.postMessage({id, url}, '*'));
   });
 }
 // on interroge Apple et Deezer ensemble, plus les artistes de Deezer ; on écarte ce qui n'a rien à voir avec ce qu'on a tapé
@@ -487,7 +517,7 @@ async function moSong(s) {
   const st = moCovU(s.k, 300);   // pochette d'Apple connue : le lien va chez Apple Music (c'est leur image)
   if (st && !s.artD) { s.art = st; if (s.src !== 'it' || !s.url) { s.url = 'https://music.apple.com/fr/search?term=' + encodeURIComponent(s.t + ' ' + moA1(s.a)); s.src = 'it'; } }
   if (!s.art) s.art = moArts()[s.k] || '';
-  const lis = s.url ? `<a class="mo-lis" href="${esc(s.url)}" target="_blank" rel="noopener">Écouter sur ${s.src === 'dz' ? 'Deezer' : 'Apple Music'} ›</a>` : '';
+  const lis = s.url ? `<a class="mo-lis" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">Écouter sur ${s.src === 'dz' ? 'Deezer' : 'Apple Music'} ›</a>` : '';
   let h = `<div class="ds-head mo-head"><span id="mo-hcv">${moCover(s, 96, 16)}</span><div><h2>${esc(s.t)}</h2><small>${esc(s.a)}${s.y ? ' · ' + esc(s.y) : ''}${x ? (x.capo ? ` · capo ${x.capo}` : ' · sans capo') : ''}</small>${lis}</div></div>`;
   if (x) h += `<div class="ds-best"><div class="ds-bh">${mediSVG('contente', {size: 26})}<b>La version de l’équipe</b><small>préparée par Médi</small></div>
       <div class="ds-bc">${[...new Set(x.ch)].map(esc).join(' · ')}</div>
@@ -507,7 +537,7 @@ async function moSong(s) {
   if (!s.art && navigator.onLine !== false) try {   // la vraie pochette, si on la trouve
     const r = (await moOnline(s.t + ' ' + moA1(s.a))).songs.find(r => moKey(r.t, r.a) === s.k);
     if (r && r.art) { moArtSave(s.k, r.art); const c = $('mo-hcv'); if (c) c.innerHTML = moCover({...s, art: r.art}, 96, 16);
-      if (r.url && !s.url) { const d = document.querySelector('#ds-song .mo-head > div'); if (d && !d.querySelector('.mo-lis')) d.insertAdjacentHTML('beforeend', `<a class="mo-lis" href="${esc(r.url)}" target="_blank" rel="noopener">Écouter sur ${r.src === 'dz' ? 'Deezer' : 'Apple Music'} ›</a>`); } }
+      if (r.url && !s.url) { const d = document.querySelector('#ds-song .mo-head > div'); if (d && !d.querySelector('.mo-lis')) d.insertAdjacentHTML('beforeend', `<a class="mo-lis" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">Écouter sur ${r.src === 'dz' ? 'Deezer' : 'Apple Music'} ›</a>`); } }
   } catch (e) {}
 }
 const MO_ARGS = [];
