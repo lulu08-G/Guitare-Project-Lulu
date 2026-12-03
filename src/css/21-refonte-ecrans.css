@@ -109,15 +109,10 @@
 #v-ed .qc-sugg button{min-height:36px;border:0;border-radius:18px;background:var(--bulle);color:var(--bulle-ink);font:700 15px var(--display)}
 .ed-rcard{background:var(--card);border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:16px}
 .ed-rcard .ed-rec{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:76px;border-radius:38px;background:var(--gold);color:var(--ink);font:800 19px var(--display);border:0;box-shadow:none;padding:0 20px}
-.ed-rec-dot{width:34px;height:34px;border-radius:17px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
-.ed-rec-dot::before{content:'';width:14px;height:14px;border-radius:7px;background:var(--gold)}
-.ed-cells{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;font-size:12px;font-weight:600;color:var(--cream3);text-align:center}
-.ed-cells span{display:flex;flex-direction:column;gap:8px}
-.ed-cells i{display:block;height:46px;border-radius:12px;background:var(--card2)}
-.ed-cells .o i{background:#221f26}
+
 .ed-rcard .ed-alt{display:flex;gap:8px;justify-content:flex-start}
 .ed-rcard .ed-alt button{min-height:40px;padding:0 14px;border-radius:20px;background:var(--card2);color:var(--cream);font-size:14px;font-weight:600}
-.ed-rcard .ed-rec .ed-rec-dot{flex:0 0 34px;width:34px;height:34px;padding:0;margin:0;background:var(--ink)}
+
 .ed-rcard .ed-rec b{flex:none;font:inherit}
 
 /* ── La fiche ── */
@@ -143,8 +138,7 @@
 #v-sheet .parts-view .pv-block>.pv-hdr,#v-sheet.all .parts-view .pv-block>.pv-hdr{display:flex;align-items:center;justify-content:space-between;background:none;border:0;padding:0 0 12px}
 #v-sheet.solo .parts-view .pv-block>.pv-hdr .pv-name{visibility:hidden}
 #v-sheet .parts-view .pv-name{font:600 14px var(--sans)!important;text-transform:none!important;letter-spacing:0!important;color:var(--cream3)}
-#v-sheet .pv-edit{width:auto;height:32px;padding:0 10px;border:0;background:none;color:var(--cream3);font-size:13px;font-weight:600}
-#v-sheet .pv-edit::after{display:none}
+
 #v-sheet .chords-row,#v-sheet.compact .chords-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
 body:not(.diag-on) #v-sheet .parts-view .chord-cell{background:none!important;border:0!important;border-radius:0;padding:0!important;box-shadow:none!important;min-width:0;width:auto}
 #v-sheet .parts-view .chord-cell .cn{font:800 28px/1.1 var(--display)!important;letter-spacing:-.02em;color:var(--cream);margin:0}
@@ -152,8 +146,7 @@ body:not(.diag-on) #v-sheet .parts-view .chord-cell{background:none!important;bo
 body:not(.diag-on) #v-sheet .chord-cell svg{display:none}
 body.diag-on #v-sheet .chords-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
 body.diag-on #v-sheet .chord-cell{background:var(--card2);border-radius:18px;padding:8px 4px}
-#v-sheet .pv-way{margin-top:14px;gap:10px}
-#v-sheet .pv-wl{display:none}
+
 #v-sheet .pv-pl{order:-1;width:44px;height:44px}
 #v-sheet .pv-take{font-size:12px}
 #v-sheet .sv-more{border-top:0;margin-top:10px}
@@ -357,18 +350,11 @@ body.mj-on{overflow:hidden}
 .mtg-c.now{box-shadow:inset 0 0 0 2px var(--cream)}
 .mt-low{justify-content:flex-start}.mt-low .mt-tempo2.sm{margin-left:auto}
 .mt-styles button.on{background:var(--cream);color:var(--bg);font-weight:800}
-.mt-pat{width:100%}
+
 @media(prefers-reduced-motion:reduce){#v-metro .mt-core::after,.mt-pal .pv{animation:none!important}}
 
 /* ── S'entraîner ── */
-.tr-head{display:flex;align-items:center;justify-content:space-between;max-width:1000px;margin:0 auto;padding:16px 24px 6px}
-.tr-head h1{font:800 32px var(--display);letter-spacing:-.02em;color:var(--cream)}
-.tr-metro{width:44px;height:44px;border-radius:22px;background:var(--card);border:0}
-.tr-metro svg{width:22px;height:22px;stroke:var(--cream)}.tr-metro .o{stroke:var(--gold);stroke-width:2.2}
-.subnav.tr-seg{max-width:952px;margin:0 auto 6px;padding:4px;background:var(--card);border-radius:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:0;position:static}
-@media(max-width:600px){.subnav.tr-seg{margin:0 20px 6px}.tr-head{padding:16px 20px 6px}}
-.subnav.tr-seg button{min-height:36px;border-radius:18px;background:none;color:var(--cream);font-size:14px;font-weight:600;border:0;padding:0 6px}
-.subnav.tr-seg button.on{background:var(--cream);color:var(--bg);font-weight:700}
+
 @media(max-width:899px){body:has(#v-blocs.on) nav,body:has(#v-exo.on) nav{display:none}}
 .bk-now{background:var(--card);border-radius:28px;padding:16px;display:flex;flex-direction:column;gap:14px;margin:12px 0 18px}
 .bk-go{display:flex;align-items:center;gap:12px;background:var(--gold);color:var(--ink);border-radius:20px;padding:14px 16px;text-align:left;width:100%}
@@ -412,7 +398,7 @@ body.mj-on{overflow:hidden}
 @keyframes moFall{to{transform:translateY(110vh) rotate(260deg)}}
 .mo-c{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:0 24px}
 .mo-c b{font:800 24px var(--display);color:var(--cream)}.mo-c span{font-size:15px;color:var(--bulle-ink)}
-.subnav.tr-seg button{white-space:nowrap;font-size:13.5px}
+
 /* suites d'accords */
 .fl-medi{margin:14px 0}
 .fl-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -24px 14px;padding:0 24px}

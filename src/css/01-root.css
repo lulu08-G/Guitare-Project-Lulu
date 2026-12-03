@@ -60,7 +60,6 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px
 .hero h1{font-family:var(--serif);font-size:clamp(26px,4vw,38px);font-weight:800;color:var(--cream);line-height:1.15}
 .hero h1 em{color:var(--gold2);font-style:italic}
 .hero p{color:var(--cream3);font-size:13px;margin-top:6px;font-weight:300}
-.greet{font-size:13px;color:var(--cream3);margin-bottom:2px}
 
 label{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--cream3);margin-bottom:5px}
 .fg{margin-bottom:14px}
@@ -76,29 +75,19 @@ textarea{resize:vertical;min-height:68px;line-height:1.6}
 .search-bar input{border-radius:50px;padding-left:40px}
 .search-bar .ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--cream4)}
 
-.sec-lbl{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--cream3);margin:26px 0 12px}
-.sec-lbl:first-of-type{margin-top:6px}
 .pinned-row{display:flex;gap:14px;overflow-x:auto;padding:4px 4px 14px}
-.pinned-card{flex:0 0 190px;background:var(--card);border:1px solid var(--border);border-radius:var(--ra);padding:14px 16px;cursor:pointer;transition:transform .18s,box-shadow .18s;box-shadow:0 8px 18px var(--shadow)}
-.pinned-card:nth-child(odd){transform:rotate(-1deg)}
-.pinned-card:nth-child(even){transform:rotate(1.1deg);border-radius:var(--rb)}
-.pinned-card:hover{transform:translateY(-3px) rotate(0deg);box-shadow:0 14px 30px var(--shadow)}
-.pinned-card .cn{font-family:var(--serif);font-weight:600;font-size:15px;color:var(--cream)}
-.pinned-card .sub{font-size:12px;color:var(--cream3);font-style:italic;margin-top:2px}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:16px;padding-bottom:60px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--ra);padding:20px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
 .card:nth-child(even){border-radius:var(--rb)}
 .card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
-.card.c-sage::before{background:var(--sage)}.card.c-terra::before{background:var(--terra)}
-.card.c-mauve::before{background:var(--mauve)}.card.c-cream::before{background:var(--cream2)}
+
 .card:hover{background:var(--card2);transform:translateY(-3px);box-shadow:0 14px 44px var(--shadow)}
 .card.sel{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,138,42,.3)}
-.card-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;gap:8px}
-.card-actions{display:flex;gap:5px;opacity:0;transition:opacity .2s}
-.card:hover .card-actions{opacity:1}
+
 .card h3{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--cream);margin-bottom:2px}
 .card .sub{font-size:12px;color:var(--cream3);margin-bottom:12px}
-.card-corner{position:absolute;top:14px;right:14px;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--gold2);background:var(--card3);border:1px solid var(--border);border-radius:8px;padding:3px 7px}
+
 .fav-btn{background:none;color:var(--cream4);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
 .fav-btn:hover{color:var(--gold2);background:var(--card3)}
 .fav-btn.on{color:var(--gold)}
@@ -121,12 +110,10 @@ textarea{resize:vertical;min-height:68px;line-height:1.6}
 .toolbar-count{font-size:13px;color:var(--cream);font-weight:700}
 #cahier-bar{position:sticky;top:70px;z-index:30;background:var(--bg2);border-color:var(--border2);box-shadow:0 10px 28px var(--shadow)}
 @media(max-width:600px){#cahier-bar{padding:10px 12px;gap:8px}#cahier-bar .toolbar-count{flex:1 1 100%}#cahier-bar .spacer{display:none}#cahier-bar .btn{flex:1;justify-content:center;padding-left:8px;padding-right:8px}#cahier-bar #btn-print{flex:1 1 100%;min-height:46px}}
-#cahier-bar .btn svg,.sv-foot .btn svg,.hm-print svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#cahier-bar .btn svg,.hm-print svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #cahier-bar .btn{display:inline-flex;align-items:center;gap:7px}
 #cahier-bar .btn:disabled{opacity:.45;pointer-events:none}
 .hm-print{width:44px;height:44px;margin-left:auto}
-.sv-foot{display:flex;justify-content:center;padding:6px 0 22px}
-.sv-foot .btn{display:inline-flex;align-items:center;gap:8px}
 
 /* 27/11 (Lucas : « on a encore du bleu de sélectionné quand on clique ») : plus de surlignage bleu au toucher ni de
    contour au clic ; le contour reste pour le clavier (focus-visible) ; pas de sélection de texte sur les boutons */

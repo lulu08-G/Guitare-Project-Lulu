@@ -1,6 +1,6 @@
 /* ═══════ MON COFFRE (bêta, 03/12) : haut de C1 (outils + M'enregistrer), bas de C2 (prises par jour) ═══════ */
 .cof{padding-top:14px;padding-bottom:110px}
-.cof-h h1{margin:4px 2px 14px;font:800 28px var(--display);color:var(--cream);letter-spacing:-.01em}
+
 .cof-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cof-tool{display:flex;align-items:center;gap:10px;min-height:72px;padding:10px 12px;border:0;border-radius:18px;background:var(--card);color:var(--cream);text-align:left;cursor:pointer;min-width:0}
 .cof-tool:active{transform:scale(.97)}

@@ -10,10 +10,7 @@
 .filt{border:0;background:var(--card2);color:var(--cream2);border-radius:99px;min-height:34px;padding:0 14px;font-weight:600;font-size:14px}
 .filt.on{background:var(--cream);color:var(--bg)}
 .resume{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px 14px 14px 16px;cursor:pointer}
-.resume-tx{flex:1;min-width:0;display:flex;flex-direction:column}
-.resume-tx b{font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.resume-tx span{font-size:13px;font-weight:500;color:var(--cream2);margin-top:3px}
-.resume-tx i{font-style:normal;font-size:12px;font-weight:600;color:var(--cream3);margin-top:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 .resume-play{width:52px;height:52px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;flex:none}
 .resume-play svg{width:22px;height:22px;fill:currentColor;margin-left:2px}
 #home-grid{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:40px}
@@ -26,7 +23,7 @@
 .tile.a{background:var(--acc-soft);color:var(--gold)}
 #home-grid .card h3{font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:-.01em}
 #home-grid .card .sub{font-size:13px;font-weight:500;color:var(--cream2);margin-top:2px}
-#home-grid .card .card-ch{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--cream3);margin-top:4px}
+
 #home-grid .card .fav-btn,#home-grid .card .card-more{width:38px;height:38px;color:var(--cream3)}
 #home-grid .card .fav-btn svg{width:21px;height:21px;stroke-width:1.9}
 #home-grid .card .fav-btn.on{color:var(--gold)}
@@ -78,16 +75,9 @@
 #v-sheet .chord-cell,#v-sheet.all .chord-cell,#v-sheet.all.compact .chord-cell{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:8px 4px 9px}
 #v-sheet .chord-cell .cn{font-family:var(--sans);font-weight:700;letter-spacing:-.01em;color:var(--cream)}
 #v-sheet .chord-cell.now{border-color:var(--gold);box-shadow:0 0 0 1.5px var(--gold)}
-#v-sheet .pv-way{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:8px 8px 8px 14px;min-height:54px;margin-top:8px;gap:8px}
-#v-sheet .pv-wl{display:none}
+
 .rs{display:flex;align-items:center;gap:8px}
-.rs-ar{height:30px;width:auto;flex:0 1 auto;min-width:0;max-width:68%}
-.rs-a{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:opacity .12s}
-.rs-a.d{stroke:var(--cream)}.rs-a.u{stroke:var(--gold)}.rs-a.off{opacity:.25}
-.rs-n{flex:1;min-width:0;text-align:right;font-size:12px;font-weight:500;color:var(--cream2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rs-tg{width:32px;height:38px;background:none;color:var(--cream3);display:grid;place-items:center;flex:none}
-.rs-tg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
-.rs-tg.on svg{transform:rotate(180deg)}
+
 #v-sheet .pv-pl{width:38px;height:38px;background:var(--acc-soft);color:var(--gold)}
 #v-sheet .pv-pl.on{background:var(--gold);color:var(--ink)}
 
@@ -97,9 +87,7 @@
 .sv-play.create{background:var(--card2);border:0;color:var(--cream);box-shadow:none}
 .sv-links{border-bottom-color:var(--border)}
 .sv-links button{font-weight:600;color:var(--cream3)}
-.more-grid button{background:var(--card);border:1px solid var(--border);border-radius:14px}
-.more-grid button:hover{background:var(--card2)}
-.more-grid svg{stroke:var(--gold)}
+
 .toolbar,.row-go{background:var(--card)}
 #cahier-bar{background:var(--card2);border:0;border-radius:14px}
 .toast{background:var(--cream);color:var(--bg);border-radius:12px;font-weight:600}
@@ -117,12 +105,11 @@
 /* titres d'écran, segments */
 .hero h1{font-family:var(--sans);font-weight:800;letter-spacing:-.03em}
 .hero h1 em{font-style:normal;color:inherit}
-.subnav button,.subnav.seg-big button{background:var(--card2);border:0;color:var(--cream2);font-weight:600}
-.subnav.seg-big button.on,.subnav button.on{background:var(--cream);color:var(--bg)}
+
 /* éléments collants : la barre du haut fait 54 px sur téléphone, et n'existe plus sur PC */
-.ed-top,.at-top,.subnav.seg-big{top:54px}
+.ed-top,.at-top{top:54px}
 @media(min-width:900px){
-  .ed-top,.at-top,.subnav.seg-big{top:0}
+  .ed-top,.at-top{top:0}
   .ed-dock{left:232px}
   .hm-print{margin-left:auto}
   .hm-top{padding-top:26px}
@@ -149,13 +136,7 @@
 }
 /* rythme « temps par temps » : une case par croche, 1 + 2 + 3 + 4 + */
 .rt{display:grid;gap:6px;margin:10px 0 4px}
-.rt-bar{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px}
-.rt-c{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0 6px;border-radius:8px;background:var(--card2)}
-.rt-c i{font-style:normal;font-size:11px;font-weight:700;line-height:1;color:var(--cream3)}
-.rt-c.b i{color:var(--cream)}
-.rt-c svg{width:16px;height:22px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.rt-c .d{stroke:var(--cream)}.rt-c .u{stroke:var(--gold)}.rt-c .x{stroke:var(--cream3)}.rt-c .o{fill:var(--cream4);stroke:none}
-.rt-c.on{background:var(--acc-soft);box-shadow:inset 0 0 0 1.5px var(--gold)}
+
 /* PC : vue « Tout » en deux colonnes de parties, chacune empilée (nom, accords, rythme) */
 @media(min-width:900px){
   #v-sheet.all .parts-view{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;align-items:start}

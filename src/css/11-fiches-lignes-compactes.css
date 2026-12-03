@@ -21,7 +21,7 @@
 .card-txt{flex:1;min-width:0}
 .card h3{font-size:17px;margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .sub{font-size:13px;margin-bottom:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .card-ch{font-family:var(--mono);font-size:12px;color:var(--gold2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 .card .fav-btn,.card .card-more{width:40px;height:40px}
 .card-more{background:none;color:var(--cream3);font-size:22px;font-weight:800;border-radius:50%;line-height:1;display:flex;align-items:center;justify-content:center}
 .card-more:hover{background:var(--card3);color:var(--cream)}
@@ -33,7 +33,7 @@
 .card-acts button{flex:1;min-height:44px;border-radius:50px;background:var(--card2);border:1px solid var(--border);color:var(--cream);font-size:13px;font-weight:700}
 .card-acts button.danger{color:var(--terra)}
 .card .chk{margin-right:2px}
-.ed-chords{margin:10px 0 4px}.ed-chords input{min-height:46px;font-size:16px}
+
 .at-card{flex-wrap:wrap}.at-card .at-create{flex:1 0 100%;min-height:44px}
 @media(max-width:899px){.hide-m{display:none!important}.hm-w{display:none}.hm-top h1 small{margin:0;font-size:15px}.hm-top{padding-top:12px}}
 
@@ -90,7 +90,7 @@ details.det-in>:not(summary){animation:detIn var(--t-slow) var(--ease-out) both}
 @media (prefers-reduced-motion:reduce){
   :root{--t-fast:1ms;--t-mid:1ms;--t-slow:1ms}
   *,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important}
-  .ed-dot,.rec-dot,.cap-blob-ring,.tt-live{animation:none!important}
+  .ed-dot,.rec-dot,.tt-live{animation:none!important}
   details::details-content{transition:none!important}
 }
 

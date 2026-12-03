@@ -46,9 +46,7 @@
 .lb3-pl{flex:none;width:44px;height:44px;border:0;border-radius:22px;background:var(--card2);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .lb3-pl.on .medi{animation:lb3Hop .45s ease-in-out 2}
 @keyframes lb3Hop{50%{transform:translateY(-4px)}}
-.lb3-way{flex:none;display:flex;padding:3px;border-radius:22px;background:var(--card2)}
-.lb3-way button{height:38px;padding:0 11px;border:0;border-radius:19px;background:none;color:var(--cream3);font:700 13px var(--sans);cursor:pointer}
-.lb3-way button.on{background:var(--gold);color:var(--ink)}
+
 #fp-pop.lb3-pop .cg-tiles{grid-template-columns:repeat(3,1fr);gap:8px}
 #fp-pop.lb3-pop .cg-tile{background:var(--card3);min-height:100px;gap:4px;padding:10px 4px;font:700 14px var(--sans)}
 #fp-pop.lb3-pop .cg-tile svg{width:30px;height:30px}

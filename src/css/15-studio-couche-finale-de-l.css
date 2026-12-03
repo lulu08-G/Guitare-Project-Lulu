@@ -14,8 +14,6 @@ h1,h2,h3,h4{letter-spacing:-.02em}
 .modal{box-shadow:0 30px 80px rgba(0,0,0,.6);border:1px solid var(--border)}
 input[type=text],input[type=number],input[type=url],select,textarea{border-color:var(--border);background:var(--card2)}
 input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--acc-soft)}
-.sec-lbl{color:var(--cream3);font-size:12px;font-weight:700;letter-spacing:.08em;margin:20px 0 8px}
-.subnav.seg-big button.on,.subnav button.on{box-shadow:none}
 
 /* ── barre du haut (téléphone) : un simple titre ── */
 nav{background:var(--nav-bg);border-bottom:0;height:54px;padding:0 20px}

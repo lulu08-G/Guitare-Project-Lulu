@@ -21,10 +21,7 @@
 .mn-n.v3 .gl:after{content:"";position:absolute;left:50%;top:100%;width:3px;height:44px;margin-left:-1.5px;border-radius:2px;background:linear-gradient(var(--c),transparent);opacity:.7}
 @keyframes mnUp3{0%{transform:translate(0,0) scale(.5);opacity:0}12%{opacity:1}100%{transform:translate(calc(var(--sx) * .25),-175px) scale(1)}}
 /* les éclats */
-.mn-sp{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--c);pointer-events:none;z-index:1;animation:mnSp .55s cubic-bezier(.2,.8,.4,1) forwards}
-.mn-sp.v2{width:3px;height:11px;margin:-5.5px 0 0 -1.5px;border-radius:2px;transform:rotate(calc(var(--a) + 90deg))}
-.mn-sp.v1{background:none;box-shadow:inset 0 0 0 1.6px var(--c)}
-.mn-sp.v3{animation-duration:.8s}
+
 @keyframes mnSp{0%{translate:0 0;scale:.4;opacity:1}70%{opacity:1}100%{translate:var(--dx) var(--dy);scale:1;opacity:0}}
 @media(prefers-reduced-motion:reduce){.mn-n *{animation-duration:.01s!important}}
 

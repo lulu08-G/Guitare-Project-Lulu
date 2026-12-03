@@ -1,7 +1,6 @@
 /* ═══════ TUTOS DE LA FICHE (bêta, 29/11) : 39-9956-perso-tutos.js ═══════ */
 #fp-tplayer{display:none}
-.ft-plus{width:38px;height:38px;border-radius:19px;border:1.5px dashed var(--cream3);background:none;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;color:var(--cream2);flex:none;cursor:pointer}
-.ft-plus:hover{border-color:var(--gold);color:var(--gold)}
+
 /* une vidéo : le même dessin dans la fiche et dans la bulle */
 .ft-it{display:flex;gap:11px;align-items:flex-start;width:100%;border:0;background:none;color:var(--cream);text-align:left;padding:4px;border-radius:14px;cursor:pointer}
 .ft-it:hover{background:rgba(255,255,255,.04)}
@@ -41,12 +40,7 @@ body.ft-on #ft-dim{opacity:1}body.ft-on #ft{transform:none}
 .ft-said{display:flex;align-items:flex-end;gap:8px}.ft-said p{margin:0;font-size:13px;line-height:1.4;color:var(--bulle-ink);background:var(--bulle);border-radius:13px 13px 13px 4px;padding:8px 11px}
 .ft-demo{margin:4px 0 0;font-size:11.5px;color:var(--cream4);text-align:center}
 /* une vidéo ouverte */
-.ft-add{display:flex;align-items:center;gap:10px;background:var(--gold);color:var(--ink);border-radius:18px;padding:10px 12px;border:0;text-align:left;margin-right:40px;cursor:pointer;flex:none}
-.ft-add .pl{width:34px;height:34px;border-radius:17px;background:rgba(18,16,20,.15);display:flex;align-items:center;justify-content:center;flex:none}
-.ft-add svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.ft-add b{font:800 16px var(--display);display:block}.ft-add small{font-size:12px;font-weight:600;opacity:.75}
-.ft-add.done{background:var(--card3);color:var(--cream);cursor:default}.ft-add.done .pl{background:var(--gold);color:var(--ink)}
-.ft-add:not(.done):active{transform:scale(.98)}
+
 .ft-vid{position:relative;aspect-ratio:16/9;width:auto;margin:0 -14px 2px;flex:none;background-color:#000}
 .ft-vid.v{aspect-ratio:auto;flex:1 0 auto;min-height:54vh}
 .ft-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -110,7 +104,7 @@ body.ft-on{overflow:hidden}
 .ft-x{position:absolute;right:4px;top:50%;width:28px;height:28px;margin-top:-14px;border:0;border-radius:14px;background:none;cursor:pointer;padding:0;opacity:.55;transition:opacity .15s,background .15s}
 .ft-x:before,.ft-x:after{content:"";position:absolute;left:9px;top:13.2px;width:10px;height:1.6px;border-radius:1px;background:var(--cream3);transform:rotate(45deg)}.ft-x:after{transform:rotate(-45deg)}
 .ft-x:hover,.ft-x:focus-visible{opacity:.95;background:rgba(255,255,255,.06)}
-.ft-undo{border:0;background:none;color:var(--gold);font:800 13px var(--sans);margin-left:14px;cursor:pointer;pointer-events:auto}
+
 .ft-full .ft-url{padding:7px 12px}
 /* E1 : le rond qui enregistre */
 /* N3 pour toute l'appli : la notif est la bulle de Médi (29/11) */

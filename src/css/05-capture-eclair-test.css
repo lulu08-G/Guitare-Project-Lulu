@@ -1,16 +1,6 @@
 /* ── CAPTURE ÉCLAIR (test) ── */
-.test-badge{display:inline-block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--terra);background:rgba(229,72,77,.14);border:1px solid rgba(229,72,77,.3);border-radius:20px;padding:2px 9px;margin-left:8px;vertical-align:middle}
-.cap-wrap{display:flex;flex-direction:column;align-items:center;padding:10px 0 4px;text-align:center}
-.cap-blob{position:relative;width:88px;height:88px;margin:14px 0}
-.cap-blob-ring{position:absolute;inset:-9px;border-radius:44% 56% 52% 48%;border:1.5px solid rgba(255,138,42,.35);animation:capPulse 1.8s ease-in-out infinite}
-.cap-blob-core{width:88px;height:88px;border-radius:46% 54% 50% 50%;background:radial-gradient(circle at 35% 30%,var(--gold) 0%,var(--terra) 75%);box-shadow:0 10px 26px var(--shadow);display:flex;align-items:center;justify-content:center;color:var(--ink)}
-.cap-blob-core svg{width:26px;height:26px}
+
 @keyframes capPulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.12);opacity:.25}}
-.cap-timer{font-family:var(--mono);font-size:13px;color:var(--cream3);margin-top:2px}
-.cap-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
-.cap-chip{font-family:var(--serif);font-weight:600;padding:8px 16px;border-radius:14px 8px 14px 8px;background:rgba(111,207,151,.14);border:1.5px solid var(--sage);color:var(--sage);cursor:pointer;transition:transform .12s}
-.cap-chip:hover{transform:translateY(-2px)}
-.cap-chip:nth-child(even){border-radius:8px 14px 8px 14px}
 
 /* ── COURS ── */
 .cours-p{font-size:14px;line-height:1.75;color:var(--cream2);margin-bottom:12px}
@@ -57,7 +47,7 @@
 .exo-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
 .exo-stats .sv-stat{padding:12px 8px}
 .exo-stats .sv-stat .v{font-size:20px}
-.exo-mode{margin-bottom:20px}
+
 .axis-sec{margin-bottom:28px}
 .axis-t{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--cream)}
 .axis-t i{width:12px;height:12px;border-radius:50%;flex-shrink:0}

@@ -8,15 +8,9 @@
 .nav-right{display:flex;gap:10px;align-items:center}
 #nav-title{display:none;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--cream)}
 #tabbar{display:none}
-.subnav{display:flex;gap:6px;max-width:1000px;margin:14px auto 0;padding:0 24px}
-.subnav button{flex:0 1 auto;min-height:44px;padding:0 18px;border-radius:50px;border:1px solid var(--border);background:var(--card2);color:var(--cream2);font-size:14px;font-weight:700}
-.subnav button.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
-#v-atelier .subnav{max-width:1280px;padding:0 16px}
+
 /* ── S'ENTRAÎNER : grand segment collant, carte héro, leçons ── */
-.subnav.seg-big{position:sticky;top:62px;z-index:25;max-width:1000px;padding:8px 24px;margin-top:0;background:var(--bg)}
-.subnav.seg-big button{flex:1;min-height:44px;border:0;background:var(--card2);border-radius:0;font-size:15px;font-weight:800;color:var(--cream3)}
-.subnav.seg-big button:first-child{border-radius:50px 0 0 50px}.subnav.seg-big button:last-child{border-radius:0 50px 50px 0}
-.subnav.seg-big button.on{background:var(--gold);color:var(--ink)}
+
 .cl-t{font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--cream3);margin:18px 0 8px}
 /* pastilles de nom de partie dans l'éditeur (même préfixe que l'ancien parcours, mais toujours utilisées) */
 .pc-chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:50px;background:color-mix(in srgb,var(--cream) 9%,transparent);color:var(--cream2);border:1px solid var(--border)}
@@ -25,23 +19,12 @@
 .les b{font-family:var(--serif);font-size:16px;font-weight:600}.les small{margin-left:auto;font-size:12px;color:var(--cream3)}
 .les-n{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--border2);font:700 13px/27px var(--sans);text-align:center;color:var(--cream3);flex:none}
 .les-n.d{background:var(--sage);border-color:var(--sage);color:#fff}
-.cl-more{display:block;width:100%;min-height:44px;margin:6px 0 20px;background:none;color:var(--gold2);font-size:13px;font-weight:700}
+
 .row-go{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 14px;margin-bottom:8px;border-radius:16px;background:var(--card);border:1px solid var(--border);text-align:left;color:var(--cream)}
 .row-go:hover{background:var(--card2)}.row-go b{display:block;font-family:var(--serif);font-size:16px}.row-go small{display:block;font-size:12px;color:var(--cream3)}
 .row-go i{margin-left:auto;font-style:normal;font-size:22px;color:var(--cream4)}
 .rg-ic{width:40px;height:40px;border-radius:12px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
-@media(max-width:899px){.subnav.seg-big{padding:8px 16px;overflow:visible}}
-.more-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:6px 0 40px}
-.more-grid button{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;border-radius:var(--rs);background:var(--card);border:1px solid var(--border);text-align:left;color:var(--cream)}
-.more-grid button:hover{background:var(--card2)}
-.more-grid b{display:block;font-size:16px;font-family:var(--serif)}
-.more-grid small{display:block;font-size:13px;color:var(--cream3);margin-top:1px}
-.more-grid:first-child{padding-bottom:8px}
-.more-beta h2{font-family:var(--serif);font-size:18px;color:var(--cream2);display:flex;align-items:center;gap:8px}
-.more-beta h2 span{font-family:var(--sans,inherit);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid var(--border);color:var(--gold2)}
-.more-beta p{font-size:13px;color:var(--cream3);margin-top:2px}
-.more-beta+.more-grid button{opacity:.82}
-.more-grid svg{width:26px;height:26px;flex-shrink:0;stroke:var(--gold2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
 @media(max-width:899px){
   .nav-links{display:none}
   #nav-title{display:block}
@@ -60,8 +43,8 @@
   body.playing #app-shell,body:has(#v-ed.on) #app-shell{padding-bottom:0}
   .toast{bottom:84px;right:50%;transform:translate(50%,90px)}
   .toast.show{transform:translate(50%,0)}
-  .subnav{padding:0 14px;margin-top:10px;overflow-x:auto}
-  #v-atelier .subnav{padding:0 14px}
+  
+  
 }
 /* Confidentialité */
 .priv{max-width:640px}
@@ -75,8 +58,7 @@
 .onb{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
 .onb-card{position:relative;width:100%;max-width:420px;min-height:420px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-top:56px}
 .onb-skip{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:8px;min-height:44px;padding:0 12px;background:none;border:0;color:var(--cream3);font:inherit;font-size:15px;cursor:pointer}
-.onb-ico{width:96px;height:96px;border-radius:28px;background:var(--card2);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
-.onb-ico svg{width:44px;height:44px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
 .onb h2{font-size:28px;font-weight:800;color:var(--cream);letter-spacing:-.01em}
 .onb p{font-size:16px;line-height:1.55;color:var(--cream2);max-width:340px}
 .onb-dots{display:flex;gap:8px;margin:12px 0 6px}

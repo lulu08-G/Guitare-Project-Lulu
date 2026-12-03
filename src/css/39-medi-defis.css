@@ -151,7 +151,7 @@ body.ds-beta #v-disc #disc-body{display:flex;flex-direction:column;gap:24px}
 
 /* ── le profil ── */
 body.ds-beta #v-plus .hm-top{display:none}
-.pf-tool{display:flex;justify-content:flex-end;margin:6px 0 4px}
+
 .pf-gear{width:44px;height:44px;border-radius:22px;border:0;background:var(--card2);color:var(--cream2);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .pf-cover{border-radius:22px;padding:14px;background:color-mix(in srgb,var(--tint) 16%,var(--card))}
 .pf-ch{display:flex;align-items:flex-end;gap:12px}
@@ -176,7 +176,7 @@ body.ds-beta #v-plus .hm-top{display:none}
 .pf-tabs button.on{color:var(--cream);border-bottom-color:var(--gold)}
 .pf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-bottom:24px}
 @media(min-width:700px){.pf-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.pf-tk{position:relative;display:block}.pf-tk i{position:absolute;right:6px;bottom:6px;width:28px;height:28px;border-radius:14px;background:rgba(0,0,0,.5);color:var(--cream);display:flex;align-items:center;justify-content:center}
+
 .pf-empty{color:var(--cream3);font-size:14px}
 .pf-setb .mo-g{margin-top:16px}
 .prf-song:focus-visible,.pf-chip:focus-visible,.pf-gear:focus-visible,.pf-nm:focus-visible,.pf-bio:focus-visible,.pf-medi:focus-visible,.pf-tabs button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
@@ -186,7 +186,6 @@ body.ds-beta #plus-body{max-width:720px;margin:0 auto}
 /* Mes prises : les mêmes cartes que dans la fiche (Lucas, 30/11) */
 .pf-grid.tk{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:700px){.pf-grid.tk{grid-template-columns:repeat(4,minmax(0,1fr))}}
-
 
 /* 03/12 (profil 1, pastilles 1) */
 .pf-cover.p1{position:relative}

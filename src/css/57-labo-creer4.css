@@ -21,12 +21,7 @@
 .lb4-ad button b{font:700 13.5px var(--sans)}
 .lb4-ad .pv{display:flex;gap:2px;height:42px;align-items:center}
 .lb4-ad .pv svg{height:42px;width:auto}
-.lb4-tab{width:70px!important;height:36px!important}
-.lb4-tab .l path{stroke:var(--cream4);stroke-width:1}
-.lb4-tab text{fill:var(--gold);font:800 7px var(--sans)}
+
 .lb4-rows{display:flex;flex-direction:column;gap:8px;margin:0 -16px;padding-bottom:6px}
-.lb4-rw{display:flex;gap:6px;overflow-x:auto;padding:0 16px;scrollbar-width:none;scroll-snap-type:x proximity}
-.lb4-rw::-webkit-scrollbar{display:none}
-.lb4-rw .cp-cell{flex:none;width:74px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:0;border-radius:12px;padding:6px 2px 4px;color:var(--cream);cursor:pointer;scroll-snap-align:start}
-.lb4-rw .cp-cell b{font:800 15px var(--display)}
+
 @media (prefers-reduced-motion:reduce){.lb4 .lb4-go .rd{animation:none}}

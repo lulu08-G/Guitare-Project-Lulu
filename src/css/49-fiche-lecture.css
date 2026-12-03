@@ -14,7 +14,6 @@ body.beta #v-sheet.flr .fp-sec:has(.fp-empty),body.beta #v-sheet.flr .fp-tutos:h
 .flr-ht{min-width:0;flex:1}
 .flr-ht h2{font:800 24px/1.1 var(--display);color:var(--cream);margin:0;text-wrap:balance}
 .flr-ht p{font:500 13.5px/1.35 var(--sans);color:var(--cream2);margin:5px 0 0}
-.flr-nt{border-left:3px solid var(--card3);padding:3px 0 3px 12px;margin:16px 0 8px;font:400 14px/1.45 var(--sans);color:var(--cream2);white-space:pre-wrap}
 
 /* la pilule « Modifier » (lecture) */
 .flr-edit{align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px 0 13px;border:0;border-radius:22px;background:var(--card2);color:var(--cream);font:700 14.5px var(--sans);white-space:nowrap}
@@ -119,7 +118,7 @@ body.beta #v-sheet.flr .flr-way.has{display:flex}
 .flr-ap .cn{position:absolute;top:0;font:800 13px/1 var(--display);color:var(--cream);padding-left:2px}
 .flr-ap .bar{position:absolute;top:14px;bottom:4px;width:1px;background:var(--card3)}
 .flr-ap .str{position:absolute;left:-4px;right:0;height:1px;margin-top:-.5px;background:color-mix(in srgb,var(--cream) 30%,var(--card))}
-.flr-ap .s2{height:1.2px}.flr-ap .s3{height:1.5px}.flr-ap .s4{height:1.9px}.flr-ap .s5{height:2.3px;margin-top:-1px}.flr-ap .s6{height:2.8px;margin-top:-1.4px}
+.flr-ap .s2{height:1.2px}.flr-ap .s3{height:1.5px}.flr-ap .s4{height:1.9px}.flr-ap .s5{height:2.3px;margin-top:-1px}
 .flr-ap .nt{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;color:var(--cream)}
 .flr-ap .nt.bs{width:13px;height:13px;margin:-6.5px 0 0 -6.5px}
 .flr-ap .nt svg{display:block;width:100%;height:100%;fill:currentColor;transform:rotate(-14deg)}

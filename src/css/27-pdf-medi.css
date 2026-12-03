@@ -9,7 +9,7 @@
 .ppm .modal-t{margin:0}
 .ppm-medi .bulle{font-size:14px;line-height:1.4}
 .ppm-q{display:flex;flex-direction:column;gap:8px}
-.ppm-ql{font:800 15px var(--display);color:var(--cream)}
+
 .ppm-os{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
 .ppm-o{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:44px;padding:10px 12px;border-radius:16px;border:2px solid transparent;background:var(--card2);color:var(--cream);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
 .ppm-o.on{border-color:var(--gold);background:var(--acc-soft)}
@@ -62,7 +62,7 @@
   .ppm-v.pgt{width:22px;padding:4px}
   .ppm-ot b{font-size:13px}.ppm-ot small{font-size:11px}
   .ppm-t{padding-right:52px}.ppm-tg{top:50%;margin-top:-10px}
-  .ppm-ql{font-size:14px}
+  
   #pp-preview{zoom:.4}
   /* tout tient sur un écran, sans défiler (Lucas, 26/11) : les choix gardent leur taille, l'aperçu prend la place qui reste */
   .ppm-l{flex:none;overflow:visible;gap:8px;padding-bottom:0}

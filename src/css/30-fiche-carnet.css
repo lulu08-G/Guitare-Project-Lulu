@@ -73,10 +73,7 @@ body.beta #v-sheet.fb.solo .pv-hdr:not(:has(.fs-simp,.pv-take)){display:none}
 .fb-bmini:not(.on) .bd{filter:grayscale(1);opacity:.4}
 .fb-bmini:not(.on){border-color:var(--border)}
 .fb-bmini.on{border-color:rgba(255,138,42,.55)}
-.fb-arw{display:flex;align-items:center;justify-content:center;border:1px solid var(--border2);background:none;color:var(--cream3);cursor:pointer}
-.fb-arw svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.fb-arw.on{color:var(--gold);border-color:rgba(255,138,42,.55)}
-.fb-tab.fb-arw{left:0;width:30px;padding:0}
+
 /* la fiche statique : le bouton flèches à gauche des blocs */
 .fs-stat.fs-rh{display:flex;align-items:flex-start;gap:12px;position:relative;overflow:visible}
 .fs-rh .fs-sc{flex:1}
@@ -152,8 +149,7 @@ body.beta #v-sheet.fb.solo .pv-hdr:not(:has(.fs-simp,.pv-take)){display:none}
 #v-sheet .l26-ko,#v-sheet .l26-h .l26-ko{display:none}   /* « retire le fond noir des flèches » (Lucas, 27/11) */
 .l26-lc.nx{opacity:.7}   /* l'accord suivant, déjà affiché dans l'autre place */
 #v-sheet .l26-ep .l26-vib.on{stroke:var(--cream3)!important;opacity:.75}   /* les cordes vibrent sans couleur (Lucas, 27/11) */
-.fs-dance{display:flex;align-items:center;justify-content:center}
-.fs-dance .medi{width:40px;height:auto}
+
 /* le bouton ▶ Médi qui se relève et danse (fiche statique) */
 .fs-pm2 .rot{transform-box:view-box;transform-origin:100px 111px;transform:rotate(-90deg);transition:transform .42s cubic-bezier(.3,1.25,.5,1)}
 .fs-pm2 .mb{fill:#5a3010;transition:fill .45s}

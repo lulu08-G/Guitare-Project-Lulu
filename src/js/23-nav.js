@@ -7,7 +7,6 @@ function go(v) {
   if (v !== 'metro' && metroPlaying) stopMetro();
   if (v !== 'labo') labStop();
   if (v !== 'ed' && cp.ed) { cp.ed = false; const sh = $('cp-sheet'); if (sh) { sh.classList.remove('on'); sh.innerHTML = ''; } }   // quitter le métronome coupe le son (19/11)
-  if (v !== 'import') stopCapture();
   coursStop();
   exoStop();
   lvStop();
@@ -31,7 +30,6 @@ function go(v) {
   if (v === 'exo') exoRender();
   if (v === 'tuto') renderTuto();
   if (v === 'atelier') atOpen();
-  if (v === 'tools') { $('tools-hero').innerHTML = toolsHeroSVG(); renderTools(); }
   if (v === 'metro') renderMetroAll();
   if (v === 'tuner') { renderTunerStrings(); startTuner(); }
   if (v === 'plus') renderPlus();

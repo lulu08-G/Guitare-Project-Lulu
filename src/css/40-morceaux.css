@@ -13,7 +13,7 @@
 .mo-h,.mo-off{font-size:12px;color:var(--cream3);padding:6px 8px 4px;display:flex;align-items:center;gap:7px}
 .mo-off i{width:7px;height:7px;border-radius:50%;background:var(--cream3)}
 .mo-cv{display:block;object-fit:cover;flex:none;background:var(--card3)}
-.mo-noimg{visibility:hidden}
+
 #mo-link{display:flex;flex-direction:column;gap:10px;margin:8px 0 4px}
 #mo-link:empty{display:none}
 .mo-chosen{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:8px}

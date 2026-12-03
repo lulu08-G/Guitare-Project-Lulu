@@ -22,14 +22,11 @@ h1,h2,.hm-top h1,#nav-title,.logo-text{font-family:var(--display)}
 .medi .mb{fill:var(--gold)}.medi .me{fill:var(--ink)}.medi .ms{fill:none;stroke:var(--ink);stroke-width:10;stroke-linecap:round}
 .medi .mv{transform-box:fill-box;transform-origin:50% 100%}
 .medi .mc{transform-box:fill-box;transform-origin:50% 50%}
-.medi.a-breathe .mv{animation:mdBreathe 2.6s ease-in-out infinite}
-.medi.a-breathe .mc,.medi.a-blink .mc{animation:mdBlink 4.2s linear infinite}
+
 .medi.a-jump .mv{animation:mdJump 1.4s cubic-bezier(.3,.7,.4,1) 1}
-.medi.a-tilt .mv{animation:mdTilt 3.2s ease-in-out infinite}
-.medi.a-look .mc{animation:mdLook 3.2s ease-in-out infinite}
+
 .medi.a-hop .mv{animation:mdHop var(--beat,.6667s) linear infinite}
-.medi.a-vivant .mv{animation:mdJump 1.2s cubic-bezier(.3,.7,.4,1) .2s 1 both,mdVivant 8s ease-in-out 1.6s infinite}
-.medi.a-vivant .mc{animation:mdVivEyes 8s ease-in-out 1.6s infinite}
+
 svg.medi.poke .mv{animation:mdPoke .9s cubic-bezier(.3,.7,.4,1) 1}
 svg.medi.poke .mc{animation:mdPokeEyes .9s linear 1}
 @keyframes mdPoke{0%{transform:none}12%{transform:scale(1.12,.86)}38%{transform:translateY(-26px) rotate(-6deg) scale(.95,1.07)}60%{transform:scale(1.12,.86)}76%{transform:scale(.97,1.03)}100%{transform:none}}
