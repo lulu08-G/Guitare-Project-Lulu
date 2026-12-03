@@ -22901,15 +22901,14 @@ const LB4_TAB = '<svg class="lb4-tab" viewBox="0 0 70 36" aria-hidden="true"><g 
   + [[8, 5, '0'], [20, 4, '2'], [32, 3, '2'], [44, 2, '1'], [56, 1, '0']].map(([x, s, t]) => `<text x="${x}" y="${5.5 + s * 6}">${t}</text>`).join('') + '</svg>';
 const LB4_H = [.35, .6, .85, .5, .95, .45, .7, 1, .55, .4, .85, .6, .35, .9, .5, .75, .45, .65, .95, .5, .4, .8, .55, .7, .9, .45, .6, .85];
 
-/* ── R3A ── */
+/* ── R3A ── (03/12, Lucas : plus de petit Médi à gauche, la barre en pointillés et Médi au rond rouge suffisent) */
 function lb4Rec() {
   if (!lb3Lab()) return;
   document.querySelectorAll('#parts-ed .cr-rh .fp-rh0.lb3-rec:not(.lb4)').forEach(r0 => {
     r0.classList.add('lb4');
     const oc = (r0.getAttribute('onclick') || '').replace(".fp-recm", '.lb4-go');
     r0.setAttribute('onclick', oc); r0.setAttribute('aria-label', 'Enregistrer mon rythme');
-    r0.innerHTML = `<span class="lb4-l">${LB4_WAVE}${mediSVG('neutre', {size: 24, anim: 'still'})}</span>`
-      + `<span class="lb4-fr"><span class="lb4-bd">${LB4_H.map(h => `<i style="--h:${h}"></i>`).join('')}</span>`
+    r0.innerHTML = `<span class="lb4-fr"><span class="lb4-bd">${LB4_H.map(h => `<i style="--h:${h}"></i>`).join('')}</span>`
       + `<span class="lb4-go">${mediSVG('neutre', {size: 34, anim: 'blink'})}<i class="rd"></i></span></span>`;
     const hand = r0.parentElement.querySelector('.cg-hand');
     const row = document.createElement('div'); row.className = 'lb4-row';
