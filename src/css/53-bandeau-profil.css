@@ -1,0 +1,42 @@
+/* 03/12 (Lucas) — bandeau 2 + carnet E (Découvrir, une version) et Profil 2 (Médi au centre, badges à droite). Bêta. */
+/* bandeau : Médi est le cœur */
+.dvv-dock.dvv-b2 .dvs-md{display:none}
+.dvv-dock .ds-like.dvv-hm{position:relative;width:56px;height:56px;flex:none;border-radius:28px;background:none;padding:0;display:flex;align-items:center;justify-content:center;overflow:visible}
+.dvv-hm .medi{display:block;transform-origin:50% 100%}
+.dvv-hm .medi .mh{display:none;fill:var(--ink)}
+.dvv-hm.on .medi .mc{display:none}.dvv-hm.on .medi .mh{display:inline}
+.dvv-bh{position:absolute;right:3px;bottom:3px;width:22px;height:22px;border-radius:11px;background:var(--card3);box-shadow:0 0 0 3px var(--card);display:flex;align-items:center;justify-content:center;color:var(--cream);transition:background .2s}
+.dvv-bh svg{fill:none;stroke:currentColor;stroke-width:2.2}
+.dvv-hm.on .dvv-bh{background:var(--gold);color:var(--ink)}.dvv-hm.on .dvv-bh svg{fill:var(--ink);stroke:var(--ink)}
+.dvv-hm.on.pop .dvv-bh{animation:dvvPop .4s var(--ease-pop)}
+.dvv-fl{position:absolute;left:20px;top:2px;opacity:0;pointer-events:none}.dvv-fl svg{fill:var(--gold)}
+.dvv-hm.on.pop .dvv-fl{animation:dvvFly .9s ease-out}
+.dvv-hm.pop .medi{animation:dvvJump .55s cubic-bezier(.3,1.3,.5,1)}
+@keyframes dvvPop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:none}}
+@keyframes dvvFly{0%{opacity:0;transform:none}20%{opacity:1}100%{opacity:0;transform:translate(-6px,-34px) scale(1.3)}}
+@keyframes dvvJump{0%{transform:none}35%{transform:translateY(-14px) rotate(-10deg)}70%{transform:translateY(2px) scale(1.06,.92)}100%{transform:none}}
+.dvv-b2 .ds-add{position:relative;height:52px;border-radius:26px}
+.dvv-b2 .ds-add .dvv-cn{width:22px;height:22px}
+.dvv-b2 .ds-add:not(.done) .dvv-cn{animation:none}
+.dvv-stamp{width:26px;height:26px;border-radius:13px;border:2px solid var(--gold);color:var(--gold);display:inline-flex;align-items:center;justify-content:center;transform:rotate(-12deg)}
+.dvv-stamp.go{animation:dvvStamp .4s cubic-bezier(.3,1.6,.5,1)}
+.dvv-ver .dvv-b2 .ds-add.done .dvv-stamp .ds-i{stroke:var(--gold)}
+@keyframes dvvStamp{0%{transform:scale(2) rotate(-30deg);opacity:0}100%{transform:rotate(-12deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){.dvv-hm.pop .medi,.dvv-hm.pop .dvv-fl,.dvv-hm.pop .dvv-bh,.dvv-stamp.go{animation:none}}
+/* Profil 2 */
+.pf-cover.pf2{position:relative;overflow:hidden;text-align:center;padding:20px 16px 16px;margin-bottom:20px}
+.pf2 .pf-halo{position:absolute;left:50%;top:10px;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:color-mix(in srgb,var(--tint) 24%,var(--card));pointer-events:none}
+.pf2 .pf-medi{position:relative;display:block;margin:0 auto}
+.pf2 .pf-shd{position:relative;display:block;width:72px;height:10px;margin:0 auto 12px;border-radius:50%;background:color-mix(in srgb,var(--tint) 6%,var(--bg))}
+.pf2 .pf-bdg{position:absolute;right:12px;top:14px;margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;min-width:44px;border:0;background:none;padding:0;cursor:pointer}
+.pf2 .pf-bdg>span{display:block}
+.pf2 .pf-bdg.none{opacity:.75}
+.pf2 .pf-bdg small{font-size:11px;color:var(--cream3)}
+.pf2 .pf-id{position:relative;align-items:center;padding:0}
+.pf2 .pf-nm,.pf2 .pf-bio{justify-content:center;text-align:center}
+.pf2 .pf-chips{position:relative;justify-content:center;margin:14px 0 0}
+.pf2 .pf-chip{height:44px;border-radius:22px;padding:0 15px;font-size:14px;background:color-mix(in srgb,var(--tint) 7%,var(--bg))}
+.pf2 .pf-chip.fl{background:var(--acc-soft)}
+.pf2 .pf-bdg:focus-visible{outline:2px solid var(--cream);outline-offset:2px;border-radius:12px}
+.dvv-ver .ds-act.dvv-dock.dvv-b2{padding-left:12px}
+.dvv-hm .medi{overflow:visible}

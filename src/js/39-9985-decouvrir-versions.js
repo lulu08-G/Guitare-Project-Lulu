@@ -159,12 +159,31 @@ function dvvVerMedi(k) {
   const song = {k: moKey(x.t, x.a), t: x.t, a: x.a}, rh = typeof flrFixHTML === 'function' && flrOn() ? flrFixHTML({chords: dvvDistinct(x.ch).map(n => newChord(n)), rhythm: rhFromPat(x.pat)}) : typeof pRhBlocks === 'function' ? pRhBlocks(rhFromPat(x.pat), true) : '';   // 02/12 : le lecteur, face flèches
   const v = {who: 'medi', ti: 'La version de l’appli', ch: dvvDistinct(x.ch), pr: 0};
   const o = dpOpen('ds-ver', dvvVerHTML(v, {x, song, rh, meta: dvvSub(x), auSub: 'Préparée par Médi, à vérifier à l’oreille', note: x.m}) +
-    `<div class="ds-act dvv-dock"><span class="dvs-md">${mediSVG('contente', {size: 46})}</span><button type="button" aria-label="J’aime" class="ds-like" id="ds-like" aria-pressed="false" onclick="dsLike(${k})">${dsIc('heart', 20)}J’aime</button><button type="button" class="ds-add" id="ds-add" onclick="dsAdd(${k})"></button></div>`, 'mp-full ds-ver dvv-ver');
+    dvvDock(`id="ds-like" onclick="dsLike(${k})"`, `id="ds-add" onclick="dsAdd(${k})"`, ''), 'mp-full ds-ver dvv-ver');
   dsVerSync(k); return o;
 }
 function dvvVerTest(v) {
   const sk = v.id.split('#')[0], ci = moCat(sk), x = CATALOG[ci], song = x ? {k: sk, t: x.t, a: x.a} : {k: sk, t: sk.split('|')[0], a: ''};
   dpOpen('ds-ver', dvvVerHTML(v, {song, meta: 'exemple', auSub: `${v.nf} fiches · ${dvvFmt(v.lk)} cœurs sur celle-ci`, suivre: 1, note: v.no && `« ${v.no} » · ${dvvName(v.who)}`}) +
-    `<div class="ds-act dvv-dock"><span class="dvs-md">${mediSVG('contente', {size: 46})}</span><button type="button" aria-label="J’aime" class="ds-like" onclick="this.classList.toggle('on')">${dsIc('heart', 20)}J’aime</button><button type="button" class="ds-add" onclick="toast('Version d’exemple (mode test) : rien n’est ajouté à ton carnet.')">${dsIc('carnet', 18)}Dans mon carnet</button></div>`, 'mp-full ds-ver dvv-ver');
+    dvvDock(`onclick="dvvLikeT(this)"`, `onclick="toast('Version d’exemple (mode test) : rien n’est ajouté à ton carnet.')"`, `${DVV_CARNET}Ajouter à mon carnet`), 'mp-full ds-ver dvv-ver');
 }
+
+/* 03/12 (Lucas, bandeau 2 + carnet E) : Médi est le bouton cœur (pastille cœur, yeux en cœur et un cœur qui s'envole),
+   « Ajouter à mon carnet » porte le carnet au marque-page Médi, puis le tampon ✓ une fois dans le carnet */
+const DVV_CARNET = '<svg class="ds-i dvv-cn" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="5.5" width="12" height="12.5" rx="2.2"/><path d="M7 5.5v12.5"/><path d="M11.8 8c-.5 0-3.3-2.9-3.4-4.6-.1-1.6 1.4-2.6 3.4-2.6s3.5 1 3.4 2.6c-.1 1.7-2.9 4.6-3.4 4.6z" fill="currentColor" stroke="none"/></svg>';
+const DVV_OK = '<span class="dvv-stamp"><svg class="ds-i" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" stroke-width="2.6"/></svg></span>';
+const DVV_HEY = '<g class="mh"><path d="M82 100c-12-9-17-14-17-21a8 8 0 0117-2 8 8 0 0117 2c0 7-5 12-17 21z"/><path d="M134 100c-12-9-17-14-17-21a8 8 0 0117-2 8 8 0 0117 2c0 7-5 12-17 21z"/></g>';
+const DVV_HP = 'M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0110 6.3a3.6 3.6 0 016.5 2.1C16.5 13.1 10 17 10 17z';
+function dvvDock(like, add, label) {
+  const m = mediSVG('neutre', {size: 40, anim: 'still', label: 'J’aime'}).replace('</g></g></g></svg>', `</g>${DVV_HEY}</g></g></svg>`);
+  return `<div class="ds-act dvv-dock dvv-b2"><button type="button" class="ds-like dvv-hm" aria-label="J’aime" aria-pressed="false" ${like}>${m}<span class="dvv-bh"><svg width="12" height="12" viewBox="0 0 20 20" aria-hidden="true"><path d="${DVV_HP}"/></svg></span><i class="dvv-fl"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="${DVV_HP}"/></svg></i></button><button type="button" class="ds-add" ${add}>${label}</button></div>`;
+}
+function dvvLikeT(b) { const on = !b.classList.contains('on'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }
+{ const _sy = dsVerSync; dsVerSync = function (k) {
+  _sy.apply(this, arguments);
+  const a = $('ds-add'); if (!a || !a.closest('.dvv-b2')) return;
+  const done = a.classList.contains('done');
+  a.innerHTML = done ? DVV_OK.replace('dvv-stamp', 'dvv-stamp' + (a.dataset.dn === 'false' ? ' go' : '')) + 'Dans ton carnet · Ouvrir' : `${DVV_CARNET}Ajouter à mon carnet`; a.dataset.dn = done;
+}; }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.dvv-hm'); if (b) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } });
 { const _dv = dsVer; dsVer = function (k) { return dvvOn() ? dvvVerMedi(k) : _dv.apply(this, arguments); }; }
