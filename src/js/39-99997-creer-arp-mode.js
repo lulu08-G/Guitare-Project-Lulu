@@ -53,3 +53,10 @@ cpaDecorate = function () {
   }
   return _t.apply(this, arguments);
 }; }
+
+// 03/12 (Lucas) : l'écran de l'arpège se baisse au doigt pour le fermer, comme « + Accord »
+{ const _o = rfOpen; rfOpen = function () {
+  const r = _o.apply(this, arguments);
+  try { const h = $('rf-sh'); if (h && !h._sw && typeof crSwipe === 'function') { h._sw = 1; crSwipe(h, rfClose); } } catch (e) {}
+  return r;
+}; }

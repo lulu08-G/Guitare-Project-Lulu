@@ -6569,6 +6569,18 @@ body.fh-on #v-home .tile[data-fh]:active{transform:scale(.95)}
 @media (prefers-reduced-motion:reduce){.p2-ic *{animation:none!important}}
 .p2-none .fp-sh .fp-recb[hidden]{display:none!important}
 body.beta #v-sheet.flr .p2-rec{display:none!important}
+/* 03/12 (Lucas) : Accords et Arpège se ressemblent : plus de pointillés ni d'orange côté Arpège */
+.cpa-sw[data-on="1"] .kn{border:1.5px solid var(--card3);background:var(--card2)}
+.cpa-sw[data-on="1"] .ap{color:var(--cream)}
+.cpa-sw .ap .rf-ic .l path{stroke:var(--cream3)}.cpa-sw .ap .rf-ic .n circle{fill:var(--cream3)}
+.cpa-sw[data-on="1"] .ap .rf-ic .l path{stroke:var(--cream2)}.cpa-sw[data-on="1"] .ap .rf-ic .n circle{fill:var(--cream)}
+.cpa-g .cp-cell.rf{background:var(--card2);border:0;color:var(--cream)}
+.cpa-g .cp-cell.rf b{color:var(--cream)}
+#v-ed .part-card.cpa .ed-ct.rf,#v-ed .part-card.cpa .ed-ct.rf.full{background:var(--card2);border:1.5px solid transparent}
+#v-ed .part-card.cpa .ed-ct.rf .rf-ic .l path{stroke:var(--cream3)}#v-ed .part-card.cpa .ed-ct.rf .rf-ic .n circle{fill:var(--cream2)}
+.cpa-g .cp-cell.rf .rf-ic .l path{stroke:var(--cream3)}.cpa-g .cp-cell.rf .rf-ic .n circle{fill:var(--cream2)}
+#v-ed .part-card.cpa .ed-ct.rf b{color:var(--cream)}
+#v-ed .part-card.cpa .ed-ct.rf em{color:var(--cream3);opacity:1}
 </style>
 </head>
 <body>
@@ -24051,7 +24063,7 @@ function rfRender() {
     ${mediBulle('contente', 'Touche une corde au bon moment, puis choisis la case.', {size: 32, anim: 'blink', cls: 'rf-say'})}
     <div class="rf-hd"><input class="rf-nm" value="${esc(name || 'Arpège')}" maxlength="12" aria-label="Le nom de l’arpège" onfocus="this.select()">${fpActs(acts)}</div>
     <div class="rf-gw">${rfGrid(c)}</div>${pick}
-    <div class="rf-ft"><button type="button" class="rf-b" onclick="rfClear()"${rfHas(c) ? '' : ' disabled'}>Effacer</button>${c.arpN.length < 32 ? '<button type="button" class="rf-b" onclick="rfMore()">+ 8 notes</button>' : '<span></span>'}<button type="button" class="rf-ok" onclick="rfClose()">Garder</button></div>`;
+    <div class="rf-ft"><button type="button" class="rf-b" onclick="rfClear()"${rfHas(c) ? '' : ' disabled'}>Effacer</button>${c.arpN.length < 32 ? '<button type="button" class="rf-b" onclick="rfMore()">+ une mesure</button>' : '<span></span>'}<button type="button" class="rf-ok" onclick="rfClose()">Garder</button></div>`;
   const g2 = h.querySelector('.rf-gw'); if (g2) g2.scrollLeft = left;
 }
 function rfTap(e) {
@@ -24942,6 +24954,13 @@ cpaDecorate = function () {
     renderParts(); setTimeout(() => rfOpen(pi, p.chords.length - 1), 60); return;
   }
   return _t.apply(this, arguments);
+}; }
+
+// 03/12 (Lucas) : l'écran de l'arpège se baisse au doigt pour le fermer, comme « + Accord »
+{ const _o = rfOpen; rfOpen = function () {
+  const r = _o.apply(this, arguments);
+  try { const h = $('rf-sh'); if (h && !h._sw && typeof crSwipe === 'function') { h._sw = 1; crSwipe(h, rfClose); } } catch (e) {}
+  return r;
 }; }
 /* ═══════ La fiche en image (Partager, Mon carnet) : avec les rythmes (bêta, 03/12, Lucas : « il faut juste ajouter les rythmes ») ═══════
    Sous les accords de chaque partie : son rythme écrit à la main, en flèches (bas / haut / étouffé ×), la force en

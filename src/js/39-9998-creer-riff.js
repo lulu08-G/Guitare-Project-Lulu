@@ -111,7 +111,7 @@ function rfRender() {
     ${mediBulle('contente', 'Touche une corde au bon moment, puis choisis la case.', {size: 32, anim: 'blink', cls: 'rf-say'})}
     <div class="rf-hd"><input class="rf-nm" value="${esc(name || 'Arpège')}" maxlength="12" aria-label="Le nom de l’arpège" onfocus="this.select()">${fpActs(acts)}</div>
     <div class="rf-gw">${rfGrid(c)}</div>${pick}
-    <div class="rf-ft"><button type="button" class="rf-b" onclick="rfClear()"${rfHas(c) ? '' : ' disabled'}>Effacer</button>${c.arpN.length < 32 ? '<button type="button" class="rf-b" onclick="rfMore()">+ 8 notes</button>' : '<span></span>'}<button type="button" class="rf-ok" onclick="rfClose()">Garder</button></div>`;
+    <div class="rf-ft"><button type="button" class="rf-b" onclick="rfClear()"${rfHas(c) ? '' : ' disabled'}>Effacer</button>${c.arpN.length < 32 ? '<button type="button" class="rf-b" onclick="rfMore()">+ une mesure</button>' : '<span></span>'}<button type="button" class="rf-ok" onclick="rfClose()">Garder</button></div>`;
   const g2 = h.querySelector('.rf-gw'); if (g2) g2.scrollLeft = left;
 }
 function rfTap(e) {

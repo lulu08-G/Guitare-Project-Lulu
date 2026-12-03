@@ -1,0 +1,12 @@
+/* 03/12 (Lucas) : Accords et Arpège se ressemblent : plus de pointillés ni d'orange côté Arpège */
+.cpa-sw[data-on="1"] .kn{border:1.5px solid var(--card3);background:var(--card2)}
+.cpa-sw[data-on="1"] .ap{color:var(--cream)}
+.cpa-sw .ap .rf-ic .l path{stroke:var(--cream3)}.cpa-sw .ap .rf-ic .n circle{fill:var(--cream3)}
+.cpa-sw[data-on="1"] .ap .rf-ic .l path{stroke:var(--cream2)}.cpa-sw[data-on="1"] .ap .rf-ic .n circle{fill:var(--cream)}
+.cpa-g .cp-cell.rf{background:var(--card2);border:0;color:var(--cream)}
+.cpa-g .cp-cell.rf b{color:var(--cream)}
+#v-ed .part-card.cpa .ed-ct.rf,#v-ed .part-card.cpa .ed-ct.rf.full{background:var(--card2);border:1.5px solid transparent}
+#v-ed .part-card.cpa .ed-ct.rf .rf-ic .l path{stroke:var(--cream3)}#v-ed .part-card.cpa .ed-ct.rf .rf-ic .n circle{fill:var(--cream2)}
+.cpa-g .cp-cell.rf .rf-ic .l path{stroke:var(--cream3)}.cpa-g .cp-cell.rf .rf-ic .n circle{fill:var(--cream2)}
+#v-ed .part-card.cpa .ed-ct.rf b{color:var(--cream)}
+#v-ed .part-card.cpa .ed-ct.rf em{color:var(--cream3);opacity:1}
