@@ -33,8 +33,8 @@ const B3 = {last: 0};
 function b3HTML() {
   const cards = [0, 1, 2, 3].map(i => `<g class="b3-cd" style="--i:${i};--r:${[-22, -8, 8, 22][i]}deg"><rect class="b3-c${i === 3 ? ' top' : ''}" x="40" y="${44 - i * 3}" width="52" height="60" rx="7"/>${i === 3 ? `<rect class="b3-po" x="47" y="41" width="38" height="24" rx="4"/><path class="b3-ln" d="M48 69h30M48 76h20"/>` : ''}</g>`).join('');
   return `<section class="hm-nudge fh-b3" role="button" tabindex="0" aria-label="Mon carnet : tes fiches en images ou en PDF" onclick="fhB3Tap(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();fhB3Tap(event)}">
-    <div class="b3-st"><svg viewBox="0 0 132 108" aria-hidden="true">${s1MediB3()}${cards}<path class="b3-rib" d="M36 84 h60"/></svg></div>
-    <div class="b3-tx"><b>Ton carnet</b><p>Toutes tes fiches dans un seul carnet, à garder ou imprimer.</p><span class="b3-btn">Faire mon carnet</span></div></section>`;
+    <div class="b3-st"><svg viewBox="16 -6 100 114" aria-hidden="true">${s1MediB3()}${cards}<path class="b3-rib" d="M36 84 h60"/></svg></div>
+    <div class="b3-tx"><b>Ton carnet</b><p>Tes fiches en images ou en PDF</p></div><span class="b3-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></section>`;
 }
 function s1MediB3() { return `<g class="b3-ms"><g transform="translate(38 2) scale(.28)"><g transform="rotate(-14 100 110)"><path class="b3-bd" d="${S1_BODY}"/><g class="b3-ey"><rect x="72" y="64" width="20" height="42" rx="10"/><rect x="124" y="64" width="20" height="42" rx="10"/></g></g></g></g>`; }
 function fhB3Play() {

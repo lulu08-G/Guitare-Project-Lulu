@@ -52,30 +52,60 @@ function fhClose() { const m = $('fh-pop'); if (m) m.classList.remove('on'); }
 function fhRender() {
   const m = $('fh-pop'); if (!m) return;
   const n = FH.sel.size, all = sheets.length && sheets.every(s => FH.sel.has(s.id));
-  const opt = (k, b, s, act) => `<button type="button" class="sh-opt${n ? '' : ' off'}"${n ? ` onclick="${act}"` : ' disabled'}><span class="sh-k">${shIc(k)}</span><span class="sh-t"><b>${b}</b><small>${s}</small></span>${n ? '<span class="sh-go" aria-hidden="true">›</span>' : ''}</button>`;
+  const opt = (k, b, s, act) => `<button type="button" class="sh-opt${n ? '' : ' off'}" onclick="${act}"${n ? '' : ' disabled'}><span class="sh-k">${shIc(k)}</span><span class="sh-t"><b>${b}</b><small>${s}</small></span><span class="sh-go" aria-hidden="true">›</span></button>`;
   m.innerHTML = `<div class="sh-box fh-box"><div class="ca-grab"></div>
     <div class="fh-hd"><h3>Mon carnet</h3><button type="button" class="fh-all" onclick="fhAll()">${all ? 'Aucun' : 'Tout'}</button></div>
     ${mediBulle('contente', n ? `${n} morceau${n > 1 ? 'x' : ''} dans ton carnet. Tu le veux comment ?` : 'Coche les morceaux à mettre dans ton carnet.', {size: 34, cls: 'fh-say'})}
-    <div class="fh-list">${sheets.map(s => `<button type="button" class="fh-it${FH.sel.has(s.id) ? ' on' : ''}" role="checkbox" aria-checked="${FH.sel.has(s.id)}" onclick="fhTog('${s.id}')">${typeof faCover === 'function' ? faCover(s, 56, 10) : ''}<span class="tx"><b>${esc(s.title)}</b><small>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</small></span><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>`).join('')}</div>
+    <div class="fh-list">${sheets.map(s => `<button type="button" class="fh-it${FH.sel.has(s.id) ? ' on' : ''}" data-id="${s.id}" role="checkbox" aria-checked="${FH.sel.has(s.id)}" onclick="fhTog('${s.id}')">${typeof faCover === 'function' ? faCover(s, 56, 10) : ''}<span class="tx"><b>${esc(s.title)}</b><small>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</small></span><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>`).join('')}</div>
     ${opt('img', 'Le carnet en images', 'Une image par fiche, pour WhatsApp ou une story', 'fhImages()')}
     ${opt('pdf', 'Le carnet en PDF', 'À imprimer, avec un sommaire', 'fhPdf()')}
     <button type="button" class="sh-x" onclick="fhClose()">Fermer</button></div>`;
 }
-function fhTog(id) { FH.sel.has(id) ? FH.sel.delete(id) : FH.sel.add(id); const sc = document.querySelector('#fh-pop .fh-list'), y = sc ? sc.scrollTop : 0; fhRender(); const s2 = document.querySelector('#fh-pop .fh-list'); if (s2) s2.scrollTop = y; }
-function fhAll() { const all = sheets.every(s => FH.sel.has(s.id)); FH.sel = new Set(all ? [] : sheets.map(s => s.id)); fhRender(); }
+// cocher sans tout redessiner (Lucas, 03/12 : « quand on sélectionne une musique, ça rafraîchit »)
+function fhSync() {
+  const m = $('fh-pop'); if (!m) return;
+  const n = FH.sel.size, all = sheets.length && sheets.every(s => FH.sel.has(s.id));
+  m.querySelectorAll('.fh-it').forEach(b => { const on = FH.sel.has(b.dataset.id); b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  const t = m.querySelector('.fh-all'); if (t) t.textContent = all ? 'Aucun' : 'Tout';
+  const p = m.querySelector('.fh-say .bulle'); if (p) p.textContent = n ? `${n} morceau${n > 1 ? 'x' : ''} dans ton carnet. Tu le veux comment ?` : 'Coche les morceaux à mettre dans ton carnet.';
+  m.querySelectorAll('.fh-box > .sh-opt').forEach(o => { o.classList.toggle('off', !n); o.disabled = !n; });
+}
+function fhTog(id) { FH.sel.has(id) ? FH.sel.delete(id) : FH.sel.add(id); fhSync(); }
+function fhAll() { const all = sheets.every(s => FH.sel.has(s.id)); FH.sel = new Set(all ? [] : sheets.map(s => s.id)); fhSync(); }
 const fhList = () => sheets.filter(s => FH.sel.has(s.id));
 function fhPdf() { const l = fhList(); if (!l.length) return; fhClose(); selIds = new Set(l.map(s => s.id)); openPrintModal(); }
+// en images : on les dessine, on les montre (aperçu), puis « Envoyer » (Lucas, 03/12 : « on n'a pas la prévisu des images »)
 async function fhImages() {
   const l = fhList(); if (!l.length) return;
+  const box = document.querySelector('#fh-pop .fh-box'); if (!box) return;
   try { await document.fonts.ready; } catch (e) {}
-  toast(l.length > 1 ? `Je dessine tes ${l.length} fiches…` : 'Je dessine ta fiche…');
-  const files = [];
-  for (const s of l) { const c = shDraw(s), b = await new Promise(r => c.toBlob(r, 'image/png')); if (b) files.push(new File([b], shFile(s, 'png'), {type: 'image/png'})); }
-  if (!files.length) { toast('Je n’ai pas réussi à faire les images.', true); return; }
-  fhClose();
-  try { if (navigator.canShare && navigator.canShare({files})) { await navigator.share({files, title: 'Mon carnet'}); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  FH.files = []; FH.urls && FH.urls.forEach(u => URL.revokeObjectURL(u)); FH.urls = [];
+  box.classList.add('fh-pv');
+  box.innerHTML = `<div class="ca-grab"></div><div class="fh-hd"><h3>Tes images</h3></div>
+    ${mediBulle('concentree', l.length > 1 ? `Je dessine tes ${l.length} fiches…` : 'Je dessine ta fiche…', {size: 34, cls: 'fh-say'})}
+    <div class="fh-thumbs">${l.map(() => '<span class="fh-th wait"></span>').join('')}</div>
+    <button type="button" class="btn btn-primary fh-send" disabled onclick="fhSend()">Envoyer</button>
+    <button type="button" class="sh-x" onclick="fhBack()">Retour</button>`;
+  const th = box.querySelectorAll('.fh-th');
+  for (let k = 0; k < l.length; k++) {
+    const c = shDraw(l[k]), b = await new Promise(r => c.toBlob(r, 'image/png'));
+    if (!b || !box.isConnected) continue;
+    FH.files.push(new File([b], shFile(l[k], 'png'), {type: 'image/png'}));
+    const u = URL.createObjectURL(b); FH.urls.push(u);
+    th[k].classList.remove('wait'); th[k].innerHTML = `<img src="${u}" alt="${esc(l[k].title)}">`;
+  }
+  if (!box.isConnected) return;
+  const p = box.querySelector('.fh-say .bulle'), s = box.querySelector('.fh-send');
+  if (!FH.files.length) { if (p) p.textContent = 'Je n’ai pas réussi à faire les images.'; return; }
+  if (p) p.textContent = FH.files.length > 1 ? `Voilà tes ${FH.files.length} images. Glisse pour les voir.` : 'Voilà ton image.';
+  if (s) s.disabled = false;
+}
+function fhBack() { fhRender(); }
+async function fhSend() {
+  const files = FH.files || []; if (!files.length) return;
+  try { if (navigator.canShare && navigator.canShare({files})) { await navigator.share({files, title: 'Mon carnet'}); fhClose(); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   for (const f of files) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); await new Promise(r => setTimeout(r, 250)); }
-  toast(files.length > 1 ? 'Les images sont dans tes téléchargements.' : 'L’image est dans tes téléchargements.');
+  fhClose(); toast(files.length > 1 ? 'Les images sont dans tes téléchargements.' : 'L’image est dans tes téléchargements.');
 }
 function fhNudge() {   // le logo du carnet, à droite de l'encart de Médi (le message « Mon carnet » du carrousel n'est plus utile)
   const nd = document.querySelector('#resume-wrap .fs-nd'); if (!nd || nd.querySelector('.fh-cb')) return;

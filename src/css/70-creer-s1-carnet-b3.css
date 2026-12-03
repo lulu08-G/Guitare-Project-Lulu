@@ -21,15 +21,16 @@
 @keyframes s1pop{40%{transform:scale(1.45)}}
 @keyframes s1look{20%,70%{transform:translate(9px,-3px)}}
 
-#resume-wrap .fh-b3{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 8px;min-height:124px;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#resume-wrap .fh-b3{display:flex;align-items:center;gap:10px;padding:4px 10px 4px 4px;min-height:60px;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}
 .fh-b3:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.fh-b3 .b3-st{position:relative;width:132px;height:108px;flex:none}
+.fh-b3 .b3-st{position:relative;width:58px;height:52px;flex:none}
 .fh-b3 .b3-st svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .fh-b3 .b3-tx{flex:1;min-width:0}
-.fh-b3 .b3-tx b{display:block;font:800 18px/1.15 var(--display,var(--sans));color:var(--cream)}
-.fh-b3 .b3-tx p{margin:4px 0 9px;color:var(--cream3);font-size:13px;line-height:1.35}
-.fh-b3 .b3-btn{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:22px;background:var(--gold);color:var(--ink);font-weight:700;font-size:15px;white-space:nowrap}
-.fh-b3:active .b3-btn{transform:scale(.96)}
+.fh-b3 .b3-tx b{display:block;font:800 16px/1.2 var(--display);color:var(--cream)}
+.fh-b3 .b3-tx p{margin:1px 0 0;color:var(--cream3);font-size:12.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fh-b3 .b3-btn{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:20px;background:var(--gold)}
+.fh-b3 .b3-btn svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fh-b3:active .b3-btn{transform:scale(.94)}
 .fh-b3 .b3-bd{fill:var(--gold)}.fh-b3 .b3-ey{fill:var(--ink)}
 .fh-b3 .b3-c{fill:var(--card3);stroke:var(--bg);stroke-width:2}.fh-b3 .b3-c.top{fill:var(--cream)}
 .fh-b3 .b3-po{fill:var(--cream4)}.fh-b3 .b3-ln{fill:none;stroke:var(--cream3);stroke-width:3;stroke-linecap:round}
@@ -44,3 +45,4 @@
 @keyframes b3peek{0%,100%{transform:none}20%{transform:translateY(-12px)}30%,60%{transform:translateY(-8px)}40%{transform:translate(-6px,-8px) rotate(-8deg)}52%{transform:translate(6px,-8px) rotate(8deg)}}
 @keyframes b3rib{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.fh-b3.go *,.s1-ic.go *{animation:none!important}}
+#resume-wrap .fh-b3{margin:2px 0 10px;border-radius:18px}
