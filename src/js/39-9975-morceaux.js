@@ -211,7 +211,7 @@ Highway to Hell|AC/DC`.split('\n').map((l, i) => { const [t, a] = l.split('|'); 
 const moN = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const moA1 = a => String(a || '').split(/\s*(?:&|,|\bfeat\.?|\bft\.?|\bet\b|\band\b)\s*/i)[0];
 const moKey = (t, a) => moN(String(t || '').replace(/^the /i, '')) + '|' + moN(moA1(a).replace(/^the /i, ''));
-const moClean = t => String(t || '').replace(/\s*[-–]\s*(?:\d{4}\s*)?(?:remaster|live|version|mono|stereo|edit|radio|acoustic|unplugged|single).*$/i, '').replace(/\s*[([][^)\]]*\b(?:remaster|live|version|mono|stereo|edit|bonus|deluxe|radio|unplugged|acoustic|single)[^)\]]*[)\]]/gi, '').trim();
+const moClean = t => String(t || '').replace(/\s*[([](?:feat\.?|ft\.?|featuring|with|avec|en duo avec|duet with)\s[^)\]]*[)\]]/gi, '').replace(/\s+[-–]?\s*(?:feat\.?|ft\.)\s.*$/i, '').replace(/\s*[-–]\s*(?:\d{4}\s*)?(?:remaster|live|version|mono|stereo|edit|radio|acoustic|unplugged|single).*$/i, '').replace(/\s*[([][^)\]]*\b(?:remaster|live|version|mono|stereo|edit|bonus|deluxe|radio|unplugged|acoustic|single|in[ée]dit)[^)\]]*[)\]]/gi, '').trim();
 const MO = {n: 0, t: null, seq: 0, off: false};
 const moArts = () => LS.get('gms_mo_art', {}) || {};
 function moArtSave(k, u) { if (!k || !u) return; const m = moArts(); if (m[k] === u) return; m[k] = u; const ks = Object.keys(m); if (ks.length > 400) delete m[ks[0]]; LS.set('gms_mo_art', m); }
@@ -333,6 +333,8 @@ async function moOnline(q) {
   const tk = r => moN(r.t) + '#' + r.sc, best = new Map(); songs.forEach(r => best.set(tk(r), Math.max(best.get(tk(r)) || 0, r.rk)));
   const seenK = new Set();
   songs = songs.filter(r => { const k = moKey(r.t, r.a), b = best.get(tk(r)); if (seenK.has(k)) return false; seenK.add(k); return !b || r.rk >= b * .8; });
+  // 03/12 (retour n° 13) : un même titre au plus deux fois (les deux versions les plus écoutées)
+  const nT = new Map(); songs = songs.filter(r => { const k = tk(r), n = (nT.get(k) || 0) + 1; nT.set(k, n); return n <= 2; });
   // un « artiste » qui porte juste le nom du morceau cherché (« Wonderwall », « Chemise ») n'est pas utile
   const top = songs[0];
   const arts = artists.filter(A => A.fans >= 50000 || !(top && moN(top.t).includes(moN(A.t)) && moN(top.a) !== moN(A.t)));
