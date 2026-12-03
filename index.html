@@ -6517,6 +6517,49 @@ body.fh-on #v-home .tile[data-fh]:active{transform:scale(.95)}
 @keyframes b3rib{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.fh-b3.go *,.s1-ic.go *{animation:none!important}}
 #resume-wrap .fh-b3{margin:2px 0 10px;border-radius:18px}
+/* Embellir : « Quand » en une petite mesure (03/12) */
+.cg-at.cgq{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;justify-content:flex-start}
+.cgq-l{flex:none;font:600 12px var(--sans);color:var(--cream3)}
+.cgq-bar{flex:1;min-width:0;display:flex;background:var(--card2);border-radius:14px;padding:0 2px}
+.cgq-bar button{flex:1;min-width:0;height:44px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:var(--cream);font:700 13px var(--display)}
+.cgq-bar button.et{color:var(--cream4);font:500 10.5px var(--sans)}
+.cgq-bar i{display:block;width:8px;height:8px;border-radius:4px;background:var(--card3);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}
+.cgq-bar button.on i,.cgq-bar.all i{background:var(--gold);transform:scale(1.35)}
+.cgq-bar button.on{color:var(--gold)}
+.cgq-bar.all button{color:var(--cream2)}
+.cgq-all{flex:none;height:44px;padding:0 12px;border:0;border-radius:14px;background:var(--card2);color:var(--cream2);font:600 12.5px var(--sans);cursor:pointer}
+.cgq-all.on{background:var(--gold);color:var(--ink)}
+.cg-at.cgq .cgq-bar{background:var(--bg)}
+.cg-at.cgq .cgq-bar button,.cg-at.cgq .cgq-bar button.on{background:none;border-radius:0;min-height:0;padding:0}
+.cg-at.cgq .cgq-bar button.on{color:var(--gold)}
+.cg-at.cgq .cgq-all{background:var(--bg);color:var(--cream2);border-radius:14px;min-height:44px}
+.cg-at.cgq .cgq-all.on{background:var(--gold);color:var(--ink)}
+/* Mes prises / Tutos vides : Médi au trait P2 (03/12) */
+.p2 svg.p2-ic{flex:none;width:52px;height:52px;overflow:visible}
+.fp-dash.p2 svg.p2-ic{width:48px;height:48px}
+.p2-ic .p2-bd{fill:none;stroke:var(--cream);stroke-width:11;stroke-linejoin:round}
+.p2-ic .p2-ey{fill:var(--cream);transform-box:fill-box;transform-origin:50% 50%;animation:p2Blink 6s infinite}
+.p2-ic .p2-ln{fill:none;stroke:var(--cream);stroke-width:8}
+.p2-ic .p2-dot,.p2-ic .p2-tri{fill:var(--gold)}
+.p2-ic .p2-fl{fill:var(--cream);opacity:0}
+.p2-ic .p2-tr{fill:none;stroke:var(--card3);stroke-width:7;stroke-linecap:round}
+.p2-ic .p2-pg{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;stroke-dasharray:86;stroke-dashoffset:86}
+.p2-ic.done .p2-pg{stroke-dashoffset:0}
+.p2-ic .p2-tri,.p2-ic .p2-nod{transform-box:fill-box;transform-origin:50% 50%}
+.p2-ic.go .p2-hop{animation:p2Hop .55s cubic-bezier(.3,1.4,.5,1)}
+.p2-ic.go .p2-dot{animation:p2Rec 1.2s steps(1) 2}
+.p2-ic.go .p2-fl{animation:p2Fl .5s ease-out .5s}
+.p2-ic.go .p2-tri{animation:p2Pop .6s cubic-bezier(.3,1.6,.5,1) .15s}
+.p2-ic.go .p2-pg{animation:p2Pg 1.6s linear .3s forwards}
+.p2-ic.go .p2-nod{animation:p2Nod 1.4s ease-in-out .3s}
+@keyframes p2Hop{30%{transform:translateY(-14px)}60%{transform:translateY(0) scale(1.06,.94)}}
+@keyframes p2Rec{50%{opacity:0}}
+@keyframes p2Fl{0%{opacity:0}20%{opacity:.9}100%{opacity:0}}
+@keyframes p2Pop{40%{transform:scale(1.45)}}
+@keyframes p2Pg{from{stroke-dashoffset:86}to{stroke-dashoffset:0}}
+@keyframes p2Nod{25%,75%{transform:rotate(-6deg)}50%{transform:rotate(4deg)}}
+@keyframes p2Blink{0%,96%,100%{transform:none}98%{transform:scaleY(.12)}}
+@media (prefers-reduced-motion:reduce){.p2-ic *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -24978,6 +25021,52 @@ function shRhDraw(x, r, ox, oy, inner) {
     return c;
   } catch (e) { return _d.apply(this, arguments); }
 }; }
+/* ═══════ Embellir un accord : « Quand » en une petite mesure (bêta, 03/12, Lucas : « plus compact et esthétique ») ═══════
+   À la place des 5 pastilles (Sur le 1, Juste après, Sur le 3, À la fin, À chaque coup) : une mesure 1 et 2 et 3 et 4 et,
+   on touche l'endroit où tombe le geste (point orange), ou « Tous » = à chaque coup. Valeurs gardées dans e.at :
+   '1', '1et', '2', '2et', '3', '3et', '4', 'fin' (= le « et » du 4, la fin de la mesure), 'tout'. */
+const CGQ = [['1', '1'], ['1et', 'et'], ['2', '2'], ['2et', 'et'], ['3', '3'], ['3et', 'et'], ['4', '4'], ['fin', 'et']];
+function cgqHTML() {
+  const all = CG.at === 'tout';
+  return `<span class="cgq-l">Quand</span><div class="cgq-bar${all ? ' all' : ''}" role="radiogroup" aria-label="À quel moment de la mesure">${CGQ.map(([v, l], k) =>
+    `<button type="button" role="radio" aria-checked="${CG.at === v}" class="${CG.at === v ? 'on' : ''}${k % 2 ? ' et' : ''}" onclick="CG.at='${v}';cgRender()" aria-label="${k % 2 ? 'Le « et » après le ' + l.replace('et', CGQ[k - 1][1]) : 'Sur le ' + l}"><i></i><span>${l}</span></button>`).join('')}</div>
+    <button type="button" class="cgq-all${all ? ' on' : ''}" aria-pressed="${all}" onclick="CG.at='${all ? '1et' : 'tout'}';cgRender()">Tous</button>`;
+}
+{ const _r = cgRender; cgRender = function () {
+  const r = _r.apply(this, arguments);
+  try { const q = document.querySelector('#fp-pop .cg-at'); if (q) { q.classList.add('cgq'); q.innerHTML = cgqHTML(); } } catch (e) {}
+  return r;
+}; }
+/* ═══════ Mes prises / Tutos vides : Médi au trait « P2 » (bêta, 03/12, choix de Lucas) ═══════
+   Maquette https://claude.ai/artifact/ApQzWvmAX41bnGbYVESq4B. Partout où il y a les cartes vides « Filme-toi une fois… »
+   et « Un tuto pour l'apprendre ? » (Créer, Modifier, la fiche) : à la place du Médi orange, Médi au trait (comme le
+   menu Créer S1). Prises : il se filme avec un téléphone tendu (rond orange, petit flash). Tutos : un écran qui se lit,
+   la barre orange avance, Médi hoche la tête. Le geste se joue quand la carte arrive à l'écran (au plus toutes les 20 s). */
+const P2_EY = '<g class="p2-ey"><rect x="72" y="64" width="20" height="42" rx="10"/><rect x="124" y="64" width="20" height="42" rx="10"/></g>';
+const p2Medi = (x, y, s, cls) => `<g class="${cls}"><g transform="translate(${x} ${y}) scale(${s})"><g transform="rotate(-14 100 110)"><path class="p2-bd" d="${S1_BODY}"/>${P2_EY}</g></g></g>`;
+const P2_PRISE = () => `<svg class="p2-ic" viewBox="0 0 210 210" aria-hidden="true">${p2Medi(-12, 34, .64, 'p2-hop')}<rect class="p2-ln" x="128" y="48" width="62" height="104" rx="12"/><circle class="p2-dot" cx="159" cy="128" r="11"/><rect class="p2-fl" x="128" y="48" width="62" height="104" rx="12"/></svg>`;
+const P2_TUTO = () => `<svg class="p2-ic" viewBox="0 0 210 210" aria-hidden="true"><g class="p2-nod">${p2Medi(-10, 40, .62, '')}</g><rect class="p2-ln" x="96" y="40" width="108" height="78" rx="14"/><path class="p2-tri" d="M136 58v30l26-15z"/><path class="p2-tr" d="M110 104h80"/><path class="p2-pg" d="M110 104h80"/></svg>`;
+const P2 = {t: {}};
+const p2Io = typeof IntersectionObserver === 'function' ? new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; const s = e.target, k = s.dataset.p2; p2Io.unobserve(s);
+  if (Date.now() - (P2.t[k] || 0) < 20000) { s.classList.add('done'); return; }
+  P2.t[k] = Date.now(); s.classList.add('go'); setTimeout(() => { s.classList.remove('go'); s.classList.add('done'); }, 2600);
+}), {threshold: .7}) : null;
+function p2Dress() {
+  document.querySelectorAll('.fp-empty:not(.p2d), .fp-dash:not(.p2d)').forEach(el => {
+    el.classList.add('p2d');
+    const t = el.textContent || '', k = /Filme-toi/.test(t) ? 'p' : /Un tuto pour/.test(t) ? 't' : '';
+    const m = k && el.querySelector('svg.medi'); if (!m) return;
+    m.insertAdjacentHTML('afterend', k === 'p' ? P2_PRISE() : P2_TUTO()); m.remove();
+    const s = el.querySelector('svg.p2-ic'); s.dataset.p2 = k; el.classList.add('p2');
+    if (p2Io) p2Io.observe(s); else s.classList.add('done');
+  });
+}
+(function p2Init() {
+  if (!(typeof fsBeta === 'function' && fsBeta()) || typeof MutationObserver !== 'function') return;
+  let q = 0; new MutationObserver(() => { if (q) return; q = requestAnimationFrame(() => { q = 0; try { p2Dress(); } catch (e) {} }); }).observe(document.body, {childList: true, subtree: true});
+  p2Dress();
+})();
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });

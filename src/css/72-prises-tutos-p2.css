@@ -1,0 +1,26 @@
+/* Mes prises / Tutos vides : Médi au trait P2 (03/12) */
+.p2 svg.p2-ic{flex:none;width:52px;height:52px;overflow:visible}
+.fp-dash.p2 svg.p2-ic{width:48px;height:48px}
+.p2-ic .p2-bd{fill:none;stroke:var(--cream);stroke-width:11;stroke-linejoin:round}
+.p2-ic .p2-ey{fill:var(--cream);transform-box:fill-box;transform-origin:50% 50%;animation:p2Blink 6s infinite}
+.p2-ic .p2-ln{fill:none;stroke:var(--cream);stroke-width:8}
+.p2-ic .p2-dot,.p2-ic .p2-tri{fill:var(--gold)}
+.p2-ic .p2-fl{fill:var(--cream);opacity:0}
+.p2-ic .p2-tr{fill:none;stroke:var(--card3);stroke-width:7;stroke-linecap:round}
+.p2-ic .p2-pg{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;stroke-dasharray:86;stroke-dashoffset:86}
+.p2-ic.done .p2-pg{stroke-dashoffset:0}
+.p2-ic .p2-tri,.p2-ic .p2-nod{transform-box:fill-box;transform-origin:50% 50%}
+.p2-ic.go .p2-hop{animation:p2Hop .55s cubic-bezier(.3,1.4,.5,1)}
+.p2-ic.go .p2-dot{animation:p2Rec 1.2s steps(1) 2}
+.p2-ic.go .p2-fl{animation:p2Fl .5s ease-out .5s}
+.p2-ic.go .p2-tri{animation:p2Pop .6s cubic-bezier(.3,1.6,.5,1) .15s}
+.p2-ic.go .p2-pg{animation:p2Pg 1.6s linear .3s forwards}
+.p2-ic.go .p2-nod{animation:p2Nod 1.4s ease-in-out .3s}
+@keyframes p2Hop{30%{transform:translateY(-14px)}60%{transform:translateY(0) scale(1.06,.94)}}
+@keyframes p2Rec{50%{opacity:0}}
+@keyframes p2Fl{0%{opacity:0}20%{opacity:.9}100%{opacity:0}}
+@keyframes p2Pop{40%{transform:scale(1.45)}}
+@keyframes p2Pg{from{stroke-dashoffset:86}to{stroke-dashoffset:0}}
+@keyframes p2Nod{25%,75%{transform:rotate(-6deg)}50%{transform:rotate(4deg)}}
+@keyframes p2Blink{0%,96%,100%{transform:none}98%{transform:scaleY(.12)}}
+@media (prefers-reduced-motion:reduce){.p2-ic *{animation:none!important}}

@@ -1,0 +1,17 @@
+/* Embellir : « Quand » en une petite mesure (03/12) */
+.cg-at.cgq{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;justify-content:flex-start}
+.cgq-l{flex:none;font:600 12px var(--sans);color:var(--cream3)}
+.cgq-bar{flex:1;min-width:0;display:flex;background:var(--card2);border-radius:14px;padding:0 2px}
+.cgq-bar button{flex:1;min-width:0;height:44px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:var(--cream);font:700 13px var(--display)}
+.cgq-bar button.et{color:var(--cream4);font:500 10.5px var(--sans)}
+.cgq-bar i{display:block;width:8px;height:8px;border-radius:4px;background:var(--card3);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}
+.cgq-bar button.on i,.cgq-bar.all i{background:var(--gold);transform:scale(1.35)}
+.cgq-bar button.on{color:var(--gold)}
+.cgq-bar.all button{color:var(--cream2)}
+.cgq-all{flex:none;height:44px;padding:0 12px;border:0;border-radius:14px;background:var(--card2);color:var(--cream2);font:600 12.5px var(--sans);cursor:pointer}
+.cgq-all.on{background:var(--gold);color:var(--ink)}
+.cg-at.cgq .cgq-bar{background:var(--bg)}
+.cg-at.cgq .cgq-bar button,.cg-at.cgq .cgq-bar button.on{background:none;border-radius:0;min-height:0;padding:0}
+.cg-at.cgq .cgq-bar button.on{color:var(--gold)}
+.cg-at.cgq .cgq-all{background:var(--bg);color:var(--cream2);border-radius:14px;min-height:44px}
+.cg-at.cgq .cgq-all.on{background:var(--gold);color:var(--ink)}
