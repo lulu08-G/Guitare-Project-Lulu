@@ -58,7 +58,9 @@ function rfaSayHTML(runs) {
 function rfaDress() {
   const h = $('rf-sh'), c = rfC(); if (!h || !c || !fsBeta()) return;
   const ms = rfaMeasures(c);
-  if (ms.some(m => m.has)) {
+  const gw0 = h.querySelector('.rf-gw');
+  if (!ms.some(m => m.has) && gw0) gw0.insertAdjacentHTML('beforebegin', `<p class="rfa-lb">Les accords que j’entends</p><p class="rfa-wait">Écris quelques notes, je te dis quel accord c’est.</p>`);
+  else if (ms.some(m => m.has)) {
     const gx = 38, ox = 22, W = ox + c.arpN.length * gx + 6;
     const cells = ms.map((m, i) => { const key = i + ':' + m.n, nw = m.n && !RFA.seen.has(key); if (m.n) RFA.seen.add(key);
       return `<span class="rfa-m" style="left:${ox + i * 8 * gx + 2}px">${m.n ? `<b class="${nw ? 'nw' : ''}">${esc(m.n)}</b>` : m.has ? '<b class="q">?</b>' : ''}</span>`; }).join('');
