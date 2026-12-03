@@ -1,0 +1,32 @@
+/* 03/12 — Métronome M1 : Médi = lecture, page sans défilement ; en haut : réinitialiser + accordeur / métronome (bêta) */
+.mtx-btn{display:none}
+body.mtx-m1 .nav-tools .tun-btn,body.mtx-m1 .nav-tools .vol-btn,body.mtx-tn .nav-tools .tun-btn,body.mtx-tn .nav-tools .vol-btn{display:none!important}
+body.mtx-m1 .nav-tools .mtx-rst,body.mtx-m1 .nav-tools .mtx-tun,body.mtx-tn .nav-tools .mtx-met{display:flex;align-items:center;justify-content:center;width:44px;height:44px}
+.mtx-rst svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mtx-tun .acc-w{display:flex}.mtx-tun svg{width:26px;height:26px}
+.mtx-met .cof-met{width:26px;height:26px;stroke:var(--cream)}
+.mtx-btn *{animation:none!important}
+/* Médi = le bouton lecture */
+.m1-mb{position:relative;margin:-30px auto 0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.m1-pa{position:absolute;right:-2px;bottom:6px;width:32px;height:32px;border-radius:16px;background:var(--cream);color:var(--bg);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px var(--bg)}
+.m1-pa svg{width:15px;height:15px;fill:currentColor}
+.m1-pa .ps{display:none}.m1-mb.on .m1-pa .pl{display:none}.m1-mb.on .m1-pa .ps{display:inline}
+
+/* la page tient dans l'écran */
+body.mtx-m1{overflow:hidden}
+body.mtx-m1 .m1{padding-bottom:0}
+@media (max-height:800px){
+  body.mtx-m1 .m1-medi svg.medi{width:78px;height:81px}
+  body.mtx-m1 .m1-big b{font-size:54px}
+  body.mtx-m1 .m1-beats{margin:10px 0 4px}
+  body.mtx-m1 .m1-chips{margin:8px 0}
+}
+@media (max-height:720px){
+  body.mtx-m1 .m1-top{height:36px}
+  body.mtx-m1 .m1-medi svg.medi{width:62px;height:65px}
+  body.mtx-m1 .m1-big b{font-size:46px}
+  body.mtx-m1 .m1-rb{width:46px;height:46px}
+  body.mtx-m1 .m1-tap{min-height:38px}
+  body.mtx-m1 .m1-bt.t i{width:24px;height:24px}
+  body.mtx-m1 .m1-gr{padding:8px 8px 6px}
+}
