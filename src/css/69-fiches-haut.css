@@ -22,10 +22,7 @@ body.fh-on #v-home .tile[data-fh]:active{transform:scale(.95)}
 .fh-btns .mp-btn{flex:1;min-height:48px}
 .fh-btns .fh-go{background:var(--terra);color:var(--ink)}
 /* le logo du carnet, à droite de Médi */
-.fs-nd .fh-cb{flex:none;align-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;min-height:64px;margin-left:4px;padding:6px 2px;border:0;border-radius:16px;background:var(--card2);color:var(--cream2);font:700 10.5px var(--sans);cursor:pointer}
-.fs-nd .fh-cb svg{width:30px;height:30px}
-.fh-cb .pg{fill:var(--gold);stroke:none}.fh-cb .sp{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}.fh-cb .pk{fill:var(--ink)}
-.fs-nd .fh-cb:active{transform:scale(.95)}
+
 /* la feuille Mon carnet (comme Partager) */
 #fh-pop{position:fixed;inset:0;z-index:600;display:none;align-items:flex-end;justify-content:center;background:rgba(5,4,6,.78)}
 #fh-pop.on{display:flex}

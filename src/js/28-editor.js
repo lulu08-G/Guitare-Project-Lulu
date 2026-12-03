@@ -5,7 +5,6 @@ const OPT_DEFS = [
 ];
 /* Décision provisoire (Lucas) : titre seul obligatoire. Passer à true pour exiger aussi l'artiste. */
 const REQUIRE_ARTIST = false;
-const QUICK_PARTS = ['Intro','Couplet','Refrain','Pont','Fin'];
 // le « + » : deux façons de créer une fiche
 function createAsk(e) {
   if (e) e.stopPropagation();
@@ -74,16 +73,10 @@ function addChordLine(str) {
   if (str == null && inp) { inp.value = ''; inp.focus(); }
   renderParts();
 }
-function quickPart(name) { if (draft.parts.length === 1 && !draft.parts[0].name) draft.parts[0].name = 'Couplet'; draft.parts.push(newPart(name)); renderParts(); }
 // une fiche neuve n'a qu'une partie sans nom ; « + Ajouter une partie » la nomme « Couplet » et en ajoute une 2e
-function startParts() { if (!draft.parts[0].name) draft.parts[0].name = 'Couplet'; edNaming.clear(); draft.parts.push(newPart('Refrain')); renderParts(); }
 function renderQuickParts() {
   // même carte que « Un tuto pour l'apprendre ? » juste en dessous (Lucas, 30/11), avec son Médi et son « + » orange
   $('qc-parts').innerHTML = `<button type="button" class="fp-dash cr-addp" onclick="crAddPart()" aria-label="Ajouter une partie">${mediSVG('contente', {size: 40})}<span>Une autre partie ? Refrain, pont, solo… je la mets à la suite.</span><i aria-hidden="true">+</i></button>`;
-}
-function quickPartCustom() {
-  const n = (prompt('Nom de la partie ?', '') || '').trim();
-  if (n) quickPart(n.slice(0, 40));
 }
 function renderQuick() {
   renderQuickSugg();
