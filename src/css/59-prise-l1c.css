@@ -24,3 +24,5 @@
 .l1c-tp .fp-sl .tf{height:2px;background:var(--cream4)}
 .l1c-tp .fp-sl .th{transform-origin:50% 100%;scale:.8;opacity:.9}
 #fp-pop.l1c .flr-way.has{display:flex}
+/* 03/12 (Lucas) : une prise (vidéo ou audio) n’a plus le petit Médi à gauche du lecteur, comme partout ailleurs */
+body.beta .l1c .l1c-pl .flr-tg{display:none!important}
