@@ -9,7 +9,7 @@
    - Enregistrer mon rythme en grande carte orange (R1), « ou le saisir à la main » en petit dessous ;
    - sous le rythme, le bandeau B1 « Cale tes accords sur le rythme » (sans compteur : ce n'est pas obligatoire). Le calage lui-même : maquette en cours.
    Le vrai Créer n'est jamais touché. */
-const lb3Lab = () => !!(draft && draft._lab), lb3On = () => lb3Lab() && curView === 'ed';
+const lb3Lab = () => typeof cgOn === 'function' ? cgOn() : !!(draft && draft._lab), lb3On = () => lb3Lab() && curView === 'ed';
 const LB3_REO = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 15V4M3 7l3-3 3 3M14 5v11M11 13l3 3 3-3"/></svg>';
 const LB3_MOD = '<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 7h16M5 13h16M5 19h16M5 25h16M9 7v18M13 7v18M17 7v18"/><circle class="f" cx="11" cy="16" r="2.6"/><path class="p" d="M22 27l8-12-3-2-8 12-1 4z"/><path d="M25.5 16.5l3 2"/></svg>';
 const LB3_MIC = '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7.5" y="2.5" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0011 0M10 15v2.5"/></svg>';
