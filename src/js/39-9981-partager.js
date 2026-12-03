@@ -102,7 +102,7 @@ function shChord(x, c, ox, oy, w) {   // un doigté : 6 cordes, 4 cases
 }
 function shDraw(s) {
   const W = 1080, P = 72, COLS = 4, cw = (W - P * 2) / COLS, CH = 300;
-  const simp = typeof FB !== 'undefined' && FB.simp && typeof fsSimp === 'function';
+  const simp = typeof FB !== 'undefined' && FB.simp;
   const parts = (s.parts || []).map((p, i) => ({n: p.name || (s.parts.length > 1 ? 'Partie ' + (i + 1) : ''), rep: +(p.repeat || p.reps || 0), ch: (p.chords || []).map(c => simp ? fsSimp(c) : c)})).filter(p => p.ch.length);
   const meas = document.createElement('canvas').getContext('2d');
   meas.font = shFont(800, 84, 'd'); const tl = shWrap(meas, s.title || 'Ma fiche', W - P * 2).slice(0, 3);

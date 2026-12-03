@@ -6746,7 +6746,7 @@ document.addEventListener('click', e => {
 function toast(msg, err, undo) {
   const el = $('toast'), sp = document.createElement('span'); sp.className = 'tb'; sp.textContent = msg;
   const solo = $('fp-pop') || $('fp-cam') || $('ft') || document.querySelector('.dp-ov');   // un seul Médi à l'écran (bilan, point 27) : la notif sans Médi quand une bulle en montre déjà un
-  el.innerHTML = typeof mediSVG === 'function' && !solo ? mediSVG(err ? 'neutre' : 'contente', {size: 30}) : '';
+  el.innerHTML = !solo ? mediSVG(err ? 'neutre' : 'contente', {size: 30}) : '';
   el.appendChild(sp);
   if (undo) { const b = document.createElement('button'); b.type = 'button'; b.className = 'tu'; b.textContent = 'Annuler'; b.onclick = () => { el.classList.remove('show'); undo(); }; sp.appendChild(b); }
   el.className = 'toast mt' + (err ? ' err' : '') + ' show';
@@ -7684,7 +7684,7 @@ function click(t, hi) {
 let rhP = null; // lecture en cours : {key, rh, grid, bpm, chord, chords, capo, k, onStep, onCell, mute, T}
 function stopPlay() {
   rhStop(); recStopPlay();
-  if (typeof l26Stop === 'function') l26Stop();   // la fiche bêta et le Labo (39-95, 39-96)
+  l26Stop();   // la fiche bêta et le Labo (39-95, 39-96)
   document.querySelectorAll('.play-on').forEach(e => e.classList.remove('play-on'));
 }
 /* Lecteur de rythme (fiche, mode jeu, éditeur, Au feeling, rythmes) : la partie devient une grille, jouée par le moteur
@@ -12297,7 +12297,7 @@ function renderPlus() {
   const grp = (t, rows) => `<section class="mo-g"><h2>${t}</h2><div class="mo-box">${rows.join('')}</div></section>`;
   const at = LS.get('gms_backup_at', 0), days = at ? Math.floor((Date.now() - at) / 864e5) : -1;
   const bk = days < 0 ? 'Jamais sauvegardé sur cet appareil' : days === 0 ? 'Dernière sauvegarde : aujourd’hui' : `Dernière sauvegarde : il y a ${days} jour${days > 1 ? 's' : ''}`;
-  let h = (typeof sbSetHTML === 'function' ? sbSetHTML() : '') + (typeof rgmHTML === 'function' ? rgmHTML() : '');
+  let h = (sbSetHTML()) + (rgmHTML());
   h += grp('Outils', [
     row("go('tuner')", `<span class="mo-i rg-i"><span class="acc-w">${COF_TUN}</span></span>`, 'Accordeur', 'Accorde ta guitare au micro'),
     row("go('metro')", `<span class="mo-i rg-i">${COF_MET()}</span>`, 'Métronome', 'Le tempo, avec Boum et Basile'),
@@ -12889,7 +12889,7 @@ const svWayHTML = (p, opt) => pWayHTML(p, false, Object.assign({mini: svAll}, op
 const hasLyr = p => !!(p && typeof p.lyrics === 'string' && p.lyrics.trim());
 async function viewSheet(id, keepPart) {
   const s = sheets.find(x => x.id === id); if (!s) return;
-  if (cur && cur.id !== id && typeof stopPlay === 'function') stopPlay();
+  if (cur && cur.id !== id) stopPlay();
   cur = s;
   svAll = (s.parts||[]).length > 1 && keepPart == null;   // une seule partie : pas de vue « Tout »
   svPart = keepPart && keepPart < (s.parts||[]).length ? keepPart : 0;
@@ -13002,7 +13002,7 @@ function svSync() {
   document.querySelectorAll('#sv-parts .pv-pl').forEach(b => {   // ▶ de chaque carte
     const pn = (rhPlaying('v' + b.dataset.i) || (rp && +b.dataset.i === svPart)) && !recing; if (!pn && b._opt && Date.now() - b._opt < 1500) return; if (b.dataset.on === String(pn) && b.classList.contains('on') === pn) return;
     b.dataset.on = String(pn); b.classList.toggle('on', pn);
-    if (b.classList.contains('fs-pl')) { b.style.setProperty('--beat', (60 / ((cur && cur.bpm) || 90)).toFixed(3) + 's'); if (!b.querySelector('.fs-pm2')) b.innerHTML = FB_PLAYO; if (pn && typeof fsDanceLoop === 'function') { try { b._t0 = audio().currentTime + (rhP ? .08 - (rhP.k00 || 0) * rhCellDur(rhP.rh, rhP.bpm) : 0); } catch (e) {} fsDanceLoop(b); } }   // Médi se relève / se recouche (CSS)
+    if (b.classList.contains('fs-pl')) { b.style.setProperty('--beat', (60 / ((cur && cur.bpm) || 90)).toFixed(3) + 's'); if (!b.querySelector('.fs-pm2')) b.innerHTML = FB_PLAYO; if (pn) { try { b._t0 = audio().currentTime + (rhP ? .08 - (rhP.k00 || 0) * rhCellDur(rhP.rh, rhP.bpm) : 0); } catch (e) {} fsDanceLoop(b); } }   // Médi se relève / se recouche (CSS)
     else b.innerHTML = pn ? RH_PAUSE_SVG : RH_PLAY_SVG;
   });
   $('sv-rec').innerHTML = REC_DOT_SVG;
@@ -13150,7 +13150,7 @@ function rhRenderPlayer(i, step, k) {
     if (hl && ci !== rhLastCi[i] && rhLastCi[i] != null) { const nc = document.querySelector(`#pvb-${i} .chord-cell.now`); mAnim(nc, [{transform: 'translateX(18px) scale(.96)', opacity: .4}, {transform: 'none', opacity: 1}], {duration: 220, easing: 'cubic-bezier(.22,.8,.3,1)'}); }
     rhLastCi[i] = ci;
   } else rhLastCi[i] = null;
-  if (typeof mjOnStep === 'function') mjOnStep(i, step, k, ci);
+  mjOnStep(i, step, k, ci);
   svSync();
 }
 // band : la bande (Boum, Tchik, Basile sur tes accords) joue à la place du clic. ▶ arrête ce qui joue ; le bouton de la bande
@@ -13384,12 +13384,7 @@ function createAsk(e) {
   let m = $('create-ask');
   if (!m) {
     m = document.createElement('div'); m.id = 'create-ask'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Créer une fiche');
-    m.innerHTML = typeof caBetaHTML === 'function' ? caBetaHTML() : `<div class="ca-box" onclick="event.stopPropagation()"><div class="ca-grab"></div>
-      <div class="ca-medi">${mediSVG('contente', {size: 84, anim: 'jump'})}</div>
-      <div class="ca-hd"><h3>On garde quel morceau ?</h3><p>Tu peux toujours ajouter un tuto plus tard.</p></div>
-      <button type="button" onclick="createAskClose();newSheet()"><span class="ca-i"><svg viewBox="0 0 28 28"><rect x="6" y="3" width="16" height="22" rx="3.5"/><path d="M10 10 H18 M10 15 H18 M10 20 H14"/></svg></span><span><b>Une fiche</b><small>Tu sais déjà le jouer. Accords et rythme, c’est noté en une minute.</small></span></button>
-      <button type="button" onclick="createAskClose();go('atelier')"><span class="ca-i t"><svg viewBox="0 0 28 28"><rect x="3" y="4" width="22" height="13" rx="3"/><path class="f" d="M12 8 L17 10.5 L12 13 Z"/><path d="M5 22 H23 M5 26 H15"/></svg></span><span><b>Une fiche avec un tuto</b><small>La vidéo en haut, ta fiche se remplit dessous pendant que tu apprends.</small></span></button>
-      <button type="button" class="ca-x" onclick="createAskClose()">Annuler</button></div>`;
+    m.innerHTML = caBetaHTML();
     m.addEventListener('click', () => createAskClose()); document.body.appendChild(m);
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape') createAskClose(); });
     caSwipe(m.querySelector('.ca-box'));
@@ -14055,7 +14050,7 @@ function rbSyncRec() {
     const on = recPlay && recPlay.part === +b.dataset.i && recPlay.ctx === b.dataset.ctx;
     b.innerHTML = (on ? RH_STOP_SVG : RH_PLAY_SVG) + (on ? 'Stop' : 'Écouter');
   });
-  if (typeof edBarPlay === 'function') edBarPlay();
+  edBarPlay();
 }
 // la zone de la carte est refaite (segment, ruban, ▶) ; dans l'Atelier, tout changement déclenche l'enregistrement auto
 function rbChanged(ctx, i) {
@@ -14896,7 +14891,7 @@ function pArpLines(p, mini) {
 // 03/12 : un arpège glissé parmi les accords (39-9998) : un astérisque à sa place, ses notes sous la partie
 const pRfAll = parts => (parts || []).flatMap(p => (p.chords || []).filter(c => c.rf));
 function pRiffs(p, rfs) {
-  const l = (p.chords || []).filter(c => c.rf && Array.isArray(c.arpN) && c.arpN.some(a => a && a.length)); if (!l.length || typeof rfTabSVG !== 'function') return '';
+  const l = (p.chords || []).filter(c => c.rf && Array.isArray(c.arpN) && c.arpN.some(a => a && a.length)); if (!l.length) return '';
   return `<div class="pf2-rfs">${l.map(c => `<div class="pf2-rf"><b>*${rfs.indexOf(c) + 1} ${esc(c.name || 'Arpège')}</b>${rfTabSVG(c, {num: 1, gx: 18, gy: 10})}</div>`).join('')}</div>`;
 }
 // le cahier : une ligne par partie (accords en grand + rythme), les doigtés en petit une seule fois
@@ -14983,7 +14978,7 @@ function onbRender() {
 function onbEnd() {
   LS.set('gms_onboarded', true); const el = $('onb'); if (el) el.remove();
   // 02/12 (testeurs) : avec le lien de test, l'appli s'ouvrait sur le Labo derrière l'accueil ; un nouvel utilisateur arrive sur ses fiches
-  if (typeof go === 'function' && curView === 'labo') go('home');
+  if (curView === 'labo') go('home');
 }
 /* ═══════ ANIMATIONS CLÉS DE LA REFONTE (planche « Ce qui bouge », validée le 18/11/2026) ═══════
    Lancement : Médi tombe, s'écrase, rebondit, le nom apparaît (une fois par ouverture).
@@ -15037,7 +15032,7 @@ function labRoot(name) {   // fondamentale de l'accord, à l'octave de la basse 
 
 /* ── le moteur : Médi compte une mesure, puis la bande joue ; ta ligne défile ── */
 function labStop(keepMic) {
-  if (!keepMic) { rpStop(); if (typeof lvStop === 'function') lvStop(); if (typeof l26Stop === 'function') l26Stop(); if (typeof lsnStop === 'function') lsnStop(); }
+  if (!keepMic) { rpStop(); lvStop(); l26Stop(); lsnStop(); }
   clearTimeout(lab.timer); lab.timer = null; lab.s = null;
   mtStop('lab');
   if (!keepMic) labMicOff();
@@ -15437,7 +15432,7 @@ function rpDcHTML() {
     ${ask || `<div class="rp-row"><button type="button" class="btn btn-ghost" onclick="rpDcRun(true)">${RP_PLAY} Écouter</button><button type="button" class="rp-go" id="rp-play" data-l="${C.pal ? 'Palier ' + (C.pal + 1) : 'Jouer'}" onclick="rpDcRun()"></button></div>`}
     ${rpAvisBtn('rp-declic')}`;
 }
-function rpDcStep(s) { rpStop(); if (typeof lvStop === 'function') lvStop(); rp.dc.step = s; rp.dc.ask = false; rpRender(); }
+function rpDcStep(s) { rpStop(); lvStop(); rp.dc.step = s; rp.dc.ask = false; rpRender(); }
 function rpDcRun(demo) {
   if (rp.S) { rpStop(); return; }
   const d = rpDeclics().find(x => x.k === rp.id), C = rp.dc, pals = rpDcPals(d.row);
@@ -15980,11 +15975,11 @@ function l26VibPath(D, k, x0, x1, ph) {   // corde k (0 = mi aigu) : le son dess
 }
 
 /* ── la lecture : un rythme de l'app (moteur unique) ou ta prise (le fichier en boucle) ── */
-function l26Halt() { cancelAnimationFrame(L26.raf); L26.raf = 0; if (L26.live) L26.live.frame(-1); l26SyncBtns(); if (typeof fbSync === 'function') fbSync(); }
+function l26Halt() { cancelAnimationFrame(L26.raf); L26.raf = 0; if (L26.live) L26.live.frame(-1); l26SyncBtns(); fbSync(); }
 function l26Stop() {
   L26.tok = (L26.tok || 0) + 1;   // une prise encore en chargement ne repartira pas après cet arrêt
   if (L26.a) { try { L26.a.stop(); L26.a.disconnect(); } catch (e) {} L26.a = null; }
-  if (typeof fbBandStop === 'function') fbBandStop();
+  fbBandStop();
   if (L26.onPos) { const f = L26.onPos; L26.onPos = null; f(-1); }
   if (rhPlaying('l26')) rhStop();
   if (L26.tl) L26.tl.now = null;
@@ -16146,7 +16141,7 @@ addEventListener('resize', () => { if (FB.live) Object.keys(FB.tls).forEach(i =>
 function fbArrows(e) {
   if (e) e.stopPropagation();
   const was = l26Playing(); L26.coups = L26.coups === 'fleche' ? 'coup' : 'fleche'; LS.set('gms_l26_coup', L26.coups);
-  if (typeof svMenuClose === 'function') svMenuClose();
+  svMenuClose();
   if (!FB.live) { if (cur) viewSheet(cur.id, svAll ? null : svPart); fbArwLabel(); return; }
   fbDraw(0, FB.draw); if (was) l26Loop();
   fbArwLabel();
@@ -18997,7 +18992,7 @@ function mpEdOpen() {
     <div class="mp-row mp-foot"><button type="button" class="mp-btn dk" onclick="mpDice()">Au hasard</button><button type="button" class="mp-btn or" onclick="mpEdSave()">C’est moi</button></div></div>`, 'mp-full');
   mpEdRender();
 }
-const mpOwns = v => typeof dfOwns === 'function' ? dfOwns(v) : false;
+const mpOwns = v => dfOwns(v);
 function mpEdRender() {
   const S = MP.st, T = MP.tab, cat = MP_CATS.find(c => c[0] === T);
   $('mp-stage').innerHTML = mpSVG(Object.assign({}, S, {aura: typeof dfAura === 'function' ? dfAura() : 0}), 150, {anim: 1});
@@ -19013,7 +19008,7 @@ function mpEdRender() {
   }
   $('mp-opts').innerHTML = h; $('mp-say').textContent = MP_SAY[T];
 }
-function mpLock(v) { const r = typeof dfRewardOf === 'function' ? dfRewardOf(v) : null; $('mp-say').textContent = r ? `Celui-là se gagne avec un défi : ${r}.` : 'Celui-là se gagne avec un défi.'; }
+function mpLock(v) { const r = dfRewardOf(v); $('mp-say').textContent = r ? `Celui-là se gagne avec un défi : ${r}.` : 'Celui-là se gagne avec un défi.'; }
 function mpDice() { Object.assign(MP.st, {mat: ''}, MP_PRE[Math.floor(Math.random() * MP_PRE.length)]); mpEdRender(); const g = $('mp-stage'); g.classList.remove('hop'); void g.offsetWidth; g.classList.add('hop'); }
 function mpEdSave() { const s = Object.assign({}, MP.st); delete s.aura; LS.set('gms_medi', s); dpClose($('mp-ed')); toast('Ton Médi est habillé.'); if (curView === 'plus') renderPlus(); }
 /* ═══════ Les défis (Lucas, 30/11) : seulement avec ?beta. Maquette : https://claude.ai/artifact/BvMXJ6BfUkCyQanXDDouA9 (section 4)
@@ -19103,7 +19098,7 @@ function dfWear(p) { LS.set('gms_medi', Object.assign({}, mpGet() || MP_PRE[3], 
   // toute 1re ouverture : les jours d'affilée déjà comptés ne font pas la fête
   { const s = dfSt(); if (!s.seen) { s.seen = {jours: dfTier(DF[0])}; dfSave(s); } }
   // les événements comptés
-  if (typeof tnDing === 'function') { const o = tnDing; tnDing = function (fin) { if (fin) dfInc('acc'); return o.apply(this, arguments); }; }
+  { const o = tnDing; tnDing = function (fin) { if (fin) dfInc('acc'); return o.apply(this, arguments); }; }
   const g0 = go; go = function (v) { const r = g0.apply(this, arguments); clearTimeout(go._df); go._df = setTimeout(dfCheck, 700); return r; };
 })();
 /* ═══════ Découvrir (chemin A) et Profil (chemin A, avec les défis) : seulement avec ?beta (Lucas, 30/11)
@@ -19136,7 +19131,7 @@ function dsRender() {
   h += `<section class="ds-sec"><div class="ds-sh"><h2>Avec tes accords</h2><small>${[...known].slice(0, 6).map(esc).join(' · ')}</small></div><div class="ds-row">${fit.map(({x, k, miss}) => `<button type="button" class="ds-fit" onclick="dsSong(${k})">${dsPoch(x.t, 112, 12)}<b>${esc(x.t)}</b><small>${esc(x.a)}</small><span class="ds-ch">${[...new Set(x.ch)].slice(0, 4).map(esc).join(' ')}</span><span class="ds-bd">${miss.length ? `+${miss.length} accord${miss.length > 1 ? 's' : ''} : ${miss.slice(0, 2).map(esc).join(', ')}` : 'rien de nouveau'}</span></button>`).join('')}</div></section>`;
   h += `<section class="ds-sec"><div class="ds-sh"><h2>Populaires à apprendre</h2><small>avec un tuto</small></div><div class="ds-row">${POPULAR.slice(0, 10).map(([t, a]) => `<button type="button" class="ds-pop" onclick="discGo('${dsQ(t)}','${dsQ(a)}')">${dsPoch(t, 88, 12)}<b>${esc(t)}</b><small>${esc(a)}</small></button>`).join('')}</div></section>`;
   h += `<div class="ds-soon">${mediSVG('clin', {size: 34})}<span>Les versions des autres guitaristes, et celles de ceux que tu suis, arriveront ici avec les comptes.</span></div>`;
-  const nx = typeof blocNext === 'function' ? blocNext() : null;
+  const nx = blocNext();
   if (nx) h += `<button type="button" class="ds-last" onclick="go('blocs');blocOpen('${nx.b.id}')"><span class="ds-mur">${dsIc('fire', 20)}</span><span class="t"><small>Ton prochain mur</small><b>${esc(nx.b.n)}</b></span>${dsIc('rt', 16)}</button>`;
   $('disc-body').innerHTML = h;
 }
@@ -19215,7 +19210,7 @@ async function pfHydrate(list) {
   }
 }
 // renommée, rognée ou supprimée depuis le profil : le profil se redessine
-if (typeof fpPerso === 'function') { const _fpPerso = fpPerso; fpPerso = function () { _fpPerso.apply(this, arguments); if (PF.live && curView === 'plus' && !$('fp-pop')) { PF.live = false; renderPlus(); } }; }
+{ const _fpPerso = fpPerso; fpPerso = function () { _fpPerso.apply(this, arguments); if (PF.live && curView === 'plus' && !$('fp-pop')) { PF.live = false; renderPlus(); } }; }
 // un toucher ouvre la fiche ; un appui long l'épingle dans « Mes 4 morceaux »
 function pfBind() {
   document.querySelectorAll('#plus-body .prf-song').forEach(b => {
@@ -19254,9 +19249,9 @@ function pfSettings() {
   document.body.classList.add('ds-beta');
   const q = $('disc-q'); if (q) q.placeholder = 'Un morceau, un artiste…';
   // nouvelle installation : après les écrans d'accueil, on choisit son Médi
-  if (typeof onbEnd === 'function') { const o = onbEnd; onbEnd = function () { const r = o.apply(this, arguments); if (!mpGet()) setTimeout(() => mpPickOpen(), 400); return r; }; }
+  { const o = onbEnd; onbEnd = function () { const r = o.apply(this, arguments); if (!mpGet()) setTimeout(() => mpPickOpen(), 400); return r; }; }
 })();
-if (typeof fpTrimSave === 'function') { const _fpTrimSave = fpTrimSave; fpTrimSave = async function () {
+{ const _fpTrimSave = fpTrimSave; fpTrimSave = async function () {
   const T = FP.T; if (!(PF.live && curView === 'plus' && T && T.save)) return _fpTrimSave.apply(this, arguments);
   T.save(); fpPopClose(); await fpSave(); toast('C’est rogné'); PF.live = false; renderPlus();
 }; }
@@ -19807,7 +19802,7 @@ const DBG = {wait: [], rec: null, on: false, txt: '', live: '', now: false, err:
   addEventListener('error', e => push((e.message || 'erreur') + (e.filename ? ` (${String(e.filename).split('/').pop()}:${e.lineno})` : '')));
   addEventListener('unhandledrejection', e => push('promesse : ' + (e.reason && (e.reason.message || e.reason))));
   const ce = console.error; console.error = function () { try { push([...arguments].map(x => x && x.message || x).join(' ')); } catch (e) {} return ce.apply(this, arguments); };
-  if (typeof go === 'function') { const _go = go; go = function (v) { DBG.nav.push(new Date().toTimeString().slice(0, 5) + ' ' + v); if (DBG.nav.length > 8) DBG.nav.shift(); return _go.apply(this, arguments); }; }
+  { const _go = go; go = function (v) { DBG.nav.push(new Date().toTimeString().slice(0, 5) + ' ' + v); if (DBG.nav.length > 8) DBG.nav.shift(); return _go.apply(this, arguments); }; }
 })();
 const DBG_MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg>';
 const dbgTok = () => { try { return localStorage.getItem('gms_dbg_tok') || ''; } catch (e) { return ''; } };
@@ -19977,7 +19972,7 @@ async function dbgOne(n, el) {
   } catch (e) { a.textContent = 'Pas de réseau.'; }
 }
 // le retour du téléphone ferme d'abord le panneau
-if (typeof navCloseTop === 'function') { const _nct = navCloseTop; navCloseTop = function () { if ($('dbg-p')) { dbgClose(); return true; } return _nct.apply(this, arguments); }; }
+{ const _nct = navCloseTop; navCloseTop = function () { if ($('dbg-p')) { dbgClose(); return true; } return _nct.apply(this, arguments); }; }
 
 /* ── 02/12 : « ce que l'accordeur entend » (bêta seulement). Les sons de synthèse ne reproduisent pas ce que Lucas
    vit sur son téléphone (cordes aiguës mal comprises) : ce bouton envoie 8 s du micro de l'accordeur, réduites
@@ -19988,7 +19983,7 @@ function tnCapBtn() {
   const h = $('tuner-strings'); if (!h) return;
   h.insertAdjacentHTML('afterend', '<button type="button" class="btn btn-ghost btn-sm" id="tn-cap" style="margin-top:14px" onclick="tnCap()">Envoyer 8 s d’écoute (test)</button>');
 }
-if (typeof renderTunerStrings === 'function') { const _rts = renderTunerStrings; renderTunerStrings = function () { const r = _rts.apply(this, arguments); try { tnCapBtn(); } catch (e) {} return r; }; }
+{ const _rts = renderTunerStrings; renderTunerStrings = function () { const r = _rts.apply(this, arguments); try { tnCapBtn(); } catch (e) {} return r; }; }
 let tnCapOn = false;
 async function tnCap() {
   if (tnCapOn) return;
@@ -20074,7 +20069,7 @@ function entHomeHTML() {
     <g class="ent-hop"><g transform="translate(60 70)"><path class="ent-pin" d="M0 -26 C-9 -26 -14 -19 -14 -12 C-14 -2 0 10 0 10 C0 10 14 -2 14 -12 C14 -19 9 -26 0 -26 Z"/><circle cx="0" cy="-13" r="5" class="ent-pin-o"/></g></g></svg>`;
   const rhn = ENT.rh ? ENT.rh.n : 'Juste le temps';
   const dcMeta = cur ? `${esc(BLOCS[cur.bi].n)} · ${cur.done} sur ${cur.tot}` : 'Tous tes déclics sont passés';
-  return `<div class="ent-hi home"><span class="ent-drop">${mediSVG('contente', {size: 58, anim: 'still'})}</span><span class="ent-say">On fait quoi aujourd’hui ?</span>${typeof accPill === 'function' ? accPill() : ''}</div>
+  return `<div class="ent-hi home"><span class="ent-drop">${mediSVG('contente', {size: 58, anim: 'still'})}</span><span class="ent-say">On fait quoi aujourd’hui ?</span>${accPill()}</div>
     <button type="button" class="ent-card main" onclick="entGo('met')"><span class="t"><b>Le métronome</b><small>Tes rythmes, tes suites d’accords</small><span class="go">${esc(rhn)} · ${rp.bpm}</span></span>${pend}</button>
     <button type="button" class="ent-card" onclick="entGo('jeux')"><span class="t"><b>Les mini-jeux</b><small>Rythme ninja, accords éclair, l’oreille</small><span class="meta">${df.day === today ? `Défi du jour fait · record ${df.best || 0}` : 'Défi du jour : à faire'}</span></span>${notes}</button>
     <button type="button" class="ent-card" onclick="entGo('dc')"><span class="t"><b>Les déclics</b><small>Passer tes murs, pas à pas</small><span class="meta">${dcMeta}</span></span>${path}</button>
@@ -20568,7 +20563,7 @@ function shChord(x, c, ox, oy, w) {   // un doigté : 6 cordes, 4 cases
 }
 function shDraw(s) {
   const W = 1080, P = 72, COLS = 4, cw = (W - P * 2) / COLS, CH = 300;
-  const simp = typeof FB !== 'undefined' && FB.simp && typeof fsSimp === 'function';
+  const simp = typeof FB !== 'undefined' && FB.simp;
   const parts = (s.parts || []).map((p, i) => ({n: p.name || (s.parts.length > 1 ? 'Partie ' + (i + 1) : ''), rep: +(p.repeat || p.reps || 0), ch: (p.chords || []).map(c => simp ? fsSimp(c) : c)})).filter(p => p.ch.length);
   const meas = document.createElement('canvas').getContext('2d');
   meas.font = shFont(800, 84, 'd'); const tl = shWrap(meas, s.title || 'Ma fiche', W - P * 2).slice(0, 3);
@@ -20654,7 +20649,7 @@ function shvChords(s, opt) {
 /* ── chargement de la prise (vidéo ou audio) + pochette ── */
 function shvCover(s) {
   return new Promise(ok => {
-    let u = ''; try { const d = document.createElement('div'); d.innerHTML = typeof faCover === 'function' ? faCover(s, 200, 36) : ''; const im = d.querySelector('img'); u = im ? im.getAttribute('src') : ''; } catch (e) {}
+    let u = ''; try { const d = document.createElement('div'); d.innerHTML = faCover(s, 200, 36); const im = d.querySelector('img'); u = im ? im.getAttribute('src') : ''; } catch (e) {}
     if (!u) return ok(null);
     const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => ok(im); im.onerror = () => ok(null); im.src = u;
   });
@@ -20903,7 +20898,7 @@ function mcrScan(s) {
   // 2. le barré (le premier de la fiche)
   const bc = seq.find(mcrIsBarre);
   if (bc) {
-    const a = mcrShape(bc), sp = typeof fsSimp === 'function' ? fsSimp(bc) : bc, b = sp !== bc ? mcrShape(sp) : null;
+    const a = mcrShape(bc), sp = fsSimp(bc), b = sp !== bc ? mcrShape(sp) : null;
     const part = parts.find(p => (p.chords || []).includes(bc)), pn = part && /refrain|couplet|pont|intro|solo/i.test(part.name || '') ? ' du ' + part.name.toLowerCase().replace(/\s*\d+$/, '') : '';
     out.push({k: 'barre', t: `Le barré${pn || ' du ' + a.name}`, d: b ? `Le ${a.name} : on le simplifie, ou on l’apprend` : `Le ${a.name} : l’index couché sur les cordes`, a, b});
   }
@@ -21013,14 +21008,14 @@ function mcrClose() {
 function mcrSub(i) { MCR.sub = i; mcrRender(); }
 function mcrBack() { if (MCR.list.length === 1) { mcrClose(); return; } MCR.sub = null; mcrRender(); }
 function mcrReplay() { const w = document.querySelector('.mcr-figw'); if (!w) return; const h = w.innerHTML; w.innerHTML = ''; void w.offsetWidth; w.innerHTML = h; }
-function mcrSimp() { mcrClose(); if (typeof fsSimpToggle === 'function') fsSimpToggle(); }
+function mcrSimp() { mcrClose(); fsSimpToggle(); }
 // le mini-jeu : le défi du jour (Accords éclair) ou le jeu le plus proche, dans S'entraîner (bêta)
 function mcrJeu(k) {
   const g = MCR_GO[k].jeu[0], lv = typeof ENT !== 'undefined' ? ENT.lvl : 1; mcrClose();
-  go('ent'); if (typeof rpGameStart !== 'function') return;
+  go('ent');
   rpGameStart(g, g === 'eclair' ? {lvl: lv + 1, defi: true} : {lvl: lv});
 }
-function mcrMur(k) { mcrClose(); go('ent'); if (typeof entGo === 'function') { ENT.mur = MCR_GO[k].mur; entGo('dc'); } }
+function mcrMur(k) { mcrClose(); go('ent'); ENT.mur = MCR_GO[k].mur; entGo('dc'); }
 
 /* ── Médi posé sur le coin de la première partie ── */
 function mcrMount() {
@@ -21065,7 +21060,7 @@ const flrIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${FLR_IC[k]}</sv
 function flrHead(s) {
   const h = $('flr-head'); if (!h) return;
   const meta = [s.artist && s.artist !== '—' ? esc(s.artist) : '', s.capo > 0 ? 'capo ' + s.capo : 'sans capo', s.tuning && !/^\s*standard\s*$/i.test(s.tuning) ? esc(s.tuning) : '', s.bpm ? 'tempo ' + s.bpm : ''].filter(Boolean).join(' · ');
-  h.innerHTML = `<span class="flr-cv">${typeof faCover === 'function' ? faCover(s, 76, 14) : ''}</span><div class="flr-ht"><h2>${esc(s.title)}</h2><p>${meta}</p></div>`;
+  h.innerHTML = `<span class="flr-cv">${faCover(s, 76, 14)}</span><div class="flr-ht"><h2>${esc(s.title)}</h2><p>${meta}</p></div>`;
   // 02/12 (retour vocal n° 10, maquette N4) : les notes vont DANS les parties (voir viewSheet plus bas) ; ici, seulement s'il n'y a aucune partie.
   const n = $('flr-note'); if (!n) return;
   n.innerHTML = !(s.parts || []).length && (s.memo || '').trim() ? flrNoteHTML(s.memo) : ''; flrNoteFit(n);
@@ -21105,7 +21100,7 @@ function flrArpHTML(p) {
   let out = '';
   for (let r0 = 0; r0 < chs.length; r0 += per) {
     const row = chs.slice(r0, r0 + per), N = row.length * st;
-    let h = row.map((c, m) => (c ? `<span class="cn" style="left:${(m / row.length * 100).toFixed(2)}%">${esc((FB.simp && typeof fsSimp === 'function' ? fsSimp(c) : c).name)}</span>` : '') + (m ? `<span class="bar" style="left:${(m / row.length * 100).toFixed(2)}%"></span>` : '')).join('');
+    let h = row.map((c, m) => (c ? `<span class="cn" style="left:${(m / row.length * 100).toFixed(2)}%">${esc((FB.simp ? fsSimp(c) : c).name)}</span>` : '') + (m ? `<span class="bar" style="left:${(m / row.length * 100).toFixed(2)}%"></span>` : '')).join('');
     h += [1, 2, 3, 4, 5, 6].map(s => `<span class="str s${s}" style="top:${18 + (s - 1) * 7}px"></span>`).join('');
     row.forEach((c, m) => { for (let i = 0; i < st; i++) pArpNotes(a.steps[i], c, a.bass, i).forEach(o => {
       h += `<span class="nt${o.bs ? ' bs' : ''}" style="left:${((m * st + i + .5) / N * 100).toFixed(2)}%;top:${18 + (o.n - 1) * 7}px"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${FLR_PICK}"/></svg></span>`; }); });
@@ -21121,10 +21116,10 @@ function flrAltHTML(p) {
   const chs = p.chords.length ? p.chords : [null], gr = [];
   chs.forEach(c => { const rh = tk ? tk : (c && c.rhythm) || p.rhythm, k = JSON.stringify(rh), g = gr[gr.length - 1];
     if (g && g.k === k) g.n.push(c); else gr.push({k, rh, n: [c]}); });
-  return gr.map(g => { const nm = g.n.filter(Boolean).map(c => esc((FB.simp && typeof fsSimp === 'function' ? fsSimp(c) : c).name)).join(' · ');
+  return gr.map(g => { const nm = g.n.filter(Boolean).map(c => esc((FB.simp ? fsSimp(c) : c).name)).join(' · ');
     return `<div class="flr-ab">${nm ? `<span class="cl">${nm}</span>` : ''}<span class="band">${flrCells(g.rh)}</span></div>`; }).join('');
 }
-const flrNames = p => [...new Set((p.chords || []).map(c => (FB.simp && typeof fsSimp === 'function' ? fsSimp(c) : c).name))].map(esc).join(' · ');
+const flrNames = p => [...new Set((p.chords || []).map(c => (FB.simp ? fsSimp(c) : c).name))].map(esc).join(' · ');
 // sans prise (fiche sans audio, Découvrir) : le lecteur avec seulement les flèches ou l'arpège ; Médi garde son chapeau mais ne tourne pas
 function flrFixHTML(p) {
   const st = flrAltHTML(p); if (!st) return '';
@@ -21280,7 +21275,7 @@ document.addEventListener('keydown', e => {   // au clavier : une seconde en ava
 /* ── lecture ↔ modifier ── */
 function flrSet(m) {
   FLR.mode = m; const v = $('v-sheet'); if (!v) return;
-  if (typeof stopPlay === 'function') stopPlay();
+  stopPlay();
   flrHalt();
   v.classList.toggle('flr', m === 'lire'); v.classList.toggle('flr-ed', m === 'modif');
   if (cur) viewSheet(cur.id, svAll ? null : svPart);   // la fiche se redessine (lecteurs en lecture, rythmes animés en « Modifier »)
@@ -21302,7 +21297,7 @@ function flrDone() { flrSet('lire'); }
   viewSheet = async function (id, k) {
     const v = $('v-sheet'), fresh = id !== FLR.id || !v.classList.contains('on');   // une autre fiche, ou l'écran n'était pas ouvert : on revient en lecture
     if (fresh) FLR.mode = 'lire';
-    if (fresh || FLR.mode === 'lire') { FLR.P = {}; if (fresh) FLR.lire = {}; if (typeof stopPlay === 'function') stopPlay(); }
+    if (fresh || FLR.mode === 'lire') { FLR.P = {}; if (fresh) FLR.lire = {}; stopPlay(); }
     FLR.id = id;
     v.classList.toggle('flr', FLR.mode === 'lire'); v.classList.toggle('flr-ed', FLR.mode === 'modif');   // avant le dessin : pas d'image de l'édition
     const r = await sv(id, k);
@@ -21460,7 +21455,7 @@ function dvvSong(s) {
     <button type="button" class="ds-last" onclick="dpClose($('ds-song'));discGo('${dsQ(s.t)}','${dsQ(s.a)}')"><span class="ds-mur">${dsIc('play', 18)}</span><span class="t"><small>Les tutos</small><b>Apprendre ${esc(s.t)} en vidéo</b></span>${dsIc('rt', 16)}</button>`);
   dvvList();
 }
-if (typeof moSong === 'function') { const _ms = moSong; moSong = function (s) {
+{ const _ms = moSong; moSong = function (s) {
   const p = _ms.apply(this, arguments);   // la grande bulle s'ouvre tout de suite, avant la recherche de la pochette
   try { dvvSong(s); } catch (e) { console.error(e); }
   return p;
@@ -21475,12 +21470,12 @@ function dvvVerHTML(v, o) {
   const pl = v.pr ? `<button type="button" class="dvv-pl" onclick="toast('Prise d’exemple : le mode test ne joue pas de son.')" aria-label="Lire la prise"><span class="dvv-pb"></span><span class="dvv-tr"><i style="width:28%"></i><u style="left:28%"></u></span><span class="dvv-tm">0:31 / 1:52</span></button>` : '';
   const part = `<div class="ds-part dvv-part"><div class="dvv-pn">Les accords${o.rep ? `<span>${esc(o.rep)}</span>` : ''}</div>
     <div class="ds-dgs${ch.length > 4 ? ' dvv-many' : ''}">${ch.map(n => `<div class="ds-dg"><b>${esc(n)}</b>${chordSVG(newChord(n), {size: .72})}</div>`).join('')}</div>${rh ? `<div class="ds-rh">${rh}</div>` : ''}${pl}${o.note && typeof flrNoteHTML === 'function' ? `<div class="flr-pn">${flrNoteHTML(o.note)}</div>` : o.note ? `<div class="dvv-note">${esc(o.note)}</div>` : ''}</div>`;
-  if (typeof flrNoteFit === 'function') setTimeout(() => flrNoteFit($('ds-ver')), 60);
+  setTimeout(() => flrNoteFit($('ds-ver')), 60);
   return head + au + part;
 }
 function dvvVerMedi(k) {
   const x = CATALOG[k]; if (!x) return;
-  const song = {k: moKey(x.t, x.a), t: x.t, a: x.a}, rh = typeof flrFixHTML === 'function' ? flrFixHTML({chords: dvvDistinct(x.ch).map(n => newChord(n)), rhythm: rhFromPat(x.pat)}) : typeof pRhBlocks === 'function' ? pRhBlocks(rhFromPat(x.pat), true) : '';   // 02/12 : le lecteur, face flèches
+  const song = {k: moKey(x.t, x.a), t: x.t, a: x.a}, rh = flrFixHTML({chords: dvvDistinct(x.ch).map(n => newChord(n)), rhythm: rhFromPat(x.pat)});   // 02/12 : le lecteur, face flèches
   const v = {who: 'medi', ti: 'La version de l’appli', ch: dvvDistinct(x.ch), pr: 0};
   const o = dpOpen('ds-ver', dvvVerHTML(v, {x, song, rh, meta: dvvSub(x), auSub: 'Préparée par Médi, à vérifier à l’oreille', note: x.m}) +
     dvvDock(`id="ds-like" onclick="dsLike(${k})"`, `id="ds-add" onclick="dsAdd(${k})"`, ''), 'mp-full ds-ver dvv-ver');
@@ -21618,10 +21613,9 @@ async function dvsAdd() {
   if (a.some(x => x.url === u || (id && x.id === id))) { toast('Déjà sur la page'); dpClose($('dvs-lk')); return; }
   const v = {url: u, id: id || '', t: ''}; a.unshift(v); LS.set('gms_shorts_lnk', L);
   dpClose($('dvs-lk')); dvsRow(); toast('Ajouté au morceau.');
-  if (id && typeof ytMeta === 'function') { const m = await ytMeta(id); if (m && m.t) { v.t = m.t; LS.set('gms_shorts_lnk', L); dvsRow(); } }
+  if (id) { const m = await ytMeta(id); if (m && m.t) { v.t = m.t; LS.set('gms_shorts_lnk', L); dvsRow(); } }
 }
 (function dvsInit() {
-  if (typeof dvvSong !== 'function') return;
   const _ds = dvvSong;
   dvvSong = function (s) {
     const r = _ds.apply(this, arguments);
@@ -21695,7 +21689,7 @@ function lb3Decorate() {
     }
   });
 }
-function lb3Cale() { const b = window.event && window.event.target && window.event.target.closest('.part-card'); if (b && typeof calOpen === 'function') calOpen(+b.dataset.i); }
+function lb3Cale() { const b = window.event && window.event.target && window.event.target.closest('.part-card'); if (b) calOpen(+b.dataset.i); }
 function lb3Open(i) { draft.parts.forEach((p, k) => { p.collapsed = k !== i; }); renderParts(); }
 function lb3Name(i, t) {
   const p = draft.parts[i]; if (!p) return;
@@ -21854,7 +21848,7 @@ function pfeStart(el, pin, e0) {
     if (curView === 'plus') renderPlus();
   }};
 }
-if (typeof pfBind === 'function') { const _pb = pfBind; pfBind = function () {
+{ const _pb = pfBind; pfBind = function () {
   // Mes fiches : un toucher ouvre la fiche, un appui long fait glisser
   document.querySelectorAll('#plus-body .pf-grid:not(.tk) .prf-song').forEach(b => pfeHold(b, b.dataset.id, () => viewSheet(b.dataset.id)));
   // Mes prises : un toucher lit la prise, un appui long fait glisser
@@ -21955,7 +21949,6 @@ const L1C = {id: null, nb: -1};
 function l1cRename() { const b = $('fp-pop') && $('fp-pop').querySelector('.l1c-nm .fp-nm'); if (b) b.click(); }
 async function l1cShare(id) {
   const m = (cur.media || []).find(x => x.id === id); fpPopClose();
-  if (typeof shvOpen !== 'function') return;
   await shvOpen();
   const i = m && SHV.opts ? SHV.opts.findIndex(o => o.id === m.mediaId) : -1; if (i > 0) shvPick(i);
 }
@@ -22610,7 +22603,7 @@ function rfSheetDress() {
   const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { rfDecorate(); rfCalDress(); } catch (e) {} return r; };
   const _vs = viewSheet; viewSheet = async function () { const r = await _vs.apply(this, arguments); try { rfSheetDress(); } catch (e) {} return r; };
   // Médi ne fait pas de mini-cours sur un arpège (ce n'est pas un doigté)
-  if (typeof mcrScan === 'function') { const _m = mcrScan; mcrScan = function (s) { return _m.call(this, s && Object.assign({}, s, {parts: (s.parts || []).map(p => Object.assign({}, p, {chords: (p.chords || []).filter(c => !rfIs(c))}))})); }; }
+  { const _m = mcrScan; mcrScan = function (s) { return _m.call(this, s && Object.assign({}, s, {parts: (s.parts || []).map(p => Object.assign({}, p, {chords: (p.chords || []).filter(c => !rfIs(c))}))})); }; }
   addEventListener('scroll', rfTipOff, {passive: true, capture: true});
 })();
 /* ═══════ Créer (bêta, 03/12, Lucas : « je ne vois pas où ajouter mes prises ») : « Mes prises » juste au-dessus des Tutos ═══════
@@ -22644,7 +22637,7 @@ function crMpRec(el) {
    L'ancien S'entraîner reste dans le Labo (?beta). */
 function flrEdit() {
   if (!cur) { flrSet('modif'); return; }
-  stopPlay(); if (typeof flrHalt === 'function') flrHalt();
+  stopPlay(); flrHalt();
   editSheet(cur.id);
   const t = $('ed-title'); if (t) t.textContent = 'Modifier';
 }
@@ -22757,13 +22750,13 @@ function cofLinkRender() {
     ${L.k === 'song' ? `<input class="cof-q" id="cof-q" value="${esc(L.q)}" placeholder="Cherche un titre" aria-label="Le titre du morceau" oninput="COF.link.q=this.value;COF.link.song=this.value.trim()?{t:this.value.trim()}:null;cofLinkRes()">
       <div class="cof-res" id="cof-res">${cofResHTML(res)}</div>` : ''}
     ${opt('sheet', mediSVG('contente', {size: 22, anim: 'still'}), 'Une de mes fiches', 'elle ira dans ses prises')}
-    ${L.k === 'sheet' ? `<div class="cof-shs">${shs.map(s => `<button type="button" class="${L.sid === s.id ? 'on' : ''}" onclick="COF.link.sid='${s.id}';cofLinkRender()">${typeof dsPoch === 'function' ? dsPoch(s.title, 56, 12) : ''}<b>${esc(s.title)}</b></button>`).join('')}</div>` : ''}
+    ${L.k === 'sheet' ? `<div class="cof-shs">${shs.map(s => `<button type="button" class="${L.sid === s.id ? 'on' : ''}" onclick="COF.link.sid='${s.id}';cofLinkRender()">${dsPoch(s.title, 56, 12)}<b>${esc(s.title)}</b></button>`).join('')}</div>` : ''}
     ${opt('none', '<span class="dsh"></span>', 'Rien', 'je la garde comme ça')}
     <button type="button" class="rf-ok cof-ok" onclick="cofLinkSave()">Garder</button>`;
 }
 function cofResHTML(res) {
   const L = COF.link;
-  return res.map(x => `<button type="button" class="${L.song && L.song.t === x.t ? 'on' : ''}" onclick="COF.link.song={t:${esc(JSON.stringify(x.t))},a:${esc(JSON.stringify(x.a || ''))}};COF.link.q=COF.link.song.t;cofLinkRender()">${typeof dsPoch === 'function' ? dsPoch(x.t, 40, 9) : ''}<span><b>${esc(x.t)}</b><small>${esc(x.a || '')}</small></span></button>`).join('');
+  return res.map(x => `<button type="button" class="${L.song && L.song.t === x.t ? 'on' : ''}" onclick="COF.link.song={t:${esc(JSON.stringify(x.t))},a:${esc(JSON.stringify(x.a || ''))}};COF.link.q=COF.link.song.t;cofLinkRender()">${dsPoch(x.t, 40, 9)}<span><b>${esc(x.t)}</b><small>${esc(x.a || '')}</small></span></button>`).join('');
 }
 function cofLinkRes() {
   const r = $('cof-res'); if (!r) return; const L = COF.link, N = s => (typeof hmN === 'function' ? hmN(s) : String(s || '').toLowerCase()), q = N(L.q), seen = new Set();
@@ -22808,7 +22801,7 @@ async function cofLinkSave() {
     }
     return _vs.apply(this, arguments);
   };
-  if (typeof fpPerso === 'function') { const _p = fpPerso; fpPerso = function () { if (curView === 'cof') { COF.live = false; if (!$('fp-pop')) cofRender(); return; } return _p.apply(this, arguments); }; }
+  { const _p = fpPerso; fpPerso = function () { if (curView === 'cof') { COF.live = false; if (!$('fp-pop')) cofRender(); return; } return _p.apply(this, arguments); }; }
   // l'enregistrement abandonné : la fiche d'avant redevient la fiche en cours
   const _pc = fpPopClose; fpPopClose = function () { const r = _pc.apply(this, arguments); if (curView === 'cof' && COF.rec) setTimeout(() => { if (COF.rec && !FP.R && !$('fp-pop') && !$('fp-cam')) { COF.rec = false; cofRender(); } }, 400); return r; };
 })();
@@ -22937,7 +22930,7 @@ function r1Rows(r) {   // une ligne par mesure ; 12 ou 16 cases : coupée en deu
 function r1Bar(r) {
   const p = wePart(), {rows, spb} = r1Rows(r), ch = p.chords.filter(c => c && c.name);
   // 03/12 (Lucas) : pas calés = une simple ligne « G · C · D · Em » ; calés sur les flèches = chacun sur sa case
-  const n = r.cells.length, pts = !p.rec && typeof pbCal === 'function' ? pbCal(p, 'arw') : null;
+  const n = r.cells.length, pts = !p.rec ? pbCal(p, 'arw') : null;
   const at = pts ? pts.map(o => ({c: p.chords[o.c], a: o.a != null ? o.a : Math.min(n - 1, Math.round(o.x * n))})) : null;
   const line = !at && ch.length ? `<div class="r1-chs">${ch.map(c => esc(c.name)).join(' · ')}</div>` : '';
   const hint = !at && ch.length > 1 ? `<p class="r1-calh">Cale tes accords pour les poser sur les bons temps.</p>` : '';
@@ -23029,7 +23022,7 @@ function r1Stop() {
    3. L'infobulle d'un accord : une case « Arpège » parmi les embellissements (l'accord est égrené, les notes une à une : ch.eg),
       « Modifier l'accord » entre le nom et la poubelle, et une poubelle refaite.
    4. L'onglet Coffre : le coffre aux yeux de Médi (C4, https://claude.ai/artifact/86GjYWs2QUuZ8vrCeGztkT). */
-const pbNm = c => esc(((typeof FB !== 'undefined' && FB.simp && typeof fsSimp === 'function') ? fsSimp(c) : c).name || '?');
+const pbNm = c => esc(((typeof FB !== 'undefined' && FB.simp) ? fsSimp(c) : c).name || '?');
 
 /* ── 1. les accords calés, dans la fiche ── */
 function pbCal(p, k) {   // les accords posés (k = 'snd' sur la prise, 'arw' sur les flèches), triés
@@ -23195,7 +23188,7 @@ function fhRender() {
   m.innerHTML = `<div class="sh-box fh-box"><div class="ca-grab"></div>
     <div class="fh-hd"><h3>Mon carnet</h3><button type="button" class="fh-all" onclick="fhAll()">${all ? 'Aucun' : 'Tout'}</button></div>
     ${mediBulle('contente', n ? `${n} morceau${n > 1 ? 'x' : ''} dans ton carnet. Tu le veux comment ?` : 'Coche les morceaux à mettre dans ton carnet.', {size: 34, cls: 'fh-say'})}
-    <div class="fh-list">${sheets.map(s => `<button type="button" class="fh-it${FH.sel.has(s.id) ? ' on' : ''}" data-id="${s.id}" role="checkbox" aria-checked="${FH.sel.has(s.id)}" onclick="fhTog('${s.id}')">${typeof faCover === 'function' ? faCover(s, 56, 10) : ''}<span class="tx"><b>${esc(s.title)}</b><small>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</small></span><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>`).join('')}</div>
+    <div class="fh-list">${sheets.map(s => `<button type="button" class="fh-it${FH.sel.has(s.id) ? ' on' : ''}" data-id="${s.id}" role="checkbox" aria-checked="${FH.sel.has(s.id)}" onclick="fhTog('${s.id}')">${faCover(s, 56, 10)}<span class="tx"><b>${esc(s.title)}</b><small>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</small></span><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>`).join('')}</div>
     ${opt('img', 'Le carnet en images', 'Une image par fiche, pour WhatsApp ou une story', 'fhImages()')}
     ${opt('pdf', 'Le carnet en PDF', 'À imprimer, avec un sommaire', 'fhPdf()')}
     <button type="button" class="sh-x" onclick="fhClose()">Fermer</button></div>`;
@@ -23266,7 +23259,7 @@ const S1_EYES = '<g class="s1-ey"><rect x="72" y="64" width="20" height="42" rx=
 const s1Medi = (x, y, s, cls) => `<g class="${cls}"><g transform="translate(${x} ${y}) scale(${s})"><g transform="rotate(-14 100 110)"><path class="s1-bd" d="${S1_BODY}"/>${S1_EYES}</g></g></g>`;
 const S1_PEN = () => `<svg class="s1-ic" viewBox="0 0 210 210" aria-hidden="true">${s1Medi(-6, 16, .7, 's1-rise')}<g class="s1-pen"><g transform="rotate(32 160 110)"><rect class="s1-pb" x="150" y="44" width="22" height="104" rx="6"/><path class="s1-pt" d="M150 148l11 26 11-26z"/></g></g><path class="s1-line" d="M70 196 q14 -12 28 0 t28 0 t28 0 t28 0"/></svg>`;
 const S1_TUTO = () => `<svg class="s1-ic" viewBox="0 0 210 210" aria-hidden="true">${s1Medi(-10, 30, .66, 's1-look')}<rect class="s1-sc" x="98" y="46" width="102" height="74" rx="14"/><path class="s1-tri" d="M139 66v34l28-17z"/><path class="s1-ft" d="M149 120v36M128 158h42"/></svg>`;
-if (typeof caBetaHTML === 'function') {
+{
   const _ca = caBetaHTML;
   caBetaHTML = function () {
     const h = _ca.apply(this, arguments);    return h.replace(/<span class="ca-i cr">[\s\S]*?<\/svg><\/span>/, `<span class="ca-i cr s1">${S1_PEN()}</span>`)
@@ -23278,7 +23271,7 @@ function s1Play() {
   m.querySelectorAll('.s1-ic').forEach((s, k) => { s.classList.remove('go'); void s.getBoundingClientRect(); clearTimeout(s._t);
     s._t = setTimeout(() => { s.classList.add('go'); }, 260 + k * 350); });
 }
-if (typeof createAsk === 'function') { const _c = createAsk; createAsk = function () { const r = _c.apply(this, arguments); try { s1Play(); } catch (e) {} return r; }; }
+{ const _c = createAsk; createAsk = function () { const r = _c.apply(this, arguments); try { s1Play(); } catch (e) {} return r; }; }
 
 /* ── B3 : le bandeau du carnet ── */
 const B3 = {last: 0};
@@ -23296,7 +23289,7 @@ function fhB3Play() {
 }
 function fhB3Tap(e) {
   if (e) e.stopPropagation();
-  fhB3Play(); setTimeout(() => { if (typeof fhCarnet === 'function') fhCarnet(); }, 380);
+  fhB3Play(); setTimeout(() => { fhCarnet(); }, 380);
 }
 function fhB3Render() {
   const w = $('resume-wrap'); if (!w) return;
@@ -23357,7 +23350,7 @@ cpaWay = function (i, w) {
 // 03/12 (Lucas) : l'écran de l'arpège se baisse au doigt pour le fermer, comme « + Accord »
 { const _o = rfOpen; rfOpen = function () {
   const r = _o.apply(this, arguments);
-  try { const h = $('rf-sh'); if (h && !h._sw && typeof crSwipe === 'function') { h._sw = 1; crSwipe(h, rfClose); } } catch (e) {}
+  try { const h = $('rf-sh'); if (h && !h._sw) { h._sw = 1; crSwipe(h, rfClose); } } catch (e) {}
   return r;
 }; }
 /* ═══════ La fiche en image (Partager, Mon carnet) : avec les rythmes (bêta, 03/12, Lucas : « il faut juste ajouter les rythmes ») ═══════
@@ -23401,7 +23394,7 @@ function shRhDraw(x, r, ox, oy, inner) {
 { const _d = shDraw; shDraw = function (s) {
   try {
     const W = 1080, P = 72, COLS = 4, cw = (W - P * 2) / COLS, CH = 300, inner = W - P * 2;
-    const simp = typeof FB !== 'undefined' && FB.simp && typeof fsSimp === 'function';
+    const simp = typeof FB !== 'undefined' && FB.simp;
     const isRf = c => typeof rfIs === 'function' && rfIs(c);
     const parts = (s.parts || []).map((p, i) => ({n: p.name || (s.parts.length > 1 ? 'Partie ' + (i + 1) : ''), rep: +(p.repeat || p.reps || 0),
       ch: (p.chords || []).filter(c => c.name && !isRf(c)).map(c => simp ? fsSimp(c) : c), rh: shRh(p)})).filter(p => p.ch.length || p.rh);

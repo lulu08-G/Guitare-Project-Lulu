@@ -85,6 +85,6 @@ function dfWear(p) { LS.set('gms_medi', Object.assign({}, mpGet() || MP_PRE[3], 
   // toute 1re ouverture : les jours d'affilée déjà comptés ne font pas la fête
   { const s = dfSt(); if (!s.seen) { s.seen = {jours: dfTier(DF[0])}; dfSave(s); } }
   // les événements comptés
-  if (typeof tnDing === 'function') { const o = tnDing; tnDing = function (fin) { if (fin) dfInc('acc'); return o.apply(this, arguments); }; }
+  { const o = tnDing; tnDing = function (fin) { if (fin) dfInc('acc'); return o.apply(this, arguments); }; }
   const g0 = go; go = function (v) { const r = g0.apply(this, arguments); clearTimeout(go._df); go._df = setTimeout(dfCheck, 700); return r; };
 })();

@@ -55,7 +55,7 @@ function fhRender() {
   m.innerHTML = `<div class="sh-box fh-box"><div class="ca-grab"></div>
     <div class="fh-hd"><h3>Mon carnet</h3><button type="button" class="fh-all" onclick="fhAll()">${all ? 'Aucun' : 'Tout'}</button></div>
     ${mediBulle('contente', n ? `${n} morceau${n > 1 ? 'x' : ''} dans ton carnet. Tu le veux comment ?` : 'Coche les morceaux à mettre dans ton carnet.', {size: 34, cls: 'fh-say'})}
-    <div class="fh-list">${sheets.map(s => `<button type="button" class="fh-it${FH.sel.has(s.id) ? ' on' : ''}" data-id="${s.id}" role="checkbox" aria-checked="${FH.sel.has(s.id)}" onclick="fhTog('${s.id}')">${typeof faCover === 'function' ? faCover(s, 56, 10) : ''}<span class="tx"><b>${esc(s.title)}</b><small>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</small></span><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>`).join('')}</div>
+    <div class="fh-list">${sheets.map(s => `<button type="button" class="fh-it${FH.sel.has(s.id) ? ' on' : ''}" data-id="${s.id}" role="checkbox" aria-checked="${FH.sel.has(s.id)}" onclick="fhTog('${s.id}')">${faCover(s, 56, 10)}<span class="tx"><b>${esc(s.title)}</b><small>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</small></span><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>`).join('')}</div>
     ${opt('img', 'Le carnet en images', 'Une image par fiche, pour WhatsApp ou une story', 'fhImages()')}
     ${opt('pdf', 'Le carnet en PDF', 'À imprimer, avec un sommaire', 'fhPdf()')}
     <button type="button" class="sh-x" onclick="fhClose()">Fermer</button></div>`;

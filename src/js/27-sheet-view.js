@@ -9,7 +9,7 @@ const svWayHTML = (p, opt) => pWayHTML(p, false, Object.assign({mini: svAll}, op
 const hasLyr = p => !!(p && typeof p.lyrics === 'string' && p.lyrics.trim());
 async function viewSheet(id, keepPart) {
   const s = sheets.find(x => x.id === id); if (!s) return;
-  if (cur && cur.id !== id && typeof stopPlay === 'function') stopPlay();
+  if (cur && cur.id !== id) stopPlay();
   cur = s;
   svAll = (s.parts||[]).length > 1 && keepPart == null;   // une seule partie : pas de vue « Tout »
   svPart = keepPart && keepPart < (s.parts||[]).length ? keepPart : 0;
@@ -122,7 +122,7 @@ function svSync() {
   document.querySelectorAll('#sv-parts .pv-pl').forEach(b => {   // ▶ de chaque carte
     const pn = (rhPlaying('v' + b.dataset.i) || (rp && +b.dataset.i === svPart)) && !recing; if (!pn && b._opt && Date.now() - b._opt < 1500) return; if (b.dataset.on === String(pn) && b.classList.contains('on') === pn) return;
     b.dataset.on = String(pn); b.classList.toggle('on', pn);
-    if (b.classList.contains('fs-pl')) { b.style.setProperty('--beat', (60 / ((cur && cur.bpm) || 90)).toFixed(3) + 's'); if (!b.querySelector('.fs-pm2')) b.innerHTML = FB_PLAYO; if (pn && typeof fsDanceLoop === 'function') { try { b._t0 = audio().currentTime + (rhP ? .08 - (rhP.k00 || 0) * rhCellDur(rhP.rh, rhP.bpm) : 0); } catch (e) {} fsDanceLoop(b); } }   // Médi se relève / se recouche (CSS)
+    if (b.classList.contains('fs-pl')) { b.style.setProperty('--beat', (60 / ((cur && cur.bpm) || 90)).toFixed(3) + 's'); if (!b.querySelector('.fs-pm2')) b.innerHTML = FB_PLAYO; if (pn) { try { b._t0 = audio().currentTime + (rhP ? .08 - (rhP.k00 || 0) * rhCellDur(rhP.rh, rhP.bpm) : 0); } catch (e) {} fsDanceLoop(b); } }   // Médi se relève / se recouche (CSS)
     else b.innerHTML = pn ? RH_PAUSE_SVG : RH_PLAY_SVG;
   });
   $('sv-rec').innerHTML = REC_DOT_SVG;
@@ -270,7 +270,7 @@ function rhRenderPlayer(i, step, k) {
     if (hl && ci !== rhLastCi[i] && rhLastCi[i] != null) { const nc = document.querySelector(`#pvb-${i} .chord-cell.now`); mAnim(nc, [{transform: 'translateX(18px) scale(.96)', opacity: .4}, {transform: 'none', opacity: 1}], {duration: 220, easing: 'cubic-bezier(.22,.8,.3,1)'}); }
     rhLastCi[i] = ci;
   } else rhLastCi[i] = null;
-  if (typeof mjOnStep === 'function') mjOnStep(i, step, k, ci);
+  mjOnStep(i, step, k, ci);
   svSync();
 }
 // band : la bande (Boum, Tchik, Basile sur tes accords) joue à la place du clic. ▶ arrête ce qui joue ; le bouton de la bande

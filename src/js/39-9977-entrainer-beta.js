@@ -46,7 +46,7 @@ function entHomeHTML() {
     <g class="ent-hop"><g transform="translate(60 70)"><path class="ent-pin" d="M0 -26 C-9 -26 -14 -19 -14 -12 C-14 -2 0 10 0 10 C0 10 14 -2 14 -12 C14 -19 9 -26 0 -26 Z"/><circle cx="0" cy="-13" r="5" class="ent-pin-o"/></g></g></svg>`;
   const rhn = ENT.rh ? ENT.rh.n : 'Juste le temps';
   const dcMeta = cur ? `${esc(BLOCS[cur.bi].n)} · ${cur.done} sur ${cur.tot}` : 'Tous tes déclics sont passés';
-  return `<div class="ent-hi home"><span class="ent-drop">${mediSVG('contente', {size: 58, anim: 'still'})}</span><span class="ent-say">On fait quoi aujourd’hui ?</span>${typeof accPill === 'function' ? accPill() : ''}</div>
+  return `<div class="ent-hi home"><span class="ent-drop">${mediSVG('contente', {size: 58, anim: 'still'})}</span><span class="ent-say">On fait quoi aujourd’hui ?</span>${accPill()}</div>
     <button type="button" class="ent-card main" onclick="entGo('met')"><span class="t"><b>Le métronome</b><small>Tes rythmes, tes suites d’accords</small><span class="go">${esc(rhn)} · ${rp.bpm}</span></span>${pend}</button>
     <button type="button" class="ent-card" onclick="entGo('jeux')"><span class="t"><b>Les mini-jeux</b><small>Rythme ninja, accords éclair, l’oreille</small><span class="meta">${df.day === today ? `Défi du jour fait · record ${df.best || 0}` : 'Défi du jour : à faire'}</span></span>${notes}</button>
     <button type="button" class="ent-card" onclick="entGo('dc')"><span class="t"><b>Les déclics</b><small>Passer tes murs, pas à pas</small><span class="meta">${dcMeta}</span></span>${path}</button>

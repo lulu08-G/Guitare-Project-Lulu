@@ -107,13 +107,13 @@ function cofLinkRender() {
     ${L.k === 'song' ? `<input class="cof-q" id="cof-q" value="${esc(L.q)}" placeholder="Cherche un titre" aria-label="Le titre du morceau" oninput="COF.link.q=this.value;COF.link.song=this.value.trim()?{t:this.value.trim()}:null;cofLinkRes()">
       <div class="cof-res" id="cof-res">${cofResHTML(res)}</div>` : ''}
     ${opt('sheet', mediSVG('contente', {size: 22, anim: 'still'}), 'Une de mes fiches', 'elle ira dans ses prises')}
-    ${L.k === 'sheet' ? `<div class="cof-shs">${shs.map(s => `<button type="button" class="${L.sid === s.id ? 'on' : ''}" onclick="COF.link.sid='${s.id}';cofLinkRender()">${typeof dsPoch === 'function' ? dsPoch(s.title, 56, 12) : ''}<b>${esc(s.title)}</b></button>`).join('')}</div>` : ''}
+    ${L.k === 'sheet' ? `<div class="cof-shs">${shs.map(s => `<button type="button" class="${L.sid === s.id ? 'on' : ''}" onclick="COF.link.sid='${s.id}';cofLinkRender()">${dsPoch(s.title, 56, 12)}<b>${esc(s.title)}</b></button>`).join('')}</div>` : ''}
     ${opt('none', '<span class="dsh"></span>', 'Rien', 'je la garde comme ça')}
     <button type="button" class="rf-ok cof-ok" onclick="cofLinkSave()">Garder</button>`;
 }
 function cofResHTML(res) {
   const L = COF.link;
-  return res.map(x => `<button type="button" class="${L.song && L.song.t === x.t ? 'on' : ''}" onclick="COF.link.song={t:${esc(JSON.stringify(x.t))},a:${esc(JSON.stringify(x.a || ''))}};COF.link.q=COF.link.song.t;cofLinkRender()">${typeof dsPoch === 'function' ? dsPoch(x.t, 40, 9) : ''}<span><b>${esc(x.t)}</b><small>${esc(x.a || '')}</small></span></button>`).join('');
+  return res.map(x => `<button type="button" class="${L.song && L.song.t === x.t ? 'on' : ''}" onclick="COF.link.song={t:${esc(JSON.stringify(x.t))},a:${esc(JSON.stringify(x.a || ''))}};COF.link.q=COF.link.song.t;cofLinkRender()">${dsPoch(x.t, 40, 9)}<span><b>${esc(x.t)}</b><small>${esc(x.a || '')}</small></span></button>`).join('');
 }
 function cofLinkRes() {
   const r = $('cof-res'); if (!r) return; const L = COF.link, N = s => (typeof hmN === 'function' ? hmN(s) : String(s || '').toLowerCase()), q = N(L.q), seen = new Set();
@@ -158,7 +158,7 @@ async function cofLinkSave() {
     }
     return _vs.apply(this, arguments);
   };
-  if (typeof fpPerso === 'function') { const _p = fpPerso; fpPerso = function () { if (curView === 'cof') { COF.live = false; if (!$('fp-pop')) cofRender(); return; } return _p.apply(this, arguments); }; }
+  { const _p = fpPerso; fpPerso = function () { if (curView === 'cof') { COF.live = false; if (!$('fp-pop')) cofRender(); return; } return _p.apply(this, arguments); }; }
   // l'enregistrement abandonné : la fiche d'avant redevient la fiche en cours
   const _pc = fpPopClose; fpPopClose = function () { const r = _pc.apply(this, arguments); if (curView === 'cof' && COF.rec) setTimeout(() => { if (COF.rec && !FP.R && !$('fp-pop') && !$('fp-cam')) { COF.rec = false; cofRender(); } }, 400); return r; };
 })();

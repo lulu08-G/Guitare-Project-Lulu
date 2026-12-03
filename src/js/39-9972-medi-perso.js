@@ -191,7 +191,7 @@ function mpEdOpen() {
     <div class="mp-row mp-foot"><button type="button" class="mp-btn dk" onclick="mpDice()">Au hasard</button><button type="button" class="mp-btn or" onclick="mpEdSave()">C’est moi</button></div></div>`, 'mp-full');
   mpEdRender();
 }
-const mpOwns = v => typeof dfOwns === 'function' ? dfOwns(v) : false;
+const mpOwns = v => dfOwns(v);
 function mpEdRender() {
   const S = MP.st, T = MP.tab, cat = MP_CATS.find(c => c[0] === T);
   $('mp-stage').innerHTML = mpSVG(Object.assign({}, S, {aura: typeof dfAura === 'function' ? dfAura() : 0}), 150, {anim: 1});
@@ -207,6 +207,6 @@ function mpEdRender() {
   }
   $('mp-opts').innerHTML = h; $('mp-say').textContent = MP_SAY[T];
 }
-function mpLock(v) { const r = typeof dfRewardOf === 'function' ? dfRewardOf(v) : null; $('mp-say').textContent = r ? `Celui-là se gagne avec un défi : ${r}.` : 'Celui-là se gagne avec un défi.'; }
+function mpLock(v) { const r = dfRewardOf(v); $('mp-say').textContent = r ? `Celui-là se gagne avec un défi : ${r}.` : 'Celui-là se gagne avec un défi.'; }
 function mpDice() { Object.assign(MP.st, {mat: ''}, MP_PRE[Math.floor(Math.random() * MP_PRE.length)]); mpEdRender(); const g = $('mp-stage'); g.classList.remove('hop'); void g.offsetWidth; g.classList.add('hop'); }
 function mpEdSave() { const s = Object.assign({}, MP.st); delete s.aura; LS.set('gms_medi', s); dpClose($('mp-ed')); toast('Ton Médi est habillé.'); if (curView === 'plus') renderPlus(); }

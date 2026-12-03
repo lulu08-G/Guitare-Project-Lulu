@@ -12,12 +12,7 @@ function createAsk(e) {
   let m = $('create-ask');
   if (!m) {
     m = document.createElement('div'); m.id = 'create-ask'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Créer une fiche');
-    m.innerHTML = typeof caBetaHTML === 'function' ? caBetaHTML() : `<div class="ca-box" onclick="event.stopPropagation()"><div class="ca-grab"></div>
-      <div class="ca-medi">${mediSVG('contente', {size: 84, anim: 'jump'})}</div>
-      <div class="ca-hd"><h3>On garde quel morceau ?</h3><p>Tu peux toujours ajouter un tuto plus tard.</p></div>
-      <button type="button" onclick="createAskClose();newSheet()"><span class="ca-i"><svg viewBox="0 0 28 28"><rect x="6" y="3" width="16" height="22" rx="3.5"/><path d="M10 10 H18 M10 15 H18 M10 20 H14"/></svg></span><span><b>Une fiche</b><small>Tu sais déjà le jouer. Accords et rythme, c’est noté en une minute.</small></span></button>
-      <button type="button" onclick="createAskClose();go('atelier')"><span class="ca-i t"><svg viewBox="0 0 28 28"><rect x="3" y="4" width="22" height="13" rx="3"/><path class="f" d="M12 8 L17 10.5 L12 13 Z"/><path d="M5 22 H23 M5 26 H15"/></svg></span><span><b>Une fiche avec un tuto</b><small>La vidéo en haut, ta fiche se remplit dessous pendant que tu apprends.</small></span></button>
-      <button type="button" class="ca-x" onclick="createAskClose()">Annuler</button></div>`;
+    m.innerHTML = caBetaHTML();
     m.addEventListener('click', () => createAskClose()); document.body.appendChild(m);
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape') createAskClose(); });
     caSwipe(m.querySelector('.ca-box'));

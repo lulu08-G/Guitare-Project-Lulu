@@ -39,7 +39,7 @@ function shRhDraw(x, r, ox, oy, inner) {
 { const _d = shDraw; shDraw = function (s) {
   try {
     const W = 1080, P = 72, COLS = 4, cw = (W - P * 2) / COLS, CH = 300, inner = W - P * 2;
-    const simp = typeof FB !== 'undefined' && FB.simp && typeof fsSimp === 'function';
+    const simp = typeof FB !== 'undefined' && FB.simp;
     const isRf = c => typeof rfIs === 'function' && rfIs(c);
     const parts = (s.parts || []).map((p, i) => ({n: p.name || (s.parts.length > 1 ? 'Partie ' + (i + 1) : ''), rep: +(p.repeat || p.reps || 0),
       ch: (p.chords || []).filter(c => c.name && !isRf(c)).map(c => simp ? fsSimp(c) : c), rh: shRh(p)})).filter(p => p.ch.length || p.rh);

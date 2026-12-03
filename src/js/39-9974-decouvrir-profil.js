@@ -28,7 +28,7 @@ function dsRender() {
   h += `<section class="ds-sec"><div class="ds-sh"><h2>Avec tes accords</h2><small>${[...known].slice(0, 6).map(esc).join(' · ')}</small></div><div class="ds-row">${fit.map(({x, k, miss}) => `<button type="button" class="ds-fit" onclick="dsSong(${k})">${dsPoch(x.t, 112, 12)}<b>${esc(x.t)}</b><small>${esc(x.a)}</small><span class="ds-ch">${[...new Set(x.ch)].slice(0, 4).map(esc).join(' ')}</span><span class="ds-bd">${miss.length ? `+${miss.length} accord${miss.length > 1 ? 's' : ''} : ${miss.slice(0, 2).map(esc).join(', ')}` : 'rien de nouveau'}</span></button>`).join('')}</div></section>`;
   h += `<section class="ds-sec"><div class="ds-sh"><h2>Populaires à apprendre</h2><small>avec un tuto</small></div><div class="ds-row">${POPULAR.slice(0, 10).map(([t, a]) => `<button type="button" class="ds-pop" onclick="discGo('${dsQ(t)}','${dsQ(a)}')">${dsPoch(t, 88, 12)}<b>${esc(t)}</b><small>${esc(a)}</small></button>`).join('')}</div></section>`;
   h += `<div class="ds-soon">${mediSVG('clin', {size: 34})}<span>Les versions des autres guitaristes, et celles de ceux que tu suis, arriveront ici avec les comptes.</span></div>`;
-  const nx = typeof blocNext === 'function' ? blocNext() : null;
+  const nx = blocNext();
   if (nx) h += `<button type="button" class="ds-last" onclick="go('blocs');blocOpen('${nx.b.id}')"><span class="ds-mur">${dsIc('fire', 20)}</span><span class="t"><small>Ton prochain mur</small><b>${esc(nx.b.n)}</b></span>${dsIc('rt', 16)}</button>`;
   $('disc-body').innerHTML = h;
 }
@@ -107,7 +107,7 @@ async function pfHydrate(list) {
   }
 }
 // renommée, rognée ou supprimée depuis le profil : le profil se redessine
-if (typeof fpPerso === 'function') { const _fpPerso = fpPerso; fpPerso = function () { _fpPerso.apply(this, arguments); if (PF.live && curView === 'plus' && !$('fp-pop')) { PF.live = false; renderPlus(); } }; }
+{ const _fpPerso = fpPerso; fpPerso = function () { _fpPerso.apply(this, arguments); if (PF.live && curView === 'plus' && !$('fp-pop')) { PF.live = false; renderPlus(); } }; }
 // un toucher ouvre la fiche ; un appui long l'épingle dans « Mes 4 morceaux »
 function pfBind() {
   document.querySelectorAll('#plus-body .prf-song').forEach(b => {
@@ -146,9 +146,9 @@ function pfSettings() {
   document.body.classList.add('ds-beta');
   const q = $('disc-q'); if (q) q.placeholder = 'Un morceau, un artiste…';
   // nouvelle installation : après les écrans d'accueil, on choisit son Médi
-  if (typeof onbEnd === 'function') { const o = onbEnd; onbEnd = function () { const r = o.apply(this, arguments); if (!mpGet()) setTimeout(() => mpPickOpen(), 400); return r; }; }
+  { const o = onbEnd; onbEnd = function () { const r = o.apply(this, arguments); if (!mpGet()) setTimeout(() => mpPickOpen(), 400); return r; }; }
 })();
-if (typeof fpTrimSave === 'function') { const _fpTrimSave = fpTrimSave; fpTrimSave = async function () {
+{ const _fpTrimSave = fpTrimSave; fpTrimSave = async function () {
   const T = FP.T; if (!(PF.live && curView === 'plus' && T && T.save)) return _fpTrimSave.apply(this, arguments);
   T.save(); fpPopClose(); await fpSave(); toast('C’est rogné'); PF.live = false; renderPlus();
 }; }

@@ -20,7 +20,7 @@ function labRoot(name) {   // fondamentale de l'accord, à l'octave de la basse 
 
 /* ── le moteur : Médi compte une mesure, puis la bande joue ; ta ligne défile ── */
 function labStop(keepMic) {
-  if (!keepMic) { rpStop(); if (typeof lvStop === 'function') lvStop(); if (typeof l26Stop === 'function') l26Stop(); if (typeof lsnStop === 'function') lsnStop(); }
+  if (!keepMic) { rpStop(); lvStop(); l26Stop(); lsnStop(); }
   clearTimeout(lab.timer); lab.timer = null; lab.s = null;
   mtStop('lab');
   if (!keepMic) labMicOff();

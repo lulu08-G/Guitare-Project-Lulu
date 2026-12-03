@@ -66,10 +66,9 @@ async function dvsAdd() {
   if (a.some(x => x.url === u || (id && x.id === id))) { toast('Déjà sur la page'); dpClose($('dvs-lk')); return; }
   const v = {url: u, id: id || '', t: ''}; a.unshift(v); LS.set('gms_shorts_lnk', L);
   dpClose($('dvs-lk')); dvsRow(); toast('Ajouté au morceau.');
-  if (id && typeof ytMeta === 'function') { const m = await ytMeta(id); if (m && m.t) { v.t = m.t; LS.set('gms_shorts_lnk', L); dvsRow(); } }
+  if (id) { const m = await ytMeta(id); if (m && m.t) { v.t = m.t; LS.set('gms_shorts_lnk', L); dvsRow(); } }
 }
 (function dvsInit() {
-  if (typeof dvvSong !== 'function') return;
   const _ds = dvvSong;
   dvvSong = function (s) {
     const r = _ds.apply(this, arguments);

@@ -227,7 +227,7 @@ function click(t, hi) {
 let rhP = null; // lecture en cours : {key, rh, grid, bpm, chord, chords, capo, k, onStep, onCell, mute, T}
 function stopPlay() {
   rhStop(); recStopPlay();
-  if (typeof l26Stop === 'function') l26Stop();   // la fiche bêta et le Labo (39-95, 39-96)
+  l26Stop();   // la fiche bêta et le Labo (39-95, 39-96)
   document.querySelectorAll('.play-on').forEach(e => e.classList.remove('play-on'));
 }
 /* Lecteur de rythme (fiche, mode jeu, éditeur, Au feeling, rythmes) : la partie devient une grille, jouée par le moteur

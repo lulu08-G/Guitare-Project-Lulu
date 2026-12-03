@@ -13,7 +13,7 @@ const DBG = {wait: [], rec: null, on: false, txt: '', live: '', now: false, err:
   addEventListener('error', e => push((e.message || 'erreur') + (e.filename ? ` (${String(e.filename).split('/').pop()}:${e.lineno})` : '')));
   addEventListener('unhandledrejection', e => push('promesse : ' + (e.reason && (e.reason.message || e.reason))));
   const ce = console.error; console.error = function () { try { push([...arguments].map(x => x && x.message || x).join(' ')); } catch (e) {} return ce.apply(this, arguments); };
-  if (typeof go === 'function') { const _go = go; go = function (v) { DBG.nav.push(new Date().toTimeString().slice(0, 5) + ' ' + v); if (DBG.nav.length > 8) DBG.nav.shift(); return _go.apply(this, arguments); }; }
+  { const _go = go; go = function (v) { DBG.nav.push(new Date().toTimeString().slice(0, 5) + ' ' + v); if (DBG.nav.length > 8) DBG.nav.shift(); return _go.apply(this, arguments); }; }
 })();
 const DBG_MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg>';
 const dbgTok = () => { try { return localStorage.getItem('gms_dbg_tok') || ''; } catch (e) { return ''; } };
@@ -183,7 +183,7 @@ async function dbgOne(n, el) {
   } catch (e) { a.textContent = 'Pas de réseau.'; }
 }
 // le retour du téléphone ferme d'abord le panneau
-if (typeof navCloseTop === 'function') { const _nct = navCloseTop; navCloseTop = function () { if ($('dbg-p')) { dbgClose(); return true; } return _nct.apply(this, arguments); }; }
+{ const _nct = navCloseTop; navCloseTop = function () { if ($('dbg-p')) { dbgClose(); return true; } return _nct.apply(this, arguments); }; }
 
 /* ── 02/12 : « ce que l'accordeur entend » (bêta seulement). Les sons de synthèse ne reproduisent pas ce que Lucas
    vit sur son téléphone (cordes aiguës mal comprises) : ce bouton envoie 8 s du micro de l'accordeur, réduites
@@ -194,7 +194,7 @@ function tnCapBtn() {
   const h = $('tuner-strings'); if (!h) return;
   h.insertAdjacentHTML('afterend', '<button type="button" class="btn btn-ghost btn-sm" id="tn-cap" style="margin-top:14px" onclick="tnCap()">Envoyer 8 s d’écoute (test)</button>');
 }
-if (typeof renderTunerStrings === 'function') { const _rts = renderTunerStrings; renderTunerStrings = function () { const r = _rts.apply(this, arguments); try { tnCapBtn(); } catch (e) {} return r; }; }
+{ const _rts = renderTunerStrings; renderTunerStrings = function () { const r = _rts.apply(this, arguments); try { tnCapBtn(); } catch (e) {} return r; }; }
 let tnCapOn = false;
 async function tnCap() {
   if (tnCapOn) return;

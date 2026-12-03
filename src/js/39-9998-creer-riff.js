@@ -219,6 +219,6 @@ function rfSheetDress() {
   const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { rfDecorate(); rfCalDress(); } catch (e) {} return r; };
   const _vs = viewSheet; viewSheet = async function () { const r = await _vs.apply(this, arguments); try { rfSheetDress(); } catch (e) {} return r; };
   // Médi ne fait pas de mini-cours sur un arpège (ce n'est pas un doigté)
-  if (typeof mcrScan === 'function') { const _m = mcrScan; mcrScan = function (s) { return _m.call(this, s && Object.assign({}, s, {parts: (s.parts || []).map(p => Object.assign({}, p, {chords: (p.chords || []).filter(c => !rfIs(c))}))})); }; }
+  { const _m = mcrScan; mcrScan = function (s) { return _m.call(this, s && Object.assign({}, s, {parts: (s.parts || []).map(p => Object.assign({}, p, {chords: (p.chords || []).filter(c => !rfIs(c))}))})); }; }
   addEventListener('scroll', rfTipOff, {passive: true, capture: true});
 })();

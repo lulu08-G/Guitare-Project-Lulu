@@ -46,7 +46,6 @@ const L1C = {id: null, nb: -1};
 function l1cRename() { const b = $('fp-pop') && $('fp-pop').querySelector('.l1c-nm .fp-nm'); if (b) b.click(); }
 async function l1cShare(id) {
   const m = (cur.media || []).find(x => x.id === id); fpPopClose();
-  if (typeof shvOpen !== 'function') return;
   await shvOpen();
   const i = m && SHV.opts ? SHV.opts.findIndex(o => o.id === m.mediaId) : -1; if (i > 0) shvPick(i);
 }
