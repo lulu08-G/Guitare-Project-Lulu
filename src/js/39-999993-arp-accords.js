@@ -25,8 +25,9 @@ function rfaGuess(notes) {
 // une entrée par mesure : {n: nom ou '', has: des notes ?}
 function rfaMeasures(c) {
   const N = (c && c.arpN) || [], out = [];
-  for (let m = 0; m * 8 < N.length; m++) {
-    const notes = [].concat(...N.slice(m * 8, m * 8 + 8).map(st => st || []));
+  const S = rfSpm(c);
+  for (let m = 0; m * S < N.length; m++) {
+    const notes = [].concat(...N.slice(m * S, m * S + S).map(st => st || []));
     out.push({n: rfaGuess(notes), has: notes.length > 0});
   }
   return out;
@@ -63,7 +64,7 @@ function rfaDress() {
   else if (ms.some(m => m.has)) {
     const gx = 38, ox = 22, W = ox + c.arpN.length * gx + 6;
     const cells = ms.map((m, i) => { const key = i + ':' + m.n, nw = m.n && !RFA.seen.has(key); if (m.n) RFA.seen.add(key);
-      return `<span class="rfa-m" style="left:${ox + i * 8 * gx + 2}px">${m.n ? `<b class="${nw ? 'nw' : ''}">${esc(m.n)}</b>` : m.has ? '<b class="q">?</b>' : ''}</span>`; }).join('');
+      return `<span class="rfa-m" style="left:${ox + i * rfSpm(c) * gx + 2}px">${m.n ? `<b class="${nw ? 'nw' : ''}">${esc(m.n)}</b>` : m.has ? '<b class="q">?</b>' : ''}</span>`; }).join('');
     const gw = h.querySelector('.rf-gw');
     if (gw) {
       gw.insertAdjacentHTML('beforebegin', `<p class="rfa-lb">Les accords que j’entends</p>`);
@@ -79,7 +80,8 @@ function rfaCut() {
   const p = draft.parts[RF.pi], c = rfC(), runs = c && rfaRuns(c); if (!p || !runs) return;
   const ci = RF.ci, parts = runs.map((r, i) => {
     const x = rfNew(); x.name = (r.n || c.name || 'Arpège').slice(0, 12);
-    x.arpN = c.arpN.slice(r.a * 8, (i === runs.length - 1 ? c.arpN.length / 8 : r.b + 1) * 8).map(st => (st || []).map(o => ({...o})));
+    const S = rfSpm(c); if (c.mes) x.mes = c.mes;
+    x.arpN = c.arpN.slice(r.a * S, (i === runs.length - 1 ? Math.ceil(c.arpN.length / S) : r.b + 1) * S).map(st => (st || []).map(o => ({...o})));
     return x;
   });
   // ce qui garde la place de l'arpège (doigts, gestes…) reste sur le premier morceau

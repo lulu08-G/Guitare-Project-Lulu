@@ -237,6 +237,7 @@ button,[role="button"],.chord-cell,.filt,.sv-tab,a.btn{-webkit-user-select:none;
 .qc-sugg button:hover,.qc-parts button:hover{border-color:var(--gold);color:var(--gold)}
 .qc-parts{margin-top:12px}.qc-parts .lbl{align-self:center;font-size:12px;color:var(--cream4)}
 .qc-meta{align-items:stretch}.qc-meta .fg{flex:1}
+.qc-meta[hidden]{display:none!important}
 .chord-chip.todo{border-color:var(--gold)}
 .chord-chip .todo-tag{font-size:12px;font-weight:700;color:var(--ink);background:var(--gold);padding:1px 7px;border-radius:8px}
 .more-opts>summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--cream2,inherit);min-height:24px}
@@ -6579,7 +6580,7 @@ body.fh-on #v-home .tile[data-fh]:active{transform:scale(.95)}
 @keyframes p2Blink{0%,96%,100%{transform:none}98%{transform:scaleY(.12)}}
 @media (prefers-reduced-motion:reduce){.p2-ic *{animation:none!important}}
 .p2-none .fp-sh .fp-recb[hidden]{display:none!important}
-body.beta #v-sheet.flr .p2-rec{display:none!important}
+/* 03/12 (Lucas, avant / après n° 15) : en lecture aussi, « Mes prises » vide montre la carte « Filme-toi » */
 /* 03/12 (Lucas) : Accords et Arpège se ressemblent : plus de pointillés ni d'orange côté Arpège */
 .cpa-sw[data-on="1"] .kn{border:1.5px solid var(--card3);background:var(--card2)}
 .cpa-sw[data-on="1"] .ap{color:var(--cream)}
@@ -6684,6 +6685,22 @@ body.mtx-m1 .m1{padding-bottom:0}
 /* 03/12 (audit) : zones de toucher de 44 px dans l'en-tête de la fiche */
 body.beta #v-sheet .sv-head .fs-fav.frg #sv-fav,body.beta #v-sheet .fs-fav.frg .sv-share{width:44px!important;height:44px!important;border-radius:22px}
 body.beta .fs-fav.frg{height:44px!important;border-radius:22px}
+/* 03/12, avant la sortie (bêta) */
+/* 8 : « Terminé » partout pareil (crème, comme en haut de Créer) */
+body.beta #we .we-ok{background:var(--cream);color:var(--bg)}
+/* 14 : zones de toucher de 44 px (filtres de Mes fiches, capo − / +, outils des parties, croix des accords, Audio / Vidéo du Coffre) */
+body.beta .filt{min-height:44px}
+body.beta .ed-capo{height:52px;padding-right:4px}
+body.beta .ed-capo button{width:44px;height:44px}
+body.beta .part-tools button{width:44px;height:44px}
+body.beta .ed-ctx::after{content:'';position:absolute;inset:-8px;border-radius:50%}
+body.beta .cof-seg button{min-height:44px}
+/* 10 : la mesure de l'arpège, au-dessus des cordes ; une barre entre deux mesures */
+.rf-sig{display:flex;gap:6px;margin:0 0 10px}
+.rf-sig button{min-width:52px;min-height:44px;padding:0 12px;border:0;border-radius:22px;background:var(--card3);color:var(--cream2);font:700 14px var(--display);cursor:pointer}
+.rf-sig button.on{background:var(--cream);color:var(--bg)}
+.rf-grid .rf-bar{stroke:var(--cream3);stroke-width:1.5;opacity:.55}
+body.beta .rf-ok{background:var(--cream);color:var(--bg)}
 </style>
 </head>
 <body>
@@ -6861,7 +6878,7 @@ body.beta .fs-fav.frg{height:44px!important;border-radius:22px}
     </div>
 
     <details class="ed-more" id="more-opts">
-      <summary>Plus d’options <span>BPM, accordage, difficulté, couleur, notes, Médias</span></summary>
+      <summary>Plus d’options <span>difficulté, couleur, notes, Médias</span></summary>
       <div class="ed-more-b">
         <div class="fg">
           <label for="f-orig">Version originale <span class="opt-tag">(YouTube, Spotify… pour « Écouter l’original »)</span></label>
@@ -6870,7 +6887,7 @@ body.beta .fs-fav.frg{height:44px!important;border-radius:22px}
             <button type="button" class="btn btn-ghost" onclick="searchOriginal()">Chercher</button>
           </div>
         </div>
-        <div class="frow qc-meta">
+        <div class="frow qc-meta" hidden>
           <div class="fg" style="margin-bottom:0"><label>BPM</label><input type="number" inputmode="numeric" min="30" max="300" id="f-bpm" placeholder="Ex : 90" oninput="draft.bpm=+this.value||0"></div>
           <div class="fg" style="margin-bottom:0"><label>Capo</label><select id="f-capo" onchange="draft.capo=+this.value;edCapoSync()"></select></div>
           <div class="fg" style="margin-bottom:0;display:flex;align-items:flex-end"><button type="button" class="btn btn-ghost" onclick="tapTempo(this)">Tap tempo</button></div>
@@ -14384,7 +14401,7 @@ function edTempoShow() { edTempoOpen = true; renderParts(); const i = document.q
 function edCapoHTML() {
   const v = draft.capo || 0;
   return `<div class="ed-capo${v ? ' on' : ''}" role="group" aria-label="Capo"><small>Capo</small>
-    <button type="button" onclick="edCapoStep(-1)" aria-label="Capo plus bas" ${v <= 0 ? 'disabled' : ''}>−</button>${v ? `<b>${v}</b>` : '<b class="none" aria-label="sans capo">ø</b>'}
+    <button type="button" onclick="edCapoStep(-1)" aria-label="Capo plus bas" ${v <= 0 ? 'disabled' : ''}>−</button>${v ? `<b>${v}</b>` : '<b class="none" aria-label="sans capo">sans</b>'}
     <button type="button" onclick="edCapoStep(1)" aria-label="Capo plus haut" ${v >= 9 ? 'disabled' : ''}>+</button></div>`;
 }
 // « Liens et enregistrements » : ouvre les Médias (vidéos, tutos, prises audio) dans « Plus d'options » et y amène
@@ -14813,7 +14830,7 @@ const weChanged = () => { if (we && we.ctx === 'at') atMark(); };
 function weTop(p) {   // refonte : Rythme | Arpège en onglets, « Valider »
   const seg = k => `<button type="button" role="tab" aria-selected="${we.kind === k}" class="${we.kind === k ? 'on' : ''}" onclick="weKind('${k}')">${k === 'arp' ? 'Arpège' : 'Rythme'}</button>`;
   return `<div class="we-top"><button type="button" class="we-x" onclick="weClose(false)" aria-label="Annuler et fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="we-seg" role="tablist" aria-label="${p.name ? esc(p.name) : 'La partie'}">${seg('rh')}${seg('arp')}</div><button type="button" class="we-ok" onclick="weClose(true)">Valider</button></div>`;
+    <div class="we-seg" role="tablist" aria-label="${p.name ? esc(p.name) : 'La partie'}">${seg('rh')}${seg('arp')}</div><button type="button" class="we-ok" onclick="weClose(true)">Terminé</button></div>`;
 }
 function weKind(k) {   // passer du rythme à l'arpège (et retour) sans quitter
   const p = wePart(); if (!p || we.kind === k) return;
@@ -15090,7 +15107,7 @@ function renderCE() {
       ${ceState.ci >= 0 ? `<button class="btn btn-danger btn-sm" onclick="rmChord(${ceState.pi},${ceState.ci});closeCE()">Supprimer</button>` : ''}
       <div class="spacer"></div>
       <button class="btn btn-ghost btn-sm" onclick="closeCE()">Annuler</button>
-      <button class="btn btn-primary btn-sm" onclick="saveCE()">Valider</button>
+      <button class="btn btn-primary btn-sm" onclick="saveCE()">Terminé</button>
     </div>`;
   renderCEHits(c.name);
 }
@@ -19646,13 +19663,13 @@ function cmaRender() {
     <div class="cma-b"><div class="cma-step"><button type="button" onclick="cmaBase(-1)" aria-label="Remonter d’une case"${CMA.ch.base <= 1 ? ' disabled' : ''}>${fpI('up')}</button><b>${CMA.ch.base}</b><small>case</small><button type="button" onclick="cmaBase(1)" aria-label="Descendre d’une case">${fpI('dn')}</button></div>
       <div class="cma-board">${cmaBoard()}</div>
       <div class="cma-er"><button type="button" onclick="cmaClear()" aria-label="Effacer">${fpI('eraser')}</button><small>Effacer</small></div></div>
-    <button type="button" class="cr-cta cma-go" onclick="cmaDone()">${edit ? 'C’est bon' : 'Ajouter ' + esc(nm || 'cet accord')}</button>`;
+    <button type="button" class="cr-cta cma-go" onclick="cmaDone()">${edit ? 'Terminé' : 'Ajouter ' + esc(nm || 'cet accord')}</button>`;
 }
 function cmaTap(e) {
   const hit = e.target.closest('.hit'); if (!hit) return;
   const si = +hit.dataset.s, f = +hit.dataset.f, c = CMA.ch;
   if (f === 0) c.frets[si] = c.frets[si] === 0 ? -1 : 0;
-  else { const abs = c.base + f - 1; if (c.frets[si] === abs) { c.frets[si] = 0; c.fingers[si] = 0; } else { c.frets[si] = abs; c.fingers[si] = autoFinger(c, si, abs); } }
+  else { const abs = c.base + f - 1; if (c.frets[si] === abs) { c.frets[si] = 0; c.fingers[si] = 0; } else { c.frets[si] = abs; c.fingers[si] = 0; } }   // 03/12 (Lucas) : pas de numéros de doigts devinés (souvent faux), comme « Modifier l'accord »
   CMA.touched = true; cmaRender();   // pas de son pendant qu'on pose les doigts (Lucas, 30/11)
 }
 function cmaBase(d) {
@@ -19785,7 +19802,6 @@ function caChordFrom(ch) {
   if (fr.every(f => f < 0)) return;
   ch.frets = fr; ch.fingers = [0, 0, 0, 0, 0, 0]; ch.base = 1;
   const hi = Math.max(...fr); if (hi > 5) ch.base = Math.max(1, Math.min(...fr.filter(f => f > 0)));
-  fr.forEach((f, si) => { if (f > 0) ch.fingers[si] = autoFinger(ch, si, f); });
 }
 // les cordes jouées à chaque croche, toutes mesures confondues (pour que la fiche sache qu'il y a un arpège)
 function caSteps(p) { p.arp.steps = p.arp.steps.map((_, k) => [...new Set(p.chords.flatMap(c => Array.isArray(c.arpN) ? (c.arpN[k] || []).map(o => String(6 - o.s)) : []))]); }
@@ -21408,7 +21424,7 @@ if (typeof navCloseTop === 'function') { const _nct = navCloseTop; navCloseTop =
    (~4 kHz, 8 bits, loi µ : ~43 Ko de texte) + ce que l'accordeur affichait, dans une issue « Accordeur : écoute ».
    Le banc d'essai (hors dépôt) les rejoue. Rien n'est gardé dans l'appli. ── */
 function tnCapBtn() {
-  if (!fsBeta() || $('tn-cap')) return;
+  if (!fsBeta() || !IS_ADMIN || $('tn-cap')) return;   // 03/12 : pour Lucas seulement (?admin)
   const h = $('tuner-strings'); if (!h) return;
   h.insertAdjacentHTML('afterend', '<button type="button" class="btn btn-ghost btn-sm" id="tn-cap" style="margin-top:14px" onclick="tnCap()">Envoyer 8 s d’écoute (test)</button>');
 }
@@ -22700,7 +22716,7 @@ const flrIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${FLR_IC[k]}</sv
 /* ── l'en-tête et la note ── */
 function flrHead(s) {
   const h = $('flr-head'); if (!h) return;
-  const meta = [s.artist && s.artist !== '—' ? esc(s.artist) : '', s.capo > 0 ? 'capo ' + s.capo : 'sans capo', s.tuning && !/^\s*standard\s*$/i.test(s.tuning) ? esc(s.tuning) : '', s.bpm ? 'tempo ' + s.bpm : ''].filter(Boolean).join(' · ');
+  const meta = [s.artist && s.artist !== '—' ? esc(s.artist) : '', s.capo > 0 ? 'capo ' + s.capo : 'sans capo', s.bpm ? 'tempo ' + s.bpm : ''].filter(Boolean).join(' · ');
   h.innerHTML = `<span class="flr-cv">${typeof faCover === 'function' ? faCover(s, 76, 14) : ''}</span><div class="flr-ht"><h2>${esc(s.title)}</h2><p>${meta}</p></div>`;
   // 02/12 (retour vocal n° 10, maquette N4) : les notes vont DANS les parties (voir viewSheet plus bas) ; ici, seulement s'il n'y a aucune partie.
   const n = $('flr-note'); if (!n) return;
@@ -24076,6 +24092,21 @@ const rfIs = c => !!(c && c.rf);
 const rfHas = c => rfIs(c) && Array.isArray(c.arpN) && c.arpN.some(a => a && a.length);
 const RF = {pi: 0, ci: 0, sel: null};
 const RF_TAB = '<svg class="rf-ic" viewBox="0 0 46 34" aria-hidden="true"><g class="l"><path d="M2 3H44M2 8.6H44M2 14.2H44M2 19.8H44M2 25.4H44M2 31H44"/></g><g class="n"><circle cx="7" cy="31" r="2.8"/><circle cx="15" cy="19.8" r="2.8"/><circle cx="23" cy="14.2" r="2.8"/><circle cx="31" cy="8.6" r="2.8"/><circle cx="39" cy="14.2" r="2.8"/></g></svg>';
+/* 03/12 (Lucas, avant / après n° 10) : la mesure de l'arpège (2/4, 3/4, 4/4, 6/8), autant de mesures qu'on veut, cases 0 à 24.
+   c.mes (absent = 4/4) ; c.arpN = une case par croche. */
+const RF_SIG = {'2/4': 4, '3/4': 6, '4/4': 8, '6/8': 6}, RF_SIGS = ['2/4', '3/4', '4/4', '6/8'];
+function rfSpm(c) { return RF_SIG[c && c.mes] || 8; }
+function rfLab(c, k) { const i = k % rfSpm(c); return c && c.mes === '6/8' ? String(i + 1) : i % 2 ? 'et' : String(i / 2 + 1); }
+function rfWeak(c, k) { const i = k % rfSpm(c); return c && c.mes === '6/8' ? i % 3 !== 0 : i % 2 === 1; }
+function rfSig(m) {
+  const c = rfC(); if (!c || !RF_SIG[m] || (c.mes || '4/4') === m) return;
+  const o = rfSpm(c), n = RF_SIG[m], M = Math.max(1, Math.ceil(c.arpN.length / o)), old = c.arpN.map(st => (st || []).map(x => ({...x}))), om = c.mes;
+  const out = []; let lost = false;
+  for (let j = 0; j < M; j++) for (let k = 0; k < n; k++) out.push(k < o ? (c.arpN[j * o + k] || []) : []);
+  for (let j = 0; j < M; j++) for (let k = n; k < o; k++) if ((c.arpN[j * o + k] || []).length) lost = true;
+  c.arpN = out; if (m === '4/4') delete c.mes; else c.mes = m; RF.sel = null; rfRender();
+  if (lost) toast('En ' + m + ', les dernières notes de chaque mesure sont parties.', false, () => { c.arpN = old; if (om) c.mes = om; else delete c.mes; rfRender(); });
+}
 function rfNew() {
   const c = newChord(''); c.name = 'Arpège'; c.rf = 1; c.arpN = Array.from({length: 8}, () => []); return c;
 }
@@ -24149,12 +24180,13 @@ function rfClose() {
 function rfGrid(c) {
   const N = c.arpN, n = N.length, gx = 38, gy = 30, ox = 22, oy = 18, W = ox + n * gx + 6, H = oy + 5 * gy + 30, sel = RF.sel;
   let s = `<svg class="rf-grid" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" onclick="rfTap(event)" role="img" aria-label="Six cordes : touche une corde au bon moment">`;
-  for (let k = 0; k < n; k++) s += `<rect x="${ox + k * gx + 2}" y="4" width="${gx - 4}" height="${5 * gy + 28}" rx="9" class="col${k % 2 ? ' et' : ''}${sel && sel.k === k ? ' on' : ''}"/>`;
+  for (let k = 0; k < n; k++) s += `<rect x="${ox + k * gx + 2}" y="4" width="${gx - 4}" height="${5 * gy + 28}" rx="9" class="col${rfWeak(c, k) ? ' et' : ''}${sel && sel.k === k ? ' on' : ''}"/>`;
   for (let r = 0; r < 6; r++) { const y = oy + r * gy; s += `<line x1="${ox}" y1="${y}" x2="${W - 4}" y2="${y}" class="str" stroke-width="${(1 + r * .3).toFixed(2)}"/><text x="${ox - 12}" y="${y + 4}" class="sn">${r + 1}</text>`; }
   for (let k = 0; k < n; k++) {
     (N[k] || []).forEach(o => { const x = ox + (k + .5) * gx, y = oy + (5 - o.s) * gy; s += `<rect x="${x - 13}" y="${y - 12}" width="26" height="24" rx="8" class="nt"/><text x="${x}" y="${y + 5}" class="nf">${o.f}</text>`; });
     for (let r = 0; r < 6; r++) s += `<rect class="hit" data-k="${k}" data-n="${r + 1}" x="${ox + k * gx}" y="${oy + r * gy - gy / 2}" width="${gx}" height="${gy}" fill="transparent"/>`;
-    s += `<text x="${ox + (k + .5) * gx}" y="${H - 6}" class="ct${k % 2 ? ' et' : ''}">${k % 2 ? 'et' : (k / 2) % 4 + 1}</text>`;
+    s += `<text x="${ox + (k + .5) * gx}" y="${H - 6}" class="ct${rfWeak(c, k) ? ' et' : ''}">${rfLab(c, k)}</text>`;
+    if (k && k % rfSpm(c) === 0) s += `<line x1="${ox + k * gx}" y1="2" x2="${ox + k * gx}" y2="${5 * gy + 34}" class="rf-bar"/>`;
   }
   if (sel) s += `<circle cx="${ox + (sel.k + .5) * gx}" cy="${oy + (sel.n - 1) * gy}" r="14" class="selc"/>`;
   return s + '</svg>';
@@ -24163,7 +24195,7 @@ function rfRender() {
   const h = $('rf-sh'), c = rfC(); if (!h || !c) return;
   const p = draft.parts[RF.pi], n = p.chords.length, sel = RF.sel;
   const at = sel ? ((c.arpN[sel.k] || []).find(o => o.s === 6 - sel.n) || {}).f : null;
-  const pick = sel ? `<div class="rf-pick"><p>Corde ${sel.n}, sur le ${sel.k % 2 ? ((sel.k - 1) / 2) % 4 + 1 + ' et' : (sel.k / 2) % 4 + 1} : quelle case ?</p><div class="rf-pb">${['x', 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(v => `<button type="button" class="${v === 'x' ? 'x' : ''}${at === v ? ' on' : ''}" onclick="rfSet(${v === 'x' ? "'x'" : v})" aria-label="${v === 'x' ? 'Pas de note' : 'Case ' + v}">${v === 'x' ? '×' : v}</button>`).join('')}</div></div>` : '';
+  const pick = sel ? `<div class="rf-pick"><p>Corde ${sel.n}, sur le ${rfLab(c, sel.k) === 'et' ? rfLab(c, sel.k - 1) + ' et' : rfLab(c, sel.k)} : quelle case ?</p><div class="rf-pb">${['x'].concat(Array.from({length: 25}, (_, i) => i)).map(v => `<button type="button" class="${v === 'x' ? 'x' : ''}${at === v ? ' on' : ''}" onclick="rfSet(${v === 'x' ? "'x'" : v})" aria-label="${v === 'x' ? 'Pas de note' : 'Case ' + v}">${v === 'x' ? '×' : v}</button>`).join('')}</div></div>` : '';
   const acts = [];
   if (RF.ci > 0) acts.push(['lt', 'Le mettre avant', 'rfMove(-1)']);
   if (RF.ci < n - 1) acts.push(['rt', 'Le mettre après', 'rfMove(1)']);
@@ -24173,8 +24205,9 @@ function rfRender() {
   h.innerHTML = `<span class="rf-grab" aria-hidden="true"></span>
     ${mediBulle('contente', 'Touche une corde au bon moment, puis choisis la case.', {size: 32, anim: 'blink', cls: 'rf-say'})}
     <div class="rf-hd"><input class="rf-nm" value="${esc(name || 'Arpège')}" maxlength="12" aria-label="Le nom de l’arpège" onfocus="this.select()">${fpActs(acts)}</div>
+    <div class="rf-sig" role="radiogroup" aria-label="La mesure">${RF_SIGS.map(m => `<button type="button" role="radio" aria-checked="${(c.mes || '4/4') === m}" class="${(c.mes || '4/4') === m ? 'on' : ''}" onclick="rfSig('${m}')">${m}</button>`).join('')}</div>
     <div class="rf-gw">${rfGrid(c)}</div>${pick}
-    <div class="rf-ft"><button type="button" class="rf-b" onclick="rfClear()"${rfHas(c) ? '' : ' disabled'}>Effacer</button>${c.arpN.length < 32 ? '<button type="button" class="rf-b" onclick="rfMore()">+ une mesure</button>' : '<span></span>'}<button type="button" class="rf-ok" onclick="rfClose()">Garder</button></div>`;
+    <div class="rf-ft"><button type="button" class="rf-b" onclick="rfClear()"${rfHas(c) ? '' : ' disabled'}>Effacer</button><button type="button" class="rf-b" onclick="rfMore()">+ une mesure</button><button type="button" class="rf-ok" onclick="rfClose()">Terminé</button></div>`;
   const g2 = h.querySelector('.rf-gw'); if (g2) g2.scrollLeft = left;
 }
 function rfTap(e) {
@@ -24191,7 +24224,7 @@ function rfSet(v) {
   c.arpN[s.k] = st; RF.sel = null; rfRender();
 }
 function rfClear() { const c = rfC(); if (!c) return; c.arpN = c.arpN.map(() => []); RF.sel = null; rfRender(); }
-function rfMore() { const c = rfC(); if (!c || c.arpN.length >= 32) return; for (let k = 0; k < 8; k++) c.arpN.push([]); rfRender(); const g = document.querySelector('#rf-sh .rf-gw'); if (g) g.scrollLeft = g.scrollWidth; }
+function rfMore() { const c = rfC(); if (!c || c.arpN.length >= 512) return; for (let k = 0, n = rfSpm(c); k < n; k++) c.arpN.push([]); rfRender(); const g = document.querySelector('#rf-sh .rf-gw'); if (g) g.scrollLeft = g.scrollWidth; }
 function rfMove(d) {
   const cs = draft.parts[RF.pi].chords, j = RF.ci + d; if (j < 0 || j >= cs.length) return;
   const nm = document.querySelector('#rf-sh .rf-nm'); if (nm) cs[RF.ci].name = (nm.value.trim() || 'Arpège').slice(0, 12);
@@ -24632,7 +24665,7 @@ function r1Bar(r) {
 }
 function r1HTML() {
   const p = wePart(), s = weSheet(), r = rhNorm(p.rhythm), t = R1_TOOLS.findIndex(x => x[0] === we.tool), T = R1_TOOLS[t < 0 ? 0 : t], N = R1_TOOLS[((t < 0 ? 0 : t) + 1) % R1_TOOLS.length];
-  return `<div class="we-top r1-top"><button type="button" class="we-x" onclick="weClose(false)" aria-label="Annuler et fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Le rythme à la main</h2><button type="button" class="we-ok" onclick="weClose(true)">Valider</button></div>
+  return `<div class="we-top r1-top"><button type="button" class="we-x" onclick="weClose(false)" aria-label="Annuler et fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Le rythme à la main</h2><button type="button" class="we-ok" onclick="weClose(true)">Terminé</button></div>
     <div class="we-body r1" data-live="${we.ctx}-${we.i}">
       ${mediBulle('contente', 'Touche une case pour poser un coup. Touche-moi pour changer d’outil.', {size: 30, cls: 'r1-say'})}
       <div class="r1-pt${R1.run ? ' run' : ''}" id="r1-pt"><div class="r1-wrap">
@@ -25320,8 +25353,9 @@ function rfaGuess(notes) {
 // une entrée par mesure : {n: nom ou '', has: des notes ?}
 function rfaMeasures(c) {
   const N = (c && c.arpN) || [], out = [];
-  for (let m = 0; m * 8 < N.length; m++) {
-    const notes = [].concat(...N.slice(m * 8, m * 8 + 8).map(st => st || []));
+  const S = rfSpm(c);
+  for (let m = 0; m * S < N.length; m++) {
+    const notes = [].concat(...N.slice(m * S, m * S + S).map(st => st || []));
     out.push({n: rfaGuess(notes), has: notes.length > 0});
   }
   return out;
@@ -25358,7 +25392,7 @@ function rfaDress() {
   else if (ms.some(m => m.has)) {
     const gx = 38, ox = 22, W = ox + c.arpN.length * gx + 6;
     const cells = ms.map((m, i) => { const key = i + ':' + m.n, nw = m.n && !RFA.seen.has(key); if (m.n) RFA.seen.add(key);
-      return `<span class="rfa-m" style="left:${ox + i * 8 * gx + 2}px">${m.n ? `<b class="${nw ? 'nw' : ''}">${esc(m.n)}</b>` : m.has ? '<b class="q">?</b>' : ''}</span>`; }).join('');
+      return `<span class="rfa-m" style="left:${ox + i * rfSpm(c) * gx + 2}px">${m.n ? `<b class="${nw ? 'nw' : ''}">${esc(m.n)}</b>` : m.has ? '<b class="q">?</b>' : ''}</span>`; }).join('');
     const gw = h.querySelector('.rf-gw');
     if (gw) {
       gw.insertAdjacentHTML('beforebegin', `<p class="rfa-lb">Les accords que j’entends</p>`);
@@ -25374,7 +25408,8 @@ function rfaCut() {
   const p = draft.parts[RF.pi], c = rfC(), runs = c && rfaRuns(c); if (!p || !runs) return;
   const ci = RF.ci, parts = runs.map((r, i) => {
     const x = rfNew(); x.name = (r.n || c.name || 'Arpège').slice(0, 12);
-    x.arpN = c.arpN.slice(r.a * 8, (i === runs.length - 1 ? c.arpN.length / 8 : r.b + 1) * 8).map(st => (st || []).map(o => ({...o})));
+    const S = rfSpm(c); if (c.mes) x.mes = c.mes;
+    x.arpN = c.arpN.slice(r.a * S, (i === runs.length - 1 ? Math.ceil(c.arpN.length / S) : r.b + 1) * S).map(st => (st || []).map(o => ({...o})));
     return x;
   });
   // ce qui garde la place de l'arpège (doigts, gestes…) reste sur le premier morceau
@@ -25473,7 +25508,7 @@ function frgHead() {
   else m.innerHTML = `<div class="fsg-box frg-box"><div class="ca-grab"></div>
     <h3>Ranger « ${esc(cur.title)} »</h3>
     <div class="fsg-list">${list}</div>
-    <button type="button" class="frg-done" onclick="fsGroupsClose()">OK</button></div>`;
+    <button type="button" class="frg-done" onclick="fsGroupsClose()">Terminé</button></div>`;
   FRG.fresh = false;
   if (FRG.nw) { const i = $('fsg-n'); if (i) i.focus(); }
 }; }
@@ -25491,7 +25526,7 @@ async function frgNew() {
   const r = _d.apply(this, arguments);
   try { if (fsBeta() && cur) (cur.parts || []).forEach((p, i) => { const row = document.querySelector('#pvb-' + i + ' .chords-row'); if (!row) return;
     row.querySelectorAll('.chord-cell').forEach((el, j) => { const c = p.chords[j]; if (!rfIs(c) || !el.classList.contains('rf')) return;
-      const n = Math.max(1, Math.min(4, Math.ceil(((c.arpN || []).length || 8) / 8))); el.style.gridColumn = 'span ' + n; el.classList.toggle('rf1', n === 1); }); }); } catch (e) {}
+      const n = Math.max(1, Math.min(4, Math.ceil(((c.arpN || []).length || rfSpm(c)) / rfSpm(c)))); el.style.gridColumn = 'span ' + n; el.classList.toggle('rf1', n === 1); }); }); } catch (e) {}
   return r;
 }; }
 /* ═══════ Métronome M1 et Accordeur (bêta, 03/12, Lucas) ═══════
@@ -25646,6 +25681,19 @@ function navxSwipe(el, close) {
   new MutationObserver(() => { if (!q) q = requestAnimationFrame(scan); }).observe(document.body, {childList: true, subtree: true});
   scan();
 })();
+/* ═══════ Avant la sortie (bêta, 03/12, choix de Lucas sur https://claude.ai/artifact/8TSBuLrrmDLHpG1ACXnExP) ═══════
+   13 : une bulle de Médi (notification) s'efface dès qu'une feuille s'ouvre (réglages, défis, choisir son Médi…).
+   11 : l'accordeur n'a plus l'ancien bandeau de Répét' (« Débloque ton jeu », Murs / Suites / Rythmes, ancien bouton).
+   15 : « Mes prises » vide dans la fiche en lecture : la carte « Filme-toi » (comme dans Créer). */
+{ const _o = dpOpen; dpOpen = function () {
+  if (fsBeta()) { const t = $('toast'); if (t) { clearTimeout(t._t); t.classList.remove('show'); } }
+  return _o.apply(this, arguments);
+}; }
+// 11 : l'accordeur et le métronome allument l'onglet Coffre (SPACE_OF = 'train'), mais sans l'ancien bandeau de Répét'
+{ const _r = renderSubnav; renderSubnav = function (v) {
+  if (fsBeta() && (v === 'tuner' || v === 'metro' || v === 'm1')) { curView = v; document.querySelectorAll('.subnav,.tr-head').forEach(e => e.remove()); return; }
+  return _r.apply(this, arguments);
+}; }
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });

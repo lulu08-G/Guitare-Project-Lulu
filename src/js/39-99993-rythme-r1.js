@@ -32,7 +32,7 @@ function r1Bar(r) {
 }
 function r1HTML() {
   const p = wePart(), s = weSheet(), r = rhNorm(p.rhythm), t = R1_TOOLS.findIndex(x => x[0] === we.tool), T = R1_TOOLS[t < 0 ? 0 : t], N = R1_TOOLS[((t < 0 ? 0 : t) + 1) % R1_TOOLS.length];
-  return `<div class="we-top r1-top"><button type="button" class="we-x" onclick="weClose(false)" aria-label="Annuler et fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Le rythme à la main</h2><button type="button" class="we-ok" onclick="weClose(true)">Valider</button></div>
+  return `<div class="we-top r1-top"><button type="button" class="we-x" onclick="weClose(false)" aria-label="Annuler et fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Le rythme à la main</h2><button type="button" class="we-ok" onclick="weClose(true)">Terminé</button></div>
     <div class="we-body r1" data-live="${we.ctx}-${we.i}">
       ${mediBulle('contente', 'Touche une case pour poser un coup. Touche-moi pour changer d’outil.', {size: 30, cls: 'r1-say'})}
       <div class="r1-pt${R1.run ? ' run' : ''}" id="r1-pt"><div class="r1-wrap">

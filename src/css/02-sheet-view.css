@@ -85,6 +85,7 @@
 .qc-sugg button:hover,.qc-parts button:hover{border-color:var(--gold);color:var(--gold)}
 .qc-parts{margin-top:12px}.qc-parts .lbl{align-self:center;font-size:12px;color:var(--cream4)}
 .qc-meta{align-items:stretch}.qc-meta .fg{flex:1}
+.qc-meta[hidden]{display:none!important}
 .chord-chip.todo{border-color:var(--gold)}
 .chord-chip .todo-tag{font-size:12px;font-weight:700;color:var(--ink);background:var(--gold);padding:1px 7px;border-radius:8px}
 .more-opts>summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--cream2,inherit);min-height:24px}

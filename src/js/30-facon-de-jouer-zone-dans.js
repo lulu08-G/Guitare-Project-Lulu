@@ -158,7 +158,7 @@ const weChanged = () => { if (we && we.ctx === 'at') atMark(); };
 function weTop(p) {   // refonte : Rythme | Arpège en onglets, « Valider »
   const seg = k => `<button type="button" role="tab" aria-selected="${we.kind === k}" class="${we.kind === k ? 'on' : ''}" onclick="weKind('${k}')">${k === 'arp' ? 'Arpège' : 'Rythme'}</button>`;
   return `<div class="we-top"><button type="button" class="we-x" onclick="weClose(false)" aria-label="Annuler et fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="we-seg" role="tablist" aria-label="${p.name ? esc(p.name) : 'La partie'}">${seg('rh')}${seg('arp')}</div><button type="button" class="we-ok" onclick="weClose(true)">Valider</button></div>`;
+    <div class="we-seg" role="tablist" aria-label="${p.name ? esc(p.name) : 'La partie'}">${seg('rh')}${seg('arp')}</div><button type="button" class="we-ok" onclick="weClose(true)">Terminé</button></div>`;
 }
 function weKind(k) {   // passer du rythme à l'arpège (et retour) sans quitter
   const p = wePart(); if (!p || we.kind === k) return;

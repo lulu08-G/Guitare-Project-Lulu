@@ -34,7 +34,7 @@
     </div>
 
     <details class="ed-more" id="more-opts">
-      <summary>Plus d’options <span>BPM, accordage, difficulté, couleur, notes, Médias</span></summary>
+      <summary>Plus d’options <span>difficulté, couleur, notes, Médias</span></summary>
       <div class="ed-more-b">
         <div class="fg">
           <label for="f-orig">Version originale <span class="opt-tag">(YouTube, Spotify… pour « Écouter l’original »)</span></label>
@@ -43,7 +43,7 @@
             <button type="button" class="btn btn-ghost" onclick="searchOriginal()">Chercher</button>
           </div>
         </div>
-        <div class="frow qc-meta">
+        <div class="frow qc-meta" hidden>
           <div class="fg" style="margin-bottom:0"><label>BPM</label><input type="number" inputmode="numeric" min="30" max="300" id="f-bpm" placeholder="Ex : 90" oninput="draft.bpm=+this.value||0"></div>
           <div class="fg" style="margin-bottom:0"><label>Capo</label><select id="f-capo" onchange="draft.capo=+this.value;edCapoSync()"></select></div>
           <div class="fg" style="margin-bottom:0;display:flex;align-items:flex-end"><button type="button" class="btn btn-ghost" onclick="tapTempo(this)">Tap tempo</button></div>

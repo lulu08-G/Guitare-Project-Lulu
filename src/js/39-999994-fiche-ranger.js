@@ -62,7 +62,7 @@ function frgHead() {
   else m.innerHTML = `<div class="fsg-box frg-box"><div class="ca-grab"></div>
     <h3>Ranger « ${esc(cur.title)} »</h3>
     <div class="fsg-list">${list}</div>
-    <button type="button" class="frg-done" onclick="fsGroupsClose()">OK</button></div>`;
+    <button type="button" class="frg-done" onclick="fsGroupsClose()">Terminé</button></div>`;
   FRG.fresh = false;
   if (FRG.nw) { const i = $('fsg-n'); if (i) i.focus(); }
 }; }
@@ -80,6 +80,6 @@ async function frgNew() {
   const r = _d.apply(this, arguments);
   try { if (fsBeta() && cur) (cur.parts || []).forEach((p, i) => { const row = document.querySelector('#pvb-' + i + ' .chords-row'); if (!row) return;
     row.querySelectorAll('.chord-cell').forEach((el, j) => { const c = p.chords[j]; if (!rfIs(c) || !el.classList.contains('rf')) return;
-      const n = Math.max(1, Math.min(4, Math.ceil(((c.arpN || []).length || 8) / 8))); el.style.gridColumn = 'span ' + n; el.classList.toggle('rf1', n === 1); }); }); } catch (e) {}
+      const n = Math.max(1, Math.min(4, Math.ceil(((c.arpN || []).length || rfSpm(c)) / rfSpm(c)))); el.style.gridColumn = 'span ' + n; el.classList.toggle('rf1', n === 1); }); }); } catch (e) {}
   return r;
 }; }

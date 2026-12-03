@@ -13,6 +13,21 @@ const rfIs = c => !!(c && c.rf);
 const rfHas = c => rfIs(c) && Array.isArray(c.arpN) && c.arpN.some(a => a && a.length);
 const RF = {pi: 0, ci: 0, sel: null};
 const RF_TAB = '<svg class="rf-ic" viewBox="0 0 46 34" aria-hidden="true"><g class="l"><path d="M2 3H44M2 8.6H44M2 14.2H44M2 19.8H44M2 25.4H44M2 31H44"/></g><g class="n"><circle cx="7" cy="31" r="2.8"/><circle cx="15" cy="19.8" r="2.8"/><circle cx="23" cy="14.2" r="2.8"/><circle cx="31" cy="8.6" r="2.8"/><circle cx="39" cy="14.2" r="2.8"/></g></svg>';
+/* 03/12 (Lucas, avant / après n° 10) : la mesure de l'arpège (2/4, 3/4, 4/4, 6/8), autant de mesures qu'on veut, cases 0 à 24.
+   c.mes (absent = 4/4) ; c.arpN = une case par croche. */
+const RF_SIG = {'2/4': 4, '3/4': 6, '4/4': 8, '6/8': 6}, RF_SIGS = ['2/4', '3/4', '4/4', '6/8'];
+function rfSpm(c) { return RF_SIG[c && c.mes] || 8; }
+function rfLab(c, k) { const i = k % rfSpm(c); return c && c.mes === '6/8' ? String(i + 1) : i % 2 ? 'et' : String(i / 2 + 1); }
+function rfWeak(c, k) { const i = k % rfSpm(c); return c && c.mes === '6/8' ? i % 3 !== 0 : i % 2 === 1; }
+function rfSig(m) {
+  const c = rfC(); if (!c || !RF_SIG[m] || (c.mes || '4/4') === m) return;
+  const o = rfSpm(c), n = RF_SIG[m], M = Math.max(1, Math.ceil(c.arpN.length / o)), old = c.arpN.map(st => (st || []).map(x => ({...x}))), om = c.mes;
+  const out = []; let lost = false;
+  for (let j = 0; j < M; j++) for (let k = 0; k < n; k++) out.push(k < o ? (c.arpN[j * o + k] || []) : []);
+  for (let j = 0; j < M; j++) for (let k = n; k < o; k++) if ((c.arpN[j * o + k] || []).length) lost = true;
+  c.arpN = out; if (m === '4/4') delete c.mes; else c.mes = m; RF.sel = null; rfRender();
+  if (lost) toast('En ' + m + ', les dernières notes de chaque mesure sont parties.', false, () => { c.arpN = old; if (om) c.mes = om; else delete c.mes; rfRender(); });
+}
 function rfNew() {
   const c = newChord(''); c.name = 'Arpège'; c.rf = 1; c.arpN = Array.from({length: 8}, () => []); return c;
 }
@@ -86,12 +101,13 @@ function rfClose() {
 function rfGrid(c) {
   const N = c.arpN, n = N.length, gx = 38, gy = 30, ox = 22, oy = 18, W = ox + n * gx + 6, H = oy + 5 * gy + 30, sel = RF.sel;
   let s = `<svg class="rf-grid" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" onclick="rfTap(event)" role="img" aria-label="Six cordes : touche une corde au bon moment">`;
-  for (let k = 0; k < n; k++) s += `<rect x="${ox + k * gx + 2}" y="4" width="${gx - 4}" height="${5 * gy + 28}" rx="9" class="col${k % 2 ? ' et' : ''}${sel && sel.k === k ? ' on' : ''}"/>`;
+  for (let k = 0; k < n; k++) s += `<rect x="${ox + k * gx + 2}" y="4" width="${gx - 4}" height="${5 * gy + 28}" rx="9" class="col${rfWeak(c, k) ? ' et' : ''}${sel && sel.k === k ? ' on' : ''}"/>`;
   for (let r = 0; r < 6; r++) { const y = oy + r * gy; s += `<line x1="${ox}" y1="${y}" x2="${W - 4}" y2="${y}" class="str" stroke-width="${(1 + r * .3).toFixed(2)}"/><text x="${ox - 12}" y="${y + 4}" class="sn">${r + 1}</text>`; }
   for (let k = 0; k < n; k++) {
     (N[k] || []).forEach(o => { const x = ox + (k + .5) * gx, y = oy + (5 - o.s) * gy; s += `<rect x="${x - 13}" y="${y - 12}" width="26" height="24" rx="8" class="nt"/><text x="${x}" y="${y + 5}" class="nf">${o.f}</text>`; });
     for (let r = 0; r < 6; r++) s += `<rect class="hit" data-k="${k}" data-n="${r + 1}" x="${ox + k * gx}" y="${oy + r * gy - gy / 2}" width="${gx}" height="${gy}" fill="transparent"/>`;
-    s += `<text x="${ox + (k + .5) * gx}" y="${H - 6}" class="ct${k % 2 ? ' et' : ''}">${k % 2 ? 'et' : (k / 2) % 4 + 1}</text>`;
+    s += `<text x="${ox + (k + .5) * gx}" y="${H - 6}" class="ct${rfWeak(c, k) ? ' et' : ''}">${rfLab(c, k)}</text>`;
+    if (k && k % rfSpm(c) === 0) s += `<line x1="${ox + k * gx}" y1="2" x2="${ox + k * gx}" y2="${5 * gy + 34}" class="rf-bar"/>`;
   }
   if (sel) s += `<circle cx="${ox + (sel.k + .5) * gx}" cy="${oy + (sel.n - 1) * gy}" r="14" class="selc"/>`;
   return s + '</svg>';
@@ -100,7 +116,7 @@ function rfRender() {
   const h = $('rf-sh'), c = rfC(); if (!h || !c) return;
   const p = draft.parts[RF.pi], n = p.chords.length, sel = RF.sel;
   const at = sel ? ((c.arpN[sel.k] || []).find(o => o.s === 6 - sel.n) || {}).f : null;
-  const pick = sel ? `<div class="rf-pick"><p>Corde ${sel.n}, sur le ${sel.k % 2 ? ((sel.k - 1) / 2) % 4 + 1 + ' et' : (sel.k / 2) % 4 + 1} : quelle case ?</p><div class="rf-pb">${['x', 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(v => `<button type="button" class="${v === 'x' ? 'x' : ''}${at === v ? ' on' : ''}" onclick="rfSet(${v === 'x' ? "'x'" : v})" aria-label="${v === 'x' ? 'Pas de note' : 'Case ' + v}">${v === 'x' ? '×' : v}</button>`).join('')}</div></div>` : '';
+  const pick = sel ? `<div class="rf-pick"><p>Corde ${sel.n}, sur le ${rfLab(c, sel.k) === 'et' ? rfLab(c, sel.k - 1) + ' et' : rfLab(c, sel.k)} : quelle case ?</p><div class="rf-pb">${['x'].concat(Array.from({length: 25}, (_, i) => i)).map(v => `<button type="button" class="${v === 'x' ? 'x' : ''}${at === v ? ' on' : ''}" onclick="rfSet(${v === 'x' ? "'x'" : v})" aria-label="${v === 'x' ? 'Pas de note' : 'Case ' + v}">${v === 'x' ? '×' : v}</button>`).join('')}</div></div>` : '';
   const acts = [];
   if (RF.ci > 0) acts.push(['lt', 'Le mettre avant', 'rfMove(-1)']);
   if (RF.ci < n - 1) acts.push(['rt', 'Le mettre après', 'rfMove(1)']);
@@ -110,8 +126,9 @@ function rfRender() {
   h.innerHTML = `<span class="rf-grab" aria-hidden="true"></span>
     ${mediBulle('contente', 'Touche une corde au bon moment, puis choisis la case.', {size: 32, anim: 'blink', cls: 'rf-say'})}
     <div class="rf-hd"><input class="rf-nm" value="${esc(name || 'Arpège')}" maxlength="12" aria-label="Le nom de l’arpège" onfocus="this.select()">${fpActs(acts)}</div>
+    <div class="rf-sig" role="radiogroup" aria-label="La mesure">${RF_SIGS.map(m => `<button type="button" role="radio" aria-checked="${(c.mes || '4/4') === m}" class="${(c.mes || '4/4') === m ? 'on' : ''}" onclick="rfSig('${m}')">${m}</button>`).join('')}</div>
     <div class="rf-gw">${rfGrid(c)}</div>${pick}
-    <div class="rf-ft"><button type="button" class="rf-b" onclick="rfClear()"${rfHas(c) ? '' : ' disabled'}>Effacer</button>${c.arpN.length < 32 ? '<button type="button" class="rf-b" onclick="rfMore()">+ une mesure</button>' : '<span></span>'}<button type="button" class="rf-ok" onclick="rfClose()">Garder</button></div>`;
+    <div class="rf-ft"><button type="button" class="rf-b" onclick="rfClear()"${rfHas(c) ? '' : ' disabled'}>Effacer</button><button type="button" class="rf-b" onclick="rfMore()">+ une mesure</button><button type="button" class="rf-ok" onclick="rfClose()">Terminé</button></div>`;
   const g2 = h.querySelector('.rf-gw'); if (g2) g2.scrollLeft = left;
 }
 function rfTap(e) {
@@ -128,7 +145,7 @@ function rfSet(v) {
   c.arpN[s.k] = st; RF.sel = null; rfRender();
 }
 function rfClear() { const c = rfC(); if (!c) return; c.arpN = c.arpN.map(() => []); RF.sel = null; rfRender(); }
-function rfMore() { const c = rfC(); if (!c || c.arpN.length >= 32) return; for (let k = 0; k < 8; k++) c.arpN.push([]); rfRender(); const g = document.querySelector('#rf-sh .rf-gw'); if (g) g.scrollLeft = g.scrollWidth; }
+function rfMore() { const c = rfC(); if (!c || c.arpN.length >= 512) return; for (let k = 0, n = rfSpm(c); k < n; k++) c.arpN.push([]); rfRender(); const g = document.querySelector('#rf-sh .rf-gw'); if (g) g.scrollLeft = g.scrollWidth; }
 function rfMove(d) {
   const cs = draft.parts[RF.pi].chords, j = RF.ci + d; if (j < 0 || j >= cs.length) return;
   const nm = document.querySelector('#rf-sh .rf-nm'); if (nm) cs[RF.ci].name = (nm.value.trim() || 'Arpège').slice(0, 12);

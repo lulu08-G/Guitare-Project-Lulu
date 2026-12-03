@@ -72,7 +72,7 @@ function renderCE() {
       ${ceState.ci >= 0 ? `<button class="btn btn-danger btn-sm" onclick="rmChord(${ceState.pi},${ceState.ci});closeCE()">Supprimer</button>` : ''}
       <div class="spacer"></div>
       <button class="btn btn-ghost btn-sm" onclick="closeCE()">Annuler</button>
-      <button class="btn btn-primary btn-sm" onclick="saveCE()">Valider</button>
+      <button class="btn btn-primary btn-sm" onclick="saveCE()">Terminé</button>
     </div>`;
   renderCEHits(c.name);
 }

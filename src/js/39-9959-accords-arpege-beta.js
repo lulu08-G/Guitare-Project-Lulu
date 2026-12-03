@@ -72,13 +72,13 @@ function cmaRender() {
     <div class="cma-b"><div class="cma-step"><button type="button" onclick="cmaBase(-1)" aria-label="Remonter d’une case"${CMA.ch.base <= 1 ? ' disabled' : ''}>${fpI('up')}</button><b>${CMA.ch.base}</b><small>case</small><button type="button" onclick="cmaBase(1)" aria-label="Descendre d’une case">${fpI('dn')}</button></div>
       <div class="cma-board">${cmaBoard()}</div>
       <div class="cma-er"><button type="button" onclick="cmaClear()" aria-label="Effacer">${fpI('eraser')}</button><small>Effacer</small></div></div>
-    <button type="button" class="cr-cta cma-go" onclick="cmaDone()">${edit ? 'C’est bon' : 'Ajouter ' + esc(nm || 'cet accord')}</button>`;
+    <button type="button" class="cr-cta cma-go" onclick="cmaDone()">${edit ? 'Terminé' : 'Ajouter ' + esc(nm || 'cet accord')}</button>`;
 }
 function cmaTap(e) {
   const hit = e.target.closest('.hit'); if (!hit) return;
   const si = +hit.dataset.s, f = +hit.dataset.f, c = CMA.ch;
   if (f === 0) c.frets[si] = c.frets[si] === 0 ? -1 : 0;
-  else { const abs = c.base + f - 1; if (c.frets[si] === abs) { c.frets[si] = 0; c.fingers[si] = 0; } else { c.frets[si] = abs; c.fingers[si] = autoFinger(c, si, abs); } }
+  else { const abs = c.base + f - 1; if (c.frets[si] === abs) { c.frets[si] = 0; c.fingers[si] = 0; } else { c.frets[si] = abs; c.fingers[si] = 0; } }   // 03/12 (Lucas) : pas de numéros de doigts devinés (souvent faux), comme « Modifier l'accord »
   CMA.touched = true; cmaRender();   // pas de son pendant qu'on pose les doigts (Lucas, 30/11)
 }
 function cmaBase(d) {
@@ -211,7 +211,6 @@ function caChordFrom(ch) {
   if (fr.every(f => f < 0)) return;
   ch.frets = fr; ch.fingers = [0, 0, 0, 0, 0, 0]; ch.base = 1;
   const hi = Math.max(...fr); if (hi > 5) ch.base = Math.max(1, Math.min(...fr.filter(f => f > 0)));
-  fr.forEach((f, si) => { if (f > 0) ch.fingers[si] = autoFinger(ch, si, f); });
 }
 // les cordes jouées à chaque croche, toutes mesures confondues (pour que la fiche sache qu'il y a un arpège)
 function caSteps(p) { p.arp.steps = p.arp.steps.map((_, k) => [...new Set(p.chords.flatMap(c => Array.isArray(c.arpN) ? (c.arpN[k] || []).map(o => String(6 - o.s)) : []))]); }
