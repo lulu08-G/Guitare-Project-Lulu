@@ -5,5 +5,5 @@
 .rgm-sw.shv-sw:nth-of-type(1){border-radius:18px 18px 0 0;border-bottom:1px solid var(--card2)}.rgm-sw.shv-sw:last-child{border-radius:0 0 18px 18px}
 .rgm-sw span{display:flex;flex-direction:column;gap:2px;min-width:0}
 .rgm-sw b{font:700 15px var(--sans)}.rgm-sw small{color:var(--cream3);font:500 12.5px var(--sans)}
-body.no-prof .flr-lun{display:none}
+body.no-prof .flr-nb{display:none!important}
 body.no-cours .mcr-fab,body.no-cours .mcr-pop{display:none!important}
