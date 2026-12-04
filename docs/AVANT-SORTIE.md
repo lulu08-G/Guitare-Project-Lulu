@@ -1,0 +1,40 @@
+# Avant la sortie : la liste (04/12/2026)
+
+Chaque point dit **ce qu'on fait**. « Lucas » = une décision à prendre par lui. Le contenu (tutos préparés par nous pour chaque morceau, badge « vérifié par l'équipe ») est **mis de côté** : on le règle après avoir fini l'appli.
+
+## A. Notes vocales pas encore traitées
+| N° | Ce qu'on fait | Comment |
+|---|---|---|
+| 20 | Le retour du téléphone ne quitte plus jamais l'appli : au pire, il ramène à l'accueil (Mes fiches) | bug, code direct |
+| 15-16 | Page d'une version (D3) : toucher le cœur Médi le fait devenir **rose**, comme un vrai cœur | seule exception à l'accent orange ; code direct |
+| 14 | Page d'un morceau : le bandeau du bas « Créer ma version » reprend le bandeau cœur + carnet de D3 | code direct |
+| 17 | Créer : l'interrupteur Accords / Arpège, plus petit, sur la même ligne que le nom de la partie | maquette |
+| 18 | Embellissements : un geste se fait sur **une seule corde** (corde, case de départ, case d'arrivée) ; plus deux cordes à choisir | maquette |
+| 19 | Partie Arpège : une « loupe tablature » qui défile dans la taille d'une carte, puis Médi découpe en accords (doigts à corriger ensuite) | maquette |
+| 11, 12, 13 | Déjà faits : à fermer sur GitHub | — |
+
+## B. Export vidéo vers les réseaux (6B, à refaire)
+- **Par défaut : la vidéo brute**, rognée, sans rien dessus. Aucune signature, aucune pub.
+- **En option, un encadré** que l'on place où on veut sur l'image (coins ou glisser) : les **accords en doigtés** de la fiche, un **petit Médi discret** en haut à gauche de l'encadré, le **rythme** en bas de l'encadré (au choix). Plusieurs parties : elles restent toutes dans l'encadré.
+- **En option, le traitement du son** : celui du Labo (« Le son de tes prises »), tel quel pour l'instant (à améliorer plus tard).
+- Maquette d'abord.
+
+## C. Ce qui fait encore maquette (bloquant)
+1. **Clé YouTube demandée à l'utilisateur** : on la retire. Pas de recherche YouTube dans l'appli pour l'instant (décision du 04/12 : le quota ne tiendra pas) : les tutos = le **lien collé** (YouTube, TikTok, Instagram, lus avec le lecteur officiel dans la fiche) + « Chercher sur YouTube / TikTok » qui ouvre une fenêtre par-dessus l'appli, le lien copié est repris au retour. Plus tard : nos listes de tutos par morceau (contenu).
+2. **Faux résultats TikTok / Instagram (« Simulé »)** : retirés. Un lien TikTok ou Instagram collé se lit dans l'appli (lecteurs officiels ; ajouter ces deux sites à la CSP).
+3. **Les « bientôt »** : « Le lien de la fiche » (Partager) caché jusqu'aux comptes ; les murs sans déclic cachés ; « D'autres façons de remplir les Médias arrivent bientôt » retiré.
+4. **Pochettes Apple** : lire les conditions d'Apple (et de Deezer) avant la sortie. Pistes : garder le lien « Écouter sur Apple Music » sur chaque pochette, ou ne garder que la pochette Médi et ta photo. **Lucas** décide après lecture ; ce n'est pas un avis juridique.
+
+## D. Ce que les stores exigent avec les comptes
+1. **Politique de confidentialité à une adresse publique** : une page sur GitHub Pages (`confidentialite.html`), la même que dans l'appli, réécrite pour les comptes.
+2. **Supprimer son compte** depuis l'appli (Réglages › Mon compte) **et** depuis une page web (se connecter avec le code par e-mail, puis supprimer). Côté Supabase : une fonction serveur qui efface le compte et ses données.
+3. **Déclaration des données** (Google Play « Sécurité des données », Apple « Confidentialité ») : brouillon des réponses préparé dans `docs/` (e-mail = compte ; micro et caméra = sur le téléphone seulement ; fiches et prises = envoyées seulement si synchronisées).
+
+## E. Fragile, pas bloquant
+1. **APK** : retester sur de vrais téléphones micro, caméra, fabrication de la vidéo, bouton retour, écran allumé (liste de tests à faire par Lucas + testeurs).
+2. **Remontée d'erreurs** : une table Supabase « erreurs », anonyme, sans service tiers (dit dans la politique de confidentialité).
+3. **Code en couches (106 fichiers)** : la synchro se branchera sur l'enregistrement des données (`DB` / `LS`), pas sur les écrans ; on remet en ordre seulement ce chemin-là avant la synchro.
+4. **Français uniquement** : la V1 sort en français (France, Belgique, Suisse, Québec) ; les autres langues après. **Lucas** confirme.
+
+## F. Dépend de Lucas
+- Supabase : la Project URL et la clé anon (`docs/COMPTES.md`).
