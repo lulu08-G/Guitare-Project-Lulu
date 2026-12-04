@@ -57,9 +57,12 @@ function navTo(st, push) {
 addEventListener('popstate', e => {
   const stay = () => { try { history.pushState(navState(curView), ''); } catch (_) {} };
   if (navCloseTop()) { stay(); return; }
-  const st = e.state || {v: 'disc'};
+  // 04/12 (retour vocal n° 20) : tout en bas de l'historique, le retour ramène à l'accueil (Mes fiches) ; il ne quitte l'appli que depuis l'accueil
+  const bottom = !e.state || e.state.base, st = bottom ? {v: 'home'} : e.state;
   if (edDirty()) { stay(); edLeaveAsk(() => navTo(st, true)); return; }
+  if (bottom && curView === 'home') { try { history.back(); } catch (_) {} return; }
   navTo(st);
+  if (bottom) { try { history.pushState(navState(curView), ''); } catch (_) {} }
 });
 
 /* ── l'éditeur : a-t-on changé quelque chose ? ── */
@@ -108,7 +111,8 @@ function navRestore() {
     else if (st && NAV_KEEP.includes(st.v) && st.v !== 'ed' && $('v-' + st.v)) go(st.v);
     else { go('disc'); y = 0; }
   } catch (e) { go('disc'); y = 0; } finally { NAV.pop = false; }
-  try { history.replaceState(navState(curView), ''); } catch (e) {}
+  // une marche « accueil » sous l'écran ouvert : même ouverte directement sur une fiche ou sur Créer, l'appli ne se ferme pas au premier retour
+  try { history.replaceState({v: 'home', id: null, base: 1}, ''); if (curView !== 'home') history.pushState(navState(curView), ''); } catch (e) {}
   if (y > 0) setTimeout(() => scrollTo(0, y), 120);
   return !!(st && st.v !== 'disc' && curView === st.v);
 }

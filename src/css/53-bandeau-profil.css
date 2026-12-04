@@ -25,3 +25,10 @@
 @media(prefers-reduced-motion:reduce){.dvv-hm.pop .medi,.dvv-hm.pop .dvv-fl,.dvv-hm.pop .dvv-bh,.dvv-stamp.go{animation:none}}
 .dvv-ver .ds-act.dvv-dock.dvv-b2{padding-left:12px}
 .dvv-hm .medi{overflow:visible}
+/* 04/12 (retours vocaux n° 15-16) : aimé = Médi et le cœur deviennent roses, comme un vrai cœur (seule exception à l'accent orange, voulue par Lucas) */
+.dvv-hm{--rose:#ff5f8f}
+.dvv-hm .medi .mb{transition:fill .25s}
+.dvv-hm.on .medi .mb{fill:var(--rose)}
+.dvv-hm.on .medi .mh{fill:var(--ink)}
+.dvv-hm.on .dvv-bh{background:var(--rose)}.dvv-hm.on .dvv-bh svg{fill:var(--cream);stroke:var(--cream)}
+.dvv-fl svg{fill:var(--rose)}
