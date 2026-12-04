@@ -22,7 +22,7 @@ function r1Rows(r) {   // une ligne par mesure ; 12 ou 16 cases : coupée en deu
 function r1Bar(r) {
   const p = wePart(), {rows, spb} = r1Rows(r), ch = p.chords.filter(c => c && c.name);
   // 03/12 (Lucas) : pas calés = une simple ligne « G · C · D · Em » ; calés sur les flèches = chacun sur sa case
-  const n = r.cells.length, pts = !p.rec && typeof pbCal === 'function' ? pbCal(p, 'arw') : null;
+  const n = r.cells.length, pts = !p.rec ? pbCal(p, 'arw') : null;
   const at = pts ? pts.map(o => ({c: p.chords[o.c], a: o.a != null ? o.a : Math.min(n - 1, Math.round(o.x * n))})) : null;
   const line = !at && ch.length ? `<div class="r1-chs">${ch.map(c => esc(c.name)).join(' · ')}</div>` : '';
   const hint = !at && ch.length > 1 ? `<p class="r1-calh">Cale tes accords pour les poser sur les bons temps.</p>` : '';

@@ -17,7 +17,7 @@ const flrIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${FLR_IC[k]}</sv
 function flrHead(s) {
   const h = $('flr-head'); if (!h) return;
   const meta = [s.artist && s.artist !== '—' ? esc(s.artist) : '', s.capo > 0 ? 'capo ' + s.capo : 'sans capo', s.tuning && !/^\s*standard\s*$/i.test(s.tuning) ? esc(s.tuning) : '', s.bpm ? 'tempo ' + s.bpm : ''].filter(Boolean).join(' · ');
-  h.innerHTML = `<span class="flr-cv">${typeof faCover === 'function' ? faCover(s, 76, 14) : ''}</span><div class="flr-ht"><h2>${esc(s.title)}</h2><p>${meta}</p></div>`;
+  h.innerHTML = `<span class="flr-cv">${faCover(s, 76, 14)}</span><div class="flr-ht"><h2>${esc(s.title)}</h2><p>${meta}</p></div>`;
   // 02/12 (retour vocal n° 10, maquette N4) : les notes vont DANS les parties (voir viewSheet plus bas) ; ici, seulement s'il n'y a aucune partie.
   const n = $('flr-note'); if (!n) return;
   n.innerHTML = !(s.parts || []).length && (s.memo || '').trim() ? flrNoteHTML(s.memo) : ''; flrNoteFit(n);
@@ -57,7 +57,7 @@ function flrArpHTML(p) {
   let out = '';
   for (let r0 = 0; r0 < chs.length; r0 += per) {
     const row = chs.slice(r0, r0 + per), N = row.length * st;
-    let h = row.map((c, m) => (c ? `<span class="cn" style="left:${(m / row.length * 100).toFixed(2)}%">${esc((FB.simp && typeof fsSimp === 'function' ? fsSimp(c) : c).name)}</span>` : '') + (m ? `<span class="bar" style="left:${(m / row.length * 100).toFixed(2)}%"></span>` : '')).join('');
+    let h = row.map((c, m) => (c ? `<span class="cn" style="left:${(m / row.length * 100).toFixed(2)}%">${esc((FB.simp ? fsSimp(c) : c).name)}</span>` : '') + (m ? `<span class="bar" style="left:${(m / row.length * 100).toFixed(2)}%"></span>` : '')).join('');
     h += [1, 2, 3, 4, 5, 6].map(s => `<span class="str s${s}" style="top:${18 + (s - 1) * 7}px"></span>`).join('');
     row.forEach((c, m) => { for (let i = 0; i < st; i++) pArpNotes(a.steps[i], c, a.bass, i).forEach(o => {
       h += `<span class="nt${o.bs ? ' bs' : ''}" style="left:${((m * st + i + .5) / N * 100).toFixed(2)}%;top:${18 + (o.n - 1) * 7}px"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${FLR_PICK}"/></svg></span>`; }); });
@@ -73,10 +73,10 @@ function flrAltHTML(p) {
   const chs = p.chords.length ? p.chords : [null], gr = [];
   chs.forEach(c => { const rh = tk ? tk : (c && c.rhythm) || p.rhythm, k = JSON.stringify(rh), g = gr[gr.length - 1];
     if (g && g.k === k) g.n.push(c); else gr.push({k, rh, n: [c]}); });
-  return gr.map(g => { const nm = g.n.filter(Boolean).map(c => esc((FB.simp && typeof fsSimp === 'function' ? fsSimp(c) : c).name)).join(' · ');
+  return gr.map(g => { const nm = g.n.filter(Boolean).map(c => esc((FB.simp ? fsSimp(c) : c).name)).join(' · ');
     return `<div class="flr-ab">${nm ? `<span class="cl">${nm}</span>` : ''}<span class="band">${flrCells(g.rh)}</span></div>`; }).join('');
 }
-const flrNames = p => [...new Set((p.chords || []).map(c => (FB.simp && typeof fsSimp === 'function' ? fsSimp(c) : c).name))].map(esc).join(' · ');
+const flrNames = p => [...new Set((p.chords || []).map(c => (FB.simp ? fsSimp(c) : c).name))].map(esc).join(' · ');
 // sans prise (fiche sans audio, Découvrir) : le lecteur avec seulement les flèches ou l'arpège ; Médi garde son chapeau mais ne tourne pas
 function flrFixHTML(p) {
   const st = flrAltHTML(p); if (!st) return '';
@@ -232,7 +232,7 @@ document.addEventListener('keydown', e => {   // au clavier : une seconde en ava
 /* ── lecture ↔ modifier ── */
 function flrSet(m) {
   FLR.mode = m; const v = $('v-sheet'); if (!v) return;
-  if (typeof stopPlay === 'function') stopPlay();
+  stopPlay();
   flrHalt();
   v.classList.toggle('flr', m === 'lire'); v.classList.toggle('flr-ed', m === 'modif');
   if (cur) viewSheet(cur.id, svAll ? null : svPart);   // la fiche se redessine (lecteurs en lecture, rythmes animés en « Modifier »)
@@ -254,7 +254,7 @@ function flrDone() { flrSet('lire'); }
   viewSheet = async function (id, k) {
     const v = $('v-sheet'), fresh = id !== FLR.id || !v.classList.contains('on');   // une autre fiche, ou l'écran n'était pas ouvert : on revient en lecture
     if (fresh) FLR.mode = 'lire';
-    if (fresh || FLR.mode === 'lire') { FLR.P = {}; if (fresh) FLR.lire = {}; if (typeof stopPlay === 'function') stopPlay(); }
+    if (fresh || FLR.mode === 'lire') { FLR.P = {}; if (fresh) FLR.lire = {}; stopPlay(); }
     FLR.id = id;
     v.classList.toggle('flr', FLR.mode === 'lire'); v.classList.toggle('flr-ed', FLR.mode === 'modif');   // avant le dessin : pas d'image de l'édition
     const r = await sv(id, k);

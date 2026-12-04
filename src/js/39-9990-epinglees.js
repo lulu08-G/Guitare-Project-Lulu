@@ -96,7 +96,7 @@ function pfeStart(el, pin, e0) {
     if (curView === 'plus') renderPlus();
   }};
 }
-if (typeof pfBind === 'function') { const _pb = pfBind; pfBind = function () {
+{ const _pb = pfBind; pfBind = function () {
   // Mes fiches : un toucher ouvre la fiche, un appui long fait glisser
   document.querySelectorAll('#plus-body .pf-grid:not(.tk) .prf-song').forEach(b => pfeHold(b, b.dataset.id, () => viewSheet(b.dataset.id)));
   // Mes prises : un toucher lit la prise, un appui long fait glisser

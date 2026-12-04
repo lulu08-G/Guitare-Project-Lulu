@@ -81,6 +81,8 @@ textarea{resize:vertical;min-height:68px;line-height:1.6}
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--ra);padding:20px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
 .card:nth-child(even){border-radius:var(--rb)}
 .card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
+.card.c-sage::before{background:var(--sage)}.card.c-terra::before{background:var(--terra)}
+.card.c-mauve::before{background:var(--mauve)}.card.c-cream::before{background:var(--cream2)}
 
 .card:hover{background:var(--card2);transform:translateY(-3px);box-shadow:0 14px 44px var(--shadow)}
 .card.sel{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,138,42,.3)}

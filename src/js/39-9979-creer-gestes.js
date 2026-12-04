@@ -47,7 +47,7 @@ function cgRender() {
     <div class="cg-neck">${cgNeck(ch)}</div>
     <p class="cg-step">${step || (done ? esc(cgTxt(CG)) : '')}</p>
     <div class="cg-at">${CG_AT.map(([v, l]) => `<button type="button" class="${CG.at === v ? 'on' : ''}" onclick="CG.at='${v}';cgRender()">${l}</button>`).join('')}</div>
-    <div class="cg-act"><button type="button" class="cg-pl" onclick="cgPlay()" ${done ? '' : 'disabled'} aria-label="Écouter">${FB_PLAYO}</button><button type="button" class="cg-ok" onclick="cgKeep()" ${done ? '' : 'disabled'}>Garder</button></div></div>`;
+    <div class="cg-act"><button type="button" class="cg-ok" onclick="cgKeep()" ${done ? '' : 'disabled'}>Garder</button></div></div>`;
   fpPopOpen(crChEl(CG.pi, CG.ci), html, 'cg-pop');
 }
 function cgNeck(ch) {   // le manche vu comme une tab : corde 1 (aiguë) en haut ; les points de l'accord, puis le geste en orange
@@ -80,19 +80,6 @@ function cgTap(s, f) {
   else if (f === CG.a) return;
   else CG.b = f;
   cgRender();
-  if (CG.b != null) cgPlay();
-}
-function cgPlay() {   // l'accord, puis le geste sur sa corde
-  const ch = cgCh(); if (!ch || !CG.s || CG.b == null) return;
-  const capo = draft.capo || 0, ac = audio(); if (ac.state === 'suspended') ac.resume();
-  const t = ac.currentTime + .05, si = 6 - CG.s, a = CG.a == null ? CG.b : CG.a;
-  try { strumChord(ch, capo, 'D', t, 1); } catch (e) {}
-  const t2 = t + .5;
-  if (CG.t === 'v') { for (let k = 0; k < 6; k++) pluck(fretFreq(si, CG.b, capo) * (k % 2 ? 1.012 : .992), t2 + k * .09, .25, .1); return; }
-  if (CG.t === 'b') { pluck(fretFreq(si, CG.b, capo), t2, .3, .2); pluck(fretFreq(si, CG.b + 2, capo), t2 + .2, .7, .18); return; }
-  pluck(fretFreq(si, a, capo), t2, .35, .22);
-  if (CG.t === 's') { const d = CG.b > a ? 1 : -1; for (let f = a + d; f !== CG.b; f += d) pluck(fretFreq(si, f, capo), t2 + .06 * Math.abs(f - a), .1, .05); }
-  pluck(fretFreq(si, CG.b, capo), t2 + (CG.t === 's' ? .06 * Math.abs(CG.b - a) + .04 : .18), .7, .16);
 }
 function cgKeep() {
   const ch = cgCh(); if (!ch || !CG.s || CG.b == null) return;

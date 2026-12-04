@@ -63,7 +63,7 @@ function ftOpen() {
 }
 function ftOpenLink(id) {
   const l = (cur.links || []).find(x => x.id === id); if (!l) return;
-  if (ftLinkV(l).k === 'web') { window.open(l.url, '_blank', 'noopener'); return; }
+  if (ftLinkV(l).k === 'web') { const u = safeUrl(l.url); if (u) window.open(u, '_blank', 'noopener'); return; }
   stopPlay(); fpPopClose(true);
   FT.q = ftQ0(); FT.vid = ftLinkV(l); FT.from = 'fiche'; FT.play = false;
   ftMount(); ftDraw();

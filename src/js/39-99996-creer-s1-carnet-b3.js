@@ -12,7 +12,7 @@ const S1_EYES = '<g class="s1-ey"><rect x="72" y="64" width="20" height="42" rx=
 const s1Medi = (x, y, s, cls) => `<g class="${cls}"><g transform="translate(${x} ${y}) scale(${s})"><g transform="rotate(-14 100 110)"><path class="s1-bd" d="${S1_BODY}"/>${S1_EYES}</g></g></g>`;
 const S1_PEN = () => `<svg class="s1-ic" viewBox="0 0 210 210" aria-hidden="true">${s1Medi(-6, 16, .7, 's1-rise')}<g class="s1-pen"><g transform="rotate(32 160 110)"><rect class="s1-pb" x="150" y="44" width="22" height="104" rx="6"/><path class="s1-pt" d="M150 148l11 26 11-26z"/></g></g><path class="s1-line" d="M70 196 q14 -12 28 0 t28 0 t28 0 t28 0"/></svg>`;
 const S1_TUTO = () => `<svg class="s1-ic" viewBox="0 0 210 210" aria-hidden="true">${s1Medi(-10, 30, .66, 's1-look')}<rect class="s1-sc" x="98" y="46" width="102" height="74" rx="14"/><path class="s1-tri" d="M139 66v34l28-17z"/><path class="s1-ft" d="M149 120v36M128 158h42"/></svg>`;
-if (typeof caBetaHTML === 'function') {
+{
   const _ca = caBetaHTML;
   caBetaHTML = function () {
     const h = _ca.apply(this, arguments);    return h.replace(/<span class="ca-i cr">[\s\S]*?<\/svg><\/span>/, `<span class="ca-i cr s1">${S1_PEN()}</span>`)
@@ -24,7 +24,7 @@ function s1Play() {
   m.querySelectorAll('.s1-ic').forEach((s, k) => { s.classList.remove('go'); void s.getBoundingClientRect(); clearTimeout(s._t);
     s._t = setTimeout(() => { s.classList.add('go'); }, 260 + k * 350); });
 }
-if (typeof createAsk === 'function') { const _c = createAsk; createAsk = function () { const r = _c.apply(this, arguments); try { s1Play(); } catch (e) {} return r; }; }
+{ const _c = createAsk; createAsk = function () { const r = _c.apply(this, arguments); try { s1Play(); } catch (e) {} return r; }; }
 
 /* ── B3 : le bandeau du carnet ── */
 const B3 = {last: 0};
@@ -42,11 +42,10 @@ function fhB3Play() {
 }
 function fhB3Tap(e) {
   if (e) e.stopPropagation();
-  fhB3Play(); setTimeout(() => { if (typeof fhCarnet === 'function') fhCarnet(); }, 380);
+  fhB3Play(); setTimeout(() => { fhCarnet(); }, 380);
 }
 function fhB3Render() {
   const w = $('resume-wrap'); if (!w) return;
-  if (typeof fsN !== 'undefined') clearTimeout(fsN.t);
   if (!(typeof sheets !== 'undefined' && sheets.length >= 2)) { w.innerHTML = ''; return; }
   if (!w.querySelector('.fh-b3')) w.innerHTML = b3HTML();
   const home = $('v-home');
@@ -54,9 +53,5 @@ function fhB3Render() {
   else { const b = w.querySelector('.fh-b3'); if (b && !b.classList.contains('go')) b.classList.add('done'); }
 }
 (function b3Init() {
-  if (typeof fsNudge !== 'function') return;
-  const _n = fsNudge; fsNudge = function () { try { fhB3Render(); } catch (e) { return _n.apply(this, arguments); } };
-  if (typeof fhNudge === 'function') fhNudge = function () {};   // l'ancien bouton « Mon carnet » n'est plus mis
   const _g = go; go = function (v) { const r = _g.apply(this, arguments); try { if (v === 'home') setTimeout(() => { if (Date.now() - B3.last > 30000) fhB3Play(); }, 300); } catch (e) {} return r; };
-  if (document.querySelector('#resume-wrap .fs-nd')) fhB3Render();
 })();

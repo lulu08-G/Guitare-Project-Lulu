@@ -26,7 +26,7 @@ function shvChords(s, opt) {
 /* ── chargement de la prise (vidéo ou audio) + pochette ── */
 function shvCover(s) {
   return new Promise(ok => {
-    let u = ''; try { const d = document.createElement('div'); d.innerHTML = typeof faCover === 'function' ? faCover(s, 200, 36) : ''; const im = d.querySelector('img'); u = im ? im.getAttribute('src') : ''; } catch (e) {}
+    let u = ''; try { const d = document.createElement('div'); d.innerHTML = faCover(s, 200, 36); const im = d.querySelector('img'); u = im ? im.getAttribute('src') : ''; } catch (e) {}
     if (!u) return ok(null);
     const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => ok(im); im.onerror = () => ok(null); im.src = u;
   });
@@ -230,4 +230,3 @@ async function shvShare() {
   const ext = /mp4/.test(blob.type) ? 'mp4' : 'webm';
   if (await shSend(blob, shFile(cur, ext), cur.title || 'Ma prise')) toast('La vidéo est prête.');
 }
-shVideo = shvOpen;

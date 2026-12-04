@@ -14,8 +14,6 @@ function tunerTargets() { return STRINGS.map((n, i) => ({name:n, freq: fretFreq(
 
 const TN_FR = ['Mi', 'La', 'Ré', 'Sol', 'Si', 'Mi'];
 // 02/12 : plus de bouton « Écouter » (TN_MIC_ON / TN_MIC_OFF gardés pour les anciens appels)
-const TN_MIC_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>Arrêter l’écoute';
-const TN_MIC_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v3"/></svg>Écouter ma guitare';
 // état de l'accordeur : auto (corde la plus proche) ou corde choisie ; cordes justes ; aide de Médi
 const tn = {pop: -1, hear: -1, hearT: 0, armed: '', lock: -1, lockOn: 0, lastT: 0, lastF: 0, farT: 0, init: false, auto: true, target: 0, tuned: new Set(), wrong: 0, wrongT: 0, okT: 0, silentT: 0, expr: '', helpK: '', helpOff: false, helped: {}};
 // 02/12 : comme les accordeurs connus, on écoute dès que la page s'ouvre (plus de bouton « Écouter »)

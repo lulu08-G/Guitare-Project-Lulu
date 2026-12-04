@@ -43,7 +43,7 @@ function mcrScan(s) {
   // 2. le barré (le premier de la fiche)
   const bc = seq.find(mcrIsBarre);
   if (bc) {
-    const a = mcrShape(bc), sp = typeof fsSimp === 'function' ? fsSimp(bc) : bc, b = sp !== bc ? mcrShape(sp) : null;
+    const a = mcrShape(bc), sp = fsSimp(bc), b = sp !== bc ? mcrShape(sp) : null;
     const part = parts.find(p => (p.chords || []).includes(bc)), pn = part && /refrain|couplet|pont|intro|solo/i.test(part.name || '') ? ' du ' + part.name.toLowerCase().replace(/\s*\d+$/, '') : '';
     out.push({k: 'barre', t: `Le barré${pn || ' du ' + a.name}`, d: b ? `Le ${a.name} : on le simplifie, ou on l’apprend` : `Le ${a.name} : l’index couché sur les cordes`, a, b});
   }
@@ -153,14 +153,14 @@ function mcrClose() {
 function mcrSub(i) { MCR.sub = i; mcrRender(); }
 function mcrBack() { if (MCR.list.length === 1) { mcrClose(); return; } MCR.sub = null; mcrRender(); }
 function mcrReplay() { const w = document.querySelector('.mcr-figw'); if (!w) return; const h = w.innerHTML; w.innerHTML = ''; void w.offsetWidth; w.innerHTML = h; }
-function mcrSimp() { mcrClose(); if (typeof fsSimpToggle === 'function') fsSimpToggle(); }
+function mcrSimp() { mcrClose(); fsSimpToggle(); }
 // le mini-jeu : le défi du jour (Accords éclair) ou le jeu le plus proche, dans S'entraîner (bêta)
 function mcrJeu(k) {
   const g = MCR_GO[k].jeu[0], lv = typeof ENT !== 'undefined' ? ENT.lvl : 1; mcrClose();
-  go('ent'); if (typeof rpGameStart !== 'function') return;
+  go('ent');
   rpGameStart(g, g === 'eclair' ? {lvl: lv + 1, defi: true} : {lvl: lv});
 }
-function mcrMur(k) { mcrClose(); go('ent'); if (typeof entGo === 'function') { ENT.mur = MCR_GO[k].mur; entGo('dc'); } }
+function mcrMur(k) { mcrClose(); go('ent'); ENT.mur = MCR_GO[k].mur; entGo('dc'); }
 
 /* ── Médi posé sur le coin de la première partie ── */
 function mcrMount() {

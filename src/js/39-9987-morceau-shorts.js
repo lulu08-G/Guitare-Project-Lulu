@@ -50,7 +50,7 @@ async function dvsFetch(sk, s, key) {
 function dvsYT() { const s = DVS.s; if (!s) return; window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(dvsQ(s) + ' #shorts'), '_blank', 'noopener'); }
 function dvsPlay(j) {
   const v = DVS.l && DVS.l[j]; if (!v) return;
-  if (!v.id) { window.open(v.url, '_blank', 'noopener'); return; }
+  if (!v.id) { const u = safeUrl(v.url); if (u) window.open(u, '_blank', 'noopener'); return; }
   dpOpen('dvs-play', `<div class="dvs-vid"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="${esc(v.t || 'Short YouTube')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>${v.t ? `<p class="dvs-vt">${esc(v.t)}</p>` : ''}`, 'mp-full dvs-pov');
 }
 function dvsPaste() {
@@ -66,10 +66,9 @@ async function dvsAdd() {
   if (a.some(x => x.url === u || (id && x.id === id))) { toast('Déjà sur la page'); dpClose($('dvs-lk')); return; }
   const v = {url: u, id: id || '', t: ''}; a.unshift(v); LS.set('gms_shorts_lnk', L);
   dpClose($('dvs-lk')); dvsRow(); toast('Ajouté au morceau.');
-  if (id && typeof ytMeta === 'function') { const m = await ytMeta(id); if (m && m.t) { v.t = m.t; LS.set('gms_shorts_lnk', L); dvsRow(); } }
+  if (id) { const m = await ytMeta(id); if (m && m.t) { v.t = m.t; LS.set('gms_shorts_lnk', L); dvsRow(); } }
 }
 (function dvsInit() {
-  if (typeof dvvSong !== 'function') return;
   const _ds = dvvSong;
   dvvSong = function (s) {
     const r = _ds.apply(this, arguments);

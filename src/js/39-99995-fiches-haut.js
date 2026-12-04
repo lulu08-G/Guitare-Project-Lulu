@@ -9,7 +9,6 @@ const FH_TUN = `<span class="acc-w"><svg viewBox="0 0 24 24" aria-hidden="true">
 const FH_MET = () => COF_MET();
 const fhTools = () => `<span class="fh-tools"><button type="button" class="fh-t" onclick="go('tuner')" aria-label="Accordeur" title="Accordeur">${FH_TUN}</button><button type="button" class="fh-t" onclick="typeof cofMetro==='function'?cofMetro():go('metro')" aria-label="Métronome" title="Métronome">${FH_MET()}</button></span>`;
 const FH_X = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>';
-const FH_BOOK = '<svg viewBox="0 0 28 28" aria-hidden="true"><path class="pg" d="M6 4.5h13.5a2.5 2.5 0 0 1 2.5 2.5v16.5H8.5A2.5 2.5 0 0 1 6 21z"/><path class="sp" d="M6 21a2.5 2.5 0 0 1 2.5-2.5H22"/><g transform="translate(10.4 7.2) scale(.036)"><path class="pk" d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z"/></g></svg>';
 
 /* ── la liste : la croix, la pochette ── */
 function fhDress() {
@@ -55,7 +54,7 @@ function fhRender() {
   m.innerHTML = `<div class="sh-box fh-box"><div class="ca-grab"></div>
     <div class="fh-hd"><h3>Mon carnet</h3><button type="button" class="fh-all" onclick="fhAll()">${all ? 'Aucun' : 'Tout'}</button></div>
     ${mediBulle('contente', n ? `${n} morceau${n > 1 ? 'x' : ''} dans ton carnet. Tu le veux comment ?` : 'Coche les morceaux à mettre dans ton carnet.', {size: 34, cls: 'fh-say'})}
-    <div class="fh-list">${sheets.map(s => `<button type="button" class="fh-it${FH.sel.has(s.id) ? ' on' : ''}" data-id="${s.id}" role="checkbox" aria-checked="${FH.sel.has(s.id)}" onclick="fhTog('${s.id}')">${typeof faCover === 'function' ? faCover(s, 56, 10) : ''}<span class="tx"><b>${esc(s.title)}</b><small>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</small></span><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>`).join('')}</div>
+    <div class="fh-list">${sheets.map(s => `<button type="button" class="fh-it${FH.sel.has(s.id) ? ' on' : ''}" data-id="${s.id}" role="checkbox" aria-checked="${FH.sel.has(s.id)}" onclick="fhTog('${s.id}')">${faCover(s, 56, 10)}<span class="tx"><b>${esc(s.title)}</b><small>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</small></span><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>`).join('')}</div>
     ${opt('img', 'Le carnet en images', 'Une image par fiche, pour WhatsApp ou une story', 'fhImages()')}
     ${opt('pdf', 'Le carnet en PDF', 'À imprimer, avec un sommaire', 'fhPdf()')}
     <button type="button" class="sh-x" onclick="fhClose()">Fermer</button></div>`;
@@ -106,17 +105,9 @@ async function fhSend() {
   for (const f of files) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); await new Promise(r => setTimeout(r, 250)); }
   fhClose(); toast(files.length > 1 ? 'Les images sont dans tes téléchargements.' : 'L’image est dans tes téléchargements.');
 }
-function fhNudge() {   // le logo du carnet, à droite de l'encart de Médi (le message « Mon carnet » du carrousel n'est plus utile)
-  const nd = document.querySelector('#resume-wrap .fs-nd'); if (!nd || nd.querySelector('.fh-cb')) return;
-  const sl = [...nd.querySelectorAll('.fs-sl')], cs = sl.find(x => /startPrintPick/.test(x.innerHTML));
-  if (cs && sl.length > 1) { const on = cs.classList.contains('on'); cs.remove(); if (on) { const f = nd.querySelector('.fs-sl'); if (f) { f.classList.add('on'); f.removeAttribute('aria-hidden'); } } }
-  nd.insertAdjacentHTML('beforeend', `<button type="button" class="fh-cb" onclick="event.stopPropagation();fhCarnet()" aria-label="Créer mon carnet">${FH_BOOK}<span>Mon carnet</span></button>`);
-}
 
 (function fhInit() {
   document.body.classList.add('fh-on');
   ['#v-home .hm-top', '#v-disc .hm-top'].forEach(q => { const t = document.querySelector(q); if (t && !t.querySelector('.fh-tools')) t.insertAdjacentHTML('beforeend', fhTools()); });
-  startPrintPick = fhCarnet;   // « Mon carnet » partout : le nouveau choix des morceaux
-  const _rh = renderHome; renderHome = function () { const r = _rh.apply(this, arguments); try { fhDress(); fhNudge(); } catch (e) {} return r; };
-  if (typeof fsNudge === 'function') { const _n = fsNudge; fsNudge = function () { const r = _n.apply(this, arguments); try { fhNudge(); } catch (e) {} return r; }; }
+  const _rh = renderHome; renderHome = function () { const r = _rh.apply(this, arguments); try { fhDress(); } catch (e) {} return r; };
 })();

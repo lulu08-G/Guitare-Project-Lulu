@@ -28,34 +28,15 @@ function dsRender() {
   h += `<section class="ds-sec"><div class="ds-sh"><h2>Avec tes accords</h2><small>${[...known].slice(0, 6).map(esc).join(' · ')}</small></div><div class="ds-row">${fit.map(({x, k, miss}) => `<button type="button" class="ds-fit" onclick="dsSong(${k})">${dsPoch(x.t, 112, 12)}<b>${esc(x.t)}</b><small>${esc(x.a)}</small><span class="ds-ch">${[...new Set(x.ch)].slice(0, 4).map(esc).join(' ')}</span><span class="ds-bd">${miss.length ? `+${miss.length} accord${miss.length > 1 ? 's' : ''} : ${miss.slice(0, 2).map(esc).join(', ')}` : 'rien de nouveau'}</span></button>`).join('')}</div></section>`;
   h += `<section class="ds-sec"><div class="ds-sh"><h2>Populaires à apprendre</h2><small>avec un tuto</small></div><div class="ds-row">${POPULAR.slice(0, 10).map(([t, a]) => `<button type="button" class="ds-pop" onclick="discGo('${dsQ(t)}','${dsQ(a)}')">${dsPoch(t, 88, 12)}<b>${esc(t)}</b><small>${esc(a)}</small></button>`).join('')}</div></section>`;
   h += `<div class="ds-soon">${mediSVG('clin', {size: 34})}<span>Les versions des autres guitaristes, et celles de ceux que tu suis, arriveront ici avec les comptes.</span></div>`;
-  const nx = typeof blocNext === 'function' ? blocNext() : null;
+  const nx = blocNext();
   if (nx) h += `<button type="button" class="ds-last" onclick="go('blocs');blocOpen('${nx.b.id}')"><span class="ds-mur">${dsIc('fire', 20)}</span><span class="t"><small>Ton prochain mur</small><b>${esc(nx.b.n)}</b></span>${dsIc('rt', 16)}</button>`;
   $('disc-body').innerHTML = h;
 }
 
 /* ── un morceau, ses versions ── */
-function dsSong(k) {
-  const x = CATALOG[k]; if (!x) return;
-  const mine = dsMine(x), lk = dsLikes().includes('cat:' + x.t);
-  dpOpen('ds-song', `<div class="ds-head">${dsPoch(x.t, 92, 18, true)}<div><h2>${esc(x.t)}</h2><small>${esc(x.a)}${x.capo ? ` · capo ${x.capo}` : ' · sans capo'}</small><small><b>1</b> version pour l’instant</small></div></div>
-    <div class="ds-best"><div class="ds-bh">${mediSVG('contente', {size: 26})}<b>La plus gardée</b><small>la version de l’appli</small></div>
-      <div class="ds-bc">${[...new Set(x.ch)].map(esc).join(' · ')}</div>
-      <div class="ds-bs"><span>${dsIc('heart', 14)}${lk ? 1 : 0}</span><span>${dsIc('carnet', 14)}${mine ? 'dans ton carnet' : 'pas encore dans ton carnet'}</span><button type="button" class="mp-btn cr" onclick="dsVer(${k})">Ouvrir</button></div></div>
-    ${mine ? `<button type="button" class="ds-last" onclick="dsGoSheet('${mine.id}')">${dsPoch(mine.title, 42, 10)}<span class="t"><small>Ta version</small><b>${esc(mine.title)}</b></span>${dsIc('rt', 16)}</button>` : ''}
-    <button type="button" class="ds-last" onclick="dpClose($('ds-song'));discGo('${dsQ(x.t)}','${dsQ(x.a)}')"><span class="ds-mur">${dsIc('play', 18)}</span><span class="t"><small>Les tutos</small><b>Apprendre ${esc(x.t)} en vidéo</b></span>${dsIc('rt', 16)}</button>`, 'mp-full');
-}
 function dsGoSheet(id) { document.querySelectorAll('.dp-ov').forEach(dpClose); viewSheet(id); }
 
 /* ── une version ouverte : statique comme le PDF, ♥ et « Ajouter à mon carnet » ── */
-function dsVer(k) {
-  const x = CATALOG[k]; if (!x) return;
-  const rh = typeof pRhBlocks === 'function' ? pRhBlocks(rhFromPat(x.pat), true) : '';
-  const o = dpOpen('ds-ver', `<h2 class="ds-vt">${esc(x.t)}</h2><small class="ds-vs">${esc(x.a)}${x.capo ? ` · capo ${x.capo}` : ' · sans capo'} · tempo ${x.bpm}</small>
-    <div class="ds-who">${mediSVG('contente', {size: 34})}<span><b>La version de l’appli</b><small>préparée par Médi, à vérifier à l’oreille</small></span></div>
-    <div class="ds-part"><div class="ds-dgs">${[...new Set(x.ch)].map(n => `<div class="ds-dg"><b>${esc(n)}</b>${chordSVG(newChord(n), {size: .72})}</div>`).join('')}</div><div class="ds-rh">${rh}</div><p>${esc(x.m)}</p></div>
-    <div class="ds-act"><button type="button" class="ds-like" id="ds-like" aria-pressed="false" onclick="dsLike(${k})">${dsIc('heart', 20)}J’aime</button><button type="button" class="ds-add" id="ds-add" onclick="dsAdd(${k})"></button></div>`, 'mp-full ds-vero');
-  dsVerSync(k); return o;
-}
 function dsVerSync(k) {
   const x = CATALOG[k], mine = dsMine(x), lk = dsLikes().includes('cat:' + x.t), a = $('ds-add'), l = $('ds-like');
   if (l) { l.classList.toggle('on', lk); l.setAttribute('aria-pressed', lk); }
@@ -126,7 +107,7 @@ async function pfHydrate(list) {
   }
 }
 // renommée, rognée ou supprimée depuis le profil : le profil se redessine
-if (typeof fpPerso === 'function') { const _fpPerso = fpPerso; fpPerso = function () { _fpPerso.apply(this, arguments); if (PF.live && curView === 'plus' && !$('fp-pop')) { PF.live = false; renderPlus(); } }; }
+{ const _fpPerso = fpPerso; fpPerso = function () { _fpPerso.apply(this, arguments); if (PF.live && curView === 'plus' && !$('fp-pop')) { PF.live = false; renderPlus(); } }; }
 // un toucher ouvre la fiche ; un appui long l'épingle dans « Mes 4 morceaux »
 function pfBind() {
   document.querySelectorAll('#plus-body .prf-song').forEach(b => {
@@ -165,9 +146,9 @@ function pfSettings() {
   document.body.classList.add('ds-beta');
   const q = $('disc-q'); if (q) q.placeholder = 'Un morceau, un artiste…';
   // nouvelle installation : après les écrans d'accueil, on choisit son Médi
-  if (typeof onbEnd === 'function') { const o = onbEnd; onbEnd = function () { const r = o.apply(this, arguments); if (!mpGet()) setTimeout(() => mpPickOpen(), 400); return r; }; }
+  { const o = onbEnd; onbEnd = function () { const r = o.apply(this, arguments); if (!mpGet()) setTimeout(() => mpPickOpen(), 400); return r; }; }
 })();
-if (typeof fpTrimSave === 'function') { const _fpTrimSave = fpTrimSave; fpTrimSave = async function () {
+{ const _fpTrimSave = fpTrimSave; fpTrimSave = async function () {
   const T = FP.T; if (!(PF.live && curView === 'plus' && T && T.save)) return _fpTrimSave.apply(this, arguments);
   T.save(); fpPopClose(); await fpSave(); toast('C’est rogné'); PF.live = false; renderPlus();
 }; }

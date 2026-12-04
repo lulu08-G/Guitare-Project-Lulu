@@ -68,7 +68,7 @@ function rbSyncRec() {
     const on = recPlay && recPlay.part === +b.dataset.i && recPlay.ctx === b.dataset.ctx;
     b.innerHTML = (on ? RH_STOP_SVG : RH_PLAY_SVG) + (on ? 'Stop' : 'Écouter');
   });
-  if (typeof edBarPlay === 'function') edBarPlay();
+  edBarPlay();
 }
 // la zone de la carte est refaite (segment, ruban, ▶) ; dans l'Atelier, tout changement déclenche l'enregistrement auto
 function rbChanged(ctx, i) {

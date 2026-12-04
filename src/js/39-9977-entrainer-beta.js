@@ -46,7 +46,7 @@ function entHomeHTML() {
     <g class="ent-hop"><g transform="translate(60 70)"><path class="ent-pin" d="M0 -26 C-9 -26 -14 -19 -14 -12 C-14 -2 0 10 0 10 C0 10 14 -2 14 -12 C14 -19 9 -26 0 -26 Z"/><circle cx="0" cy="-13" r="5" class="ent-pin-o"/></g></g></svg>`;
   const rhn = ENT.rh ? ENT.rh.n : 'Juste le temps';
   const dcMeta = cur ? `${esc(BLOCS[cur.bi].n)} · ${cur.done} sur ${cur.tot}` : 'Tous tes déclics sont passés';
-  return `<div class="ent-hi home"><span class="ent-drop">${mediSVG('contente', {size: 58, anim: 'still'})}</span><span class="ent-say">On fait quoi aujourd’hui ?</span>${typeof accPill === 'function' ? accPill() : ''}</div>
+  return `<div class="ent-hi home"><span class="ent-drop">${mediSVG('contente', {size: 58, anim: 'still'})}</span><span class="ent-say">On fait quoi aujourd’hui ?</span>${accPill()}</div>
     <button type="button" class="ent-card main" onclick="entGo('met')"><span class="t"><b>Le métronome</b><small>Tes rythmes, tes suites d’accords</small><span class="go">${esc(rhn)} · ${rp.bpm}</span></span>${pend}</button>
     <button type="button" class="ent-card" onclick="entGo('jeux')"><span class="t"><b>Les mini-jeux</b><small>Rythme ninja, accords éclair, l’oreille</small><span class="meta">${df.day === today ? `Défi du jour fait · record ${df.best || 0}` : 'Défi du jour : à faire'}</span></span>${notes}</button>
     <button type="button" class="ent-card" onclick="entGo('dc')"><span class="t"><b>Les déclics</b><small>Passer tes murs, pas à pas</small><span class="meta">${dcMeta}</span></span>${path}</button>
@@ -225,7 +225,6 @@ function entDcHTML() {
   SPACE_OF.ent = 'train'; SPACE_OF.labo = 'train'; VIEW_TITLE.ent = 'S’entraîner';   // 02/12 : le Labo s'ouvre depuis S'entraîner, c'est cet onglet qui s'allume (plus Profil)
   if (!NAV_KEEP.includes('ent')) NAV_KEEP.push('ent');
   if (ENT.bpm) rp.bpm = ENT.bpm;
-  goTrain = function () { if (curView === 'ent') { entGo('home'); return; } go('ent'); };
   const _go = go; go = function (w) { const r = _go.apply(this, arguments); if (w === 'ent' && curView === 'ent') { rp.band = false; rp.view = 'home'; rp.g = null; ENT.view = 'home'; ENT.sheet = null; ENT.anim = true; entRender(); } return r; };
   const _rr = rpRender; rpRender = function (keep) { if (entOn()) return entRender(keep); return _rr.apply(this, arguments); };
   const _room = rpRoomHTML; rpRoomHTML = function (o) { if (!entOn()) return _room.apply(this, arguments); return _room(Object.assign({}, o, {solo: true})).replace(/<span class="rp-pause">[^<]*<\/span>/, ''); };

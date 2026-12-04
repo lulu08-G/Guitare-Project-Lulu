@@ -11,7 +11,9 @@ function navMark(v) {
 }
 // pastille de la barre du bas : glisse sous l'onglet actif (transform seul)
 let tbPillOn = false;
-function tbPill(sp) {
+// mesurée à l'image suivante : lire la position juste après avoir changé de page forçait le navigateur à tout recalculer d'un coup
+function tbPill(sp) { cancelAnimationFrame(tbPill.r); tbPill.r = requestAnimationFrame(() => tbPillNow(sp)); }
+function tbPillNow(sp) {
   const pill = $('tb-pill'), b = $('tb-' + (sp || (typeof curView !== 'undefined' && SPACE_OF[curView]) || 'fiches')); if (!pill || !b || !b.offsetWidth) return;
   const x = b.offsetLeft + b.offsetWidth/2 - 14;
   if (!tbPillOn) { pill.classList.add('nt'); pill.style.transform = `translateX(${x}px)`; void pill.offsetWidth; pill.classList.remove('nt'); tbPillOn = true; }
@@ -19,7 +21,7 @@ function tbPill(sp) {
   pill.style.opacity = sp === 'creer' ? 0 : 1;
 }
 addEventListener('resize', () => { tbPillOn = false; const on = document.querySelector('#tabbar button.on'); if (on) tbPill(on.id.slice(3)); });
-function goTrain() { go(SPACE_OF[curView] === 'train' ? curView : 'blocs'); }
+function goTrain() { go('cof'); }   // l'onglet Coffre
 let curView = 'home';
 // 04/12 : plus de sous-navigation « Débloque ton jeu » (l'ancien S'entraîner) : on retient la vue, c'est tout
 function renderSubnav(v) { curView = v; }
@@ -41,7 +43,7 @@ function renderPlus() {
   const grp = (t, rows) => `<section class="mo-g"><h2>${t}</h2><div class="mo-box">${rows.join('')}</div></section>`;
   const at = LS.get('gms_backup_at', 0), days = at ? Math.floor((Date.now() - at) / 864e5) : -1;
   const bk = days < 0 ? 'Jamais sauvegardé sur cet appareil' : days === 0 ? 'Dernière sauvegarde : aujourd’hui' : `Dernière sauvegarde : il y a ${days} jour${days > 1 ? 's' : ''}`;
-  let h = typeof rgmHTML === 'function' ? rgmHTML() : '';
+  let h = (sbSetHTML()) + (rgmHTML());
   h += grp('Outils', [
     row("go('tuner')", `<span class="mo-i rg-i"><span class="acc-w">${COF_TUN}</span></span>`, 'Accordeur', 'Accorde ta guitare au micro'),
     row("go('metro')", `<span class="mo-i rg-i">${COF_MET()}</span>`, 'Métronome', 'Le tempo, avec Boum et Basile'),

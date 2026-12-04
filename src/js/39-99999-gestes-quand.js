@@ -17,7 +17,6 @@ function cgqHTML() {
 
 /* 03/12 (Lucas) : dans les embellissements, plus de bouton ▶ ni de sons de synthèse (ni en touchant le manche, ni
    Médi « Écouter » à côté du nom de l'accord) ; et la corbeille ne passe plus sous la croix de l'infobulle. */
-cgPlay = function () {};
 { const _r = cgRender; cgRender = function () {
   const r = _r.apply(this, arguments);
   try { const pl = document.querySelector('#fp-pop .cg-pl'); if (pl) pl.remove(); } catch (e) {}

@@ -95,7 +95,7 @@ addEventListener('resize', () => { if (FB.live) Object.keys(FB.tls).forEach(i =>
 function fbArrows(e) {
   if (e) e.stopPropagation();
   const was = l26Playing(); L26.coups = L26.coups === 'fleche' ? 'coup' : 'fleche'; LS.set('gms_l26_coup', L26.coups);
-  if (typeof svMenuClose === 'function') svMenuClose();
+  svMenuClose();
   if (!FB.live) { if (cur) viewSheet(cur.id, svAll ? null : svPart); fbArwLabel(); return; }
   fbDraw(0, FB.draw); if (was) l26Loop();
   fbArwLabel();

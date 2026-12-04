@@ -315,7 +315,7 @@ function rpDcHTML() {
     ${ask || `<div class="rp-row"><button type="button" class="btn btn-ghost" onclick="rpDcRun(true)">${RP_PLAY} Écouter</button><button type="button" class="rp-go" id="rp-play" data-l="${C.pal ? 'Palier ' + (C.pal + 1) : 'Jouer'}" onclick="rpDcRun()"></button></div>`}
     ${rpAvisBtn('rp-declic')}`;
 }
-function rpDcStep(s) { rpStop(); if (typeof lvStop === 'function') lvStop(); rp.dc.step = s; rp.dc.ask = false; rpRender(); }
+function rpDcStep(s) { rpStop(); lvStop(); rp.dc.step = s; rp.dc.ask = false; rpRender(); }
 function rpDcRun(demo) {
   if (rp.S) { rpStop(); return; }
   const d = rpDeclics().find(x => x.k === rp.id), C = rp.dc, pals = rpDcPals(d.row);

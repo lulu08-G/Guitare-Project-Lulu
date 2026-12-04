@@ -6,6 +6,8 @@
 /* ── UTILS ── */
 const $ = id => document.getElementById(id);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+// un lien qu'on ouvre ou qu'on met dans href : seulement http(s) (jamais javascript:, data:…) ; sinon ''
+const safeUrl = u => { u = String(u || '').trim(); return /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u : ''; };
 const esc = s => s == null ? '' : String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const clone = o => JSON.parse(JSON.stringify(o));
 /* ── MOUVEMENT (helpers) : tout est transform/opacity ; rien si « réduire les animations » ── */
@@ -35,7 +37,7 @@ document.addEventListener('click', e => {
 function toast(msg, err, undo) {
   const el = $('toast'), sp = document.createElement('span'); sp.className = 'tb'; sp.textContent = msg;
   const solo = $('fp-pop') || $('fp-cam') || $('ft') || document.querySelector('.dp-ov');   // un seul Médi à l'écran (bilan, point 27) : la notif sans Médi quand une bulle en montre déjà un
-  el.innerHTML = typeof mediSVG === 'function' && !solo ? mediSVG(err ? 'neutre' : 'contente', {size: 30}) : '';
+  el.innerHTML = !solo ? mediSVG(err ? 'neutre' : 'contente', {size: 30}) : '';
   el.appendChild(sp);
   if (undo) { const b = document.createElement('button'); b.type = 'button'; b.className = 'tu'; b.textContent = 'Annuler'; b.onclick = () => { el.classList.remove('show'); undo(); }; sp.appendChild(b); }
   el.className = 'toast mt' + (err ? ' err' : '') + ' show';

@@ -231,7 +231,7 @@ function pArpLines(p, mini) {
 // 03/12 : un arpège glissé parmi les accords (39-9998) : un astérisque à sa place, ses notes sous la partie
 const pRfAll = parts => (parts || []).flatMap(p => (p.chords || []).filter(c => c.rf));
 function pRiffs(p, rfs) {
-  const l = (p.chords || []).filter(c => c.rf && Array.isArray(c.arpN) && c.arpN.some(a => a && a.length)); if (!l.length || typeof rfTabSVG !== 'function') return '';
+  const l = (p.chords || []).filter(c => c.rf && Array.isArray(c.arpN) && c.arpN.some(a => a && a.length)); if (!l.length) return '';
   return `<div class="pf2-rfs">${l.map(c => `<div class="pf2-rf"><b>*${rfs.indexOf(c) + 1} ${esc(c.name || 'Arpège')}</b>${rfTabSVG(c, {num: 1, gx: 18, gy: 10})}</div>`).join('')}</div>`;
 }
 // le cahier : une ligne par partie (accords en grand + rythme), les doigtés en petit une seule fois

@@ -38,9 +38,10 @@ function cpaDecorate() {
   document.querySelectorAll('#parts-ed .part-card').forEach(card => {
     const i = +card.dataset.i, p = draft.parts[i]; if (!p || p.collapsed) return;
     card.classList.add('cpa');
-    card.querySelectorAll('.cr-swr').forEach(e => e.remove());   // l'ancien interrupteur Gratter / Arpège
-    if (cpaFull(p) || card.querySelector('.cpa-sw')) return;
-    const h = card.querySelector('.pc-h'); if (h) h.insertAdjacentHTML('afterend', cpaWayHTML(p, i));
+    card.querySelectorAll('.cr-swr, .cpa-wh').forEach(e => e.remove());
+    if (!card.querySelector('.cpa-sw')) { const h = card.querySelector('.pc-h'); if (h) h.insertAdjacentHTML('afterend', cpaWayHTML(p, i)); }
+    const add = card.querySelector('.ed-ct.add');
+    if (add && p.arpm) { add.classList.add('cpm-add'); add.innerHTML = '<span>+</span>Arpège'; add.setAttribute('aria-expanded', 'false'); }
   });
 }
 

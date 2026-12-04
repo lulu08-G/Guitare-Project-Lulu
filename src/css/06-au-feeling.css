@@ -311,7 +311,7 @@ input.ed-in-a{color:var(--cream2)}
 .ed-capo-row{margin-bottom:0}
 .pc-more{margin-top:12px;border-top:1px solid var(--border)}
 .pc-more>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:13px;font-weight:700;color:var(--cream3)}
-.qc-parts button.ed-addp{width:100%;min-height:52px;border:1.5px dashed var(--cream4);border-radius:22px;background:none;color:var(--gold2);font-weight:700;font-size:15.5px;margin:0}
+
 .ed-lab{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 8px}
 .ed-lab.in{margin:16px 0 8px}
 .ed-lab b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--cream2)}

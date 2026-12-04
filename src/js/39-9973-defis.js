@@ -78,22 +78,6 @@ function dfOpen() {
 }
 
 /* ── un défi réussi : le badge tombe comme un tampon, ton Médi saute avec sa nouvelle pièce ── */
-function dfCheck() {
-  if (!mpGet()) return;
-  const s = dfSt(), cur = {}; DF.forEach(d => cur[d.k] = dfTier(d));
-  // 1re vérification de la session (les fiches viennent d'être chargées) : ce qui a été gagné avant ne fait pas la fête ;
-  // seuls les jours d'affilée (gagnés en ouvrant l'appli) peuvent la faire tout de suite
-  s.seen = s.seen || {};
-  if (!DF._sync) { DF._sync = true; DF.forEach(d => { if (d.k !== 'jours') s.seen[d.k] = Math.max(s.seen[d.k] || 0, cur[d.k]); }); dfSave(s); }
-  const d = DF.find(x => cur[x.k] > (s.seen[x.k] || 0)); if (!d || document.querySelector('.dp-ov')) return;
-  const t = cur[d.k], rw = d.rw[t - 1]; s.seen[d.k] = t; dfSave(s);
-  const piece = rw && rw[1] ? (['or', 'neon', 'holo', 'nuit'].includes(rw[1]) ? {mat: rw[1]} : rw[1] === 'et' ? {eye: 'et'} : {[MP_HATS.some(h => h[1] === rw[1]) ? 'hat' : MP_OUTS.some(h => h[1] === rw[1]) ? 'out' : 'acc']: rw[1]}) : {};
-  const say = rw ? `${rw[0]} : c’est à toi. Tu le mets tout de suite ?` : 'Un badge de plus sur ton carnet. Continue comme ça.';
-  const o = dpOpen('df-win', `<div class="df-win"><div class="df-slam">${dfBadge(d, 112, t)}</div><b class="df-wt">${d.n} : ${d.t[t - 1]}${d.u}</b>
-    <div class="df-wm">${mpSVG(mpMe(piece), 124, {anim: 1})}</div>${mediBulle('contente', say, {size: 40})}
-    <div class="mp-row">${rw && rw[1] ? `<button type="button" class="mp-btn dk" onclick="dpClose($('df-win'))">Plus tard</button><button type="button" class="mp-btn or" onclick="dfWear(${JSON.stringify(piece).replace(/"/g, '&quot;')})">Le mettre</button>` : `<button type="button" class="mp-btn or" onclick="dpClose($('df-win'))">Super</button>`}</div></div>`, 'mp-full df-wino');
-  return o;
-}
 function dfWear(p) { LS.set('gms_medi', Object.assign({}, mpGet() || MP_PRE[3], p)); dpClose($('df-win')); toast('Ton Médi le porte.'); if (curView === 'plus') renderPlus(); }
 
 (function dfInit() {
@@ -101,6 +85,6 @@ function dfWear(p) { LS.set('gms_medi', Object.assign({}, mpGet() || MP_PRE[3], 
   // toute 1re ouverture : les jours d'affilée déjà comptés ne font pas la fête
   { const s = dfSt(); if (!s.seen) { s.seen = {jours: dfTier(DF[0])}; dfSave(s); } }
   // les événements comptés
-  if (typeof tnDing === 'function') { const o = tnDing; tnDing = function (fin) { if (fin) dfInc('acc'); return o.apply(this, arguments); }; }
+  { const o = tnDing; tnDing = function (fin) { if (fin) dfInc('acc'); return o.apply(this, arguments); }; }
   const g0 = go; go = function (v) { const r = g0.apply(this, arguments); clearTimeout(go._df); go._df = setTimeout(dfCheck, 700); return r; };
 })();

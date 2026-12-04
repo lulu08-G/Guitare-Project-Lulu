@@ -286,11 +286,11 @@ function l26VibPath(D, k, x0, x1, ph) {   // corde k (0 = mi aigu) : le son dess
 }
 
 /* ── la lecture : un rythme de l'app (moteur unique) ou ta prise (le fichier en boucle) ── */
-function l26Halt() { cancelAnimationFrame(L26.raf); L26.raf = 0; if (L26.live) L26.live.frame(-1); l26SyncBtns(); if (typeof fbSync === 'function') fbSync(); }
+function l26Halt() { cancelAnimationFrame(L26.raf); L26.raf = 0; if (L26.live) L26.live.frame(-1); l26SyncBtns(); fbSync(); }
 function l26Stop() {
   L26.tok = (L26.tok || 0) + 1;   // une prise encore en chargement ne repartira pas après cet arrêt
   if (L26.a) { try { L26.a.stop(); L26.a.disconnect(); } catch (e) {} L26.a = null; }
-  if (typeof fbBandStop === 'function') fbBandStop();
+  fbBandStop();
   if (L26.onPos) { const f = L26.onPos; L26.onPos = null; f(-1); }
   if (rhPlaying('l26')) rhStop();
   if (L26.tl) L26.tl.now = null;

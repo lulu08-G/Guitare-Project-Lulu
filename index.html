@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<!-- Ce que la page a le droit de charger (04/12, audit de sécurité) : seulement l’appli et les services qu’elle utilise vraiment. Un nouveau service = l’ajouter ici. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://itunes.apple.com https://api.deezer.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.mzstatic.com https://*.dzcdn.net https://i.ytimg.com https://*.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' data: blob: https://itunes.apple.com https://api.deezer.com https://*.mzstatic.com https://*.dzcdn.net https://www.youtube.com https://noembed.com https://www.googleapis.com https://api.github.com https://api.audd.io https://*.supabase.co; frame-src https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Guitar Memory</title>
 <meta name="description" content="Retiens tes morceaux appris sur le tas et passe les murs de la guitare.">
@@ -13,8 +15,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Polices gardées dans l’appli (04/12) : plus d’appel à Google Fonts (vie privée, hors ligne dès la 1re ouverture, pas d’attente d’un autre serveur).
+   Inter et Bricolage Grotesque, licence SIL OFL 1.1 (voir fonts/LICENCES.md), polices variables, alphabets latin + latin étendu. */
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600 800;font-display:swap;src:url(fonts/bricolage-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600 800;font-display:swap;src:url(fonts/bricolage-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
   /* ── IDENTITÉ « Studio » : fond sombre neutre, surfaces à peine relevées, un seul accent orange ── */
   --bg:#0f0f11; --bg2:#151517; --card:#19191c; --card2:#232327; --card3:#2e2e33;
@@ -98,6 +107,8 @@ textarea{resize:vertical;min-height:68px;line-height:1.6}
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--ra);padding:20px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
 .card:nth-child(even){border-radius:var(--rb)}
 .card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
+.card.c-sage::before{background:var(--sage)}.card.c-terra::before{background:var(--terra)}
+.card.c-mauve::before{background:var(--mauve)}.card.c-cream::before{background:var(--cream2)}
 
 .card:hover{background:var(--card2);transform:translateY(-3px);box-shadow:0 14px 44px var(--shadow)}
 .card.sel{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,138,42,.3)}
@@ -711,7 +722,7 @@ input.ed-in-a{color:var(--cream2)}
 .ed-capo-row{margin-bottom:0}
 .pc-more{margin-top:12px;border-top:1px solid var(--border)}
 .pc-more>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:13px;font-weight:700;color:var(--cream3)}
-.qc-parts button.ed-addp{width:100%;min-height:52px;border:1.5px dashed var(--cream4);border-radius:22px;background:none;color:var(--gold2);font-weight:700;font-size:15.5px;margin:0}
+
 .ed-lab{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 8px}
 .ed-lab.in{margin:16px 0 8px}
 .ed-lab b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--cream2)}
@@ -1226,13 +1237,10 @@ body.lefty .sv-main>.sv-big:first-child{order:3}body.lefty .sv-main>.sv-big:last
 /* Premier lancement */
 .onb{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
 .onb-card{position:relative;width:100%;max-width:420px;min-height:420px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-top:56px}
-.onb-skip{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:8px;min-height:44px;padding:0 12px;background:none;border:0;color:var(--cream3);font:inherit;font-size:15px;cursor:pointer}
 
 .onb h2{font-size:28px;font-weight:800;color:var(--cream);letter-spacing:-.01em}
 .onb p{font-size:16px;line-height:1.55;color:var(--cream2);max-width:340px}
-.onb-dots{display:flex;gap:8px;margin:12px 0 6px}
-.onb-dots i{width:8px;height:8px;border-radius:4px;background:var(--border2)}
-.onb-dots i.on{width:22px;background:var(--gold)}
+
 .onb-next{min-height:50px;min-width:220px;margin-top:auto;font-size:16px}
 /* ── FICHES : lignes compactes ── */
 .hm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 0 10px}
@@ -2068,6 +2076,12 @@ h1,h2,.hm-top h1,#nav-title,.logo-text{font-family:var(--display)}
 .medi .mb{fill:var(--gold)}.medi .me{fill:var(--ink)}.medi .ms{fill:none;stroke:var(--ink);stroke-width:10;stroke-linecap:round}
 .medi .mv{transform-box:fill-box;transform-origin:50% 100%}
 .medi .mc{transform-box:fill-box;transform-origin:50% 50%}
+.medi.a-breathe .mv{animation:mdBreathe 2.6s ease-in-out infinite}
+.medi.a-breathe .mc,.medi.a-blink .mc{animation:mdBlink 4.2s linear infinite}
+.medi.a-tilt .mv{animation:mdTilt 3.2s ease-in-out infinite}
+.medi.a-look .mc{animation:mdLook 3.2s ease-in-out infinite}
+.medi.a-vivant .mv{animation:mdJump 1.2s cubic-bezier(.3,.7,.4,1) .2s 1 both,mdVivant 8s ease-in-out 1.6s infinite}
+.medi.a-vivant .mc{animation:mdVivEyes 8s ease-in-out 1.6s infinite}
 
 .medi.a-jump .mv{animation:mdJump 1.4s cubic-bezier(.3,.7,.4,1) 1}
 
@@ -2580,33 +2594,23 @@ body.mj-on{overflow:hidden}
 /* ── Accueil (premier lancement) ── */
 #onb{background:var(--bg)}
 .onb-card.onb2{position:fixed;inset:0;max-width:none;width:auto;margin:0;border-radius:0;background:var(--bg);border:0;box-shadow:none;display:flex;flex-direction:column;padding:28px 24px calc(32px + env(safe-area-inset-bottom));text-align:left;animation:viewIn .3s var(--ease-out)}
-.onb2 .onb-top{height:44px;display:flex;justify-content:flex-end}
-.onb2 .onb-skip{position:static;height:44px;padding:0 6px;background:none;color:var(--cream3);font-size:15px;font-weight:600}
+
 .onb2 .onb-mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px;max-width:440px;width:100%;margin:0 auto}
 .onb2 .onb-art{height:280px;display:flex;align-items:center;justify-content:center}
 .onb2 .onb-tx{display:flex;flex-direction:column;gap:12px}
 .onb2 h2{font:800 36px/1.05 var(--display);letter-spacing:-.03em;color:var(--cream);margin:0}
 .onb2 p{font-size:17px;line-height:1.5;color:var(--cream2);margin:0}
 .onb2 .onb-bot{display:flex;flex-direction:column;gap:20px;max-width:440px;width:100%;margin:0 auto}
-.onb2 .onb-dots{display:flex;gap:6px;justify-content:flex-start}
-.onb2 .onb-dots i{width:6px;height:6px;border-radius:3px;background:var(--card3);transition:width .25s var(--ease-out)}
-.onb2 .onb-dots i.on{width:22px;background:var(--gold)}
+
 .onb2 .onb-next{height:56px;border-radius:28px;background:var(--gold);color:var(--ink);font:800 17px var(--display);width:100%}
 .onb-m{width:230px;height:230px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center}
-.onb-f{position:relative;width:300px}
-.onb-fc{background:var(--card);border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:14px;transform:rotate(-3deg)}
-.onb-fh{display:flex;align-items:baseline;justify-content:space-between}.onb-fh b{font:800 22px var(--display);color:var(--cream)}.onb-fh small{font-size:12px;color:var(--cream3)}
-.onb-fa{display:flex;gap:12px;font:800 26px var(--display);color:var(--cream)}.onb-fa span:first-child{color:var(--gold)}
+
 .onb-fr{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
 .onb-fr i{height:38px;border-radius:9px;background:var(--card2);display:flex;align-items:center;justify-content:center}
 .onb-fr i:nth-child(even){background:#221f26}
 .onb-fr svg{width:14px;height:20px;fill:none;stroke:var(--cream);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.onb-fr .d{stroke:var(--gold)}
-.onb-fm{position:absolute;right:-18px;top:-52px}
-.onb-w{display:flex;flex-direction:column;align-items:center;gap:8px}
-.onb-w>div{display:flex;gap:8px}
-.onb-w span{height:46px;border-radius:12px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--cream3)}
-.onb-w span.on{background:var(--gold);color:var(--ink)}
-.onb-card.onb2{align-items:stretch}.onb2 .onb-top{align-self:stretch}
+
+.onb-card.onb2{align-items:stretch}
 
 /* ── Accords ── */
 @media(max-width:899px){.lib-top{display:none}}
@@ -3318,19 +3322,14 @@ body.beta #v-home .hm-top h1,body.beta #v-disc .hm-top h1{font-size:26px;letter-
 body.beta #filt-know,body.beta #filt-learn{display:none}
 #home-filters .filt svg{width:14px;height:14px;fill:currentColor;margin-right:6px;vertical-align:-2px}
 /* l'encart de Médi qui défile (même format que « Le rejouer ») */
-.fs-nd{touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden}
+
 /* pas de coupe nette sur le texte (Lucas, 28/11 : « le texte se scinde avec le bloc ») : il glisse peu (12 px, dans l'espace avant Médi) et s'efface */
-.hm-nudge>.fs-vp{display:grid;align-self:stretch;overflow:visible}
+
 /* le message part en fondu en glissant un peu, le suivant arrive en fondu de l'autre côté (Lucas, 27/11 : « comme avant, en fondu ») */
-.fs-sl{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;opacity:0;visibility:hidden;transform:translateX(12px);transition:opacity .35s ease,transform .45s cubic-bezier(.25,.8,.3,1),visibility 0s linear .45s}
-.fs-sl.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease .15s,transform .5s cubic-bezier(.25,.8,.3,1) .15s,visibility 0s}
-.fs-sl.out-l{transform:translateX(-12px)}.fs-sl.out-r{transform:translateX(12px)}
-.fs-sl.drag{transition:none;visibility:visible}
-.fs-sl .btn{align-self:flex-start}
-svg.medi.nod .mv{animation:fsNod .9s ease-in-out}
+
 svg.medi.look .mc{animation:none;transform:translateX(8px);transition:transform .5s ease}
 @keyframes fsNod{0%,100%{transform:none}45%{transform:translateY(-6px) scale(.98,1.03)}}
-@media(prefers-reduced-motion:reduce){.acc-n,.acc-tk{animation:none}.fs-sl{transition:none}}
+@media(prefers-reduced-motion:reduce){.acc-n,.acc-tk{animation:none}}
 /* ═══════ L'INTÉRIEUR DE LA FICHE, VERSION BÊTA (27/11, seulement avec ?beta : body.beta) ═══════ */
 /* l'en-tête : Mon carnet (blanc), le cœur + groupes, le crayon ; plus de PDF ni de Mode jeu ; pas de volume sur téléphone */
 .sv-carnet,.fs-fav,.sv-pen,.fs-live{display:none}
@@ -4339,7 +4338,7 @@ body.dp-lock{overflow:hidden}
 .mp-btn.or{flex:1;background:var(--gold);color:var(--ink)}.mp-btn.dk{background:var(--card3);color:var(--cream)}
 .mp-btn.cr{height:36px;background:var(--cream);color:var(--ink);font-size:13px;padding:0 14px;margin-left:auto}
 .mp-link{background:none;border:0;color:var(--cream3);font:600 13px var(--sans);text-decoration:underline;cursor:pointer;align-self:center;min-height:44px}
-.mp-btn:focus-visible,.mp-link:focus-visible,.mp-c:focus-visible,.mp-sw:focus-visible,.mp-o:focus-visible,.mp-tabs button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.mp-btn:focus-visible,.mp-link:focus-visible,.mp-sw:focus-visible,.mp-o:focus-visible,.mp-tabs button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
 
 /* ── ton Médi : dessin, petite tête, aura ── */
 .mp-av{border-radius:50%;background:var(--card3);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
@@ -4354,14 +4353,9 @@ body.dp-lock{overflow:hidden}
 
 /* M1 : choisis ton Médi */
 .mp-pk{display:flex;flex-direction:column;gap:16px}
-.mp-pick3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;perspective:600px}
-.mp-c{height:170px;min-width:0;border:0;border-radius:20px;background:var(--card);display:flex;align-items:flex-end;justify-content:center;padding:0 0 10px;cursor:pointer;transition:box-shadow .2s}
-.mp-c.on{box-shadow:inset 0 0 0 3px var(--gold);background:radial-gradient(closest-side at 50% 60%,var(--acc-soft),var(--card))}
-.mp-c.on svg{animation:mpHop .5s var(--ease-pop)}
-.mp-c.spin{animation:mpSpin .5s var(--ease-out) both}
+
 @keyframes mpSpin{0%{transform:rotateY(0)}45%{transform:rotateY(90deg) scale(.92)}55%{transform:rotateY(-90deg) scale(.92)}100%{transform:rotateY(0)}}
 @keyframes mpHop{40%{transform:translateY(-8px) rotate(-6deg)}}
-@media(prefers-reduced-motion:reduce){.mp-c.spin,.mp-c.on svg{animation:none}}
 
 /* M2 : l'éditeur */
 .mp-full .dp-b{gap:12px}
@@ -4399,15 +4393,12 @@ body.dp-lock{overflow:hidden}
 .df-r.wait{opacity:.55}
 .df-bar{height:6px;border-radius:3px;background:var(--card3);margin:5px 0 3px;overflow:hidden}.df-bar i{display:block;height:100%;border-radius:3px}
 .df-b{flex:none}
-.df-wino .dp-in{background:var(--card2)}
+
 .df-win{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding-top:20px}
 .df-win .medi-row{text-align:left;width:100%}.df-win .mp-row{width:100%}
-.df-wt{font:800 22px/1.15 var(--display);color:var(--cream)}
-.df-slam{animation:dfSlam .6s var(--ease-pop) both}
-.df-wm{animation:dfWm .7s var(--ease-pop) .55s both}
+
 @keyframes dfSlam{0%{transform:scale(2.6) rotate(-30deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(-8deg)}}
 @keyframes dfWm{0%{transform:translateY(30px) scale(.6);opacity:0}60%{transform:translateY(-14px) scale(1.05);opacity:1}100%{transform:none}}
-@media(prefers-reduced-motion:reduce){.df-slam,.df-wm{animation:none}}
 
 /* ── Découvrir ── */
 body.ds-beta #v-disc .search-bar{height:48px;border-radius:24px;margin:4px 0 16px}
@@ -4437,8 +4428,7 @@ body.ds-beta #v-disc #disc-body{display:flex;flex-direction:column;gap:24px}
 .ds-bh{display:flex;align-items:center;gap:8px}.ds-bh b{font:800 14px var(--display)}.ds-bh small{margin-left:auto;font-size:12.5px;opacity:.85}
 .ds-bc{font:800 20px var(--display);color:var(--cream);margin:8px 0}
 .ds-bs{display:flex;align-items:center;gap:14px;font-size:12.5px}.ds-bs span{display:inline-flex;align-items:center;gap:4px}
-.ds-vt{margin:4px 48px 0 0}.ds-vs{color:var(--cream3);font-size:13px;margin-top:-10px}
-.ds-who{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:10px 12px}.ds-who b{display:block;font:800 14px var(--display);color:var(--cream)}.ds-who small{color:var(--cream3);font-size:12.5px}
+
 .ds-part{background:var(--card);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:12px}
 .ds-part p{margin:0;color:var(--cream2);font-size:13.5px;line-height:1.45}
 .ds-dgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -5986,10 +5976,7 @@ body.fh-on #v-home .tile[data-fh]:active{transform:scale(.95)}
 .fh-btns .mp-btn{flex:1;min-height:48px}
 .fh-btns .fh-go{background:var(--terra);color:var(--ink)}
 /* le logo du carnet, à droite de Médi */
-.fs-nd .fh-cb{flex:none;align-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;min-height:64px;margin-left:4px;padding:6px 2px;border:0;border-radius:16px;background:var(--card2);color:var(--cream2);font:700 10.5px var(--sans);cursor:pointer}
-.fs-nd .fh-cb svg{width:30px;height:30px}
-.fh-cb .pg{fill:var(--gold);stroke:none}.fh-cb .sp{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}.fh-cb .pk{fill:var(--ink)}
-.fs-nd .fh-cb:active{transform:scale(.95)}
+
 /* la feuille Mon carnet (comme Partager) */
 #fh-pop{position:fixed;inset:0;z-index:600;display:none;align-items:flex-end;justify-content:center;background:rgba(5,4,6,.78)}
 #fh-pop.on{display:flex}
@@ -6252,6 +6239,48 @@ body.beta #more-opts .rm{min-height:44px;min-width:44px;display:inline-flex;alig
 .r1-more.r1-sig{display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:22px;background:var(--card3);color:var(--cream);text-decoration:none;white-space:nowrap}
 .r1-sig svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .r1-sig[aria-expanded="true"] svg{transform:rotate(180deg)}
+/* Première ouverture B + connexion (04/12) */
+.onbB .onb-mid{gap:20px}
+.onbB .onbB-m{height:200px}
+.medi.a-wake .mv{animation:mdWake 1.6s cubic-bezier(.3,1.2,.5,1) both}
+@keyframes mdWake{0%,35%{transform:translateY(40px) rotate(70deg) scale(.9)}60%{transform:translateY(-18px) rotate(-6deg)}80%{transform:scale(1.06,.94)}100%{transform:none}}
+.sb-btns{display:flex;flex-direction:column;gap:10px;width:100%}
+.sb-g,.sb-m{min-height:52px;border-radius:26px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font:600 16px var(--sans);border:0;cursor:pointer}
+.sb-g{background:#fff;color:#1f1f1f}.sb-g svg{width:20px;height:20px}
+.sb-m{background:var(--card2);color:var(--cream)}.sb-m svg{width:20px;height:20px;fill:none;stroke:var(--cream);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sb-later{min-height:44px;background:none;border:0;color:var(--cream3);font:600 14.5px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sb-note{margin:0;color:var(--cream3);font-size:12px;line-height:1.45;text-align:center}
+.sb-set .sb-in{padding:12px}.sb-set .sb-note{margin-top:2px}
+.sb-me .mo-i{background:none;overflow:visible}
+/* e-mail + code (maquette E) */
+.sbm{position:fixed;inset:0;z-index:2100;background:var(--bg);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 20px calc(env(safe-area-inset-bottom,0px) + 22px)}
+.sbm-top{height:48px}.sbm-back svg{width:24px;height:24px;fill:none;stroke:var(--cream);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sbm-mid{flex:1;display:flex;flex-direction:column;gap:16px;padding-top:24px;max-width:440px;width:100%;margin:0 auto}
+.sbm h2{margin:0;font:800 30px/1.05 var(--display);color:var(--cream)}
+.sbm-in{min-height:54px;border-radius:16px;background:var(--card);border:1.5px solid var(--card3);color:var(--cream);font:500 17px var(--sans);padding:0 16px;outline:none}
+.sbm-in:focus{border-color:var(--gold)}
+.sbm-code{position:relative;display:flex;gap:8px;justify-content:center;cursor:text}
+.sbm-code span{width:46px;height:58px;border-radius:14px;background:var(--card);display:flex;align-items:center;justify-content:center;font:800 26px var(--display);color:var(--cream)}
+.sbm-code span.cur{box-shadow:inset 0 0 0 2px var(--gold)}
+.sbm-code input{position:absolute;inset:0;opacity:0;width:100%;font-size:16px}
+.sbm-again{align-self:center;min-height:44px;background:none;border:0;color:var(--cream3);font:600 14.5px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sbm-go{min-height:54px;border-radius:27px;border:0;background:var(--gold);color:var(--ink);font:800 17px var(--display);max-width:440px;width:100%;margin:0 auto;cursor:pointer}
+.sbm-go:disabled{opacity:.6}
+/* C2 : le carrousel de « Choisis ton Médi » */
+.mp-car{position:relative;height:270px;overflow:hidden;touch-action:pan-y;outline:none;margin:0 -16px}
+.mp-car:after{content:"";position:absolute;left:50%;bottom:6px;width:160px;height:18px;margin-left:-80px;border-radius:50%;background:var(--card)}
+.mp-it{position:absolute;left:50%;bottom:16px;z-index:1;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.2,.5,1),opacity .35s;transform:translateX(calc(-50% + var(--d) * 150px)) scale(.62);opacity:.6;cursor:pointer}
+.mp-it.c{transform:translateX(-50%);opacity:1;z-index:2}
+.mp-it.c.hop{animation:mpHop .55s cubic-bezier(.3,1.3,.5,1)}
+@keyframes mpHop{0%,100%{transform:translateX(-50%)}30%{transform:translateX(-50%) scale(1.1,.9)}60%{transform:translateX(-50%) translateY(-26px) scale(.95,1.06)}}
+.mp-car.roll .mp-it{opacity:0;transform:translateX(calc(-50% + var(--d) * 150px)) scale(.3);transition-duration:.25s}
+.mp-name{font:800 24px var(--display);text-align:center;color:var(--cream);min-height:30px}
+.mp-name small{display:block;font:500 13.5px var(--sans);color:var(--cream3);margin-top:2px}
+.mp-cdots{display:flex;gap:6px;justify-content:center}
+.mp-cdots i{width:8px;height:8px;border-radius:4px;background:var(--card3);transition:width .3s}
+.mp-cdots i.on{width:22px;background:var(--gold)}
+@media(prefers-reduced-motion:reduce){.medi.a-wake .mv,.mp-it.c.hop{animation:none}.mp-it{transition:none}}
+.onbB .sb-note{font-size:12.5px;color:var(--cream3);max-width:none}.onbB .sb-later{font-size:14.5px}
 </style>
 </head>
 <body>
@@ -6675,6 +6704,8 @@ body.beta #more-opts .rm{min-height:44px;min-width:44px;display:inline-flex;alig
 /* ── UTILS ── */
 const $ = id => document.getElementById(id);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+// un lien qu'on ouvre ou qu'on met dans href : seulement http(s) (jamais javascript:, data:…) ; sinon ''
+const safeUrl = u => { u = String(u || '').trim(); return /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u : ''; };
 const esc = s => s == null ? '' : String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const clone = o => JSON.parse(JSON.stringify(o));
 /* ── MOUVEMENT (helpers) : tout est transform/opacity ; rien si « réduire les animations » ── */
@@ -6704,7 +6735,7 @@ document.addEventListener('click', e => {
 function toast(msg, err, undo) {
   const el = $('toast'), sp = document.createElement('span'); sp.className = 'tb'; sp.textContent = msg;
   const solo = $('fp-pop') || $('fp-cam') || $('ft') || document.querySelector('.dp-ov');   // un seul Médi à l'écran (bilan, point 27) : la notif sans Médi quand une bulle en montre déjà un
-  el.innerHTML = typeof mediSVG === 'function' && !solo ? mediSVG(err ? 'neutre' : 'contente', {size: 30}) : '';
+  el.innerHTML = !solo ? mediSVG(err ? 'neutre' : 'contente', {size: 30}) : '';
   el.appendChild(sp);
   if (undo) { const b = document.createElement('button'); b.type = 'button'; b.className = 'tu'; b.textContent = 'Annuler'; b.onclick = () => { el.classList.remove('show'); undo(); }; sp.appendChild(b); }
   el.className = 'toast mt' + (err ? ' err' : '') + ' show';
@@ -7311,7 +7342,6 @@ function mtHalt(kill) {
   if (kill && T.onKill) T.onKill(T);
 }
 const mtStop = x => { if (MT && (!x || MT === x || MT.owner === x)) mtHalt(false); };
-const mtOn = (owner, key) => !!MT && MT.owner === owner && (key == null || MT.key === key);
 function mtPlay(o) {
   mtHalt(true);   // la lecture d'avant s'arrête et son lecteur remet son écran à zéro
   const ac = audioReady(), T = Object.assign({k: 0, q: [], timer: 0, raf: 0, endT: 0, done: false, ac}, o);
@@ -7642,7 +7672,7 @@ function click(t, hi) {
 let rhP = null; // lecture en cours : {key, rh, grid, bpm, chord, chords, capo, k, onStep, onCell, mute, T}
 function stopPlay() {
   rhStop(); recStopPlay();
-  if (typeof l26Stop === 'function') l26Stop();   // la fiche bêta et le Labo (39-95, 39-96)
+  l26Stop();   // la fiche bêta et le Labo (39-95, 39-96)
   document.querySelectorAll('.play-on').forEach(e => e.classList.remove('play-on'));
 }
 /* Lecteur de rythme (fiche, mode jeu, éditeur, Au feeling, rythmes) : la partie devient une grille, jouée par le moteur
@@ -8047,8 +8077,6 @@ function tunerTargets() { return STRINGS.map((n, i) => ({name:n, freq: fretFreq(
 
 const TN_FR = ['Mi', 'La', 'Ré', 'Sol', 'Si', 'Mi'];
 // 02/12 : plus de bouton « Écouter » (TN_MIC_ON / TN_MIC_OFF gardés pour les anciens appels)
-const TN_MIC_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>Arrêter l’écoute';
-const TN_MIC_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v3"/></svg>Écouter ma guitare';
 // état de l'accordeur : auto (corde la plus proche) ou corde choisie ; cordes justes ; aide de Médi
 const tn = {pop: -1, hear: -1, hearT: 0, armed: '', lock: -1, lockOn: 0, lastT: 0, lastF: 0, farT: 0, init: false, auto: true, target: 0, tuned: new Set(), wrong: 0, wrongT: 0, okT: 0, silentT: 0, expr: '', helpK: '', helpOff: false, helped: {}};
 // 02/12 : comme les accordeurs connus, on écoute dès que la page s'ouvre (plus de bouton « Écouter »)
@@ -11573,7 +11601,7 @@ function atClose() { at.play = null; $('at-player').className = ''; $('at-player
 function atYT(func, args) { const f = $('at-ytf'); if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({event:'command', func, args:args || []}), '*'); }
 function atYTListen() { const f = $('at-ytf'); if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({event:'listening', id:1, channel:'widget'}), '*'); }
 window.addEventListener('message', e => {
-  if (!/youtube\.com$/.test(e.origin || '')) return;
+  if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin || '')) return;
   try { const d = JSON.parse(e.data); if (d.info && typeof d.info.currentTime === 'number') at.t = d.info.currentTime; } catch (x) {}
 });
 function atSeek(dt) { atYT('seekTo', [Math.max(0, at.t + dt), true]); at.t = Math.max(0, at.t + dt); }
@@ -11688,7 +11716,7 @@ function atRenderFiche() {
 function atRenderPins() {
   const el = $('at-pins'); if (!el) return;
   const l = atPins();
-  el.innerHTML = l.length ? l.map(x => `<div class="at-pinrow"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title || x.url)} ↗</a><button type="button" onclick="atUnpin('${x.id}')" aria-label="Retirer ce tuto">✕</button></div>`).join('') : `<div class="at-note">Rien d’épinglé : appuie sur la punaise d’un tuto.</div>`;
+  el.innerHTML = l.length ? l.map(x => `<div class="at-pinrow"><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.title || x.url)} ↗</a><button type="button" onclick="atUnpin('${x.id}')" aria-label="Retirer ce tuto">✕</button></div>`).join('') : `<div class="at-note">Rien d’épinglé : appuie sur la punaise d’un tuto.</div>`;
 }
 function atUnpin(id) { at.s.links = at.s.links.filter(l => l.id !== id); atMark(); atRenderPins(); atRenderTutos(); atSeg(); }
 function atPartGo(i) { at.pi = i; at.sel = -1; atRenderFiche(); atRenderCopy(); }
@@ -12225,7 +12253,9 @@ function navMark(v) {
 }
 // pastille de la barre du bas : glisse sous l'onglet actif (transform seul)
 let tbPillOn = false;
-function tbPill(sp) {
+// mesurée à l'image suivante : lire la position juste après avoir changé de page forçait le navigateur à tout recalculer d'un coup
+function tbPill(sp) { cancelAnimationFrame(tbPill.r); tbPill.r = requestAnimationFrame(() => tbPillNow(sp)); }
+function tbPillNow(sp) {
   const pill = $('tb-pill'), b = $('tb-' + (sp || (typeof curView !== 'undefined' && SPACE_OF[curView]) || 'fiches')); if (!pill || !b || !b.offsetWidth) return;
   const x = b.offsetLeft + b.offsetWidth/2 - 14;
   if (!tbPillOn) { pill.classList.add('nt'); pill.style.transform = `translateX(${x}px)`; void pill.offsetWidth; pill.classList.remove('nt'); tbPillOn = true; }
@@ -12233,7 +12263,7 @@ function tbPill(sp) {
   pill.style.opacity = sp === 'creer' ? 0 : 1;
 }
 addEventListener('resize', () => { tbPillOn = false; const on = document.querySelector('#tabbar button.on'); if (on) tbPill(on.id.slice(3)); });
-function goTrain() { go(SPACE_OF[curView] === 'train' ? curView : 'blocs'); }
+function goTrain() { go('cof'); }   // l'onglet Coffre
 let curView = 'home';
 // 04/12 : plus de sous-navigation « Débloque ton jeu » (l'ancien S'entraîner) : on retient la vue, c'est tout
 function renderSubnav(v) { curView = v; }
@@ -12255,7 +12285,7 @@ function renderPlus() {
   const grp = (t, rows) => `<section class="mo-g"><h2>${t}</h2><div class="mo-box">${rows.join('')}</div></section>`;
   const at = LS.get('gms_backup_at', 0), days = at ? Math.floor((Date.now() - at) / 864e5) : -1;
   const bk = days < 0 ? 'Jamais sauvegardé sur cet appareil' : days === 0 ? 'Dernière sauvegarde : aujourd’hui' : `Dernière sauvegarde : il y a ${days} jour${days > 1 ? 's' : ''}`;
-  let h = typeof rgmHTML === 'function' ? rgmHTML() : '';
+  let h = (sbSetHTML()) + (rgmHTML());
   h += grp('Outils', [
     row("go('tuner')", `<span class="mo-i rg-i"><span class="acc-w">${COF_TUN}</span></span>`, 'Accordeur', 'Accorde ta guitare au micro'),
     row("go('metro')", `<span class="mo-i rg-i">${COF_MET()}</span>`, 'Métronome', 'Le tempo, avec Boum et Basile'),
@@ -12599,7 +12629,6 @@ function toggleSelectMode() {
   if (!selMode) selIds.clear();
   renderHome();
 }
-function startPrintPick() { if (!selMode) { selMode = true; selIds.clear(); } renderHome(); const b = $('cahier-bar'); if (b && b.scrollIntoView) b.scrollIntoView({block: 'nearest'}); }
 function selAll() { const all = sheets.every(s => selIds.has(s.id)); selIds.clear(); if (!all) sheets.forEach(s => selIds.add(s.id)); renderHome(); }
 function printSheet(id) { selIds = new Set([id]); openPrintModal(); }
 function closePrintModal() { $('m-print').classList.add('hide'); if (!selMode && selIds.size) { selIds.clear(); renderHome(); } }
@@ -12635,12 +12664,7 @@ function renderHome() {
   $('filt-all').textContent = sheets.length ? `Toutes · ${sheets.length}` : 'Toutes';
   { const nk = sheets.filter(sheetKnow).length, fk = $('filt-know'), fl = $('filt-learn');
     if (fk) fk.textContent = `Je sais · ${nk}`; if (fl) fl.textContent = `J’apprends · ${sheets.length - nk}`; }
-  { // Médi propose un morceau à retravailler : pas ouvert depuis au moins 4 jours (les favoris d'abord)
-    const seen = LS.get('gms_seen', {}), now = Date.now(), DAY = 864e5;
-    const old = !selMode && !q && homeFilter === 'all' && sheets.length > 2 ? sheets
-      .map(s => ({s, t: seen[s.id] || s.updatedAt || now})).filter(x => now - x.t >= 4 * DAY)
-      .sort((x, y) => (y.s.favorite ? 1 : 0) - (x.s.favorite ? 1 : 0) || x.t - y.t)[0] : null;
-    fsFilters(); fsNudge(old && {s: old.s, d: Math.floor((now - old.t) / DAY)}, !selMode && !q && sheets.length > 0); }
+  fsFilters(); fhB3Render();   // le bandeau « Ton carnet » (B3)
   const g = $('home-grid');
   if (!list.length) {
     const q0 = q, favE = !q0 && homeFilter === 'fav', knE = !q0 && homeFilter === 'know', leE = !q0 && homeFilter === 'learn', recE = !q0 && homeFilter === 'recent';
@@ -12853,7 +12877,7 @@ const svWayHTML = (p, opt) => pWayHTML(p, false, Object.assign({mini: svAll}, op
 const hasLyr = p => !!(p && typeof p.lyrics === 'string' && p.lyrics.trim());
 async function viewSheet(id, keepPart) {
   const s = sheets.find(x => x.id === id); if (!s) return;
-  if (cur && cur.id !== id && typeof stopPlay === 'function') stopPlay();
+  if (cur && cur.id !== id) stopPlay();
   cur = s;
   svAll = (s.parts||[]).length > 1 && keepPart == null;   // une seule partie : pas de vue « Tout »
   svPart = keepPart && keepPart < (s.parts||[]).length ? keepPart : 0;
@@ -12966,7 +12990,7 @@ function svSync() {
   document.querySelectorAll('#sv-parts .pv-pl').forEach(b => {   // ▶ de chaque carte
     const pn = (rhPlaying('v' + b.dataset.i) || (rp && +b.dataset.i === svPart)) && !recing; if (!pn && b._opt && Date.now() - b._opt < 1500) return; if (b.dataset.on === String(pn) && b.classList.contains('on') === pn) return;
     b.dataset.on = String(pn); b.classList.toggle('on', pn);
-    if (b.classList.contains('fs-pl')) { b.style.setProperty('--beat', (60 / ((cur && cur.bpm) || 90)).toFixed(3) + 's'); if (!b.querySelector('.fs-pm2')) b.innerHTML = FB_PLAYO; if (pn && typeof fsDanceLoop === 'function') { try { b._t0 = audio().currentTime + (rhP ? .08 - (rhP.k00 || 0) * rhCellDur(rhP.rh, rhP.bpm) : 0); } catch (e) {} fsDanceLoop(b); } }   // Médi se relève / se recouche (CSS)
+    if (b.classList.contains('fs-pl')) { b.style.setProperty('--beat', (60 / ((cur && cur.bpm) || 90)).toFixed(3) + 's'); if (!b.querySelector('.fs-pm2')) b.innerHTML = FB_PLAYO; if (pn) { try { b._t0 = audio().currentTime + (rhP ? .08 - (rhP.k00 || 0) * rhCellDur(rhP.rh, rhP.bpm) : 0); } catch (e) {} fsDanceLoop(b); } }   // Médi se relève / se recouche (CSS)
     else b.innerHTML = pn ? RH_PAUSE_SVG : RH_PLAY_SVG;
   });
   $('sv-rec').innerHTML = REC_DOT_SVG;
@@ -13044,7 +13068,7 @@ function svExit() { stopPlay(); go('home'); }
 function origURL(u) {
   u = String(u || '').trim(); if (!u) return '';
   if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
-  return /^https?:\/\/[^\s]+\.[^\s]+/i.test(u) ? u : '';
+  return /^https?:\/\/[^\s]+\.[^\s]+/i.test(u) ? safeUrl(u) : '';
 }
 function svOriginal() {
   if (!cur) return;
@@ -13114,7 +13138,7 @@ function rhRenderPlayer(i, step, k) {
     if (hl && ci !== rhLastCi[i] && rhLastCi[i] != null) { const nc = document.querySelector(`#pvb-${i} .chord-cell.now`); mAnim(nc, [{transform: 'translateX(18px) scale(.96)', opacity: .4}, {transform: 'none', opacity: 1}], {duration: 220, easing: 'cubic-bezier(.22,.8,.3,1)'}); }
     rhLastCi[i] = ci;
   } else rhLastCi[i] = null;
-  if (typeof mjOnStep === 'function') mjOnStep(i, step, k, ci);
+  mjOnStep(i, step, k, ci);
   svSync();
 }
 // band : la bande (Boum, Tchik, Basile sur tes accords) joue à la place du clic. ▶ arrête ce qui joue ; le bouton de la bande
@@ -13276,7 +13300,7 @@ function coffreViewHTML(s) {
       if (top && l === top) return `<div class="coffre-empty">${esc(l.title && l.title !== 'Video' ? l.title : 'Le tuto')} se lit en haut de la fiche.</div>`;
       return id
         ? `<div class="yt-embed" style="margin-bottom:10px"><iframe src="https://www.youtube.com/embed/${id}" title="${esc(l.title||'Video')}" allowfullscreen loading="lazy"></iframe></div>`
-        : `<a class="link-card" href="${esc(l.url)}" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg><span class="lc-t">${esc(l.title || l.url)}</span></a>`;
+        : `<a class="link-card" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg><span class="lc-t">${esc(l.title || l.url)}</span></a>`;
     }).join('');
   } else h += `<div class="coffre-empty">Aucun tuto enregistré.</div>`;
   h += resourcesHTML(s) + `</div>`;
@@ -13341,19 +13365,13 @@ const OPT_DEFS = [
 ];
 /* Décision provisoire (Lucas) : titre seul obligatoire. Passer à true pour exiger aussi l'artiste. */
 const REQUIRE_ARTIST = false;
-const QUICK_PARTS = ['Intro','Couplet','Refrain','Pont','Fin'];
 // le « + » : deux façons de créer une fiche
 function createAsk(e) {
   if (e) e.stopPropagation();
   let m = $('create-ask');
   if (!m) {
     m = document.createElement('div'); m.id = 'create-ask'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Créer une fiche');
-    m.innerHTML = typeof caBetaHTML === 'function' ? caBetaHTML() : `<div class="ca-box" onclick="event.stopPropagation()"><div class="ca-grab"></div>
-      <div class="ca-medi">${mediSVG('contente', {size: 84, anim: 'jump'})}</div>
-      <div class="ca-hd"><h3>On garde quel morceau ?</h3><p>Tu peux toujours ajouter un tuto plus tard.</p></div>
-      <button type="button" onclick="createAskClose();newSheet()"><span class="ca-i"><svg viewBox="0 0 28 28"><rect x="6" y="3" width="16" height="22" rx="3.5"/><path d="M10 10 H18 M10 15 H18 M10 20 H14"/></svg></span><span><b>Une fiche</b><small>Tu sais déjà le jouer. Accords et rythme, c’est noté en une minute.</small></span></button>
-      <button type="button" onclick="createAskClose();go('atelier')"><span class="ca-i t"><svg viewBox="0 0 28 28"><rect x="3" y="4" width="22" height="13" rx="3"/><path class="f" d="M12 8 L17 10.5 L12 13 Z"/><path d="M5 22 H23 M5 26 H15"/></svg></span><span><b>Une fiche avec un tuto</b><small>La vidéo en haut, ta fiche se remplit dessous pendant que tu apprends.</small></span></button>
-      <button type="button" class="ca-x" onclick="createAskClose()">Annuler</button></div>`;
+    m.innerHTML = caBetaHTML();
     m.addEventListener('click', () => createAskClose()); document.body.appendChild(m);
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape') createAskClose(); });
     caSwipe(m.querySelector('.ca-box'));
@@ -13415,17 +13433,10 @@ function addChordLine(str) {
   if (str == null && inp) { inp.value = ''; inp.focus(); }
   renderParts();
 }
-function quickPart(name) { if (draft.parts.length === 1 && !draft.parts[0].name) draft.parts[0].name = 'Couplet'; draft.parts.push(newPart(name)); renderParts(); }
 // une fiche neuve n'a qu'une partie sans nom ; « + Ajouter une partie » la nomme « Couplet » et en ajoute une 2e
-function startParts() { if (!draft.parts[0].name) draft.parts[0].name = 'Couplet'; edNaming.clear(); draft.parts.push(newPart('Refrain')); renderParts(); }
 function renderQuickParts() {
-  $('qc-parts').innerHTML = draft.parts.length === 1
-    ? `<button type="button" class="ed-addp" onclick="startParts()">+ Ajouter une partie</button>`
-    : `<span class="lbl">+ Partie :</span>` + QUICK_PARTS.map(n => `<button type="button" onclick="quickPart('${n}')">${n}</button>`).join('') + `<button type="button" onclick="quickPartCustom()">+ Autre…</button>`;
-}
-function quickPartCustom() {
-  const n = (prompt('Nom de la partie ?', '') || '').trim();
-  if (n) quickPart(n.slice(0, 40));
+  // même carte que « Un tuto pour l'apprendre ? » juste en dessous (Lucas, 30/11), avec son Médi et son « + » orange
+  $('qc-parts').innerHTML = `<button type="button" class="fp-dash cr-addp" onclick="crAddPart()" aria-label="Ajouter une partie">${mediSVG('contente', {size: 40})}<span>Une autre partie ? Refrain, pont, solo… je la mets à la suite.</span><i aria-hidden="true">+</i></button>`;
 }
 function renderQuick() {
   renderQuickSugg();
@@ -14020,7 +14031,7 @@ function rbSyncRec() {
     const on = recPlay && recPlay.part === +b.dataset.i && recPlay.ctx === b.dataset.ctx;
     b.innerHTML = (on ? RH_STOP_SVG : RH_PLAY_SVG) + (on ? 'Stop' : 'Écouter');
   });
-  if (typeof edBarPlay === 'function') edBarPlay();
+  edBarPlay();
 }
 // la zone de la carte est refaite (segment, ruban, ▶) ; dans l'Atelier, tout changement déclenche l'enregistrement auto
 function rbChanged(ctx, i) {
@@ -14861,7 +14872,7 @@ function pArpLines(p, mini) {
 // 03/12 : un arpège glissé parmi les accords (39-9998) : un astérisque à sa place, ses notes sous la partie
 const pRfAll = parts => (parts || []).flatMap(p => (p.chords || []).filter(c => c.rf));
 function pRiffs(p, rfs) {
-  const l = (p.chords || []).filter(c => c.rf && Array.isArray(c.arpN) && c.arpN.some(a => a && a.length)); if (!l.length || typeof rfTabSVG !== 'function') return '';
+  const l = (p.chords || []).filter(c => c.rf && Array.isArray(c.arpN) && c.arpN.some(a => a && a.length)); if (!l.length) return '';
   return `<div class="pf2-rfs">${l.map(c => `<div class="pf2-rf"><b>*${rfs.indexOf(c) + 1} ${esc(c.name || 'Arpège')}</b>${rfTabSVG(c, {num: 1, gx: 18, gy: 10})}</div>`).join('')}</div>`;
 }
 // le cahier : une ligne par partie (accords en grand + rythme), les doigtés en petit une seule fois
@@ -14877,6 +14888,19 @@ function exportSel() {
   a.click(); URL.revokeObjectURL(a.href);
   toast(`${list.length} fiche${list.length > 1 ? 's' : ''} exportée${list.length > 1 ? 's' : ''}, sans les médias`);
 }
+// un fichier importé peut venir de n'importe où : on n'en garde qu'une fiche bien formée (textes en texte, listes en listes, liens en http(s))
+const txtCut = (v, n) => v == null ? '' : String(v).slice(0, n);
+function sheetClean(s) {
+  if (!s || typeof s !== 'object' || Array.isArray(s)) return null;
+  try { s = JSON.parse(JSON.stringify(s)); } catch (e) { return null; }
+  s.id = txtCut(s.id, 80); s.title = txtCut(s.title, 200); s.artist = txtCut(s.artist, 200); s.memo = txtCut(s.memo, 20000);
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x);
+  s.parts = (Array.isArray(s.parts) ? s.parts : []).filter(obj);
+  s.parts.forEach(p => { p.name = txtCut(p.name, 200); if (p.note != null) p.note = txtCut(p.note, 20000); p.chords = (Array.isArray(p.chords) ? p.chords : []).filter(obj); p.chords.forEach(c => { c.name = txtCut(c.name, 40); }); });
+  s.links = (Array.isArray(s.links) ? s.links : []).filter(l => obj(l) && safeUrl(l.url)).map(l => Object.assign(l, {url: safeUrl(l.url), title: txtCut(l.title, 200)}));
+  s.media = (Array.isArray(s.media) ? s.media : []).filter(obj);
+  return s;
+}
 function importJSON(inp) {
   const f = inp.files[0]; if (!f) return;
   const r = new FileReader();
@@ -14888,7 +14912,7 @@ function importJSON(inp) {
       if (!Array.isArray(list)) throw 0;
       let n = 0;
       for (const raw of list) {
-        const s = {...newSheet_(), ...raw, id: uid(), updatedAt: Date.now()};
+        const s = sheetClean({...newSheet_(), ...(raw && typeof raw === 'object' ? raw : {}), id: uid(), updatedAt: Date.now()}); if (!s) continue;
         s.media = []; s.tabImage = null; (s.parts||[]).forEach(p => { delete p.rec; delete p.recAlt; });
         if (titleTaken(s.title)) s.title = uniqueTitle(s.title);
         if (!s.parts || !s.parts.length) s.parts = [newPart('')];
@@ -14918,10 +14942,11 @@ async function backupAll() {
 }
 async function restoreBackup(d) {
   const ids = new Set(sheets.map(s => s.id));
-  for (const m of d.media || []) if (m && m.id && m.data) { const blob = await (await fetch(m.data)).blob(); await DB.put('media', {id: m.id, blob, type: m.type || blob.type}); }
+  for (const m of Array.isArray(d.media) ? d.media : []) if (m && typeof m.id === 'string' && typeof m.data === 'string' && m.data.startsWith('data:')) { const blob = await (await fetch(m.data)).blob(); await DB.put('media', {id: m.id, blob, type: m.type || blob.type}); }
   let add = 0, upd = 0;
-  for (const s of d.sheets) {
-    if (!s || !s.id) continue;
+  for (const raw of d.sheets) {
+    if (!raw || !raw.id) continue;
+    const s = sheetClean(raw); if (!s) continue;
     if (ids.has(s.id)) { const k = sheets.findIndex(x => x.id === s.id); sheets[k] = s; upd++; } else { sheets.push(s); add++; }
     await DB.put('sheets', s);
   }
@@ -14930,42 +14955,25 @@ async function restoreBackup(d) {
 // rappel discret dans Fiches : jamais sauvegardé, ou plus de 14 jours et des fiches ont changé
 // demande au navigateur de ne pas effacer les données de l'app quand il manque de place
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()); } catch (e) {}
-/* ═══════ PREMIER LANCEMENT : 3 écrans pour comprendre l'app (une seule fois, nouvelle installation) ═══════ */
-// refonte du 18/11 : Médi se présente (3 écrans)
-const ONB = [
-  ['Salut,<br>moi c’est Médi.', 'Je garde les morceaux que tu apprends sur le tas, et je t’aide à passer les murs de la guitare.', 'medi'],
-  ['Une fiche<br>par morceau.', 'Les accords et ton rythme, lisibles d’un coup d’œil pendant que tu joues. Le rythme, tu l’enregistres en grattant.', 'fiche'],
-  ['Passe tes murs.', 'Changer d’accord sans casser le rythme, le barré, les arpèges… En vidéos courtes, dans l’ordre que tu veux.', 'murs']];
-function onbArt(k) {
-  if (k === 'medi') return `<div class="onb-m">${mediSVG('clin', {size: 160, anim: 'breathe'})}</div>`;
-  if (k === 'fiche') {
-    const pat = ['d', '', 'd', 'u', '', 'u', 'd', 'u'], ar = a => a === 'd' ? '<svg viewBox="0 0 16 22"><path class="d" d="M8 2 V19 M2.5 13.5 L8 19 L13.5 13.5"/></svg>' : a === 'u' ? '<svg viewBox="0 0 16 22"><path d="M8 20 V3 M2.5 8.5 L8 3 L13.5 8.5"/></svg>' : '';
-    return `<div class="onb-f"><div class="onb-fc"><div class="onb-fh"><b>Wonderwall</b><small>capo 2</small></div><div class="onb-fa"><span>Em7</span><span>G</span><span>Dsus4</span></div><div class="onb-fr">${pat.map(ar).map(x => `<i>${x}</i>`).join('')}</div></div><div class="onb-fm">${mediSVG('contente', {size: 76, anim: 'breathe'})}</div></div>`;
-  }
-  const br = (w, on, t) => `<span style="width:${w}px" class="${on ? 'on' : ''}">${t}</span>`;
-  return `<div class="onb-w">${mediSVG('contente', {size: 86, anim: 'jump'})}<div>${br(130, 1, 'Changer d’accord')}${br(110, 1, 'Le rythme')}</div><div>${br(90, 0, 'Le barré')}${br(100, 0, 'Arpèges')}${br(70, 0, '…')}</div><div>${br(120, 0, 'Embellir')}${br(140, 0, 'Vraies chansons')}</div></div>`;
-}
-let onbI = 0;
+/* ═══════ PREMIER LANCEMENT : Médi se présente (une seule fois, nouvelle installation) ═══════ */
 function onbShow() {
   if ($('onb')) return;
   const el = document.createElement('div');
   el.id = 'onb'; el.className = 'onb'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Bienvenue');
-  document.body.appendChild(el); onbI = 0; onbRender();
+  document.body.appendChild(el); onbRender();
 }
+// 04/12 (choix B) : un seul écran d’accueil qui sert aussi de connexion (Google, e-mail, « Plus tard ») ; sans Supabase branché, « C’est parti »
 function onbRender() {
-  const [t, d, art] = ONB[onbI], last = onbI === ONB.length - 1;
-  $('onb').innerHTML = `<div class="onb-card onb2">
-    <div class="onb-top">${last ? '' : '<button type="button" class="onb-skip" onclick="onbEnd()">Passer</button>'}</div>
-    <div class="onb-mid"><div class="onb-art">${onbArt(art)}</div>
-    <div class="onb-tx"><h2>${t}</h2><p>${d}</p></div></div>
-    <div class="onb-bot"><div class="onb-dots" aria-label="Écran ${onbI + 1} sur ${ONB.length}">${ONB.map((_, i) => `<i class="${i === onbI ? 'on' : ''}"></i>`).join('')}</div>
-    <button type="button" class="onb-next" onclick="${last ? 'onbEnd()' : 'onbI++;onbRender()'}">${last ? 'C’est parti' : 'Suivant'}</button></div>
+  $('onb').innerHTML = `<div class="onb-card onb2 onbB">
+    <div class="onb-mid"><div class="onb-art onbB-m">${mediSVG('clin', {size: 150, anim: 'wake'})}</div>
+    <div class="onb-tx"><h2>Salut,<br>moi c’est Médi.</h2><p>Je garde les morceaux que tu apprends sur le tas : tes accords, ton rythme, tes prises. Et je t’aide à passer les murs de la guitare.</p></div></div>
+    <div class="onb-bot">${sbOn() ? sbBtnsHTML('onb', 'onbEnd', 'onbEnd()') : '<button type="button" class="onb-next" onclick="onbEnd()">C’est parti</button>'}</div>
   </div>`;
 }
 function onbEnd() {
   LS.set('gms_onboarded', true); const el = $('onb'); if (el) el.remove();
   // 02/12 (testeurs) : avec le lien de test, l'appli s'ouvrait sur le Labo derrière l'accueil ; un nouvel utilisateur arrive sur ses fiches
-  if (typeof go === 'function' && curView === 'labo') go('home');
+  if (curView === 'labo') go('home');
 }
 /* ═══════ ANIMATIONS CLÉS DE LA REFONTE (planche « Ce qui bouge », validée le 18/11/2026) ═══════
    Lancement : Médi tombe, s'écrase, rebondit, le nom apparaît (une fois par ouverture).
@@ -15019,7 +15027,7 @@ function labRoot(name) {   // fondamentale de l'accord, à l'octave de la basse 
 
 /* ── le moteur : Médi compte une mesure, puis la bande joue ; ta ligne défile ── */
 function labStop(keepMic) {
-  if (!keepMic) { rpStop(); if (typeof lvStop === 'function') lvStop(); if (typeof l26Stop === 'function') l26Stop(); if (typeof lsnStop === 'function') lsnStop(); }
+  if (!keepMic) { rpStop(); lvStop(); l26Stop(); lsnStop(); }
   clearTimeout(lab.timer); lab.timer = null; lab.s = null;
   mtStop('lab');
   if (!keepMic) labMicOff();
@@ -15419,7 +15427,7 @@ function rpDcHTML() {
     ${ask || `<div class="rp-row"><button type="button" class="btn btn-ghost" onclick="rpDcRun(true)">${RP_PLAY} Écouter</button><button type="button" class="rp-go" id="rp-play" data-l="${C.pal ? 'Palier ' + (C.pal + 1) : 'Jouer'}" onclick="rpDcRun()"></button></div>`}
     ${rpAvisBtn('rp-declic')}`;
 }
-function rpDcStep(s) { rpStop(); if (typeof lvStop === 'function') lvStop(); rp.dc.step = s; rp.dc.ask = false; rpRender(); }
+function rpDcStep(s) { rpStop(); lvStop(); rp.dc.step = s; rp.dc.ask = false; rpRender(); }
 function rpDcRun(demo) {
   if (rp.S) { rpStop(); return; }
   const d = rpDeclics().find(x => x.k === rp.id), C = rp.dc, pals = rpDcPals(d.row);
@@ -15962,11 +15970,11 @@ function l26VibPath(D, k, x0, x1, ph) {   // corde k (0 = mi aigu) : le son dess
 }
 
 /* ── la lecture : un rythme de l'app (moteur unique) ou ta prise (le fichier en boucle) ── */
-function l26Halt() { cancelAnimationFrame(L26.raf); L26.raf = 0; if (L26.live) L26.live.frame(-1); l26SyncBtns(); if (typeof fbSync === 'function') fbSync(); }
+function l26Halt() { cancelAnimationFrame(L26.raf); L26.raf = 0; if (L26.live) L26.live.frame(-1); l26SyncBtns(); fbSync(); }
 function l26Stop() {
   L26.tok = (L26.tok || 0) + 1;   // une prise encore en chargement ne repartira pas après cet arrêt
   if (L26.a) { try { L26.a.stop(); L26.a.disconnect(); } catch (e) {} L26.a = null; }
-  if (typeof fbBandStop === 'function') fbBandStop();
+  fbBandStop();
   if (L26.onPos) { const f = L26.onPos; L26.onPos = null; f(-1); }
   if (rhPlaying('l26')) rhStop();
   if (L26.tl) L26.tl.now = null;
@@ -16128,7 +16136,7 @@ addEventListener('resize', () => { if (FB.live) Object.keys(FB.tls).forEach(i =>
 function fbArrows(e) {
   if (e) e.stopPropagation();
   const was = l26Playing(); L26.coups = L26.coups === 'fleche' ? 'coup' : 'fleche'; LS.set('gms_l26_coup', L26.coups);
-  if (typeof svMenuClose === 'function') svMenuClose();
+  svMenuClose();
   if (!FB.live) { if (cur) viewSheet(cur.id, svAll ? null : svPart); fbArwLabel(); return; }
   fbDraw(0, FB.draw); if (was) l26Loop();
   fbArwLabel();
@@ -16728,70 +16736,6 @@ function fsFilters() {
     return `<button type="button" class="filt fsg-f${homeFilter === k ? ' on' : ''}" data-f="${k}" onclick="setHomeFilter('${k}')">${fsGIcon(g.ic)}${esc(g.n)} · ${n}</button>`; }).join(''));
 }
 // l'encart de Médi : un ou plusieurs messages qui défilent
-const fsN = {i: 0, t: null};
-function fsNudge(old, carnet) {
-  const w = $('resume-wrap'); if (!w) return;
-  clearTimeout(fsN.t);
-  const sl = [];
-  if (old) sl.push(`<p>${esc(old.s.title)} t’attend depuis ${old.d} jours. Cinq minutes ce soir ?</p><button type="button" class="btn btn-primary btn-sm" onclick="viewSheet('${old.s.id}')">Le rejouer</button>`);
-  if (carnet) sl.push(`<p>Tes morceaux dans un carnet : à imprimer, ou à garder sans internet.</p><button type="button" class="btn btn-primary btn-sm" onclick="startPrintPick()">Mon carnet</button>`);
-  // toujours plusieurs messages (Lucas, 29/11 : « le carrousel ne marche plus » : avec toutes les fiches ouvertes récemment, il n'en restait qu'un)
-  if (carnet || old) {
-    sl.push(`<p>Avant de jouer, un petit tour d’accordeur : ta fiche sonnera juste.</p><button type="button" class="btn btn-primary btn-sm" onclick="go('tuner')">Accordeur</button>`);
-    sl.push(`<p>Un passage te bloque ? Il y a sûrement un mur pour ça.</p><button type="button" class="btn btn-primary btn-sm" onclick="go('blocs')">Débloquer</button>`);
-  }
-  if (!sl.length) { w.innerHTML = ''; return; }
-  fsN.i = 0;
-  w.innerHTML = `<section class="hm-nudge fs-nd">${mediSVG('neutre', {size: 52, anim: 'vivant', label: 'Médi'})}<div class="fs-vp">${sl.map((h, k) => `<div class="fs-sl${k ? '' : ' on'}"${k ? ' aria-hidden="true"' : ''}>${h}</div>`).join('')}</div></section>`;
-  if (sl.length > 1) fsSwipe(w.querySelector('.fs-nd'));
-  fsNext();
-}
-function fsNext() {
-  clearTimeout(fsN.t);
-  fsN.t = setTimeout(() => {
-    const nd = document.querySelector('#resume-wrap .fs-nd');
-    if (!nd || nd.querySelectorAll('.fs-sl').length < 2) return;
-    if (document.hidden || !$('v-home').classList.contains('on') || nd.matches(':hover')) return fsNext();
-    fsShow(nd, fsN.i + 1, 1, true);
-  }, 8000);   // 8 s (bilan des experts, point 22)
-}
-// le carrousel (Lucas, 27/11) : le message sort en fondu en glissant un peu (dir 1 = vers la gauche), le suivant arrive en fondu de l'autre côté
-function fsShow(nd, n, dir, auto) {
-  const sl = [...nd.querySelectorAll('.fs-sl')], old = sl[fsN.i];
-  dir = dir || 1;
-  fsN.i = (n + sl.length) % sl.length;
-  const nw = sl[fsN.i]; if (nw === old) return fsNext();
-  clearTimeout(nw._t); nw.classList.remove('out-l', 'out-r', 'drag');
-  nw.style.transition = 'none'; nw.style.transform = `translateX(${dir > 0 ? 12 : -12}px)`; void nw.offsetWidth; nw.style.transition = ''; nw.style.transform = '';
-  nw.classList.add('on'); nw.removeAttribute('aria-hidden');
-  old.classList.remove('on', 'drag'); old.style.transform = ''; old.style.opacity = ''; old.classList.add(dir > 0 ? 'out-l' : 'out-r'); old.setAttribute('aria-hidden', 'true');
-  clearTimeout(old._t); old._t = setTimeout(() => old.classList.remove('out-l', 'out-r'), 500);
-  const m = nd.querySelector('svg.medi');
-  if (m && !auto) { m.classList.remove('nod'); void m.getBoundingClientRect(); m.classList.add('nod', 'look');
-    setTimeout(() => m.classList.remove('nod'), 950); setTimeout(() => m.classList.remove('look'), 1300); }
-  fsNext();
-}
-// au doigt : le message suit un peu le doigt en s'effaçant ; lâché assez loin, le suivant arrive
-function fsSwipe(nd) {
-  let x0 = null, dx = 0, moved = false;
-  const cur = () => nd.querySelectorAll('.fs-sl')[fsN.i];
-  nd.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; moved = false; });
-  nd.addEventListener('pointermove', e => {
-    if (x0 == null) return; dx = e.clientX - x0;
-    if (!moved && Math.abs(dx) > 10) { moved = true; clearTimeout(fsN.t); cur().classList.add('drag'); try { nd.setPointerCapture(e.pointerId); } catch (_) {} }
-    if (!moved) return;
-    const c = cur(); c.style.transform = `translateX(${Math.max(-12, Math.min(12, dx * .25)).toFixed(1)}px)`; c.style.opacity = Math.max(0, 1 - Math.abs(dx) / 90).toFixed(2);
-  });
-  const end = () => {
-    if (x0 == null) return; x0 = null; if (!moved) return;
-    const c = cur(); c.classList.remove('drag');
-    if (Math.abs(dx) > 40) fsShow(nd, fsN.i + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
-    else { c.style.transform = ''; c.style.opacity = ''; fsNext(); }   // pas assez loin : il revient
-    nd._noClick = true; setTimeout(() => nd._noClick = false, 0);
-  };
-  nd.addEventListener('pointerup', end); nd.addEventListener('pointercancel', end);
-  nd.addEventListener('click', e => { if (nd._noClick) { e.stopPropagation(); e.preventDefault(); } }, true);
-}
 // au lancement : la classe sur <body> et les pilules dans les en-têtes fixes
 (function fsInit() {
   document.body.classList.add('beta');
@@ -17811,7 +17755,7 @@ function ftOpen() {
 }
 function ftOpenLink(id) {
   const l = (cur.links || []).find(x => x.id === id); if (!l) return;
-  if (ftLinkV(l).k === 'web') { window.open(l.url, '_blank', 'noopener'); return; }
+  if (ftLinkV(l).k === 'web') { const u = safeUrl(l.url); if (u) window.open(u, '_blank', 'noopener'); return; }
   stopPlay(); fpPopClose(true);
   FT.q = ftQ0(); FT.vid = ftLinkV(l); FT.from = 'fiche'; FT.play = false;
   ftMount(); ftDraw();
@@ -18052,10 +17996,6 @@ function crRhHTML(p, i) {
   return `<div class="cr-rh"><span class="cr-rl">Rythme</span>${has ? rbHTML('draft', i) : ''}${fpTakesRow(p, i)}${has || p.rec ? '' : `<div class="ed-alt b"><button type="button" onclick="weOpen('draft',${i})">Saisir à la main</button><button type="button" onclick="weOpen('draft',${i},'arp')">Arpège</button></div>`}</div>`;
 }
 // « Ajouter une partie » : toujours le même bouton, avec Médi
-{ renderQuickParts = function () {
-  // même carte que « Un tuto pour l'apprendre ? » juste en dessous (Lucas, 30/11), avec son Médi et son « + » orange
-  $('qc-parts').innerHTML = `<button type="button" class="fp-dash cr-addp" onclick="crAddPart()" aria-label="Ajouter une partie">${mediSVG('contente', {size: 40})}<span>Une autre partie ? Refrain, pont, solo… je la mets à la suite.</span><i aria-hidden="true">+</i></button>`;
-}; }
 function crAddPart() {
   // 03/12 (Lucas) : Partie 1, Partie 2, Partie 3… dans l'ordre d'ajout, renommables au toucher comme avant
   if (draft.parts.length === 1 && !draft.parts[0].name) draft.parts[0].name = 'Partie 1';
@@ -18880,46 +18820,47 @@ function mpSVG(st, size, o = {}) {
   if (st.mot === 'demi') mot = `<rect x="100" y="0" width="100" height="220" fill="${c2}" opacity=".55"/>`;
   if (st.mot === 'ecl') mot = `<path d="M70 0L120 80L90 90L135 220L170 220L125 110L160 100L110 0Z" fill="${c2}" opacity=".5"/>`;
   if (st.mot === 'chev') for (let y = 40; y < 230; y += 40) mot += `<path d="M0 ${y}L100 ${y + 26}L200 ${y}" stroke="${c2}" stroke-width="12" fill="none" opacity=".5"/>`;
-  const E = {cl: `<rect x="66" y="62" width="22" height="44" rx="11" fill="${MP_INK}"/><rect x="118" y="62" width="22" height="44" rx="11" fill="${MP_INK}"/>`,
-    ri: `<path d="M64 92Q77 70 90 92M116 92Q129 70 142 92" stroke="${MP_INK}" stroke-width="12" fill="none" stroke-linecap="round"/>`,
-    clin: `<rect x="66" y="62" width="22" height="44" rx="11" fill="${MP_INK}"/><path d="M116 88Q129 76 142 88" stroke="${MP_INK}" stroke-width="11" fill="none" stroke-linecap="round"/>`,
-    ro: `<circle cx="77" cy="84" r="14" fill="${MP_INK}"/><circle cx="129" cy="84" r="14" fill="${MP_INK}"/><circle cx="82" cy="79" r="4.5" fill="#fff"/><circle cx="134" cy="79" r="4.5" fill="#fff"/>`,
-    pl: `<path d="M64 86h26M116 86h26" stroke="${MP_INK}" stroke-width="11" stroke-linecap="round"/>`,
-    et: `<path d="${mpStar(77, 84, 17)}" fill="${MP_INK}"/><path d="${mpStar(129, 84, 17)}" fill="${MP_INK}"/>`}[st.eye || 'cl'];
+  const ink = mpDark(c) && !st.mat || st.mat === 'neon' || st.mat === 'nuit' ? '#f6f1ea' : MP_INK;   // yeux clairs sur un Médi sombre (04/12)
+  const E = {cl: `<rect x="66" y="62" width="22" height="44" rx="11" fill="${ink}"/><rect x="118" y="62" width="22" height="44" rx="11" fill="${ink}"/>`,
+    ri: `<path d="M64 92Q77 70 90 92M116 92Q129 70 142 92" stroke="${ink}" stroke-width="12" fill="none" stroke-linecap="round"/>`,
+    clin: `<rect x="66" y="62" width="22" height="44" rx="11" fill="${ink}"/><path d="M116 88Q129 76 142 88" stroke="${ink}" stroke-width="11" fill="none" stroke-linecap="round"/>`,
+    ro: `<circle cx="77" cy="84" r="14" fill="${ink}"/><circle cx="129" cy="84" r="14" fill="${ink}"/><circle cx="82" cy="79" r="4.5" fill="#fff"/><circle cx="134" cy="79" r="4.5" fill="#fff"/>`,
+    pl: `<path d="M64 86h26M116 86h26" stroke="${ink}" stroke-width="11" stroke-linecap="round"/>`,
+    et: `<path d="${mpStar(77, 84, 21)}" fill="${ink}"/><path d="${mpStar(129, 84, 21)}" fill="${ink}"/>`}[st.eye || 'cl'];
   const H = {
-    bonnet: `<path d="M30 40Q34 -30 100 -32Q166 -30 170 40Z" fill="#e24a3b"/><rect x="26" y="28" width="148" height="24" rx="12" fill="#f6f1ea"/><circle cx="100" cy="-40" r="15" fill="#f6f1ea"/>`,
-    casq: `<path d="M38 36Q42 -22 100 -24Q156 -22 160 36Z" fill="#2c6be0"/><path d="M150 30Q200 22 226 34L222 44Q190 38 152 44Z" fill="#1f4fae"/><circle cx="100" cy="-22" r="6" fill="#1f4fae"/>`,
-    cowboy: `<ellipse cx="100" cy="30" rx="112" ry="17" fill="#8a5a2e"/><path d="M52 30Q50 -30 78 -36Q100 -22 122 -36Q150 -30 148 30Z" fill="#a06a37"/><rect x="52" y="16" width="96" height="12" fill="#4a2f17"/>`,
-    beret: `<ellipse cx="88" cy="14" rx="82" ry="26" fill="#2a2730" transform="rotate(-8 88 14)"/><rect x="84" y="-20" width="8" height="16" rx="4" fill="#2a2730"/>`,
-    hdf: `<rect x="34" y="18" width="132" height="16" rx="8" fill="#1c1a20"/><rect x="58" y="-70" width="84" height="92" rx="6" fill="#1c1a20"/><rect x="58" y="0" width="84" height="12" fill="#ff8a2a"/>`,
-    bob: `<path d="M20 40Q40 22 60 20L66 -18Q100 -30 134 -18L140 20Q160 22 180 40Z" fill="#7fe0c0"/><path d="M60 20Q100 30 140 20" stroke="#121014" stroke-opacity=".25" stroke-width="4" fill="none"/>`,
+    bonnet: `<path d="M30 40Q34 -30 100 -32Q166 -30 170 40Z" fill="#e24a3b"/><path d="M58 24Q62 -12 96 -20" stroke="#fff" stroke-opacity=".28" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="26" y="26" width="148" height="26" rx="13" fill="#f6f1ea"/>${[44, 62, 80, 98, 116, 134, 152].map(x => `<path d="M${x} 32v14" stroke="#d6cdc0" stroke-width="4" stroke-linecap="round"/>`).join('')}<circle cx="100" cy="-40" r="16" fill="#f6f1ea"/><circle cx="94" cy="-45" r="5" fill="#fff"/>`,
+    casq: `<path d="M38 36Q42 -22 100 -24Q156 -22 160 36Z" fill="#2c6be0"/><path d="M100 -22V34M70 -14Q62 8 62 34M130 -14Q138 8 138 34" stroke="#1f4fae" stroke-width="3" fill="none"/><path d="M56 22Q56 -6 80 -16" stroke="#fff" stroke-opacity=".28" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M150 30Q200 22 226 34L222 44Q190 38 152 44Z" fill="#1f4fae"/><circle cx="100" cy="-22" r="6" fill="#1f4fae"/>`,
+    cowboy: `<ellipse cx="100" cy="30" rx="112" ry="17" fill="#8a5a2e"/><path d="M-6 32Q100 52 206 32" stroke="#6b4422" stroke-width="5" fill="none"/><path d="M52 30Q50 -30 78 -36Q100 -22 122 -36Q150 -30 148 30Z" fill="#a06a37"/><path d="M66 10Q64 -18 80 -26" stroke="#fff" stroke-opacity=".28" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="52" y="14" width="96" height="14" fill="#4a2f17"/><circle cx="130" cy="21" r="4" fill="#ffd84a"/>`,
+    beret: `<ellipse cx="96" cy="16" rx="86" ry="27" fill="#2a2730" transform="rotate(-8 96 16)"/><path d="M28 22Q94 46 168 14" stroke="#121014" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M40 4Q70 -14 110 -12" stroke="#fff" stroke-opacity=".14" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M98 -11q2-12 10-14" stroke="#2a2730" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+    hdf: `<rect x="34" y="18" width="132" height="16" rx="8" fill="#1c1a20"/><rect x="58" y="-70" width="84" height="92" rx="6" fill="#1c1a20"/><rect x="58" y="-4" width="84" height="14" fill="#ff8a2a"/><path d="M70 -58v44" stroke="#fff" stroke-opacity=".28" stroke-width="7" fill="none" stroke-linecap="round" stroke-width="6"/>`,
+    bob: `<path d="M48 24Q50 -32 100 -34Q150 -32 152 24Z" fill="#7fe0c0"/><path d="M64 14Q66 -18 92 -24" stroke="#fff" stroke-opacity=".28" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M56 8Q100 -6 144 8M60 -10Q100 -22 140 -10" stroke="#3fa36b" stroke-width="3" stroke-dasharray="6 6" fill="none"/><path d="M10 40Q100 6 190 40Q196 52 184 54Q100 28 16 54Q4 52 10 40Z" fill="#5cc9a6"/>`,
     band: `<path d="M22 34Q100 6 178 34L176 56Q100 30 24 56Z" fill="#d43b3b"/><path d="M176 40l26-10-6 22zM176 48l22 14-24 2z" fill="#d43b3b"/>${[40, 70, 100, 130, 160].map(x => `<circle cx="${x}" cy="${36 - Math.abs(x - 100) * -.0}" r="3" fill="#f6f1ea"/>`).join('')}`,
-    cour: `<path d="M50 30L42 -22L72 4L100 -36L128 4L158 -22L150 30Z" fill="#ffd84a" stroke="#c49a12" stroke-width="4" stroke-linejoin="round"/><circle cx="100" cy="12" r="7" fill="#e24a3b"/>`,
+    cour: `<path d="M50 30L42 -22L72 4L100 -36L128 4L158 -22L150 30Z" fill="#ffd84a" stroke="#c49a12" stroke-width="4" stroke-linejoin="round"/><path d="M50 22H150" stroke="#c49a12" stroke-width="4"/><circle cx="100" cy="10" r="8" fill="#e24a3b"/><circle cx="72" cy="14" r="5" fill="#2c6be0"/><circle cx="128" cy="14" r="5" fill="#3fa36b"/>${[[42, -22], [100, -36], [158, -22]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#fff3c2"/>`).join('')}`,
     flamme: `<path d="M34 34Q20 -6 46 -28Q48 0 62 2Q54 -40 92 -66Q88 -24 108 -12Q112 -44 140 -54Q128 -18 146 4Q160 -10 166 -28Q186 10 166 34Z" fill="#ff5a1e"/><path d="M54 34Q48 10 62 -4Q66 14 78 16Q76 -14 98 -32Q98 -2 112 6Q118 -16 134 -22Q128 2 140 18Q150 10 152 2Q160 22 148 34Z" fill="#ffb020"/><path d="M78 34Q76 18 86 8Q90 22 100 22Q102 6 114 -2Q114 18 124 34Z" fill="#fff1a8"/>`,
     audio: `<path d="M18 96Q14 -26 100 -28Q186 -26 182 96" stroke="#2a2730" stroke-width="14" fill="none"/><rect x="4" y="72" width="30" height="50" rx="12" fill="#2a2730"/><rect x="166" y="72" width="30" height="50" rx="12" fill="#2a2730"/><rect x="10" y="82" width="14" height="30" rx="6" fill="#ff8a2a"/><rect x="176" y="82" width="14" height="30" rx="6" fill="#ff8a2a"/>`
   }[st.hat] || '';
   const O = {
-    ech: `<path d="M34 120Q100 150 166 120L160 146Q100 172 40 146Z" fill="#2c6be0"/><path d="M130 146l20 52-22 4-14-50z" fill="#2c6be0"/><path d="M48 128l8 18M78 136l4 20M112 138l-2 20M140 132l-6 18" stroke="#f6f1ea" stroke-width="5" opacity=".7"/>`,
-    noeud: `<path d="M100 138L68 120V158ZM100 138L132 120V158Z" fill="#e24a3b"/><circle cx="100" cy="138" r="9" fill="#a8261c"/>`,
-    crav: `<path d="M90 124h20l-4 12h-12z" fill="#1f4fae"/><path d="M94 136h12l10 56-16 16-16-16z" fill="#2c6be0"/><path d="M96 152l14 8M92 172l18 10" stroke="#ffd84a" stroke-width="4"/>`,
-    sangle: `<path d="M18 52L150 210" stroke="#3a2418" stroke-width="18" stroke-linecap="round"/><path d="M18 52L150 210" stroke="#ffb877" stroke-width="18" stroke-dasharray="2 14" stroke-linecap="round" opacity=".8"/>`,
+    ech: `<path d="M34 120Q100 150 166 120L160 146Q100 172 40 146Z" fill="#2c6be0"/><path d="M124 140l26 58-22 6-18-56z" fill="#2c6be0"/><path d="M128 198l22-6M131 205l22-6" stroke="#f6f1ea" stroke-width="4" opacity=".7"/><ellipse cx="124" cy="146" rx="14" ry="12" fill="#1f4fae"/><path d="M48 128l8 18M78 136l4 20M104 138l0 18M146 130l-6 18" stroke="#f6f1ea" stroke-width="5" opacity=".7"/>`,
+    noeud: `<path d="M100 138L66 118Q60 138 66 158ZM100 138L134 118Q140 138 134 158Z" fill="#e24a3b"/><path d="M74 128l16 8M126 128l-16 8" stroke="#a8261c" stroke-width="3" stroke-linecap="round"/><rect x="91" y="129" width="18" height="18" rx="6" fill="#a8261c"/>`,
+    crav: `<path d="M88 124h24l-5 14h-14z" fill="#1f4fae"/><path d="M93 138h14l12 58-19 18-19-18z" fill="#2c6be0"/><path d="M95 154l16 9M90 176l22 12M98 200l10 6" stroke="#ffd84a" stroke-width="4"/>`,
+    sangle: `<path d="M14 90L132 214" stroke="#5a3a1e" stroke-width="22" stroke-linecap="round"/><path d="M14 90L132 214" stroke="#ffb877" stroke-width="3.5" stroke-dasharray="7 7" opacity=".75"/><path d="M8 98l14-14M126 220l14-14" stroke="#2a1a0e" stroke-width="5" stroke-linecap="round"/><circle cx="132" cy="214" r="8" fill="#d9d4dc" stroke="#6f6a76" stroke-width="3"/>`,
     haw: `<path d="M34 126Q100 140 166 126L136 190Q100 230 64 190Z" fill="#2fbfa0"/>${[[70, 150], [110, 160], [92, 188], [134, 140]].map(([x, y]) => `<g fill="#ffd84a">${[0, 72, 144, 216, 288].map(a => `<circle cx="${(x + 8 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(y + 8 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="5"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="4" fill="#e24a3b"/>`).join('')}<path d="M84 128l16 18 16-18" stroke="#f6f1ea" stroke-width="5" fill="none"/>`,
-    cape: `<path d="M58 122Q100 136 142 122" stroke="#ffd84a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="100" cy="131" r="10" fill="#ffd84a" stroke="#c49a12" stroke-width="3"/>`,
+    cape: `<path d="M58 122Q100 136 142 122" stroke="#ffd84a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="100" cy="131" r="11" fill="#ffd84a" stroke="#c49a12" stroke-width="3"/><circle cx="97" cy="128" r="3" fill="#fff3c2"/>`,
     col: `<path d="M38 122Q100 146 162 122L154 154Q100 176 46 154Z" fill="#2a2730"/><path d="M46 132Q100 154 156 132M44 142Q100 164 158 142" stroke="#f6f1ea" stroke-opacity=".18" stroke-width="3" fill="none"/>`
   }[st.out] || '';
   const A = {
-    pipe: `<path d="M118 120Q150 132 168 124" stroke="#4a2f17" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M162 108h26v18q0 14-13 14t-13-14z" fill="#6b4422"/><circle cx="180" cy="90" r="7" fill="#f6f1ea" opacity=".5"/><circle cx="190" cy="72" r="9" fill="#f6f1ea" opacity=".35"/><circle cx="182" cy="52" r="11" fill="#f6f1ea" opacity=".2"/>`,
+    pipe: `<path d="M112 122Q140 134 160 128" stroke="#4a2f17" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M152 106h32v20q0 18-16 18t-16-18z" fill="#6b4422"/><ellipse cx="168" cy="106" rx="16" ry="5" fill="#2a1a0e"/><path d="M158 114v14" stroke="#fff" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/><circle cx="172" cy="88" r="7" fill="#f6f1ea" opacity=".5"/><circle cx="182" cy="70" r="9" fill="#f6f1ea" opacity=".35"/><circle cx="174" cy="50" r="11" fill="#f6f1ea" opacity=".2"/>`,
     sol: `<rect x="52" y="64" width="44" height="34" rx="12" fill="#121014"/><rect x="108" y="64" width="44" height="34" rx="12" fill="#121014"/><path d="M96 76h12M52 74L30 66M152 74l22-8" stroke="#121014" stroke-width="6"/><path d="M60 70l12 0" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>`,
-    ronde: `<circle cx="77" cy="84" r="24" fill="#8fc8ff" fill-opacity=".18" stroke="#c49a12" stroke-width="6"/><circle cx="129" cy="84" r="24" fill="#8fc8ff" fill-opacity=".18" stroke="#c49a12" stroke-width="6"/><path d="M101 80h4" stroke="#c49a12" stroke-width="6"/>`,
+    ronde: `<circle cx="77" cy="84" r="27" fill="#8fc8ff" fill-opacity=".2" stroke="#c49a12" stroke-width="7"/><circle cx="129" cy="84" r="27" fill="#8fc8ff" fill-opacity=".2" stroke="#c49a12" stroke-width="7"/><path d="M100 80q3-4 6 0" stroke="#c49a12" stroke-width="6" fill="none"/><path d="M50 80L30 72M156 80l20-8" stroke="#c49a12" stroke-width="6" stroke-linecap="round"/><path d="M64 72q6-6 14-6M116 72q6-6 14-6" stroke="#fff" stroke-opacity=".6" stroke-width="4" fill="none" stroke-linecap="round"/>`,
     moust: `<path d="M103 116Q86 108 72 116Q60 124 50 116Q58 134 78 130Q94 128 103 120Q112 128 128 130Q148 134 156 116Q146 124 134 116Q120 108 103 116Z" fill="#3a2418"/>`,
-    fleur: `<g transform="translate(46 34)">${[0, 72, 144, 216, 288].map(a => `<circle cx="${(13 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(13 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="10" fill="#ff8fc4"/>`).join('')}<circle r="8" fill="#ffd84a"/></g>`,
-    badge: `<g transform="translate(140 158) scale(.18) rotate(14 100 110)"><path d="${MP_BODY}" fill="#f6f1ea" stroke="#121014" stroke-width="16"/><path d="M100 70v74M63 107h74" stroke="#ff8a2a" stroke-width="22" stroke-linecap="round"/></g>`,
-    micro: `<path d="M176 150l-14 50" stroke="#2a2730" stroke-width="10" stroke-linecap="round"/><circle cx="180" cy="136" r="18" fill="#a19ca8"/><path d="M166 130h28M166 140h28" stroke="#5d5863" stroke-width="3"/>`,
-    harmo: `<rect x="68" y="118" width="70" height="20" rx="5" fill="#c8ccd4" stroke="#6f6a76" stroke-width="3"/>${[78, 90, 102, 114, 126].map(x => `<rect x="${x}" y="124" width="6" height="8" fill="#5d5863"/>`).join('')}`
+    fleur: `<g transform="translate(42 36)"><path d="M6 14q22 4 26 22q-20 0-26-22z" fill="#3fa36b"/>${[0, 72, 144, 216, 288].map(a => `<circle cx="${(16 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(16 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="13" fill="#ff8fc4"/>`).join('')}<circle r="10" fill="#ffd84a"/><circle cx="-3" cy="-3" r="3" fill="#fff3c2"/></g>`,
+    badge: `<g transform="translate(96 122) scale(.25)"><path d="${MP_BODY}" fill="#f6f1ea" stroke="#121014" stroke-width="14"/><path d="M100 64v80M60 104h80" stroke="#ff8a2a" stroke-width="24" stroke-linecap="round"/></g><circle cx="120" cy="126" r="3.5" fill="#a19ca8"/>`,
+    micro: `<path d="M146 146L118 206" stroke="#2a2730" stroke-width="13" stroke-linecap="round"/><path d="M140 160l-8 18" stroke="#ff8a2a" stroke-width="4" stroke-linecap="round"/><circle cx="152" cy="130" r="22" fill="#a19ca8"/><path d="M134 122h36M131 132h42M135 142h34" stroke="#5d5863" stroke-width="3"/><circle cx="146" cy="120" r="5" fill="#fff" opacity=".45"/>`,
+    harmo: `<rect x="66" y="116" width="74" height="24" rx="6" fill="#c8ccd4" stroke="#6f6a76" stroke-width="3"/><path d="M70 121h66" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>${[76, 88, 100, 112, 124].map(x => `<rect x="${x}" y="126" width="7" height="9" rx="1.5" fill="#5d5863"/>`).join('')}`
   }[st.acc] || '';
   let back = '';
-  if (st.out === 'cape') back += `<path d="M44 96Q-14 170 -8 246L208 246Q214 170 156 96Z" fill="#c8243a"/><path d="M60 110Q20 180 26 246L174 246Q180 180 140 110Z" fill="#9e1a2d"/>`;
-  if (st.acc === 'guit') back += `<g transform="rotate(32 100 110)"><rect x="93" y="-86" width="14" height="170" rx="4" fill="#5a3a1e"/><rect x="88" y="-104" width="24" height="24" rx="6" fill="#2a1a0e"/>${[0, 1, 2].map(i => `<circle cx="${84 - 0}" cy="${-98 + i * 8}" r="3" fill="#d9d4dc"/><circle cx="116" cy="${-98 + i * 8}" r="3" fill="#d9d4dc"/>`).join('')}<ellipse cx="100" cy="176" rx="74" ry="62" fill="#d1782f"/><ellipse cx="100" cy="122" rx="56" ry="48" fill="#d1782f"/><circle cx="100" cy="150" r="17" fill="#2a1a0e"/></g>`;
+  if (st.out === 'cape') back += `<path d="M34 92Q2 160 2 238Q40 228 66 242Q100 228 134 242Q160 228 198 238Q198 160 166 92Z" fill="#c8243a"/><path d="M52 104Q26 170 28 230Q100 218 172 230Q174 170 148 104Z" fill="#9e1a2d"/>`;
+  if (st.acc === 'guit') back += `<g transform="rotate(32 100 110)"><rect x="92" y="-86" width="16" height="176" rx="4" fill="#5a3a1e"/>${[-60, -36, -12, 12, 36].map(y => `<path d="M92 ${y}h16" stroke="#d9d4dc" stroke-width="2"/>`).join('')}<path d="M86 -82L90 -110H110L114 -82Z" fill="#2a1a0e"/>${[0, 1, 2].map(i => `<circle cx="84" cy="${-104 + i * 9}" r="3.5" fill="#d9d4dc"/><circle cx="116" cy="${-104 + i * 9}" r="3.5" fill="#d9d4dc"/>`).join('')}<path d="M100 66C64 66 50 92 56 118C60 134 44 144 42 170C40 214 70 238 100 238C130 238 160 214 158 170C156 144 140 134 144 118C150 92 136 66 100 66Z" fill="#d1782f" stroke="#8a4a1a" stroke-width="6"/><circle cx="100" cy="150" r="18" fill="#2a1a0e"/><rect x="80" y="196" width="40" height="9" rx="3" fill="#2a1a0e"/>${[94, 98, 102, 106].map(x => `<path d="M${x} -82V200" stroke="#f6f1ea" stroke-opacity=".6" stroke-width="1.4"/>`).join('')}</g>`;
   let fill = c, defs = '', extra = '', stroke2 = out;
   const M = st.mat;
   if (M === 'or') { defs += `<linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c2"/><stop offset=".45" stop-color="#ffcf4a"/><stop offset=".7" stop-color="#d9962a"/><stop offset="1" stop-color="#ffe08a"/></linearGradient>`; fill = `url(#g${id})`; stroke2 = ''; }
@@ -18986,24 +18927,48 @@ function mpPickOpen(then) {
   const o = dpOpen('mp-pick', `<div class="mp-pk">
     <h2>Choisis ton Médi</h2>
     ${mediBulle('contente', 'J’en ai sorti trois pour toi. Prends celui qui te ressemble, tu pourras l’habiller après.', {size: 46})}
-    <div class="mp-pick3" id="mp-pk3"></div>
+    <div class="mp-car" id="mp-pk3"></div>
     <div class="mp-row"><button type="button" class="mp-btn dk" onclick="mpRoll()">D’autres</button><button type="button" class="mp-btn or" onclick="mpTake()">C’est lui</button></div>
     <button type="button" class="mp-link" onclick="mpTake(1)">Je l’habille moi-même</button></div>`, 'mp-full');
   // fermée sans choisir : on garde le Médi sélectionné, pour ne jamais rester sans Médi
   o._onClose = () => { if (!mpGet()) LS.set('gms_medi', Object.assign({}, MP.picks[Math.max(0, MP.sel)])); if (then) setTimeout(then, 280); };
+  // C2 (04/12) : un carrousel, un grand Médi, les deux autres dépassent ; glisser ou toucher un côté
+  const g = $('mp-pk3');
+  g.setAttribute('aria-roledescription', 'carrousel');
+  g.insertAdjacentHTML('afterend', `<div class="mp-name" id="mp-name" aria-live="polite"></div><div class="mp-cdots" aria-hidden="true"><i></i><i></i><i></i></div>`);
+  let x0 = null;
+  g.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  g.addEventListener('pointerup', e => {
+    if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 30) return mpTurn(dx < 0 ? 1 : -1);
+    const b = g.getBoundingClientRect(), rx = (e.clientX - b.left) / b.width;
+    if (rx < .3) mpTurn(-1); else if (rx > .7) mpTurn(1); else mpHop();
+  });
+  g.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') mpTurn(-1); if (e.key === 'ArrowRight') mpTurn(1); });
+  g.tabIndex = 0;
   mpPkRender();
 }
-const mpPkHTML = (s, i) => `<button type="button" class="mp-c${i === MP.sel ? ' on' : ''}" onclick="mpSel(${i})" aria-label="Médi ${i + 1}" aria-pressed="${i === MP.sel}">${mpSVG(s, 78)}</button>`;
-function mpPkRender() { const g = $('mp-pk3'); if (g) g.innerHTML = MP.picks.map(mpPkHTML).join(''); }
-function mpSel(i) { MP.sel = i; mpPkRender(); }
+const MP_LOOK = {bob: 'le rêveur', bonnet: 'le frileux', beret: 'l’artiste', audio: 'le DJ', casq: 'le cool', hdf: 'le magicien', band: 'le rebelle', cowboy: 'le cow-boy', cour: 'le roi', flamme: 'le champion'};
+const MP_LOOK2 = {pipe: 'le sage', sol: 'la star', moust: 'le moustachu', micro: 'le chanteur', harmo: 'le bluesman', fleur: 'le rêveur', ronde: 'le savant', badge: 'le fan', guit: 'le musicien'};
+const mpName = s => { const c = MP_COLS.find(x => x[1] === s.col); return `${c ? c[0] : 'Médi'}<small>${MP_LOOK[s.hat] || MP_LOOK2[s.acc] || 'le classique'}</small>`; };
+function mpTurn(d) { MP.sel = (MP.sel + d + 3) % 3; mpPkRender(); }
+function mpHop() { const c = document.querySelector('#mp-pk3 .mp-it.c'); if (!c) return; c.classList.remove('hop'); void c.offsetWidth; c.classList.add('hop'); }
+function mpPkRender() {
+  const g = $('mp-pk3'); if (!g) return;
+  if (!g.children.length || g.children.length !== 3) g.innerHTML = MP.picks.map((p, i) => `<div class="mp-it" data-i="${i}">${mpSVG(p, 150)}</div>`).join('');
+  [...g.children].forEach((it, i) => {
+    let d = (i - MP.sel + 3) % 3; if (d === 2) d = -1;
+    it.classList.toggle('c', d === 0); it.style.setProperty('--d', d);
+    it.setAttribute('aria-hidden', d !== 0);
+  });
+  const s = MP.picks[MP.sel], n = $('mp-name'); if (n && s) n.innerHTML = mpName(s);
+  document.querySelectorAll('.mp-cdots i').forEach((x, i) => x.classList.toggle('on', i === MP.sel));
+}
 function mpRoll() {
   const pool = MP_PRE.filter(p => !MP.picks.includes(p)).sort(() => Math.random() - .5);
-  MP.picks = pool.slice(0, 3); MP.sel = 0;
-  const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  [...document.querySelectorAll('#mp-pk3 .mp-c')].forEach((b, i) => setTimeout(() => {
-    b.classList.add('spin');
-    setTimeout(() => { b.outerHTML = mpPkHTML(MP.picks[i], i).replace('class="mp-c', 'class="mp-c spin'); }, red ? 0 : 230);
-  }, red ? 0 : i * 120));
+  const g = $('mp-pk3'); if (!g) return;
+  g.classList.add('roll');
+  setTimeout(() => { MP.picks = pool.slice(0, 3); MP.sel = 0; g.innerHTML = ''; mpPkRender(); g.classList.remove('roll'); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260);
 }
 function mpTake(dress) {
   LS.set('gms_medi', Object.assign({}, MP.picks[Math.max(0, MP.sel)]));
@@ -19022,7 +18987,7 @@ function mpEdOpen() {
     <div class="mp-row mp-foot"><button type="button" class="mp-btn dk" onclick="mpDice()">Au hasard</button><button type="button" class="mp-btn or" onclick="mpEdSave()">C’est moi</button></div></div>`, 'mp-full');
   mpEdRender();
 }
-const mpOwns = v => typeof dfOwns === 'function' ? dfOwns(v) : false;
+const mpOwns = v => dfOwns(v);
 function mpEdRender() {
   const S = MP.st, T = MP.tab, cat = MP_CATS.find(c => c[0] === T);
   $('mp-stage').innerHTML = mpSVG(Object.assign({}, S, {aura: typeof dfAura === 'function' ? dfAura() : 0}), 150, {anim: 1});
@@ -19038,7 +19003,7 @@ function mpEdRender() {
   }
   $('mp-opts').innerHTML = h; $('mp-say').textContent = MP_SAY[T];
 }
-function mpLock(v) { const r = typeof dfRewardOf === 'function' ? dfRewardOf(v) : null; $('mp-say').textContent = r ? `Celui-là se gagne avec un défi : ${r}.` : 'Celui-là se gagne avec un défi.'; }
+function mpLock(v) { const r = dfRewardOf(v); $('mp-say').textContent = r ? `Celui-là se gagne avec un défi : ${r}.` : 'Celui-là se gagne avec un défi.'; }
 function mpDice() { Object.assign(MP.st, {mat: ''}, MP_PRE[Math.floor(Math.random() * MP_PRE.length)]); mpEdRender(); const g = $('mp-stage'); g.classList.remove('hop'); void g.offsetWidth; g.classList.add('hop'); }
 function mpEdSave() { const s = Object.assign({}, MP.st); delete s.aura; LS.set('gms_medi', s); dpClose($('mp-ed')); toast('Ton Médi est habillé.'); if (curView === 'plus') renderPlus(); }
 /* ═══════ Les défis (Lucas, 30/11) : seulement avec ?beta. Maquette : https://claude.ai/artifact/BvMXJ6BfUkCyQanXDDouA9 (section 4)
@@ -19121,22 +19086,6 @@ function dfOpen() {
 }
 
 /* ── un défi réussi : le badge tombe comme un tampon, ton Médi saute avec sa nouvelle pièce ── */
-function dfCheck() {
-  if (!mpGet()) return;
-  const s = dfSt(), cur = {}; DF.forEach(d => cur[d.k] = dfTier(d));
-  // 1re vérification de la session (les fiches viennent d'être chargées) : ce qui a été gagné avant ne fait pas la fête ;
-  // seuls les jours d'affilée (gagnés en ouvrant l'appli) peuvent la faire tout de suite
-  s.seen = s.seen || {};
-  if (!DF._sync) { DF._sync = true; DF.forEach(d => { if (d.k !== 'jours') s.seen[d.k] = Math.max(s.seen[d.k] || 0, cur[d.k]); }); dfSave(s); }
-  const d = DF.find(x => cur[x.k] > (s.seen[x.k] || 0)); if (!d || document.querySelector('.dp-ov')) return;
-  const t = cur[d.k], rw = d.rw[t - 1]; s.seen[d.k] = t; dfSave(s);
-  const piece = rw && rw[1] ? (['or', 'neon', 'holo', 'nuit'].includes(rw[1]) ? {mat: rw[1]} : rw[1] === 'et' ? {eye: 'et'} : {[MP_HATS.some(h => h[1] === rw[1]) ? 'hat' : MP_OUTS.some(h => h[1] === rw[1]) ? 'out' : 'acc']: rw[1]}) : {};
-  const say = rw ? `${rw[0]} : c’est à toi. Tu le mets tout de suite ?` : 'Un badge de plus sur ton carnet. Continue comme ça.';
-  const o = dpOpen('df-win', `<div class="df-win"><div class="df-slam">${dfBadge(d, 112, t)}</div><b class="df-wt">${d.n} : ${d.t[t - 1]}${d.u}</b>
-    <div class="df-wm">${mpSVG(mpMe(piece), 124, {anim: 1})}</div>${mediBulle('contente', say, {size: 40})}
-    <div class="mp-row">${rw && rw[1] ? `<button type="button" class="mp-btn dk" onclick="dpClose($('df-win'))">Plus tard</button><button type="button" class="mp-btn or" onclick="dfWear(${JSON.stringify(piece).replace(/"/g, '&quot;')})">Le mettre</button>` : `<button type="button" class="mp-btn or" onclick="dpClose($('df-win'))">Super</button>`}</div></div>`, 'mp-full df-wino');
-  return o;
-}
 function dfWear(p) { LS.set('gms_medi', Object.assign({}, mpGet() || MP_PRE[3], p)); dpClose($('df-win')); toast('Ton Médi le porte.'); if (curView === 'plus') renderPlus(); }
 
 (function dfInit() {
@@ -19144,7 +19093,7 @@ function dfWear(p) { LS.set('gms_medi', Object.assign({}, mpGet() || MP_PRE[3], 
   // toute 1re ouverture : les jours d'affilée déjà comptés ne font pas la fête
   { const s = dfSt(); if (!s.seen) { s.seen = {jours: dfTier(DF[0])}; dfSave(s); } }
   // les événements comptés
-  if (typeof tnDing === 'function') { const o = tnDing; tnDing = function (fin) { if (fin) dfInc('acc'); return o.apply(this, arguments); }; }
+  { const o = tnDing; tnDing = function (fin) { if (fin) dfInc('acc'); return o.apply(this, arguments); }; }
   const g0 = go; go = function (v) { const r = g0.apply(this, arguments); clearTimeout(go._df); go._df = setTimeout(dfCheck, 700); return r; };
 })();
 /* ═══════ Découvrir (chemin A) et Profil (chemin A, avec les défis) : seulement avec ?beta (Lucas, 30/11)
@@ -19177,34 +19126,15 @@ function dsRender() {
   h += `<section class="ds-sec"><div class="ds-sh"><h2>Avec tes accords</h2><small>${[...known].slice(0, 6).map(esc).join(' · ')}</small></div><div class="ds-row">${fit.map(({x, k, miss}) => `<button type="button" class="ds-fit" onclick="dsSong(${k})">${dsPoch(x.t, 112, 12)}<b>${esc(x.t)}</b><small>${esc(x.a)}</small><span class="ds-ch">${[...new Set(x.ch)].slice(0, 4).map(esc).join(' ')}</span><span class="ds-bd">${miss.length ? `+${miss.length} accord${miss.length > 1 ? 's' : ''} : ${miss.slice(0, 2).map(esc).join(', ')}` : 'rien de nouveau'}</span></button>`).join('')}</div></section>`;
   h += `<section class="ds-sec"><div class="ds-sh"><h2>Populaires à apprendre</h2><small>avec un tuto</small></div><div class="ds-row">${POPULAR.slice(0, 10).map(([t, a]) => `<button type="button" class="ds-pop" onclick="discGo('${dsQ(t)}','${dsQ(a)}')">${dsPoch(t, 88, 12)}<b>${esc(t)}</b><small>${esc(a)}</small></button>`).join('')}</div></section>`;
   h += `<div class="ds-soon">${mediSVG('clin', {size: 34})}<span>Les versions des autres guitaristes, et celles de ceux que tu suis, arriveront ici avec les comptes.</span></div>`;
-  const nx = typeof blocNext === 'function' ? blocNext() : null;
+  const nx = blocNext();
   if (nx) h += `<button type="button" class="ds-last" onclick="go('blocs');blocOpen('${nx.b.id}')"><span class="ds-mur">${dsIc('fire', 20)}</span><span class="t"><small>Ton prochain mur</small><b>${esc(nx.b.n)}</b></span>${dsIc('rt', 16)}</button>`;
   $('disc-body').innerHTML = h;
 }
 
 /* ── un morceau, ses versions ── */
-function dsSong(k) {
-  const x = CATALOG[k]; if (!x) return;
-  const mine = dsMine(x), lk = dsLikes().includes('cat:' + x.t);
-  dpOpen('ds-song', `<div class="ds-head">${dsPoch(x.t, 92, 18, true)}<div><h2>${esc(x.t)}</h2><small>${esc(x.a)}${x.capo ? ` · capo ${x.capo}` : ' · sans capo'}</small><small><b>1</b> version pour l’instant</small></div></div>
-    <div class="ds-best"><div class="ds-bh">${mediSVG('contente', {size: 26})}<b>La plus gardée</b><small>la version de l’appli</small></div>
-      <div class="ds-bc">${[...new Set(x.ch)].map(esc).join(' · ')}</div>
-      <div class="ds-bs"><span>${dsIc('heart', 14)}${lk ? 1 : 0}</span><span>${dsIc('carnet', 14)}${mine ? 'dans ton carnet' : 'pas encore dans ton carnet'}</span><button type="button" class="mp-btn cr" onclick="dsVer(${k})">Ouvrir</button></div></div>
-    ${mine ? `<button type="button" class="ds-last" onclick="dsGoSheet('${mine.id}')">${dsPoch(mine.title, 42, 10)}<span class="t"><small>Ta version</small><b>${esc(mine.title)}</b></span>${dsIc('rt', 16)}</button>` : ''}
-    <button type="button" class="ds-last" onclick="dpClose($('ds-song'));discGo('${dsQ(x.t)}','${dsQ(x.a)}')"><span class="ds-mur">${dsIc('play', 18)}</span><span class="t"><small>Les tutos</small><b>Apprendre ${esc(x.t)} en vidéo</b></span>${dsIc('rt', 16)}</button>`, 'mp-full');
-}
 function dsGoSheet(id) { document.querySelectorAll('.dp-ov').forEach(dpClose); viewSheet(id); }
 
 /* ── une version ouverte : statique comme le PDF, ♥ et « Ajouter à mon carnet » ── */
-function dsVer(k) {
-  const x = CATALOG[k]; if (!x) return;
-  const rh = typeof pRhBlocks === 'function' ? pRhBlocks(rhFromPat(x.pat), true) : '';
-  const o = dpOpen('ds-ver', `<h2 class="ds-vt">${esc(x.t)}</h2><small class="ds-vs">${esc(x.a)}${x.capo ? ` · capo ${x.capo}` : ' · sans capo'} · tempo ${x.bpm}</small>
-    <div class="ds-who">${mediSVG('contente', {size: 34})}<span><b>La version de l’appli</b><small>préparée par Médi, à vérifier à l’oreille</small></span></div>
-    <div class="ds-part"><div class="ds-dgs">${[...new Set(x.ch)].map(n => `<div class="ds-dg"><b>${esc(n)}</b>${chordSVG(newChord(n), {size: .72})}</div>`).join('')}</div><div class="ds-rh">${rh}</div><p>${esc(x.m)}</p></div>
-    <div class="ds-act"><button type="button" class="ds-like" id="ds-like" aria-pressed="false" onclick="dsLike(${k})">${dsIc('heart', 20)}J’aime</button><button type="button" class="ds-add" id="ds-add" onclick="dsAdd(${k})"></button></div>`, 'mp-full ds-vero');
-  dsVerSync(k); return o;
-}
 function dsVerSync(k) {
   const x = CATALOG[k], mine = dsMine(x), lk = dsLikes().includes('cat:' + x.t), a = $('ds-add'), l = $('ds-like');
   if (l) { l.classList.toggle('on', lk); l.setAttribute('aria-pressed', lk); }
@@ -19275,7 +19205,7 @@ async function pfHydrate(list) {
   }
 }
 // renommée, rognée ou supprimée depuis le profil : le profil se redessine
-if (typeof fpPerso === 'function') { const _fpPerso = fpPerso; fpPerso = function () { _fpPerso.apply(this, arguments); if (PF.live && curView === 'plus' && !$('fp-pop')) { PF.live = false; renderPlus(); } }; }
+{ const _fpPerso = fpPerso; fpPerso = function () { _fpPerso.apply(this, arguments); if (PF.live && curView === 'plus' && !$('fp-pop')) { PF.live = false; renderPlus(); } }; }
 // un toucher ouvre la fiche ; un appui long l'épingle dans « Mes 4 morceaux »
 function pfBind() {
   document.querySelectorAll('#plus-body .prf-song').forEach(b => {
@@ -19314,9 +19244,9 @@ function pfSettings() {
   document.body.classList.add('ds-beta');
   const q = $('disc-q'); if (q) q.placeholder = 'Un morceau, un artiste…';
   // nouvelle installation : après les écrans d'accueil, on choisit son Médi
-  if (typeof onbEnd === 'function') { const o = onbEnd; onbEnd = function () { const r = o.apply(this, arguments); if (!mpGet()) setTimeout(() => mpPickOpen(), 400); return r; }; }
+  { const o = onbEnd; onbEnd = function () { const r = o.apply(this, arguments); if (!mpGet()) setTimeout(() => mpPickOpen(), 400); return r; }; }
 })();
-if (typeof fpTrimSave === 'function') { const _fpTrimSave = fpTrimSave; fpTrimSave = async function () {
+{ const _fpTrimSave = fpTrimSave; fpTrimSave = async function () {
   const T = FP.T; if (!(PF.live && curView === 'plus' && T && T.save)) return _fpTrimSave.apply(this, arguments);
   T.save(); fpPopClose(); await fpSave(); toast('C’est rogné'); PF.live = false; renderPlus();
 }; }
@@ -19563,17 +19493,26 @@ function moImg(u, seed, s, rad, cls = '') {   // l'image ; si elle ne charge pas
 // pour que les coins arrondis ne coupent que le fond et jamais le cadre de l'image
 const MO_FR = new Map();
 function moCvLoad(el) {
+  if (!el.naturalWidth || el.naturalWidth < 8) return moCvErr(el);
   const u = el.currentSrc || el.src; let f = MO_FR.get(u);
-  if (f === undefined) try {
-    const n = 120, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d', {willReadFrequently: true});
-    g.drawImage(el, 0, 0, n, n); const d = g.getImageData(0, 0, n, n).data, px = [];
-    for (let i = 0; i < n; i++) for (const [x, y] of [[i, 0], [i, n - 1], [0, i], [n - 1, i]]) { const o = (y * n + x) * 4; px.push([d[o], d[o + 1], d[o + 2]]); }
-    const lt = px.filter(p => p[0] + p[1] + p[2] > 600);   // pixels clairs du tour
-    const m = [0, 1, 2].map(j => lt.reduce((a, p) => a + p[j], 0) / (lt.length || 1));
-    f = lt.length / px.length > .85 ? `rgb(${m.map(Math.round).join(',')})` : '';   // tour clair presque partout = un cadre
+  if (f === undefined) try {   // une seule fois par image : le résultat est gardé (les listes se redessinent souvent)
+    const c = document.createElement('canvas'), g = c.getContext('2d', {willReadFrequently: true});
+    // une seule couleur (image vide d'un service) : pas une vraie pochette
+    c.width = c.height = 16; g.drawImage(el, 0, 0, 16, 16); const q = g.getImageData(0, 0, 16, 16).data; let lo = 765, hi = 0;
+    for (let i = 0; i < q.length; i += 4) { const v = q[i] + q[i + 1] + q[i + 2]; if (v < lo) lo = v; if (v > hi) hi = v; }
+    if (hi - lo < 30) f = null;
+    else {
+      const n = 120; c.width = c.height = n; g.drawImage(el, 0, 0, n, n); const d = g.getImageData(0, 0, n, n).data, px = [];
+      for (let i = 0; i < n; i++) for (const [x, y] of [[i, 0], [i, n - 1], [0, i], [n - 1, i]]) { const o = (y * n + x) * 4; px.push([d[o], d[o + 1], d[o + 2]]); }
+      const lt = px.filter(p => p[0] + p[1] + p[2] > 600);   // pixels clairs du tour
+      const m = [0, 1, 2].map(j => lt.reduce((a, p) => a + p[j], 0) / (lt.length || 1));
+      f = lt.length / px.length > .85 ? `rgb(${m.map(Math.round).join(',')})` : '';   // tour clair presque partout = un cadre
+    }
   } catch (e) { f = ''; }
   MO_FR.set(u, f);
-  if (f) { el.classList.add('mo-fr'); el.style.backgroundColor = f; }
+  if (f === null) return moCvErr(el);
+  // le cadre : posée sur un fond de sa couleur, avec 7 % de marge (en px : en %, le padding suit la largeur du parent)
+  if (f) { el.classList.add('mo-fr'); el.style.backgroundColor = f; el.style.padding = Math.max(2, Math.round((+el.getAttribute('width') || el.clientWidth || 44) * .07)) + 'px'; }
 }
 function moCvErr(el) { const s = +el.getAttribute('width') || 44, r = parseFloat(el.style.borderRadius) || 10; el.outerHTML = moPochMedi(el.dataset.t || '', s, r); }
 function moCover(r, s = 44, rad = 10) {
@@ -19605,13 +19544,34 @@ function moLocal(q) {
   MO_200.forEach(x => { if (hit(x.t, x.a)) add({t: x.t, a: x.a, src: 'mo'}); });
   return out;
 }
+/* Apple et Deezer ne répondent qu'en JSONP (un script qui s'exécute) : on le fait tourner dans un cadre isolé (sandbox, sans accès à
+   l'appli, à ses données ni à la session), qui ne renvoie que du texte JSON. Ainsi un script de ces serveurs ne peut rien lire ici. */
+const MO_BOX = {f: null, ready: null, w: new Map()};
+function moBox() {
+  if (MO_BOX.ready) return MO_BOX.ready;
+  return MO_BOX.ready = new Promise(ok => {
+    const f = document.createElement('iframe');
+    f.setAttribute('sandbox', 'allow-scripts'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.title = 'recherche';
+    f.style.cssText = 'position:absolute;width:0;height:0;border:0;visibility:hidden';
+    f.srcdoc = `<script>addEventListener('message',e=>{if(e.source!==parent)return;const d=e.data||{},id=d.id,u=String(d.url||'');
+if(!['https://itunes.apple.com/','https://api.deezer.com/'].some(p=>u.startsWith(p)))return;const cb='c'+id,s=document.createElement('script');
+const end=r=>{delete window[cb];s.remove();parent.postMessage(r,'*')};window[cb]=j=>{let t='';try{t=JSON.stringify(j)}catch(x){}end({id,j:t})};
+s.onerror=()=>end({id,err:1});s.src=u+'&callback='+cb;document.head.appendChild(s)})<\/script>`;
+    f.onload = () => ok(f);
+    document.body.appendChild(f); MO_BOX.f = f;
+  });
+}
+addEventListener('message', e => {
+  if (!MO_BOX.f || e.source !== MO_BOX.f.contentWindow) return;
+  const d = e.data || {}, w = MO_BOX.w.get(d.id); if (!w) return;
+  MO_BOX.w.delete(d.id);
+  if (d.err || typeof d.j !== 'string') w.ko(new Error('net')); else try { w.ok(JSON.parse(d.j)); } catch (x) { w.ko(x); }
+});
 function moJsonp(url, ms = 4500) {
   return new Promise((ok, ko) => {
-    const cb = 'moCb' + (++MO.n), s = document.createElement('script');
-    const end = () => { clearTimeout(tm); try { delete window[cb]; } catch (e) { window[cb] = undefined; } s.remove(); };
-    const tm = setTimeout(() => { end(); ko(new Error('timeout')); }, ms);
-    window[cb] = d => { end(); ok(d); }; s.onerror = () => { end(); ko(new Error('net')); };
-    s.src = url + '&callback=' + cb; document.head.appendChild(s);
+    const id = ++MO.n, tm = setTimeout(() => { MO_BOX.w.delete(id); ko(new Error('timeout')); }, ms);
+    MO_BOX.w.set(id, {ok: d => { clearTimeout(tm); ok(d); }, ko: x => { clearTimeout(tm); ko(x); }});
+    moBox().then(f => f.contentWindow.postMessage({id, url}, '*'));
   });
 }
 // on interroge Apple et Deezer ensemble, plus les artistes de Deezer ; on écarte ce qui n'a rien à voir avec ce qu'on a tapé
@@ -19800,7 +19760,7 @@ function moDiscAttach() {
   document.querySelectorAll('#disc-body .ds-sh h2').forEach(h => { if (/plus gardés/.test(h.textContent)) h.textContent = 'Les plus joués à la guitare'; });
   const b = document.querySelector('#disc-body .ds-say .bulle'); if (b) b.textContent = 'Ce soir, on joue quoi ? Voilà les morceaux les plus joués à la guitare.'; } catch (e) {} return r; }; }
 // la page d'un morceau de l'appli passe par la même page
-dsSong = k => { const x = CATALOG[k]; if (x) moSong({k: moKey(x.t, x.a), t: x.t, a: x.a, src: 'cat'}); };
+function dsSong(k) { const x = CATALOG[k]; if (x) moSong({k: moKey(x.t, x.a), t: x.t, a: x.a, src: 'cat'}); }
 
 /* ── la page d'un morceau ── */
 async function moSong(s) {
@@ -19809,11 +19769,11 @@ async function moSong(s) {
   const st = moCovU(s.k, 300);   // pochette d'Apple connue : le lien va chez Apple Music (c'est leur image)
   if (st && !s.artD) { s.art = st; if (s.src !== 'it' || !s.url) { s.url = 'https://music.apple.com/fr/search?term=' + encodeURIComponent(s.t + ' ' + moA1(s.a)); s.src = 'it'; } }
   if (!s.art) s.art = moArts()[s.k] || '';
-  const lis = s.url ? `<a class="mo-lis" href="${esc(s.url)}" target="_blank" rel="noopener">Écouter sur ${s.src === 'dz' ? 'Deezer' : 'Apple Music'} ›</a>` : '';
+  const lis = s.url ? `<a class="mo-lis" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">Écouter sur ${s.src === 'dz' ? 'Deezer' : 'Apple Music'} ›</a>` : '';
   let h = `<div class="ds-head mo-head"><span id="mo-hcv">${moCover(s, 96, 16)}</span><div><h2>${esc(s.t)}</h2><small>${esc(s.a)}${s.y ? ' · ' + esc(s.y) : ''}${x ? (x.capo ? ` · capo ${x.capo}` : ' · sans capo') : ''}</small>${lis}</div></div>`;
   if (x) h += `<div class="ds-best"><div class="ds-bh">${mediSVG('contente', {size: 26})}<b>La version de l’équipe</b><small>préparée par Médi</small></div>
       <div class="ds-bc">${[...new Set(x.ch)].map(esc).join(' · ')}</div>
-      <div class="ds-bs"><span>${dsIc('heart', 14)}${lk ? 1 : 0}</span><span>${dsIc('carnet', 14)}${mine.length ? 'dans ton carnet' : 'pas encore dans ton carnet'}</span><button type="button" class="mp-btn cr" onclick="dsVer(${k})">Ouvrir</button></div></div>`;
+      <div class="ds-bs"><span>${dsIc('heart', 14)}${lk ? 1 : 0}</span><span>${dsIc('carnet', 14)}${mine.length ? 'dans ton carnet' : 'pas encore dans ton carnet'}</span><button type="button" class="mp-btn cr" onclick="dvvVerMedi(${k})">Ouvrir</button></div></div>`;
   h += mine.map(m => `<button type="button" class="ds-last" onclick="dsGoSheet('${m.id}')">${moCover(m.song || {t: m.title}, 42, 10)}<span class="t"><small>Ta version</small><b>${esc(m.title)}</b></span>${dsIc('rt', 16)}</button>`).join('');
   if (!x && !mine.length) {
     h += `<div class="mo-say">${mediSVG('curieuse', {size: 42})}<div><p>Personne ne l’a encore écrite. On la fait ensemble avec un tuto ? Tu notes les accords pendant qu’il joue.</p></div></div>
@@ -19829,7 +19789,7 @@ async function moSong(s) {
   if (!s.art && navigator.onLine !== false) try {   // la vraie pochette, si on la trouve
     const r = (await moOnline(s.t + ' ' + moA1(s.a))).songs.find(r => moKey(r.t, r.a) === s.k);
     if (r && r.art) { moArtSave(s.k, r.art); const c = $('mo-hcv'); if (c) c.innerHTML = moCover({...s, art: r.art}, 96, 16);
-      if (r.url && !s.url) { const d = document.querySelector('#ds-song .mo-head > div'); if (d && !d.querySelector('.mo-lis')) d.insertAdjacentHTML('beforeend', `<a class="mo-lis" href="${esc(r.url)}" target="_blank" rel="noopener">Écouter sur ${r.src === 'dz' ? 'Deezer' : 'Apple Music'} ›</a>`); } }
+      if (r.url && !s.url) { const d = document.querySelector('#ds-song .mo-head > div'); if (d && !d.querySelector('.mo-lis')) d.insertAdjacentHTML('beforeend', `<a class="mo-lis" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">Écouter sur ${r.src === 'dz' ? 'Deezer' : 'Apple Music'} ›</a>`); } }
   } catch (e) {}
 }
 const MO_ARGS = [];
@@ -19867,7 +19827,7 @@ const DBG = {wait: [], rec: null, on: false, txt: '', live: '', now: false, err:
   addEventListener('error', e => push((e.message || 'erreur') + (e.filename ? ` (${String(e.filename).split('/').pop()}:${e.lineno})` : '')));
   addEventListener('unhandledrejection', e => push('promesse : ' + (e.reason && (e.reason.message || e.reason))));
   const ce = console.error; console.error = function () { try { push([...arguments].map(x => x && x.message || x).join(' ')); } catch (e) {} return ce.apply(this, arguments); };
-  if (typeof go === 'function') { const _go = go; go = function (v) { DBG.nav.push(new Date().toTimeString().slice(0, 5) + ' ' + v); if (DBG.nav.length > 8) DBG.nav.shift(); return _go.apply(this, arguments); }; }
+  { const _go = go; go = function (v) { DBG.nav.push(new Date().toTimeString().slice(0, 5) + ' ' + v); if (DBG.nav.length > 8) DBG.nav.shift(); return _go.apply(this, arguments); }; }
 })();
 const DBG_MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg>';
 const dbgTok = () => { try { return localStorage.getItem('gms_dbg_tok') || ''; } catch (e) { return ''; } };
@@ -20037,7 +19997,7 @@ async function dbgOne(n, el) {
   } catch (e) { a.textContent = 'Pas de réseau.'; }
 }
 // le retour du téléphone ferme d'abord le panneau
-if (typeof navCloseTop === 'function') { const _nct = navCloseTop; navCloseTop = function () { if ($('dbg-p')) { dbgClose(); return true; } return _nct.apply(this, arguments); }; }
+{ const _nct = navCloseTop; navCloseTop = function () { if ($('dbg-p')) { dbgClose(); return true; } return _nct.apply(this, arguments); }; }
 
 /* ── 02/12 : « ce que l'accordeur entend » (bêta seulement). Les sons de synthèse ne reproduisent pas ce que Lucas
    vit sur son téléphone (cordes aiguës mal comprises) : ce bouton envoie 8 s du micro de l'accordeur, réduites
@@ -20048,7 +20008,7 @@ function tnCapBtn() {
   const h = $('tuner-strings'); if (!h) return;
   h.insertAdjacentHTML('afterend', '<button type="button" class="btn btn-ghost btn-sm" id="tn-cap" style="margin-top:14px" onclick="tnCap()">Envoyer 8 s d’écoute (test)</button>');
 }
-if (typeof renderTunerStrings === 'function') { const _rts = renderTunerStrings; renderTunerStrings = function () { const r = _rts.apply(this, arguments); try { tnCapBtn(); } catch (e) {} return r; }; }
+{ const _rts = renderTunerStrings; renderTunerStrings = function () { const r = _rts.apply(this, arguments); try { tnCapBtn(); } catch (e) {} return r; }; }
 let tnCapOn = false;
 async function tnCap() {
   if (tnCapOn) return;
@@ -20134,7 +20094,7 @@ function entHomeHTML() {
     <g class="ent-hop"><g transform="translate(60 70)"><path class="ent-pin" d="M0 -26 C-9 -26 -14 -19 -14 -12 C-14 -2 0 10 0 10 C0 10 14 -2 14 -12 C14 -19 9 -26 0 -26 Z"/><circle cx="0" cy="-13" r="5" class="ent-pin-o"/></g></g></svg>`;
   const rhn = ENT.rh ? ENT.rh.n : 'Juste le temps';
   const dcMeta = cur ? `${esc(BLOCS[cur.bi].n)} · ${cur.done} sur ${cur.tot}` : 'Tous tes déclics sont passés';
-  return `<div class="ent-hi home"><span class="ent-drop">${mediSVG('contente', {size: 58, anim: 'still'})}</span><span class="ent-say">On fait quoi aujourd’hui ?</span>${typeof accPill === 'function' ? accPill() : ''}</div>
+  return `<div class="ent-hi home"><span class="ent-drop">${mediSVG('contente', {size: 58, anim: 'still'})}</span><span class="ent-say">On fait quoi aujourd’hui ?</span>${accPill()}</div>
     <button type="button" class="ent-card main" onclick="entGo('met')"><span class="t"><b>Le métronome</b><small>Tes rythmes, tes suites d’accords</small><span class="go">${esc(rhn)} · ${rp.bpm}</span></span>${pend}</button>
     <button type="button" class="ent-card" onclick="entGo('jeux')"><span class="t"><b>Les mini-jeux</b><small>Rythme ninja, accords éclair, l’oreille</small><span class="meta">${df.day === today ? `Défi du jour fait · record ${df.best || 0}` : 'Défi du jour : à faire'}</span></span>${notes}</button>
     <button type="button" class="ent-card" onclick="entGo('dc')"><span class="t"><b>Les déclics</b><small>Passer tes murs, pas à pas</small><span class="meta">${dcMeta}</span></span>${path}</button>
@@ -20313,7 +20273,6 @@ function entDcHTML() {
   SPACE_OF.ent = 'train'; SPACE_OF.labo = 'train'; VIEW_TITLE.ent = 'S’entraîner';   // 02/12 : le Labo s'ouvre depuis S'entraîner, c'est cet onglet qui s'allume (plus Profil)
   if (!NAV_KEEP.includes('ent')) NAV_KEEP.push('ent');
   if (ENT.bpm) rp.bpm = ENT.bpm;
-  goTrain = function () { if (curView === 'ent') { entGo('home'); return; } go('ent'); };
   const _go = go; go = function (w) { const r = _go.apply(this, arguments); if (w === 'ent' && curView === 'ent') { rp.band = false; rp.view = 'home'; rp.g = null; ENT.view = 'home'; ENT.sheet = null; ENT.anim = true; entRender(); } return r; };
   const _rr = rpRender; rpRender = function (keep) { if (entOn()) return entRender(keep); return _rr.apply(this, arguments); };
   const _room = rpRoomHTML; rpRoomHTML = function (o) { if (!entOn()) return _room.apply(this, arguments); return _room(Object.assign({}, o, {solo: true})).replace(/<span class="rp-pause">[^<]*<\/span>/, ''); };
@@ -20380,7 +20339,7 @@ function cgRender() {
     <div class="cg-neck">${cgNeck(ch)}</div>
     <p class="cg-step">${step || (done ? esc(cgTxt(CG)) : '')}</p>
     <div class="cg-at">${CG_AT.map(([v, l]) => `<button type="button" class="${CG.at === v ? 'on' : ''}" onclick="CG.at='${v}';cgRender()">${l}</button>`).join('')}</div>
-    <div class="cg-act"><button type="button" class="cg-pl" onclick="cgPlay()" ${done ? '' : 'disabled'} aria-label="Écouter">${FB_PLAYO}</button><button type="button" class="cg-ok" onclick="cgKeep()" ${done ? '' : 'disabled'}>Garder</button></div></div>`;
+    <div class="cg-act"><button type="button" class="cg-ok" onclick="cgKeep()" ${done ? '' : 'disabled'}>Garder</button></div></div>`;
   fpPopOpen(crChEl(CG.pi, CG.ci), html, 'cg-pop');
 }
 function cgNeck(ch) {   // le manche vu comme une tab : corde 1 (aiguë) en haut ; les points de l'accord, puis le geste en orange
@@ -20413,19 +20372,6 @@ function cgTap(s, f) {
   else if (f === CG.a) return;
   else CG.b = f;
   cgRender();
-  if (CG.b != null) cgPlay();
-}
-function cgPlay() {   // l'accord, puis le geste sur sa corde
-  const ch = cgCh(); if (!ch || !CG.s || CG.b == null) return;
-  const capo = draft.capo || 0, ac = audio(); if (ac.state === 'suspended') ac.resume();
-  const t = ac.currentTime + .05, si = 6 - CG.s, a = CG.a == null ? CG.b : CG.a;
-  try { strumChord(ch, capo, 'D', t, 1); } catch (e) {}
-  const t2 = t + .5;
-  if (CG.t === 'v') { for (let k = 0; k < 6; k++) pluck(fretFreq(si, CG.b, capo) * (k % 2 ? 1.012 : .992), t2 + k * .09, .25, .1); return; }
-  if (CG.t === 'b') { pluck(fretFreq(si, CG.b, capo), t2, .3, .2); pluck(fretFreq(si, CG.b + 2, capo), t2 + .2, .7, .18); return; }
-  pluck(fretFreq(si, a, capo), t2, .35, .22);
-  if (CG.t === 's') { const d = CG.b > a ? 1 : -1; for (let f = a + d; f !== CG.b; f += d) pluck(fretFreq(si, f, capo), t2 + .06 * Math.abs(f - a), .1, .05); }
-  pluck(fretFreq(si, CG.b, capo), t2 + (CG.t === 's' ? .06 * Math.abs(CG.b - a) + .04 : .18), .7, .16);
 }
 function cgKeep() {
   const ch = cgCh(); if (!ch || !CG.s || CG.b == null) return;
@@ -20571,7 +20517,7 @@ function shOpen(e) {
   const nt = shTakes(cur).length + (typeof fpTakes === 'function' ? (cur.parts || []).flatMap(fpTakes).length : 0);   // + les prises du rythme
   const opt = (k, b, s, act, off) => `<button type="button" class="sh-opt${off ? ' off' : ''}"${off ? ' disabled' : ` onclick="${act}"`}><span class="sh-k">${shIc(k)}</span><span class="sh-t"><b>${b}</b><small>${s}</small></span>${off ? '' : '<span class="sh-go" aria-hidden="true">›</span>'}</button>`;
   m.innerHTML = `<div class="sh-box"><div class="ca-grab"></div><h3>Partager</h3>
-    ${opt('vid', 'Ma prise en vidéo', nt ? 'Pour TikTok, Reels, Shorts · accords à l’écran' : 'Enregistre d’abord une prise dans la fiche', 'shClose();shVideo()', !nt)}
+    ${opt('vid', 'Ma prise en vidéo', nt ? 'Pour TikTok, Reels, Shorts · accords à l’écran' : 'Enregistre d’abord une prise dans la fiche', 'shClose();shvOpen()', !nt)}
     ${opt('img', 'La fiche en image', 'Pour WhatsApp, un ami, une story', 'shImage()')}
     ${opt('pdf', 'La fiche en PDF', 'À imprimer, comme « Mon carnet »', 'shClose();printOne()')}
     ${opt('link', 'Le lien de la fiche', 'Bientôt, avec les comptes', '', true)}
@@ -20579,8 +20525,6 @@ function shOpen(e) {
   m.classList.add('on');
 }
 function shClose() { const m = $('sh-pop'); if (m) m.classList.remove('on'); }
-// remplacée par la vidéo de la prise (6B) quand elle sera là
-function shVideo() { toast('La vidéo de ta prise arrive très vite.'); }
 
 /* ── Envoyer un fichier : le menu Partager du téléphone, sinon un téléchargement ── */
 async function shSend(blob, name, title) {
@@ -20644,7 +20588,7 @@ function shChord(x, c, ox, oy, w) {   // un doigté : 6 cordes, 4 cases
 }
 function shDraw(s) {
   const W = 1080, P = 72, COLS = 4, cw = (W - P * 2) / COLS, CH = 300;
-  const simp = typeof FB !== 'undefined' && FB.simp && typeof fsSimp === 'function';
+  const simp = typeof FB !== 'undefined' && FB.simp;
   const parts = (s.parts || []).map((p, i) => ({n: p.name || (s.parts.length > 1 ? 'Partie ' + (i + 1) : ''), rep: +(p.repeat || p.reps || 0), ch: (p.chords || []).map(c => simp ? fsSimp(c) : c)})).filter(p => p.ch.length);
   const meas = document.createElement('canvas').getContext('2d');
   meas.font = shFont(800, 84, 'd'); const tl = shWrap(meas, s.title || 'Ma fiche', W - P * 2).slice(0, 3);
@@ -20730,7 +20674,7 @@ function shvChords(s, opt) {
 /* ── chargement de la prise (vidéo ou audio) + pochette ── */
 function shvCover(s) {
   return new Promise(ok => {
-    let u = ''; try { const d = document.createElement('div'); d.innerHTML = typeof faCover === 'function' ? faCover(s, 200, 36) : ''; const im = d.querySelector('img'); u = im ? im.getAttribute('src') : ''; } catch (e) {}
+    let u = ''; try { const d = document.createElement('div'); d.innerHTML = faCover(s, 200, 36); const im = d.querySelector('img'); u = im ? im.getAttribute('src') : ''; } catch (e) {}
     if (!u) return ok(null);
     const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => ok(im); im.onerror = () => ok(null); im.src = u;
   });
@@ -20934,7 +20878,6 @@ async function shvShare() {
   const ext = /mp4/.test(blob.type) ? 'mp4' : 'webm';
   if (await shSend(blob, shFile(cur, ext), cur.title || 'Ma prise')) toast('La vidéo est prête.');
 }
-shVideo = shvOpen;
 /* ═══════ MÉDI DANS CHAQUE FICHE : UN MINI-COURS (bêta, 02/12) ═══════
    Choix de Lucas sur la maquette https://claude.ai/artifact/28ja71dhNDa4dCWJng3CWq (section 3, variantes 3A + 3B).
    3A : un petit Médi est posé sur le coin de la première partie, avec une pastille (le nombre de choses à voir).
@@ -20980,7 +20923,7 @@ function mcrScan(s) {
   // 2. le barré (le premier de la fiche)
   const bc = seq.find(mcrIsBarre);
   if (bc) {
-    const a = mcrShape(bc), sp = typeof fsSimp === 'function' ? fsSimp(bc) : bc, b = sp !== bc ? mcrShape(sp) : null;
+    const a = mcrShape(bc), sp = fsSimp(bc), b = sp !== bc ? mcrShape(sp) : null;
     const part = parts.find(p => (p.chords || []).includes(bc)), pn = part && /refrain|couplet|pont|intro|solo/i.test(part.name || '') ? ' du ' + part.name.toLowerCase().replace(/\s*\d+$/, '') : '';
     out.push({k: 'barre', t: `Le barré${pn || ' du ' + a.name}`, d: b ? `Le ${a.name} : on le simplifie, ou on l’apprend` : `Le ${a.name} : l’index couché sur les cordes`, a, b});
   }
@@ -21090,14 +21033,14 @@ function mcrClose() {
 function mcrSub(i) { MCR.sub = i; mcrRender(); }
 function mcrBack() { if (MCR.list.length === 1) { mcrClose(); return; } MCR.sub = null; mcrRender(); }
 function mcrReplay() { const w = document.querySelector('.mcr-figw'); if (!w) return; const h = w.innerHTML; w.innerHTML = ''; void w.offsetWidth; w.innerHTML = h; }
-function mcrSimp() { mcrClose(); if (typeof fsSimpToggle === 'function') fsSimpToggle(); }
+function mcrSimp() { mcrClose(); fsSimpToggle(); }
 // le mini-jeu : le défi du jour (Accords éclair) ou le jeu le plus proche, dans S'entraîner (bêta)
 function mcrJeu(k) {
   const g = MCR_GO[k].jeu[0], lv = typeof ENT !== 'undefined' ? ENT.lvl : 1; mcrClose();
-  go('ent'); if (typeof rpGameStart !== 'function') return;
+  go('ent');
   rpGameStart(g, g === 'eclair' ? {lvl: lv + 1, defi: true} : {lvl: lv});
 }
-function mcrMur(k) { mcrClose(); go('ent'); if (typeof entGo === 'function') { ENT.mur = MCR_GO[k].mur; entGo('dc'); } }
+function mcrMur(k) { mcrClose(); go('ent'); ENT.mur = MCR_GO[k].mur; entGo('dc'); }
 
 /* ── Médi posé sur le coin de la première partie ── */
 function mcrMount() {
@@ -21142,7 +21085,7 @@ const flrIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${FLR_IC[k]}</sv
 function flrHead(s) {
   const h = $('flr-head'); if (!h) return;
   const meta = [s.artist && s.artist !== '—' ? esc(s.artist) : '', s.capo > 0 ? 'capo ' + s.capo : 'sans capo', s.tuning && !/^\s*standard\s*$/i.test(s.tuning) ? esc(s.tuning) : '', s.bpm ? 'tempo ' + s.bpm : ''].filter(Boolean).join(' · ');
-  h.innerHTML = `<span class="flr-cv">${typeof faCover === 'function' ? faCover(s, 76, 14) : ''}</span><div class="flr-ht"><h2>${esc(s.title)}</h2><p>${meta}</p></div>`;
+  h.innerHTML = `<span class="flr-cv">${faCover(s, 76, 14)}</span><div class="flr-ht"><h2>${esc(s.title)}</h2><p>${meta}</p></div>`;
   // 02/12 (retour vocal n° 10, maquette N4) : les notes vont DANS les parties (voir viewSheet plus bas) ; ici, seulement s'il n'y a aucune partie.
   const n = $('flr-note'); if (!n) return;
   n.innerHTML = !(s.parts || []).length && (s.memo || '').trim() ? flrNoteHTML(s.memo) : ''; flrNoteFit(n);
@@ -21182,7 +21125,7 @@ function flrArpHTML(p) {
   let out = '';
   for (let r0 = 0; r0 < chs.length; r0 += per) {
     const row = chs.slice(r0, r0 + per), N = row.length * st;
-    let h = row.map((c, m) => (c ? `<span class="cn" style="left:${(m / row.length * 100).toFixed(2)}%">${esc((FB.simp && typeof fsSimp === 'function' ? fsSimp(c) : c).name)}</span>` : '') + (m ? `<span class="bar" style="left:${(m / row.length * 100).toFixed(2)}%"></span>` : '')).join('');
+    let h = row.map((c, m) => (c ? `<span class="cn" style="left:${(m / row.length * 100).toFixed(2)}%">${esc((FB.simp ? fsSimp(c) : c).name)}</span>` : '') + (m ? `<span class="bar" style="left:${(m / row.length * 100).toFixed(2)}%"></span>` : '')).join('');
     h += [1, 2, 3, 4, 5, 6].map(s => `<span class="str s${s}" style="top:${18 + (s - 1) * 7}px"></span>`).join('');
     row.forEach((c, m) => { for (let i = 0; i < st; i++) pArpNotes(a.steps[i], c, a.bass, i).forEach(o => {
       h += `<span class="nt${o.bs ? ' bs' : ''}" style="left:${((m * st + i + .5) / N * 100).toFixed(2)}%;top:${18 + (o.n - 1) * 7}px"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${FLR_PICK}"/></svg></span>`; }); });
@@ -21198,10 +21141,10 @@ function flrAltHTML(p) {
   const chs = p.chords.length ? p.chords : [null], gr = [];
   chs.forEach(c => { const rh = tk ? tk : (c && c.rhythm) || p.rhythm, k = JSON.stringify(rh), g = gr[gr.length - 1];
     if (g && g.k === k) g.n.push(c); else gr.push({k, rh, n: [c]}); });
-  return gr.map(g => { const nm = g.n.filter(Boolean).map(c => esc((FB.simp && typeof fsSimp === 'function' ? fsSimp(c) : c).name)).join(' · ');
+  return gr.map(g => { const nm = g.n.filter(Boolean).map(c => esc((FB.simp ? fsSimp(c) : c).name)).join(' · ');
     return `<div class="flr-ab">${nm ? `<span class="cl">${nm}</span>` : ''}<span class="band">${flrCells(g.rh)}</span></div>`; }).join('');
 }
-const flrNames = p => [...new Set((p.chords || []).map(c => (FB.simp && typeof fsSimp === 'function' ? fsSimp(c) : c).name))].map(esc).join(' · ');
+const flrNames = p => [...new Set((p.chords || []).map(c => (FB.simp ? fsSimp(c) : c).name))].map(esc).join(' · ');
 // sans prise (fiche sans audio, Découvrir) : le lecteur avec seulement les flèches ou l'arpège ; Médi garde son chapeau mais ne tourne pas
 function flrFixHTML(p) {
   const st = flrAltHTML(p); if (!st) return '';
@@ -21357,7 +21300,7 @@ document.addEventListener('keydown', e => {   // au clavier : une seconde en ava
 /* ── lecture ↔ modifier ── */
 function flrSet(m) {
   FLR.mode = m; const v = $('v-sheet'); if (!v) return;
-  if (typeof stopPlay === 'function') stopPlay();
+  stopPlay();
   flrHalt();
   v.classList.toggle('flr', m === 'lire'); v.classList.toggle('flr-ed', m === 'modif');
   if (cur) viewSheet(cur.id, svAll ? null : svPart);   // la fiche se redessine (lecteurs en lecture, rythmes animés en « Modifier »)
@@ -21379,7 +21322,7 @@ function flrDone() { flrSet('lire'); }
   viewSheet = async function (id, k) {
     const v = $('v-sheet'), fresh = id !== FLR.id || !v.classList.contains('on');   // une autre fiche, ou l'écran n'était pas ouvert : on revient en lecture
     if (fresh) FLR.mode = 'lire';
-    if (fresh || FLR.mode === 'lire') { FLR.P = {}; if (fresh) FLR.lire = {}; if (typeof stopPlay === 'function') stopPlay(); }
+    if (fresh || FLR.mode === 'lire') { FLR.P = {}; if (fresh) FLR.lire = {}; stopPlay(); }
     FLR.id = id;
     v.classList.toggle('flr', FLR.mode === 'lire'); v.classList.toggle('flr-ed', FLR.mode === 'modif');   // avant le dessin : pas d'image de l'édition
     const r = await sv(id, k);
@@ -21474,7 +21417,7 @@ function dvvVersions(sk) {
 }
 function dvvOpen(i) {   // toucher une version : la tienne ouvre ta fiche, celle de Médi et les exemples ouvrent D3
   const v = DVV_REG.get(i); if (!v) return;
-  if (v.kind === 'me') dsGoSheet(v.id); else if (v.kind === 'medi') dsVer(v.k); else dvvVerTest(v);
+  if (v.kind === 'me') dsGoSheet(v.id); else if (v.kind === 'medi') dvvVerMedi(v.k); else dvvVerTest(v);
 }
 
 /* ── D1 : l'accueil, plus rangé ── */
@@ -21537,7 +21480,7 @@ function dvvSong(s) {
     <button type="button" class="ds-last" onclick="dpClose($('ds-song'));discGo('${dsQ(s.t)}','${dsQ(s.a)}')"><span class="ds-mur">${dsIc('play', 18)}</span><span class="t"><small>Les tutos</small><b>Apprendre ${esc(s.t)} en vidéo</b></span>${dsIc('rt', 16)}</button>`);
   dvvList();
 }
-if (typeof moSong === 'function') { const _ms = moSong; moSong = function (s) {
+{ const _ms = moSong; moSong = function (s) {
   const p = _ms.apply(this, arguments);   // la grande bulle s'ouvre tout de suite, avant la recherche de la pochette
   try { dvvSong(s); } catch (e) { console.error(e); }
   return p;
@@ -21552,12 +21495,12 @@ function dvvVerHTML(v, o) {
   const pl = v.pr ? `<button type="button" class="dvv-pl" onclick="toast('Prise d’exemple : le mode test ne joue pas de son.')" aria-label="Lire la prise"><span class="dvv-pb"></span><span class="dvv-tr"><i style="width:28%"></i><u style="left:28%"></u></span><span class="dvv-tm">0:31 / 1:52</span></button>` : '';
   const part = `<div class="ds-part dvv-part"><div class="dvv-pn">Les accords${o.rep ? `<span>${esc(o.rep)}</span>` : ''}</div>
     <div class="ds-dgs${ch.length > 4 ? ' dvv-many' : ''}">${ch.map(n => `<div class="ds-dg"><b>${esc(n)}</b>${chordSVG(newChord(n), {size: .72})}</div>`).join('')}</div>${rh ? `<div class="ds-rh">${rh}</div>` : ''}${pl}${o.note && typeof flrNoteHTML === 'function' ? `<div class="flr-pn">${flrNoteHTML(o.note)}</div>` : o.note ? `<div class="dvv-note">${esc(o.note)}</div>` : ''}</div>`;
-  if (typeof flrNoteFit === 'function') setTimeout(() => flrNoteFit($('ds-ver')), 60);
+  setTimeout(() => flrNoteFit($('ds-ver')), 60);
   return head + au + part;
 }
 function dvvVerMedi(k) {
   const x = CATALOG[k]; if (!x) return;
-  const song = {k: moKey(x.t, x.a), t: x.t, a: x.a}, rh = typeof flrFixHTML === 'function' ? flrFixHTML({chords: dvvDistinct(x.ch).map(n => newChord(n)), rhythm: rhFromPat(x.pat)}) : typeof pRhBlocks === 'function' ? pRhBlocks(rhFromPat(x.pat), true) : '';   // 02/12 : le lecteur, face flèches
+  const song = {k: moKey(x.t, x.a), t: x.t, a: x.a}, rh = flrFixHTML({chords: dvvDistinct(x.ch).map(n => newChord(n)), rhythm: rhFromPat(x.pat)});   // 02/12 : le lecteur, face flèches
   const v = {who: 'medi', ti: 'La version de l’appli', ch: dvvDistinct(x.ch), pr: 0};
   const o = dpOpen('ds-ver', dvvVerHTML(v, {x, song, rh, meta: dvvSub(x), auSub: 'Préparée par Médi, à vérifier à l’oreille', note: x.m}) +
     dvvDock(`id="ds-like" onclick="dsLike(${k})"`, `id="ds-add" onclick="dsAdd(${k})"`, ''), 'mp-full ds-ver dvv-ver');
@@ -21587,49 +21530,46 @@ function dvvLikeT(b) { const on = !b.classList.contains('on'); b.classList.toggl
   a.innerHTML = done ? DVV_OK.replace('dvv-stamp', 'dvv-stamp' + (a.dataset.dn === 'false' ? ' go' : '')) + 'Dans ton carnet · Ouvrir' : `${DVV_CARNET}Ajouter à mon carnet`; a.dataset.dn = done;
 }; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.dvv-hm'); if (b) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } });
-dsVer = dvvVerMedi;
 /* ═══════ La fête d'un défi réussi, refaite (bêta, 02/12, retour vocal n° 3) ═══════
    Maquette validée par Lucas : B1 refait (« B1b ») sur https://claude.ai/artifact/UEuEy4LsXCygt5VWxYuaTZ
    Plus de confettis : le badge tombe en tournant et rebondit, trois cercles partent, des rayons pâles tournent derrière,
    le badge flotte avec un reflet, quelques étoiles scintillent ; le chiffre défile, les points de niveau et la barre se remplissent ;
    ton Médi arrive, saute deux fois, puis sa bulle ; « Super ! » (ou « Le mettre » s'il y a une pièce à gagner) et « Voir tous mes défis ».
    Remplace dfCheck (39-9973) : même logique de « déjà vu », seul le dessin change. */
-(function dffInit() {
-  if (typeof dfCheck !== 'function') return;
+function dfCheck() {
   const R = (n, w) => Array.from({length: n}, (_, k) => { const a = k * 360 / n, p = d => [150 + 160 * Math.cos((a + d) * Math.PI / 180), 150 + 160 * Math.sin((a + d) * Math.PI / 180)].map(x => x.toFixed(1)).join(' ');
     return `<path d="M150 150 L${p(-w)} L${p(w)} Z"/>`; }).join('');
   const STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C11 7 13 9 20 10C13 11 11 13 10 20C9 13 7 11 0 10C7 9 9 7 10 0Z"/></svg>';
   const STARS = [[40, 40, 16, 0], [250, 30, 12, .7], [268, 170, 18, 1.3], [28, 190, 12, 1.9], [150, 4, 10, 2.4], [210, 220, 10, .4]]
     .map(([x, y, s, d]) => `<i class="dff-tw" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;animation-delay:${d}s">${STAR}</i>`).join('');
   const FLAME = `<svg viewBox="0 0 24 24" aria-hidden="true">${typeof DF_IC !== 'undefined' && DF_IC.fire || ''}</svg>`;
-  dfCheck = function () {
-    if (!mpGet()) return;
-    const s = dfSt(), cur = {}; DF.forEach(d => cur[d.k] = dfTier(d));
-    s.seen = s.seen || {};
-    if (!DF._sync) { DF._sync = true; DF.forEach(d => { if (d.k !== 'jours') s.seen[d.k] = Math.max(s.seen[d.k] || 0, cur[d.k]); }); dfSave(s); }
-    const d = DF.find(x => cur[x.k] > (s.seen[x.k] || 0)); if (!d || document.querySelector('.dp-ov')) return;
-    const t = cur[d.k], rw = d.rw[t - 1]; s.seen[d.k] = t; dfSave(s);
-    const piece = rw && rw[1] ? (['or', 'neon', 'holo', 'nuit'].includes(rw[1]) ? {mat: rw[1]} : rw[1] === 'et' ? {eye: 'et'} : {[MP_HATS.some(h => h[1] === rw[1]) ? 'hat' : MP_OUTS.some(h => h[1] === rw[1]) ? 'out' : 'acc']: rw[1]}) : {};
-    const say = rw ? `${rw[0]} : c’est à toi. Tu le mets tout de suite ?` : t === 1 ? 'Un badge de plus dans ton carnet. Il y reste pour de bon.' : 'Un niveau de plus. Ça se voit que tu joues.';
-    const was = t > 1 ? d.t[t - 2] : 0, now = d.t[t - 1], v = dfVal(d.k), nxt = t < 3 ? d.t[t] : null;
-    const pc = nxt ? Math.max(4, Math.min(100, Math.round((v - now) / (nxt - now) * 100))) : 100;
-    const pips = [0, 1, 2].map(i => `<span>${i < t ? `<i class="${i === t - 1 ? 'nw' : ''}" style="background:${d.col}"></i>` : ''}</span>`).join('');
-    const o = dpOpen('df-win', `<div class="dff" style="--c:${d.col}">
-      <p class="dff-k">Défi réussi</p>
-      <div class="dff-st"><div class="dff-rays"><div class="dff-br"><svg class="r1" viewBox="0 0 300 300" aria-hidden="true">${R(12, 5)}</svg><svg class="r2" viewBox="0 0 300 300" aria-hidden="true">${R(8, 9)}</svg></div></div>
-        <i class="dff-ring"></i><i class="dff-ring b"></i><i class="dff-ring c"></i>${STARS}
-        <div class="dff-drop"><div class="dff-fl"><div class="dff-disc">${dfBadge(d, 150, t)}<i class="dff-sh"></i></div></div></div></div>
-      <div class="dff-pips dff-in">${pips}</div>
-      <h2 class="dff-t dff-in">${esc(d.n)} : <span class="dff-odo"><span>${was}${esc(d.u)}<br>${now}${esc(d.u)}</span></span></h2>
-      <div class="dff-pg dff-in">${nxt ? `<div class="dff-bar"><i style="--w:${pc}%"></i></div><p>${v} sur ${nxt} pour le niveau ${t + 1}</p>` : '<p>Niveau maximum. Chapeau.</p>'}</div>
-      <div class="dff-sp"></div>
-      <div class="dff-me"><div class="dff-hop"><div class="dff-sw">${mpSVG(mpMe(piece), 70)}</div></div><p class="dff-say">${esc(say)}</p></div>
-      ${rw && rw[1] ? `<button type="button" class="dff-go" onclick="dfWear(${JSON.stringify(piece).replace(/"/g, '&quot;')})">Le mettre<i></i></button><button type="button" class="dff-more" onclick="dpClose($('df-win'))">Plus tard</button>`
-        : `<button type="button" class="dff-go" onclick="dpClose($('df-win'))">Super !<i></i></button><button type="button" class="dff-more" onclick="dpClose($('df-win'));setTimeout(dfOpen,280)">${FLAME}Voir tous mes défis</button>`}
-    </div>`, 'mp-full dff-ov');
-    return o;
-  };
-})();
+
+  if (!mpGet()) return;
+  const s = dfSt(), cur = {}; DF.forEach(d => cur[d.k] = dfTier(d));
+  s.seen = s.seen || {};
+  if (!DF._sync) { DF._sync = true; DF.forEach(d => { if (d.k !== 'jours') s.seen[d.k] = Math.max(s.seen[d.k] || 0, cur[d.k]); }); dfSave(s); }
+  const d = DF.find(x => cur[x.k] > (s.seen[x.k] || 0)); if (!d || document.querySelector('.dp-ov')) return;
+  const t = cur[d.k], rw = d.rw[t - 1]; s.seen[d.k] = t; dfSave(s);
+  const piece = rw && rw[1] ? (['or', 'neon', 'holo', 'nuit'].includes(rw[1]) ? {mat: rw[1]} : rw[1] === 'et' ? {eye: 'et'} : {[MP_HATS.some(h => h[1] === rw[1]) ? 'hat' : MP_OUTS.some(h => h[1] === rw[1]) ? 'out' : 'acc']: rw[1]}) : {};
+  const say = rw ? `${rw[0]} : c’est à toi. Tu le mets tout de suite ?` : t === 1 ? 'Un badge de plus dans ton carnet. Il y reste pour de bon.' : 'Un niveau de plus. Ça se voit que tu joues.';
+  const was = t > 1 ? d.t[t - 2] : 0, now = d.t[t - 1], v = dfVal(d.k), nxt = t < 3 ? d.t[t] : null;
+  const pc = nxt ? Math.max(4, Math.min(100, Math.round((v - now) / (nxt - now) * 100))) : 100;
+  const pips = [0, 1, 2].map(i => `<span>${i < t ? `<i class="${i === t - 1 ? 'nw' : ''}" style="background:${d.col}"></i>` : ''}</span>`).join('');
+  const o = dpOpen('df-win', `<div class="dff" style="--c:${d.col}">
+    <p class="dff-k">Défi réussi</p>
+    <div class="dff-st"><div class="dff-rays"><div class="dff-br"><svg class="r1" viewBox="0 0 300 300" aria-hidden="true">${R(12, 5)}</svg><svg class="r2" viewBox="0 0 300 300" aria-hidden="true">${R(8, 9)}</svg></div></div>
+      <i class="dff-ring"></i><i class="dff-ring b"></i><i class="dff-ring c"></i>${STARS}
+      <div class="dff-drop"><div class="dff-fl"><div class="dff-disc">${dfBadge(d, 150, t)}<i class="dff-sh"></i></div></div></div></div>
+    <div class="dff-pips dff-in">${pips}</div>
+    <h2 class="dff-t dff-in">${esc(d.n)} : <span class="dff-odo"><span>${was}${esc(d.u)}<br>${now}${esc(d.u)}</span></span></h2>
+    <div class="dff-pg dff-in">${nxt ? `<div class="dff-bar"><i style="--w:${pc}%"></i></div><p>${v} sur ${nxt} pour le niveau ${t + 1}</p>` : '<p>Niveau maximum. Chapeau.</p>'}</div>
+    <div class="dff-sp"></div>
+    <div class="dff-me"><div class="dff-hop"><div class="dff-sw">${mpSVG(mpMe(piece), 70)}</div></div><p class="dff-say">${esc(say)}</p></div>
+    ${rw && rw[1] ? `<button type="button" class="dff-go" onclick="dfWear(${JSON.stringify(piece).replace(/"/g, '&quot;')})">Le mettre<i></i></button><button type="button" class="dff-more" onclick="dpClose($('df-win'))">Plus tard</button>`
+      : `<button type="button" class="dff-go" onclick="dpClose($('df-win'))">Super !<i></i></button><button type="button" class="dff-more" onclick="dpClose($('df-win'));setTimeout(dfOpen,280)">${FLAME}Voir tous mes défis</button>`}
+  </div>`, 'mp-full dff-ov');
+  return o;
+}
 /* ═══════ La page d'un morceau, V4a (bêta, 02/12, retour vocal n° 9) ═══════
    Maquette validée par Lucas : V4a sur https://claude.ai/artifact/UEuEy4LsXCygt5VWxYuaTZ
    En haut « Apprendre en 1 minute » : une rangée de Shorts YouTube (titre posé sur l'image, sans le nom de la chaîne), puis les versions,
@@ -21682,7 +21622,7 @@ async function dvsFetch(sk, s, key) {
 function dvsYT() { const s = DVS.s; if (!s) return; window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(dvsQ(s) + ' #shorts'), '_blank', 'noopener'); }
 function dvsPlay(j) {
   const v = DVS.l && DVS.l[j]; if (!v) return;
-  if (!v.id) { window.open(v.url, '_blank', 'noopener'); return; }
+  if (!v.id) { const u = safeUrl(v.url); if (u) window.open(u, '_blank', 'noopener'); return; }
   dpOpen('dvs-play', `<div class="dvs-vid"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="${esc(v.t || 'Short YouTube')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>${v.t ? `<p class="dvs-vt">${esc(v.t)}</p>` : ''}`, 'mp-full dvs-pov');
 }
 function dvsPaste() {
@@ -21698,10 +21638,9 @@ async function dvsAdd() {
   if (a.some(x => x.url === u || (id && x.id === id))) { toast('Déjà sur la page'); dpClose($('dvs-lk')); return; }
   const v = {url: u, id: id || '', t: ''}; a.unshift(v); LS.set('gms_shorts_lnk', L);
   dpClose($('dvs-lk')); dvsRow(); toast('Ajouté au morceau.');
-  if (id && typeof ytMeta === 'function') { const m = await ytMeta(id); if (m && m.t) { v.t = m.t; LS.set('gms_shorts_lnk', L); dvsRow(); } }
+  if (id) { const m = await ytMeta(id); if (m && m.t) { v.t = m.t; LS.set('gms_shorts_lnk', L); dvsRow(); } }
 }
 (function dvsInit() {
-  if (typeof dvvSong !== 'function') return;
   const _ds = dvvSong;
   dvvSong = function (s) {
     const r = _ds.apply(this, arguments);
@@ -21775,7 +21714,7 @@ function lb3Decorate() {
     }
   });
 }
-function lb3Cale() { const b = window.event && window.event.target && window.event.target.closest('.part-card'); if (b && typeof calOpen === 'function') calOpen(+b.dataset.i); }
+function lb3Cale() { const b = window.event && window.event.target && window.event.target.closest('.part-card'); if (b) calOpen(+b.dataset.i); }
 function lb3Open(i) { draft.parts.forEach((p, k) => { p.collapsed = k !== i; }); renderParts(); }
 function lb3Name(i, t) {
   const p = draft.parts[i]; if (!p) return;
@@ -21934,7 +21873,7 @@ function pfeStart(el, pin, e0) {
     if (curView === 'plus') renderPlus();
   }};
 }
-if (typeof pfBind === 'function') { const _pb = pfBind; pfBind = function () {
+{ const _pb = pfBind; pfBind = function () {
   // Mes fiches : un toucher ouvre la fiche, un appui long fait glisser
   document.querySelectorAll('#plus-body .pf-grid:not(.tk) .prf-song').forEach(b => pfeHold(b, b.dataset.id, () => viewSheet(b.dataset.id)));
   // Mes prises : un toucher lit la prise, un appui long fait glisser
@@ -22035,7 +21974,6 @@ const L1C = {id: null, nb: -1};
 function l1cRename() { const b = $('fp-pop') && $('fp-pop').querySelector('.l1c-nm .fp-nm'); if (b) b.click(); }
 async function l1cShare(id) {
   const m = (cur.media || []).find(x => x.id === id); fpPopClose();
-  if (typeof shvOpen !== 'function') return;
   await shvOpen();
   const i = m && SHV.opts ? SHV.opts.findIndex(o => o.id === m.mediaId) : -1; if (i > 0) shvPick(i);
 }
@@ -22436,9 +22374,10 @@ function cpaDecorate() {
   document.querySelectorAll('#parts-ed .part-card').forEach(card => {
     const i = +card.dataset.i, p = draft.parts[i]; if (!p || p.collapsed) return;
     card.classList.add('cpa');
-    card.querySelectorAll('.cr-swr').forEach(e => e.remove());   // l'ancien interrupteur Gratter / Arpège
-    if (cpaFull(p) || card.querySelector('.cpa-sw')) return;
-    const h = card.querySelector('.pc-h'); if (h) h.insertAdjacentHTML('afterend', cpaWayHTML(p, i));
+    card.querySelectorAll('.cr-swr, .cpa-wh').forEach(e => e.remove());
+    if (!card.querySelector('.cpa-sw')) { const h = card.querySelector('.pc-h'); if (h) h.insertAdjacentHTML('afterend', cpaWayHTML(p, i)); }
+    const add = card.querySelector('.ed-ct.add');
+    if (add && p.arpm) { add.classList.add('cpm-add'); add.innerHTML = '<span>+</span>Arpège'; add.setAttribute('aria-expanded', 'false'); }
   });
 }
 
@@ -22689,7 +22628,7 @@ function rfSheetDress() {
   const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { rfDecorate(); rfCalDress(); } catch (e) {} return r; };
   const _vs = viewSheet; viewSheet = async function () { const r = await _vs.apply(this, arguments); try { rfSheetDress(); } catch (e) {} return r; };
   // Médi ne fait pas de mini-cours sur un arpège (ce n'est pas un doigté)
-  if (typeof mcrScan === 'function') { const _m = mcrScan; mcrScan = function (s) { return _m.call(this, s && Object.assign({}, s, {parts: (s.parts || []).map(p => Object.assign({}, p, {chords: (p.chords || []).filter(c => !rfIs(c))}))})); }; }
+  { const _m = mcrScan; mcrScan = function (s) { return _m.call(this, s && Object.assign({}, s, {parts: (s.parts || []).map(p => Object.assign({}, p, {chords: (p.chords || []).filter(c => !rfIs(c))}))})); }; }
   addEventListener('scroll', rfTipOff, {passive: true, capture: true});
 })();
 /* ═══════ Créer (bêta, 03/12, Lucas : « je ne vois pas où ajouter mes prises ») : « Mes prises » juste au-dessus des Tutos ═══════
@@ -22723,7 +22662,7 @@ function crMpRec(el) {
    L'ancien S'entraîner reste dans le Labo (?beta). */
 function flrEdit() {
   if (!cur) { flrSet('modif'); return; }
-  stopPlay(); if (typeof flrHalt === 'function') flrHalt();
+  stopPlay(); flrHalt();
   editSheet(cur.id);
   const t = $('ed-title'); if (t) t.textContent = 'Modifier';
 }
@@ -22836,13 +22775,13 @@ function cofLinkRender() {
     ${L.k === 'song' ? `<input class="cof-q" id="cof-q" value="${esc(L.q)}" placeholder="Cherche un titre" aria-label="Le titre du morceau" oninput="COF.link.q=this.value;COF.link.song=this.value.trim()?{t:this.value.trim()}:null;cofLinkRes()">
       <div class="cof-res" id="cof-res">${cofResHTML(res)}</div>` : ''}
     ${opt('sheet', mediSVG('contente', {size: 22, anim: 'still'}), 'Une de mes fiches', 'elle ira dans ses prises')}
-    ${L.k === 'sheet' ? `<div class="cof-shs">${shs.map(s => `<button type="button" class="${L.sid === s.id ? 'on' : ''}" onclick="COF.link.sid='${s.id}';cofLinkRender()">${typeof dsPoch === 'function' ? dsPoch(s.title, 56, 12) : ''}<b>${esc(s.title)}</b></button>`).join('')}</div>` : ''}
+    ${L.k === 'sheet' ? `<div class="cof-shs">${shs.map(s => `<button type="button" class="${L.sid === s.id ? 'on' : ''}" onclick="COF.link.sid='${s.id}';cofLinkRender()">${dsPoch(s.title, 56, 12)}<b>${esc(s.title)}</b></button>`).join('')}</div>` : ''}
     ${opt('none', '<span class="dsh"></span>', 'Rien', 'je la garde comme ça')}
     <button type="button" class="rf-ok cof-ok" onclick="cofLinkSave()">Garder</button>`;
 }
 function cofResHTML(res) {
   const L = COF.link;
-  return res.map(x => `<button type="button" class="${L.song && L.song.t === x.t ? 'on' : ''}" onclick="COF.link.song={t:${esc(JSON.stringify(x.t))},a:${esc(JSON.stringify(x.a || ''))}};COF.link.q=COF.link.song.t;cofLinkRender()">${typeof dsPoch === 'function' ? dsPoch(x.t, 40, 9) : ''}<span><b>${esc(x.t)}</b><small>${esc(x.a || '')}</small></span></button>`).join('');
+  return res.map(x => `<button type="button" class="${L.song && L.song.t === x.t ? 'on' : ''}" onclick="COF.link.song={t:${esc(JSON.stringify(x.t))},a:${esc(JSON.stringify(x.a || ''))}};COF.link.q=COF.link.song.t;cofLinkRender()">${dsPoch(x.t, 40, 9)}<span><b>${esc(x.t)}</b><small>${esc(x.a || '')}</small></span></button>`).join('');
 }
 function cofLinkRes() {
   const r = $('cof-res'); if (!r) return; const L = COF.link, N = s => (typeof hmN === 'function' ? hmN(s) : String(s || '').toLowerCase()), q = N(L.q), seen = new Set();
@@ -22871,7 +22810,6 @@ async function cofLinkSave() {
   if (!NAV_KEEP.includes('cof')) NAV_KEEP.push('cof');
   document.querySelectorAll('#tb-train span, #tb-train > :not(svg)').forEach(e => { if (/entra/i.test(e.textContent)) e.textContent = 'Coffre'; });
   const nl = $('nl-train'); if (nl && nl.lastChild && nl.lastChild.nodeType === 3) nl.lastChild.textContent = 'Coffre';
-  goTrain = function () { go('cof'); };
   const _go = go; go = function (w) {
     if (curView === 'cof' && w !== 'cof') { if (cofIsBox(cur)) cur = COF.cur0; cofLinkClose(); }
     const r = _go.apply(this, arguments); if (w === 'cof' && curView === 'cof') cofRender(); return r;
@@ -22888,7 +22826,7 @@ async function cofLinkSave() {
     }
     return _vs.apply(this, arguments);
   };
-  if (typeof fpPerso === 'function') { const _p = fpPerso; fpPerso = function () { if (curView === 'cof') { COF.live = false; if (!$('fp-pop')) cofRender(); return; } return _p.apply(this, arguments); }; }
+  { const _p = fpPerso; fpPerso = function () { if (curView === 'cof') { COF.live = false; if (!$('fp-pop')) cofRender(); return; } return _p.apply(this, arguments); }; }
   // l'enregistrement abandonné : la fiche d'avant redevient la fiche en cours
   const _pc = fpPopClose; fpPopClose = function () { const r = _pc.apply(this, arguments); if (curView === 'cof' && COF.rec) setTimeout(() => { if (COF.rec && !FP.R && !$('fp-pop') && !$('fp-cam')) { COF.rec = false; cofRender(); } }, 400); return r; };
 })();
@@ -23017,7 +22955,7 @@ function r1Rows(r) {   // une ligne par mesure ; 12 ou 16 cases : coupée en deu
 function r1Bar(r) {
   const p = wePart(), {rows, spb} = r1Rows(r), ch = p.chords.filter(c => c && c.name);
   // 03/12 (Lucas) : pas calés = une simple ligne « G · C · D · Em » ; calés sur les flèches = chacun sur sa case
-  const n = r.cells.length, pts = !p.rec && typeof pbCal === 'function' ? pbCal(p, 'arw') : null;
+  const n = r.cells.length, pts = !p.rec ? pbCal(p, 'arw') : null;
   const at = pts ? pts.map(o => ({c: p.chords[o.c], a: o.a != null ? o.a : Math.min(n - 1, Math.round(o.x * n))})) : null;
   const line = !at && ch.length ? `<div class="r1-chs">${ch.map(c => esc(c.name)).join(' · ')}</div>` : '';
   const hint = !at && ch.length > 1 ? `<p class="r1-calh">Cale tes accords pour les poser sur les bons temps.</p>` : '';
@@ -23109,7 +23047,7 @@ function r1Stop() {
    3. L'infobulle d'un accord : une case « Arpège » parmi les embellissements (l'accord est égrené, les notes une à une : ch.eg),
       « Modifier l'accord » entre le nom et la poubelle, et une poubelle refaite.
    4. L'onglet Coffre : le coffre aux yeux de Médi (C4, https://claude.ai/artifact/86GjYWs2QUuZ8vrCeGztkT). */
-const pbNm = c => esc(((typeof FB !== 'undefined' && FB.simp && typeof fsSimp === 'function') ? fsSimp(c) : c).name || '?');
+const pbNm = c => esc(((typeof FB !== 'undefined' && FB.simp) ? fsSimp(c) : c).name || '?');
 
 /* ── 1. les accords calés, dans la fiche ── */
 function pbCal(p, k) {   // les accords posés (k = 'snd' sur la prise, 'arw' sur les flèches), triés
@@ -23229,7 +23167,6 @@ const FH_TUN = `<span class="acc-w"><svg viewBox="0 0 24 24" aria-hidden="true">
 const FH_MET = () => COF_MET();
 const fhTools = () => `<span class="fh-tools"><button type="button" class="fh-t" onclick="go('tuner')" aria-label="Accordeur" title="Accordeur">${FH_TUN}</button><button type="button" class="fh-t" onclick="typeof cofMetro==='function'?cofMetro():go('metro')" aria-label="Métronome" title="Métronome">${FH_MET()}</button></span>`;
 const FH_X = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>';
-const FH_BOOK = '<svg viewBox="0 0 28 28" aria-hidden="true"><path class="pg" d="M6 4.5h13.5a2.5 2.5 0 0 1 2.5 2.5v16.5H8.5A2.5 2.5 0 0 1 6 21z"/><path class="sp" d="M6 21a2.5 2.5 0 0 1 2.5-2.5H22"/><g transform="translate(10.4 7.2) scale(.036)"><path class="pk" d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z"/></g></svg>';
 
 /* ── la liste : la croix, la pochette ── */
 function fhDress() {
@@ -23275,7 +23212,7 @@ function fhRender() {
   m.innerHTML = `<div class="sh-box fh-box"><div class="ca-grab"></div>
     <div class="fh-hd"><h3>Mon carnet</h3><button type="button" class="fh-all" onclick="fhAll()">${all ? 'Aucun' : 'Tout'}</button></div>
     ${mediBulle('contente', n ? `${n} morceau${n > 1 ? 'x' : ''} dans ton carnet. Tu le veux comment ?` : 'Coche les morceaux à mettre dans ton carnet.', {size: 34, cls: 'fh-say'})}
-    <div class="fh-list">${sheets.map(s => `<button type="button" class="fh-it${FH.sel.has(s.id) ? ' on' : ''}" data-id="${s.id}" role="checkbox" aria-checked="${FH.sel.has(s.id)}" onclick="fhTog('${s.id}')">${typeof faCover === 'function' ? faCover(s, 56, 10) : ''}<span class="tx"><b>${esc(s.title)}</b><small>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</small></span><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>`).join('')}</div>
+    <div class="fh-list">${sheets.map(s => `<button type="button" class="fh-it${FH.sel.has(s.id) ? ' on' : ''}" data-id="${s.id}" role="checkbox" aria-checked="${FH.sel.has(s.id)}" onclick="fhTog('${s.id}')">${faCover(s, 56, 10)}<span class="tx"><b>${esc(s.title)}</b><small>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</small></span><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>`).join('')}</div>
     ${opt('img', 'Le carnet en images', 'Une image par fiche, pour WhatsApp ou une story', 'fhImages()')}
     ${opt('pdf', 'Le carnet en PDF', 'À imprimer, avec un sommaire', 'fhPdf()')}
     <button type="button" class="sh-x" onclick="fhClose()">Fermer</button></div>`;
@@ -23326,19 +23263,11 @@ async function fhSend() {
   for (const f of files) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); await new Promise(r => setTimeout(r, 250)); }
   fhClose(); toast(files.length > 1 ? 'Les images sont dans tes téléchargements.' : 'L’image est dans tes téléchargements.');
 }
-function fhNudge() {   // le logo du carnet, à droite de l'encart de Médi (le message « Mon carnet » du carrousel n'est plus utile)
-  const nd = document.querySelector('#resume-wrap .fs-nd'); if (!nd || nd.querySelector('.fh-cb')) return;
-  const sl = [...nd.querySelectorAll('.fs-sl')], cs = sl.find(x => /startPrintPick/.test(x.innerHTML));
-  if (cs && sl.length > 1) { const on = cs.classList.contains('on'); cs.remove(); if (on) { const f = nd.querySelector('.fs-sl'); if (f) { f.classList.add('on'); f.removeAttribute('aria-hidden'); } } }
-  nd.insertAdjacentHTML('beforeend', `<button type="button" class="fh-cb" onclick="event.stopPropagation();fhCarnet()" aria-label="Créer mon carnet">${FH_BOOK}<span>Mon carnet</span></button>`);
-}
 
 (function fhInit() {
   document.body.classList.add('fh-on');
   ['#v-home .hm-top', '#v-disc .hm-top'].forEach(q => { const t = document.querySelector(q); if (t && !t.querySelector('.fh-tools')) t.insertAdjacentHTML('beforeend', fhTools()); });
-  startPrintPick = fhCarnet;   // « Mon carnet » partout : le nouveau choix des morceaux
-  const _rh = renderHome; renderHome = function () { const r = _rh.apply(this, arguments); try { fhDress(); fhNudge(); } catch (e) {} return r; };
-  if (typeof fsNudge === 'function') { const _n = fsNudge; fsNudge = function () { const r = _n.apply(this, arguments); try { fhNudge(); } catch (e) {} return r; }; }
+  const _rh = renderHome; renderHome = function () { const r = _rh.apply(this, arguments); try { fhDress(); } catch (e) {} return r; };
 })();
 /* ═══════ MENU CRÉER « S1 » + BANDEAU DU CARNET « B3 » (bêta, 03/12) ═══════
    Maquette https://claude.ai/artifact/FW7detLRd9ihNfeEakD9yi, choix de Lucas : S1 et B3.
@@ -23354,7 +23283,7 @@ const S1_EYES = '<g class="s1-ey"><rect x="72" y="64" width="20" height="42" rx=
 const s1Medi = (x, y, s, cls) => `<g class="${cls}"><g transform="translate(${x} ${y}) scale(${s})"><g transform="rotate(-14 100 110)"><path class="s1-bd" d="${S1_BODY}"/>${S1_EYES}</g></g></g>`;
 const S1_PEN = () => `<svg class="s1-ic" viewBox="0 0 210 210" aria-hidden="true">${s1Medi(-6, 16, .7, 's1-rise')}<g class="s1-pen"><g transform="rotate(32 160 110)"><rect class="s1-pb" x="150" y="44" width="22" height="104" rx="6"/><path class="s1-pt" d="M150 148l11 26 11-26z"/></g></g><path class="s1-line" d="M70 196 q14 -12 28 0 t28 0 t28 0 t28 0"/></svg>`;
 const S1_TUTO = () => `<svg class="s1-ic" viewBox="0 0 210 210" aria-hidden="true">${s1Medi(-10, 30, .66, 's1-look')}<rect class="s1-sc" x="98" y="46" width="102" height="74" rx="14"/><path class="s1-tri" d="M139 66v34l28-17z"/><path class="s1-ft" d="M149 120v36M128 158h42"/></svg>`;
-if (typeof caBetaHTML === 'function') {
+{
   const _ca = caBetaHTML;
   caBetaHTML = function () {
     const h = _ca.apply(this, arguments);    return h.replace(/<span class="ca-i cr">[\s\S]*?<\/svg><\/span>/, `<span class="ca-i cr s1">${S1_PEN()}</span>`)
@@ -23366,7 +23295,7 @@ function s1Play() {
   m.querySelectorAll('.s1-ic').forEach((s, k) => { s.classList.remove('go'); void s.getBoundingClientRect(); clearTimeout(s._t);
     s._t = setTimeout(() => { s.classList.add('go'); }, 260 + k * 350); });
 }
-if (typeof createAsk === 'function') { const _c = createAsk; createAsk = function () { const r = _c.apply(this, arguments); try { s1Play(); } catch (e) {} return r; }; }
+{ const _c = createAsk; createAsk = function () { const r = _c.apply(this, arguments); try { s1Play(); } catch (e) {} return r; }; }
 
 /* ── B3 : le bandeau du carnet ── */
 const B3 = {last: 0};
@@ -23384,11 +23313,10 @@ function fhB3Play() {
 }
 function fhB3Tap(e) {
   if (e) e.stopPropagation();
-  fhB3Play(); setTimeout(() => { if (typeof fhCarnet === 'function') fhCarnet(); }, 380);
+  fhB3Play(); setTimeout(() => { fhCarnet(); }, 380);
 }
 function fhB3Render() {
   const w = $('resume-wrap'); if (!w) return;
-  if (typeof fsN !== 'undefined') clearTimeout(fsN.t);
   if (!(typeof sheets !== 'undefined' && sheets.length >= 2)) { w.innerHTML = ''; return; }
   if (!w.querySelector('.fh-b3')) w.innerHTML = b3HTML();
   const home = $('v-home');
@@ -23396,11 +23324,7 @@ function fhB3Render() {
   else { const b = w.querySelector('.fh-b3'); if (b && !b.classList.contains('go')) b.classList.add('done'); }
 }
 (function b3Init() {
-  if (typeof fsNudge !== 'function') return;
-  const _n = fsNudge; fsNudge = function () { try { fhB3Render(); } catch (e) { return _n.apply(this, arguments); } };
-  if (typeof fhNudge === 'function') fhNudge = function () {};   // l'ancien bouton « Mon carnet » n'est plus mis
   const _g = go; go = function (v) { const r = _g.apply(this, arguments); try { if (v === 'home') setTimeout(() => { if (Date.now() - B3.last > 30000) fhB3Play(); }, 300); } catch (e) {} return r; };
-  if (document.querySelector('#resume-wrap .fs-nd')) fhB3Render();
 })();
 /* ═══════ Créer (bêta, 03/12, retour de Lucas) : la partie en Arpège = le nouvel arpège, et on peut revenir aux accords ═══════
    - « Arpège » ne passe plus par l'ancien éditeur (mesures, six lignes sous la partie) : la partie garde son rythme
@@ -23437,17 +23361,6 @@ cpaWay = function (i, w) {
   if (typeof CA !== 'undefined') CA.sel = null;
   renderParts();
 };
-cpaDecorate = function () {
-  if (!cpaOn()) return;
-  document.querySelectorAll('#parts-ed .part-card').forEach(card => {
-    const i = +card.dataset.i, p = draft.parts[i]; if (!p || p.collapsed) return;
-    card.classList.add('cpa');
-    card.querySelectorAll('.cr-swr, .cpa-wh').forEach(e => e.remove());
-    if (!card.querySelector('.cpa-sw')) { const h = card.querySelector('.pc-h'); if (h) h.insertAdjacentHTML('afterend', cpaWayHTML(p, i)); }
-    const add = card.querySelector('.ed-ct.add');
-    if (add && p.arpm) { add.classList.add('cpm-add'); add.innerHTML = '<span>+</span>Arpège'; add.setAttribute('aria-expanded', 'false'); }
-  });
-};
 // « + Arpège » : un arpège de plus, ouvert tout de suite
 { const _t = cpToggle; cpToggle = function (ctx, pi) {
   const p = ctx === 'ed' && draft && pi != null && draft.parts[pi];
@@ -23461,7 +23374,7 @@ cpaDecorate = function () {
 // 03/12 (Lucas) : l'écran de l'arpège se baisse au doigt pour le fermer, comme « + Accord »
 { const _o = rfOpen; rfOpen = function () {
   const r = _o.apply(this, arguments);
-  try { const h = $('rf-sh'); if (h && !h._sw && typeof crSwipe === 'function') { h._sw = 1; crSwipe(h, rfClose); } } catch (e) {}
+  try { const h = $('rf-sh'); if (h && !h._sw) { h._sw = 1; crSwipe(h, rfClose); } } catch (e) {}
   return r;
 }; }
 /* ═══════ La fiche en image (Partager, Mon carnet) : avec les rythmes (bêta, 03/12, Lucas : « il faut juste ajouter les rythmes ») ═══════
@@ -23505,7 +23418,7 @@ function shRhDraw(x, r, ox, oy, inner) {
 { const _d = shDraw; shDraw = function (s) {
   try {
     const W = 1080, P = 72, COLS = 4, cw = (W - P * 2) / COLS, CH = 300, inner = W - P * 2;
-    const simp = typeof FB !== 'undefined' && FB.simp && typeof fsSimp === 'function';
+    const simp = typeof FB !== 'undefined' && FB.simp;
     const isRf = c => typeof rfIs === 'function' && rfIs(c);
     const parts = (s.parts || []).map((p, i) => ({n: p.name || (s.parts.length > 1 ? 'Partie ' + (i + 1) : ''), rep: +(p.repeat || p.reps || 0),
       ch: (p.chords || []).filter(c => c.name && !isRf(c)).map(c => simp ? fsSimp(c) : c), rh: shRh(p)})).filter(p => p.ch.length || p.rh);
@@ -23569,7 +23482,6 @@ function cgqHTML() {
 
 /* 03/12 (Lucas) : dans les embellissements, plus de bouton ▶ ni de sons de synthèse (ni en touchant le manche, ni
    Médi « Écouter » à côté du nom de l'accord) ; et la corbeille ne passe plus sous la croix de l'infobulle. */
-cgPlay = function () {};
 { const _r = cgRender; cgRender = function () {
   const r = _r.apply(this, arguments);
   try { const pl = document.querySelector('#fp-pop .cg-pl'); if (pl) pl.remove(); } catch (e) {}
@@ -24041,20 +23953,8 @@ function navxSwipe(el, close) {
 /* ── 03/12, 2e tour (choix de Lucas) : une pochette qui ne vient pas → la pochette de Médi, partout ── */
 // image vide ou toute d'une couleur, image cassée sans « error », ou image qui n'arrive pas (réseau lent, hors ligne)
 { const _e = moCvErr; moCvErr = function (el) { if (el && el.parentNode) return _e.apply(this, arguments); }; }
-{ const _l = moCvLoad; moCvLoad = function (el) {
-  if (!el.naturalWidth || el.naturalWidth < 8) return moCvErr(el);
-  try {
-    const n = 16, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d', {willReadFrequently: true});
-    g.drawImage(el, 0, 0, n, n); const d = g.getImageData(0, 0, n, n).data; let lo = 765, hi = 0;
-    for (let i = 0; i < d.length; i += 4) { const v = d[i] + d[i + 1] + d[i + 2]; if (v < lo) lo = v; if (v > hi) hi = v; }
-    if (hi - lo < 30) return moCvErr(el);   // une seule couleur : pas une vraie pochette
-  } catch (e) {}
-  const r = _l.apply(this, arguments);
-  // le cadre : 7 % de la pochette elle-même (en %, le padding suit la largeur du parent : dans Mon carnet l'image disparaissait)
-  if (el.classList.contains('mo-fr')) el.style.padding = Math.max(2, Math.round((+el.getAttribute('width') || el.clientWidth || 44) * .07)) + 'px';
-  return r;
-}; }
 setInterval(() => {
+  if (document.hidden) return;
   const now = Date.now(), off = navigator.onLine === false;
   document.querySelectorAll('img.mo-cv').forEach(el => {
     if (el.complete) { if (!el.naturalWidth && el.getAttribute('src')) moCvErr(el); return; }
@@ -24064,6 +23964,148 @@ setInterval(() => {
     if (off || now - el._t0 > 6000) moCvErr(el);
   });
 }, 2000);
+/* ═══════ Comptes (04/12, choix de Lucas : Supabase) : connexion Google, ou e-mail + code à 6 chiffres (sans mot de passe).
+   Sans SDK : l'API d'auth de Supabase en fetch. SB_URL / SB_KEY = l'adresse du projet et sa clé publique « anon » : elle est faite pour être
+   dans l'appli (elle désigne le projet, elle ne donne aucun droit) ; ce sont les règles RLS de Supabase qui protègent les données.
+   Tant qu'elles sont vides, aucun bouton de connexion n'apparaît nulle part. Session : localStorage gms_session. ═══════ */
+const SB_URL = '';   // https://<projet>.supabase.co (à remplir quand le projet existe)
+const SB_KEY = '';   // clé publique « anon » du projet
+const sbOn = () => !!(SB_URL && SB_KEY);
+const SB = {s: LS.get('gms_session', null)};
+const sbUser = () => SB.s && SB.s.user || null;
+async function sbFetch(path, o = {}) {
+  const h = {apikey: SB_KEY, 'Content-Type': 'application/json'};
+  if (o.auth && SB.s) h.Authorization = 'Bearer ' + SB.s.access_token;
+  const r = await fetch(SB_URL + path, {method: o.method || 'GET', headers: h, body: o.body ? JSON.stringify(o.body) : undefined});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(j.msg || j.error_description || j.message || 'Erreur ' + r.status), {status: r.status, code: j.error_code || j.code});
+  return j;
+}
+function sbKeep(j) {
+  SB.s = {access_token: j.access_token, refresh_token: j.refresh_token, exp: Date.now() + (+j.expires_in || 3600) * 1000, user: j.user || (SB.s && SB.s.user) || null};
+  LS.set('gms_session', SB.s);
+}
+function sbForget() { SB.s = null; LS.set('gms_session', null); }
+// la session dure une heure : on la renouvelle à l'ouverture et avant chaque appel qui en a besoin
+async function sbFresh() {
+  if (!sbOn() || !SB.s) return null;
+  if (SB.s.exp - Date.now() > 60e3) return SB.s;
+  try { sbKeep(await sbFetch('/auth/v1/token?grant_type=refresh_token', {method: 'POST', body: {refresh_token: SB.s.refresh_token}})); }
+  catch (e) { if (e.status === 400 || e.status === 401) sbForget(); return null; }   // hors ligne : on garde la session, elle sera renouvelée plus tard
+  return SB.s;
+}
+
+/* ── Google, en PKCE : on part sur la page de Google avec une empreinte d'un secret tiré au hasard et gardé sur l'appareil ;
+   Supabase nous renvoie un code (?code=…) qui ne s'échange contre la session qu'avec ce secret. Un lien piégé qui contiendrait
+   la session de quelqu'un d'autre (#access_token=…) n'est jamais accepté. ── */
+const sbB64 = a => btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+async function sbGoogle(from) {
+  if (!sbOn()) return;
+  if (!navigator.onLine) { toast('Il faut internet pour te connecter.', true); return; }
+  const v = sbB64(crypto.getRandomValues(new Uint8Array(48)));
+  let ch = v, m = 'plain';
+  try { ch = sbB64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v))); m = 's256'; } catch (e) {}
+  LS.set('gms_sb_pkce', {v, t: Date.now()});
+  if (from === 'onb') LS.set('gms_onboarded', true);
+  LS.set('gms_sb_from', from || '');
+  location.href = `${SB_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(location.origin + location.pathname)}&code_challenge=${ch}&code_challenge_method=${m}`;
+}
+(function sbBack() {
+  const q = new URLSearchParams(location.search), hq = new URLSearchParams((location.hash || '').slice(1));
+  const code = q.get('code'), err = q.get('error_description') || hq.get('error_description'), stray = hq.get('access_token');
+  if (!code && !err && !stray) return;
+  ['code', 'error', 'error_code', 'error_description', 'state'].forEach(k => q.delete(k));
+  history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));   // le code et les erreurs ne restent pas dans l'adresse
+  const pk = LS.get('gms_sb_pkce', null), from = LS.get('gms_sb_from', '');
+  LS.set('gms_sb_pkce', null); LS.set('gms_sb_from', '');
+  if (!sbOn()) return;
+  const after = msg => setTimeout(() => { toast(msg); if (from === 'onb' && !mpGet()) mpPickOpen(); }, 900);
+  // une connexion qu'on n'a pas demandée d'ici (pas de secret, ou plus de 15 min) : on ignore
+  if (!code || !pk || !pk.v || Date.now() - pk.t > 15 * 60e3) { if (pk) after('La connexion n’a pas marché. Tu pourras réessayer depuis ton profil.'); return; }
+  sbFetch('/auth/v1/token?grant_type=pkce', {method: 'POST', body: {auth_code: code, code_verifier: pk.v}})
+    .then(j => { sbKeep(j); after('Te voilà connecté.'); })
+    .catch(() => after('La connexion n’a pas marché. Tu pourras réessayer depuis ton profil.'));
+})();
+
+/* ── E-mail : on reçoit un code à 6 chiffres (maquette E). Le modèle d'e-mail de Supabase doit contenir {{ .Token }}. ── */
+const SBM = {mail: '', then: null};
+function sbMail(then) {
+  if (!sbOn()) return;
+  SBM.then = then || null;
+  let o = $('sbm'); if (o) o.remove();
+  o = document.createElement('div'); o.id = 'sbm'; o.className = 'sbm'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Connexion avec mon e-mail');
+  document.body.appendChild(o); sbmMail();
+}
+function sbmClose() { const o = $('sbm'); if (o) o.remove(); }
+const sbmTop = back => `<div class="sbm-top"><button type="button" class="btn-icon sbm-back" onclick="${back}" aria-label="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>`;
+function sbmMail() {
+  $('sbm').innerHTML = `${sbmTop('sbmClose()')}<div class="sbm-mid"><h2>Ton e-mail</h2>
+    <div class="medi-row">${mediSVG('curieuse', {size: 40})}<div class="bulle" id="sbm-say">Je t’envoie un code. Pas de mot de passe à retenir.</div></div>
+    <input id="sbm-in" class="sbm-in" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="ton e-mail" value="${esc(SBM.mail)}" onkeydown="if(event.key==='Enter')sbmSend()"></div>
+    <button type="button" class="sbm-go" id="sbm-go" onclick="sbmSend()">Recevoir le code</button>`;
+  setTimeout(() => { const i = $('sbm-in'); if (i) i.focus(); }, 60);
+}
+async function sbmSend() {
+  const v = ($('sbm-in') ? $('sbm-in').value : SBM.mail).trim(), say = $('sbm-say');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { if (say) say.textContent = 'Il manque quelque chose dans ton e-mail.'; return; }
+  SBM.mail = v; const b = $('sbm-go'); if (b) { b.disabled = true; b.textContent = 'J’envoie…'; }
+  try { await sbFetch('/auth/v1/otp', {method: 'POST', body: {email: v, create_user: true}}); sbmCode(); }
+  catch (e) {
+    if (b) { b.disabled = false; b.textContent = 'Recevoir le code'; }
+    if (say) say.textContent = e.status === 429 ? 'Trop d’envois d’un coup. Attends une minute et réessaie.' : navigator.onLine ? 'Je n’arrive pas à envoyer le code. Réessaie dans un instant.' : 'Il faut internet pour recevoir le code.';
+  }
+}
+function sbmCode() {
+  $('sbm').innerHTML = `${sbmTop('sbmMail()')}<div class="sbm-mid"><h2>Le code</h2>
+    <div class="medi-row">${mediSVG('concentree', {size: 40})}<div class="bulle" id="sbm-say">Regarde tes e-mails : six chiffres, de ma part.</div></div>
+    <label class="sbm-code" for="sbm-c">${'<span></span>'.repeat(6)}<input id="sbm-c" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Le code à 6 chiffres" oninput="sbmTyped(this)"></label>
+    <button type="button" class="sbm-again" onclick="sbmSend()">Renvoyer le code</button></div>
+    <button type="button" class="sbm-go" id="sbm-go" onclick="sbmCheck()">Terminé</button>`;
+  sbmTyped($('sbm-c')); setTimeout(() => $('sbm-c') && $('sbm-c').focus(), 60);
+}
+function sbmTyped(i) {
+  i.value = i.value.replace(/\D/g, '').slice(0, 6);
+  [...document.querySelectorAll('#sbm .sbm-code span')].forEach((s, k) => { s.textContent = i.value[k] || ''; s.classList.toggle('cur', k === Math.min(i.value.length, 5)); });
+  if (i.value.length === 6) sbmCheck();
+}
+async function sbmCheck() {
+  const i = $('sbm-c'), say = $('sbm-say'), b = $('sbm-go');
+  if (!i || i.value.length < 6) { if (say) say.textContent = 'Il me faut les six chiffres.'; return; }
+  if (b) b.disabled = true;
+  try {
+    sbKeep(await sbFetch('/auth/v1/verify', {method: 'POST', body: {type: 'email', email: SBM.mail, token: i.value}}));
+    sbmClose(); toast('Te voilà connecté.'); const t = SBM.then; SBM.then = null; if (t) t();
+  } catch (e) {
+    if (b) b.disabled = false; i.value = ''; sbmTyped(i);
+    if (say) say.textContent = e.status === 403 || e.status === 400 ? 'Ce code ne marche pas, ou il a expiré. Vérifie, ou demande-en un autre.' : 'Je n’arrive pas à vérifier le code. Réessaie dans un instant.';
+  }
+}
+
+/* ── Les boutons de connexion (accueil B, réglages) ── */
+const SB_G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+const SB_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg>';
+function sbBtnsHTML(from, then, later) {
+  return `<div class="sb-btns"><button type="button" class="sb-g" onclick="sbGoogle('${from}')">${SB_G}Continuer avec Google</button>
+    <button type="button" class="sb-m" onclick="sbMail(${then})">${SB_MAIL}Continuer avec mon e-mail</button>
+    ${later ? `<button type="button" class="sb-later" onclick="${later}">Plus tard, je reste sur ce téléphone</button>` : ''}
+    <p class="sb-note">Ton compte garde tes fiches et tes prises à l’abri, et les ramène sur un autre téléphone.</p></div>`;
+}
+async function sbOut() {
+  try { await sbFresh(); if (SB.s) await sbFetch('/auth/v1/logout', {method: 'POST', auth: 1}); } catch (e) {}
+  sbForget(); toast('Tu es déconnecté. Tes fiches restent sur ce téléphone.');
+  if ($('pf-set')) { dpClose($('pf-set')); setTimeout(pfSettings, 280); }
+}
+// la section « Mon compte » en tête des réglages du Profil (renderPlus, 24-5) ; rien tant que Supabase n'est pas branché
+function sbSetHTML() {
+  if (!sbOn()) return '';
+  const u = sbUser(), re = "dpClose($('pf-set'));setTimeout(pfSettings,280)";
+  const row = u
+    ? `<div class="mo-row sb-me"><span class="mo-i">${mpAvatar(mpMe(), 32)}</span><span class="mo-t"><b>Connecté</b><small>${esc(u.email || '')}</small></span></div>
+       <button type="button" class="mo-row" onclick="sbOut()"><span class="mo-t"><b>Me déconnecter</b><small>Tes fiches restent sur ce téléphone</small></span></button>`
+    : `<div class="sb-in">${sbBtnsHTML('set', `()=>{${re}}`, '')}</div>`;
+  return `<section class="mo-g sb-set"><h2>Mon compte</h2><div class="mo-box">${row}</div></section>`;
+}
+if (sbOn() && SB.s) sbFresh();
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });

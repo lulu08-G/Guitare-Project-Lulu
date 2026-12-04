@@ -5,7 +5,7 @@
    L'ancien S'entraîner reste dans le Labo (?beta). */
 function flrEdit() {
   if (!cur) { flrSet('modif'); return; }
-  stopPlay(); if (typeof flrHalt === 'function') flrHalt();
+  stopPlay(); flrHalt();
   editSheet(cur.id);
   const t = $('ed-title'); if (t) t.textContent = 'Modifier';
 }

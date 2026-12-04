@@ -17,7 +17,6 @@ function mtHalt(kill) {
   if (kill && T.onKill) T.onKill(T);
 }
 const mtStop = x => { if (MT && (!x || MT === x || MT.owner === x)) mtHalt(false); };
-const mtOn = (owner, key) => !!MT && MT.owner === owner && (key == null || MT.key === key);
 function mtPlay(o) {
   mtHalt(true);   // la lecture d'avant s'arrête et son lecteur remet son écran à zéro
   const ac = audioReady(), T = Object.assign({k: 0, q: [], timer: 0, raf: 0, endT: 0, done: false, ac}, o);

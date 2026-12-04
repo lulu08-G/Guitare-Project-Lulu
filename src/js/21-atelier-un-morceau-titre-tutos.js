@@ -158,7 +158,7 @@ function atClose() { at.play = null; $('at-player').className = ''; $('at-player
 function atYT(func, args) { const f = $('at-ytf'); if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({event:'command', func, args:args || []}), '*'); }
 function atYTListen() { const f = $('at-ytf'); if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({event:'listening', id:1, channel:'widget'}), '*'); }
 window.addEventListener('message', e => {
-  if (!/youtube\.com$/.test(e.origin || '')) return;
+  if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin || '')) return;
   try { const d = JSON.parse(e.data); if (d.info && typeof d.info.currentTime === 'number') at.t = d.info.currentTime; } catch (x) {}
 });
 function atSeek(dt) { atYT('seekTo', [Math.max(0, at.t + dt), true]); at.t = Math.max(0, at.t + dt); }
@@ -273,7 +273,7 @@ function atRenderFiche() {
 function atRenderPins() {
   const el = $('at-pins'); if (!el) return;
   const l = atPins();
-  el.innerHTML = l.length ? l.map(x => `<div class="at-pinrow"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title || x.url)} ↗</a><button type="button" onclick="atUnpin('${x.id}')" aria-label="Retirer ce tuto">✕</button></div>`).join('') : `<div class="at-note">Rien d’épinglé : appuie sur la punaise d’un tuto.</div>`;
+  el.innerHTML = l.length ? l.map(x => `<div class="at-pinrow"><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.title || x.url)} ↗</a><button type="button" onclick="atUnpin('${x.id}')" aria-label="Retirer ce tuto">✕</button></div>`).join('') : `<div class="at-note">Rien d’épinglé : appuie sur la punaise d’un tuto.</div>`;
 }
 function atUnpin(id) { at.s.links = at.s.links.filter(l => l.id !== id); atMark(); atRenderPins(); atRenderTutos(); atSeg(); }
 function atPartGo(i) { at.pi = i; at.sel = -1; atRenderFiche(); atRenderCopy(); }
