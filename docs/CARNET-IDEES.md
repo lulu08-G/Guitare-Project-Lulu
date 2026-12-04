@@ -1,0 +1,51 @@
+# Carnet à idées : vidéos, réseaux, lancement
+
+Idées sorties des discussions avec Lucas (03-04/12/2026). Rien n'est décidé ici : on teste, puis on garde ce qui marche. Une idée testée reçoit une ligne « résultat ».
+
+## La règle du jeu
+- Publier et mesurer plutôt que discuter. Deux semaines par test, puis on regarde ce qui est vu jusqu'au bout.
+- Pas de clip « message + appli + signature » : Lucas les passe sans regarder, « on dirait des pubs » (03/12).
+- Médi est un personnage, pas un logo. Jamais de faux chiffres ni de faux utilisateurs.
+
+## Formats à tester
+1. **Mini-série « Médi apprend la guitare tout seul »** (peut tenir 100 épisodes). Chaque épisode = une vraie galère, fin sur une question. Premiers épisodes : il ne sait pas accorder sa première guitare ; il change ses cordes sans accordeur et la corde claque ; il connaît quatre accords et tourne en rond ; il a oublié un morceau appris le mois d'avant (le carnet arrive là, sans slogan).
+2. **Sketch tiré d'une vraie galère.** Une situation inventée ne se comprend pas (le « quart de tour de trop » : une corde juste ne casse pas, et le cadran ressemblait à un minuteur).
+3. **Vrai conseil** (une chose fondamentale, « ah mais oui c'est vrai »).
+4. **Suite d'accords facile / présentation d'une fiche** : utile même sans l'appli.
+5. **Phrase « leçon de vie »** avec une voix (voix générée de bonne qualité, licence commerciale à vérifier). À tester en petit. Piste de Lucas : « la musique est plus à l'intérieur de nous que tout le reste ; c'est le mouvement, et le mouvement c'est la vie ».
+
+## Sujets notés
+- **« Dix secondes de son valent mieux que dix lignes de flèches »** : l'idée de départ de l'appli (les sites d'accords ne donnent pas le rythme).
+- **Les rigides contre les souples** : « tant que tu es dans les temps, bas-haut ou bas-bas, on s'en fiche ». Fait réagir en commentaires.
+- **La corde qui claque** (histoire vraie de Lucas) : premier changement de cordes, pas d'accordeur, on monte à l'oreille, elle casse d'un coup.
+- **Ma version simplifiée** : un passage du tuto est trop dur, je le change et ça tourne quand même.
+- **Pas plus fort** : une note qui frise demande le doigt juste derrière la frette, pas plus de force (vidéo 1, vérifiée par le musicien).
+- **Juste un tuto** : la soirée de tutos qui s'empilent, la guitare juste à côté (vidéo 3).
+- **La main qui rate exprès** : la main droite ne s'arrête jamais (concept le mieux noté, pas encore tourné).
+
+## Style des vidéos
+- Fait dans Blender : trois essais du 04/12 (gros plan réaliste, pâte à modeler, graphique plat). La pâte à modeler est réussie mais Lucas la trouve « un peu flippante ».
+- Piste en cours : **style B sobre** (aplats, deux tons d'orange, le Médi de l'appli : deux yeux, pas de bouche ni de joues). La version à bouche et joues faisait « trop animé ». Reste à choisir : avec ou sans trait fin, puis tester d'autres styles.
+- Durée visée : 20 à 25 s (14 s, c'est trop court pour une chute).
+- Un seul style par chaîne, pour être reconnu et réutiliser le décor.
+
+## Où publier
+- Français d'abord, puis anglais, espagnol, portugais (Médi ne parle pas : seul le texte change). Un compte par langue. L'appli doit exister en anglais avant de pousser hors francophonie. Chine laissée de côté.
+- Rythme : une vidéo par jour ou quatre à cinq par semaine, pas deux par jour tant que les scénarios ne suivent pas.
+- Pub payante : seulement sur les vidéos qui marchent déjà toutes seules.
+
+## Méthode pour trouver des idées
+- Lucas enregistre les vidéos de guitare qui le retiennent et note : les deux premières secondes, la durée, pourquoi il est resté. À 20-30 vidéos, on en tire les recettes.
+- Reprendre la recette d'un format qui marche (structure, accroche), jamais le texte, la musique ou les images.
+- Modèles à regarder : Duolingo (la chouette), Invisible Universe, Sylvanian Drama, Brita Shark ; JustinGuitar, Marty Schwartz, Andy Guitar pour les accroches.
+
+## Idées de produit notées (à trancher par Lucas)
+- Le risque principal est l'effort de création, pas la concurrence : partir d'une fiche déjà remplie, changer un accord, enregistrer dix secondes.
+- Chiffre à suivre avec les testeurs : combien créent une deuxième fiche dans la semaine (moins d'un sur cinq = réduire l'effort).
+- Fiches payantes : seulement sur ce qui n'appartient à personne (suites d'accords, rythmes, chansons traditionnelles, packs « passer un mur »). Pas de fiches de chansons protégées vendues, ni tirées automatiquement de tutos (droits d'auteur).
+
+## Chantiers de finalisation (ordre proposé)
+1. Corriger les points bloquants de l'appli : onglets TikTok / Instagram simulés, clé YouTube à saisir, mentions « bientôt », badge et lien Apple près des pochettes, pages légales.
+2. Les comptes et la connexion.
+3. Une adresse e-mail dédiée, puis les comptes des réseaux (trois pour commencer) et des stores.
+4. Premières vidéos publiées, en parallèle.
