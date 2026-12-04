@@ -164,3 +164,5 @@ Ordre prévu : fiche (1) → création (2) et « + » (4) → Découvrir (5, maq
 Lucas a peu de quota : réponses courtes, pas de maquette ni d'agent sans nécessité.
 
 - **02/12 soir, micro de débug** : l’envoi reste affiché (« J’envoie… » puis « C’est arrivé : note n° X, à HH:MM » ou « Pas parti » + Réessayer), pastille sur le micro = retours en attente, « Mes retours » montre l’heure d’arrivée et le n°. (Les vocaux de 17:33-17:35 étaient arrivés en 1 s : seul le retour visuel manquait.)
+
+- **04/12, carnet à idées** : les idées de vidéos, de formats, de réseaux et les chantiers de finalisation sont notés dans `docs/CARNET-IDEES.md` (à tester, rien de décidé). Trois vidéos d’essai faites dans Blender (hors dépôt) ; style retenu pour la suite : aplats sobres, le Médi de l’appli sans bouche ni joues.
