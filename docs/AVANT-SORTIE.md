@@ -1,13 +1,16 @@
 # Avant la sortie : la liste (04/12/2026)
 
+Tableau vert / jaune / rouge avec l'étape de chaque point : https://claude.ai/artifact/Wvzk84U9snvmuSjaV6GDGb. Étapes : 1 fait le 04/12 · 2 maquettes puis code · 3 plus rien de « maquette » · 4 comptes · 5 APK et tests sur téléphones · 6 dossier des stores.
+Maquettes 14, 17, 18, 19 et export vidéo : https://claude.ai/artifact/A1LLFdhGF6ypWpzCscJhZ7.
+
 Chaque point dit **ce qu'on fait**. « Lucas » = une décision à prendre par lui. Le contenu (tutos préparés par nous pour chaque morceau, badge « vérifié par l'équipe ») est **mis de côté** : on le règle après avoir fini l'appli.
 
 ## A. Notes vocales pas encore traitées
 | N° | Ce qu'on fait | Comment |
 |---|---|---|
-| 20 | Le retour du téléphone ne quitte plus jamais l'appli : au pire, il ramène à l'accueil (Mes fiches) | bug, code direct |
-| 15-16 | Page d'une version (D3) : toucher le cœur Médi le fait devenir **rose**, comme un vrai cœur | seule exception à l'accent orange ; code direct |
-| 14 | Page d'un morceau : le bandeau du bas « Créer ma version » reprend le bandeau cœur + carnet de D3 | code direct |
+| 20 (**fait**) | Le retour du téléphone ne quitte plus jamais l'appli : au pire, il ramène à l'accueil (Mes fiches) | bug, code direct |
+| 15-16 (**fait**) | Page d'une version (D3) : toucher le cœur Médi le fait devenir **rose**, comme un vrai cœur | seule exception à l'accent orange ; code direct |
+| 14 | Page d'un morceau : le bandeau du bas « Créer ma version » reprend le bandeau cœur + carnet de D3 | maquette 14A-14C |
 | 17 | Créer : l'interrupteur Accords / Arpège, plus petit, sur la même ligne que le nom de la partie | maquette |
 | 18 | Embellissements : un geste se fait sur **une seule corde** (corde, case de départ, case d'arrivée) ; plus deux cordes à choisir | maquette |
 | 19 | Partie Arpège : une « loupe tablature » qui défile dans la taille d'une carte, puis Médi découpe en accords (doigts à corriger ensuite) | maquette |
