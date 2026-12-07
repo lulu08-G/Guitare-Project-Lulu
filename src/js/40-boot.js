@@ -19,7 +19,7 @@
     demo.title = 'Wonderwall'; demo.artist = 'Oasis'; demo.capo = 2; demo.bpm = 87;
     demo.difficulty = 'Débutant'; demo.color = 'gold';
     demo.blocks = {capo:true, tempo:true, diff:true, coffre:true};
-    demo.memo = 'Capo 2 obligatoire. Laisser sonner, ne pas etouffer les cordes.';
+    demo.memo = 'Capo 2 obligatoire. Laisser sonner, ne pas étouffer les cordes.';
     demo.links = [{id:uid(), url:'https://www.youtube.com/watch?v=bx1Bh8ZvH84', title:'Video YouTube'}];
     const p1 = newPart('Couplet');
     p1.chords = [newChord('Em'), newChord('G'), newChord('D'), newChord('A7')];
