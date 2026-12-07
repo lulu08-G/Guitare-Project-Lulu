@@ -41,3 +41,11 @@ Chaque point dit **ce qu'on fait**. « Lucas » = une décision à prendre par l
 
 ## F. Dépend de Lucas
 - Supabase : la Project URL et la clé anon (`docs/COMPTES.md`).
+
+## G. Tour de l'appli de Lucas (07/12/2026)
+Tableau mis à jour (mêmes feux, 9 étapes) : https://claude.ai/artifact/Wvzk84U9snvmuSjaV6GDGb.
+- **Écrans à revoir (maquettes)** : « Dans ton carnet · Ouvrir » en bouton séparé Ouvrir / Retirer (avec 14C) ; Ranger = seulement Favoris avec un vrai cœur ou une étoile ; Profil plus compact (Mes prises fait doublon avec le coffre), coffre plus riche, animation Audio / Vidéo ; nom des fiches (deux versions d'un même morceau) ; lecteur qui fait défiler les accords quand ils sont calés (sinon pas de détection automatique proposée) ; un rythme en flèches par accord ; carnet PDF (sommaire + noir et blanc par défaut, restes des bâtons à vérifier, format livret à plier, carnet en images remplacé ou retiré, options) ; bulle « Créer ma version » depuis Découvrir trop grosse.
+- **Petites corrections** : les deux petites flèches de Médi sans rien à changer (fiches du moment), vidéo pas centrée, bulles de Médi mal espacées dans Créer, logos du haut (métronome), couleurs spéciales de Médi impossibles à obtenir, labo du coffre (seulement en mode test).
+- **Langues** : la V1 en français, anglais, espagnol au moins (remplace « français uniquement », E4). Tutos par morceau = une liste par langue ; morceaux avec tutos et bannière vidéo / morceaux rares avec seulement les versions (contenu, mis de côté).
+- **Ce qui se paie** : personnalisation de Médi comme levier de revenu (déblocages, aperçu, petit prix qui débloque beaucoup) ; peut-être la détection automatique des accords, plus de vidéos par fiche (plusieurs prises déjà possibles).
+- **Plus tard** : stratégie marketing ; V2 : rythme choisi par la communauté, prises des autres (accord SACEM).
