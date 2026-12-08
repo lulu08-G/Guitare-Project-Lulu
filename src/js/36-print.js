@@ -4,6 +4,7 @@ let printOpts = null;
 function openPrintModal() {
   printOpts = printOpts || {};
   printOpts.mode = printOpts.mode || 1;
+  printOpts.fmt = 'a4'; printOpts.tips = false; printOpts.rh = printOpts.notes = true;   // cette fenêtre-ci : une fiche, A4 ; le carnet (livret, conseils) passe par ck1 (39-9999992)
   printOpts.toc = printOpts.toc != null ? printOpts.toc : selIds.size > 2;
   printOpts.num = printOpts.num != null ? printOpts.num : true;
   printOpts.style = printOpts.style || 'fiche';
@@ -105,7 +106,8 @@ const pMedi = (expr, size) => mediSVG(expr, {size, anim: 'still'});
 const pFoot = (left, n) => `<div class="pf-foot"><span class="pf-brand">${pMedi('contente', 18)}<b>Guitar Memory</b>${left ? `<i>${esc(left)}</i>` : ''}</span>${n ? `<span class="pf-n">${n}</span>` : ''}</div>`;
 function buildPrintPages() {
   const {toc} = printOpts;
-  const list = sheets.filter(s => selIds.has(s.id)), th = (pLight() ? 'pf-nb' : 'pf-app') + ' pf2' + (printOpts.size === 'grande' ? ' pf-big' : '');
+  const liv = printOpts.fmt === 'liv';   // 08/12 (K1) : livret = pages A5, mises par deux sur des feuilles A4 couchées (ck1Impose)
+  const list = sheets.filter(s => selIds.has(s.id)), th = (pLight() ? 'pf-nb' : 'pf-app') + ' pf2' + (printOpts.size === 'grande' ? ' pf-big' : '') + (liv ? ' pf-a5' : '');
   let pages = [], pageNo = 0;
   // bêta (Lucas, 27/11) : le cadre et la phrase sur le côté sur chaque page ; sans sommaire, l'en-tête du sommaire ouvre le carnet (ou la fiche seule)
   const ov = true, hasToc = toc && list.length > 1;
@@ -119,17 +121,18 @@ function buildPrintPages() {
   }
   // les morceaux se suivent : autant par page qu'il en rentre, jamais coupés (hauteurs mesurées sur une page A4 cachée)
   const songs = list.map((s, i) => pSongHTML(s, toc && list.length > 1 ? i + 1 : 0));
-  pPack(songs, th, head).forEach((grp, k) => { pageNo++; pages.push(`<div class="pg ${th}">${frm}${k ? '' : head}${grp.map(i => songs[i]).join('')}${pFoot('', pageNo)}</div>`); });
-  return (th.includes('pf-app') ? '<style>@media print{html,body,#print-root{background:#121014!important}}</style>' : '') + pages.join('');
+  pPack(songs, th, head, liv ? 182 : 259, liv ? 6 : 7).forEach((grp, k) => { pageNo++; pages.push(`<div class="pg ${th}">${frm}${k ? '' : head}${grp.map(i => songs[i]).join('')}${pFoot('', pageNo)}</div>`); });
+  if (liv && typeof ck1Impose === 'function') pages = ck1Impose(pages, th, frm);
+  return (th.includes('pf-app') ? '<style>@media print{html,body,#print-root{background:#121014!important}}</style>' : '') + (liv ? '<style>@media print{@page{size:A4 landscape;margin:0}}</style>' : '') + pages.join('');
 }
 const MM = 96 / 25.4;
-function pPack(songs, th, head) {
+function pPack(songs, th, head, maxMM = 259, gapMM = 7) {
   const pr = document.createElement('div'); pr.className = 'pg ' + th; pr.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden';
   document.body.appendChild(pr);
   const hs = songs.map(h => { pr.innerHTML = h; return pr.firstElementChild.getBoundingClientRect().height; });
   let h0 = 0; if (head) { pr.innerHTML = head; const e = pr.firstElementChild; h0 = e.getBoundingClientRect().height + parseFloat(getComputedStyle(e).marginBottom || 0); }
   pr.remove();
-  const max = 259 * MM, gap = 7 * MM, out = []; let cur = [], used = h0;   // la 1re page garde la place de l'en-tête
+  const max = maxMM * MM, gap = gapMM * MM, out = []; let cur = [], used = h0;   // la 1re page garde la place de l'en-tête
   hs.forEach((h, i) => { if (cur.length && used + gap + h > max) { out.push(cur); cur = []; used = 0; } used += (cur.length ? gap : 0) + h; cur.push(i); });
   if (cur.length) out.push(cur);
   return out;
@@ -145,29 +148,36 @@ function pSongHTML(s, no) {
       const rfs = pRfAll(parts), rep = +(p.repeat || p.reps || 0);
       return `<div class="pf2-row">${one ? '' : `<div class="pf2-pn"><b>${esc(p.name || 'Partie ' + (i + 1))}</b>${rep > 1 ? `<span>×${rep}</span>` : ''}</div>`}
         <div class="pf2-b"><div class="pf2-line"><div class="pf2-chs">${p.chords.map(c => c.rf ? `<div class="pf2-ch rf"><b>${esc(c.name || 'Arpège')}<sup>*${rfs.indexOf(c) + 1}</sup></b></div>` : `<div class="pf2-ch"><b>${esc(c.name)}</b>${chordSVG(c, {size: big ? .9 : .75, light: pLight()})}</div>`).join('') || '<span class="pf2-no">—</span>'}</div>
-        ${pHas(p) ? `<div class="pf2-way">${pPrintWay(p, 0, true)}</div>` : ''}</div>
+        ${pHas(p) && !(printOpts.rh === false && pWay(p) === 'rh') ? `<div class="pf2-way">${pPrintWay(p, 0, true)}</div>` : ''}</div>
         ${pRiffs(p, rfs)}
-        ${p.note ? `<div class="pf2-note">${esc(p.note)}</div>` : ''}</div></div>`;
+        ${p.note && printOpts.notes !== false ? `<div class="pf2-note">${esc(p.note)}</div>` : ''}</div></div>`;
     }).join('')}
-    ${s.memo ? `<div class="pf2-row pf2-memo">${pMedi('neutre', 18)}<span>${esc(s.memo)}</span></div>` : ''}</div>
+    ${pTip(s)}
+    ${s.memo && printOpts.notes !== false ? `<div class="pf2-row pf2-memo">${pMedi('neutre', 18)}<span>${esc(s.memo)}</span></div>` : ''}</div>
   </div>`;
+}
+// « Les conseils de Médi » (K1, 08/12) : une phrase sous la fiche, ce que Médi repère par le calcul (doigts qui restent, barré, capo…)
+function pTip(s) {
+  if (!printOpts.tips || typeof mcrScan !== 'function') return '';
+  let t; try { t = mcrScan(s)[0]; } catch (e) { return ''; }
+  return t ? `<div class="pf2-row pf2-memo pf2-tip">${pMedi('clin', 18)}<span><b>Médi :</b> ${esc(t.d)}.</span></div>` : '';
 }
 function doPrint() {
   $('print-root').innerHTML = buildPrintPages();
   $('m-print').classList.add('hide');
   const t0 = document.title, one = selIds.size === 1 && sheets.find(x => selIds.has(x.id));
-  document.title = one ? one.title + (one.artist && one.artist !== '—' ? ' - ' + one.artist : '') : 'Mes fiches de guitare';
+  document.title = printOpts.fmt === 'liv' ? 'Mon livret de guitare' : one ? one.title + (one.artist && one.artist !== '—' ? ' - ' + one.artist : '') : 'Mes fiches de guitare';
   window.addEventListener('afterprint', () => { document.title = t0; }, {once: true});
   setTimeout(() => { window.print(); if (!selMode && selIds.size) { selIds.clear(); renderHome(); } }, 150);
 }
 /* Façon de jouer imprimée (26/11, choix de Lucas après 4 planches de croquis) :
-   le rythme = des blocs là où ça gratte (les pauses les séparent), une barre neutre par coup, plus haute si le coup
+   le rythme = des blocs là où ça gratte (les pauses les séparent), une flèche par coup, plus haute si le coup
    est fort, le compte dessous ; le premier et le dernier bloc en orange pâle (la fin se relie au début : aide au
-   changement d'accord). Pas de flèches : le sens se déduit de la place (bas sur les chiffres, haut sur les « et »).
+   changement d'accord). 08/12 : dans le PDF le rythme est toujours en flèches ↓ ↑ (plus de barres, Lucas), sur ces blocs.
    L'arpège = les six cordes en lignes (1 = Mi aigu en haut … 6 = Mi grave en bas), un point par note, gros point = la basse. */
 function pPrintWay(p, h, mini) {
   const w = pWay(p);
-  return w === 'rh' ? pRhBlocks(p.rhythm, mini, typeof L26 !== 'undefined' && L26.coups === 'fleche') : w === 'arp' ? pArpLines(p, mini) : '';
+  return w === 'rh' ? pRhBlocks(p.rhythm, mini, true) : w === 'arp' ? pArpLines(p, mini) : '';
 }
 const pF = v => Math.round(v * 10) / 10;
 // le compte sous une case : le chiffre sur le temps, « et » au milieu du temps, un point ailleurs (6/8 : 1 à 6)
