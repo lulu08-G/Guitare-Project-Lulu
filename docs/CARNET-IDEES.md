@@ -44,6 +44,11 @@ Idées sorties des discussions avec Lucas (03-04/12/2026). Rien n'est décidé i
 - Chiffre à suivre avec les testeurs : combien créent une deuxième fiche dans la semaine (moins d'un sur cinq = réduire l'effort).
 - Fiches payantes : seulement sur ce qui n'appartient à personne (suites d'accords, rythmes, chansons traditionnelles, packs « passer un mur »). Pas de fiches de chansons protégées vendues, ni tirées automatiquement de tutos (droits d'auteur).
 
+## Ce qui pourrait être payant (idées, monétisation à la toute fin)
+- Fiches payantes, seulement sur ce qui n'appartient à personne (voir plus haut).
+- Habits de Médi (maquettes M1-M3 du 08/12, prix d'exemple seulement).
+- Export vidéo (ajouté par Lucas le 08/12) : retirer le filigrane Médi (« Médi en signature ») de la vidéo exportée ; plusieurs options d'exportation en plus (formats, qualité, encadrés d'accords…). La version gratuite garde Médi en signature et les réglages de base.
+
 ## Chantiers de finalisation (ordre proposé)
 1. Corriger les points bloquants de l'appli : onglets TikTok / Instagram simulés, clé YouTube à saisir, mentions « bientôt », badge et lien Apple près des pochettes, pages légales.
 2. Les comptes et la connexion.
