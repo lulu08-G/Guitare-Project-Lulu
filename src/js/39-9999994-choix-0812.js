@@ -100,3 +100,6 @@ function s1Defi() { s1Off(); if (typeof dfOpen === 'function') dfOpen(); }
   });
   document.querySelectorAll('.ds-best .ds-bs > span:first-child').forEach(s => { if (s.closest('.ds-best').querySelector(`[onclick="dvvVerMedi(${k})"]`)) s.innerHTML = `${dsIc('heart', 14)}${on ? 1 : 0}`; });
 }; }
+
+/* ── 08/12, vérification : le retour du téléphone ferme aussi la fête d'un défi ── */
+NAVX.unshift(['#df-win', () => dpClose($('df-win'))]);
