@@ -1,0 +1,39 @@
+/* 08/12, choix de Lucas : O1, T1, VC1, S1 (39-9999994-choix-0812.js) */
+/* O1 : Ouvrir | Retirer */
+.dvv-b2 .ds-add.o1-o{border-radius:26px 0 0 26px;margin-right:0}
+.dvv-b2 .o1-x{flex:none;width:92px;height:52px;border:0;border-left:2px solid var(--bg);border-radius:0 26px 26px 0;background:var(--bulle);color:var(--bulle-ink);font:700 13px var(--sans);cursor:pointer}
+.dvv-b2:has(.o1-x){gap:0}
+.dvv-b2:has(.o1-x) .ds-like{margin-right:10px}
+#toast.toast{transition:transform .3s,opacity .3s,bottom .2s}
+
+/* T1 : une seule ligne en haut du métronome et de l'accordeur */
+.t1-back{display:none;width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--cream);align-items:center;justify-content:center;flex:none;cursor:pointer;margin:0 2px 0 -10px}
+.t1-back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:899px){
+  body.mtx-m1 .t1-back,body.mtx-tn .t1-back{display:flex}
+  body.mtx-m1 .m1-top{display:none}
+  body.mtx-tn .tn-top .tn-back{display:none}
+}
+/* « Auto » = Médi qui regarde les cordes */
+.tn-auto{padding:0 14px 0 8px}
+.tn-auto .t1-m{display:flex;transition:transform .35s var(--ease-out)}
+.tn-auto .t1-j{display:none}
+.tn-auto:not(.on) .t1-m{transform:rotate(-28deg)}
+.tn-auto:not(.on) .t1-a{display:none}.tn-auto:not(.on) .t1-j{display:inline}
+.tn-auto.on{background:var(--card2)}
+
+/* VC1 : le cadre prend la forme de la vidéo */
+.fp-vid.vc1{margin-left:auto;margin-right:auto}
+.fp-vid.vc1-h{width:min(100%,calc(58vh * var(--vr)));max-width:100%}
+.fp-vid.sm.vc1-h{width:min(100%,calc(34vh * var(--vr)))}
+video[controls]{display:block;max-width:100%;max-height:62vh;margin:0 auto}
+
+/* S1 : essayer une couleur spéciale */
+.mp-stage{position:relative}
+.s1-tag{position:absolute;top:10px;left:10px;background:var(--bulle);color:var(--bulle-ink);font:800 12px var(--sans);border-radius:10px;padding:2px 9px}
+.s1-bar{display:flex;gap:8px;margin:10px 0 4px}.s1-bar .mp-btn{flex:1;min-height:44px}
+
+/* lecteur fixe (sans prise) : plus de petit Médi aux deux flèches, rien à changer */
+.flr-tg.fx{display:none}
+/* la bulle de Médi prenait la moitié de l'écran (right:50%) : elle prend la largeur de son texte */
+@media(max-width:899px){#toast.toast.mt{width:max-content;max-width:calc(100vw - 32px)}}

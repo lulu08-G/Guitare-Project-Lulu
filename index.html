@@ -6288,6 +6288,45 @@ body.beta #more-opts .rm{min-height:44px;min-width:44px;display:inline-flex;alig
 .mp-cdots i.on{width:22px;background:var(--gold)}
 @media(prefers-reduced-motion:reduce){.medi.a-wake .mv,.mp-it.c.hop{animation:none}.mp-it{transition:none}}
 .onbB .sb-note{font-size:12.5px;color:var(--cream3);max-width:none}.onbB .sb-later{font-size:14.5px}
+/* 08/12, choix de Lucas : O1, T1, VC1, S1 (39-9999994-choix-0812.js) */
+/* O1 : Ouvrir | Retirer */
+.dvv-b2 .ds-add.o1-o{border-radius:26px 0 0 26px;margin-right:0}
+.dvv-b2 .o1-x{flex:none;width:92px;height:52px;border:0;border-left:2px solid var(--bg);border-radius:0 26px 26px 0;background:var(--bulle);color:var(--bulle-ink);font:700 13px var(--sans);cursor:pointer}
+.dvv-b2:has(.o1-x){gap:0}
+.dvv-b2:has(.o1-x) .ds-like{margin-right:10px}
+#toast.toast{transition:transform .3s,opacity .3s,bottom .2s}
+
+/* T1 : une seule ligne en haut du métronome et de l'accordeur */
+.t1-back{display:none;width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--cream);align-items:center;justify-content:center;flex:none;cursor:pointer;margin:0 2px 0 -10px}
+.t1-back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:899px){
+  body.mtx-m1 .t1-back,body.mtx-tn .t1-back{display:flex}
+  body.mtx-m1 .m1-top{display:none}
+  body.mtx-tn .tn-top .tn-back{display:none}
+}
+/* « Auto » = Médi qui regarde les cordes */
+.tn-auto{padding:0 14px 0 8px}
+.tn-auto .t1-m{display:flex;transition:transform .35s var(--ease-out)}
+.tn-auto .t1-j{display:none}
+.tn-auto:not(.on) .t1-m{transform:rotate(-28deg)}
+.tn-auto:not(.on) .t1-a{display:none}.tn-auto:not(.on) .t1-j{display:inline}
+.tn-auto.on{background:var(--card2)}
+
+/* VC1 : le cadre prend la forme de la vidéo */
+.fp-vid.vc1{margin-left:auto;margin-right:auto}
+.fp-vid.vc1-h{width:min(100%,calc(58vh * var(--vr)));max-width:100%}
+.fp-vid.sm.vc1-h{width:min(100%,calc(34vh * var(--vr)))}
+video[controls]{display:block;max-width:100%;max-height:62vh;margin:0 auto}
+
+/* S1 : essayer une couleur spéciale */
+.mp-stage{position:relative}
+.s1-tag{position:absolute;top:10px;left:10px;background:var(--bulle);color:var(--bulle-ink);font:800 12px var(--sans);border-radius:10px;padding:2px 9px}
+.s1-bar{display:flex;gap:8px;margin:10px 0 4px}.s1-bar .mp-btn{flex:1;min-height:44px}
+
+/* lecteur fixe (sans prise) : plus de petit Médi aux deux flèches, rien à changer */
+.flr-tg.fx{display:none}
+/* la bulle de Médi prenait la moitié de l'écran (right:50%) : elle prend la largeur de son texte */
+@media(max-width:899px){#toast.toast.mt{width:max-content;max-width:calc(100vw - 32px)}}
 </style>
 </head>
 <body>
@@ -24154,6 +24193,99 @@ if (typeof IS_TEST !== 'undefined' && IS_TEST) {
     return [...(seed.get(sk) || []).filter(v => !have.has(v.id || v.url)), ...out];
   };
 }
+/* ═══════ 08/12, choix de Lucas (https://claude.ai/artifact/S84Ji14oBfdfHUfSPZ42S8 et https://claude.ai/artifact/WZbmJB1fxEvCoKG72ub17g)
+   O1  : une version déjà dans le carnet = un bouton en deux, « Ouvrir » + « Retirer » ; la bulle de Médi passe au-dessus du bandeau (elle cachait le bouton qui venait d'apparaître).
+   T1  : métronome et accordeur sur une seule ligne (‹ · le nom · le logo de l'autre outil) ; « Auto » de l'accordeur = Médi qui regarde les cordes, plus d'interrupteur.
+   VC1 : une vidéo prend la forme de la vidéo (en hauteur : cadre en hauteur, centré).
+   S1  : une couleur spéciale de Médi s'essaie : Médi la porte (« Essai »), sa bulle dit le défi et où on en est ; elle ne se garde qu'une fois gagnée.
+   Et : le lecteur fixe (sans prise) n'a plus le petit Médi aux deux flèches, puisqu'il n'y a rien à changer. */
+
+/* ── O1 ── */
+{ const _sy = dsVerSync; dsVerSync = function (k) { _sy.apply(this, arguments); o1Sync(k); }; }
+function o1Sync(k) {
+  const a = $('ds-add'); if (!a || !a.closest('.dvv-b2')) return;
+  const done = a.classList.contains('done'); let x = a.parentElement.querySelector('.o1-x');
+  a.classList.toggle('o1-o', done);
+  if (done) {
+    a.innerHTML = a.innerHTML.replace('Dans ton carnet · Ouvrir', 'Ouvrir');
+    if (!x) a.insertAdjacentHTML('afterend', `<button type="button" class="o1-x" onclick="o1Rm(${k})">Retirer</button>`);
+  } else if (x) x.remove();
+}
+async function o1Rm(k) {
+  const x = CATALOG[k], mine = x && dsMine(x); if (!mine) return;
+  const hasTk = (mine.media || []).length || (mine.parts || []).some(p => p.rec || (p.recAlt || []).length);
+  if (hasTk) { O1K = k; fhDelAsk(mine.id); return; }   // des prises : Médi demande d'abord (elles partent avec)
+  const copy = JSON.parse(JSON.stringify(mine));
+  sheets = sheets.filter(z => z.id !== mine.id); await DB.del('sheets', mine.id);
+  dsVerSync(k); if (curView === 'home' && typeof renderHome === 'function') renderHome();
+  toast('Retirée de ton carnet.', false, async () => { sheets.push(copy); await DB.put('sheets', copy); dsVerSync(k); if (curView === 'home' && typeof renderHome === 'function') renderHome(); });
+}
+let O1K = null;
+{ const _fd = fhDel; fhDel = async function (id) { await _fd.apply(this, arguments); if (O1K != null) { const k = O1K; O1K = null; dsVerSync(k); } }; }
+// la bulle de Médi ne couvre pas le bandeau du bas d'une version
+{ const _t = toast; toast = function () {
+  _t.apply(this, arguments);
+  const el = $('toast'), d = [...document.querySelectorAll('.dvv-ver .dvv-dock')].pop();
+  if (!el) return;
+  const r = d && d.getBoundingClientRect();
+  el.style.bottom = r && r.height && r.top < innerHeight ? Math.round(innerHeight - r.top + 10) + 'px' : '';
+}; }
+
+/* ── T1 ── */
+function t1Bar() {
+  const nav = document.querySelector('#app-shell > nav'); if (!nav || nav.querySelector('.t1-back')) return;
+  const t = $('nav-title'); if (t) t.insertAdjacentHTML('beforebegin', '<button type="button" class="t1-back" onclick="go(\'cof\')" aria-label="Retour au coffre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>');
+}
+function t1Auto() {
+  const b = $('tn-auto'); if (!b || b.dataset.t1) return; b.dataset.t1 = 1;
+  b.innerHTML = `<span class="t1-m">${mediSVG('neutre', {size: 24})}</span><span class="t1-a">Auto</span><span class="t1-j">Je choisis</span>`;
+  b.setAttribute('aria-label', 'Choisir la corde tout seul');
+}
+{ const _g = go; go = function (v) { const r = _g.apply(this, arguments); t1Bar(); if (v === 'tuner') t1Auto(); return r; }; }
+document.addEventListener('DOMContentLoaded', () => { t1Bar(); t1Auto(); });
+
+/* ── VC1 : le cadre prend la forme de la vidéo ── */
+document.addEventListener('loadedmetadata', e => {
+  const v = e.target; if (!v || v.tagName !== 'VIDEO' || !v.videoWidth) return;
+  const b = v.closest('.fp-vid'); if (!b) return;
+  const r = v.videoWidth / v.videoHeight;
+  b.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`;
+  b.classList.add('vc1'); b.classList.toggle('vc1-h', r < 1);
+  b.style.setProperty('--vr', r.toFixed(4));
+}, true);
+
+/* ── S1 : essayer une couleur spéciale ── */
+const S1 = {try: null};
+function s1Prog(v) {   // [défi, niveau à atteindre, où on en est, en attente des comptes]
+  for (const d of DF) for (let i = 0; i < 3; i++) if (d.rw[i] && d.rw[i][1] === v) return {d, need: d.t[i], now: d.wait ? 0 : dfVal(d.k), wait: !!d.wait};
+  return null;
+}
+mpLock = function (v) {
+  const mat = MP_MATS.find(m => m[1] === v);
+  if (!mat) { const r = dfRewardOf(v); $('mp-say').textContent = r ? `Celui-là se gagne avec un défi : ${r}.` : 'Celui-là se gagne avec un défi.'; return; }
+  if (!S1.try) S1.prev = MP.st.mat || '';
+  S1.try = v; MP.st.mat = v; mpEdRender();
+};
+{ const _r = mpEdRender; mpEdRender = function () {
+  if (S1.try && MP.st.mat !== S1.try) S1.try = null;   // une autre couleur choisie : l'essai s'arrête
+  _r.apply(this, arguments);
+  const st = $('mp-stage'), ed = st && st.closest('.mp-ed'); if (!ed) return;
+  let tag = st.querySelector('.s1-tag'), bar = ed.querySelector('.s1-bar');
+  if (!S1.try) { if (tag) tag.remove(); if (bar) bar.remove(); return; }
+  const m = MP_MATS.find(x => x[1] === S1.try), p = s1Prog(S1.try);
+  if (!tag) st.insertAdjacentHTML('afterbegin', '<span class="s1-tag">Essai</span>');
+  $('mp-say').textContent = !p ? `${m[0]} se gagne avec un défi.`
+    : p.wait ? `${m[0]} se gagne : ${p.d.n.toLowerCase()}, ${p.need}${p.d.u}. Ça arrive avec les comptes.`
+    : `${m[0]} se gagne : ${p.d.n.toLowerCase()}, ${p.need}${p.d.u}. Tu en es à ${Math.min(p.now, p.need)} sur ${p.need}.`;
+  if (!bar) { ed.querySelector('.mp-say').insertAdjacentHTML('afterend', `<div class="s1-bar"><button type="button" class="mp-btn dk" onclick="s1Off()">Enlever</button><button type="button" class="mp-btn or" onclick="s1Defi()">Voir le défi</button></div>`); }
+}; }
+function s1Off() { MP.st.mat = S1.prev || ''; S1.try = null; mpEdRender(); }
+function s1Defi() { s1Off(); if (typeof dfOpen === 'function') dfOpen(); }
+{ const _o = mpEdOpen; mpEdOpen = function () { S1.try = null; return _o.apply(this, arguments); }; }
+{ const _s = mpEdSave; mpEdSave = function () {
+  if (S1.try) { const m = MP_MATS.find(x => x[1] === S1.try); MP.st.mat = S1.prev || ''; S1.try = null; _s.apply(this, arguments); toast(`${m ? m[0] : 'Cette couleur'} se garde une fois gagnée : ton Médi garde l’autre.`); return; }
+  return _s.apply(this, arguments);
+}; }
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });
