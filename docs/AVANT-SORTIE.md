@@ -55,3 +55,11 @@ Tableau mis à jour (mêmes feux, 9 étapes) : https://claude.ai/artifact/Wvzk84
 - **Langues** : la V1 en français, anglais, espagnol au moins (remplace « français uniquement », E4). Tutos par morceau = une liste par langue ; morceaux avec tutos et bannière vidéo / morceaux rares avec seulement les versions (contenu, mis de côté).
 - **Ce qui se paie** : personnalisation de Médi comme levier de revenu (déblocages, aperçu, petit prix qui débloque beaucoup) ; peut-être la détection automatique des accords, plus de vidéos par fiche (plusieurs prises déjà possibles).
 - **Plus tard** : stratégie marketing ; V2 : rythme choisi par la communauté, prises des autres (accord SACEM).
+
+## H. Points à voir avec Lucas (08/12, après la vérification du testeur)
+- **J'aime et Favoris dans Mes fiches** (demande de Lucas) : aujourd'hui le cœur de Découvrir = « J'aime » (`gms_likes`, par morceau) et le cœur d'une fiche = « Ranger » (Favoris + groupes, `s.favorite` / `s.groups`). Une fiche ajoutée depuis Découvrir n'affiche pas qu'on a aimé le morceau. À décider : montrer le J'aime dans Mes fiches (et comment), le garder séparé de Favoris (Favoris = simple groupe de rangement perso), ou les fusionner. Maquettes à faire.
+- Cartes de Découvrir : le cœur n'apparaît qu'après un J'aime ; un cœur vide toujours visible ?
+- Coffre : l'icône caméra du mode Vidéo dépasse du bord de la carte « M'enregistrer » (voulu ou non ?).
+- Page d'un morceau : la barre « Créer ma version » cache la dernière ligne tant qu'on n'a pas défilé jusqu'en bas.
+- Mots peu clairs pour un débutant : « case », « Les accords que j'entends », « ? », Boum et Basile sans explication hors de la bulle.
+- Pas testables dans le bac à sable (à vérifier sur le téléphone) : cadre des vidéos (VC1), export vidéo 6B, lecteurs 3B / L1C avec une vraie prise, geste sur une corde (18A).
