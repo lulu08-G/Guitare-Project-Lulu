@@ -6273,6 +6273,84 @@ body.beta #more-opts .rm{min-height:44px;min-width:44px;display:inline-flex;alig
 .mp-cdots i.on{width:22px;background:var(--gold)}
 @media(prefers-reduced-motion:reduce){.medi.a-wake .mv,.mp-it.c.hop{animation:none}.mp-it{transition:none}}
 .onbB .sb-note{font-size:12.5px;color:var(--cream3);max-width:none}.onbB .sb-later{font-size:14.5px}
+/* ═══════ MON CARNET EN PDF, K1 (08/12) : format en deux cartes, options, aperçu vrai, schéma du livret (préfixe ck1-) ═══════ */
+.ck1>*{flex:none}
+.ck1-list{max-height:min(22vh,176px)}
+.ck1-fmt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.ck1-fmt button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;padding:10px;border-radius:16px;background:var(--card2);border:2px solid transparent;text-align:left;color:var(--cream)}
+.ck1-fmt button.on{border-color:var(--gold)}
+.ck1-fmt b{font:800 15px var(--display)}
+.ck1-fmt small{font:500 12px/1.3 var(--sans);color:var(--cream3)}
+.ck1-pic{height:58px;width:100%;display:flex;align-items:center;justify-content:center;gap:2px;margin-bottom:6px}
+.ck1-pg{display:flex;flex-direction:column;gap:5px;justify-content:center;padding:0 6px;width:32px;height:44px;border-radius:3px;background:var(--cream)}
+.ck1-pg.g{background:var(--cream3)}
+.ck1-pg i{display:block;height:3px;border-radius:2px;background:rgba(26,13,2,.28)}
+.ck1-pg.l{width:28px;height:38px;border-radius:3px 0 0 3px;transform:skewY(5deg)}
+.ck1-pg.r{width:28px;height:38px;border-radius:0 3px 3px 0;transform:skewY(-5deg)}
+.ck1-opt{display:flex;align-items:center;gap:10px;min-height:48px;border-top:1px solid var(--border)}
+.ck1-opt.off{opacity:.4;pointer-events:none}
+.ck1-lb{flex:1;font:600 14px var(--sans);color:var(--cream)}
+.ck1-lb small{display:block;font-weight:400;font-size:12px;color:var(--cream3)}
+.ck1-ck{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none}
+.ck1-ck i{width:26px;height:26px;border-radius:13px;border:2px solid var(--cream3);display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s}
+.ck1-ck i svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.ck1-ck[aria-checked=true] i{background:var(--gold);border-color:var(--gold)}
+.ck1-ck[aria-checked=true] i svg{opacity:1}
+.ck1-seg{display:flex;background:var(--card2);border-radius:22px;padding:3px}
+.ck1-seg button{min-height:44px;padding:0 14px;border-radius:19px;background:none;font:700 13px var(--sans);color:var(--cream3)}
+.ck1-seg button.on{background:var(--cream);color:var(--ink)}
+.ck1-pvh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:6px}
+.ck1-pvh b{font:800 15px var(--display);color:var(--cream)}
+.ck1-pvh span{font:500 12px var(--sans);color:var(--cream3);text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* l'aperçu : la fiche telle qu'elle sort dans le PDF, réduite pour tenir dans la largeur, rognée en bas */
+.ck1-pv{border-radius:12px;overflow:hidden;border:1px solid var(--border2);max-height:300px;position:relative;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.ck1-no{padding:26px 14px;text-align:center;font:500 13px var(--sans);color:var(--cream3)}
+.ck1-pv .pg.pf2.ck1-pg2{width:192mm;min-height:0;height:auto;padding:5mm;overflow:visible}
+.ck1-pv .pg.pf2.ck1-pg2.pf-a5{width:138mm}
+/* le schéma du livret : une feuille A4 couchée, deux pages côte à côte, qui se plie au milieu */
+.ck1-liv{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card2);border-radius:20px;padding:14px 12px}
+.ck1-liv[hidden]{display:none}
+.ck1-hd{align-self:flex-start;font:800 15px var(--display);color:var(--cream)}
+.ck1-fold{width:260px;height:170px;position:relative;perspective:900px;margin-top:4px}
+.ck1-sheet{position:absolute;left:0;top:8px;width:260px;height:150px;display:flex;transform-style:preserve-3d}
+.ck1-half{width:130px;height:150px;background:var(--cream);color:var(--ink);position:relative;display:flex;align-items:center;justify-content:center;font:800 32px var(--display);transition:transform 1s var(--ease-pop);backface-visibility:hidden}
+.ck1-half small{position:absolute;bottom:6px;font:600 10px var(--sans);color:#6b6672}
+.ck1-half.l{border-right:1px dashed #b5aebf;transform-origin:100% 50%}.ck1-half.r{transform-origin:0 50%}
+.ck1-half .ln{position:absolute;left:14px;right:14px;height:4px;border-radius:2px;background:#d7d0dc}
+.ck1-fold.go .ck1-half.l{transform:rotateY(180deg)}
+.ck1-flab{font:500 12.5px var(--sans);color:var(--cream3);text-align:center}
+.ck1-fb{min-height:44px;padding:0 22px}
+.ck1-imp{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;margin-top:4px}
+.ck1-imp div{background:var(--card3);border-radius:12px;padding:8px;text-align:center;font:500 12px var(--sans);color:var(--cream3)}
+.ck1-imp b{display:flex;justify-content:center;gap:2px;margin-bottom:4px}
+.ck1-imp b span{width:34px;height:44px;background:var(--cream);color:var(--ink);border-radius:2px;display:flex;align-items:center;justify-content:center;font:800 15px var(--display)}
+.ck1-ex{font:500 11.5px var(--sans);color:var(--cream3);text-align:center}
+.ck1-med{align-self:stretch;margin-top:4px}
+.ck1-go{min-height:52px;width:100%;font:800 16px var(--display);margin-top:6px}
+.ck1-go:disabled{opacity:.45}
+@media(prefers-reduced-motion:reduce){.ck1-half{transition:none}}
+/* ── dans le PDF : le livret = pages A5 (148,5 x 210 mm) mises par deux sur des feuilles A4 couchées ── */
+@media print{
+  .ck1-sh{display:flex;width:297mm;height:209.6mm;overflow:hidden;page-break-after:always;break-after:page}
+  .ck1-sh:last-child{page-break-after:auto;break-after:auto}
+  .ck1-sh .pg{page-break-after:auto;break-after:auto}
+}
+.pg.pf2.pf-a5{width:148.5mm;height:209.6mm;min-height:0;padding:10mm 10mm 17mm;overflow:hidden;flex:none}
+.pg.pf2.pf-a5 .pf-frm{left:5mm;right:5mm;top:5mm;bottom:5mm}
+.pg.pf2.pf-a5 .pf-side{display:none}
+.pg.pf2.pf-a5 .pf-foot{bottom:8mm;left:10mm;right:10mm}
+.pg.pf2.pf-a5.pf-blank{background:var(--p-bg)}
+.pf-a5 .pf2-pn{width:60px}
+.pf-a5 .pf2-line{flex-wrap:wrap;gap:6px 12px}
+.pf-a5 .pf2-way{margin-left:0}
+.pf-a5 .pf-toc-h{padding:16px 18px}.pf-a5 .pf-toc-h h2{font-size:24px}
+.pf2-tip b{color:var(--p-acc-txt)}
+.pf2-tip span{flex:1;min-width:0}
+/* les pastilles Capo / Tempo du PDF : le Profil a aussi des .pf-chip (39-medi-defis.css), on remet celles du PDF (08/12) */
+.pg .pf-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.pg .pf-chip{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 12px;border-radius:14px;border:1.2px solid var(--p-chip-bd);background:var(--p-card);color:var(--p-mist);font:500 12.5px var(--sans);cursor:auto}
+.pg.pf2 .pf2-h .pf-chips{margin:0}.pg.pf2 .pf2-h .pf-chip{height:24px;padding:0 10px;font-size:12px}
+@media print{#fh-pop{display:none!important}}
 /* ═══════ 08/12 : Mon coffre C1 + bascule SW2, cadeau du jour de Médi, bulle « équipe » de Créer (préfixe cc1-) ═══════ */
 /* M'enregistrer + bascule Audio / Vidéo (SW2) */
 .cof-rec{gap:6px;padding:10px 12px 10px 10px}
@@ -14743,6 +14821,7 @@ let printOpts = null;
 function openPrintModal() {
   printOpts = printOpts || {};
   printOpts.mode = printOpts.mode || 1;
+  printOpts.fmt = 'a4'; printOpts.tips = false; printOpts.rh = printOpts.notes = true;   // cette fenêtre-ci : une fiche, A4 ; le carnet (livret, conseils) passe par ck1 (39-9999992)
   printOpts.toc = printOpts.toc != null ? printOpts.toc : selIds.size > 2;
   printOpts.num = printOpts.num != null ? printOpts.num : true;
   printOpts.style = printOpts.style || 'fiche';
@@ -14844,7 +14923,8 @@ const pMedi = (expr, size) => mediSVG(expr, {size, anim: 'still'});
 const pFoot = (left, n) => `<div class="pf-foot"><span class="pf-brand">${pMedi('contente', 18)}<b>Guitar Memory</b>${left ? `<i>${esc(left)}</i>` : ''}</span>${n ? `<span class="pf-n">${n}</span>` : ''}</div>`;
 function buildPrintPages() {
   const {toc} = printOpts;
-  const list = sheets.filter(s => selIds.has(s.id)), th = (pLight() ? 'pf-nb' : 'pf-app') + ' pf2' + (printOpts.size === 'grande' ? ' pf-big' : '');
+  const liv = printOpts.fmt === 'liv';   // 08/12 (K1) : livret = pages A5, mises par deux sur des feuilles A4 couchées (ck1Impose)
+  const list = sheets.filter(s => selIds.has(s.id)), th = (pLight() ? 'pf-nb' : 'pf-app') + ' pf2' + (printOpts.size === 'grande' ? ' pf-big' : '') + (liv ? ' pf-a5' : '');
   let pages = [], pageNo = 0;
   // bêta (Lucas, 27/11) : le cadre et la phrase sur le côté sur chaque page ; sans sommaire, l'en-tête du sommaire ouvre le carnet (ou la fiche seule)
   const ov = true, hasToc = toc && list.length > 1;
@@ -14858,17 +14938,18 @@ function buildPrintPages() {
   }
   // les morceaux se suivent : autant par page qu'il en rentre, jamais coupés (hauteurs mesurées sur une page A4 cachée)
   const songs = list.map((s, i) => pSongHTML(s, toc && list.length > 1 ? i + 1 : 0));
-  pPack(songs, th, head).forEach((grp, k) => { pageNo++; pages.push(`<div class="pg ${th}">${frm}${k ? '' : head}${grp.map(i => songs[i]).join('')}${pFoot('', pageNo)}</div>`); });
-  return (th.includes('pf-app') ? '<style>@media print{html,body,#print-root{background:#121014!important}}</style>' : '') + pages.join('');
+  pPack(songs, th, head, liv ? 182 : 259, liv ? 6 : 7).forEach((grp, k) => { pageNo++; pages.push(`<div class="pg ${th}">${frm}${k ? '' : head}${grp.map(i => songs[i]).join('')}${pFoot('', pageNo)}</div>`); });
+  if (liv && typeof ck1Impose === 'function') pages = ck1Impose(pages, th, frm);
+  return (th.includes('pf-app') ? '<style>@media print{html,body,#print-root{background:#121014!important}}</style>' : '') + (liv ? '<style>@media print{@page{size:A4 landscape;margin:0}}</style>' : '') + pages.join('');
 }
 const MM = 96 / 25.4;
-function pPack(songs, th, head) {
+function pPack(songs, th, head, maxMM = 259, gapMM = 7) {
   const pr = document.createElement('div'); pr.className = 'pg ' + th; pr.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden';
   document.body.appendChild(pr);
   const hs = songs.map(h => { pr.innerHTML = h; return pr.firstElementChild.getBoundingClientRect().height; });
   let h0 = 0; if (head) { pr.innerHTML = head; const e = pr.firstElementChild; h0 = e.getBoundingClientRect().height + parseFloat(getComputedStyle(e).marginBottom || 0); }
   pr.remove();
-  const max = 259 * MM, gap = 7 * MM, out = []; let cur = [], used = h0;   // la 1re page garde la place de l'en-tête
+  const max = maxMM * MM, gap = gapMM * MM, out = []; let cur = [], used = h0;   // la 1re page garde la place de l'en-tête
   hs.forEach((h, i) => { if (cur.length && used + gap + h > max) { out.push(cur); cur = []; used = 0; } used += (cur.length ? gap : 0) + h; cur.push(i); });
   if (cur.length) out.push(cur);
   return out;
@@ -14884,29 +14965,36 @@ function pSongHTML(s, no) {
       const rfs = pRfAll(parts), rep = +(p.repeat || p.reps || 0);
       return `<div class="pf2-row">${one ? '' : `<div class="pf2-pn"><b>${esc(p.name || 'Partie ' + (i + 1))}</b>${rep > 1 ? `<span>×${rep}</span>` : ''}</div>`}
         <div class="pf2-b"><div class="pf2-line"><div class="pf2-chs">${p.chords.map(c => c.rf ? `<div class="pf2-ch rf"><b>${esc(c.name || 'Arpège')}<sup>*${rfs.indexOf(c) + 1}</sup></b></div>` : `<div class="pf2-ch"><b>${esc(c.name)}</b>${chordSVG(c, {size: big ? .9 : .75, light: pLight()})}</div>`).join('') || '<span class="pf2-no">—</span>'}</div>
-        ${pHas(p) ? `<div class="pf2-way">${pPrintWay(p, 0, true)}</div>` : ''}</div>
+        ${pHas(p) && !(printOpts.rh === false && pWay(p) === 'rh') ? `<div class="pf2-way">${pPrintWay(p, 0, true)}</div>` : ''}</div>
         ${pRiffs(p, rfs)}
-        ${p.note ? `<div class="pf2-note">${esc(p.note)}</div>` : ''}</div></div>`;
+        ${p.note && printOpts.notes !== false ? `<div class="pf2-note">${esc(p.note)}</div>` : ''}</div></div>`;
     }).join('')}
-    ${s.memo ? `<div class="pf2-row pf2-memo">${pMedi('neutre', 18)}<span>${esc(s.memo)}</span></div>` : ''}</div>
+    ${pTip(s)}
+    ${s.memo && printOpts.notes !== false ? `<div class="pf2-row pf2-memo">${pMedi('neutre', 18)}<span>${esc(s.memo)}</span></div>` : ''}</div>
   </div>`;
+}
+// « Les conseils de Médi » (K1, 08/12) : une phrase sous la fiche, ce que Médi repère par le calcul (doigts qui restent, barré, capo…)
+function pTip(s) {
+  if (!printOpts.tips || typeof mcrScan !== 'function') return '';
+  let t; try { t = mcrScan(s)[0]; } catch (e) { return ''; }
+  return t ? `<div class="pf2-row pf2-memo pf2-tip">${pMedi('clin', 18)}<span><b>Médi :</b> ${esc(t.d)}.</span></div>` : '';
 }
 function doPrint() {
   $('print-root').innerHTML = buildPrintPages();
   $('m-print').classList.add('hide');
   const t0 = document.title, one = selIds.size === 1 && sheets.find(x => selIds.has(x.id));
-  document.title = one ? one.title + (one.artist && one.artist !== '—' ? ' - ' + one.artist : '') : 'Mes fiches de guitare';
+  document.title = printOpts.fmt === 'liv' ? 'Mon livret de guitare' : one ? one.title + (one.artist && one.artist !== '—' ? ' - ' + one.artist : '') : 'Mes fiches de guitare';
   window.addEventListener('afterprint', () => { document.title = t0; }, {once: true});
   setTimeout(() => { window.print(); if (!selMode && selIds.size) { selIds.clear(); renderHome(); } }, 150);
 }
 /* Façon de jouer imprimée (26/11, choix de Lucas après 4 planches de croquis) :
-   le rythme = des blocs là où ça gratte (les pauses les séparent), une barre neutre par coup, plus haute si le coup
+   le rythme = des blocs là où ça gratte (les pauses les séparent), une flèche par coup, plus haute si le coup
    est fort, le compte dessous ; le premier et le dernier bloc en orange pâle (la fin se relie au début : aide au
-   changement d'accord). Pas de flèches : le sens se déduit de la place (bas sur les chiffres, haut sur les « et »).
+   changement d'accord). 08/12 : dans le PDF le rythme est toujours en flèches ↓ ↑ (plus de barres, Lucas), sur ces blocs.
    L'arpège = les six cordes en lignes (1 = Mi aigu en haut … 6 = Mi grave en bas), un point par note, gros point = la basse. */
 function pPrintWay(p, h, mini) {
   const w = pWay(p);
-  return w === 'rh' ? pRhBlocks(p.rhythm, mini, typeof L26 !== 'undefined' && L26.coups === 'fleche') : w === 'arp' ? pArpLines(p, mini) : '';
+  return w === 'rh' ? pRhBlocks(p.rhythm, mini, true) : w === 'arp' ? pArpLines(p, mini) : '';
 }
 const pF = v => Math.round(v * 10) / 10;
 // le compte sous une case : le chiffre sur le temps, « et » au milieu du temps, un point ailleurs (6/8 : 1 à 6)
@@ -23237,7 +23325,7 @@ function pbTab() {
      plus de son ni de ⋯ (sauvegarder / restaurer restent dans les réglages du Profil).
    - Mes fiches : plus de ⋯ sur chaque fiche ; une croix au bout pour la supprimer (Médi demande d'abord) ;
      toucher la pochette = changer la pochette.
-   - À droite de l'encart de Médi : « Mon carnet » : on coche plusieurs morceaux, puis le carnet en images ou en PDF
+   - À droite de l'encart de Médi : « Mon carnet » : on coche plusieurs morceaux, puis le carnet en PDF (feuilles ou livret, 08/12)
      (comme la feuille Partager de la fiche). */
 const FH_TUN = `<span class="acc-w"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="acc-arc" d="M4 17.5 A8 8 0 0 1 20 17.5"/><path class="acc-tk" d="M12 3.6v2.6"/><g class="acc-n"><path transform="translate(7.3 9.4) scale(.047)" d="${FS_BODY}"/></g></svg></span>`;
 const FH_MET = () => COF_MET();
@@ -23268,7 +23356,7 @@ async function fhDel(id) {
   try { await delSheet(id); } finally { window.confirm = c; }
 }
 
-/* ── Mon carnet : choisir les morceaux, puis en images ou en PDF ── */
+/* ── Mon carnet : choisir les morceaux, puis le PDF (K1, 08/12 : feuilles A4 ou livret à plier) ── */
 const FH = {sel: new Set()};
 function fhCarnet() {
   let m = $('fh-pop');
@@ -23277,69 +23365,15 @@ function fhCarnet() {
     m.addEventListener('click', ev => { if (ev.target === m) fhClose(); });
     document.body.appendChild(m);
   }
-  FH.sel = new Set(sheets.filter(s => typeof sheetVisible !== 'function' || sheetVisible(s)).map(s => s.id).filter(id => FH.sel.has(id)));
-  fhRender(); m.classList.add('on');
+  const vis = sheets.filter(s => typeof sheetVisible !== 'function' || sheetVisible(s)).map(s => s.id), was = vis.filter(id => FH.sel.has(id));
+  FH.sel = new Set(was.length ? was : vis);   // K1 : tout le carnet d'entrée (l'aperçu montre la 1re fiche)
+  m.classList.add('on'); fhRender();
 }
 function fhClose() { const m = $('fh-pop'); if (m) m.classList.remove('on'); }
-function fhRender() {
-  const m = $('fh-pop'); if (!m) return;
-  const n = FH.sel.size, all = sheets.length && sheets.every(s => FH.sel.has(s.id));
-  const opt = (k, b, s, act) => `<button type="button" class="sh-opt${n ? '' : ' off'}" onclick="${act}"${n ? '' : ' disabled'}><span class="sh-k">${shIc(k)}</span><span class="sh-t"><b>${b}</b><small>${s}</small></span><span class="sh-go" aria-hidden="true">›</span></button>`;
-  m.innerHTML = `<div class="sh-box fh-box"><div class="ca-grab"></div>
-    <div class="fh-hd"><h3>Mon carnet</h3><button type="button" class="fh-all" onclick="fhAll()">${all ? 'Aucun' : 'Tout'}</button></div>
-    ${mediBulle('contente', n ? `${n} morceau${n > 1 ? 'x' : ''} dans ton carnet. Tu le veux comment ?` : 'Coche les morceaux à mettre dans ton carnet.', {size: 34, cls: 'fh-say'})}
-    <div class="fh-list">${sheets.map(s => `<button type="button" class="fh-it${FH.sel.has(s.id) ? ' on' : ''}" data-id="${s.id}" role="checkbox" aria-checked="${FH.sel.has(s.id)}" onclick="fhTog('${s.id}')">${faCover(s, 56, 10)}<span class="tx"><b>${esc(s.title)}</b><small>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</small></span><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>`).join('')}</div>
-    ${opt('img', 'Le carnet en images', 'Une image par fiche, pour WhatsApp ou une story', 'fhImages()')}
-    ${opt('pdf', 'Le carnet en PDF', 'À imprimer, avec un sommaire', 'fhPdf()')}
-    <button type="button" class="sh-x" onclick="fhClose()">Fermer</button></div>`;
-}
-// cocher sans tout redessiner (Lucas, 03/12 : « quand on sélectionne une musique, ça rafraîchit »)
-function fhSync() {
-  const m = $('fh-pop'); if (!m) return;
-  const n = FH.sel.size, all = sheets.length && sheets.every(s => FH.sel.has(s.id));
-  m.querySelectorAll('.fh-it').forEach(b => { const on = FH.sel.has(b.dataset.id); b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
-  const t = m.querySelector('.fh-all'); if (t) t.textContent = all ? 'Aucun' : 'Tout';
-  const p = m.querySelector('.fh-say .bulle'); if (p) p.textContent = n ? `${n} morceau${n > 1 ? 'x' : ''} dans ton carnet. Tu le veux comment ?` : 'Coche les morceaux à mettre dans ton carnet.';
-  m.querySelectorAll('.fh-box > .sh-opt').forEach(o => { o.classList.toggle('off', !n); o.disabled = !n; });
-}
+// (la fenêtre elle-même : fhRender, fhSync, fhPdf dans 39-9999992-carnet-k1.js)
 function fhTog(id) { FH.sel.has(id) ? FH.sel.delete(id) : FH.sel.add(id); fhSync(); }
 function fhAll() { const all = sheets.every(s => FH.sel.has(s.id)); FH.sel = new Set(all ? [] : sheets.map(s => s.id)); fhSync(); }
 const fhList = () => sheets.filter(s => FH.sel.has(s.id));
-function fhPdf() { const l = fhList(); if (!l.length) return; fhClose(); selIds = new Set(l.map(s => s.id)); openPrintModal(); }
-// en images : on les dessine, on les montre (aperçu), puis « Envoyer » (Lucas, 03/12 : « on n'a pas la prévisu des images »)
-async function fhImages() {
-  const l = fhList(); if (!l.length) return;
-  const box = document.querySelector('#fh-pop .fh-box'); if (!box) return;
-  try { await document.fonts.ready; } catch (e) {}
-  FH.files = []; FH.urls && FH.urls.forEach(u => URL.revokeObjectURL(u)); FH.urls = [];
-  box.classList.add('fh-pv');
-  box.innerHTML = `<div class="ca-grab"></div><div class="fh-hd"><h3>Tes images</h3></div>
-    ${mediBulle('concentree', l.length > 1 ? `Je dessine tes ${l.length} fiches…` : 'Je dessine ta fiche…', {size: 34, cls: 'fh-say'})}
-    <div class="fh-thumbs">${l.map(() => '<span class="fh-th wait"></span>').join('')}</div>
-    <button type="button" class="btn btn-primary fh-send" disabled onclick="fhSend()">Envoyer</button>
-    <button type="button" class="sh-x" onclick="fhBack()">Retour</button>`;
-  const th = box.querySelectorAll('.fh-th');
-  for (let k = 0; k < l.length; k++) {
-    const c = shDraw(l[k]), b = await new Promise(r => c.toBlob(r, 'image/png'));
-    if (!b || !box.isConnected) continue;
-    FH.files.push(new File([b], shFile(l[k], 'png'), {type: 'image/png'}));
-    const u = URL.createObjectURL(b); FH.urls.push(u);
-    th[k].classList.remove('wait'); th[k].innerHTML = `<img src="${u}" alt="${esc(l[k].title)}">`;
-  }
-  if (!box.isConnected) return;
-  const p = box.querySelector('.fh-say .bulle'), s = box.querySelector('.fh-send');
-  if (!FH.files.length) { if (p) p.textContent = 'Je n’ai pas réussi à faire les images.'; return; }
-  if (p) p.textContent = FH.files.length > 1 ? `Voilà tes ${FH.files.length} images. Glisse pour les voir.` : 'Voilà ton image.';
-  if (s) s.disabled = false;
-}
-function fhBack() { fhRender(); }
-async function fhSend() {
-  const files = FH.files || []; if (!files.length) return;
-  try { if (navigator.canShare && navigator.canShare({files})) { await navigator.share({files, title: 'Mon carnet'}); fhClose(); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-  for (const f of files) { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); await new Promise(r => setTimeout(r, 250)); }
-  fhClose(); toast(files.length > 1 ? 'Les images sont dans tes téléchargements.' : 'L’image est dans tes téléchargements.');
-}
-
 (function fhInit() {
   document.body.classList.add('fh-on');
   ['#v-home .hm-top', '#v-disc .hm-top'].forEach(q => { const t = document.querySelector(q); if (t && !t.querySelector('.fh-tools')) t.insertAdjacentHTML('beforeend', fhTools()); });
@@ -24218,6 +24252,114 @@ if (typeof IS_TEST !== 'undefined' && IS_TEST) {
     const out = _dl.apply(this, arguments), have = new Set(out.map(v => v.id || v.url));
     return [...(seed.get(sk) || []).filter(v => !have.has(v.id || v.url)), ...out];
   };
+}
+/* ═══════ MON CARNET EN PDF : LA FENÊTRE K1 (08/12, maquette K1 validée par Lucas) ═══════
+   Mon carnet = les fiches cochées, puis le format en deux grandes cartes : « Feuilles A4 » (une fiche par page) ou
+   « Livret à plier » (pages A5 mises par deux sur des A4 couchés, recto-verso bord court, ck1Impose : 8|1, 2|7, 6|3, 4|5…).
+   Options cochées d'entrée : sommaire, noir et blanc, conseils de Médi (une phrase sous la fiche, pTip), rythme en flèches, mes notes ;
+   taille Compacte / Grande. L'aperçu = la vraie 1re fiche choisie, dessinée par le PDF lui-même (pSongHTML) selon les options.
+   « Le carnet en images » est retiré d'ici (la fiche en image reste dans Partager). Le PDF : 36-print.js. Styles : 81-carnet-k1.css (ck1-). */
+const CK1 = {fmt: 'a4', toc: true, bw: true, tips: true, rh: true, notes: true, size: 'compacte', n: 0, tok: 0};
+const CK1_OPT = [['toc', 'Le sommaire', 'au début du carnet'], ['bw', 'Noir et blanc', 'moins d’encre'], ['tips', 'Les conseils de Médi', 'sous chaque fiche'], ['rh', 'Le rythme en flèches', ''], ['notes', 'Mes notes', '']];
+const CK1_CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+// les réglages de la fenêtre passent dans printOpts : le PDF et l'aperçu lisent les mêmes
+function ck1Apply() {
+  printOpts = printOpts || {};
+  Object.assign(printOpts, {mode: 1, num: true, style: 'fiche', fmt: CK1.fmt, toc: CK1.toc, theme: CK1.bw ? 'nb' : 'app', tips: CK1.tips, rh: CK1.rh, notes: CK1.notes, size: CK1.size});
+}
+// l'imposition du livret : N pages (multiple de 4, des blanches à la fin) → feuille k : recto N-2k | 1+2k, verso 2+2k | N-1-2k
+function ck1Order(count) {
+  const n = Math.max(4, Math.ceil(count / 4) * 4), out = [];
+  for (let k = 0; k < n / 4; k++) out.push([n - 2 * k, 1 + 2 * k], [2 + 2 * k, n - 1 - 2 * k]);
+  return out;
+}
+function ck1Impose(pages, th) {
+  const blank = `<div class="pg ${th} pf-blank"></div>`, P = i => pages[i - 1] || blank;
+  return ck1Order(pages.length).map(([a, b]) => `<div class="ck1-sh">${P(a)}${P(b)}</div>`);
+}
+const ck1Pic = {
+  a4: '<span class="ck1-pg"><i></i><i></i><i></i></span><span class="ck1-pg g"><i></i><i></i><i></i></span>',
+  liv: '<span class="ck1-pg l"><i></i><i></i><i></i></span><span class="ck1-pg r"><i></i><i></i><i></i></span>'
+};
+function fhRender() {
+  const m = $('fh-pop'); if (!m) return;
+  m.innerHTML = `<div class="sh-box fh-box ck1"><div class="ca-grab"></div>
+    <div class="fh-hd"><h3 id="ck1-t">Mon carnet</h3><button type="button" class="fh-all" onclick="fhAll()"></button></div>
+    ${mediBulle('contente', '<span id="ck1-say"></span>', {size: 34, cls: 'fh-say'})}
+    <div class="fh-list ck1-list">${sheets.map(s => `<button type="button" class="fh-it" data-id="${s.id}" role="checkbox" aria-checked="false" onclick="fhTog('${s.id}')">${faCover(s, 56, 10)}<span class="tx"><b>${esc(s.title)}</b><small>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</small></span><span class="ck" aria-hidden="true">${CK1_CK}</span></button>`).join('')}</div>
+    <div class="ck1-fmt" role="radiogroup" aria-label="Format">
+      <button type="button" role="radio" data-fmt="a4" onclick="ck1Fmt('a4')"><span class="ck1-pic">${ck1Pic.a4}</span><b>Feuilles A4</b><small>Une fiche par page, à classer</small></button>
+      <button type="button" role="radio" data-fmt="liv" onclick="ck1Fmt('liv')"><span class="ck1-pic">${ck1Pic.liv}</span><b>Livret à plier</b><small>Format A5, plié et agrafé</small></button>
+    </div>
+    ${CK1_OPT.map(([k, l, sub]) => `<div class="ck1-opt"><span class="ck1-lb">${l}${sub ? `<small>${sub}</small>` : ''}</span><button type="button" class="ck1-ck" role="switch" data-k="${k}" aria-label="${l}" onclick="ck1Tog('${k}')"><i>${CK1_CK}</i></button></div>`).join('')}
+    <div class="ck1-opt"><span class="ck1-lb">Taille</span><div class="ck1-seg" role="radiogroup" aria-label="Taille"><button type="button" role="radio" data-sz="compacte" onclick="ck1Size('compacte')">Compacte</button><button type="button" role="radio" data-sz="grande" onclick="ck1Size('grande')">Grande</button></div></div>
+    <div class="ck1-pvh"><b>Aperçu</b><span id="ck1-info"></span></div>
+    <div class="ck1-pv" id="ck1-pv"></div>
+    <div class="ck1-liv" id="ck1-liv" hidden>${ck1Fold()}</div>
+    <button type="button" class="btn btn-primary ck1-go" id="ck1-go" onclick="fhPdf()"></button>
+    <button type="button" class="sh-x" onclick="fhClose()">Fermer</button></div>`;
+  fhSync();
+}
+// le petit schéma « Comment marche le livret » : une feuille A4 couchée, deux pages côte à côte, qui se plie au milieu
+function ck1Fold() {
+  const ln = '<span class="ln" style="top:34px"></span><span class="ln" style="top:50px;right:46px"></span>';
+  return `<div class="ck1-hd">Comment marche le livret</div>
+    <div class="ck1-fold" id="ck1-fd"><div class="ck1-sheet"><div class="ck1-half l">${ln}8<small>dos du livret</small></div><div class="ck1-half r">${ln}1<small>couverture</small></div></div></div>
+    <div class="ck1-flab" id="ck1-fdl">Face 1 de la feuille 1 : pages 8 et 1</div>
+    <button type="button" class="btn btn-primary ck1-fb" id="ck1-fb" onclick="ck1Plie()">Plier</button>
+    <div class="ck1-imp">${[['8', '1', 'feuille 1, recto'], ['2', '7', 'feuille 1, verso'], ['6', '3', 'feuille 2, recto'], ['4', '5', 'feuille 2, verso']].map(([a, b, t]) => `<div><b><span>${a}</span><span>${b}</span></b>${t}</div>`).join('')}</div>
+    <div class="ck1-ex">Exemple avec 8 pages. Pour 12 pages ou plus, ça continue pareil.</div>
+    ${mediBulle('contente', 'Imprime en recto-verso, bord court. Plie au milieu, glisse la feuille 2 dans la 1, agrafe au pli : ton carnet A5.', {size: 34, cls: 'ck1-med'})}`;
+}
+function ck1Plie(on) {
+  const f = $('ck1-fd'); if (!f) return;
+  f.classList.toggle('go', on == null ? !f.classList.contains('go') : on);
+  const g = f.classList.contains('go'); $('ck1-fb').textContent = g ? 'Déplier' : 'Plier';
+  $('ck1-fdl').textContent = g ? 'Pliée : la couverture (page 1) devant' : 'Face 1 de la feuille 1 : pages 8 et 1';
+}
+function ck1Fmt(f) { CK1.fmt = f; fhSync(); if (f === 'liv') { const l = $('ck1-liv'); if (l && l.scrollIntoView && !mReduced()) setTimeout(() => l.scrollIntoView({block: 'nearest', behavior: 'smooth'}), 60); } }
+function ck1Tog(k) { CK1[k] = !CK1[k]; fhSync(); }
+function ck1Size(z) { CK1.size = z; fhSync(); }
+// cocher / changer un choix : on met à jour sur place (rien n'est redessiné, sauf l'aperçu)
+function fhSync() {
+  const m = $('fh-pop'); if (!m || !m.querySelector('.ck1')) return;
+  const n = FH.sel.size, all = sheets.length && sheets.every(s => FH.sel.has(s.id)), liv = CK1.fmt === 'liv';
+  CK1.n = n;
+  m.querySelectorAll('.fh-it').forEach(b => { const on = FH.sel.has(b.dataset.id); b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  m.querySelector('.fh-all').textContent = all ? 'Aucun' : 'Tout';
+  $('ck1-t').textContent = 'Mon carnet · ' + (n ? `${n} fiche${n > 1 ? 's' : ''}` : 'aucune fiche');
+  $('ck1-say').textContent = !n ? 'Coche les fiches à mettre dans ton carnet.' : liv ? 'Je mets les pages dans le bon ordre, tu n’as qu’à plier.' : 'Choisis tes fiches, je fais le carnet. Le livret, tu le plies en deux.';
+  m.querySelectorAll('[data-fmt]').forEach(b => { const on = b.dataset.fmt === CK1.fmt; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  m.querySelectorAll('.ck1-ck').forEach(b => b.setAttribute('aria-checked', !!CK1[b.dataset.k]));
+  m.querySelectorAll('[data-sz]').forEach(b => { const on = b.dataset.sz === CK1.size; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  m.querySelector('[data-k="toc"]').closest('.ck1-opt').classList.toggle('off', n < 2);   // pas de sommaire pour une seule fiche
+  const go = $('ck1-go'); go.textContent = liv ? 'Faire mon livret' : 'Faire mon carnet'; go.disabled = !n;
+  const lv = $('ck1-liv'), was = lv.hidden; lv.hidden = !liv; if (liv && was) { ck1Plie(false); setTimeout(() => ck1Plie(true), 900); }
+  ck1Prev();
+}
+// l'aperçu : la vraie 1re fiche choisie, dessinée par le PDF (accords en doigtés, rythme en flèches), avec les options cochées
+function ck1Prev() {
+  const box = $('ck1-pv'); if (!box) return;
+  const s = fhList()[0];
+  if (!s) { box.innerHTML = '<div class="ck1-no">Coche une fiche pour la voir ici.</div>'; $('ck1-info').textContent = ''; return; }
+  ck1Apply();
+  const th = (pLight() ? 'pf-nb' : 'pf-app') + ' pf2 ck1-pg2' + (CK1.size === 'grande' ? ' pf-big' : '') + (CK1.fmt === 'liv' ? ' pf-a5' : '');
+  box.innerHTML = `<div class="pg ${th}">${pSongHTML(s, 0)}</div>`;
+  const pg = box.firstElementChild; pg.style.zoom = 1;
+  const w = pg.offsetWidth, z = w ? Math.min(1, (box.clientWidth - 2) / w) : 1; pg.style.zoom = z;
+  // le nombre de pages, calculé à part (la mise en page se mesure : on ne bloque pas le toucher)
+  const tok = ++CK1.tok, info = $('ck1-info'); info.textContent = s.title;
+  setTimeout(() => {
+    if (tok !== CK1.tok || !$('ck1-info')) return;
+    const sv = selIds; selIds = new Set(fhList().map(x => x.id));   // buildPrintPages lit la sélection d'impression
+    let np = 0; try { np = (buildPrintPages().match(/class="pg /g) || []).length; } finally { selIds = sv; }
+    info.textContent = CK1.fmt === 'liv' ? `${np} pages A5 · ${np / 4} feuille${np > 4 ? 's' : ''} A4` : `${np} page${np > 1 ? 's' : ''} A4`;
+  }, 60);
+}
+// Créer le PDF : on pose les choix, on ferme la fenêtre, le navigateur ouvre l'impression (A4, ou A4 couché pour le livret)
+function fhPdf() {
+  const l = fhList(); if (!l.length) return;
+  ck1Apply(); fhClose(); selIds = new Set(l.map(s => s.id)); doPrint();
 }
 /* ═══════ 08/12, choix de Lucas : Mon coffre C1 + bascule SW2, et le cadeau du jour de Médi (pour tout le monde) ═══════
    Maquette : https://claude.ai/artifact/Nh81g5Jdxgt7J2sNa2iobv (section « Mon coffre » C1 + SW2, « Médi à habiller » M1 : seulement le cadeau).
