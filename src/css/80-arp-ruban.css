@@ -1,0 +1,66 @@
+/* 08/12 — Créer : la pilule Accords / Arpège sur le ruban (17A), un geste sur une corde (18A), la tablature en loupe (19A) */
+/* 17A : une petite pilule à droite du nom, Médi glisse sur le choix */
+.arb-sw{position:relative;flex:none;display:grid;grid-template-columns:1fr 1fr;height:34px;padding:3px;margin-left:auto;border-radius:17px;background:var(--card2)}
+.arb-sw.alone{margin:6px 0 4px auto}
+.arb-sw .th{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:14px;background:var(--card3);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.arb-sw[data-on="1"] .th{transform:translateX(100%)}
+.arb-sw .th .medi{position:absolute;right:6px;top:-15px;width:16px;height:auto}
+.arb-sw .th .medi.arb-hop .mv{animation:arbHop .55s cubic-bezier(.3,1.3,.5,1)}
+@keyframes arbHop{35%{transform:translateY(-14px) rotate(-10deg)}70%{transform:translateY(2px) scale(1.06,.92)}}
+.arb-sw button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:5px;height:28px;padding:0 10px;border:0;border-radius:14px;background:none;color:var(--cream3);font:700 12.5px var(--sans);cursor:pointer;transition:color .2s}
+.arb-sw button b{font:inherit}
+.arb-sw button::after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}   /* zone de toucher de 44 px */
+.arb-sw button svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.arb-sw button[aria-checked="true"]{color:var(--cream)}
+.arb-sw.lock .ap{opacity:.4}
+.arb-sw button:focus-visible{outline:2px solid var(--cream);outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.arb-sw .th{transition:none}.arb-sw .th .medi.arb-hop .mv{animation:none}}
+.part-card .pc-h{gap:6px}
+/* le ruban : la pilule reste sur la ligne du nom ; avec les outils d'une partie (ordre, replier, dupliquer, retirer) elle passe dessous, à droite */
+#v-ed .pc-h.arb-rib{flex-wrap:wrap}
+#v-ed .pc-h.arb-rib .pc-t{flex:1 1 96px;min-width:96px}
+#v-ed .pc-h.arb-rib .part-tools{flex:none}
+
+/* 19A : la loupe */
+.arb-wrap{margin:2px 0 4px}
+.arb-mini{position:relative;height:30px;margin:0 0 8px;border-radius:10px;background:var(--card2);touch-action:none;cursor:grab;overflow:hidden}
+.arb-mini svg{position:absolute;inset:0;width:100%;height:100%}
+.arb-mini .d{fill:var(--cream3)}.arb-mini .bar{stroke:var(--cream4);stroke-width:1}
+.arb-mini .win{position:absolute;top:2px;bottom:2px;left:0;border:2px solid var(--gold);border-radius:8px;pointer-events:none}
+.arb-lpw{position:relative}
+.arb-lp{height:150px;border-radius:16px;background:var(--card2);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;cursor:pointer}
+.arb-lp::-webkit-scrollbar{display:none}
+.arb-lp:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.arb-tab{display:block;height:150px}
+.arb-tab .l path{fill:none;stroke:var(--cream4);stroke-width:1}
+.arb-tab .bar{fill:none;stroke:var(--cream3);stroke-width:1.2;opacity:.6}
+.arb-tab .mn{fill:var(--cream3);font:700 10px var(--sans)}
+.arb-tab .nb{fill:var(--card2)}
+.arb-tab .nt{fill:var(--cream);font:800 11.5px var(--sans);text-anchor:middle}
+.arb-tab .cutl{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:4 4;opacity:0;transition:opacity .3s}
+.arb-tab .cuttx{fill:var(--cream);font:800 15px var(--display);text-anchor:middle;opacity:0;transition:opacity .3s .2s}
+.arb-tab.cutd .cutl,.arb-tab.cutd .cuttx{opacity:1}
+.arb-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--cream3);font:600 13px var(--sans);pointer-events:none}
+.arb-say{margin-top:10px}
+.arb-bt{display:flex;gap:8px;margin-top:8px}
+.arb-bt button{flex:1;min-height:44px;border:0;border-radius:22px;background:var(--card2);color:var(--cream);font:700 14px var(--sans);cursor:pointer}
+.arb-bt button.or{background:var(--gold);color:var(--bg)}
+.arb-solo .ed-ct.rf{display:none}   /* un seul arpège : la loupe est déjà lui */
+@media (prefers-reduced-motion:reduce){.arb-tab .cutl,.arb-tab .cuttx{transition:none}}
+
+/* 18A : le manche d'un geste = le dessin de l'arpège (classes rf-grid de 64-creer-riff.css) */
+.cg-neck .arb-nk{width:100%;height:auto;touch-action:manipulation}
+.arb-nk .cn{fill:var(--card3)}
+.arb-nk .cf{fill:var(--cream);font:800 13px var(--sans);text-anchor:middle;pointer-events:none}
+.arb-nk .arb-x{fill:var(--cream4);font:700 15px var(--sans);text-anchor:middle}
+.arb-nk .arb-ring{fill:none;stroke:var(--gold);stroke-width:2.4}
+.arb-nk .arb-ar{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.arb-nk .ct{font-size:10px}
+.cg-step.arb-step{display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px}
+.cg-step.arb-step.ok{color:var(--cream)}
+.cg-step.arb-step .medi{flex:none}
+.arb-rg{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.arb-rg .g{display:flex;align-items:center;gap:2px;color:var(--cream2);font:600 12.5px var(--sans)}
+.arb-rg .g i{font-style:normal;margin-right:4px}
+.arb-rg button{width:40px;height:44px;border:0;border-radius:12px;background:var(--card3);color:var(--cream);font:800 18px var(--display);cursor:pointer}
+.arb-rg em{min-width:20px;text-align:center;font:800 17px var(--display);font-style:normal;color:var(--cream)}
