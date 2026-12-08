@@ -1,6 +1,6 @@
 /* ═══════ 08/12, choix de Lucas (https://claude.ai/artifact/S84Ji14oBfdfHUfSPZ42S8 et https://claude.ai/artifact/WZbmJB1fxEvCoKG72ub17g)
    O1  : une version déjà dans le carnet = un bouton en deux, « Ouvrir » + « Retirer » ; la bulle de Médi passe au-dessus du bandeau (elle cachait le bouton qui venait d'apparaître).
-   T1  : métronome et accordeur sur une seule ligne (‹ · le nom · le logo de l'autre outil) ; « Auto » de l'accordeur = Médi qui regarde les cordes, plus d'interrupteur.
+   T1  : métronome et accordeur sur une seule ligne (‹ · le nom · le logo de l'autre outil) ; (« Auto » de l'accordeur : l'interrupteur reste, demande de Lucas.)
    VC1 : une vidéo prend la forme de la vidéo (en hauteur : cadre en hauteur, centré).
    S1  : une couleur spéciale de Médi s'essaie : Médi la porte (« Essai »), sa bulle dit le défi et où on en est ; elle ne se garde qu'une fois gagnée.
    Et : le lecteur fixe (sans prise) n'a plus le petit Médi aux deux flèches, puisqu'il n'y a rien à changer. */
@@ -41,13 +41,8 @@ function t1Bar() {
   const nav = document.querySelector('#app-shell > nav'); if (!nav || nav.querySelector('.t1-back')) return;
   const t = $('nav-title'); if (t) t.insertAdjacentHTML('beforebegin', '<button type="button" class="t1-back" onclick="go(\'cof\')" aria-label="Retour au coffre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>');
 }
-function t1Auto() {
-  const b = $('tn-auto'); if (!b || b.dataset.t1) return; b.dataset.t1 = 1;
-  b.innerHTML = `<span class="t1-m">${mediSVG('neutre', {size: 24})}</span><span class="t1-a">Auto</span><span class="t1-j">Je choisis</span>`;
-  b.setAttribute('aria-label', 'Choisir la corde tout seul');
-}
-{ const _g = go; go = function (v) { const r = _g.apply(this, arguments); t1Bar(); if (v === 'tuner') t1Auto(); return r; }; }
-document.addEventListener('DOMContentLoaded', () => { t1Bar(); t1Auto(); });
+{ const _g = go; go = function (v) { const r = _g.apply(this, arguments); t1Bar(); return r; }; }
+document.addEventListener('DOMContentLoaded', () => { t1Bar(); });
 
 /* ── VC1 : le cadre prend la forme de la vidéo ── */
 document.addEventListener('loadedmetadata', e => {

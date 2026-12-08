@@ -12,16 +12,22 @@
 @media(max-width:899px){
   body.mtx-m1 .t1-back,body.mtx-tn .t1-back{display:flex}
   body.mtx-m1 .m1-top{display:none}
+  /* sans la barre du haut de M1, Médi ne remonte plus sous le titre ; la page est centrée entre le titre et la barre du bas */
+  body.mtx-m1 .m1-mb,body.mtx-m1 .m1-medi{margin-top:0}
+  body.mtx-m1 .m1{display:flex;flex-direction:column;justify-content:center;height:calc(100dvh - 142px);padding-top:0;padding-bottom:0;box-sizing:border-box;overflow:hidden}
+  body.mtx-m1 .m1 .m1-rs{margin-top:4px}
   body.mtx-tn .tn-top .tn-back{display:none}
 }
-/* « Auto » = Médi qui regarde les cordes */
-.tn-auto{padding:0 14px 0 8px}
-.tn-auto .t1-m{display:flex;transition:transform .35s var(--ease-out)}
-.tn-auto .t1-j{display:none}
-.tn-auto:not(.on) .t1-m{transform:rotate(-28deg)}
-.tn-auto:not(.on) .t1-a{display:none}.tn-auto:not(.on) .t1-j{display:inline}
-.tn-auto.on{background:var(--card2)}
-
+/* métronome sur les petits écrans : tout tient entre le titre et la barre du bas */
+@media(max-width:899px) and (max-height:700px){
+  body.mtx-m1 .m1-medi svg.medi{width:52px;height:54px}
+  body.mtx-m1 .m1-pa{width:26px;height:26px}
+  body.mtx-m1 .m1-bpm{margin:2px 0}
+  body.mtx-m1 .m1-big b{font-size:40px}
+  body.mtx-m1 .m1-beats{margin:6px 0 2px}
+  body.mtx-m1 .m1-chips{margin:6px 0}
+  body.mtx-m1 .m1-chips button{min-height:40px}
+}
 /* VC1 : le cadre prend la forme de la vidéo */
 .fp-vid.vc1{margin-left:auto;margin-right:auto}
 .fp-vid.vc1-h{width:min(100%,calc(58vh * var(--vr)));max-width:100%}

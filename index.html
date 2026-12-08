@@ -6494,16 +6494,22 @@ button.cc1-lk::after{content:"";position:absolute;left:-6px;right:-6px;top:-8px;
 @media(max-width:899px){
   body.mtx-m1 .t1-back,body.mtx-tn .t1-back{display:flex}
   body.mtx-m1 .m1-top{display:none}
+  /* sans la barre du haut de M1, Médi ne remonte plus sous le titre ; la page est centrée entre le titre et la barre du bas */
+  body.mtx-m1 .m1-mb,body.mtx-m1 .m1-medi{margin-top:0}
+  body.mtx-m1 .m1{display:flex;flex-direction:column;justify-content:center;height:calc(100dvh - 142px);padding-top:0;padding-bottom:0;box-sizing:border-box;overflow:hidden}
+  body.mtx-m1 .m1 .m1-rs{margin-top:4px}
   body.mtx-tn .tn-top .tn-back{display:none}
 }
-/* « Auto » = Médi qui regarde les cordes */
-.tn-auto{padding:0 14px 0 8px}
-.tn-auto .t1-m{display:flex;transition:transform .35s var(--ease-out)}
-.tn-auto .t1-j{display:none}
-.tn-auto:not(.on) .t1-m{transform:rotate(-28deg)}
-.tn-auto:not(.on) .t1-a{display:none}.tn-auto:not(.on) .t1-j{display:inline}
-.tn-auto.on{background:var(--card2)}
-
+/* métronome sur les petits écrans : tout tient entre le titre et la barre du bas */
+@media(max-width:899px) and (max-height:700px){
+  body.mtx-m1 .m1-medi svg.medi{width:52px;height:54px}
+  body.mtx-m1 .m1-pa{width:26px;height:26px}
+  body.mtx-m1 .m1-bpm{margin:2px 0}
+  body.mtx-m1 .m1-big b{font-size:40px}
+  body.mtx-m1 .m1-beats{margin:6px 0 2px}
+  body.mtx-m1 .m1-chips{margin:6px 0}
+  body.mtx-m1 .m1-chips button{min-height:40px}
+}
 /* VC1 : le cadre prend la forme de la vidéo */
 .fp-vid.vc1{margin-left:auto;margin-right:auto}
 .fp-vid.vc1-h{width:min(100%,calc(58vh * var(--vr)));max-width:100%}
@@ -24743,7 +24749,7 @@ function cc1GiftOpen() {
 })();
 /* ═══════ 08/12, choix de Lucas (https://claude.ai/artifact/S84Ji14oBfdfHUfSPZ42S8 et https://claude.ai/artifact/WZbmJB1fxEvCoKG72ub17g)
    O1  : une version déjà dans le carnet = un bouton en deux, « Ouvrir » + « Retirer » ; la bulle de Médi passe au-dessus du bandeau (elle cachait le bouton qui venait d'apparaître).
-   T1  : métronome et accordeur sur une seule ligne (‹ · le nom · le logo de l'autre outil) ; « Auto » de l'accordeur = Médi qui regarde les cordes, plus d'interrupteur.
+   T1  : métronome et accordeur sur une seule ligne (‹ · le nom · le logo de l'autre outil) ; (« Auto » de l'accordeur : l'interrupteur reste, demande de Lucas.)
    VC1 : une vidéo prend la forme de la vidéo (en hauteur : cadre en hauteur, centré).
    S1  : une couleur spéciale de Médi s'essaie : Médi la porte (« Essai »), sa bulle dit le défi et où on en est ; elle ne se garde qu'une fois gagnée.
    Et : le lecteur fixe (sans prise) n'a plus le petit Médi aux deux flèches, puisqu'il n'y a rien à changer. */
@@ -24784,13 +24790,8 @@ function t1Bar() {
   const nav = document.querySelector('#app-shell > nav'); if (!nav || nav.querySelector('.t1-back')) return;
   const t = $('nav-title'); if (t) t.insertAdjacentHTML('beforebegin', '<button type="button" class="t1-back" onclick="go(\'cof\')" aria-label="Retour au coffre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>');
 }
-function t1Auto() {
-  const b = $('tn-auto'); if (!b || b.dataset.t1) return; b.dataset.t1 = 1;
-  b.innerHTML = `<span class="t1-m">${mediSVG('neutre', {size: 24})}</span><span class="t1-a">Auto</span><span class="t1-j">Je choisis</span>`;
-  b.setAttribute('aria-label', 'Choisir la corde tout seul');
-}
-{ const _g = go; go = function (v) { const r = _g.apply(this, arguments); t1Bar(); if (v === 'tuner') t1Auto(); return r; }; }
-document.addEventListener('DOMContentLoaded', () => { t1Bar(); t1Auto(); });
+{ const _g = go; go = function (v) { const r = _g.apply(this, arguments); t1Bar(); return r; }; }
+document.addEventListener('DOMContentLoaded', () => { t1Bar(); });
 
 /* ── VC1 : le cadre prend la forme de la vidéo ── */
 document.addEventListener('loadedmetadata', e => {
