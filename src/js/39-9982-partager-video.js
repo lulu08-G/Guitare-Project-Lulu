@@ -190,14 +190,15 @@ async function shvMake(onProg) {
   const c = document.createElement('canvas'); c.width = 1080; c.height = H; const x = c.getContext('2d');
   const AC = window.AudioContext || window.webkitAudioContext, ac = new AC(), dest = ac.createMediaStreamDestination();
   await ac.resume().catch(() => {});
+  const sink = SHV.sink ? await SHV.sink(ac, dest) : dest;   // 08/12 (EX2) : le son « Amélioré » passe par la chaîne du Labo
   const stream = c.captureStream(30); dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
   let src = null, vid = null;
   if (A.video) {
     vid = document.createElement('video'); vid.playsInline = true; vid.preload = 'auto'; vid.src = A.url;
     await new Promise(ok => { vid.onloadeddata = ok; vid.onerror = ok; });
-    ac.createMediaElementSource(vid).connect(dest);
+    ac.createMediaElementSource(vid).connect(sink);
     await new Promise(ok => { vid.onseeked = ok; vid.currentTime = A.a; setTimeout(ok, 800); });
-  } else { src = ac.createBufferSource(); src.buffer = A.buf; src.connect(dest); if (A.opt.loop) { src.loop = true; src.loopStart = A.a; src.loopEnd = A.b; } }
+  } else { src = ac.createBufferSource(); src.buffer = A.buf; src.connect(sink); if (A.opt.loop) { src.loop = true; src.loopStart = A.a; src.loopEnd = A.b; } }
   const prev = A.video; A.video = vid;   // le dessin lit cette vidéo-ci le temps de la fabrication
   try {
     const rec = new MediaRecorder(stream, Object.assign(mime ? {mimeType: mime} : {}, {videoBitsPerSecond: 5e6})), chunks = [];
