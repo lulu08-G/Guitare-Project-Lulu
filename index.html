@@ -5761,22 +5761,8 @@ body.no-prof .prn .flr-lun{display:none}
 .cof-rb{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:56px;padding:2px 4px;border:0;background:none;color:inherit;text-align:left;cursor:pointer;border-radius:16px}
 .cof-rb:active{transform:scale(.97)}
 .cof-rb .rd{position:relative;flex:none;display:flex}
-.cof-rb .rd em{position:absolute;right:-3px;bottom:1px;width:16px;height:16px;border-radius:8px;background:var(--terra);border:2.5px solid var(--cream);animation:cofPulse 1.6s ease-in-out infinite}
-@keyframes cofPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 .cof-rb b{display:block;font:800 19px var(--display)}
 .cof-rb small{display:block;font:500 12.5px var(--sans);color:var(--cream4)}
-.cof-seg{flex:none;display:flex;background:var(--cream2);border-radius:18px;padding:3px}
-.cof-seg button{min-height:38px;min-width:44px;padding:0 10px;border:0;border-radius:15px;background:none;font:700 12px var(--sans);color:var(--bg);cursor:pointer}
-.cof-seg button.on{background:var(--bg);color:var(--cream)}
-/* les prises, par jour */
-.cof-t{margin:22px 2px 0;font:800 20px var(--display);color:var(--cream)}
-.cof-day{font:700 13px var(--sans);color:var(--cream3);margin:14px 2px 8px}
-.cof-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.cof-g .fp-po{padding:5px 5px 8px;border-radius:16px}
-.cof-g .fp-th{height:auto;aspect-ratio:1;border-radius:12px}
-.cof-g .fp-po b{font-size:12.5px}
-.cof .fp-empty{margin-top:10px}
-.cof-lab{display:block;margin:26px auto 0;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:none;color:var(--cream3);font:600 13px var(--sans);cursor:pointer}
 /* relier une prise */
 .cof-sh .cof-nm{display:block;width:100%}
 .cof-ll{margin:16px 2px 2px;font:700 13px var(--sans);color:var(--cream3)}
@@ -5804,7 +5790,7 @@ body.no-prof .prn .flr-lun{display:none}
 .cof-shs button>:first-child{width:56px;height:56px;border-radius:12px;overflow:hidden}
 .cof-shs b{width:100%;font:600 11.5px var(--sans);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cof-ok{display:block;width:100%;min-height:50px;margin-top:16px;border-radius:25px;font-size:16px}
-@media(prefers-reduced-motion:reduce){.cof-met .tbx-tick,.cof-rb .rd em{animation:none}}
+@media(prefers-reduced-motion:reduce){.cof-met .tbx-tick{animation:none}}
 /* ═══════ MÉTRONOME M1 (bêta, 03/12) ═══════ */
 #v-m1{--m1-boum:#8b95ff;--m1-boum2:#c9ceff}
 .m1{padding-top:4px;padding-bottom:120px}
@@ -6226,7 +6212,6 @@ body.beta .ed-capo{height:52px;padding-right:4px}
 body.beta .ed-capo button{width:44px;height:44px}
 body.beta .part-tools button{width:44px;height:44px}
 body.beta .ed-ctx::after{content:'';position:absolute;inset:-8px;border-radius:50%}
-body.beta .cof-seg button{min-height:44px}
 /* 10 : la mesure de l'arpège, au-dessus des cordes ; une barre entre deux mesures */
 .rf-sig{display:flex;gap:6px;margin:0 0 10px}
 .rf-sig button{min-width:52px;min-height:44px;padding:0 12px;border:0;border-radius:22px;background:var(--card3);color:var(--cream2);font:700 14px var(--display);cursor:pointer}
@@ -6288,6 +6273,69 @@ body.beta #more-opts .rm{min-height:44px;min-width:44px;display:inline-flex;alig
 .mp-cdots i.on{width:22px;background:var(--gold)}
 @media(prefers-reduced-motion:reduce){.medi.a-wake .mv,.mp-it.c.hop{animation:none}.mp-it{transition:none}}
 .onbB .sb-note{font-size:12.5px;color:var(--cream3);max-width:none}.onbB .sb-later{font-size:14.5px}
+/* ═══════ 08/12 : Mon coffre C1 + bascule SW2, cadeau du jour de Médi, bulle « équipe » de Créer (préfixe cc1-) ═══════ */
+/* M'enregistrer + bascule Audio / Vidéo (SW2) */
+.cof-rec{gap:6px;padding:10px 12px 10px 10px}
+.cof-rb{gap:8px}
+.cof-rb b{font-size:17px}
+.cof-rb small{font-size:12px}
+.cc1-sw{position:relative;flex:none;display:flex;height:52px;padding:4px;border-radius:26px;background:var(--bg)}
+.cc1-sw button{position:relative;z-index:1;width:64px;min-height:44px;border:0;background:none;font:800 13px var(--sans);color:var(--cream3);cursor:pointer;border-radius:22px;padding:0}
+.cc1-sw button[aria-checked=true]{color:var(--cream)}
+.cc1-sw .th{position:absolute;top:4px;bottom:4px;left:4px;width:64px;border-radius:22px;background:var(--card3);transition:transform .4s cubic-bezier(.34,1.5,.5,1)}
+.cc1-sw.vid .th{transform:translateX(64px)}
+.cc1-sw .dot{position:absolute;top:-8px;right:-4px;width:18px;height:18px;border-radius:9px;background:var(--terra);box-shadow:0 0 0 3px var(--cream);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:width .35s,border-radius .35s,background .35s}
+.cc1-sw .dot svg{width:0;height:0;fill:none;stroke:var(--bg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:width .3s,height .3s}
+.cc1-sw.vid .dot{width:26px;border-radius:7px;background:var(--bg);box-shadow:0 0 0 3px var(--cream)}
+.cc1-sw.vid .dot svg{width:16px;height:14px;stroke:var(--cream)}
+/* résumé, filtres */
+.cc1-sum{display:flex;gap:6px;margin-top:10px}
+.cc1-sum div{flex:1;min-width:0;padding:7px 10px;border-radius:14px;background:var(--card)}
+.cc1-sum b{display:block;font:800 18px var(--display);color:var(--cream)}
+.cc1-sum small{font:500 11.5px var(--sans);color:var(--cream3)}
+.cc1-flt{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.cc1-flt button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:var(--card2);color:var(--cream3);font:700 13px var(--sans);cursor:pointer}
+.cc1-flt button.on{background:var(--cream);color:var(--bg)}
+/* les prises par jour */
+.cc1-day{margin:14px 2px 4px;font:700 12.5px var(--sans);color:var(--cream3)}
+.cc1-row{display:flex;align-items:center;gap:10px;margin-top:6px;padding:8px;border-radius:16px;background:var(--card)}
+.cc1-th{flex:none;width:64px;height:48px;padding:0;border:0;border-radius:10px;background:none;cursor:pointer;position:relative}
+.cc1-th::after{content:"";position:absolute;inset:-4px}
+.cc1-th .fp-th{width:64px;height:48px;border-radius:10px}
+.cc1-th .fp-du,.cc1-th .fp-pl{display:none}
+.cc1-th .fp-pc{width:100%;height:100%}
+.cc1-tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.cc1-nm{max-width:100%;min-height:26px;padding:0;border:0;background:none;color:var(--cream);font:800 14.5px var(--display);text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button.cc1-lk{position:relative;max-width:100%;padding:0;border:0;background:none;cursor:pointer}
+button.cc1-lk::after{content:"";position:absolute;left:-6px;right:-6px;top:-8px;bottom:-8px}
+.cc1-lk>span{display:inline-block;max-width:100%;padding:1px 8px;border-radius:8px;background:var(--bulle);color:var(--bulle-ink);font:700 11.5px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+.cc1-lk.free>span{background:var(--card3);color:var(--cream3)}
+.cc1-du{flex:none;font:700 12px var(--sans);color:var(--cream3)}
+.cc1-empty{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px;border-radius:16px;background:var(--card);color:var(--cream3);font-size:13.5px}
+.cc1-empty p{margin:0}
+/* cadeau du jour (éditeur de Médi) */
+.cc1-gift{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin-top:18px;padding:10px 12px;border:0;border-radius:18px;background:var(--bulle);color:var(--bulle-ink);text-align:left;cursor:pointer}
+.cc1-gift.open{cursor:default}
+.cc1-gift .tx{flex:1;min-width:0}
+.cc1-gift b{display:block;font:800 15px var(--display)}
+.cc1-gift small{display:block;font:500 12px var(--sans);opacity:.85}
+.cc1-gift .box{position:relative;flex:none;width:48px;height:44px}
+.cc1-gift .bx{position:absolute;left:4px;right:4px;bottom:0;height:26px;border-radius:5px;background:var(--gold)}
+.cc1-gift .rib{position:absolute;left:50%;margin-left:-3px;width:6px;top:8px;bottom:0;background:var(--bg);opacity:.25}
+.cc1-gift .lid{position:absolute;left:0;right:0;top:8px;height:12px;border-radius:4px;background:var(--gold3);transform-origin:10% 100%;transition:transform .5s cubic-bezier(.34,1.5,.5,1)}
+.cc1-gift.open .lid{transform:rotate(-38deg) translateY(-6px)}
+.cc1-gift:not(.open) .box{animation:cc1Wob 2.4s ease-in-out 1s 2}
+@keyframes cc1Wob{0%,100%{transform:none}20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-3deg)}}
+/* bulle « fiche de l'équipe » dans Créer (B1) */
+.cc1-say{align-items:center}
+.cc1-say>div{flex:1;gap:6px;padding:6px 6px 10px 12px}
+.cc1-hd{display:flex;align-items:flex-start;gap:4px}
+.cc1-hd p{flex:1;padding-top:8px}
+.cc1-x{flex:none;width:44px;height:44px;margin:-4px -2px -4px 0;border:0;background:none;color:var(--bulle-ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cc1-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.cc1-say .mo-b{min-height:44px;padding:0 16px}
+.cc1-say .mo-say-b{padding-right:6px}
+@media(prefers-reduced-motion:reduce){.cc1-sw .th,.cc1-gift .lid,.cc1-gift .box{animation:none;transition:none}}
 /* 08/12, choix de Lucas : O1, T1, VC1, S1 (39-9999994-choix-0812.js) */
 /* O1 : Ouvrir | Retirer */
 .dvv-b2 .ds-add.o1-o{border-radius:26px 0 0 26px;margin-right:0}
@@ -15056,7 +15104,7 @@ function animRangee(title, chords) {
   };
 }
 /* ═══════ LE LABO DE TESTS ═══════
-   Seulement avec ?beta (IS_TEST) : Réglages › Tests, ou Coffre › « Le labo de tests ».
+   Seulement avec ?beta (IS_TEST) : Réglages › Tests.
    04/12 (Lucas) : on garde trois choses : « Le son de tes prises » (39-996), « Médi chante » (39-997) et l'ancien S'entraîner (vue « ent », 39-9977).
    Les réponses restent sur l'appareil (gms_labo) ; « Envoyer mes réponses » les partage en texte. */
 const LAB_Q = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
@@ -19753,8 +19801,8 @@ function moEdLink() {
   if (!s) { h.innerHTML = ''; return; }
   const k = moCat(s.k), x = CATALOG[k], empty = !draft.parts.some(p => p.chords.length);
   h.innerHTML = `<div class="mo-chosen">${moCover(s, 44, 9)}<span class="mo-tx"><small>Rangée avec</small><b>${esc(s.t)}</b><small>${esc(s.a)}${s.y ? ' · ' + esc(s.y) : ''}</small></span><button type="button" class="mo-chg" onclick="moUnlink()">Changer</button></div>`
-    + (x && !draft._moSaid ? `<div class="mo-say">${mediSVG('neutre', {size: 38})}<div><p>${empty ? 'Il y a la fiche de l’équipe pour ce morceau. Tu pars d’elle, ou tu fais la tienne ?' : 'Il y a la fiche de l’équipe pour ce morceau. Tu veux son rythme ?'}</p>
-      <div class="mo-say-b">${empty ? `<button type="button" class="mo-b or" onclick="moFromTeam(${k})">Partir d’elle</button>` : ''}<button type="button" class="mo-b" onclick="moTeamRhythm(${k})">Prendre son rythme</button><button type="button" class="mo-b gh" onclick="draft._moSaid=1;moEdLink()">${empty ? 'Faire la mienne' : 'Non merci'}</button></div></div></div>` : '');
+    + (x && !draft._moSaid ? `<div class="mo-say cc1-say">${mediSVG('neutre', {size: 34})}<div><div class="cc1-hd"><p>${empty ? 'L’équipe a déjà une fiche pour ce morceau.' : 'L’équipe a une fiche pour ce morceau : son rythme ?'}</p><button type="button" class="cc1-x" onclick="draft._moSaid=1;moEdLink()" aria-label="Non merci, je fais la mienne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
+      <div class="mo-say-b">${empty ? `<button type="button" class="mo-b or" onclick="moFromTeam(${k})">Partir d’elle</button>` : ''}<button type="button" class="mo-b" onclick="moTeamRhythm(${k})">Son rythme</button></div></div></div>` : '');
   document.body.classList.toggle('mo-said', !!h.querySelector('.mo-say'));   // Médi une seule fois à l'écran
 }
 function moSetSong(song) {
@@ -22738,29 +22786,8 @@ function cofAll() {
   (sheets || []).forEach(s => (s.media || []).forEach(m => { if (m.kind === 'video' || m.kind === 'audio') out.push({s, m}); }));
   return out.sort((a, b) => (b.m.at || 0) - (a.m.at || 0));
 }
-function cofDay(at) {
-  const d0 = new Date(); d0.setHours(0, 0, 0, 0); const t = d0.getTime(), D = 864e5;
-  return at >= t ? 'Aujourd’hui' : at >= t - D ? 'Hier' : at >= t - 6 * D ? 'Cette semaine' : at >= t - 30 * D ? 'Ce mois-ci' : 'Plus tôt';
-}
 const cofLbl = ({s, m}) => cofIsBox(s) ? (m.song ? m.song.t : 'sans lien') : s.title;
-function cofTile(o) {
-  const {s, m} = o;
-  return fpPoch(m).replace(/onclick="[^"]*"/, `onclick="cofTake('${s.id}','${m.id}',this)"`).replace(/<small>[^<]*<\/small>(?![\s\S]*<small>)/, `<small>${esc(cofLbl(o))}</small>`);
-}
-function cofHTML() {
-  const all = cofAll(), groups = [];
-  all.forEach(o => { const k = cofDay(o.m.at || 0), g = groups[groups.length - 1]; if (g && g.k === k) g.l.push(o); else groups.push({k, l: [o]}); });
-  const kind = LS.get('gms_cof_k', 'audio');
-  return `<div class="cof-tools">
-      <button type="button" class="cof-tool" onclick="go('tuner')"><span class="ic acc-w">${COF_TUN}</span><span><b>Accordeur</b><small>Mi La Ré Sol Si Mi</small></span></button>
-      <button type="button" class="cof-tool" onclick="cofMetro()"><span class="ic">${COF_MET()}</span><span><b>Métronome</b><small>Médi et la bande</small></span></button></div>
-    <div class="cof-rec"><button type="button" class="cof-rb" id="cof-rb" onclick="cofRec()"><span class="rd">${mediSVG('contente', {size: 44, anim: 'blink'})}<em></em></span><span class="tx"><b>M’enregistrer</b><small>sans créer de fiche</small></span></button>
-      <div class="cof-seg" role="radiogroup" aria-label="Audio ou vidéo">${[['audio', 'Audio'], ['video', 'Vidéo']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${kind === k}" class="${kind === k ? 'on' : ''}" onclick="cofKind('${k}')">${l}</button>`).join('')}</div></div>
-    <h2 class="cof-t">Mes prises</h2>
-    ${all.length ? groups.map(g => `<p class="cof-day">${g.k}</p><div class="cof-g">${g.l.map(cofTile).join('')}</div>`).join('')
-      : `<div class="fp-empty">${mediSVG('curieuse', {size: 40})}<p>Joue, et garde-le ici : un audio ou une vidéo, avec ou sans fiche.</p></div>`}
-    ${IS_TEST ? `<button type="button" class="cof-lab" onclick="go('labo')">Le labo de tests ›</button>` : ''}`;
-}
+// la liste des prises (cofTile, cofHTML) : 39-9999993-coffre-c1.js
 function cofRender() {
   const h = $('cof-body'); if (!h) return;
   if (cofIsBox(cur) && !COF.rec && !FP.R && !$('fp-pop') && !$('fp-cam')) cur = COF.cur0;   // la prise est rangée : la fiche d'avant redevient la fiche en cours
@@ -22778,7 +22805,6 @@ async function cofHydrate(h) {
       if (du && !du.textContent) du.textContent = fpDur(buf.duration); } catch (e) {}
   }
 }
-function cofKind(k) { LS.set('gms_cof_k', k); document.querySelectorAll('.cof-seg button').forEach(b => { const on = b.textContent === (k === 'audio' ? 'Audio' : 'Vidéo'); b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); }
 function cofMetro() { go('m1'); }
 
 /* ── s'enregistrer sans fiche : l'enregistreur des fiches, sur la boîte du coffre ── */
@@ -24193,6 +24219,108 @@ if (typeof IS_TEST !== 'undefined' && IS_TEST) {
     return [...(seed.get(sk) || []).filter(v => !have.has(v.id || v.url)), ...out];
   };
 }
+/* ═══════ 08/12, choix de Lucas : Mon coffre C1 + bascule SW2, et le cadeau du jour de Médi (pour tout le monde) ═══════
+   Maquette : https://claude.ai/artifact/Nh81g5Jdxgt7J2sNa2iobv (section « Mon coffre » C1 + SW2, « Médi à habiller » M1 : seulement le cadeau).
+   - Coffre : outils en haut, « M'enregistrer » + bascule Audio / Vidéo (le point rouge devient une petite caméra), un résumé
+     (vrais chiffres de l'appareil : prises, minutes de jeu, libres), filtres, prises par jour avec leur fiche en étiquette
+     ou « libre · la relier › ». Le labo de tests n'est plus dans le coffre (Profil › réglages › Tests).
+   - Cadeau du jour : dans l'éditeur de Médi, un objet normal par jour (pas de style payant, pas d'essai). */
+const CC1 = {f: 'all'};
+const CC1_SVG = {cam: '<svg viewBox="0 0 22 20" aria-hidden="true"><rect x="1.5" y="5" width="13" height="10" rx="2.5"/><path d="M14.5 9l6-3v8l-6-3"/></svg>'};
+function cc1DayLbl(at) {
+  const d0 = new Date(); d0.setHours(0, 0, 0, 0); const t = d0.getTime(), D = 864e5;
+  if (at >= t) return 'Aujourd’hui'; if (at >= t - D) return 'Hier';
+  const d = new Date(at), y = d.getFullYear() !== d0.getFullYear();
+  return d.toLocaleDateString('fr-FR', y ? {day: 'numeric', month: 'long', year: 'numeric'} : {day: 'numeric', month: 'long'});
+}
+const cc1Free = o => cofIsBox(o.s) && !(o.m.song && o.m.song.t);
+function cc1Time(sec) { sec = Math.round(sec || 0); return sec < 60 ? sec + ' s' : Math.round(sec / 60) + ' min'; }
+function cc1Dur(m) { const d = m.b ? m.b - (m.a || 0) : (m.dur || 0); return d ? fpDur(d) : ''; }
+function cc1Row(o) {
+  const {s, m} = o, v = m.kind === 'video', box = cofIsBox(s), free = cc1Free(o);
+  const th = `<span class="fp-th${v ? '' : ' au poch c' + fpPochC(m)}" data-mid="${m.mediaId}" data-k="${m.kind}">${v ? `<video muted playsinline preload="metadata"></video><span class="fp-cam">${fpI('cam')}</span>` : fpPochSVG(m)}<span class="fp-pl">${FP_PLAY}</span><span class="fp-du"></span></span>`;
+  const tag = free ? 'libre · la relier ›' : esc(cofLbl(o)) + (box ? ' ›' : '');
+  return `<div class="cc1-row"><button type="button" class="cc1-th" onclick="cofTake('${s.id}','${m.id}',this)" aria-label="Lire ${esc(m.name || (v ? 'ma vidéo' : 'mon audio'))}">${th}</button>
+    <div class="cc1-tx"><button type="button" class="cc1-nm" onclick="cofTake('${s.id}','${m.id}',this)">${esc(m.name || (v ? 'Ma vidéo' : 'Mon audio'))}</button>
+      ${box ? `<button type="button" class="cc1-lk${free ? ' free' : ''}" onclick="cofLinkOpen('${m.id}')"><span>${tag}</span></button>` : `<span class="cc1-lk st"><span>${tag}</span></span>`}</div>
+    <span class="cc1-du">${cc1Dur(m)}</span></div>`;
+}
+function cc1List() {
+  const f = CC1.f, all = cofAll().filter(o => f === 'all' || (f === 'audio' && o.m.kind === 'audio') || (f === 'video' && o.m.kind === 'video') || (f === 'free' && cc1Free(o)));
+  if (!all.length) return `<div class="cc1-empty">${mediSVG('curieuse', {size: 40})}<p>${cofAll().length ? 'Rien dans ce rangement pour l’instant.' : 'Joue, et garde-le ici : un audio ou une vidéo, avec ou sans fiche.'}</p></div>`;
+  const groups = [];
+  all.forEach(o => { const k = cc1DayLbl(o.m.at || 0), g = groups[groups.length - 1]; if (g && g.k === k) g.l.push(o); else groups.push({k, l: [o]}); });
+  return groups.map(g => `<p class="cc1-day">${g.k}</p>${g.l.map(cc1Row).join('')}`).join('');
+}
+function cofHTML() {
+  const all = cofAll(), kind = LS.get('gms_cof_k', 'audio'), vid = kind === 'video';
+  const sec = all.reduce((a, o) => a + (o.m.b ? o.m.b - (o.m.a || 0) : (o.m.dur || 0)), 0), libres = all.filter(cc1Free).length;
+  return `<div class="cof-tools">
+      <button type="button" class="cof-tool" onclick="go('tuner')"><span class="ic acc-w">${COF_TUN}</span><span><b>Accordeur</b><small>Mi La Ré Sol Si Mi</small></span></button>
+      <button type="button" class="cof-tool" onclick="cofMetro()"><span class="ic">${COF_MET()}</span><span><b>Métronome</b><small>Médi et la bande</small></span></button></div>
+    <div class="cof-rec"><button type="button" class="cof-rb" id="cof-rb" onclick="cofRec()"><span class="rd">${mediSVG('contente', {size: 40, anim: 'blink'})}</span><span class="tx"><b>M’enregistrer</b><small>sans créer de fiche</small></span></button>
+      <div class="cc1-sw${vid ? ' vid' : ''}" id="cc1-sw" role="radiogroup" aria-label="Audio ou vidéo"><span class="th"></span>${[['audio', 'Audio'], ['video', 'Vidéo']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${kind === k}" onclick="cofKind('${k}')">${l}</button>`).join('')}<span class="dot" aria-hidden="true">${CC1_SVG.cam}</span></div></div>
+    <div class="cc1-sum"><div><b>${all.length}</b><small>prise${all.length > 1 ? 's' : ''}</small></div><div><b>${sec ? cc1Time(sec) : '0 min'}</b><small>de jeu</small></div><div><b>${libres}</b><small>libre${libres > 1 ? 's' : ''}</small></div></div>
+    <div class="cc1-flt" role="group" aria-label="Filtrer les prises">${[['all', 'Toutes'], ['audio', 'Audio'], ['video', 'Vidéo'], ['free', 'Libres']].map(([k, l]) => `<button type="button" aria-pressed="${CC1.f === k}" class="${CC1.f === k ? 'on' : ''}" onclick="cc1Filter('${k}')">${l}</button>`).join('')}</div>
+    <div id="cc1-list">${cc1List()}</div>`;
+}
+function cofKind(k) {
+  LS.set('gms_cof_k', k);
+  const w = $('cc1-sw'); if (!w) return;
+  w.classList.toggle('vid', k === 'video');
+  w.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-checked', (i === 1) === (k === 'video')));
+}
+function cc1Filter(k) {
+  CC1.f = k;
+  document.querySelectorAll('.cc1-flt button').forEach(b => { const on = b.getAttribute('onclick').includes("'" + k + "'"); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  const l = $('cc1-list'); if (l) { l.innerHTML = cc1List(); cofHydrate(l); }
+}
+
+/* ═══════ Le cadeau du jour (éditeur de Médi) ═══════
+   Un objet normal par jour (chapeau, tenue, accessoire), parmi ceux que Médi ne porte pas et qui n'ont pas déjà été donnés.
+   Il est choisi au premier passage du jour dans l'éditeur ; on touche la boîte, il est gardé (porté et enregistré).
+   Quand tout est donné, plus rien ne s'affiche. gms_gift = {day, id, taken, given: []}. */
+const CC1_GIFT_CATS = ['hat', 'out', 'acc'];
+const cc1Today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+function cc1GiftPool(st, given) {
+  const out = [];
+  CC1_GIFT_CATS.forEach(c => { const cat = MP_CATS.find(x => x[0] === c); cat[2].forEach(([n, v, lock]) => { if (v && !lock && st[c] !== v && !given.includes(c + ':' + v)) out.push({c, v, n, id: c + ':' + v}); }); });
+  return out;
+}
+function cc1GiftToday() {
+  const g = LS.get('gms_gift', {}) || {}, day = cc1Today(), given = g.given || [];
+  if (g.day === day && g.id) { const [c, v] = g.id.split(':'), cat = MP_CATS.find(x => x[0] === c), it = cat && cat[2].find(x => x[1] === v); return it ? {g, c, v, n: it[0], taken: !!g.taken} : null; }
+  const pool = cc1GiftPool(Object.assign({}, mpGet() || MP_PRE[3]), given); if (!pool.length) return null;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  LS.set('gms_gift', {day, id: pick.id, taken: false, given});
+  return {g: {day, id: pick.id, given}, c: pick.c, v: pick.v, n: pick.n, taken: false};
+}
+function cc1GiftHTML(G, open) {
+  const left = cc1GiftPool(Object.assign({}, MP.st), [...((LS.get('gms_gift', {}) || {}).given || [])]).length;
+  const tx = open ? `<b>Tu as gagné : ${esc(G.n)}</b><small>${left ? 'Reviens demain pour le suivant.' : 'Tu as tout reçu, bravo.'}</small>` : `<b>Le cadeau du jour</b><small>Ouvre-le : une pièce pour ton Médi.</small>`;
+  return `<button type="button" class="cc1-gift${open ? ' open' : ''}" id="cc1-gift" ${open ? 'tabindex="-1"' : ''} onclick="cc1GiftOpen()" aria-label="${open ? 'Cadeau du jour ouvert' : 'Ouvrir le cadeau du jour'}"><span class="box" aria-hidden="true"><span class="bx"></span><span class="rib"></span><span class="lid"></span></span><span class="tx">${tx}</span></button>`;
+}
+function cc1GiftOpen() {
+  const G = cc1GiftToday(); if (!G || G.taken) return;
+  MP.st[G.c] = G.v; if (G.c === 'col') MP.st.mat = '';
+  const given = [...(G.g.given || []), G.c + ':' + G.v];
+  LS.set('gms_gift', {day: G.g.day, id: G.c + ':' + G.v, taken: true, given});
+  const s = Object.assign({}, MP.st); delete s.aura; LS.set('gms_medi', s);   // offert : porté tout de suite
+  mpEdRender();
+  const h = $('cc1-gift'); if (h) { h.outerHTML = cc1GiftHTML(G, true); }
+  const st = $('mp-stage'); if (st) { st.classList.remove('hop'); void st.offsetWidth; st.classList.add('hop'); }
+}
+(function cc1Init() {
+  const _o = mpEdOpen;
+  mpEdOpen = function () {
+    const r = _o.apply(this, arguments);
+    try {
+      const G = cc1GiftToday(), row = document.querySelector('#mp-ed .mp-say');
+      if (G && row) row.insertAdjacentHTML('afterend', `<div id="cc1-gift-w">${cc1GiftHTML(G, G.taken)}</div>`);
+    } catch (e) {}
+    return r;
+  };
+})();
 /* ═══════ 08/12, choix de Lucas (https://claude.ai/artifact/S84Ji14oBfdfHUfSPZ42S8 et https://claude.ai/artifact/WZbmJB1fxEvCoKG72ub17g)
    O1  : une version déjà dans le carnet = un bouton en deux, « Ouvrir » + « Retirer » ; la bulle de Médi passe au-dessus du bandeau (elle cachait le bouton qui venait d'apparaître).
    T1  : métronome et accordeur sur une seule ligne (‹ · le nom · le logo de l'autre outil) ; « Auto » de l'accordeur = Médi qui regarde les cordes, plus d'interrupteur.
