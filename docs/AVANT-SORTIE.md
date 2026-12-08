@@ -58,6 +58,7 @@ Tableau mis à jour (mêmes feux, 9 étapes) : https://claude.ai/artifact/Wvzk84
 
 ## H. Points à voir avec Lucas (08/12, après la vérification du testeur)
 - **J'aime et Favoris dans Mes fiches** (demande de Lucas) : aujourd'hui le cœur de Découvrir = « J'aime » (`gms_likes`, par morceau) et le cœur d'une fiche = « Ranger » (Favoris + groupes, `s.favorite` / `s.groups`). Une fiche ajoutée depuis Découvrir n'affiche pas qu'on a aimé le morceau. À décider : montrer le J'aime dans Mes fiches (et comment), le garder séparé de Favoris (Favoris = simple groupe de rangement perso), ou les fusionner. Maquettes à faire.
+- **Refaire les maquettes de toute la phase « créer et imprimer mon carnet »** (demande de Lucas, 08/12, après le carnet en deux temps) : du bandeau « Ton carnet » de Mes fiches au PDF imprimé (choix des fiches, options, aperçu, ce qui sort de l'imprimante : A4 et livret). Plusieurs variantes, puis coder le choix.
 - Cartes de Découvrir : le cœur n'apparaît qu'après un J'aime ; un cœur vide toujours visible ?
 - Coffre : l'icône caméra du mode Vidéo dépasse du bord de la carte « M'enregistrer » (voulu ou non ?).
 - Page d'un morceau : la barre « Créer ma version » cache la dernière ligne tant qu'on n'a pas défilé jusqu'en bas.
