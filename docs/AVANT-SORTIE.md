@@ -44,7 +44,7 @@ Chaque point dit **ce qu'on fait**. « Lucas » = une décision à prendre par l
 
 ## G. Tour de l'appli de Lucas (07/12/2026)
 
-Maquettes du 08/12 : https://claude.ai/artifact/S84Ji14oBfdfHUfSPZ42S8 (fiches) et https://claude.ai/artifact/4WQ98JKAmYPvwJW9vpNRN5 (Profil, coffre, carnet, Médi).
+Maquettes du 08/12 : https://claude.ai/artifact/S84Ji14oBfdfHUfSPZ42S8 (fiches) et https://claude.ai/artifact/4WQ98JKAmYPvwJW9vpNRN5 (Profil, coffre, carnet, Médi) et https://claude.ai/artifact/WZbmJB1fxEvCoKG72ub17g (métronome, bulles de Créer, vidéo, couleurs spéciales, langues, plusieurs vidéos).
 Tableau mis à jour (mêmes feux, 9 étapes) : https://claude.ai/artifact/Wvzk84U9snvmuSjaV6GDGb.
 - **Écrans à revoir (maquettes)** : « Dans ton carnet · Ouvrir » en bouton séparé Ouvrir / Retirer (avec 14C) ; Ranger = seulement Favoris avec un vrai cœur ou une étoile ; Profil plus compact (Mes prises fait doublon avec le coffre), coffre plus riche, animation Audio / Vidéo ; nom des fiches (deux versions d'un même morceau) ; lecteur qui fait défiler les accords quand ils sont calés (sinon pas de détection automatique proposée) ; un rythme en flèches par accord ; carnet PDF (sommaire + noir et blanc par défaut, restes des bâtons à vérifier, format livret à plier, carnet en images remplacé ou retiré, options) ; bulle « Créer ma version » depuis Découvrir trop grosse.
 - **Petites corrections** : les deux petites flèches de Médi sans rien à changer (fiches du moment), vidéo pas centrée, bulles de Médi mal espacées dans Créer, logos du haut (métronome), couleurs spéciales de Médi impossibles à obtenir, labo du coffre (seulement en mode test).
