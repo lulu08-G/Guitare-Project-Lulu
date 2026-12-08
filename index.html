@@ -6482,10 +6482,9 @@ button.cc1-lk::after{content:"";position:absolute;left:-6px;right:-6px;top:-8px;
 @media(prefers-reduced-motion:reduce){.cc1-sw .th,.cc1-gift .lid,.cc1-gift .box{animation:none;transition:none}}
 /* 08/12, choix de Lucas : O1, T1, VC1, S1 (39-9999994-choix-0812.js) */
 /* O1 : Ouvrir | Retirer */
-.dvv-b2 .ds-add.o1-o{border-radius:26px 0 0 26px;margin-right:0}
-.dvv-b2 .o1-x{flex:none;width:92px;height:52px;border:0;border-left:2px solid var(--bg);border-radius:0 26px 26px 0;background:var(--bulle);color:var(--bulle-ink);font:700 13px var(--sans);cursor:pointer}
-.dvv-b2:has(.o1-x){gap:0}
-.dvv-b2:has(.o1-x) .ds-like{margin-right:10px}
+.dvv-b2 .o1-sp{flex:1;min-width:0;display:flex;height:52px;border-radius:26px;background:var(--bulle);color:var(--bulle-ink);overflow:hidden}
+.dvv-b2 .o1-sp .ds-add.o1-o{flex:1;min-width:0;height:52px;border-radius:0;background:none;margin:0}
+.dvv-b2 .o1-x{flex:none;width:92px;height:52px;border:0;border-left:2px solid var(--bg);border-radius:0;background:none;color:var(--bulle-ink);font:700 13px var(--sans);cursor:pointer}
 #toast.toast{transition:transform .3s,opacity .3s,bottom .2s}
 
 /* T1 : une seule ligne en haut du métronome et de l'accordeur */
@@ -24756,14 +24755,14 @@ function cc1GiftOpen() {
 
 /* ── O1 ── */
 { const _sy = dsVerSync; dsVerSync = function (k) { _sy.apply(this, arguments); o1Sync(k); }; }
-function o1Sync(k) {
+function o1Sync(k) {   // un seul bouton en deux (maquette O1) : « Ouvrir » et « Retirer » dans la même pilule, séparés par un trait
   const a = $('ds-add'); if (!a || !a.closest('.dvv-b2')) return;
-  const done = a.classList.contains('done'); let x = a.parentElement.querySelector('.o1-x');
+  const done = a.classList.contains('done'); let w = a.closest('.o1-sp');
   a.classList.toggle('o1-o', done);
   if (done) {
     a.innerHTML = a.innerHTML.replace('Dans ton carnet · Ouvrir', 'Ouvrir');
-    if (!x) a.insertAdjacentHTML('afterend', `<button type="button" class="o1-x" onclick="o1Rm(${k})">Retirer</button>`);
-  } else if (x) x.remove();
+    if (!w) { w = document.createElement('div'); w.className = 'o1-sp'; a.before(w); w.append(a); w.insertAdjacentHTML('beforeend', `<button type="button" class="o1-x" onclick="o1Rm(${k})">Retirer</button>`); }
+  } else if (w) { w.before(a); w.remove(); }
 }
 async function o1Rm(k) {
   const x = CATALOG[k], mine = x && dsMine(x); if (!mine) return;

@@ -1,9 +1,8 @@
 /* 08/12, choix de Lucas : O1, T1, VC1, S1 (39-9999994-choix-0812.js) */
 /* O1 : Ouvrir | Retirer */
-.dvv-b2 .ds-add.o1-o{border-radius:26px 0 0 26px;margin-right:0}
-.dvv-b2 .o1-x{flex:none;width:92px;height:52px;border:0;border-left:2px solid var(--bg);border-radius:0 26px 26px 0;background:var(--bulle);color:var(--bulle-ink);font:700 13px var(--sans);cursor:pointer}
-.dvv-b2:has(.o1-x){gap:0}
-.dvv-b2:has(.o1-x) .ds-like{margin-right:10px}
+.dvv-b2 .o1-sp{flex:1;min-width:0;display:flex;height:52px;border-radius:26px;background:var(--bulle);color:var(--bulle-ink);overflow:hidden}
+.dvv-b2 .o1-sp .ds-add.o1-o{flex:1;min-width:0;height:52px;border-radius:0;background:none;margin:0}
+.dvv-b2 .o1-x{flex:none;width:92px;height:52px;border:0;border-left:2px solid var(--bg);border-radius:0;background:none;color:var(--bulle-ink);font:700 13px var(--sans);cursor:pointer}
 #toast.toast{transition:transform .3s,opacity .3s,bottom .2s}
 
 /* T1 : une seule ligne en haut du métronome et de l'accordeur */

@@ -7,14 +7,14 @@
 
 /* ── O1 ── */
 { const _sy = dsVerSync; dsVerSync = function (k) { _sy.apply(this, arguments); o1Sync(k); }; }
-function o1Sync(k) {
+function o1Sync(k) {   // un seul bouton en deux (maquette O1) : « Ouvrir » et « Retirer » dans la même pilule, séparés par un trait
   const a = $('ds-add'); if (!a || !a.closest('.dvv-b2')) return;
-  const done = a.classList.contains('done'); let x = a.parentElement.querySelector('.o1-x');
+  const done = a.classList.contains('done'); let w = a.closest('.o1-sp');
   a.classList.toggle('o1-o', done);
   if (done) {
     a.innerHTML = a.innerHTML.replace('Dans ton carnet · Ouvrir', 'Ouvrir');
-    if (!x) a.insertAdjacentHTML('afterend', `<button type="button" class="o1-x" onclick="o1Rm(${k})">Retirer</button>`);
-  } else if (x) x.remove();
+    if (!w) { w = document.createElement('div'); w.className = 'o1-sp'; a.before(w); w.append(a); w.insertAdjacentHTML('beforeend', `<button type="button" class="o1-x" onclick="o1Rm(${k})">Retirer</button>`); }
+  } else if (w) { w.before(a); w.remove(); }
 }
 async function o1Rm(k) {
   const x = CATALOG[k], mine = x && dsMine(x); if (!mine) return;
