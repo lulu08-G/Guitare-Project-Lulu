@@ -20,29 +20,8 @@ function cofAll() {
   (sheets || []).forEach(s => (s.media || []).forEach(m => { if (m.kind === 'video' || m.kind === 'audio') out.push({s, m}); }));
   return out.sort((a, b) => (b.m.at || 0) - (a.m.at || 0));
 }
-function cofDay(at) {
-  const d0 = new Date(); d0.setHours(0, 0, 0, 0); const t = d0.getTime(), D = 864e5;
-  return at >= t ? 'Aujourd’hui' : at >= t - D ? 'Hier' : at >= t - 6 * D ? 'Cette semaine' : at >= t - 30 * D ? 'Ce mois-ci' : 'Plus tôt';
-}
 const cofLbl = ({s, m}) => cofIsBox(s) ? (m.song ? m.song.t : 'sans lien') : s.title;
-function cofTile(o) {
-  const {s, m} = o;
-  return fpPoch(m).replace(/onclick="[^"]*"/, `onclick="cofTake('${s.id}','${m.id}',this)"`).replace(/<small>[^<]*<\/small>(?![\s\S]*<small>)/, `<small>${esc(cofLbl(o))}</small>`);
-}
-function cofHTML() {
-  const all = cofAll(), groups = [];
-  all.forEach(o => { const k = cofDay(o.m.at || 0), g = groups[groups.length - 1]; if (g && g.k === k) g.l.push(o); else groups.push({k, l: [o]}); });
-  const kind = LS.get('gms_cof_k', 'audio');
-  return `<div class="cof-tools">
-      <button type="button" class="cof-tool" onclick="go('tuner')"><span class="ic acc-w">${COF_TUN}</span><span><b>Accordeur</b><small>Mi La Ré Sol Si Mi</small></span></button>
-      <button type="button" class="cof-tool" onclick="cofMetro()"><span class="ic">${COF_MET()}</span><span><b>Métronome</b><small>Médi et la bande</small></span></button></div>
-    <div class="cof-rec"><button type="button" class="cof-rb" id="cof-rb" onclick="cofRec()"><span class="rd">${mediSVG('contente', {size: 44, anim: 'blink'})}<em></em></span><span class="tx"><b>M’enregistrer</b><small>sans créer de fiche</small></span></button>
-      <div class="cof-seg" role="radiogroup" aria-label="Audio ou vidéo">${[['audio', 'Audio'], ['video', 'Vidéo']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${kind === k}" class="${kind === k ? 'on' : ''}" onclick="cofKind('${k}')">${l}</button>`).join('')}</div></div>
-    <h2 class="cof-t">Mes prises</h2>
-    ${all.length ? groups.map(g => `<p class="cof-day">${g.k}</p><div class="cof-g">${g.l.map(cofTile).join('')}</div>`).join('')
-      : `<div class="fp-empty">${mediSVG('curieuse', {size: 40})}<p>Joue, et garde-le ici : un audio ou une vidéo, avec ou sans fiche.</p></div>`}
-    ${IS_TEST ? `<button type="button" class="cof-lab" onclick="go('labo')">Le labo de tests ›</button>` : ''}`;
-}
+// la liste des prises (cofTile, cofHTML) : 39-9999993-coffre-c1.js
 function cofRender() {
   const h = $('cof-body'); if (!h) return;
   if (cofIsBox(cur) && !COF.rec && !FP.R && !$('fp-pop') && !$('fp-cam')) cur = COF.cur0;   // la prise est rangée : la fiche d'avant redevient la fiche en cours
@@ -60,7 +39,6 @@ async function cofHydrate(h) {
       if (du && !du.textContent) du.textContent = fpDur(buf.duration); } catch (e) {}
   }
 }
-function cofKind(k) { LS.set('gms_cof_k', k); document.querySelectorAll('.cof-seg button').forEach(b => { const on = b.textContent === (k === 'audio' ? 'Audio' : 'Vidéo'); b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); }
 function cofMetro() { go('m1'); }
 
 /* ── s'enregistrer sans fiche : l'enregistreur des fiches, sur la boîte du coffre ── */

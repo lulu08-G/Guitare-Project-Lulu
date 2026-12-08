@@ -451,8 +451,8 @@ function moEdLink() {
   if (!s) { h.innerHTML = ''; return; }
   const k = moCat(s.k), x = CATALOG[k], empty = !draft.parts.some(p => p.chords.length);
   h.innerHTML = `<div class="mo-chosen">${moCover(s, 44, 9)}<span class="mo-tx"><small>Rangée avec</small><b>${esc(s.t)}</b><small>${esc(s.a)}${s.y ? ' · ' + esc(s.y) : ''}</small></span><button type="button" class="mo-chg" onclick="moUnlink()">Changer</button></div>`
-    + (x && !draft._moSaid ? `<div class="mo-say">${mediSVG('neutre', {size: 38})}<div><p>${empty ? 'Il y a la fiche de l’équipe pour ce morceau. Tu pars d’elle, ou tu fais la tienne ?' : 'Il y a la fiche de l’équipe pour ce morceau. Tu veux son rythme ?'}</p>
-      <div class="mo-say-b">${empty ? `<button type="button" class="mo-b or" onclick="moFromTeam(${k})">Partir d’elle</button>` : ''}<button type="button" class="mo-b" onclick="moTeamRhythm(${k})">Prendre son rythme</button><button type="button" class="mo-b gh" onclick="draft._moSaid=1;moEdLink()">${empty ? 'Faire la mienne' : 'Non merci'}</button></div></div></div>` : '');
+    + (x && !draft._moSaid ? `<div class="mo-say cc1-say">${mediSVG('neutre', {size: 34})}<div><div class="cc1-hd"><p>${empty ? 'L’équipe a déjà une fiche pour ce morceau.' : 'L’équipe a une fiche pour ce morceau : son rythme ?'}</p><button type="button" class="cc1-x" onclick="draft._moSaid=1;moEdLink()" aria-label="Non merci, je fais la mienne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
+      <div class="mo-say-b">${empty ? `<button type="button" class="mo-b or" onclick="moFromTeam(${k})">Partir d’elle</button>` : ''}<button type="button" class="mo-b" onclick="moTeamRhythm(${k})">Son rythme</button></div></div></div>` : '');
   document.body.classList.toggle('mo-said', !!h.querySelector('.mo-say'));   // Médi une seule fois à l'écran
 }
 function moSetSong(song) {
