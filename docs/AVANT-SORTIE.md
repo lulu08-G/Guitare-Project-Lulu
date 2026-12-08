@@ -63,3 +63,11 @@ Tableau mis à jour (mêmes feux, 9 étapes) : https://claude.ai/artifact/Wvzk84
 - Page d'un morceau : la barre « Créer ma version » cache la dernière ligne tant qu'on n'a pas défilé jusqu'en bas.
 - Mots peu clairs pour un débutant : « case », « Les accords que j'entends », « ? », Boum et Basile sans explication hors de la bulle.
 - Pas testables dans le bac à sable (à vérifier sur le téléphone) : cadre des vidéos (VC1), export vidéo 6B, lecteurs 3B / L1C avec une vraie prise, geste sur une corde (18A).
+
+### Choix de Lucas sur le 2e tour (08/12, https://claude.ai/artifact/Vkp1f3V6ksnwPL3i3qxcfq)
+1. FR3, en beaucoup plus compact : on peut écrire un nouveau groupe tout de suite (si on ne veut pas Favoris), Favoris = une étoile, Médi présenté comme les autres groupes.
+2. V1 compact : pas de proposition de nom ; sous le titre du morceau, une sorte de menu déroulant qui ne prend aucune place (on peut ne pas le voir) ; fiches nommées automatiquement « 1re fiche », « 2e fiche »…, modifiables.
+3. EX2.
+4. RA (rythme pour certains accords) : plus tard.
+5. PC (profil + compte) : laissé tel quel (ce sont des options des réglages).
+6. BD1, mais le « + » sur la même ligne et beaucoup moins important, voire supprimé : une nouvelle version se fait seulement depuis Mes fiches (ou directement dans Créer, sans ce bandeau).

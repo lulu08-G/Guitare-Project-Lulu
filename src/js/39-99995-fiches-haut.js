@@ -44,7 +44,7 @@ function fhCarnet() {
     document.body.appendChild(m);
   }
   const vis = sheets.filter(s => typeof sheetVisible !== 'function' || sheetVisible(s)).map(s => s.id), was = vis.filter(id => FH.sel.has(id));
-  FH.sel = new Set(was.length ? was : vis);   // K1 : tout le carnet d'entrée (l'aperçu montre la 1re fiche)
+  FH.sel = new Set(was);   // 08/12 (Lucas) : on commence par choisir ; rien n'est coché d'entrée
   m.classList.add('on'); fhRender();
 }
 function fhClose() { const m = $('fh-pop'); if (m) m.classList.remove('on'); }
