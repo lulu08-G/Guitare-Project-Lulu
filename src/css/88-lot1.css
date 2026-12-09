@@ -29,10 +29,9 @@
 .dvs-dock.dvs-c{display:flex;align-items:center}
 .dvs-pill{flex:1;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 10px;border:0;border-radius:26px;background:var(--acc-soft);color:var(--cream);font:700 16px var(--sans);cursor:pointer}
 .dvs-pm{flex:none;display:flex}
-/* Découvrir : Médi + pastille cœur + le nombre de J'aime */
-.lt-lk{position:relative;display:inline-flex;align-items:center;gap:6px;font:700 13px var(--display);color:var(--cream3)}
-.lt-lk .medi{display:block;filter:grayscale(1) brightness(.8)}
-.lt-lk i{position:absolute;left:11px;bottom:-2px;width:13px;height:13px;border-radius:7px;background:var(--card3);box-shadow:0 0 0 2px var(--card);display:flex;align-items:center;justify-content:center;color:var(--cream)}
+/* Découvrir (choix de Lucas) : Médi orange + pastille cœur rose + le nombre, toujours (même 0) ; aimé par toi : Médi devient rose */
+.lt-lk{--rose:#ff5f8f;position:relative;display:inline-flex;align-items:center;gap:6px;font:700 13px var(--display);color:var(--cream3)}
+.lt-lk .medi{display:block}
+.lt-lk i{position:absolute;left:11px;bottom:-2px;width:13px;height:13px;border-radius:7px;background:var(--rose);box-shadow:0 0 0 2px var(--card);display:flex;align-items:center;justify-content:center;color:var(--cream)}
 .lt-lk i svg{fill:currentColor}
-.lt-lk{--rose:#ff5f8f}
-.lt-lk.on{color:var(--rose)}.lt-lk.on .medi{filter:none}.lt-lk.on .medi .mb{fill:var(--rose)}.lt-lk.on i{background:var(--rose);color:var(--cream)}
+.lt-lk.on{color:var(--rose)}.lt-lk.on .medi .mb{fill:var(--rose)}

@@ -6760,13 +6760,12 @@ html.ap2-lock,html.ap2-lock body{overflow:hidden!important;overscroll-behavior:n
 .dvs-dock.dvs-c{display:flex;align-items:center}
 .dvs-pill{flex:1;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 10px;border:0;border-radius:26px;background:var(--acc-soft);color:var(--cream);font:700 16px var(--sans);cursor:pointer}
 .dvs-pm{flex:none;display:flex}
-/* Découvrir : Médi + pastille cœur + le nombre de J'aime */
-.lt-lk{position:relative;display:inline-flex;align-items:center;gap:6px;font:700 13px var(--display);color:var(--cream3)}
-.lt-lk .medi{display:block;filter:grayscale(1) brightness(.8)}
-.lt-lk i{position:absolute;left:11px;bottom:-2px;width:13px;height:13px;border-radius:7px;background:var(--card3);box-shadow:0 0 0 2px var(--card);display:flex;align-items:center;justify-content:center;color:var(--cream)}
+/* Découvrir (choix de Lucas) : Médi orange + pastille cœur rose + le nombre, toujours (même 0) ; aimé par toi : Médi devient rose */
+.lt-lk{--rose:#ff5f8f;position:relative;display:inline-flex;align-items:center;gap:6px;font:700 13px var(--display);color:var(--cream3)}
+.lt-lk .medi{display:block}
+.lt-lk i{position:absolute;left:11px;bottom:-2px;width:13px;height:13px;border-radius:7px;background:var(--rose);box-shadow:0 0 0 2px var(--card);display:flex;align-items:center;justify-content:center;color:var(--cream)}
 .lt-lk i svg{fill:currentColor}
-.lt-lk{--rose:#ff5f8f}
-.lt-lk.on{color:var(--rose)}.lt-lk.on .medi{filter:none}.lt-lk.on .medi .mb{fill:var(--rose)}.lt-lk.on i{background:var(--rose);color:var(--cream)}
+.lt-lk.on{color:var(--rose)}.lt-lk.on .medi .mb{fill:var(--rose)}
 </style>
 </head>
 <body>
@@ -25993,7 +25992,7 @@ NAVX_SW.push(['#eg-sh', () => egClose()], ['#ea-sh', () => eaClose()], ['#rf-sh'
      dans Modifier, « Nom de cette fiche » (s.vname ; sinon « 1re fiche », « 2e fiche »…).
    - Mes fiches : plus de cœur sur les fiches ; le logo du groupe sur la pochette (Médi étoile pour Favoris).
    - Page d'un morceau : en bas, une seule pilule « Créer ma version » avec Médi dedans (bas C).
-   - Découvrir : sur chaque version, Médi avec une pastille cœur et le nombre de J'aime (rose quand tu aimes). */
+   - Découvrir : sur chaque version, Médi orange + pastille cœur rose + le nombre de J'aime (même 0) ; Médi rose si tu as aimé. */
 
 // Favoris : Médi au trait + une étoile pleine en bas à droite (comme la flamme de « Feu de camp »)
 const FRG_STAR = (() => { const cx = 18.9, cy = 18.7, R = 5.1, r = 2.2; let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; d += (i ? 'L' : 'M') + (cx + q * Math.cos(a)).toFixed(2) + ' ' + (cy + q * Math.sin(a)).toFixed(2); } return d + 'z'; })();
@@ -26051,7 +26050,7 @@ function vbHome() {
 
 /* ── Découvrir : Médi + pastille cœur + le nombre de J'aime sur chaque version (les tiens seulement, tant qu'il n'y a pas les comptes) ── */
 const LT_HP = 'M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0110 6.3a3.6 3.6 0 016.5 2.1C16.5 13.1 10 17 10 17z';
-const ltLike = n => `<span class="lt-lk${n ? ' on' : ''}" aria-label="${n} J’aime">${mediSVG(n ? 'contente' : 'neutre', {size: 20, anim: 'still'})}<i><svg width="9" height="9" viewBox="0 0 20 20" aria-hidden="true"><path d="${LT_HP}"/></svg></i><b>${n}</b></span>`;
+const ltLike = n => `<span class="lt-lk${n ? ' on' : ''}" aria-label="${n} J’aime${n ? ', dont le tien' : ''}">${mediSVG('contente', {size: 20, anim: 'still'})}<i><svg width="9" height="9" viewBox="0 0 20 20" aria-hidden="true"><path d="${LT_HP}"/></svg></i><b>${n}</b></span>`;
 { const _c = dvvCard; dvvCard = function (v) {
   let h = _c.apply(this, arguments);
   if (v.kind === 'test') return h;
