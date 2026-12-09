@@ -1,5 +1,5 @@
 /* ═══════ PRINT ═══════ */
-function printOne() { printSheet(cur.id); }
+function printOne() { ck1One(cur.id); }   // 09/12 (Lucas) : « Ta fiche en PDF » = la fenêtre du carnet (39-9999992)
 let printOpts = null;
 function openPrintModal() {
   printOpts = printOpts || {};
@@ -105,38 +105,63 @@ const pLight = () => (!printOpts || printOpts.theme === 'nb') && 'nb';   // 'nb'
 const pMedi = (expr, size) => mediSVG(expr, {size, anim: 'still'});
 const pFoot = (left, n) => `<div class="pf-foot"><span class="pf-brand">${pMedi('contente', 18)}<b>Guitar Memory</b>${left ? `<i>${esc(left)}</i>` : ''}</span>${n ? `<span class="pf-n">${n}</span>` : ''}</div>`;
 function buildPrintPages() {
+  const B = pBuild(); let pages = B.pages;
+  if (B.liv) pages = ck1Impose(pages, B.th);
+  return (B.th.includes('pf-app') ? '<style>@media print{html,body,#print-root{background:#121014!important}}</style>' : '') + (B.liv ? '<style>@media print{@page{size:A4 landscape;margin:0}}</style>' : '') + pages.join('');
+}
+/* les pages dans l'ordre de lecture (avant l'imposition du livret). 09/12 (maquette 10 validée par Lucas) : un morceau plus
+   haut qu'une page continue sur la suivante (coupé entre deux parties, « (suite) ») ; dans le livret, un morceau de deux pages
+   commence sur une page de gauche (paire) pour que les deux soient face à face, quitte à laisser une page blanche avant.
+   Rend {pages, th, liv, two: [titres des morceaux sur plusieurs pages], blank: nombre de pages blanches}. */
+function pBuild() {
   const {toc} = printOpts;
   const liv = printOpts.fmt === 'liv';   // 08/12 (K1) : livret = pages A5, mises par deux sur des feuilles A4 couchées (ck1Impose)
   const list = sheets.filter(s => selIds.has(s.id)), th = (pLight() ? 'pf-nb' : 'pf-app') + ' pf2' + (printOpts.size === 'grande' ? ' pf-big' : '') + (liv ? ' pf-a5' : '');
-  let pages = [], pageNo = 0;
-  // bêta (Lucas, 27/11) : le cadre et la phrase sur le côté sur chaque page ; sans sommaire, l'en-tête du sommaire ouvre le carnet (ou la fiche seule)
-  const ov = true, hasToc = toc && list.length > 1;
-  const frm = ov ? '<div class="pf-frm"></div><div class="pf-side"><b>Guitar Memory</b> · Mes morceaux</div>' : '';
-  const head = ov && !hasToc ? `<div class="pf-toc-h pf-ov-h"><div><small>${list.length > 1 ? `Mon carnet de guitare · ${list.length} morceaux` : 'Ma fiche de guitare'}</small><h2>${list.length > 1 ? 'Mes morceaux' : 'Mon morceau'}</h2></div>${pMedi('clin', 84)}</div>` : '';
+  const pages = [], two = []; let blank = 0;
+  // le cadre et la phrase sur le côté sur chaque page ; sans sommaire, l'en-tête du sommaire ouvre le carnet (ou la fiche seule)
+  const hasToc = toc && list.length > 1;
+  const frm = '<div class="pf-frm"></div><div class="pf-side"><b>Guitar Memory</b> · Mes morceaux</div>';
+  const head = !hasToc ? `<div class="pf-toc-h pf-ov-h"><div><small>${list.length > 1 ? `Mon carnet de guitare · ${list.length} morceaux` : 'Ma fiche de guitare'}</small><h2>${list.length > 1 ? 'Mes morceaux' : 'Mon morceau'}</h2></div>${pMedi('clin', 84)}</div>` : '';
   if (hasToc) {
-    pageNo++;
     pages.push(`<div class="pg ${th} pf-toc">${frm}<div class="pf-toc-h"><div><small>Mon carnet de guitare · ${list.length} morceaux</small><h2>Mes morceaux</h2></div>${pMedi('clin', 84)}</div>
       <ol>${list.map((s, i) => `<li><span class="pf-i">${i + 1}</span><span class="pf-tt"><b>${esc(s.title)}</b><i>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</i></span>${s.capo > 0 ? `<span class="pf-chip o">Capo ${s.capo}</span>` : `<span class="pf-chip">Sans capo</span>`}</li>`).join('')}</ol>
-      ${pFoot('Sommaire', pageNo)}</div>`);
+      ${pFoot('Sommaire', 1)}</div>`);
   }
-  // les morceaux se suivent : autant par page qu'il en rentre, jamais coupés (hauteurs mesurées sur une page A4 cachée)
-  const songs = list.map((s, i) => pSongHTML(s, toc && list.length > 1 ? i + 1 : 0));
-  pPack(songs, th, head, liv ? 182 : 259, liv ? 6 : 7).forEach((grp, k) => { pageNo++; pages.push(`<div class="pg ${th}">${frm}${k ? '' : head}${grp.map(i => songs[i]).join('')}${pFoot('', pageNo)}</div>`); });
-  if (liv && typeof ck1Impose === 'function') pages = ck1Impose(pages, th, frm);
-  return (th.includes('pf-app') ? '<style>@media print{html,body,#print-root{background:#121014!important}}</style>' : '') + (liv ? '<style>@media print{@page{size:A4 landscape;margin:0}}</style>' : '') + pages.join('');
-}
-const MM = 96 / 25.4;
-function pPack(songs, th, head, maxMM = 259, gapMM = 7) {
+  // les morceaux se suivent : autant par page qu'il en rentre (hauteurs mesurées sur une page cachée) ; un morceau trop haut est coupé entre deux parties
   const pr = document.createElement('div'); pr.className = 'pg ' + th; pr.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden';
   document.body.appendChild(pr);
-  const hs = songs.map(h => { pr.innerHTML = h; return pr.firstElementChild.getBoundingClientRect().height; });
+  const hOf = h => { pr.innerHTML = h; return pr.firstElementChild.getBoundingClientRect().height; };
   let h0 = 0; if (head) { pr.innerHTML = head; const e = pr.firstElementChild; h0 = e.getBoundingClientRect().height + parseFloat(getComputedStyle(e).marginBottom || 0); }
-  pr.remove();
-  const max = maxMM * MM, gap = gapMM * MM, out = []; let cur = [], used = h0;   // la 1re page garde la place de l'en-tête
-  hs.forEach((h, i) => { if (cur.length && used + gap + h > max) { out.push(cur); cur = []; used = 0; } used += (cur.length ? gap : 0) + h; cur.push(i); });
-  if (cur.length) out.push(cur);
-  return out;
+  const max = (liv ? 182 : 259) * MM, gap = (liv ? 6 : 7) * MM;
+  let grp = [], used = h0;
+  const flush = () => { if (!grp.length) return; pages.push(`<div class="pg ${th}">${frm}${pages.length || !head ? '' : head}${grp.join('')}${pFoot('', pages.length + 1)}</div>`); grp = []; used = 0; };
+  try {
+    list.forEach((s, i) => {
+      const no = hasToc ? i + 1 : 0, html = pSongHTML(s, no), h = hOf(html);
+      if (h <= max - (pages.length ? 0 : h0) || (s.parts || []).length < 2) {   // il tient sur une page (ou ne se coupe pas)
+        if (grp.length && used + gap + h > max) flush();
+        used += (grp.length ? gap : 0) + h; grp.push(html); return;
+      }
+      // trop haut : une page par morceau de parties, le titre redit « (suite) », les notes et le conseil à la fin
+      flush();
+      const P = (s.parts || []).map((p, k) => Object.assign({}, p, {name: p.name || 'Partie ' + (k + 1)})), chunks = [];
+      let cu = [];
+      const piece = (ps, first, last) => pSongHTML(Object.assign({}, s, {title: first ? s.title : s.title + ' (suite)', parts: ps, memo: last ? s.memo : '', _nt: !last}), first ? no : 0);
+      P.forEach(p => { const tr = cu.concat([p]); if (cu.length && hOf(piece(tr, !chunks.length, true)) > max - (pages.length || chunks.length ? 0 : h0)) { chunks.push(cu); cu = [p]; } else cu = tr; });
+      if (cu.length) chunks.push(cu);
+      if (chunks.length > 1) {
+        two.push(s.title);
+        if (liv && (pages.length + 1) % 2 === 1 && pages.length) { pages.push(`<div class="pg ${th} pf-blank">${frm}<div class="pf-blank-t">Page laissée blanche</div>${pFoot('', pages.length + 1)}</div>`); blank++; }
+      }
+      chunks.forEach((c, k) => { if (k) flush(); const hc = piece(c, !k, k === chunks.length - 1); used = (pages.length ? 0 : h0) + hOf(hc); grp = [hc]; });
+    });
+    flush();
+  } finally { pr.remove(); }
+  return {pages, th, liv, two, blank};
 }
+const MM = 96 / 25.4;
+// 09/12 (choix 1 de Lucas) : les effets d'un accord (hammer, pull, glissé, tiré, vibrato, arpège) en petit dessin sous son doigté, dans l'ordre
+const pFx = c => typeof egList === 'function' && egList(c).length ? `<span class="pf-fx">${eaMini(c, 58)}</span>` : '';
 /* un morceau : en-tête, puis une ligne par partie (son nom, ses accords en doigtés avec le nom en gros, son rythme ou son arpège) */
 function pSongHTML(s, no) {
   const big = printOpts.size === 'grande', parts = s.parts || [], one = parts.length === 1 && !parts[0].name;
@@ -147,7 +172,7 @@ function pSongHTML(s, no) {
     <div class="pf2-c">${parts.map((p, i) => {
       const rfs = pRfAll(parts), rep = +(p.repeat || p.reps || 0);
       return `<div class="pf2-row">${one ? '' : `<div class="pf2-pn"><b>${esc(p.name || 'Partie ' + (i + 1))}</b>${rep > 1 ? `<span>×${rep}</span>` : ''}</div>`}
-        <div class="pf2-b"><div class="pf2-line"><div class="pf2-chs">${p.chords.map(c => c.rf ? `<div class="pf2-ch rf"><b>${esc(c.name || 'Arpège')}<sup>*${rfs.indexOf(c) + 1}</sup></b></div>` : `<div class="pf2-ch"><b>${esc(c.name)}</b>${chordSVG(c, {size: big ? .9 : .75, light: pLight()})}</div>`).join('') || '<span class="pf2-no">—</span>'}</div>
+        <div class="pf2-b"><div class="pf2-line"><div class="pf2-chs">${p.chords.map(c => c.rf ? `<div class="pf2-ch rf"><b>${esc(c.name || 'Arpège')}<sup>*${rfs.indexOf(c) + 1}</sup></b></div>` : `<div class="pf2-ch"><b>${esc(c.name)}</b>${chordSVG(c, {size: big ? .9 : .75, light: pLight()})}${pFx(c)}</div>`).join('') || '<span class="pf2-no">—</span>'}</div>
         ${pHas(p) && !(printOpts.rh === false && pWay(p) === 'rh') ? `<div class="pf2-way">${pPrintWay(p, 0, true)}</div>` : ''}</div>
         ${pRiffs(p, rfs)}
         ${p.note && printOpts.notes !== false ? `<div class="pf2-note">${esc(p.note)}</div>` : ''}</div></div>`;
@@ -158,7 +183,7 @@ function pSongHTML(s, no) {
 }
 // « Les conseils de Médi » (K1, 08/12) : une phrase sous la fiche, ce que Médi repère par le calcul (doigts qui restent, barré, capo…)
 function pTip(s) {
-  if (!printOpts.tips || typeof mcrScan !== 'function') return '';
+  if (!printOpts.tips || s._nt || typeof mcrScan !== 'function') return '';
   let t; try { t = mcrScan(s)[0]; } catch (e) { return ''; }
   return t ? `<div class="pf2-row pf2-memo pf2-tip">${pMedi('clin', 18)}<span><b>Médi :</b> ${esc(t.d)}.</span></div>` : '';
 }

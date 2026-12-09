@@ -5112,6 +5112,9 @@ body.beta .dvv-ver .flr-way.has{display:flex}
 .flr-nb.push .flr-lun .l{animation:flrPush .5s ease-in-out}
 @keyframes flrPush{50%{transform:translateY(-10px)}}
 @media(prefers-reduced-motion:reduce){.flr-nb.push .flr-lun .l{animation:none}}
+/* 09/12 (P1) : « Écouter sur Apple Music » sous l'artiste, à côté de la pochette (jamais dessus) */
+.flr-am{display:inline-flex;align-items:center;gap:5px;min-height:44px;margin:-6px 0 -10px;font:700 12.5px var(--sans);color:var(--cream2);text-decoration:none}
+.flr-am svg{width:15px;height:15px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* ═══════ Découvrir, les versions (bêta, 02/12) : D1, D2, D3. Préfixe dvv-. Maquette : https://claude.ai/artifact/MNvuyWZrje5GHJjRxqisVQ ═══════ */
 .dvv-list{display:flex;flex-direction:column;gap:8px}
 .dvv-vc{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:64px;padding:10px;border:0;border-radius:18px;background:var(--card);color:var(--cream);text-align:left;cursor:pointer;font:inherit}
@@ -6396,6 +6399,43 @@ body.beta #more-opts .rm{min-height:44px;min-width:44px;display:inline-flex;alig
 .ck1-bk{width:44px;height:44px;margin-left:-10px;border:0;border-radius:22px;background:none;color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
 .ck1-bk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ck1 .ck1-opt .ck1-lb small{display:none}
+/* 09/12 (choix 1A) : écran 1 = la grande liste presque plein écran, avec une recherche */
+.sh-box.ck1:not(.st2){height:92vh;max-height:92vh;display:flex;flex-direction:column}
+.ck1:not(.st2) .ck1-s1{flex:1;min-height:0}
+.ck1 .ck1-list{flex:1;min-height:0;max-height:none}
+.ck1 .ck1-list .fh-it{min-height:72px;padding:8px 10px}
+.ck1 .ck1-list .fh-it>:first-child,.ck1 .ck1-list .fh-it>:first-child img,.ck1 .ck1-list .fh-it>svg:first-child{width:56px!important;height:56px!important}
+.ck1 .ck1-list .fh-it b{font-size:16.5px}.ck1 .ck1-list .fh-it small{font-size:13px}
+.ck1 .ck1-list .fh-it[hidden]{display:none}
+.ck1-srch{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;border-radius:23px;background:var(--card2)}
+.ck1-srch svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--cream3);stroke-width:2;stroke-linecap:round}
+.ck1-srch input{flex:1;min-width:0;border:0;background:none;color:var(--cream);font:500 15px var(--sans);outline:none}
+/* 09/12 (choix 2C) : les options en tuiles dessinées */
+.ck1-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ck1-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:78px;padding:6px 4px;border:0;border-radius:16px;background:var(--card2);color:var(--cream3);font:700 12.5px/1.2 var(--sans);text-align:center;cursor:pointer;transition:background .2s,color .2s}
+.ck1-tile>svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ck1-tile.on{background:var(--cream);color:var(--ink)}
+.ck1-tile.off{opacity:.35;pointer-events:none}
+.ck1-tk{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;background:var(--card3);display:grid;place-items:center}
+.ck1-tk svg{width:12px;height:12px;fill:none;stroke:var(--card3);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ck1-tile.on .ck1-tk{background:var(--gold)}.ck1-tile.on .ck1-tk svg{stroke:var(--ink)}
+/* 09/12 (choix 9) : « Ta fiche en PDF » = la même fenêtre, ouverte sur l'étape 2 */
+.ck1-more{display:none;margin-left:auto;min-height:44px;padding:0 14px;border-radius:22px;border:0;background:var(--card2);color:var(--cream);font:700 13px var(--sans);cursor:pointer;flex:none}
+.ck1.one .ck1-more{display:block}.ck1.one .ck1-bk{display:none}
+.ck1-h2 h3{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 09/12 (choix 10) : l'aperçu du livret par doubles pages */
+.ck1-pv.liv{max-height:none;-webkit-mask-image:none;mask-image:none;border:0;overflow:visible;border-radius:0}
+.ck1-lsay{margin-bottom:8px}
+.ck1-sprs{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.ck1-spr{flex:none;display:flex;gap:2px;scroll-snap-align:start;filter:drop-shadow(0 4px 10px #0008)}
+.ck1-lp.no{visibility:hidden}
+.ck1-lh{font:500 12px var(--sans);color:var(--cream3);margin:4px 2px 0}
+/* le livret : la page laissée blanche pour qu'un morceau de deux pages tombe face à face */
+.pf-blank{display:flex;align-items:center;justify-content:center}
+.pf-blank-t{font:600 15px var(--sans);color:var(--p-mist);opacity:.5}
+/* 09/12 (choix 1) : les effets d'un accord en petit dessin sous son doigté ; à l'encre noire en noir et blanc */
+.pf-fx{display:block;margin-top:2px}.pf-fx .ea-mini{display:block;margin:0 auto}
+.pg.pf-nb .ea-mini path{stroke:#aaa}.pg.pf-nb .ea-mini path.g{stroke:#111;stroke-width:1.2}.pg.pf-nb .ea-mini circle{fill:#111}.pg.pf-nb .ea-mini circle.w{fill:#fff;stroke:#111;stroke-width:.9}
 /* ═══════ 08/12 : Mon coffre C1 + bascule SW2, cadeau du jour de Médi, bulle « équipe » de Créer (préfixe cc1-) ═══════ */
 /* M'enregistrer + bascule Audio / Vidéo (SW2) */
 .cof-rec{gap:6px;padding:10px 12px 10px 10px}
@@ -13042,7 +13082,7 @@ function toggleSelectMode() {
   renderHome();
 }
 function selAll() { const all = sheets.every(s => selIds.has(s.id)); selIds.clear(); if (!all) sheets.forEach(s => selIds.add(s.id)); renderHome(); }
-function printSheet(id) { selIds = new Set([id]); openPrintModal(); }
+function printSheet(id) { ck1One(id); }   // 09/12 : la fenêtre du carnet (39-9999992)
 function closePrintModal() { $('m-print').classList.add('hide'); if (!selMode && selIds.size) { selIds.clear(); renderHome(); } }
 function toggleSel(id, e) {
   e.stopPropagation();
@@ -15052,7 +15092,7 @@ function renderLib() {   // refonte : familles en puces, une grille de doigtés 
 }
 
 /* ═══════ PRINT ═══════ */
-function printOne() { printSheet(cur.id); }
+function printOne() { ck1One(cur.id); }   // 09/12 (Lucas) : « Ta fiche en PDF » = la fenêtre du carnet (39-9999992)
 let printOpts = null;
 function openPrintModal() {
   printOpts = printOpts || {};
@@ -15158,38 +15198,63 @@ const pLight = () => (!printOpts || printOpts.theme === 'nb') && 'nb';   // 'nb'
 const pMedi = (expr, size) => mediSVG(expr, {size, anim: 'still'});
 const pFoot = (left, n) => `<div class="pf-foot"><span class="pf-brand">${pMedi('contente', 18)}<b>Guitar Memory</b>${left ? `<i>${esc(left)}</i>` : ''}</span>${n ? `<span class="pf-n">${n}</span>` : ''}</div>`;
 function buildPrintPages() {
+  const B = pBuild(); let pages = B.pages;
+  if (B.liv) pages = ck1Impose(pages, B.th);
+  return (B.th.includes('pf-app') ? '<style>@media print{html,body,#print-root{background:#121014!important}}</style>' : '') + (B.liv ? '<style>@media print{@page{size:A4 landscape;margin:0}}</style>' : '') + pages.join('');
+}
+/* les pages dans l'ordre de lecture (avant l'imposition du livret). 09/12 (maquette 10 validée par Lucas) : un morceau plus
+   haut qu'une page continue sur la suivante (coupé entre deux parties, « (suite) ») ; dans le livret, un morceau de deux pages
+   commence sur une page de gauche (paire) pour que les deux soient face à face, quitte à laisser une page blanche avant.
+   Rend {pages, th, liv, two: [titres des morceaux sur plusieurs pages], blank: nombre de pages blanches}. */
+function pBuild() {
   const {toc} = printOpts;
   const liv = printOpts.fmt === 'liv';   // 08/12 (K1) : livret = pages A5, mises par deux sur des feuilles A4 couchées (ck1Impose)
   const list = sheets.filter(s => selIds.has(s.id)), th = (pLight() ? 'pf-nb' : 'pf-app') + ' pf2' + (printOpts.size === 'grande' ? ' pf-big' : '') + (liv ? ' pf-a5' : '');
-  let pages = [], pageNo = 0;
-  // bêta (Lucas, 27/11) : le cadre et la phrase sur le côté sur chaque page ; sans sommaire, l'en-tête du sommaire ouvre le carnet (ou la fiche seule)
-  const ov = true, hasToc = toc && list.length > 1;
-  const frm = ov ? '<div class="pf-frm"></div><div class="pf-side"><b>Guitar Memory</b> · Mes morceaux</div>' : '';
-  const head = ov && !hasToc ? `<div class="pf-toc-h pf-ov-h"><div><small>${list.length > 1 ? `Mon carnet de guitare · ${list.length} morceaux` : 'Ma fiche de guitare'}</small><h2>${list.length > 1 ? 'Mes morceaux' : 'Mon morceau'}</h2></div>${pMedi('clin', 84)}</div>` : '';
+  const pages = [], two = []; let blank = 0;
+  // le cadre et la phrase sur le côté sur chaque page ; sans sommaire, l'en-tête du sommaire ouvre le carnet (ou la fiche seule)
+  const hasToc = toc && list.length > 1;
+  const frm = '<div class="pf-frm"></div><div class="pf-side"><b>Guitar Memory</b> · Mes morceaux</div>';
+  const head = !hasToc ? `<div class="pf-toc-h pf-ov-h"><div><small>${list.length > 1 ? `Mon carnet de guitare · ${list.length} morceaux` : 'Ma fiche de guitare'}</small><h2>${list.length > 1 ? 'Mes morceaux' : 'Mon morceau'}</h2></div>${pMedi('clin', 84)}</div>` : '';
   if (hasToc) {
-    pageNo++;
     pages.push(`<div class="pg ${th} pf-toc">${frm}<div class="pf-toc-h"><div><small>Mon carnet de guitare · ${list.length} morceaux</small><h2>Mes morceaux</h2></div>${pMedi('clin', 84)}</div>
       <ol>${list.map((s, i) => `<li><span class="pf-i">${i + 1}</span><span class="pf-tt"><b>${esc(s.title)}</b><i>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</i></span>${s.capo > 0 ? `<span class="pf-chip o">Capo ${s.capo}</span>` : `<span class="pf-chip">Sans capo</span>`}</li>`).join('')}</ol>
-      ${pFoot('Sommaire', pageNo)}</div>`);
+      ${pFoot('Sommaire', 1)}</div>`);
   }
-  // les morceaux se suivent : autant par page qu'il en rentre, jamais coupés (hauteurs mesurées sur une page A4 cachée)
-  const songs = list.map((s, i) => pSongHTML(s, toc && list.length > 1 ? i + 1 : 0));
-  pPack(songs, th, head, liv ? 182 : 259, liv ? 6 : 7).forEach((grp, k) => { pageNo++; pages.push(`<div class="pg ${th}">${frm}${k ? '' : head}${grp.map(i => songs[i]).join('')}${pFoot('', pageNo)}</div>`); });
-  if (liv && typeof ck1Impose === 'function') pages = ck1Impose(pages, th, frm);
-  return (th.includes('pf-app') ? '<style>@media print{html,body,#print-root{background:#121014!important}}</style>' : '') + (liv ? '<style>@media print{@page{size:A4 landscape;margin:0}}</style>' : '') + pages.join('');
-}
-const MM = 96 / 25.4;
-function pPack(songs, th, head, maxMM = 259, gapMM = 7) {
+  // les morceaux se suivent : autant par page qu'il en rentre (hauteurs mesurées sur une page cachée) ; un morceau trop haut est coupé entre deux parties
   const pr = document.createElement('div'); pr.className = 'pg ' + th; pr.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden';
   document.body.appendChild(pr);
-  const hs = songs.map(h => { pr.innerHTML = h; return pr.firstElementChild.getBoundingClientRect().height; });
+  const hOf = h => { pr.innerHTML = h; return pr.firstElementChild.getBoundingClientRect().height; };
   let h0 = 0; if (head) { pr.innerHTML = head; const e = pr.firstElementChild; h0 = e.getBoundingClientRect().height + parseFloat(getComputedStyle(e).marginBottom || 0); }
-  pr.remove();
-  const max = maxMM * MM, gap = gapMM * MM, out = []; let cur = [], used = h0;   // la 1re page garde la place de l'en-tête
-  hs.forEach((h, i) => { if (cur.length && used + gap + h > max) { out.push(cur); cur = []; used = 0; } used += (cur.length ? gap : 0) + h; cur.push(i); });
-  if (cur.length) out.push(cur);
-  return out;
+  const max = (liv ? 182 : 259) * MM, gap = (liv ? 6 : 7) * MM;
+  let grp = [], used = h0;
+  const flush = () => { if (!grp.length) return; pages.push(`<div class="pg ${th}">${frm}${pages.length || !head ? '' : head}${grp.join('')}${pFoot('', pages.length + 1)}</div>`); grp = []; used = 0; };
+  try {
+    list.forEach((s, i) => {
+      const no = hasToc ? i + 1 : 0, html = pSongHTML(s, no), h = hOf(html);
+      if (h <= max - (pages.length ? 0 : h0) || (s.parts || []).length < 2) {   // il tient sur une page (ou ne se coupe pas)
+        if (grp.length && used + gap + h > max) flush();
+        used += (grp.length ? gap : 0) + h; grp.push(html); return;
+      }
+      // trop haut : une page par morceau de parties, le titre redit « (suite) », les notes et le conseil à la fin
+      flush();
+      const P = (s.parts || []).map((p, k) => Object.assign({}, p, {name: p.name || 'Partie ' + (k + 1)})), chunks = [];
+      let cu = [];
+      const piece = (ps, first, last) => pSongHTML(Object.assign({}, s, {title: first ? s.title : s.title + ' (suite)', parts: ps, memo: last ? s.memo : '', _nt: !last}), first ? no : 0);
+      P.forEach(p => { const tr = cu.concat([p]); if (cu.length && hOf(piece(tr, !chunks.length, true)) > max - (pages.length || chunks.length ? 0 : h0)) { chunks.push(cu); cu = [p]; } else cu = tr; });
+      if (cu.length) chunks.push(cu);
+      if (chunks.length > 1) {
+        two.push(s.title);
+        if (liv && (pages.length + 1) % 2 === 1 && pages.length) { pages.push(`<div class="pg ${th} pf-blank">${frm}<div class="pf-blank-t">Page laissée blanche</div>${pFoot('', pages.length + 1)}</div>`); blank++; }
+      }
+      chunks.forEach((c, k) => { if (k) flush(); const hc = piece(c, !k, k === chunks.length - 1); used = (pages.length ? 0 : h0) + hOf(hc); grp = [hc]; });
+    });
+    flush();
+  } finally { pr.remove(); }
+  return {pages, th, liv, two, blank};
 }
+const MM = 96 / 25.4;
+// 09/12 (choix 1 de Lucas) : les effets d'un accord (hammer, pull, glissé, tiré, vibrato, arpège) en petit dessin sous son doigté, dans l'ordre
+const pFx = c => typeof egList === 'function' && egList(c).length ? `<span class="pf-fx">${eaMini(c, 58)}</span>` : '';
 /* un morceau : en-tête, puis une ligne par partie (son nom, ses accords en doigtés avec le nom en gros, son rythme ou son arpège) */
 function pSongHTML(s, no) {
   const big = printOpts.size === 'grande', parts = s.parts || [], one = parts.length === 1 && !parts[0].name;
@@ -15200,7 +15265,7 @@ function pSongHTML(s, no) {
     <div class="pf2-c">${parts.map((p, i) => {
       const rfs = pRfAll(parts), rep = +(p.repeat || p.reps || 0);
       return `<div class="pf2-row">${one ? '' : `<div class="pf2-pn"><b>${esc(p.name || 'Partie ' + (i + 1))}</b>${rep > 1 ? `<span>×${rep}</span>` : ''}</div>`}
-        <div class="pf2-b"><div class="pf2-line"><div class="pf2-chs">${p.chords.map(c => c.rf ? `<div class="pf2-ch rf"><b>${esc(c.name || 'Arpège')}<sup>*${rfs.indexOf(c) + 1}</sup></b></div>` : `<div class="pf2-ch"><b>${esc(c.name)}</b>${chordSVG(c, {size: big ? .9 : .75, light: pLight()})}</div>`).join('') || '<span class="pf2-no">—</span>'}</div>
+        <div class="pf2-b"><div class="pf2-line"><div class="pf2-chs">${p.chords.map(c => c.rf ? `<div class="pf2-ch rf"><b>${esc(c.name || 'Arpège')}<sup>*${rfs.indexOf(c) + 1}</sup></b></div>` : `<div class="pf2-ch"><b>${esc(c.name)}</b>${chordSVG(c, {size: big ? .9 : .75, light: pLight()})}${pFx(c)}</div>`).join('') || '<span class="pf2-no">—</span>'}</div>
         ${pHas(p) && !(printOpts.rh === false && pWay(p) === 'rh') ? `<div class="pf2-way">${pPrintWay(p, 0, true)}</div>` : ''}</div>
         ${pRiffs(p, rfs)}
         ${p.note && printOpts.notes !== false ? `<div class="pf2-note">${esc(p.note)}</div>` : ''}</div></div>`;
@@ -15211,7 +15276,7 @@ function pSongHTML(s, no) {
 }
 // « Les conseils de Médi » (K1, 08/12) : une phrase sous la fiche, ce que Médi repère par le calcul (doigts qui restent, barré, capo…)
 function pTip(s) {
-  if (!printOpts.tips || typeof mcrScan !== 'function') return '';
+  if (!printOpts.tips || s._nt || typeof mcrScan !== 'function') return '';
   let t; try { t = mcrScan(s)[0]; } catch (e) { return ''; }
   return t ? `<div class="pf2-row pf2-memo pf2-tip">${pMedi('clin', 18)}<span><b>Médi :</b> ${esc(t.d)}.</span></div>` : '';
 }
@@ -21505,10 +21570,18 @@ const FLR_IC = {
 const flrIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${FLR_IC[k]}</svg>`;
 
 /* ── l'en-tête et la note ── */
+/* 09/12 (choix P1 de Lucas) : la pochette vient d'Apple Music, on le dit à côté, jamais dessus : un lien sous l'artiste.
+   Pas de lien pour la pochette de Médi ni pour ta photo. Le lien du morceau s'il est connu, sinon la recherche Apple Music. */
+const FLR_NOTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6.5l10-2v11"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg>';
+function flrAm(s) {
+  const so = faSong(s); if (so.medi || (so.artD && so.artD.startsWith('data:')) || !s.title) return '';
+  const u = /^https:\/\/(music|itunes)\.apple\.com\//.test(so.url || '') ? so.url : 'https://music.apple.com/fr/search?term=' + encodeURIComponent(s.title + (s.artist && s.artist !== '—' ? ' ' + s.artist : ''));
+  return `<a class="flr-am" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${FLR_NOTE}Écouter sur Apple Music</a>`;
+}
 function flrHead(s) {
   const h = $('flr-head'); if (!h) return;
   const meta = [s.artist && s.artist !== '—' ? esc(s.artist) : '', s.capo > 0 ? 'capo ' + s.capo : 'sans capo', s.tuning && !/^\s*standard\s*$/i.test(s.tuning) ? esc(s.tuning) : '', s.bpm ? 'tempo ' + s.bpm : ''].filter(Boolean).join(' · ');
-  h.innerHTML = `<span class="flr-cv">${faCover(s, 76, 14)}</span><div class="flr-ht"><h2>${esc(s.title)}</h2><p>${meta}</p></div>`;
+  h.innerHTML = `<span class="flr-cv">${faCover(s, 76, 14)}</span><div class="flr-ht"><h2>${esc(s.title)}</h2><p>${meta}</p>${flrAm(s)}</div>`;
   // 02/12 (retour vocal n° 10, maquette N4) : les notes vont DANS les parties (voir viewSheet plus bas) ; ici, seulement s'il n'y a aucune partie.
   const n = $('flr-note'); if (!n) return;
   n.innerHTML = !(s.parts || []).length && (s.memo || '').trim() ? flrNoteHTML(s.memo) : ''; flrNoteFit(n);
@@ -23595,7 +23668,8 @@ async function fhDel(id) {
 
 /* ── Mon carnet : choisir les morceaux, puis le PDF (K1, 08/12 : feuilles A4 ou livret à plier) ── */
 const FH = {sel: new Set()};
-function fhCarnet() {
+function fhCarnet(one) {   // one : « Ta fiche en PDF » (ck1One)
+  CK1.one = one ? 1 : 0;
   let m = $('fh-pop');
   if (!m) {
     m = document.createElement('div'); m.id = 'fh-pop'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Mon carnet');
@@ -24709,9 +24783,14 @@ function arbPm(k, d) {
    taille Compacte / Grande. L'aperçu = la vraie 1re fiche choisie, dessinée par le PDF lui-même (pSongHTML) selon les options.
    « Le carnet en images » est retiré d'ici (la fiche en image reste dans Partager). Le PDF : 36-print.js. Styles : 81-carnet-k1.css (ck1-). */
 const CK1 = {fmt: 'a4', toc: true, bw: true, tips: true, rh: true, notes: true, size: 'compacte', n: 0, tok: 0};
-const CK1_OPT = [['toc', 'Le sommaire', 'au début du carnet'], ['bw', 'Noir et blanc', 'moins d’encre'], ['tips', 'Les conseils de Médi', 'sous chaque fiche'], ['rh', 'Le rythme en flèches', ''], ['notes', 'Mes notes', '']];
+// 09/12 (choix 2C de Lucas, https://claude.ai/artifact/22Zscu1tSM1bVcjiBcTqUq) : les options en tuiles dessinées à cocher, « En grand » = la taille
+const CK1_OPT = [['toc', 'Sommaire', '<path d="M7 7h10M7 12h10M7 17h6"/>'], ['bw', 'Noir et blanc', '<circle cx="12" cy="12" r="7"/><path d="M12 5a7 7 0 0 1 0 14z" fill="currentColor"/>'],
+  ['tips', 'Conseils de Médi', '<path d="M12 4c-4 0-6.5 2.5-6.5 5.5 0 3.5 4.5 9.5 6.5 10.5 2-1 6.5-7 6.5-10.5C18.5 6.5 16 4 12 4z"/><circle cx="10" cy="10" r="1" fill="currentColor"/><circle cx="14" cy="10" r="1" fill="currentColor"/>'],
+  ['rh', 'Rythme', '<path d="M8 5v13M4.5 14.5 8 18l3.5-3.5M16 19V6M12.5 9.5 16 6l3.5 3.5"/>'], ['notes', 'Mes notes', '<path d="M6 5h12v14H6zM9 9h6M9 12.5h6M9 16h3"/>'],
+  ['big', 'En grand', '<path d="M4 18 8.5 6h1L14 18M5.8 14h6.4M15 18l2.5-7h1L21 18M15.8 16h4.4"/>']];
 const CK1_CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 // les réglages de la fenêtre passent dans printOpts : le PDF et l'aperçu lisent les mêmes
+const ck1On = k => k === 'big' ? CK1.size === 'grande' : !!CK1[k];
 function ck1Apply() {
   printOpts = printOpts || {};
   Object.assign(printOpts, {mode: 1, num: true, style: 'fiche', fmt: CK1.fmt, toc: CK1.toc, theme: CK1.bw ? 'nb' : 'app', tips: CK1.tips, rh: CK1.rh, notes: CK1.notes, size: CK1.size});
@@ -24733,21 +24812,21 @@ const ck1Pic = {
 function fhRender() {   // 08/12 (Lucas) : en deux temps. 1. choisir les fiches ; 2. que faire (format, options, aperçu)
   const m = $('fh-pop'); if (!m) return;
   CK1.step = 1;
-  m.innerHTML = `<div class="sh-box fh-box ck1"><div class="ca-grab"></div>
+  m.innerHTML = `<div class="sh-box fh-box ck1${CK1.one ? ' one' : ''}"><div class="ca-grab"></div>
     <div class="ck1-s1">
       <div class="fh-hd"><h3 id="ck1-t">Mon carnet</h3><button type="button" class="fh-all" onclick="fhAll()"></button></div>
       ${mediBulle('contente', '<span id="ck1-say"></span>', {size: 34, cls: 'fh-say'})}
+      <label class="ck1-srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="search" placeholder="Titre ou artiste" oninput="ck1Find(this.value)" aria-label="Chercher une fiche"></label>
       <div class="fh-list ck1-list">${sheets.map(s => `<button type="button" class="fh-it" data-id="${s.id}" role="checkbox" aria-checked="false" onclick="fhTog('${s.id}')">${faCover(s, 56, 10)}<span class="tx"><b>${esc(s.title)}</b><small>${esc(s.artist && s.artist !== '—' ? s.artist : '')}</small></span><span class="ck" aria-hidden="true">${CK1_CK}</span></button>`).join('')}</div>
       <button type="button" class="btn btn-primary ck1-go" id="ck1-nx" onclick="ck1Step(2)"></button>
     </div>
     <div class="ck1-s2">
-      <div class="fh-hd ck1-h2"><button type="button" class="ck1-bk" onclick="ck1Step(1)" aria-label="Revenir aux fiches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h3 id="ck1-t2"></h3></div>
+      <div class="fh-hd ck1-h2"><button type="button" class="ck1-bk" onclick="ck1Step(1)" aria-label="Revenir aux fiches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h3 id="ck1-t2"></h3><button type="button" class="ck1-more" onclick="ck1More()">+ d’autres fiches</button></div>
       <div class="ck1-fmt" role="radiogroup" aria-label="Format">
         <button type="button" role="radio" data-fmt="a4" onclick="ck1Fmt('a4')"><span class="ck1-pic">${ck1Pic.a4}</span><b>Feuilles A4</b><small>Une fiche par page</small></button>
         <button type="button" role="radio" data-fmt="liv" onclick="ck1Fmt('liv')"><span class="ck1-pic">${ck1Pic.liv}</span><b>Livret A5</b><small>Plié en deux</small></button>
       </div>
-      ${CK1_OPT.map(([k, l]) => `<div class="ck1-opt"><span class="ck1-lb">${l}</span><button type="button" class="ck1-ck" role="switch" data-k="${k}" aria-label="${l}" onclick="ck1Tog('${k}')"><i>${CK1_CK}</i></button></div>`).join('')}
-      <div class="ck1-opt"><span class="ck1-lb">Taille</span><div class="ck1-seg" role="radiogroup" aria-label="Taille"><button type="button" role="radio" data-sz="compacte" onclick="ck1Size('compacte')">Compacte</button><button type="button" role="radio" data-sz="grande" onclick="ck1Size('grande')">Grande</button></div></div>
+      <div class="ck1-tiles">${CK1_OPT.map(([k, l, ic]) => `<button type="button" class="ck1-tile" data-k="${k}" aria-pressed="false" onclick="${k === 'big' ? "ck1Size(CK1.size==='grande'?'compacte':'grande')" : `ck1Tog('${k}')`}"><i class="ck1-tk">${CK1_CK}</i><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span>${l}</span></button>`).join('')}</div>
       <div class="ck1-pvh"><b>Aperçu</b><span id="ck1-info"></span></div>
       <div class="ck1-pv" id="ck1-pv"></div>
       <button type="button" class="btn btn-primary ck1-go" id="ck1-go" onclick="fhPdf()"></button>
@@ -24761,6 +24840,13 @@ function ck1Step(n) {
   b.classList.toggle('st2', n === 2); fhSync();
   const sc = b.closest('.sh-box') || b; sc.scrollTop = 0;
 }
+function ck1Find(q) {   // 09/12 (choix 1A) : chercher une fiche par titre ou artiste (sans accents ni majuscules)
+  const k = hmN(q || '');
+  document.querySelectorAll('#fh-pop .ck1-list .fh-it').forEach(it => { const s = sheets.find(x => x.id === it.dataset.id); it.hidden = !!k && !hmN(s ? s.title + ' ' + (s.artist || '') : '').includes(k); });
+}
+// « Ta fiche en PDF » (09/12, choix 9 de Lucas) : la même fenêtre, ouverte sur l'étape 2 avec la fiche seule ; « + d’autres fiches » revient au choix
+function ck1One(id) { fhCarnet(1); FH.sel = new Set([id]); ck1Step(2); }
+function ck1More() { CK1.one = 0; const b = document.querySelector('#fh-pop .ck1'); if (b) b.classList.remove('one'); ck1Step(1); }
 function ck1Fmt(f) { CK1.fmt = f; fhSync(); }
 function ck1Tog(k) { CK1[k] = !CK1[k]; fhSync(); }
 function ck1Size(z) { CK1.size = z; fhSync(); }
@@ -24774,17 +24860,17 @@ function fhSync() {
   $('ck1-t').textContent = 'Mon carnet';
   $('ck1-say').textContent = n ? `${nf} dans ton carnet.` : 'Choisis les fiches de ton carnet.';
   const nx = $('ck1-nx'); nx.textContent = n ? `Suivant · ${nf}` : 'Suivant'; nx.disabled = !n;
-  $('ck1-t2').textContent = 'Mon carnet · ' + nf;
+  $('ck1-t2').textContent = CK1.one ? 'Ta fiche en PDF' : 'Mon carnet · ' + nf;
   m.querySelectorAll('[data-fmt]').forEach(b => { const on = b.dataset.fmt === CK1.fmt; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
-  m.querySelectorAll('.ck1-ck').forEach(b => b.setAttribute('aria-checked', !!CK1[b.dataset.k]));
-  m.querySelectorAll('[data-sz]').forEach(b => { const on = b.dataset.sz === CK1.size; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
-  m.querySelector('[data-k="toc"]').closest('.ck1-opt').classList.toggle('off', n < 2);   // pas de sommaire pour une seule fiche
-  const go = $('ck1-go'); go.textContent = liv ? 'Faire mon livret' : 'Faire mon carnet'; go.disabled = !n;
+  m.querySelectorAll('.ck1-tile').forEach(b => { const on = ck1On(b.dataset.k); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  m.querySelector('.ck1-tile[data-k="toc"]').classList.toggle('off', n < 2);   // pas de sommaire pour une seule fiche
+  const go = $('ck1-go'); go.textContent = liv ? 'Faire mon livret' : CK1.one || n === 1 ? 'Faire mon PDF' : 'Faire mon carnet'; go.disabled = !n;
   if (CK1.step === 2) ck1Prev();
 }
 // l'aperçu : la vraie 1re fiche choisie, dessinée par le PDF (accords en doigtés, rythme en flèches), avec les options cochées
 function ck1Prev() {
   const box = $('ck1-pv'); if (!box) return;
+  box.classList.remove('liv');
   const s = fhList()[0];
   if (!s) { box.innerHTML = '<div class="ck1-no">Coche une fiche pour la voir ici.</div>'; $('ck1-info').textContent = ''; return; }
   ck1Apply();
@@ -24792,14 +24878,30 @@ function ck1Prev() {
   box.innerHTML = `<div class="pg ${th}">${pSongHTML(s, 0)}</div>`;
   const pg = box.firstElementChild; pg.style.zoom = 1;
   const w = pg.offsetWidth, z = w ? Math.min(1, (box.clientWidth - 2) / w) : 1; pg.style.zoom = z;
-  // le nombre de pages, calculé à part (la mise en page se mesure : on ne bloque pas le toucher)
+  // le nombre de pages, calculé à part (la mise en page se mesure : on ne bloque pas le toucher) ; le livret montre ses doubles pages
   const tok = ++CK1.tok, info = $('ck1-info'); info.textContent = s.title;
   setTimeout(() => {
     if (tok !== CK1.tok || !$('ck1-info')) return;
-    const sv = selIds; selIds = new Set(fhList().map(x => x.id));   // buildPrintPages lit la sélection d'impression
-    let np = 0; try { np = (buildPrintPages().match(/class="pg /g) || []).length; } finally { selIds = sv; }
+    const sv = selIds; selIds = new Set(fhList().map(x => x.id));   // pBuild lit la sélection d'impression
+    let B; try { B = pBuild(); } finally { selIds = sv; }
+    const np = B.liv ? ck1Order(B.pages.length).length * 2 : B.pages.length;
     info.textContent = `${np} page${np > 1 ? 's' : ''}`;
+    if (B.liv) ck1Spreads(box, B);
   }, 60);
+}
+/* l'aperçu du livret (09/12, maquette 10 validée) : les pages comme dans le livret plié, par doubles pages (la 1re seule à droite) ;
+   Médi dit quand un morceau tient sur deux pages face à face, et s'il a laissé une page blanche avant */
+function ck1Spreads(box, B) {
+  const P = B.pages, sp = [[null, P[0]]]; for (let i = 1; i < P.length; i += 2) sp.push([P[i], P[i + 1]]);
+  const two = B.two[0], say = two ? (B.two.length > 1 ? `${B.two.length} morceaux tiennent sur deux pages : je les mets face à face` : `${esc(two)} tient sur deux pages : je les mets face à face`) + (B.blank ? ', avec une page blanche juste avant.' : '.') : '';
+  box.classList.add('liv');
+  box.innerHTML = `${say ? `<div class="ck1-lsay">${mediBulle('contente', say, {size: 28, anim: 'still'})}</div>` : ''}
+    <div class="ck1-sprs">${sp.map(([a, b]) => `<div class="ck1-spr">${a ? `<div class="ck1-lp">${a}</div>` : '<div class="ck1-lp no"></div>'}${b ? `<div class="ck1-lp">${b}</div>` : ''}</div>`).join('')}</div>
+    <p class="ck1-lh">Les pages comme dans ton livret plié. À l’impression, je les range pour que le pliage tombe juste.</p>`;
+  const pg = box.querySelector('.ck1-lp .pg'); if (!pg) return;
+  const z = 150 / pg.offsetWidth;
+  box.querySelectorAll('.ck1-lp .pg').forEach(p => p.style.zoom = z);
+  box.querySelectorAll('.ck1-lp.no').forEach(n => n.style.width = Math.round(pg.offsetWidth * z) + 'px');
 }
 // Créer le PDF : on pose les choix, on ferme la fenêtre, le navigateur ouvre l'impression (A4, ou A4 couché pour le livret)
 function fhPdf() {
@@ -24808,6 +24910,7 @@ function fhPdf() {
 }
 // le retour du téléphone, à la 2e étape, revient au choix des fiches
 NAVX.unshift(['#fh-pop.on .ck1.st2', () => ck1Step(1)]);
+NAVX.unshift(['#fh-pop.on .ck1.one.st2', () => fhClose()]);   // « Ta fiche en PDF » : le retour ferme
 /* ═══════ 08/12, choix de Lucas : Mon coffre C1 + bascule SW2, et le cadeau du jour de Médi (pour tout le monde) ═══════
    Maquette : https://claude.ai/artifact/Nh81g5Jdxgt7J2sNa2iobv (section « Mon coffre » C1 + SW2, « Médi à habiller » M1 : seulement le cadeau).
    - Coffre : outils en haut, « M'enregistrer » + bascule Audio / Vidéo (le point rouge devient une petite caméra), un résumé

@@ -181,3 +181,6 @@ body.beta .dvv-ver .flr-way.has{display:flex}
 .flr-nb.push .flr-lun .l{animation:flrPush .5s ease-in-out}
 @keyframes flrPush{50%{transform:translateY(-10px)}}
 @media(prefers-reduced-motion:reduce){.flr-nb.push .flr-lun .l{animation:none}}
+/* 09/12 (P1) : « Écouter sur Apple Music » sous l'artiste, à côté de la pochette (jamais dessus) */
+.flr-am{display:inline-flex;align-items:center;gap:5px;min-height:44px;margin:-6px 0 -10px;font:700 12.5px var(--sans);color:var(--cream2);text-decoration:none}
+.flr-am svg{width:15px;height:15px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

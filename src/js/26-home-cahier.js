@@ -9,7 +9,7 @@ function toggleSelectMode() {
   renderHome();
 }
 function selAll() { const all = sheets.every(s => selIds.has(s.id)); selIds.clear(); if (!all) sheets.forEach(s => selIds.add(s.id)); renderHome(); }
-function printSheet(id) { selIds = new Set([id]); openPrintModal(); }
+function printSheet(id) { ck1One(id); }   // 09/12 : la fenêtre du carnet (39-9999992)
 function closePrintModal() { $('m-print').classList.add('hide'); if (!selMode && selIds.size) { selIds.clear(); renderHome(); } }
 function toggleSel(id, e) {
   e.stopPropagation();

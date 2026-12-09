@@ -36,7 +36,8 @@ async function fhDel(id) {
 
 /* ── Mon carnet : choisir les morceaux, puis le PDF (K1, 08/12 : feuilles A4 ou livret à plier) ── */
 const FH = {sel: new Set()};
-function fhCarnet() {
+function fhCarnet(one) {   // one : « Ta fiche en PDF » (ck1One)
+  CK1.one = one ? 1 : 0;
   let m = $('fh-pop');
   if (!m) {
     m = document.createElement('div'); m.id = 'fh-pop'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Mon carnet');
