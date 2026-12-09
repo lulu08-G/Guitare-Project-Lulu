@@ -81,3 +81,29 @@ Tableau mis à jour (mêmes feux, 9 étapes) : https://claude.ai/artifact/Wvzk84
 
 ## J. Tous les choix en une page (09/12)
 https://claude.ai/artifact/Bu4buVWn9QSmjSSfQnfvsn (copie `maquettes/9-tous-tes-choix-09-12.html`) : arpège A1-A2, loupe L1-L2, Ranger RC1-RC3, plusieurs fiches VA-VB, J'aime / Favoris J1-J3, carnet KA-KB (+ morceau trop long, « Ta fiche en PDF »), cœur Découvrir H1-H2, mots, pochettes, langues, ordre de la suite. Lucas répond dans le fil PC.
+
+## K. Tes réponses du 09/12, en synthèse (rien n'est codé tant que tu n'as pas validé chaque partie)
+
+### Partie 1 · Maquettes à faire (réelles, interactives, dans de vraies fiches)
+- **Loupe L1** : dans une vraie fiche en lecture (on touche, on regarde la loupe), + **Modifier** : comment on modifie l'arpège.
+- **Plusieurs fiches d'un morceau, façon VB** : écrans réels touchés (fiche, Mes fiches…), avec les vrais accords de l'appli (pas « Em7 G Dsus4 »). Le nom d'une fiche se change **seulement dans Modifier**, pas à la volée.
+- **Ranger RC2** : l'étoile de Favoris **dans un Médi**, comme les autres groupes.
+- **Mes fiches (façon J1)** : plus de cœur ; à l'endroit du cœur, le **logo du groupe** de la fiche (Médi étoile pour Favoris, Feu de camp…), rien si aucun groupe. On ne « like » pas ses propres fiches.
+- **Carnet (façon KA)** : écran 1 = la liste des fiches **beaucoup plus grande** (on en voit et choisit beaucoup) ; écran 2 = l'aperçu de la fiche avec les **options mieux intégrées** (plus de grosses lignes à coche) : **plusieurs variantes**.
+- **Bandeau « Créer ma version »** (page d'un morceau) : à refaire comme le bandeau « Garder dans mon carnet » de la page d'une version (même famille visuelle). Pas de petite correction en attendant.
+- **Te montrer** ce que veulent dire « case + petit manche dessiné » et « Boum · batterie / Basile · basse hors de la bulle ».
+- **Cartes de Découvrir** : on garde H2, + un **compteur de J'aime** sur la carte (Médi + « 0 » quand personne).
+
+### Partie 2 · Décidé, à coder (après ton oui sur la partie 1)
+- Arpège **A2** (maquette 3 + la case dans chaque médiator) ; un seul grand arpège par partie ; Accords ou Arpège seulement si la partie est vide.
+- Carnet : un morceau trop long passe à la page suivante ; **dans le livret, un morceau sur 2 pages reste sur 2 pages face à face** (page blanche si besoin) ; « Ta fiche en PDF » = même fenêtre que le carnet.
+- Mots : « Découper » partout, « Médi reconnaît : ».
+- Coffre : la caméra rentre dans la bascule.
+- Langue : **français seulement** pour la V1 ; traduire l'appli = la toute dernière étape de la V1.
+
+### Partie 3 · Recherche
+- Pochettes : sommes-nous dans les règles d'Apple / Deezer, surtout quand une pochette s'affiche **hors d'une fiche** (sans « Écouter sur Apple Music ») ? Recherche en cours.
+
+### À confirmer
+- Compteur de J'aime : sans les comptes, le seul J'aime connu est **le tien** (0 ou 1) ; les vrais chiffres viendront avec les comptes (jamais de faux chiffres). D'accord pour afficher ça en attendant ?
+- « Quand on ouvre sa fiche dans Mes fiches, on a son nombre de likes » : ce sera le nombre de J'aime **des autres** sur ta version publiée, donc avec les comptes.
