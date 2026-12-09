@@ -61,3 +61,10 @@ button.cc1-lk::after{content:"";position:absolute;left:-6px;right:-6px;top:-8px;
 .cc1-say .mo-b{min-height:44px;padding:0 16px}
 .cc1-say .mo-say-b{padding-right:6px}
 @media(prefers-reduced-motion:reduce){.cc1-sw .th,.cc1-gift .lid,.cc1-gift .box{animation:none;transition:none}}
+
+/* 09/12 (Lucas) : la petite caméra ne dépasse plus de la carte : point rouge / caméra DANS la bascule, à gauche du mot choisi */
+.cc1-sw button{width:72px;padding-left:16px}
+.cc1-sw .th{width:72px}.cc1-sw.vid .th{transform:translateX(72px)}
+.cc1-sw .dot{top:50%;right:auto;left:14px;transform:translateY(-50%);width:8px;height:8px;border-radius:4px;box-shadow:none;transition:left .4s cubic-bezier(.34,1.5,.5,1),width .3s,height .3s,border-radius .3s;pointer-events:none;z-index:2}
+.cc1-sw.vid .dot{left:84px;width:18px;height:14px;border-radius:4px;background:none;box-shadow:none}
+.cc1-sw.vid .dot svg{width:16px;height:13px}

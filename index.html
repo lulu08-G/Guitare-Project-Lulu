@@ -6459,6 +6459,13 @@ button.cc1-lk::after{content:"";position:absolute;left:-6px;right:-6px;top:-8px;
 .cc1-say .mo-b{min-height:44px;padding:0 16px}
 .cc1-say .mo-say-b{padding-right:6px}
 @media(prefers-reduced-motion:reduce){.cc1-sw .th,.cc1-gift .lid,.cc1-gift .box{animation:none;transition:none}}
+
+/* 09/12 (Lucas) : la petite caméra ne dépasse plus de la carte : point rouge / caméra DANS la bascule, à gauche du mot choisi */
+.cc1-sw button{width:72px;padding-left:16px}
+.cc1-sw .th{width:72px}.cc1-sw.vid .th{transform:translateX(72px)}
+.cc1-sw .dot{top:50%;right:auto;left:14px;transform:translateY(-50%);width:8px;height:8px;border-radius:4px;box-shadow:none;transition:left .4s cubic-bezier(.34,1.5,.5,1),width .3s,height .3s,border-radius .3s;pointer-events:none;z-index:2}
+.cc1-sw.vid .dot{left:84px;width:18px;height:14px;border-radius:4px;background:none;box-shadow:none}
+.cc1-sw.vid .dot svg{width:16px;height:13px}
 /* 08/12, choix de Lucas : O1, T1, VC1, S1 (39-9999994-choix-0812.js) */
 /* O1 : Ouvrir | Retirer */
 .dvv-b2 .o1-sp{flex:1;min-width:0;display:flex;height:52px;border-radius:26px;background:var(--bulle);color:var(--bulle-ink);overflow:hidden}
@@ -23870,21 +23877,21 @@ function rfaSayHTML(runs) {
   const ns = runs.map(r => r.n), k = ns.length;
   const list = k === 2 ? `${ns[0]}, puis ${ns[1]}` : `${ns.slice(0, -1).join(', ')}, puis ${ns[k - 1]}`;
   const en = k <= 4 ? 'en ' + rfaNums[k] : `en ${k}`;
-  return `<div class="rfa-say">${mediBulle('contente', `J’ai vu ${esc(list)}. Je coupe ton arpège ${en}, un par accord ?`, {size: 32, anim: 'blink'})}
-    <div class="rfa-bt"><button type="button" class="rf-b" onclick="rfaNo()">Laisser</button><button type="button" class="rf-ok" onclick="rfaCut()">Couper</button></div></div>`;
+  return `<div class="rfa-say">${mediBulle('contente', `J’ai vu ${esc(list)}. Je découpe ton arpège ${en}, un par accord ?`, {size: 32, anim: 'blink'})}
+    <div class="rfa-bt"><button type="button" class="rf-b" onclick="rfaNo()">Laisser</button><button type="button" class="rf-ok" onclick="rfaCut()">Découper</button></div></div>`;
 }
 function rfaDress() {
   const h = $('rf-sh'), c = rfC(); if (!h || !c) return;
   const ms = rfaMeasures(c);
   const gw0 = h.querySelector('.rf-gw');
-  if (!ms.some(m => m.has) && gw0) gw0.insertAdjacentHTML('beforebegin', `<p class="rfa-lb">Les accords que j’entends</p><p class="rfa-wait">Écris quelques notes, je te dis quel accord c’est.</p>`);
+  if (!ms.some(m => m.has) && gw0) gw0.insertAdjacentHTML('beforebegin', `<p class="rfa-lb">Médi reconnaît :</p><p class="rfa-wait">Écris quelques notes, je te dis quel accord c’est.</p>`);
   else if (ms.some(m => m.has)) {
     const gx = 38, ox = 22, W = ox + c.arpN.length * gx + 6;
     const cells = ms.map((m, i) => { const key = i + ':' + m.n, nw = m.n && !RFA.seen.has(key); if (m.n) RFA.seen.add(key);
       return `<span class="rfa-m" style="left:${ox + i * rfSpm(c) * gx + 2}px">${m.n ? `<b class="${nw ? 'nw' : ''}">${esc(m.n)}</b>` : m.has ? '<b class="q">?</b>' : ''}</span>`; }).join('');
     const gw = h.querySelector('.rf-gw');
     if (gw) {
-      gw.insertAdjacentHTML('beforebegin', `<p class="rfa-lb">Les accords que j’entends</p>`);
+      gw.insertAdjacentHTML('beforebegin', `<p class="rfa-lb">Médi reconnaît :</p>`);
       gw.insertAdjacentHTML('afterbegin', `<div class="rfa-row" style="width:${W}px">${cells}</div>`);
     }
   }
