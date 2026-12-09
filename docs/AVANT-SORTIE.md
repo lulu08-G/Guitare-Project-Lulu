@@ -72,3 +72,9 @@ Tableau mis à jour (mêmes feux, 9 étapes) : https://claude.ai/artifact/Wvzk84
 4. RA (rythme pour certains accords) : plus tard.
 5. PC (profil + compte) : laissé tel quel (ce sont des options des réglages).
 6. BD1, mais le « + » sur la même ligne et beaucoup moins important, voire supprimé : une nouvelle version se fait seulement depuis Mes fiches (ou directement dans Créer, sans ce bandeau).
+
+## I. L'arpège, à refaire (Lucas, fil PC, 09/12)
+- Ça ne va toujours pas. L'affichage doit être **celui de la maquette validée** : maquette 3 « Les vraies cordes qui vibrent » de https://claude.ai/artifact/RVwpKCz7etfVtqmeEX4juP (copie : `maquettes/8-arpege-a-la-medi-02-12.html`), à faire confirmer par Lucas.
+- Fiche en lecture : pas de loupe ; dans Modifier on l'a alors qu'elle y sert peu.
+- Une partie en arpège = **un seul grand arpège** qu'on modifie (aujourd'hui on peut encore en ajouter plusieurs).
+- Accords **ou** arpège : on ne change que si la partie est vide (aujourd'hui on peut encore repasser aux accords).
