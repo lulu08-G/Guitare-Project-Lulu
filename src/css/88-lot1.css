@@ -50,3 +50,11 @@
 .lt-lk.tap{cursor:pointer;min-height:44px;min-width:44px;margin:-12px -8px;padding:0 8px;box-sizing:border-box}
 .lt-lk.tap i{left:19px;bottom:10px}
 .lt-lk.pop .medi{animation:dvvPop .4s var(--ease-pop)}
+
+/* Modifier : « Nouvelle fiche de ce son » à droite du titre */
+.nf-row{display:flex;align-items:center;gap:8px}
+body #v-ed .ed-ta .nf-row>.ed-in,.nf-row>.vb-tt{flex:1 1 auto;width:auto;min-width:0}
+.nf-b{display:none;flex:none;width:44px;height:44px;border:0;border-radius:14px;background:var(--card2);color:var(--cream);align-items:center;justify-content:center;cursor:pointer}
+.nf-row.on .nf-b{display:flex}
+.nf-b svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nf-b:active{transform:scale(.94)}

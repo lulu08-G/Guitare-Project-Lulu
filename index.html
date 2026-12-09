@@ -6781,6 +6781,14 @@ html.ap2-lock,html.ap2-lock body{overflow:hidden!important;overscroll-behavior:n
 .lt-lk.tap{cursor:pointer;min-height:44px;min-width:44px;margin:-12px -8px;padding:0 8px;box-sizing:border-box}
 .lt-lk.tap i{left:19px;bottom:10px}
 .lt-lk.pop .medi{animation:dvvPop .4s var(--ease-pop)}
+
+/* Modifier : « Nouvelle fiche de ce son » à droite du titre */
+.nf-row{display:flex;align-items:center;gap:8px}
+body #v-ed .ed-ta .nf-row>.ed-in,.nf-row>.vb-tt{flex:1 1 auto;width:auto;min-width:0}
+.nf-b{display:none;flex:none;width:44px;height:44px;border:0;border-radius:14px;background:var(--card2);color:var(--cream);align-items:center;justify-content:center;cursor:pointer}
+.nf-row.on .nf-b{display:flex}
+.nf-b svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nf-b:active{transform:scale(.94)}
 </style>
 </head>
 <body>
@@ -26043,15 +26051,16 @@ const vbName = (s, L) => s.vname || (k => `${k + 1}${k ? 'e' : 're'} fiche`)(Mat
 }; }
 // Modifier (Lucas, 09/12) : on modifie la fiche choisie dans Mes fiches ; quand le morceau en a plusieurs, son titre ne se change
 // plus (« Wonderwall », écrit tel quel), seul « Nom de cette fiche » (« Version feu de camp ») s'écrit
-{ const _e = flrEdit; flrEdit = function () { const r = _e.apply(this, arguments); setTimeout(vbEdName, 60); return r; }; }
+{ const _e = flrEdit; flrEdit = function () { const r = _e.apply(this, arguments); setTimeout(vbEdName, 60); setTimeout(nfBtn, 60); return r; }; }
 // l'éditeur sert à toutes les fiches : on remet le titre normal à chaque ouverture
 function vbEdReset() { const tt = $('vb-tt'); if (tt) tt.remove(); const v = $('f-vname'); if (v) v.closest('.vb-ed').remove(); const ti = $('f-title'); if (ti) ti.style.display = ''; }
 ['editSheet', 'newSheet'].forEach(n => { const _f = window[n]; if (typeof _f === 'function') window[n] = function () { vbEdReset(); return _f.apply(this, arguments); }; });
 const vbBase = s => String(s.title || '').replace(/\s*\(\d+\)$/, '');
 const vbChs = s => [...new Set((s.parts || []).flatMap(p => (p.chords || []).filter(c => !rfIs(c)).map(c => c.name)))].slice(0, 5).join(' · ');
 function vbEdName() {
-  const s = draft && sheets.find(x => x.id === draft.id), a = $('f-artist'), ti = $('f-title'); if (!s || !a || !ti || $('f-vname')) return;
-  const L = vbSame(s); if (L.length < 2) return;
+  const a = $('f-artist'), ti = $('f-title'); if (!draft || !a || !ti || $('f-vname')) return;
+  const saved = sheets.find(x => x.id === draft.id), s = saved || (VB_NEW === draft.id ? draft : null); if (!s) return;
+  const L = saved ? vbSame(s) : [...vbSame(s), s]; if (L.length < 2) return;
   ti.style.display = 'none';
   ti.insertAdjacentHTML('beforebegin', `<div class="vb-tt" id="vb-tt">${esc(vbBase(s))}</div>`);
   a.closest('.ed-ta').insertAdjacentHTML('afterend', `<label class="vb-ed"><span>Nom de cette fiche</span><input id="f-vname" type="text" maxlength="28" value="${esc(s.vname || '')}" placeholder="${esc(vbName(Object.assign({}, s, {vname: ''}), L))}" oninput="draft.vname=this.value.trim()"></label>`);
@@ -26105,6 +26114,59 @@ function ltTap(i) { const v = DVV_REG.get(i); if (!v || v.kind !== 'medi') retur
   h = h.replace(/<span class="on">[\s\S]*?<\/svg><\/span>/, '');
   return h.includes('class="dvv-st"') ? h.replace('<span class="dvv-st">', `<span class="dvv-st">${lk}`) : h.replace(/<\/button>$/, `<span class="dvv-st">${lk}</span></button>`);
 }; }
+
+
+/* ── Modifier : « Nouvelle fiche de ce son » à droite du titre (Lucas, 09/12) → petite fenêtre
+   « Copier celle-ci » (même contenu, sans les prises, qui restent à la fiche d'origine) ou « Commencer à vide »
+   (même morceau, même pochette, parties vides). Les deux deviennent « 2e fiche », « 3e fiche »… ── */
+let VB_NEW = null;
+const NF_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5"/><path d="M12 11.5v6M9 14.5h6"/></svg>';
+function nfBtn() {
+  const ti = $('f-title'); if (!ti) return;
+  let row = $('nf-row');
+  if (!row) { row = document.createElement('div'); row.id = 'nf-row'; row.className = 'nf-row'; ti.before(row); row.appendChild(ti);
+    row.insertAdjacentHTML('beforeend', `<button type="button" class="nf-b" id="nf-b" onclick="nfAsk()" aria-label="Créer une nouvelle fiche de ce son">${NF_IC}</button>`); }
+  const tt = $('vb-tt'); if (tt && tt.parentNode !== row) row.prepend(tt);
+  row.classList.toggle('on', !!(draft && sheets.some(x => x.id === draft.id)));
+}
+['editSheet', 'newSheet'].forEach(n => { const _f = window[n]; window[n] = function () { const r = _f.apply(this, arguments); nfBtn(); return r; }; });
+function nfClose() { const m = $('nf-pop'); if (m) m.remove(); }
+function nfAsk() {
+  const s = draft && sheets.find(x => x.id === draft.id); if (!s) return;
+  nfClose();
+  const m = document.createElement('div'); m.id = 'nf-pop'; m.className = 'edl'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Nouvelle fiche de ce son');
+  m.innerHTML = `<div class="edl-box" onclick="event.stopPropagation()"><h3>Une nouvelle fiche de « ${esc(vbBase(s))} »</h3>
+    ${mediBulle('contente', 'Je pars de celle-ci, ou on commence à vide ?', {size: 56, anim: 'vivant'})}
+    <div class="edl-b"><button type="button" class="btn btn-primary" onclick="nfGo(1)">Copier celle-ci</button>
+    <button type="button" class="btn btn-ghost" onclick="nfGo(0)">Commencer à vide</button></div></div>`;
+  m.addEventListener('click', nfClose);
+  document.body.appendChild(m);
+}
+NAVX.unshift(['#nf-pop', nfClose]);
+function nfGo(copy) {
+  nfClose();
+  const go = () => copy ? nfCopy() : nfBlank();
+  if (edDirty()) edLeaveAsk(go); else go();
+}
+function nfPrep(c, s) { c.title = uniqueTitle(vbBase(s)); delete c.vname; c.createdAt = c.updatedAt = Date.now(); return c; }
+async function nfCopy() {
+  const s = sheets.find(x => x.id === (draft && draft.id)) || cur; if (!s) return;
+  const c = nfPrep(clone(s), s); c.id = uid(); c.media = []; c.favorite = false; c.groups = [];
+  (c.parts || []).forEach(p => { delete p.rec; p.id = uid(); (p.chords || []).forEach(ch => ch.id = uid()); });
+  sheets.push(c); await DB.put('sheets', c);
+  edClean(); rcCleanup(); stopPlay(); edBarReset();
+  cur = c; NAV.force = true; try { flrEdit(); } finally { NAV.force = false; }
+  setTimeout(() => { const v = $('f-vname'); if (v) v.focus(); toast('Voilà ta copie. Donne-lui un nom, elle est déjà dans ton carnet.'); }, 120);
+}
+function nfBlank() {
+  const s = sheets.find(x => x.id === (draft && draft.id)) || cur; if (!s) return;
+  edClean(); rcCleanup(); stopPlay(); edBarReset();
+  const d = nfPrep(newSheet_(), s); d.artist = s.artist; d.color = s.color; d.capo = s.capo || 0; d.tuning = s.tuning || 'Standard';
+  if (s.song) d.song = clone(s.song);
+  vbEdReset(); VB_NEW = d.id; draft = d;
+  NAV.force = true; try { openEditor('Nouvelle fiche'); } finally { NAV.force = false; }
+  nfBtn(); setTimeout(vbEdName, 60);
+}
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });
