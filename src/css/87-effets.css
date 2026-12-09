@@ -42,3 +42,7 @@
 /* le petit dessin */
 .ea-mini path.g{stroke:var(--gold);stroke-width:1.1;fill:none}
 .ea-mini circle.w{fill:var(--cream)}
+/* 09/12 (Lucas) : « Médi te propose » tient sur une ligne */
+.ea-pats{display:grid;grid-template-columns:auto auto auto;justify-content:start;gap:6px}
+.ea-pats>span{grid-column:1/-1;width:auto}
+.ea-pats .ea-pt{padding:0 11px;font-size:12.5px;white-space:nowrap}

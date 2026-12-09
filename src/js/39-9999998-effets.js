@@ -224,3 +224,5 @@ eaMini = function (ch, w = 64) {
   try { (cur.parts || []).forEach((p, i) => document.querySelectorAll(`#pvb-${i} .chords-row .chord-cell`).forEach((el, j) => { const c = p.chords[j];
     if (c && c.emb && c.emb.length && !c.ea && !el.querySelector('.ea-mini')) el.insertAdjacentHTML('beforeend', eaMini(c, 60)); })); } catch (e) {}
   return r; }; }
+// 09/12 (Lucas) : les feuilles des effets, de l'arpège sur un accord et de l'arpège d'une partie se baissent au doigt
+NAVX_SW.push(['#eg-sh', () => egClose()], ['#ea-sh', () => eaClose()], ['#rf-sh', () => rfClose()]);

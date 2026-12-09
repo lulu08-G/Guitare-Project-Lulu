@@ -42,7 +42,7 @@ function navxSwipe(el, close) {
   const scrolledUp = t => { for (let n = t; n && n !== document.body; n = n.parentElement) { if (n.scrollTop > 2) return true; if (n === el) break; } return false; };
   el.addEventListener('touchstart', e => {
     const t = e.target; y0 = null;
-    if (t.closest('input,textarea,select,.rf-gw,.ce-grid,.csh-g,.fh-thumbs') || scrolledUp(t)) return;
+    if (t.closest('input,textarea,select,.rf-gw,.eg-gw6,.eg-gs,.ce-grid,.csh-g,.fh-thumbs') || scrolledUp(t)) return;
     y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; dy = 0; t0 = performance.now(); moved = false;
   }, {passive: true});
   el.addEventListener('touchmove', e => {
