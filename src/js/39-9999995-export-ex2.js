@@ -143,13 +143,19 @@ SHV.sink = async (ac, dest) => {
 
 /* ── l'écran ── */
 const ex2Share = shIc('share');
+const EX2_PP = '<svg class="ip" width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5l12 7.5-12 7.5z"/></svg><svg class="iz" width="9" height="9" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>';
 function shvHTML() {
   const o = SHV.opts, sq = SHV.fmt === '1:1';
   return `<div class="ex2-stage"><canvas id="shv-cv" width="540" height="${sq ? 540 : 960}" onclick="shvPlay()" aria-label="Aperçu de la vidéo"></canvas>
     <div class="ex2-top"><button type="button" class="ex2-rb" onclick="shvClose()" aria-label="Fermer"><svg class="ex2-i" width="20" height="20" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       ${o.length > 1 ? `<button type="button" class="ex2-take" onclick="ex2Tool('take')" aria-label="Choisir la prise">Prise ${SHV.sel + 1} / ${o.length}</button>` : ''}</div>
-    <button type="button" class="ex2-play" id="shv-pl" onclick="shvPlay()" aria-label="Lancer l’aperçu">${mediSVG('neutre', {size: 52, anim: 'blink'})}</button></div>
-  <div class="ex2-strip" id="ex2-strip" aria-label="Ta prise et tes accords"></div>
+</div>
+  <div class="flr-way has ex2-pl" id="ex2-w" data-m="snd" style="--dz:${(120 / ((cur && cur.bpm) || 90)).toFixed(3)}s">
+    <div class="flr-stage"><div class="flr-snd" id="ex2-strip" role="slider" tabindex="0" aria-label="Position dans ta prise">
+      <span class="flr-band"></span><span class="flr-cols">${flrCols(null)}</span><span class="flr-ball"><span></span></span><span class="flr-dust"><b></b><b></b><b></b></span>
+      <span class="ex2-dim l"></span><span class="ex2-dim r"></span><span class="ex2-keep"></span><span class="ex2-hd l" data-h="s" aria-label="Début"><i></i></span><span class="ex2-hd r" data-h="e" aria-label="Fin"><i></i></span>
+      <span class="flr-tm">0:00</span></div>
+    <button type="button" class="flr-go" id="shv-pl" onclick="shvPlay()" aria-label="Lancer l’aperçu"><span class="notes"><b>♪</b><b>♫</b></span><span class="gm">${flrMi(34, 'gmi')}</span><span class="bd">${EX2_PP}</span></button></div></div>
   <div class="ex2-bar" role="toolbar" aria-label="Outils">${EX2_TOOLS.map(t => `<button type="button" data-k="${t[0]}" aria-pressed="false" onclick="ex2Tool('${t[0]}')">${EX2_IC[t[0]]}<span>${t[1]}</span></button>`).join('')}
     <button type="button" class="ex2-go" onclick="shvShare()"><span class="ex2-gi">${ex2Share}</span><span>Partager</span></button></div>
   <div class="ex2-sh" id="ex2-sh" role="group" aria-label="Réglage"><div class="ex2-gr"></div><h4></h4><div class="ex2-chips"></div><small></small></div>
@@ -173,47 +179,65 @@ function ex2Peaks(A, n) {
   for (let k = 0; k < n; k++) { let m = 0; const s0 = i0 + Math.floor(k * len / n), s1 = i0 + Math.floor((k + 1) * len / n), st = Math.max(1, Math.floor((s1 - s0) / 40)); for (let j = s0; j < s1 && j < d.length; j += st) m = Math.max(m, Math.abs(d[j])); P.push(m); }
   const mx = Math.max(.001, ...P); return P.map(v => Math.pow(v / mx, .8));
 }
-function ex2Cells(A) {
-  const m = A.ex, L = A.len0, out = [];
-  if (!m.ev.length) return out;
-  if (m.cal) m.ev.forEach((e, k) => out.push({n: e.n, a: e.t, b: k + 1 < m.ev.length ? m.ev[k + 1].t : L}));
-  else { let t = 0, g = 0; while (t < L && g++ < 400) m.ev.forEach((e, k) => { const d = k + 1 < m.ev.length ? m.ev[k + 1].t - e.t : m.total - e.t; if (t < L) { out.push({n: e.n, a: t, b: Math.min(L, t + d)}); t += d; } }); }
-  return out;
-}
-function ex2Strip() {
+function ex2Strip() {   // 09/12 (Lucas) : le lecteur de la fiche (colonnes + bille-médiator), sans les accords
   const A = SHV.A, el = $('ex2-strip'); if (!A || !el) return;
-  const L = A.len0, pc = v => (v / L * 100).toFixed(3) + '%', pk = ex2Peaks(A, 70);
-  A.cells = ex2Cells(A);
-  el.innerHTML = `<div class="ex2-wv">${pk ? pk.map(p => `<i style="height:${Math.max(8, Math.round(p * 100))}%"></i>`).join('') : ''}</div>`
-    + A.cells.map(c => `<span class="ex2-cl" style="left:${pc(c.a)};width:${pc(c.b - c.a)}"><b>${esc(c.n)}</b></span>`).join('')
-    + `<span class="ex2-dim l"></span><span class="ex2-dim r"></span><span class="ex2-hd l" data-h="s" aria-label="Début"></span><span class="ex2-hd r" data-h="e" aria-label="Fin"></span><span class="ex2-ph"></span>`;
-  el.querySelectorAll('.ex2-hd').forEach(h => h.addEventListener('pointerdown', ev => ex2Drag(ev, h.dataset.h)));
-  el.onpointerdown = ev => { if (ev.target.closest('.ex2-hd')) return; const r = el.getBoundingClientRect(), u = (ev.clientX - r.left) / r.width * L; ex2Seek(u - EX2.s); };
+  const pk = ex2Peaks(A, FLR_N); el.querySelector('.flr-cols').innerHTML = flrCols(pk);
+  if (!el._ex2) {
+    el._ex2 = 1;
+    el.querySelectorAll('.ex2-hd').forEach(h => h.addEventListener('pointerdown', ev => ex2Drag(ev, h.dataset.h)));
+    el.addEventListener('pointerdown', ev => {
+      if (ev.target.closest('.ex2-hd') || !SHV.A) return;
+      const {r, x0, w} = ex2Span(el), at = e => ex2Seek((Math.max(0, Math.min(1, (e.clientX - r.left - x0) / w)) * SHV.A.len0) - EX2.s);
+      at(ev); try { el.setPointerCapture(ev.pointerId); } catch (e) {}
+      const mv = e => at(e), up = () => { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
+      el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    });
+  }
   ex2Trim(); ex2Mark(SHV.pt || 0);
 }
-function ex2Trim() {   // zone gardée : les bords et le grisé de ce qui est coupé
-  const A = SHV.A, el = $('ex2-strip'); if (!A || !el) return; const L = A.len0;
-  el.querySelector('.ex2-dim.l').style.width = (EX2.s / L * 100) + '%'; el.querySelector('.ex2-dim.r').style.width = ((L - EX2.e) / L * 100) + '%';
-  el.querySelector('.ex2-hd.l').style.left = (EX2.s / L * 100) + '%'; el.querySelector('.ex2-hd.r').style.left = (EX2.e / L * 100) + '%';
+function ex2Span(el) {   // où sont les colonnes dans le cadre du lecteur (Médi ▶ est à droite, dans le cadre)
+  const r = el.getBoundingClientRect(), c = [...el.querySelectorAll('.flr-cols i')]; if (!c.length || !r.width) return {r, x0: 0, w: r.width || 1};
+  const a = c[0].getBoundingClientRect(), z = c[c.length - 1].getBoundingClientRect(); return {r, x0: a.left - r.left, w: Math.max(1, z.right - a.left)};
 }
-function ex2Mark(t) {   // tête de lecture et accord en cours, à l'instant t de la vidéo
-  const A = SHV.A, el = $('ex2-strip'); if (!A || !el) return;
-  const u = Math.max(0, Math.min(A.len0, (A.a - A.a0) + t)), ph = el.querySelector('.ex2-ph'); if (ph) ph.style.left = (u / A.len0 * 100) + '%';
-  el.querySelectorAll('.ex2-cl').forEach((c, k) => { const cc = A.cells[k]; c.classList.toggle('now', !!cc && u >= cc.a && u < cc.b); });
+function ex2Trim() {   // zone gardée : les bords, le cadre orange et le grisé de ce qui est coupé, calés sur les colonnes
+  const A = SHV.A, el = $('ex2-strip'); if (!A || !el) return; const L = A.len0, {r, x0, w} = ex2Span(el), X = v => x0 + v / L * w;
+  el.querySelector('.ex2-dim.l').style.width = X(EX2.s) + 'px'; el.querySelector('.ex2-dim.r').style.left = X(EX2.e) + 'px'; el.querySelector('.ex2-dim.r').style.width = Math.max(0, x0 + w - X(EX2.e)) + 'px';
+  el.querySelector('.ex2-hd.l').style.left = (X(EX2.s) - 6) + 'px'; el.querySelector('.ex2-hd.r').style.left = (X(EX2.e) + 6) + 'px';
+  const k = el.querySelector('.ex2-keep'); k.style.left = (X(EX2.s) - 6) + 'px'; k.style.width = (X(EX2.e) - X(EX2.s) + 12) + 'px';
+}
+function ex2Mark(t) {   // la bille-médiator suit l'aperçu, saute à chaque temps (tempo de la fiche) ; les colonnes s'allument
+  const A = SHV.A, w = $('ex2-w'), sn = $('ex2-strip'); if (!A || !w || !sn) return;
+  const L = A.len0, u = Math.max(0, Math.min(L, (A.a - A.a0) + t)), on = !!SHV.play;
+  w.classList.toggle('started', true);
+  const tm = sn.querySelector('.flr-tm'); if (tm) tm.textContent = EX2.open === 'cut' ? `${fpDur(EX2.s)} → ${fpDur(EX2.e)} · ${Math.round(A.D)} s` : fpDur(t) + ' / ' + fpDur(A.D);
+  const r = sn.getBoundingClientRect(); if (!r.width) return;
+  const cols = [...sn.querySelectorAll('.flr-cols i')], n = cols.length; if (!n) return;
+  const G = cols.map(e => { const q = e.getBoundingClientRect(); return {x: q.left - r.left + q.width / 2, y: q.top - r.top}; });
+  const p = Math.min(1, u / L) * (n - 1), k = Math.min(n - 1, Math.floor(p)), f = p - k;
+  cols.forEach((c, j) => c.classList.toggle('lit', j <= k && (t > 0 || on)));
+  const a = G[k], b = G[Math.min(k + 1, n - 1)], x = a.x + (b.x - a.x) * f;
+  let y = a.y + (b.y - a.y) * f, sx = 1, sy = 1, rot = 0;
+  if (on) {
+    const bt = 60 / ((cur && cur.bpm) || 90), nb = Math.floor(t / bt), vv = (t % bt) / bt;
+    if (nb !== EX2.nb) { EX2.nb = nb; const c = cols[Math.round(p)]; if (c) { c.classList.remove('land'); void c.offsetWidth; c.classList.add('land'); }
+      const ds = sn.querySelector('.flr-dust'); ds.style.transform = `translate(${x - 3}px,${y - 2}px)`; ds.classList.remove('go1'); void ds.offsetWidth; ds.classList.add('go1'); }
+    y -= 14 * 4 * vv * (1 - vv);
+    const q = vv < .12 ? 1 - (.12 - vv) * 2.2 : vv > .9 ? 1 - (vv - .9) * 1.2 : 1 + .08 * Math.sin(vv * Math.PI);
+    sx = 2 - q; sy = q; rot = (vv - .5) * 22;
+  }
+  const ball = sn.querySelector('.flr-ball'); ball.style.transform = `translate(${x - 6}px,${y - 12}px)`; ball.firstElementChild.style.transform = `rotate(${rot}deg) scale(${sx},${sy})`;
 }
 function ex2Apply(redraw) {   // la zone gardée change : début et durée de la vidéo
   const A = SHV.A; if (!A) return;
   A.a = A.a0 + EX2.s; A.D = Math.min(SHV_MAX, Math.max(.5, EX2.e - EX2.s)); SHV.pt = 0; ex2Trim();
   if (A.video) { try { A.video.currentTime = A.a; } catch (e) {} }
   if (redraw && !SHV.play) { shvFrame(0); ex2Mark(0); }
-  const sm = $('ex2-sh') && $('ex2-sh').querySelector('small'); if (sm && EX2.open === 'cut') sm.textContent = ex2CutText();
 }
-const ex2CutText = () => { const A = SHV.A; return A ? `${fpDur(EX2.s)} → ${fpDur(EX2.e)} · ${Math.round(A.D)} s. Glisse les bords de la bande pour couper.` : ''; };
 function ex2Drag(ev, w) {
   const A = SHV.A, el = $('ex2-strip'); if (!A || !el || SHV.busy) return; ev.preventDefault(); ev.stopPropagation(); shvStop();
-  const L = A.len0, r = el.getBoundingClientRect(), MIN = Math.min(1, L / 2), h = ev.currentTarget;
+  const L = A.len0, {r, x0, w: sw} = ex2Span(el), MIN = Math.min(1, L / 2), h = ev.currentTarget;
   try { h.setPointerCapture(ev.pointerId); } catch (e) {}
-  const mv = e => { const u = Math.max(0, Math.min(L, (e.clientX - r.left) / r.width * L)); if (w === 's') EX2.s = Math.min(u, EX2.e - MIN); else EX2.e = Math.max(u, EX2.s + MIN); ex2Apply(true); };
+  const mv = e => { const u = Math.max(0, Math.min(L, (e.clientX - r.left - x0) / sw * L)); if (w === 's') EX2.s = Math.min(u, EX2.e - MIN); else EX2.e = Math.max(u, EX2.s + MIN); ex2Apply(true); };
   const up = () => { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up); };
   h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
 }
@@ -231,24 +255,29 @@ function ex2Opts(k) {
   if (k === 'fmt') return {t: 'Format', o: [['9:16', '9:16', true], ['1:1', '1:1', true]], v: SHV.fmt, h: '9:16 pour les stories, Reels, TikTok.'};
   if (k === 'snd') return {t: 'Le son', o: [['raw', 'Tel quel', true], ['lab', 'Amélioré', true]], v: EX2.snd, h: '« Amélioré » = le réglage « Réseaux » du Labo, même volume.'};
   if (k === 'me') return {t: 'Médi', o: [['on', 'En signature', true], ['off', 'Sans', true]], v: SHV.medi ? 'on' : 'off', h: 'Petit, en bas à gauche, avec le nom de l’appli.'};
-  if (k === 'cut') return {t: 'Rogner', o: [['all', 'Tout garder', true]], v: '', h: ex2CutText()};
   return {t: 'La prise', o: o.map((x, i) => [String(i), x.name, true]), v: String(SHV.sel), h: 'Choisis la prise à mettre en vidéo.'};
 }
 function ex2Tool(k) {
   if (SHV.busy || !SHV.A) return;
   const sh = $('ex2-sh'), bar = document.querySelector('#shv .ex2-bar');
   if (EX2.open === k) { ex2Close(); return; }
+  if (k === 'cut') {   // 09/12 (Lucas) : pas de fenêtre, les bords de la prise ressortent et se glissent
+    ex2Close(); EX2.open = 'cut'; $('shv').classList.add('ex2-cutting');
+    bar.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); ex2Mark(SHV.pt || 0); return;
+  }
   EX2.open = k; const o = ex2Opts(k);
   sh.querySelector('h4').textContent = o.t; sh.querySelector('small').textContent = o.h;
   sh.querySelector('.ex2-chips').innerHTML = o.o.map(x => `<button type="button" class="ex2-ch" data-o="${esc(x[0])}" aria-pressed="${o.v === x[0]}"${x[2] ? '' : ' disabled aria-disabled="true"'} onclick="ex2Opt('${k}',this.dataset.o)">${esc(x[1])}</button>`).join('')
-    + `<button type="button" class="ex2-ok" onclick="ex2Close()">Terminé</button>`;
+    + `<span class="ex2-sb"><button type="button" class="ex2-sp${SHV.play ? ' on' : ''}" onclick="shvPlay()" aria-label="${SHV.play ? 'Mettre en pause' : 'Lancer l’aperçu'}">${EX2_PP}</button><button type="button" class="ex2-ok" onclick="ex2Close()">Terminé</button></span>`;
   sh.classList.add('op'); $('shv').classList.toggle('ex2-cutting', k === 'cut');
   bar.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
 }
 function ex2Close() {
   EX2.open = null; const sh = $('ex2-sh'); if (sh) sh.classList.remove('op'); const m = $('shv'); if (m) m.classList.remove('ex2-cutting');
   document.querySelectorAll('#shv .ex2-bar [data-k]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  if (SHV.A) ex2Mark(SHV.pt || 0);
 }
+NAVX_SW.push(['#ex2-sh', () => ex2Close()]);
 function ex2Opt(k, v) {
   if (SHV.busy) return;
   if (k === 'take') { const i = +v; if (i !== SHV.sel) { SHV.sel = i; shvRebuild(); } return; }
@@ -256,8 +285,7 @@ function ex2Opt(k, v) {
   else if (k === 'fmt') { shvFmt(v); }
   else if (k === 'snd') EX2.snd = v;
   else if (k === 'me') SHV.medi = v === 'on';
-  else if (k === 'cut') { EX2.s = 0; EX2.e = Math.min(SHV.A.len0, SHV_MAX); ex2Apply(true); }
-  document.querySelectorAll('#ex2-sh .ex2-ch').forEach(b => b.setAttribute('aria-pressed', k !== 'cut' && b.dataset.o === v));
+  document.querySelectorAll('#ex2-sh .ex2-ch').forEach(b => b.setAttribute('aria-pressed', b.dataset.o === v));
   if (!SHV.play) shvFrame(SHV.pt);
 }
 function shvFmt(f) {   // plus de rechargement : seul le cadre change
@@ -267,14 +295,18 @@ function shvFmt(f) {   // plus de rechargement : seul le cadre change
 function shvToggle() {}
 
 /* ── l'aperçu : Médi danse, la prise défile, les accords suivent ── */
-function ex2Dance(on) { const m = document.querySelector('#shv-pl svg.medi'); if (m) { m.classList.toggle('a-dance', on); m.classList.toggle('a-blink', !on); } }
+function ex2Dance(on) {   // Médi du lecteur danse ; le ▶/⏸ des feuilles suit
+  const w = $('ex2-w'); if (w) w.classList.toggle('on', on); const g = $('shv-pl'); if (g) g.setAttribute('aria-label', on ? 'Mettre en pause' : 'Lancer l’aperçu');
+  const b = document.querySelector('#ex2-sh .ex2-sp'); if (b) { b.classList.toggle('on', on); b.setAttribute('aria-label', on ? 'Mettre en pause' : 'Lancer l’aperçu'); }
+  EX2.nb = -1;
+}
 function shvStop() { SHV.play = false; cancelAnimationFrame(SHV.raf); const A = SHV.A; if (A && A.video) A.video.pause(); ex2Dance(false); }
 function shvPlay() {
   const A = SHV.A; if (!A || SHV.busy) return;
   if (SHV.play) { shvStop(); return; }
-  ex2Close(); SHV.play = true; ex2Dance(true); SHV.t0 = performance.now() / 1000 - (SHV.pt || 0);
+  if (EX2.open === 'cut') ex2Close(); SHV.play = true; ex2Dance(true); SHV.t0 = performance.now() / 1000 - (SHV.pt || 0);
   if (A.video) { A.video.currentTime = A.a + (SHV.pt || 0); A.video.play().catch(() => {}); }
-  const tick = () => { if (!SHV.play) return; const t = performance.now() / 1000 - SHV.t0; if (t >= A.D) { shvStop(); SHV.pt = 0; if (A.video) try { A.video.currentTime = A.a; } catch (e) {} shvFrame(0); ex2Mark(0); return; } SHV.pt = t; shvFrame(t); ex2Mark(t); SHV.raf = requestAnimationFrame(tick); };
+  const tick = () => { if (!SHV.play) return; const t = performance.now() / 1000 - SHV.t0; if (t >= A.D) { shvStop(); SHV.pt = 0; ex2Dance(false); if (A.video) try { A.video.currentTime = A.a; } catch (e) {} shvFrame(0); ex2Mark(0); return; } SHV.pt = t; shvFrame(t); ex2Mark(t); SHV.raf = requestAnimationFrame(tick); };
   tick();
 }
 
