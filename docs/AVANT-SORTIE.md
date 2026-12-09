@@ -78,3 +78,6 @@ Tableau mis à jour (mêmes feux, 9 étapes) : https://claude.ai/artifact/Wvzk84
 - Fiche en lecture : pas de loupe ; dans Modifier on l'a alors qu'elle y sert peu.
 - Une partie en arpège = **un seul grand arpège** qu'on modifie (aujourd'hui on peut encore en ajouter plusieurs).
 - Accords **ou** arpège : on ne change que si la partie est vide (aujourd'hui on peut encore repasser aux accords).
+
+## J. Tous les choix en une page (09/12)
+https://claude.ai/artifact/Bu4buVWn9QSmjSSfQnfvsn (copie `maquettes/9-tous-tes-choix-09-12.html`) : arpège A1-A2, loupe L1-L2, Ranger RC1-RC3, plusieurs fiches VA-VB, J'aime / Favoris J1-J3, carnet KA-KB (+ morceau trop long, « Ta fiche en PDF »), cœur Découvrir H1-H2, mots, pochettes, langues, ordre de la suite. Lucas répond dans le fil PC.
