@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquettes du 8 décembre · fiches</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE : l'appli elle-même, sobre ; Médi est la seule chose vivante.
+   IDEA : chaque maquette est l'écran réel, à sa vraie taille, qu'on touche.
+   PICTURE : les morceaux d'écran concernés (bandeau, en-tête de fiche, liste, bulle, lecteur, rythme).
+   COLOUR and TYPE : nuit, surfaces, craie, un seul orange (+ le rose du cœur déjà validé) ; Bricolage / Inter.
+   LAYOUT : une colonne de téléphone, une section par point, variantes empilées. */
+:root{color-scheme:dark;--nuit:#121014;--s1:#1d1b21;--s2:#28252c;--s3:#34303a;--cr:#f6f1ea;--br:#a19ca8;--or:#ff8a2a;--bu:#2e1f12;--bt:#ffe2c6;--rose:#ff5f8f;--d:"Bricolage Grotesque",Inter,sans-serif;--pop:cubic-bezier(.3,1.3,.5,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0b0a0d;color:var(--cr);font:15px/1.5 Inter,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+input{font:inherit;color:inherit}
+.w{max-width:390px;margin:0 auto;padding:0 14px 60px}
+header{padding:24px 4px 4px}h1{font:800 28px/1.1 var(--d);margin:0}header p{color:var(--br);margin:8px 0 0;font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}nav a{color:var(--cr);text-decoration:none;background:var(--s2);border-radius:18px;padding:0 12px;min-height:36px;display:inline-flex;align-items:center;font-size:13px;font-weight:600}
+section{margin-top:34px}h2{font:800 20px/1.2 var(--d);margin:0 4px}h2 i{font-style:normal;color:var(--or)}
+.lead{color:var(--br);font-size:13.5px;margin:6px 4px 12px}
+.v{margin:18px 0 0}.v>b{display:block;font:800 15px var(--d);margin:0 4px}.v>p{margin:2px 4px 8px;color:var(--br);font-size:13px}
+.ph{background:var(--nuit);border-radius:24px;padding:14px;border:1px solid #222;position:relative;overflow:hidden}
+.card{background:var(--s1);border-radius:20px;padding:12px}
+.note{font-size:12px;color:var(--br);margin:6px 4px 0}
+.medi{display:block;overflow:visible;flex:none}.medi .mb{fill:var(--or);transition:fill .25s}.medi .me{fill:var(--nuit)}.medi .ms{fill:none;stroke:var(--nuit);stroke-width:10;stroke-linecap:round}
+.medi .mv{transform-box:fill-box;transform-origin:50% 100%}
+.blink .mc{animation:blink 5s infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes blink{0%,46%,50%,100%{transform:none}48%{transform:scaleY(.1)}}
+.jump .mv{animation:jump .55s var(--pop)}@keyframes jump{35%{transform:translateY(-14px) rotate(-10deg)}70%{transform:translateY(2px) scale(1.06,.92)}}
+.dance .mv{animation:dance .6s ease-in-out infinite}@keyframes dance{0%,100%{transform:rotate(-6deg)}50%{transform:translateY(-4px) rotate(6deg)}}
+.bub{background:var(--bu);color:var(--bt);border-radius:16px;padding:8px 11px;font-size:13px;line-height:1.35}
+.toast{position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .3s var(--pop);pointer-events:none}
+.toast.on{opacity:1;transform:none;pointer-events:auto}.toast .bub{flex:1;display:flex;align-items:center;gap:8px}.toast .bub button{margin-left:auto;font-weight:800;color:var(--or);min-height:36px}
+.btn{height:44px;border-radius:22px;background:var(--s2);font-weight:700;font-size:14px;padding:0 16px}.btn.or{background:var(--or);color:var(--nuit)}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:inline-flex;align-items:center;background:var(--s2);border-radius:10px;padding:2px 8px;font:700 12px var(--d);margin-right:4px}
+.cov{width:56px;height:56px;border-radius:10px;flex:none;display:flex;align-items:flex-end;justify-content:flex-start;padding:4px;font:800 10px var(--d);color:#fff}
+/* 1 : bandeau carnet */
+.dock{display:flex;align-items:center;gap:8px;background:var(--s1);border-radius:24px;padding:8px 10px 8px 12px}
+.hm{position:relative;width:56px;height:56px;flex:none;display:flex;align-items:center;justify-content:center}
+.hm .bh{position:absolute;right:3px;bottom:3px;width:22px;height:22px;border-radius:11px;background:var(--s3);box-shadow:0 0 0 3px var(--s1);display:flex;align-items:center;justify-content:center}
+.hm .bh svg{fill:none;stroke:var(--cr);stroke-width:2.2}
+.add{flex:1;height:52px;border-radius:26px;background:var(--bu);color:var(--bt);display:flex;align-items:center;justify-content:center;gap:8px;font:800 15px var(--d)}
+.stamp{width:26px;height:26px;border-radius:13px;border:2px solid var(--or);color:var(--or);display:inline-flex;align-items:center;justify-content:center;transform:rotate(-12deg);flex:none}
+.stamp.go{animation:stamp .4s cubic-bezier(.3,1.6,.5,1)}@keyframes stamp{0%{transform:scale(2) rotate(-30deg);opacity:0}100%{transform:rotate(-12deg)}}
+.split{flex:1;display:flex;height:52px;border-radius:26px;background:var(--bu);color:var(--bt);overflow:hidden}
+.split button{display:flex;align-items:center;justify-content:center;gap:8px;font:800 15px var(--d)}.split .o{flex:1}.split .x{width:92px;border-left:2px solid var(--nuit);font:700 13px Inter;color:var(--bt)}
+.rm{width:52px;height:52px;border-radius:26px;background:var(--s2);display:flex;align-items:center;justify-content:center;flex:none;color:var(--br)}
+.pop3{position:absolute;left:12px;right:12px;bottom:80px;display:none;gap:8px;align-items:flex-end}.pop3.on{display:flex}
+.pop3 .bub{flex:1}.pop3 .bub div{display:flex;gap:6px;margin-top:6px}.pop3 .bub button{flex:1;height:40px;border-radius:20px;background:var(--nuit);font-weight:700;font-size:13px}.pop3 .bub button.rd{background:var(--or);color:var(--nuit)}
+/* 2 : favoris */
+.fh{display:flex;align-items:center;gap:10px}.fh .t{flex:1}.fh b{font:800 22px var(--d);display:block;line-height:1.1}.fh small{color:var(--br);font-size:13px}
+.pill{display:flex;background:var(--s2);border-radius:24px;padding:2px}.pill button{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;position:relative}
+.fav svg{transition:transform .3s var(--pop)}.fav.on svg{animation:beat .45s var(--pop)}@keyframes beat{40%{transform:scale(1.35)}}
+.fav.f1.on svg{fill:var(--or);stroke:var(--or)}.fav.f2.on svg{fill:var(--rose);stroke:var(--rose)}.fav.f3.on svg{fill:var(--or);stroke:var(--or)}
+.burst{position:absolute;inset:0;pointer-events:none}.burst i{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:2px;background:currentColor;opacity:0}
+.fav.on .burst i{animation:burst .5s ease-out}.burst i:nth-child(1){--x:-16px;--y:-14px}.burst i:nth-child(2){--x:16px;--y:-14px}.burst i:nth-child(3){--x:0;--y:-20px}.burst i:nth-child(4){--x:-18px;--y:4px}.burst i:nth-child(5){--x:18px;--y:4px}
+@keyframes burst{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+.fav.f1{color:var(--or)}.fav.f2{color:var(--rose)}.fav.f3{color:var(--or)}.fav svg{stroke:var(--cr)}
+.fl{display:flex;gap:6px;margin-top:12px}.fl button{height:40px;padding:0 14px;border-radius:20px;background:var(--s2);font-size:13px;font-weight:700;color:var(--br);display:flex;align-items:center;gap:6px}.fl button.on{background:var(--cr);color:var(--nuit)}
+.fl svg{width:14px;height:14px}
+.row{display:flex;align-items:center;gap:10px;padding:6px 0}.row .tx{flex:1}.row b{display:block;font:800 15px var(--d)}.row small{color:var(--br);font-size:12.5px}
+.row .mk{width:20px;height:20px;opacity:0;transition:opacity .2s}.row.fv .mk{opacity:1}
+/* 3 : versions */
+.vers{display:none;padding-left:66px}.vers.on{display:block}
+.vers .row{padding:4px 0}.vers .row b{font-size:14px}
+.cnt{background:var(--s2);border-radius:10px;padding:2px 8px;font-size:12px;font-weight:700;color:var(--br);display:flex;align-items:center;gap:4px}
+.vt{display:inline-flex;align-items:center;gap:4px;background:var(--bu);color:var(--bt);border-radius:8px;padding:1px 7px;font-size:11.5px;font-weight:700;margin-left:6px;vertical-align:2px}
+.fld{border-bottom:2px solid var(--or);padding:4px 0;font:800 24px var(--d)}.fld2{color:var(--br);padding:6px 0;border-bottom:1px solid var(--s3);font-size:15px}
+.vchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.vchips button{height:36px;padding:0 12px;border-radius:18px;background:var(--s2);font-size:13px;font-weight:600}.vchips button.on{background:var(--or);color:var(--nuit)}
+.lbl{font-size:12px;color:var(--br);font-weight:700;margin-top:12px}
+/* 4 : bulle créer ma version */
+.chosen{display:flex;align-items:center;gap:10px;background:var(--s1);border-radius:16px;padding:8px}.chosen .tx{flex:1}.chosen small{display:block;color:var(--br);font-size:11.5px}.chosen b{font:800 15px var(--d)}
+.cv1{display:flex;align-items:center;gap:8px;margin-top:10px}.cv1 .bub{flex:1;display:flex;flex-direction:column;gap:6px}
+.cv1 .bb{display:flex;gap:6px}.cv1 .bb button{height:38px;padding:0 12px;border-radius:19px;background:var(--nuit);font-size:13px;font-weight:700}.cv1 .bb button.or{background:var(--or);color:var(--nuit)}
+.xx{width:36px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:var(--bt);margin:-6px -6px 0 auto}
+.team{margin-top:10px;background:var(--s1);border-radius:18px;padding:12px}.team .hd{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.off{background:var(--or);color:var(--nuit);border-radius:6px;font-size:11px;padding:0 6px;font-weight:800}
+.team .acts{display:flex;align-items:center;gap:10px;margin-top:10px}.team .acts a{color:var(--br);font-size:13px;text-decoration:underline;cursor:pointer}
+.thin{margin-top:10px;display:flex;align-items:center;gap:8px;background:var(--s1);border-radius:14px;padding:6px 6px 6px 10px;font-size:13px}.thin .tx{flex:1;color:var(--br)}.thin .tx b{color:var(--cr)}
+.menu{display:none;margin-top:6px;background:var(--s2);border-radius:14px;overflow:hidden}.menu.on{display:block}.menu button{display:block;width:100%;text-align:left;padding:0 14px;min-height:44px;font-size:14px;font-weight:600;border-top:1px solid var(--s1)}
+.gone{display:none!important}
+/* 5 : lecteur */
+.pl{position:relative;height:96px;background:var(--s2);border-radius:16px;overflow:hidden}
+.cols{position:absolute;left:10px;right:58px;bottom:10px;top:34px;display:flex;align-items:flex-end;gap:3px}
+.cols i{flex:1;border-radius:3px;background:#4a4650;transition:background .2s}.cols i.lit{background:var(--or)}
+.pgo{position:absolute;right:4px;top:50%;margin-top:-26px;width:50px;height:52px;display:flex;align-items:center;justify-content:center}
+.pgo .bd{position:absolute;right:2px;bottom:2px;width:20px;height:20px;border-radius:10px;background:var(--or);box-shadow:0 0 0 3px var(--s2);display:flex;align-items:center;justify-content:center}.pgo .bd svg{fill:var(--nuit)}
+.cn1{position:absolute;left:10px;right:58px;top:4px;height:30px;display:flex;align-items:center;justify-content:center;gap:14px;font:800 22px var(--d)}
+.cn1 .nx{color:var(--br);font-size:15px;opacity:.6}.cn1 .cu{transition:transform .3s var(--pop)}.cn1 .cu.in{animation:cin .35s var(--pop)}@keyframes cin{from{transform:translateY(10px) scale(.8);opacity:0}}
+.rib{position:relative;height:104px;margin-bottom:8px;background:var(--s1);border-radius:16px;overflow:hidden}
+.rib .tr{position:absolute;top:8px;left:0;display:flex;gap:10px;transition:transform .45s var(--pop)}
+.rib .ch{width:64px;background:var(--s2);border-radius:12px;display:flex;flex-direction:column;align-items:center;padding:4px 0;transition:transform .35s var(--pop),opacity .3s;opacity:.45;transform:scale(.86)}
+.rib .ch.cu{opacity:1;transform:scale(1.06);box-shadow:0 0 0 2px var(--or)}.rib .ch b{font:800 15px var(--d)}
+.rib .mark{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--or);opacity:.0}
+.cal{position:absolute;left:10px;right:58px;top:6px;display:flex;align-items:center;gap:6px;color:var(--br);font-size:12.5px}
+.calb{display:flex;align-items:center;gap:10px;margin-top:10px}.calb .bub{flex:1}
+.dimo{opacity:.4}
+.badge{display:inline-flex;align-items:center;gap:4px;background:var(--s3);color:var(--br);font-size:11px;font-weight:700;padding:2px 8px;border-radius:8px}
+/* 6 : rythme par accord */
+.chs{display:flex;gap:8px}.ch{flex:1;background:var(--s2);border-radius:14px;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px}.ch b{font:800 17px var(--d)}
+.rb{margin-top:6px;width:100%;display:flex;justify-content:center;gap:1px;padding:5px 0;border-radius:10px;background:var(--nuit);border:1.5px solid transparent;min-height:30px;align-items:center}
+.rb svg{stroke:var(--cr)}.rb.sel{border-color:var(--or)}.rb.same svg{stroke:var(--br)}
+.rr{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--s2)}.rr:first-child{border:0}.rr b{font:800 18px var(--d);width:46px}
+.rr .ar{flex:1;display:flex;gap:4px;align-items:center;background:var(--s2);border-radius:12px;padding:8px 10px;min-height:44px}
+.rr .ar svg{stroke:var(--cr)}.rr .cp{width:44px;height:44px;border-radius:12px;background:var(--s2);display:flex;align-items:center;justify-content:center;color:var(--br)}
+.edit{margin-top:10px;background:var(--s2);border-radius:16px;padding:10px}.edit .hd{font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.cells{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:8px}.cells button{height:44px;border-radius:10px;background:var(--nuit);display:flex;align-items:center;justify-content:center}.cells button svg{stroke:var(--cr)}.cells small{font-size:10px;color:var(--br);text-align:center}
+.tog{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--br);margin-top:10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><div class="w">
+<header><h1>Maquettes du 8 décembre · fiches</h1><p>Les points de ton tour de l'appli, côté fiches. Tout se touche. Dis-moi tes choix (par exemple « O2, F1, V2, B1, L2, R1 »).</p>
+<nav><a href="#s1">Carnet · Retirer</a><a href="#s2">Favoris</a><a href="#s3">Deux versions</a><a href="#s4">Bulle de Créer</a><a href="#s5">Accords qui défilent</a><a href="#s6">Rythme par accord</a></nav></header>
+
+<section id="s1"><h2>« Dans ton carnet » : pouvoir le retirer</h2>
+<p class="lead">Page d'une version, une fois la fiche ajoutée. Ouvrir reste l'action principale, Retirer est séparé au bout.</p>
+<div class="v"><b>O1 · Un bouton en deux</b><p>« Ouvrir » à gauche, « Retirer » au bout, séparés par un trait.</p><div class="ph" id="o1"></div></div>
+<div class="v"><b>O2 · Ouvrir + un petit rond à part</b><p>Le rond gris au bout retire (carnet barré) ; Médi demande si on est sûr.</p><div class="ph" id="o2" style="padding-top:110px"></div></div>
+<div class="v"><b>O3 · Toucher le tampon ✓</b><p>Le bouton reste « Ouvrir » ; toucher le tampon orange retire, avec « Annuler » dans la bulle.</p><div class="ph" id="o3" style="padding-bottom:70px"></div></div>
+</section>
+
+<section id="s2"><h2>Favoris : un seul choix, un vrai cœur</h2>
+<p class="lead">Plus de liste « Ranger » à cocher : un toucher = dans tes favoris, et un filtre Favoris dans Mes fiches.</p>
+<div class="v"><b>F1 · Cœur orange</b><p>Le contour devient plein, il bat une fois.</p><div class="ph" data-fav="f1" data-ic="h"></div></div>
+<div class="v"><b>F2 · Cœur rose</b><p>Le même rose que le cœur de Médi dans Découvrir.</p><div class="ph" data-fav="f2" data-ic="h"></div></div>
+<div class="v"><b>F3 · Étoile</b><p>Une étoile orange, plus « favori » que « j'aime ».</p><div class="ph" data-fav="f3" data-ic="s"></div></div>
+<p class="note">Les groupes (À apprendre, Feu de camp…) disparaissent ; les fiches déjà rangées dans Favoris le restent.</p>
+</section>
+
+<section id="s3"><h2>Deux versions du même morceau</h2>
+<p class="lead">Quand tu crées une fiche pour un morceau que tu as déjà, Médi te le dit, et chaque version a un petit nom.</p>
+<div class="v"><b>V1 · Rangées ensemble dans Mes fiches</b><p>Une seule ligne par morceau avec « 2 versions » ; on la touche, elle s'ouvre.</p><div class="ph" id="v1"></div></div>
+<div class="v"><b>V2 · Un nom de version</b><p>Sous le titre dans Créer, un petit nom (choix rapides ou le tien) ; dans la liste, il s'affiche en étiquette.</p><div class="ph" id="v2"></div></div>
+</section>
+
+<section id="s4"><h2>La bulle de Créer, depuis Découvrir</h2>
+<p class="lead">Aujourd'hui : trois boutons qui débordent. Ici : plus court, et « faire la mienne » = juste fermer.</p>
+<div class="v"><b>B1 · Bulle courte, deux choix</b><p>« Partir d'elle » ou « Son rythme » ; la croix = je fais la mienne.</p><div class="ph" data-cv="1"></div></div>
+<div class="v"><b>B2 · La fiche de l'équipe en aperçu</b><p>On voit ses accords avant de choisir ; un bouton, un lien.</p><div class="ph" data-cv="2"></div></div>
+<div class="v"><b>B3 · Une ligne discrète</b><p>Pas de bulle : une ligne « Fiche de l'équipe » avec un menu.</p><div class="ph" data-cv="3"></div></div>
+</section>
+
+<section id="s5"><h2>Les accords qui défilent sur ta prise</h2>
+<p class="lead">Seulement quand tes accords sont calés sur ta prise. Touche Médi pour lire.</p>
+<div class="v"><b>L1 · Le nom en grand</b><p>L'accord joué en grand au-dessus du son, le suivant en pâle.</p><div class="ph"><div class="pl" id="l1"></div></div></div>
+<div class="v"><b>L2 · Les doigtés qui défilent</b><p>Une bande de doigtés au-dessus du lecteur ; celui qu'on joue vient au centre.</p><div class="ph" id="l2w"><div class="rib" id="l2r"></div><div class="pl" id="l2"></div></div></div>
+<div class="v"><b>L3 · Pas encore calés</b><p>Rien ne défile, pas de détection automatique : Médi propose de caler.</p><div class="ph"><div class="pl" id="l3"></div><div class="calb"><div data-m="30"></div><div class="bub">Cale tes accords sur ta prise : je les ferai défiler pendant que tu joues.</div></div><div style="display:flex;justify-content:flex-end;margin-top:8px"><button type="button" class="btn or">Caler mes accords</button></div></div></div>
+<p class="note">Détection automatique des accords : pas proposée pour l'instant (pas assez fiable) ; à garder pour une option payante plus tard.</p>
+</section>
+
+<section id="s6"><h2>Un rythme par accord</h2>
+<p class="lead">En flèches : chaque accord peut avoir sa petite bulle de rythme. Par défaut, tous ont le même.</p>
+<div class="v"><b>R1 · Une bulle sous chaque accord</b><p>Toucher une bulle l'ouvre en dessous ; les bulles grises suivent le rythme du premier.</p><div class="ph" id="r1"></div></div>
+<div class="v"><b>R2 · Une ligne par accord</b><p>Le nom à gauche, ses flèches à droite ; le bouton copie le rythme du dessus.</p><div class="ph" id="r2"></div></div>
+</section>
+</div>
+<script>
+{
+const BODY='M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z';
+const EY={n:'<rect class="me" x="72" y="64" width="20" height="42" rx="10"/><rect class="me" x="124" y="64" width="20" height="42" rx="10"/>',c:'<path class="ms" d="M70 92 Q82 74 94 92"/><path class="ms" d="M122 92 Q134 74 146 92"/>'};
+const medi=(s,e='n',c='')=>`<svg class="medi ${c}" width="${s}" height="${Math.round(s*250/240)}" viewBox="-20 -10 240 250" aria-hidden="true"><g class="mv"><g transform="rotate(-14 100 110)"><path class="mb" d="${BODY}"/><g class="mc">${EY[e]}</g></g></g></svg>`;
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const HP='M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0110 6.3a3.6 3.6 0 016.5 2.1C16.5 13.1 10 17 10 17z';
+const STAR='M10 2.8l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5L2.8 8l5-.6z';
+const CARNET='<svg class="i" width="22" height="22" viewBox="0 0 20 20"><rect x="4" y="5.5" width="12" height="12.5" rx="2.2"/><path d="M7 5.5v12.5"/><path d="M11.8 8c-.5 0-3.3-2.9-3.4-4.6-.1-1.6 1.4-2.6 3.4-2.6s3.5 1 3.4 2.6c-.1 1.7-2.9 4.6-3.4 4.6z" fill="currentColor" stroke="none"/></svg>';
+const NOCARNET='<svg class="i" width="22" height="22" viewBox="0 0 20 20"><rect x="4" y="5.5" width="12" height="12.5" rx="2.2"/><path d="M7 5.5v12.5"/><path d="M3 3l14 14"/></svg>';
+const OKS=(g)=>`<span class="stamp${g?' go':''}"><svg class="i" width="16" height="16" viewBox="0 0 20 20" style="stroke-width:2.6"><path d="M5 10.5l3.2 3.2L15 6.8"/></svg></span>`;
+const SHARE='<svg class="i" width="22" height="22" viewBox="0 0 20 20"><path d="M3.5 10v6h13v-6"/><path d="M10 3v9M6.5 6.5 10 3l3.5 3.5"/></svg>';
+const X='<svg class="i" width="16" height="16" viewBox="0 0 20 20" style="stroke-width:2.2"><path d="M5 5l10 10M15 5 5 15"/></svg>';
+const CH={G:[3,2,0,0,0,3],C:[-1,3,2,0,1,0],D:[-1,-1,0,2,3,2],Em:[0,2,2,0,0,0],Em7:[0,2,2,0,3,3],Dsus4:[-1,-1,0,2,3,3],A7sus4:[-1,0,2,0,3,0]};
+function diag(n,w=44){const f=CH[n],h=Math.round(w*1.1),x0=w*.14,dx=(w-2*x0)/5,y0=h*.2,dy=(h-y0-3)/4;let s=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true" style="color:currentColor">`;
+ s+=`<rect x="${x0}" y="${y0-1.5}" width="${dx*5}" height="2.2" fill="currentColor"/>`;
+ for(let i=0;i<6;i++)s+=`<line x1="${x0+i*dx}" y1="${y0}" x2="${x0+i*dx}" y2="${h-3}" stroke="currentColor" stroke-width=".9" opacity=".7"/>`;
+ for(let j=1;j<=4;j++)s+=`<line x1="${x0}" y1="${y0+j*dy}" x2="${x0+5*dx}" y2="${y0+j*dy}" stroke="currentColor" stroke-width=".9" opacity=".7"/>`;
+ f.forEach((v,i)=>{const x=x0+i*dx;if(v<0)s+=`<text x="${x}" y="${y0-3.5}" font-size="${w*.15}" text-anchor="middle" fill="currentColor" font-family="Inter">×</text>`;else if(v===0)s+=`<circle cx="${x}" cy="${y0-5}" r="${w*.045}" fill="none" stroke="currentColor" stroke-width=".9"/>`;else s+=`<circle cx="${x}" cy="${y0+(v-.5)*dy}" r="${w*.07}" fill="currentColor"/>`;});
+ return s+'</svg>';}
+const AR=(d,s=1)=>d==='-'?`<svg width="${8*s}" height="${14*s}" viewBox="0 0 8 14"><circle cx="4" cy="7" r="1.2" fill="#6b6672" stroke="none"/></svg>`:`<svg width="${8*s}" height="${14*s}" viewBox="0 0 8 14" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d==='d'?'<path d="M4 1v12M1 10l3 3 3-3"/>':'<path d="M4 13V1M1 4l3-3 3 3"/>'}</svg>`;
+const cov=(c,t)=>`<div class="cov" style="background:${c}">${t}</div>`;
+$$('[data-m]').forEach(e=>e.outerHTML=medi(+e.dataset.m,'n','blink'));
+function toast(host,msg,undo){let t=host.querySelector('.toast');if(!t){host.insertAdjacentHTML('beforeend',`<div class="toast">${medi(28,'c')}<div class="bub"></div></div>`);t=host.querySelector('.toast');}
+ const b=t.querySelector('.bub');b.innerHTML=`<span>${msg}</span>`+(undo?'<button type="button">Annuler</button>':'');if(undo)b.querySelector('button').onclick=()=>{undo();t.classList.remove('on');};
+ t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3200);}
+
+/* ── 1 ── */
+const hm=()=>`<span class="hm">${medi(40,'n','blink')}<span class="bh"><svg width="12" height="12" viewBox="0 0 20 20"><path d="${HP}"/></svg></span></span>`;
+function o(id,kind){const host=document.getElementById(id);let inC=true,fresh=false;
+ const draw=()=>{let r='';
+  if(!inC)r=`<button type="button" class="add" data-a="add">${CARNET}Ajouter à mon carnet</button>`;
+  else if(kind===1)r=`<div class="split"><button type="button" class="o" data-a="open">${OKS(fresh)}Ouvrir</button><button type="button" class="x" data-a="rm">Retirer</button></div>`;
+  else if(kind===2)r=`<button type="button" class="add" data-a="open">${OKS(fresh)}Dans ton carnet · Ouvrir</button><button type="button" class="rm" data-a="ask" aria-label="Retirer de mon carnet">${NOCARNET}</button>`;
+  else r=`<div class="add" style="padding:0 6px 0 0"><button type="button" data-a="rm" aria-label="Retirer de mon carnet" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center">${OKS(fresh)}</button><button type="button" data-a="open" style="flex:1;height:52px;font:800 15px var(--d);text-align:left">Dans ton carnet · Ouvrir</button></div>`;
+  host.innerHTML=(kind===2?`<div class="pop3"><div>${medi(30,'n')}</div><div class="bub">Tu veux retirer Wonderwall de ton carnet ? Ta fiche et tes prises partent avec.<div><button type="button" data-a="keep">Garder</button><button type="button" class="rd" data-a="rm">Retirer</button></div></div></div>`:'')+`<div class="dock">${hm()}${r}</div>`;
+  host.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+   if(a==='add'){inC=true;fresh=true;draw();toast(host,'Elle est dans ton carnet.');}
+   else if(a==='rm'){inC=false;draw();toast(host,'Retirée de ton carnet.',()=>{inC=true;fresh=true;draw();});}
+   else if(a==='ask'){host.querySelector('.pop3').classList.add('on');}
+   else if(a==='keep'){host.querySelector('.pop3').classList.remove('on');}
+   else toast(host,'Ici, ta fiche s’ouvre.');});fresh=false;};
+ draw();}
+o('o1',1);o('o2',2);o('o3',3);
+
+/* ── 2 ── */
+const SONGS=[['Wonderwall','Oasis','#5b6f86','oasis'],['Les Champs-Élysées','Joe Dassin','#c9a24a','JOE'],['Lady Melody','Tom Frager','#3fa38a','TOM']];
+$$('[data-fav]').forEach(host=>{const k=host.dataset.fav,ic=host.dataset.ic==='h'?HP:STAR;let on=false,flt=false;
+ const icon=`<svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linejoin="round"><path d="${ic}"/></svg>`;
+ const draw=()=>{const list=SONGS.filter((s,i)=>!flt||(i===0&&on));
+  host.innerHTML=`<div class="card"><div class="fh">${cov(SONGS[0][2],SONGS[0][3])}<div class="t"><b>Wonderwall</b><small>Oasis · capo 2</small></div><div class="pill"><button type="button" class="fav ${k}${on?' on':''}" aria-pressed="${on}" aria-label="Favori">${icon}<span class="burst"><i></i><i></i><i></i><i></i><i></i></span></button><button type="button" aria-label="Partager">${SHARE}</button></div></div></div>
+  <div class="fl"><button type="button" class="${flt?'':'on'}" data-f="0">Toutes</button><button type="button" class="${flt?'on':''}" data-f="1"><svg viewBox="0 0 20 20" fill="currentColor"><path d="${ic}"/></svg>Favoris${on?' · 1':''}</button></div>
+  <div style="margin-top:6px">${list.length?list.map((s,i)=>`<div class="row${s===SONGS[0]&&on?' fv':''}">${cov(s[2],s[3]).replace('56px','44px').replace('56px','44px')}<div class="tx"><b>${s[0]}</b><small>${s[1]}</small></div><svg class="mk" viewBox="0 0 20 20" fill="${k==='f2'?'var(--rose)':'var(--or)'}"><path d="${ic}"/></svg></div>`).join(''):`<div class="row"><div class="tx"><small>Touche ${host.dataset.ic==='h'?'le cœur':'l’étoile'} d’une fiche pour la retrouver ici.</small></div></div>`}</div>`;
+  host.querySelector('.fav').onclick=()=>{on=!on;draw();if(on)toast(host,'Dans tes favoris.');};
+  host.querySelectorAll('.fl button').forEach(b=>b.onclick=()=>{flt=b.dataset.f==='1';draw();});};
+ draw();});
+
+/* ── 3 ── */
+(function(){const host=$('#v1');let open=false,ask=false;
+ const draw=()=>{host.innerHTML=`<div class="row" style="cursor:pointer" id="v1r">${cov('#5b6f86','oasis')}<div class="tx"><b>Wonderwall</b><small>Oasis</small></div><span class="cnt">2 versions <svg class="i" width="12" height="12" viewBox="0 0 20 20" style="transform:rotate(${open?180:0}deg)"><path d="M5 8l5 5 5-5"/></svg></span></div>
+  <div class="vers${open?' on':''}"><div class="row"><div class="tx"><b>Capo 2, comme l’original</b><small>Em7 · G · Dsus4 · A7sus4</small></div></div><div class="row"><div class="tx"><b>Simple, sans capo</b><small>Em · G · D · A</small></div></div></div>
+  <div class="row">${cov('#c9a24a','JOE')}<div class="tx"><b>Les Champs-Élysées</b><small>Joe Dassin</small></div></div>
+  <div class="calb" style="${ask?'':'display:none'}">${medi(30,'n')}<div class="bub">Tu as déjà Wonderwall dans ton carnet. On en fait une 2e version ?<div style="display:flex;gap:6px;margin-top:6px"><button type="button" class="btn" style="height:38px;background:var(--nuit)" data-k="o">Ouvrir la mienne</button><button type="button" class="btn or" style="height:38px" data-k="n">Une 2e version</button></div></div></div>
+  ${ask?'':'<button type="button" class="btn" id="v1n" style="margin-top:8px;width:100%">Essayer : créer encore Wonderwall</button>'}`;
+  host.querySelector('#v1r').onclick=()=>{open=!open;draw();};
+  const n=host.querySelector('#v1n');if(n)n.onclick=()=>{ask=true;draw();};
+  host.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ask=false;open=true;draw();});};
+ draw();})();
+(function(){const host=$('#v2');let nm='Simple';const sug=['Comme l’original','Simple','En arpège','Feu de camp'];
+ const draw=()=>{host.innerHTML=`<div class="fld">Wonderwall</div><div class="fld2">Oasis</div>
+  <div class="lbl">Le nom de cette version</div><div class="vchips">${sug.map(s=>`<button type="button" class="${s===nm?'on':''}">${s}</button>`).join('')}<button type="button" data-own>Le mien…</button></div>
+  <div class="lbl" style="margin-top:16px">Dans Mes fiches</div>
+  <div class="row">${cov('#5b6f86','oasis').replace(/56px/g,'44px')}<div class="tx"><b>Wonderwall<span class="vt">${nm}</span></b><small>Oasis · sans capo</small></div></div>
+  <div class="row">${cov('#5b6f86','oasis').replace(/56px/g,'44px')}<div class="tx"><b>Wonderwall<span class="vt">Comme l’original</span></b><small>Oasis · capo 2</small></div></div>`;
+  host.querySelectorAll('.vchips button').forEach(b=>b.onclick=()=>{nm=b.hasAttribute('data-own')?'Ma version du soir':b.textContent;draw();});};
+ draw();})();
+
+/* ── 4 ── */
+$$('[data-cv]').forEach(host=>{const k=+host.dataset.cv;
+ const draw=(st)=>{const head=`<div class="fld">Wonderwall</div><div class="fld2">Oasis</div>`;let b='';
+  if(st==='done')b=`<div class="note" style="margin:10px 2px 0">${st==='done'?host._msg:''}</div>`;
+  else if(k===1)b=`<div class="cv1">${medi(34,'n','blink')}<div class="bub"><div style="display:flex;align-items:flex-start;gap:4px"><span>L’équipe a déjà une fiche pour ce morceau.</span><button type="button" class="xx" data-a="x" aria-label="Non merci, je fais la mienne">${X}</button></div><div class="bb"><button type="button" class="or" data-a="p">Partir d’elle</button><button type="button" data-a="r">Son rythme</button></div></div></div>`;
+  else if(k===2)b=`<div class="team"><div class="hd">${medi(22,'c')}Médi <span class="off">Officiel</span><span style="margin-left:auto;color:var(--br);font-weight:600">capo 2 · tempo 87</span></div><div style="margin-top:8px">${['Em7','G','Dsus4','A7sus4'].map(c=>`<span class="chip">${c}</span>`).join('')}</div><div class="acts"><button type="button" class="btn or" data-a="p">Partir de cette fiche</button><a data-a="r">ou prendre son rythme</a><button type="button" class="xx" data-a="x" aria-label="Fermer" style="margin:0 0 0 auto;color:var(--br)">${X}</button></div></div>`;
+  else b=`<div class="thin">${medi(22,'n')}<span class="tx"><b>Fiche de l’équipe</b> pour ce morceau</span><button type="button" class="btn" data-a="m" style="height:36px;padding:0 12px">Utiliser</button></div><div class="menu"><button type="button" data-a="p">Partir d’elle</button><button type="button" data-a="r">Prendre seulement son rythme</button><button type="button" data-a="x">Non merci</button></div>`;
+  host.innerHTML=`<div class="chosen">${cov('#5b6f86','oasis').replace(/56px/g,'44px')}<div class="tx"><small>Rangée avec</small><b>Wonderwall</b><small>Oasis · 1995</small></div></div>`+b+(st==='done'?'<button type="button" class="btn" data-a="again" style="margin-top:8px">Revoir</button>':'');
+  host.querySelectorAll('[data-a]').forEach(e=>e.onclick=()=>{const a=e.dataset.a;if(a==='m'){host.querySelector('.menu').classList.toggle('on');return;}if(a==='again'){draw();return;}
+   host._msg={p:'Les accords et le rythme de l’équipe sont dans ta fiche, à toi de les changer.',r:'Son rythme est dans ta fiche, tes accords restent à toi.',x:'Fiche vierge : tu fais la tienne.'}[a];draw('done');});};
+ draw();});
+
+/* ── 5 ── */
+const SEQ=['G','G','C','C','D','D','Em','Em'],NB=36,HS=Array.from({length:NB},(_,i)=>8+Math.round(26*Math.abs(Math.sin(i*1.7)*Math.cos(i*.6))));
+function player(id,onTick,quiet){const pl=document.getElementById(id);
+ pl.innerHTML=`<div class="cols">${HS.map(h=>`<i style="height:${h}px"></i>`).join('')}</div><button type="button" class="pgo" aria-label="Lire">${medi(40,'n','blink')}<span class="bd"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span></button>`;
+ const cols=pl.querySelectorAll('.cols i'),btn=pl.querySelector('.pgo'),m=btn.querySelector('.medi');let t=null,i=0;
+ btn.onclick=()=>{if(t){clearInterval(t);t=null;m.classList.remove('dance');return;}m.classList.add('dance');t=setInterval(()=>{cols.forEach((c,k)=>c.classList.toggle('lit',k<=i));const ci=Math.floor(i/(NB/SEQ.length));if(onTick)onTick(ci);i=(i+1)%NB;if(!i)cols.forEach(c=>c.classList.remove('lit'));},180);};
+ return pl;}
+{const pl=player('l1',ci=>{const c=pl.querySelector('.cu');if(c.textContent!==SEQ[ci]){c.textContent=SEQ[ci];c.classList.remove('in');void c.offsetWidth;c.classList.add('in');}pl.querySelector('.nx').textContent=SEQ[(ci+1)%SEQ.length];});pl.insertAdjacentHTML('afterbegin','<div class="cn1"><span class="cu">G</span><span class="nx">G</span></div>');}
+{const r=$('#l2r'),U=['G','C','D','Em'];r.innerHTML=`<div class="tr">${U.concat(U).map(n=>`<div class="ch"><b>${n}</b>${diag(n,40)}</div>`).join('')}</div>`;const tr=r.querySelector('.tr'),cs=tr.querySelectorAll('.ch');
+ const at=k=>{cs.forEach((c,j)=>c.classList.toggle('cu',j===k));const W=r.clientWidth;tr.style.transform=`translateX(${W/2-(k*74+32)}px)`;};requestAnimationFrame(()=>at(0));
+ player('l2',ci=>at(Math.floor(ci/2)));}
+{const pl=player('l3');pl.insertAdjacentHTML('afterbegin','<div class="cal"><span class="badge">accords pas calés</span>G · C · D · Em</div>');}
+
+/* ── 6 ── */
+const PAT={a:'d-du-udu',b:'d-d-d-d-',c:'d-dud-du'};
+const arrows=(p,s=1)=>p.split('').map(c=>AR(c==='d'?'d':c==='u'?'u':'-',s)).join('');
+(function(){const host=$('#r1');const st={G:'a',C:null,D:null,Em:null};let sel=null;
+ const draw=()=>{host.innerHTML=`<div style="font-size:12px;color:var(--br);font-weight:700;margin-bottom:6px">Partie 1 · Rythme</div><div class="chs">${Object.keys(st).map(n=>`<div class="ch"><b>${n}</b>${diag(n,40)}<button type="button" class="rb${st[n]?'':' same'}${sel===n?' sel':''}" data-n="${n}" aria-label="Le rythme du ${n}">${arrows(PAT[st[n]||st.G],.8)}</button></div>`).join('')}</div>
+  ${sel?`<div class="edit"><div class="hd"><span>Le rythme du ${sel}</span><button type="button" class="btn" style="height:36px" data-x>Terminé</button></div><div class="cells">${['a','b','c'].map(p=>`<button type="button" data-p="${p}" style="grid-column:span ${p==='a'?3:p==='b'?2:3};${(st[sel]||st.G)===p?'box-shadow:0 0 0 2px var(--or)':''}">${arrows(PAT[p],.9)}</button>`).join('')}</div>${sel!=='G'?`<div class="tog"><button type="button" class="btn" style="height:36px" data-same>Comme le G</button></div>`:''}</div>`:''}`;
+  host.querySelectorAll('.rb').forEach(b=>b.onclick=()=>{sel=sel===b.dataset.n?null:b.dataset.n;draw();});
+  host.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{st[sel]=b.dataset.p;draw();});
+  const x=host.querySelector('[data-x]');if(x)x.onclick=()=>{sel=null;draw();};
+  const s=host.querySelector('[data-same]');if(s)s.onclick=()=>{st[sel]=null;draw();};};
+ draw();})();
+(function(){const host=$('#r2');const rows=[['G','a'],['C','a'],['D','b'],['Em','c']];
+ const draw=()=>{host.innerHTML=`<div style="font-size:12px;color:var(--br);font-weight:700;margin-bottom:4px">Partie 1 · Rythme</div>`+rows.map((r,i)=>`<div class="rr"><b>${r[0]}</b><button type="button" class="ar" data-i="${i}" aria-label="Changer le rythme du ${r[0]}">${arrows(PAT[r[1]])}</button>${i?`<button type="button" class="cp" data-c="${i}" aria-label="Même rythme que l’accord du dessus"><svg class="i" width="18" height="18" viewBox="0 0 20 20"><path d="M10 15V5M6 9l4-4 4 4"/></svg></button>`:'<span style="width:44px"></span>'}</div>`).join('');
+  host.querySelectorAll('.ar').forEach(b=>b.onclick=()=>{const r=rows[+b.dataset.i],o=['a','b','c'];r[1]=o[(o.indexOf(r[1])+1)%3];draw();});
+  host.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{const i=+b.dataset.c;rows[i][1]=rows[i-1][1];draw();});};
+ draw();})();
+}
+</script></body></html>
