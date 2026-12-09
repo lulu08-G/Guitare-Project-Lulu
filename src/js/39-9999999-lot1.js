@@ -8,7 +8,7 @@
    - Découvrir : sur chaque version, Médi avec une pastille cœur et le nombre de J'aime (rose quand tu aimes). */
 
 // Favoris : Médi au trait + une étoile pleine en bas à droite (comme la flamme de « Feu de camp »)
-const FRG_STAR = (() => { const cx = 19.4, cy = 18.9, R = 4.3, r = 1.9; let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; d += (i ? 'L' : 'M') + (cx + q * Math.cos(a)).toFixed(2) + ' ' + (cy + q * Math.sin(a)).toFixed(2); } return d + 'z'; })();
+const FRG_STAR = (() => { const cx = 18.9, cy = 18.7, R = 5.1, r = 2.2; let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; d += (i ? 'L' : 'M') + (cx + q * Math.cos(a)).toFixed(2) + ' ' + (cy + q * Math.sin(a)).toFixed(2); } return d + 'z'; })();
 FS_GIC.favs = FRG_PICK(FRG_EY.n, `<path class="f fv-st" d="${FRG_STAR}"/>`);
 
 /* ── Ranger ── */
