@@ -1,0 +1,55 @@
+/* 09/12 : l'arpège A2 (39-9999996) */
+.ap2{display:block!important;margin:2px 0 0;width:100%;align-self:stretch;box-sizing:border-box}
+.ap2-mini{position:relative;height:36px;border-radius:10px;background:var(--card2);touch-action:none;cursor:pointer;margin:0 0 10px;overflow:hidden}
+.ap2-mini svg{display:block}
+.ap2-mini .str,.ap2-mini .bar{stroke:var(--cream4);fill:none}.ap2-mini .bar{stroke-width:1}
+.ap2-mini circle{fill:var(--cream);opacity:.75}
+.ap2-mini .win{position:absolute;top:0;bottom:0;border:2px solid var(--gold);border-radius:10px;pointer-events:none;box-sizing:border-box}
+.ap2-z{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ap2-z.free{scroll-snap-type:none}
+.ap2-z::-webkit-scrollbar{display:none}
+.ap2-s{display:block}
+.ap2-s .str{stroke:var(--cream4);fill:none}.ap2-s .bar{stroke:var(--cream4);stroke-width:1.2}
+.ap2-s .cn{font:800 18px var(--display);fill:var(--cream)}
+.ap2-s .pk path{fill:var(--cream)}
+.ap2-s .pk text{font:800 9.5px Inter,sans-serif;fill:var(--bg);text-anchor:middle}
+.ap2-s .hit{fill:transparent}
+.ap2-lg{display:flex;justify-content:space-between;font:500 12px Inter,sans-serif;color:var(--cream3);margin-top:6px}
+/* les mesures : des repères de défilement (une mesure à la fois) */
+.ap2-in{position:relative}.ap2-in i{position:absolute;top:0;width:1px;height:1px;scroll-snap-align:start}
+/* Modifier */
+.ap2-card .arb-wrap,.ap2-card .ed-chs{display:none!important}
+.ap2-off{display:none!important}
+.ap2e{display:flex;flex-direction:column;gap:6px;margin:4px 0 10px}
+.ap2-row{all:unset;display:block;cursor:pointer;border-radius:14px;padding:4px 0;background:transparent;transition:background .2s}
+.ap2-row:active,.ap2-row:focus-visible{background:var(--card2)}
+.ap2-row svg{display:block;width:100%;height:auto}
+.ap2e-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;font:500 13px Inter,sans-serif;color:var(--cream3)}
+.ap2e-b{min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--card2);color:var(--cream);font:700 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+/* l'écran des notes : médiators */
+.rf-grid .nt-pk path{fill:var(--cream)}
+.rf-grid .nt-pk text{font:800 9px Inter,sans-serif;fill:var(--bg);text-anchor:middle}
+/* l'écran des notes, comme la fiche */
+.ap2g .str{stroke:var(--cream4);fill:none}.ap2g .bar{stroke:var(--cream4);stroke-width:1.4}
+.ap2g .selcol{fill:var(--card2)}
+.ap2g .selpk{fill:none;stroke:var(--gold);stroke-width:1.4}
+.ap2g .ct{font:600 10px Inter,sans-serif;fill:var(--cream3);text-anchor:middle}.ap2g .ct.et{fill:var(--cream4)}
+.rf-sh .rfa-m b{background:none;padding:0;min-height:26px;font:800 18px var(--display);color:var(--cream)}
+.ap2-hn{font:800 20px var(--display);color:var(--cream)}
+.ap2-hs{font:500 13px Inter,sans-serif;color:var(--cream3);margin-left:8px}
+.rf-sh .rf-hd{display:flex;align-items:baseline;min-height:44px}
+/* le fond ne défile plus quand l'écran des notes est ouvert */
+html.ap2-lock,html.ap2-lock body{overflow:hidden!important;overscroll-behavior:none}
+.rf-sh{overscroll-behavior:contain}
+/* le nom de la partie : un seul endroit (en haut de la carte) */
+#v-ed .pc>.pc-name:not(.lb3-nm){display:none!important}
+/* le petit Médi qui change l'affichage (comme celui du lecteur) */
+#v-sheet .pv-hdr{display:flex;align-items:center}
+.ap2-sw.flr-way{margin:-6px -4px -6px auto;flex:none;display:block}
+.ap2-sw .flr-tg{height:48px;min-height:48px;width:44px;display:block}
+.ap2.in{animation:ap2In .35s cubic-bezier(.3,1.3,.5,1)}
+@keyframes ap2In{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ap2.in{animation:none}}
+.ap2-all .ap2-row{padding:2px 0}
+/* l'interrupteur verrouillé côté Accords : Accords pâle, comme Arpège pâle de l'autre côté */
+.arb-sw.lockac .ap{opacity:1}.arb-sw.lockac .ac{opacity:.4}

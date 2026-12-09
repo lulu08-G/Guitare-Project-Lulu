@@ -4938,8 +4938,8 @@ body.beta #v-sheet.flr .flr-note{display:block}
 body.beta #v-sheet.flr .flr-way{display:block}
 body.beta #v-sheet.flr .flr-edit{display:inline-flex}
 body.beta #v-sheet.flr :is(.sv-hero,#sv-tuto,.sv-tabs,.sv-more,.sv-hint,.sv-head .sv-pdf,.sv-head .sv-pen,.sv-head .vol-btn,.sv-head #sv-menu,.fp-memo,.fp-recb,.fp-empty,.ft-find,.ft-x){display:none!important}
-body.beta #v-sheet.flr .pv-hdr>:not(.pv-name):not([class*="mcr-"]){display:none!important}
-body.beta #v-sheet.flr .pv-body>:not(.chords-row):not(.flr-way):not(.flr-pn):not(.pv-extra):not(.pv-lyrd):not([class*="mcr-"]){display:none!important}
+body.beta #v-sheet.flr .pv-hdr>:not(.pv-name):not(.ap2-sw):not([class*="mcr-"]){display:none!important}
+body.beta #v-sheet.flr .pv-body>:not(.chords-row):not(.ap2):not(.flr-way):not(.flr-pn):not(.pv-extra):not(.pv-lyrd):not([class*="mcr-"]){display:none!important}
 body.beta #v-sheet.flr .fp-sec:has(.fp-empty),body.beta #v-sheet.flr .fp-tutos:has(.fp-dash){display:none!important}
 .flr-cv{flex:none;display:block;line-height:0}
 .flr-ht{min-width:0;flex:1}
@@ -6571,6 +6571,61 @@ body.mtx-m1 .m1-chips button,body.mtx-m1 .m1-tap{min-height:44px}
 .ex2-pb{height:8px;border-radius:4px;background:var(--card3);overflow:hidden}
 .ex2-pb i{display:block;height:100%;width:0;background:var(--gold);border-radius:4px}
 @media(prefers-reduced-motion:reduce){.ex2-sh{transition:none}}
+/* 09/12 : l'arpège A2 (39-9999996) */
+.ap2{display:block!important;margin:2px 0 0;width:100%;align-self:stretch;box-sizing:border-box}
+.ap2-mini{position:relative;height:36px;border-radius:10px;background:var(--card2);touch-action:none;cursor:pointer;margin:0 0 10px;overflow:hidden}
+.ap2-mini svg{display:block}
+.ap2-mini .str,.ap2-mini .bar{stroke:var(--cream4);fill:none}.ap2-mini .bar{stroke-width:1}
+.ap2-mini circle{fill:var(--cream);opacity:.75}
+.ap2-mini .win{position:absolute;top:0;bottom:0;border:2px solid var(--gold);border-radius:10px;pointer-events:none;box-sizing:border-box}
+.ap2-z{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ap2-z.free{scroll-snap-type:none}
+.ap2-z::-webkit-scrollbar{display:none}
+.ap2-s{display:block}
+.ap2-s .str{stroke:var(--cream4);fill:none}.ap2-s .bar{stroke:var(--cream4);stroke-width:1.2}
+.ap2-s .cn{font:800 18px var(--display);fill:var(--cream)}
+.ap2-s .pk path{fill:var(--cream)}
+.ap2-s .pk text{font:800 9.5px Inter,sans-serif;fill:var(--bg);text-anchor:middle}
+.ap2-s .hit{fill:transparent}
+.ap2-lg{display:flex;justify-content:space-between;font:500 12px Inter,sans-serif;color:var(--cream3);margin-top:6px}
+/* les mesures : des repères de défilement (une mesure à la fois) */
+.ap2-in{position:relative}.ap2-in i{position:absolute;top:0;width:1px;height:1px;scroll-snap-align:start}
+/* Modifier */
+.ap2-card .arb-wrap,.ap2-card .ed-chs{display:none!important}
+.ap2-off{display:none!important}
+.ap2e{display:flex;flex-direction:column;gap:6px;margin:4px 0 10px}
+.ap2-row{all:unset;display:block;cursor:pointer;border-radius:14px;padding:4px 0;background:transparent;transition:background .2s}
+.ap2-row:active,.ap2-row:focus-visible{background:var(--card2)}
+.ap2-row svg{display:block;width:100%;height:auto}
+.ap2e-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;font:500 13px Inter,sans-serif;color:var(--cream3)}
+.ap2e-b{min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--card2);color:var(--cream);font:700 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+/* l'écran des notes : médiators */
+.rf-grid .nt-pk path{fill:var(--cream)}
+.rf-grid .nt-pk text{font:800 9px Inter,sans-serif;fill:var(--bg);text-anchor:middle}
+/* l'écran des notes, comme la fiche */
+.ap2g .str{stroke:var(--cream4);fill:none}.ap2g .bar{stroke:var(--cream4);stroke-width:1.4}
+.ap2g .selcol{fill:var(--card2)}
+.ap2g .selpk{fill:none;stroke:var(--gold);stroke-width:1.4}
+.ap2g .ct{font:600 10px Inter,sans-serif;fill:var(--cream3);text-anchor:middle}.ap2g .ct.et{fill:var(--cream4)}
+.rf-sh .rfa-m b{background:none;padding:0;min-height:26px;font:800 18px var(--display);color:var(--cream)}
+.ap2-hn{font:800 20px var(--display);color:var(--cream)}
+.ap2-hs{font:500 13px Inter,sans-serif;color:var(--cream3);margin-left:8px}
+.rf-sh .rf-hd{display:flex;align-items:baseline;min-height:44px}
+/* le fond ne défile plus quand l'écran des notes est ouvert */
+html.ap2-lock,html.ap2-lock body{overflow:hidden!important;overscroll-behavior:none}
+.rf-sh{overscroll-behavior:contain}
+/* le nom de la partie : un seul endroit (en haut de la carte) */
+#v-ed .pc>.pc-name:not(.lb3-nm){display:none!important}
+/* le petit Médi qui change l'affichage (comme celui du lecteur) */
+#v-sheet .pv-hdr{display:flex;align-items:center}
+.ap2-sw.flr-way{margin:-6px -4px -6px auto;flex:none;display:block}
+.ap2-sw .flr-tg{height:48px;min-height:48px;width:44px;display:block}
+.ap2.in{animation:ap2In .35s cubic-bezier(.3,1.3,.5,1)}
+@keyframes ap2In{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ap2.in{animation:none}}
+.ap2-all .ap2-row{padding:2px 0}
+/* l'interrupteur verrouillé côté Accords : Accords pâle, comme Arpège pâle de l'autre côté */
+.arb-sw.lockac .ap{opacity:1}.arb-sw.lockac .ac{opacity:.4}
 </style>
 </head>
 <body>
@@ -25193,6 +25248,201 @@ async function shvShare() {
   if (await shSend(blob, shFile(cur, ext), cur.title || 'Ma prise')) toast('La vidéo est prête.');
   if (SHV.A) { shvFrame(0); ex2Mark(0); }
 }
+/* ═══ 09/12 (Lucas, maquette https://claude.ai/artifact/KoBs9SqqnSyyP4Zo5tdaGo) : l'arpège A2.
+   Six cordes à leur épaisseur, un médiator numéroté (la case) par note, l'accord reconnu par Médi au-dessus de chaque mesure.
+   Fiche : loupe L1 (tout l'arpège en petit + cadre orange qui se glisse, deux mesures en grand), un petit Médi à droite
+   du nom de la partie passe à l'arpège entier (deux mesures par ligne) et revient. Modifier : l'arpège entier, toucher
+   une mesure ouvre l'écran des notes (même dessin) à cet endroit. Un seul arpège par partie (plus de « + Arpège » ni de
+   « Découper ») ; l'interrupteur Accords / Arpège reste, verrouillé dans les deux sens dès que la partie est remplie.
+   Remplace l'affichage de 39-9998 (rfSheetDress) et la loupe 19A de 39-9999991 pour les parties en arpège. ═══ */
+const AP2_PK = 'M0 8.6C-1.2 8.6-7.6 1.2-7.6-2.8-7.6-6.6-4.2-8.6 0-8.6S7.6-6.6 7.6-2.8C7.6 1.2 1.2 8.6 0 8.6z';
+// une partie en arpège : son arpège (le premier, il n'y en a qu'un)
+// (une ancienne partie peut en avoir plusieurs : la fiche les montre bout à bout, Modifier les réunit en un seul)
+function ap2Pad(c) { const N = (c.arpN || []).slice(), spm = rfSpm(c); while (N.length % spm) N.push([]); return N; }
+function ap2C(p) {
+  if (!p || !p.arpm) return null;
+  const L = (p.chords || []).filter(rfIs); if (L.length < 2) return L[0] || null;
+  return Object.assign({}, L[0], {arpN: [].concat(...L.map(ap2Pad))});
+}
+function ap2Merge(p) {
+  const L = (p.chords || []).filter(rfIs); if (L.length < 2) return;
+  L[0].arpN = [].concat(...L.map(ap2Pad)); p.chords = p.chords.filter(c => !rfIs(c) || c === L[0]);
+}
+// tout l'arpège, mesure par mesure : MW = largeur d'une mesure
+function ap2SVG(c, MW, o = {}) {
+  const N = c.arpN || [], spm = rfSpm(c), nM = Math.max(1, Math.ceil(N.length / spm)), gx = MW / spm, gy = o.gy || 14, top = o.names === false ? 10 : 34;
+  const W = nM * MW, H = top + 5 * gy + 12, M = rfaMeasures(c);
+  let s = `<svg class="ap2-s" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">`;
+  for (let r = 0; r < 6; r++) s += `<path class="str" stroke-width="${(.8 + r * .34).toFixed(2)}" d="M0 ${top + r * gy}H${W}"/>`;
+  for (let m = 0; m < nM; m++) {
+    const x0 = m * MW;
+    if (m) s += `<path class="bar" d="M${x0} ${top - 2}V${top + 5 * gy + 2}"/>`;
+    if (o.names !== false) { const n = M[m] && M[m].n; if (n) s += `<text class="cn" x="${x0 + 6}" y="20">${esc(n)}</text>`; }
+    if (o.tap) s += `<rect class="hit" data-m="${m}" x="${x0}" y="0" width="${MW}" height="${H}"/>`;
+  }
+  N.forEach((st, k) => (st || []).forEach(x => {
+    const cx = (k + .5) * gx, cy = top + (5 - x.s) * gy, sc = (o.pk || 1);
+    s += `<g class="pk" transform="translate(${cx.toFixed(1)} ${cy}) scale(${sc})"><path d="${AP2_PK}" transform="rotate(-14)"/><text y="3.6">${x.f}</text></g>`;
+  }));
+  return s + '</svg>';
+}
+// la petite vue d'ensemble (loupe)
+function ap2Mini(c, w) {
+  const N = c.arpN || [], spm = rfSpm(c), nM = Math.max(1, Math.ceil(N.length / spm)), n = nM * spm, gx = w / n, gy = 5.2, top = 5;
+  let s = `<svg viewBox="0 0 ${w} 36" width="${w}" height="36" aria-hidden="true">`;
+  for (let r = 0; r < 6; r++) s += `<path class="str" stroke-width="${(.5 + r * .16).toFixed(2)}" d="M0 ${top + r * gy}H${w}"/>`;
+  for (let m = 1; m < nM; m++) s += `<path class="bar" d="M${(m * spm * gx).toFixed(1)} 3V33"/>`;
+  N.forEach((st, k) => (st || []).forEach(x => { s += `<circle cx="${((k + .5) * gx).toFixed(1)}" cy="${top + (5 - x.s) * gy}" r="1.9"/>`; }));
+  return s + '</svg>';
+}
+
+/* ── 1. La fiche (lecture) : L1 = la vue d'ensemble + le cadre orange qui se glisse, et dessous l'endroit en grand ── */
+function ap2Read() {
+  if (!cur) return;
+  (cur.parts || []).forEach((p, i) => {
+    const c = ap2C(p), b = document.getElementById('pvb-' + i); if (!c || !rfHas(c) || !b || b.querySelector('.ap2')) return;
+    const row = b.querySelector('.chords-row'); if (row) row.style.display = 'none';
+    const hd = b.querySelector('.pv-hdr'); if (hd && !hd.querySelector('.ap2-sw')) hd.insertAdjacentHTML('beforeend', ap2TgHTML(i));
+    const nM = Math.ceil(c.arpN.length / rfSpm(c));
+    if (AP2.all[ap2K(i)]) {
+      (row || b.lastElementChild).insertAdjacentHTML('afterend', `<div class="ap2 ap2-all in" role="group" aria-label="Tout l’arpège : ${nM} mesures"></div>`);
+      const box = b.querySelector('.ap2'); box.innerHTML = ap2Rows(c, box.clientWidth || 318) + `<div class="ap2-lg"><span>${nM} mesures · ${esc(c.mes || '4/4')}</span></div>`;
+      return;
+    }
+    const html = `<div class="ap2 in" role="group" aria-label="L’arpège : ${nM} mesures">
+      ${nM > 2 ? `<div class="ap2-mini" aria-label="Tout l’arpège : glisse le cadre"><div class="win"></div></div>` : ''}
+      <div class="ap2-z" tabindex="0" aria-label="L’arpège en grand : fais défiler"></div>
+      <div class="ap2-lg"><span>${nM} mesures · ${esc(c.mes || '4/4')}</span><span class="pos"></span></div></div>`;
+    (row || b.lastElementChild).insertAdjacentHTML('afterend', html);
+    ap2Wire(b.querySelector('.ap2'), c);
+  });
+}
+function ap2Wire(box, c) {
+  const z = box.querySelector('.ap2-z'), mi = box.querySelector('.ap2-mini'), win = mi && mi.querySelector('.win'), pos = box.querySelector('.pos');
+  const nM = Math.ceil(c.arpN.length / rfSpm(c));
+  const paint = () => {
+    const w = z.clientWidth; if (!w) return;
+    const MW = Math.round(nM > 1 ? w / 2 : w);
+    if (z._w !== w) { z._w = w; z.innerHTML = `<div class="ap2-in" style="width:${nM * MW}px">${ap2SVG(c, MW)}${Array.from({length: nM}, (_, m) => `<i style="left:${m * MW}px"></i>`).join('')}</div>`; if (mi) { const o = mi.querySelector('svg'); if (o) o.remove(); mi.insertAdjacentHTML('afterbegin', ap2Mini(c, mi.clientWidth)); } }
+    const TW = nM * MW, a = Math.round(z.scrollLeft / MW) + 1;
+    if (win) { win.style.width = Math.min(mi.clientWidth, w / TW * mi.clientWidth) + 'px'; win.style.left = (z.scrollLeft / TW * mi.clientWidth) + 'px'; }
+    if (pos) pos.textContent = nM > 2 ? `mesures ${a} et ${Math.min(nM, a + 1)}` : '';
+  };
+  z.addEventListener('scroll', paint, {passive: true});
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(paint).observe(z);
+  requestAnimationFrame(paint);
+  if (!mi) return;
+  // glisser le cadre : il suit le doigt directement
+  const seek = ev => { const r = mi.getBoundingClientRect(), TW = z.scrollWidth; z.scrollLeft = (ev.clientX - r.left) / r.width * TW - z.clientWidth / 2; };
+  mi.addEventListener('pointerdown', ev => { try { mi.setPointerCapture(ev.pointerId); } catch (e) {} z.classList.add('free'); seek(ev); mi.onpointermove = seek; });
+  const stop = () => { mi.onpointermove = null; z.classList.remove('free'); };
+  mi.addEventListener('pointerup', stop); mi.addEventListener('pointercancel', stop);
+}
+{ const _d = rfSheetDress; rfSheetDress = function () { const r = _d.apply(this, arguments); try { ap2Read(); } catch (e) { console.error(e); } return r; }; }
+
+const AP2 = {all: {}};   // l'affichage choisi, par fiche et par partie
+const ap2K = i => (cur && cur.id) + ':' + i;
+const AP2_IZ = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.4 12.4L17 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const AP2_IL = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="2.5" width="17" height="15" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6.5h10M5 9h10M5 12h10M5 14.5h10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>';
+function ap2TgHTML(i) {
+  const all = !!AP2.all[ap2K(i)];
+  return `<div class="flr-way ap2-sw" data-m="${all ? 'arw' : 'snd'}"><button type="button" class="flr-tg" onclick="ap2Tg(${i})" aria-label="${all ? 'Voir l’arpège en grand' : 'Voir tout l’arpège'}">
+    <span class="car"><span class="hc c1">${AP2_IZ}</span><span class="hc c2">${AP2_IL}</span></span><span class="mk">${flrMi(24, 'mkm')}</span></button></div>`;
+}
+function ap2Tg(i) {
+  const b = document.getElementById('pvb-' + i), w = b && b.querySelector('.ap2-sw'); if (!w) return;
+  AP2.all[ap2K(i)] = !AP2.all[ap2K(i)]; w.dataset.m = AP2.all[ap2K(i)] ? 'arw' : 'snd'; w.classList.add('ready');
+  const bt = w.querySelector('.flr-tg'), mk = bt.querySelector('.mk');
+  bt.setAttribute('aria-label', AP2.all[ap2K(i)] ? 'Voir l’arpège en grand' : 'Voir tout l’arpège');
+  mk.classList.remove('hop'); void mk.offsetWidth; mk.classList.add('hop');
+  setTimeout(() => { const o = b.querySelector('.ap2'); if (o) o.remove(); ap2Read(); }, 280);
+}
+// tout l'arpège, deux mesures par ligne (comme dans Modifier)
+function ap2Rows(c, W, tap) {
+  const spm = rfSpm(c), nM = Math.max(1, Math.ceil(c.arpN.length / spm)); let rows = '';
+  for (let m = 0; m < nM; m += 2) {
+    const part = Object.assign({}, c, {arpN: c.arpN.slice(m * spm, (m + 2) * spm)});
+    const sv = ap2SVG(part, W / 2, {gy: 12, pk: .86});
+    rows += tap ? `<button type="button" class="ap2-row" data-m="${m}" aria-label="Mesures ${m + 1}${m + 1 < nM ? ' et ' + (m + 2) : ''} : changer les notes">${sv}</button>` : `<div class="ap2-row">${sv}</div>`;
+  }
+  return rows;
+}
+
+/* ── 2. Modifier / Créer : l'arpège entier (deux mesures par ligne), toucher une mesure = l'écran des notes à cet endroit ── */
+function ap2Edit() {
+  document.querySelectorAll('#parts-ed .part-card').forEach(card => {
+    const i = +card.dataset.i, p = draft.parts[i]; if (!p || !p.arpm) return;
+    ap2Merge(p); const c = ap2C(p); if (!c) return;
+    card.classList.add('ap2-card');
+    // l'interrupteur Accords / Arpège : seulement tant que la partie est vide
+    const pb = card.querySelector('.pc-b'); if (!pb || pb.querySelector('.ap2e')) return;
+    const ci = p.chords.indexOf(c), spm = rfSpm(c), nM = Math.max(1, Math.ceil(c.arpN.length / spm));
+    const rows = ap2Rows(c, 300, true);
+    pb.insertAdjacentHTML('afterbegin', `<div class="ap2e">${rfHas(c) ? rows : ''}
+      <div class="ap2e-ft">${rfHas(c) ? '<span>Touche une mesure pour changer ses notes.</span>' : '<span>Ton arpège est vide.</span>'}
+      <button type="button" class="ap2e-b" onclick="ap2Go(${i},${ci},${rfHas(c) ? nM : 0})">${rfHas(c) ? '+ une mesure' : 'Écrire les notes'}</button></div></div>`);
+    pb.querySelectorAll('.ap2-row').forEach(bt => bt.onclick = () => ap2Go(i, ci, +bt.dataset.m));
+  });
+}
+function ap2Go(pi, ci, m) {
+  const c = draft.parts[pi].chords[ci], spm = rfSpm(c);
+  if (m >= Math.ceil(c.arpN.length / spm)) for (let k = 0; k < spm; k++) c.arpN.push([]);
+  rfOpen(pi, ci);
+  requestAnimationFrame(() => requestAnimationFrame(() => { const gw = document.querySelector('#rf-sh .rf-gw'); if (gw) gw.scrollLeft = Math.max(0, 6 + m * spm * 40 - 4); }));
+}
+{ const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { ap2Edit(); } catch (e) { console.error(e); } return r; }; }
+// à la fermeture de l'écran des notes, la carte se redessine
+{ const _c = rfClose; rfClose = function () { const r = _c.apply(this, arguments); try { renderParts(); } catch (e) {} return r; }; }
+// un seul arpège par partie : « + Arpège » n'en ajoute plus, il ouvre l'écran des notes à la fin
+{ const _t = cpToggle; cpToggle = function (ctx, pi) {
+  const p = ctx === 'ed' && draft && pi != null && draft.parts[pi], c = p && p.arpm && ap2C(p);
+  if (c) { cp.ed = false; return ap2Go(pi, p.chords.indexOf(c), Math.ceil(c.arpN.length / rfSpm(c))); }
+  return _t.apply(this, arguments);
+}; }
+// plus de « Découper » : un seul grand arpège ; Médi écrit seulement les accords qu'il reconnaît, au-dessus des mesures
+rfaRuns = () => null;
+
+// l'interrupteur reste toujours là ; une partie qui a déjà un arpège ne repasse plus en accords (comme l'inverse)
+const ap2Full = p => { const c = ap2C(p); return !!(p && p.arpm && c && rfHas(c)); };
+{ const _h = cpaWayHTML; cpaWayHTML = function (p, i) {
+  let h = _h.apply(this, arguments);
+  if (ap2Full(p)) h = h.replace('class="arb-sw"', 'class="arb-sw lock lockac"').replace('class="ac" onclick', 'class="ac" aria-disabled="true" onclick');
+  return h;
+}; }
+{ const _s = cpaSw; cpaSw = function (i, w) {
+  const p = draft && draft.parts[i];
+  if (w === 'rh' && ap2Full(p)) { toast('Cette partie a déjà un arpège. Pour des accords, ajoute une autre partie.'); return; }
+  return _s.apply(this, arguments);
+}; }
+
+/* ── 3. L'écran des notes : le même dessin que la fiche (cordes à leur épaisseur, médiators numérotés), le fond ne défile plus ── */
+rfGrid = function (c) {
+  const N = c.arpN, n = N.length, gx = 40, gy = 30, ox = 6, oy = 20, W = ox + n * gx + 6, H = oy + 5 * gy + 30, sel = RF.sel, spm = rfSpm(c);
+  let s = `<svg class="rf-grid ap2g" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" onclick="rfTap(event)" role="img" aria-label="Six cordes : touche une corde au bon moment">`;
+  if (sel) s += `<rect x="${ox + sel.k * gx + 3}" y="4" width="${gx - 6}" height="${5 * gy + 30}" rx="10" class="selcol"/>`;
+  for (let r = 0; r < 6; r++) s += `<path class="str" stroke-width="${(.9 + r * .42).toFixed(2)}" d="M${ox} ${oy + r * gy}H${W - 4}"/>`;
+  for (let k = 0; k < n; k++) {
+    if (k && k % spm === 0) s += `<path class="bar" d="M${ox + k * gx} ${oy - 4}V${oy + 5 * gy + 4}"/>`;
+    (N[k] || []).forEach(o => { const x = ox + (k + .5) * gx, y = oy + (5 - o.s) * gy;
+      s += `<g class="nt-pk" transform="translate(${x} ${y}) scale(1.5)"><path d="${AP2_PK}" transform="rotate(-14)"/><text y="3.6">${o.f}</text></g>`; });
+    for (let r = 0; r < 6; r++) s += `<rect class="hit" data-k="${k}" data-n="${r + 1}" x="${ox + k * gx}" y="${oy + r * gy - gy / 2}" width="${gx}" height="${gy}" fill="transparent"/>`;
+    s += `<text x="${ox + (k + .5) * gx}" y="${H - 6}" class="ct${rfWeak(c, k) ? ' et' : ''}">${rfLab(c, k)}</text>`;
+  }
+  if (sel) s += `<g transform="translate(${ox + (sel.k + .5) * gx} ${oy + (sel.n - 1) * gy}) scale(1.75)"><path class="selpk" d="${AP2_PK}" transform="rotate(-14)"/></g>`;
+  return s + '</svg>';
+};
+// en haut : le nom de la partie (il se change dans la partie, pas ici) ; plus de « avant / après / retirer » (un seul arpège)
+{ const _r = rfRender; rfRender = function () {
+  const r = _r.apply(this, arguments);
+  const h = document.getElementById('rf-sh'), hd = h && h.querySelector('.rf-hd'), p = draft && draft.parts[RF.pi];
+  if (hd && p) hd.innerHTML = `<b class="ap2-hn">${esc(p.name || 'Partie ' + (RF.pi + 1))}</b><span class="ap2-hs">l’arpège</span>`;
+  // les accords reconnus : au-dessus des mesures, comme dans la fiche
+  const c = rfC(); if (h && c) { h.querySelectorAll('.rfa-m').forEach((m, i) => { m.style.left = (6 + i * rfSpm(c) * 40 + 4) + 'px'; }); const rw = h.querySelector('.rfa-row'); if (rw) rw.style.width = (12 + c.arpN.length * 40) + 'px'; }
+  return r;
+}; }
+{ const _o = rfOpen; rfOpen = function () { const r = _o.apply(this, arguments); document.documentElement.classList.add('ap2-lock'); return r; }; }
+{ const _c = rfClose; rfClose = function () { document.documentElement.classList.remove('ap2-lock'); return _c.apply(this, arguments); }; }
+
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });
