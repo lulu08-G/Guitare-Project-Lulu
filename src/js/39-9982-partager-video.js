@@ -181,7 +181,7 @@ function shvPlay() {
 /* ── fabriquer la vidéo dans le téléphone, puis le menu Partager ── */
 const shvMime = () => {
   if (typeof MediaRecorder === 'undefined') return null;
-  const L = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+  const L = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4;codecs=avc1,opus', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
   return L.find(m => MediaRecorder.isTypeSupported(m)) || '';
 };
 async function shvMake(onProg) {

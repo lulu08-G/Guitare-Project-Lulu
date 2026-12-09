@@ -1,6 +1,6 @@
 /* ═══════ Le lecteur d'une prise (Mes prises), L1C — choix de Lucas 03/12, seulement avec ?beta ═══════
    Maquette : https://claude.ai/artifact/QDf4PKsDfcwEWJEpnnjJy9 (L1c).
-   En haut, Médi te tend les outils dans sa bulle (logos avec un médiator : Rogner, Renommer, Partager, Sa fiche, Supprimer),
+   En haut, les outils dans la bulle orange (logos avec un médiator : Rogner, Partager, Sa fiche, Supprimer ; renommer = le stylo du nom),
    le nom, la vidéo en grand, puis le lecteur de la fiche (le son en colonnes, la bille-médiator qui saute au tempo,
    Médi à droite = ▶), et le tempo en fine ligne, sans fond. Le moteur reste celui de fpMediaPop (FP.pl). */
 const L1C_PK = 'M12 20.2c-.8 0-5.8-5.5-6.2-9.4C5.5 7 8.3 4.4 12 4.4s6.5 2.6 6.2 6.4c-.4 3.9-5.4 9.4-6.2 9.4z';
@@ -20,8 +20,8 @@ const L1C = {id: null, nb: -1};
   stopPlay();
   const v = m.kind === 'video', d = m.b ? m.b - (m.a || 0) : (m.dur || 0);
   L1C.id = id; L1C.nb = -1;
-  const tools = [['cut', 'Rogner', `fpTrimMedia('${id}')`], ['edit', 'Renommer', 'l1cRename()'], ['share', 'Partager', `l1cShare('${id}')`], ['sheet', 'Sa fiche', 'l1cSheet()'], ['trash', 'Supprimer', `fpMediaDel('${id}')`]];
-  const html = `<div class="l1c-top"><span class="l1c-md">${mediSVG('neutre', {size: 34, anim: 'blink'})}</span><div class="l1c-bb">${tools.map(([k, n, f]) => `<button type="button" class="l1c-t${k === 'trash' ? ' del' : ''}" onclick="${f}" aria-label="${n}" title="${n}">${l1cIc(k)}</button>`).join('')}</div></div>
+  const tools = [['cut', 'Rogner', `fpTrimMedia('${id}')`], ['share', 'Partager', `l1cShare('${id}')`], ['sheet', 'Sa fiche', 'l1cSheet()'], ['trash', 'Supprimer', `fpMediaDel('${id}')`]];
+  const html = `<div class="l1c-top"><div class="l1c-bb">${tools.map(([k, n, f]) => `<button type="button" class="l1c-t${k === 'trash' ? ' del' : ''}" onclick="${f}" aria-label="${n}" title="${n}">${l1cIc(k)}</button>`).join('')}</div></div>
     <div class="l1c-nm">${fpNameHTML(m.name || (v ? 'Ma vidéo' : 'Mon audio'), `'media','${id}'`)}<small class="fp-meta">${[esc(cur.title || ''), fpDate(m.at), d ? fpDur(d) : ''].filter(Boolean).join(' · ')}</small></div>
     ${v ? `<div class="fp-vid l1c-vid"><video playsinline preload="metadata"></video><button type="button" class="l1c-fs" onclick="fpFull()" aria-label="Plein écran">${l1cIc('full')}</button></div>` : ''}
     <div class="flr-way has l1c-pl" id="l1c-w" data-m="snd" style="--dz:${(120 / ((cur && cur.bpm) || 90)).toFixed(3)}s">

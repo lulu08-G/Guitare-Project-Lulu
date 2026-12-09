@@ -387,11 +387,24 @@ function ex2Dance(on) {   // Médi du lecteur danse ; le ▶/⏸ des feuilles su
   const b = document.querySelector('#ex2-sh .ex2-sp'); if (b) { b.classList.toggle('on', on); b.setAttribute('aria-label', on ? 'Mettre en pause' : 'Lancer l’aperçu'); }
   EX2.nb = -1;
 }
-function shvStop() { SHV.play = false; cancelAnimationFrame(SHV.raf); const A = SHV.A; if (A && A.video) A.video.pause(); ex2Dance(false); }
+function shvStop() { SHV.play = false; cancelAnimationFrame(SHV.raf); const A = SHV.A; if (A && A.video) A.video.pause(); ex2Hush(); ex2Dance(false); }
+// 09/12 (Lucas : « pas de son ») : l'aperçu se fait entendre (vidéo plus muette, prise audio jouée par Web Audio)
+function ex2Hush() { const s = SHV.psrc; SHV.psrc = null; if (s) { try { s.stop(); } catch (e) {} } }
+function ex2Sound(A, t) {
+  if (A.video) { A.video.muted = false; return; }
+  if (!A.buf) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext, ac = SHV.pac || (SHV.pac = new AC()); ac.resume().catch(() => {});
+    ex2Hush(); const s = ac.createBufferSource(); s.buffer = A.buf; s.connect(ac.destination);
+    if (A.opt && A.opt.loop) { s.loop = true; s.loopStart = A.a; s.loopEnd = A.b; }
+    s.start(0, A.a + t); SHV.psrc = s;
+  } catch (e) {}
+}
 function shvPlay() {
   const A = SHV.A; if (!A || SHV.busy) return;
   if (SHV.play) { shvStop(); return; }
   if (EX2.open === 'cut') ex2Close(); SHV.play = true; ex2Dance(true); SHV.t0 = performance.now() / 1000 - (SHV.pt || 0);
+  ex2Sound(A, SHV.pt || 0);
   if (A.video) { A.video.currentTime = A.a + (SHV.pt || 0); A.video.play().catch(() => {}); }
   const tick = () => { if (!SHV.play) return; const t = performance.now() / 1000 - SHV.t0; if (t >= A.D) { shvStop(); SHV.pt = 0; ex2Dance(false); if (A.video) try { A.video.currentTime = A.a; } catch (e) {} shvFrame(0); ex2Mark(0); return; } SHV.pt = t; shvFrame(t); ex2Mark(t); SHV.raf = requestAnimationFrame(tick); };
   tick();

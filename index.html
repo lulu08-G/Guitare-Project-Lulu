@@ -5488,9 +5488,8 @@ body.no-cours .mcr-fab,body.no-cours .mcr-pop{display:none!important}
 /* 03/12 — le lecteur d'une prise, L1C (bêta) */
 #fp-pop.l1c{padding-top:12px}
 .l1c-top{display:flex;align-items:center;gap:10px;padding-right:46px;margin-bottom:12px}
-.l1c-md{flex:none;display:flex}
 .l1c-bb{position:relative;flex:1;min-width:0;display:flex;justify-content:space-between;padding:2px 4px;border-radius:18px;background:var(--bulle);color:var(--bulle-ink)}
-.l1c-bb::before{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:0;border-right-color:var(--bulle)}
+.l1c-bb::before{display:none;content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:0;border-right-color:var(--bulle)}
 .l1c-t{flex:1;min-width:0;max-width:48px;height:44px;border:0;border-radius:14px;background:none;color:var(--bulle-ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .l1c-t svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .l1c-t svg .fi{fill:currentColor;stroke:none}
@@ -21391,7 +21390,7 @@ function shvPlay() {
 /* ── fabriquer la vidéo dans le téléphone, puis le menu Partager ── */
 const shvMime = () => {
   if (typeof MediaRecorder === 'undefined') return null;
-  const L = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+  const L = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4;codecs=avc1,opus', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
   return L.find(m => MediaRecorder.isTypeSupported(m)) || '';
 };
 async function shvMake(onProg) {
@@ -22499,7 +22498,7 @@ function rgmHTML() {
 rgmApply();
 /* ═══════ Le lecteur d'une prise (Mes prises), L1C — choix de Lucas 03/12, seulement avec ?beta ═══════
    Maquette : https://claude.ai/artifact/QDf4PKsDfcwEWJEpnnjJy9 (L1c).
-   En haut, Médi te tend les outils dans sa bulle (logos avec un médiator : Rogner, Renommer, Partager, Sa fiche, Supprimer),
+   En haut, les outils dans la bulle orange (logos avec un médiator : Rogner, Partager, Sa fiche, Supprimer ; renommer = le stylo du nom),
    le nom, la vidéo en grand, puis le lecteur de la fiche (le son en colonnes, la bille-médiator qui saute au tempo,
    Médi à droite = ▶), et le tempo en fine ligne, sans fond. Le moteur reste celui de fpMediaPop (FP.pl). */
 const L1C_PK = 'M12 20.2c-.8 0-5.8-5.5-6.2-9.4C5.5 7 8.3 4.4 12 4.4s6.5 2.6 6.2 6.4c-.4 3.9-5.4 9.4-6.2 9.4z';
@@ -22519,8 +22518,8 @@ const L1C = {id: null, nb: -1};
   stopPlay();
   const v = m.kind === 'video', d = m.b ? m.b - (m.a || 0) : (m.dur || 0);
   L1C.id = id; L1C.nb = -1;
-  const tools = [['cut', 'Rogner', `fpTrimMedia('${id}')`], ['edit', 'Renommer', 'l1cRename()'], ['share', 'Partager', `l1cShare('${id}')`], ['sheet', 'Sa fiche', 'l1cSheet()'], ['trash', 'Supprimer', `fpMediaDel('${id}')`]];
-  const html = `<div class="l1c-top"><span class="l1c-md">${mediSVG('neutre', {size: 34, anim: 'blink'})}</span><div class="l1c-bb">${tools.map(([k, n, f]) => `<button type="button" class="l1c-t${k === 'trash' ? ' del' : ''}" onclick="${f}" aria-label="${n}" title="${n}">${l1cIc(k)}</button>`).join('')}</div></div>
+  const tools = [['cut', 'Rogner', `fpTrimMedia('${id}')`], ['share', 'Partager', `l1cShare('${id}')`], ['sheet', 'Sa fiche', 'l1cSheet()'], ['trash', 'Supprimer', `fpMediaDel('${id}')`]];
+  const html = `<div class="l1c-top"><div class="l1c-bb">${tools.map(([k, n, f]) => `<button type="button" class="l1c-t${k === 'trash' ? ' del' : ''}" onclick="${f}" aria-label="${n}" title="${n}">${l1cIc(k)}</button>`).join('')}</div></div>
     <div class="l1c-nm">${fpNameHTML(m.name || (v ? 'Ma vidéo' : 'Mon audio'), `'media','${id}'`)}<small class="fp-meta">${[esc(cur.title || ''), fpDate(m.at), d ? fpDur(d) : ''].filter(Boolean).join(' · ')}</small></div>
     ${v ? `<div class="fp-vid l1c-vid"><video playsinline preload="metadata"></video><button type="button" class="l1c-fs" onclick="fpFull()" aria-label="Plein écran">${l1cIc('full')}</button></div>` : ''}
     <div class="flr-way has l1c-pl" id="l1c-w" data-m="snd" style="--dz:${(120 / ((cur && cur.bpm) || 90)).toFixed(3)}s">
@@ -25582,11 +25581,24 @@ function ex2Dance(on) {   // Médi du lecteur danse ; le ▶/⏸ des feuilles su
   const b = document.querySelector('#ex2-sh .ex2-sp'); if (b) { b.classList.toggle('on', on); b.setAttribute('aria-label', on ? 'Mettre en pause' : 'Lancer l’aperçu'); }
   EX2.nb = -1;
 }
-function shvStop() { SHV.play = false; cancelAnimationFrame(SHV.raf); const A = SHV.A; if (A && A.video) A.video.pause(); ex2Dance(false); }
+function shvStop() { SHV.play = false; cancelAnimationFrame(SHV.raf); const A = SHV.A; if (A && A.video) A.video.pause(); ex2Hush(); ex2Dance(false); }
+// 09/12 (Lucas : « pas de son ») : l'aperçu se fait entendre (vidéo plus muette, prise audio jouée par Web Audio)
+function ex2Hush() { const s = SHV.psrc; SHV.psrc = null; if (s) { try { s.stop(); } catch (e) {} } }
+function ex2Sound(A, t) {
+  if (A.video) { A.video.muted = false; return; }
+  if (!A.buf) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext, ac = SHV.pac || (SHV.pac = new AC()); ac.resume().catch(() => {});
+    ex2Hush(); const s = ac.createBufferSource(); s.buffer = A.buf; s.connect(ac.destination);
+    if (A.opt && A.opt.loop) { s.loop = true; s.loopStart = A.a; s.loopEnd = A.b; }
+    s.start(0, A.a + t); SHV.psrc = s;
+  } catch (e) {}
+}
 function shvPlay() {
   const A = SHV.A; if (!A || SHV.busy) return;
   if (SHV.play) { shvStop(); return; }
   if (EX2.open === 'cut') ex2Close(); SHV.play = true; ex2Dance(true); SHV.t0 = performance.now() / 1000 - (SHV.pt || 0);
+  ex2Sound(A, SHV.pt || 0);
   if (A.video) { A.video.currentTime = A.a + (SHV.pt || 0); A.video.play().catch(() => {}); }
   const tick = () => { if (!SHV.play) return; const t = performance.now() / 1000 - SHV.t0; if (t >= A.D) { shvStop(); SHV.pt = 0; ex2Dance(false); if (A.video) try { A.video.currentTime = A.a; } catch (e) {} shvFrame(0); ex2Mark(0); return; } SHV.pt = t; shvFrame(t); ex2Mark(t); SHV.raf = requestAnimationFrame(tick); };
   tick();
