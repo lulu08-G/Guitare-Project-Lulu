@@ -39,13 +39,37 @@ const vbName = (s, L) => s.vname || (k => `${k + 1}${k ? 'e' : 're'} fiche`)(Mat
   try { const L = vbSame(s), p = document.querySelector('#flr-head .flr-ht p'); if (L.length > 1 && p) p.insertAdjacentHTML('afterbegin', `<span class="vb-nm">${esc(vbName(s, L))} · </span>`); } catch (e) {}
   return r;
 }; }
-// Modifier : « Nom de cette fiche », seulement quand il y en a plusieurs
+// Modifier, quand le morceau a plusieurs fiches (Lucas) : le titre ne s'écrit plus, c'est un menu déroulant « Wonderwall ▾ »
+// qui liste les fiches du morceau (« 1re fiche », « Version feu de camp »…) ; dessous, « Nom de cette fiche »
 { const _e = flrEdit; flrEdit = function () { const r = _e.apply(this, arguments); setTimeout(vbEdName, 60); return r; }; }
+// l'éditeur sert à toutes les fiches : on remet le titre normal à chaque ouverture
+function vbEdReset() { ['vb-tt', 'vb-menu'].forEach(id => { const e = $(id); if (e) e.remove(); }); const v = $('f-vname'); if (v) v.closest('.vb-ed').remove(); const ti = $('f-title'); if (ti) ti.style.display = ''; }
+['editSheet', 'newSheet'].forEach(n => { const _f = window[n]; if (typeof _f === 'function') window[n] = function () { vbEdReset(); return _f.apply(this, arguments); }; });
+const vbBase = s => String(s.title || '').replace(/\s*\(\d+\)$/, '');
+const vbChs = s => [...new Set((s.parts || []).flatMap(p => (p.chords || []).filter(c => !rfIs(c)).map(c => c.name)))].slice(0, 5).join(' · ');
 function vbEdName() {
-  const s = draft && sheets.find(x => x.id === draft.id), a = $('f-artist'); if (!s || !a || $('f-vname')) return;
+  const s = draft && sheets.find(x => x.id === draft.id), a = $('f-artist'), ti = $('f-title'); if (!s || !a || !ti || $('f-vname')) return;
   const L = vbSame(s); if (L.length < 2) return;
+  ti.style.display = 'none';
+  ti.insertAdjacentHTML('beforebegin', `<button type="button" class="vb-tt" id="vb-tt" onclick="vbMenu(event)" aria-haspopup="menu" aria-expanded="false">${esc(vbBase(s))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>`);
   a.closest('.ed-ta').insertAdjacentHTML('afterend', `<label class="vb-ed"><span>Nom de cette fiche</span><input id="f-vname" type="text" maxlength="28" value="${esc(s.vname || '')}" placeholder="${esc(vbName(Object.assign({}, s, {vname: ''}), L))}" oninput="draft.vname=this.value.trim()"></label>`);
 }
+function vbMenu(e) {
+  e && e.stopPropagation(); const o = $('vb-menu'), bt = $('vb-tt'); if (o) { o.remove(); bt && bt.setAttribute('aria-expanded', 'false'); return; }
+  const s = sheets.find(x => x.id === draft.id); if (!s || !bt) return; const L = vbSame(s);
+  bt.setAttribute('aria-expanded', 'true');
+  bt.closest('.ed-ta').insertAdjacentHTML('afterbegin', `<div class="vb-menu" id="vb-menu" role="menu">${L.map(x => `<button type="button" role="menuitem" class="${x.id === s.id ? 'on' : ''}" onclick="vbGo('${x.id}')">
+    <span class="vb-l"><b>${esc(x.id === s.id && draft.vname ? draft.vname : vbName(x, L))}</b><small>${esc(vbChs(x))}${x.capo ? ' · capo ' + x.capo : ' · sans capo'}</small></span>${x.id === s.id ? '<i class="vb-ck" aria-label="ouverte"></i>' : ''}</button>`).join('')}</div>`);
+  setTimeout(() => document.addEventListener('click', vbOff, {once: true}), 0);
+}
+function vbOff(e) { const m = $('vb-menu'); if (m && !m.contains(e.target)) { m.remove(); const b = $('vb-tt'); if (b) b.setAttribute('aria-expanded', 'false'); } }
+// une autre fiche du morceau : elle s'ouvre dans Modifier (on demande d'abord pour les changements pas enregistrés)
+function vbGo(id) {
+  const m = $('vb-menu'); if (m) m.remove(); if (!draft || id === draft.id) return;
+  const go2 = async () => { rcCleanup(); stopPlay(); edBarReset(); edClean(); await viewSheet(id); flrEdit(); };
+  if (edDirty()) edLeaveAsk(go2); else go2();
+}
+NAVX.unshift(['#vb-menu', () => { const m = $('vb-menu'); if (m) m.remove(); }]);
 
 /* ── Mes fiches : le logo du groupe sur la pochette, le nom de la fiche quand le morceau en a plusieurs ── */
 function vbHome() {
