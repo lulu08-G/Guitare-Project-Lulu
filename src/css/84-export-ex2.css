@@ -50,3 +50,11 @@
 .ex2-sp svg{width:14px;height:14px;fill:currentColor}
 .ex2-sp .iz{display:none}.ex2-sp.on .iz{display:block}.ex2-sp.on .ip{display:none}
 .ex2-sb .ex2-ok{margin-left:0}
+/* 09/12 : où mettre les accords (six places, un petit téléphone par place) */
+.ex2-pos{flex-basis:100%;display:flex;align-items:center;gap:4px;margin-top:2px}
+.ex2-pos>span{font:700 13px var(--sans);color:var(--cream3);margin-right:6px}
+.ex2-pos button{width:44px;height:44px;border:0;border-radius:14px;background:var(--card2);color:var(--cream3);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ex2-pos svg{width:18px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6}
+.ex2-pos svg .d{fill:currentColor;stroke:none}
+.ex2-pos button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.ex2-pos button[aria-pressed=true] svg .d{fill:var(--gold)}

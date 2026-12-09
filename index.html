@@ -6618,6 +6618,14 @@ body.mtx-m1 .m1-chips button,body.mtx-m1 .m1-tap{min-height:44px}
 .ex2-sp svg{width:14px;height:14px;fill:currentColor}
 .ex2-sp .iz{display:none}.ex2-sp.on .iz{display:block}.ex2-sp.on .ip{display:none}
 .ex2-sb .ex2-ok{margin-left:0}
+/* 09/12 : où mettre les accords (six places, un petit téléphone par place) */
+.ex2-pos{flex-basis:100%;display:flex;align-items:center;gap:4px;margin-top:2px}
+.ex2-pos>span{font:700 13px var(--sans);color:var(--cream3);margin-right:6px}
+.ex2-pos button{width:44px;height:44px;border:0;border-radius:14px;background:var(--card2);color:var(--cream3);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ex2-pos svg{width:18px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6}
+.ex2-pos svg .d{fill:currentColor;stroke:none}
+.ex2-pos button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.ex2-pos button[aria-pressed=true] svg .d{fill:var(--gold)}
 /* 09/12 : l'arpège A2 (39-9999996) */
 .ap2{display:block!important;margin:2px 0 0;width:100%;align-self:stretch;box-sizing:border-box}
 .ap2-mini{position:relative;height:36px;border-radius:10px;background:var(--card2);touch-action:none;cursor:pointer;margin:0 0 10px;overflow:hidden}
@@ -25194,7 +25202,7 @@ NAVX.unshift(['#df-win', () => dpClose($('df-win'))]);
    Accords : « Qui défilent » (accords calés : p.cal, posés sur la prise), « Un à la fois », « L'encadré », « Aucun » ; sans calage,
    « Qui défilent » est grisé et les deux autres suivent le tempo (une mesure par accord, comme 6B).
    Règle : la pochette reste nette, jamais recouverte ni floutée (les accords ne passent pas dessus). */
-const EX2 = {acc: 'roll', snd: 'raw', open: null, s: 0, e: 0, drag: null};
+const EX2 = {acc: 'roll', snd: 'raw', open: null, s: 0, e: 0, drag: null, pos: 'tr'};
 const EX2_TOOLS = [['acc', 'Accords'], ['fmt', 'Format'], ['snd', 'Son'], ['me', 'Médi'], ['cut', 'Rogner']];
 const EX2_IC = {
   acc: '<svg class="ex2-i" width="22" height="22" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M5 8.5h14M9.7 3.5v17M14.3 3.5v17"/></svg>',
@@ -25281,26 +25289,7 @@ function ex2Render(x, H, t) {
         x.textAlign = 'center'; x.fillText(ex2Fit(x, e.n, cw - 28), X, cy + fs * .36);
       }
       x.globalAlpha = 1; x.textAlign = 'left'; shMedi(x, W / 2, cy - ch / 2 - 40, 50);
-    } else if (ab === 'one' || (ab === 'roll' && !m.cal)) {
-      x.save(); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 36; x.shadowOffsetY = 4; x.textAlign = 'center';
-      x.fillStyle = SH_C.cream; x.font = shFont(800, 230, 'd'); x.fillText(ex2Fit(x, cur0.n, W - 160), W / 2, Ly.one + 80); x.restore();
-      x.textAlign = 'center'; x.fillStyle = SH_C.cream; x.font = shFont(700, 40); x.globalAlpha = .85; if (pn && s.parts.length > 1) x.fillText(pn, W / 2, Ly.one + 150); x.globalAlpha = 1; x.textAlign = 'left';
-    } else if (ab === 'box') {
-      const idx = part ? [A.opt.part] : (s.parts || []).map((p, i) => i).filter(i => (s.parts[i].chords || []).some(c => c.name));
-      const lines = idx.slice(0, 4).map(i => ({i, lb: ex2PartName(s, i), ch: (s.parts[i].chords || []).filter(c => c.name).map(c => c.name)})).filter(l => l.ch.length);
-      if (lines.length) {
-        const fs = 40, lh = 62; let bw = 0;
-        lines.forEach(l => { x.font = shFont(800, fs, 'd'); let w = x.measureText(l.lb + '  ').width; x.font = shFont(700, fs); l.ch.forEach(c => w += x.measureText(c + '  ').width); bw = Math.max(bw, w); });
-        bw = Math.min(W - 144, bw + 44);
-        x.fillStyle = 'rgba(18,16,20,.8)'; x.beginPath(); x.roundRect(72, Ly.box, bw, lines.length * lh + 36, 34); x.fill();
-        lines.forEach((l, r) => {
-          let X = 94; const Y = Ly.box + 26 + lh * r + 40;
-          x.font = shFont(800, fs, 'd'); x.fillStyle = SH_C.cream; x.fillText(l.lb, X, Y); X += x.measureText(l.lb + '  ').width;
-          x.font = shFont(700, fs);
-          l.ch.forEach((c, k) => { const w = x.measureText(c + '  ').width; if (X + w > 72 + bw - 10) return; x.fillStyle = cur0.part === l.i && cur0.ci === k ? SH_C.or : SH_C.brume; x.fillText(c, X, Y); X += w; });
-        });
-      }
-    }
+    } else ex2Acc(x, W, H, t, ab === 'box' ? 'box' : 'one', vid, Ly);
   }
   if (SHV.medi) {
     const sg = Ly.sig;
@@ -25308,6 +25297,110 @@ function ex2Render(x, H, t) {
     shMedi(x, 72 + 34, sg - 14, 70); x.fillStyle = SH_C.cream; x.font = shFont(800, 38, 'd'); x.fillText('Guitar Memory', 72 + 86, sg);
     if (!vid) { x.fillStyle = SH_C.brume; x.font = shFont(500, 28); x.textAlign = 'right'; x.fillText('ma prise', W - 72, sg); x.textAlign = 'left'; }
   }
+}
+/* ══ Les accords « Un à la fois » et « L'encadré » (09/12, choix de Lucas : variantes 3 et 3 de
+   https://claude.ai/artifact/1UNqsxxpu7JXtDanFoyHE7), en petit, à la place choisie (haut / milieu / bas, à gauche ou à droite)
+   pour ne pas cacher la vidéo. Un à la fois = la carte qui se retourne (Médi la pousse, la suivante attend derrière, barre orange
+   jusqu'au changement). L'encadré = le ruban (les doigtés défilent, Médi danse sur la fenêtre orange). Prise audio : sous l'onde. ══ */
+const XA_POS = [['tl', 'En haut à gauche'], ['tr', 'En haut à droite'], ['ml', 'À gauche'], ['mr', 'À droite'], ['bl', 'En bas à gauche'], ['br', 'En bas à droite']];
+const xaCl = u => Math.max(0, Math.min(1, u));
+const xaOB = (u, k = 1.70158) => { u = xaCl(u); const c = k + 1; return 1 + c * Math.pow(u - 1, 3) + k * Math.pow(u - 1, 2); };
+const xaOC = u => 1 - Math.pow(1 - xaCl(u), 3);
+const xaIO = u => { u = xaCl(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const xaWob = (s, f = 26, k = 8) => Math.exp(-s * k) * Math.cos(s * f);   // ressort qui s'amortit
+const xaBlink = t => (t % 3.1) < .12;
+function xaAt(t) {   // l'accord en cours, depuis quand, le temps (beat)
+  const A = SHV.A, m = A && A.ex; if (!m || !m.ev.length) return null;
+  const u = ((A.a - A.a0) + t) % m.total; let i = 0; m.ev.forEach((e, k) => { if (e.t <= u + 1e-6) i = k; });
+  const n = m.ev.length, nx = i + 1 < n ? m.ev[i + 1].t : m.total, d = Math.max(.05, nx - m.ev[i].t), since = u - m.ev[i].t, bt = 60 / ((cur && cur.bpm) || 90);
+  const ch = e => { const p = cur.parts[e.part], c = p && p.chords[e.ci], L = findChord(e.n); return Object.assign(L ? {frets: L.f, fingers: L.g || []} : {}, c || {name: e.n}); };
+  return {ev: m.ev, n, i, e: m.ev[i], c: ch(m.ev[i]), nc: ch(m.ev[(i + 1) % n]), since, d, bph: (since % bt) / bt, beat: Math.floor(since / bt), t, ch};
+}
+function xaMedi(x, cx, cy, size, o = {}) {   // Médi écrasé / étiré, penché, yeux ouverts / contents / clignés / grands
+  const k = size / 210;
+  x.save();
+  if (o.gy != null) { x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.ellipse(cx, o.gy, size * .36, size * .07, 0, 0, 7); x.fill(); }
+  x.translate(cx, cy + size * .5); x.rotate(((o.rot || 0) - 14) * Math.PI / 180); x.scale(k * (o.sx || 1), k * (o.sy || 1)); x.translate(-100, -222);
+  x.fillStyle = SH_C.or; x.fill(new Path2D(MEDI_BODY));
+  const lx = (o.lx || 0) * 8; x.fillStyle = SH_C.ink; x.strokeStyle = SH_C.ink; x.lineCap = 'round'; x.lineWidth = 11;
+  [[62, 64], [118, 64]].forEach(([ex, ey]) => {
+    if (o.eyes === 'h') { x.beginPath(); x.moveTo(ex - 2 + lx, ey + 30); x.quadraticCurveTo(ex + 9.5 + lx, ey + 6, ex + 21 + lx, ey + 30); x.stroke(); }
+    else if (o.eyes === 'c') { x.beginPath(); x.moveTo(ex + lx, ey + 22); x.lineTo(ex + 19 + lx, ey + 22); x.stroke(); }
+    else if (o.eyes === 'w') { x.beginPath(); x.roundRect(ex - 3 + lx, ey - 6, 25, 50, 12.5); x.fill(); }
+    else { x.beginPath(); x.roundRect(ex + lx, ey, 19, 40, 9.5); x.fill(); }
+  });
+  x.restore();
+}
+function xaDg(x, c, cx, top, w, a = 1) {   // un doigté (6 cordes, 4 cases), centré
+  const fr = c.frets || [], fg = c.fingers || [], base = c.base || 1, dx = w / 5, dy = dx * 1.05, gx = cx - w / 2, gy = top, lw = Math.max(2, w / 110), r = dx * .36;
+  const rel = f => f - (base > 1 ? base - 1 : 0);
+  x.save(); x.globalAlpha *= a; x.strokeStyle = 'rgba(246,241,234,.55)'; x.lineWidth = lw;
+  for (let i = 0; i <= 4; i++) { x.beginPath(); x.moveTo(gx, gy + i * dy); x.lineTo(gx + w, gy + i * dy); x.stroke(); }
+  for (let i = 0; i < 6; i++) { x.beginPath(); x.moveTo(gx + i * dx, gy); x.lineTo(gx + i * dx, gy + dy * 4); x.stroke(); }
+  if (base <= 1) { x.fillStyle = SH_C.cream; x.fillRect(gx - lw, gy - lw * 3, w + lw * 2, lw * 3.4); }
+  else { x.fillStyle = SH_C.brume; x.font = shFont(700, Math.round(dx * .5)); x.textAlign = 'right'; x.fillText(base + 'fr', gx - dx * .25, gy + dy * .65); }
+  x.textAlign = 'center';
+  for (let i = 0; i < 6; i++) {
+    const f = fr[i], X = gx + i * dx;
+    if (f < 0 || f == null) { x.fillStyle = SH_C.brume; x.font = shFont(700, Math.round(dx * .55)); x.fillText('×', X, gy - dy * .3); }
+    else if (f === 0) { x.strokeStyle = SH_C.brume; x.beginPath(); x.arc(X, gy - dy * .45, r * .55, 0, 7); x.stroke(); }
+    else { const y = gy + (rel(f) - .5) * dy; x.fillStyle = SH_C.cream; x.beginPath(); x.arc(X, y, r, 0, 7); x.fill();
+      if (fg[i] && w > 150) { x.fillStyle = SH_C.ink; x.font = shFont(800, Math.round(r * 1.1)); x.fillText(fg[i], X, y + r * .4); } }
+  }
+  x.restore();
+}
+function xaName(x, n, cx, cy, px, col, a = 1) { x.save(); x.globalAlpha *= a; x.font = shFont(800, px, 'd'); x.textAlign = 'center'; x.fillStyle = col; x.fillText(ex2Fit(x, n, px * 3.4), cx, cy); x.restore(); }
+function xaPlate(x, X, Y, w, h, r, a = 1) { x.fillStyle = `rgba(18,16,20,${a})`; x.beginPath(); x.roundRect(X, Y, w, h, r); x.fill(); }
+function xaRing(x, cx, cy, s, r0, grow, life, w) { if (s > life) return; const u = s / life; x.save(); x.globalAlpha = (1 - u) * .9; x.strokeStyle = SH_C.or; x.lineWidth = w * (1 - u) + 1; x.beginPath(); x.arc(cx, cy, r0 + xaOC(u) * grow, 0, 7); x.stroke(); x.restore(); }
+// Un à la fois, dans un bloc de 500 × 450
+function xaOne(x, T) {
+  const cx = 290, cy = 190, cw = 300, chh = 340, s = T.since;
+  x.save(); x.translate(cx + 70, cy + 18); x.rotate(9 * Math.PI / 180); x.globalAlpha = .6; xaPlate(x, -cw / 2, -chh / 2, cw, chh, 40); x.restore();   // la suivante, derrière
+  const fl = s < .42 ? xaOB(s / .42, 2.2) : 1, pul = 1 + .035 * Math.pow(1 - T.bph, 4);
+  x.save(); x.translate(cx, cy); x.scale(Math.max(.02, fl) * pul, pul);
+  xaPlate(x, -cw / 2, -chh / 2, cw, chh, 40);
+  xaName(x, T.c.name, 0, -chh / 2 + 96, 92, SH_C.cream);
+  xaDg(x, T.c, 0, -chh / 2 + 140, 176);
+  x.fillStyle = 'rgba(246,241,234,.15)'; x.beginPath(); x.roundRect(-cw / 2 + 34, chh / 2 - 32, cw - 68, 10, 5); x.fill();
+  x.fillStyle = SH_C.or; x.beginPath(); x.roundRect(-cw / 2 + 34, chh / 2 - 32, Math.max(10, (cw - 68) * xaCl(s / T.d)), 10, 5); x.fill();
+  x.restore();
+  xaRing(x, cx, cy, s, 150, 230, .4, 12);
+  let rr = 0, sx = 1, sy = 1, mx = cx - cw / 2 - 40, eyes = xaBlink(T.t) ? 'c' : 'o', yo = 0;   // Médi pousse la carte, puis tape le temps
+  if (s < .42) { const u = Math.sin(Math.PI * s / .42); rr = 26 * u; sx = 1 + .2 * u; sy = 1 - .12 * u; mx += 26 * u; eyes = 'w'; }
+  else { yo = -16 * Math.abs(Math.sin(Math.PI * T.bph)); const q = T.bph < .15 ? 1 - T.bph / .15 : 0; sy = 1 - .15 * q; sx = 1 + .15 * q; if (s < 1) eyes = 'h'; }
+  xaMedi(x, mx, cy + chh / 2 - 110 + yo, 100, {sx, sy, rot: rr, eyes, lx: .8, gy: cy + chh / 2 - 6});
+  x.font = shFont(700, 34); x.textAlign = 'center'; x.fillStyle = 'rgba(246,241,234,.8)'; x.fillText('puis ' + T.nc.name, cx + 30, cy + chh / 2 + 58);
+}
+// L'encadré, dans un bloc de 560 × 420
+function xaBox(x, T) {
+  const Y = 100, bh = 290, cx = 280, sp = 190;
+  xaPlate(x, 0, Y, 560, bh, 36, .88);
+  x.save(); x.beginPath(); x.roundRect(0, Y, 560, bh, 36); x.clip();
+  for (let j = -2; j <= 3; j++) {
+    const c = T.ch(T.ev[((T.i + j) % T.n + T.n) % T.n]), X = cx + j * sp + sp * (1 - xaOC(T.since / .35)), on = j === 0, a = on ? 1 : .4, sc = on ? 1 + .08 * xaWob(T.since) : .86;
+    x.save(); x.translate(X, Y + 74); x.scale(sc, sc); xaName(x, c.name, 0, 0, on ? 50 : 40, on ? SH_C.cream : SH_C.brume, a); xaDg(x, c, 0, 30, 110, a); x.restore();
+  }
+  if (cur.parts.length > 1) { x.font = shFont(700, 26); x.textAlign = 'center'; x.fillStyle = SH_C.brume; x.fillText(ex2PartName(cur, T.e.part), cx, Y + bh - 18); }
+  x.restore();
+  const fl = Math.max(0, 1 - T.since / .3);   // la fenêtre du milieu
+  x.save(); x.strokeStyle = SH_C.or; x.lineWidth = 7 + 8 * fl; x.beginPath(); x.roundRect(cx - 86, Y + 20, 172, bh - 70, 28); x.stroke();
+  if (fl > 0) { x.globalAlpha = fl * .12; x.fillStyle = SH_C.or; x.fill(); } x.restore();
+  let yo = -20 * Math.abs(Math.sin(Math.PI * T.bph)), rr = 10 * Math.sin(Math.PI * (T.beat % 2 + T.bph)), sx = 1, sy = 1, eyes = xaBlink(T.t) ? 'c' : 'h';   // Médi danse dessus
+  if (T.since < .3) { const u = T.since / .3; yo = -110 * Math.sin(Math.PI * u); rr = 360 * xaIO(u); eyes = 'w'; }
+  else if (T.since < .7) { const q = xaWob(T.since - .3, 30, 8); sy = 1 - .28 * q; sx = 1 + .28 * q; }
+  xaMedi(x, cx, Y + 20 - 84 + yo, 80, {sx, sy, rot: rr, eyes, gy: Y + 18});
+}
+function ex2Acc(x, W, H, t, kind, vid, Ly) {
+  const T = xaAt(t); if (!T) return;
+  const NW = kind === 'box' ? 560 : 550, NH = kind === 'box' ? 400 : 450, sq = H === 1080;
+  let k, X, Y;
+  if (!vid) {   // prise audio : sous l'onde, la pochette reste nette
+    const top = sq ? 690 : 1440, bot = (SHV.medi ? Ly.sig - 80 : H - 40); k = Math.min(sq ? .7 : .95, (bot - top) / NH); X = (W - NW * k) / 2; Y = top + (bot - top - NH * k) / 2;
+  } else {
+    k = sq ? .62 : .8; const p = EX2.pos || 'tr', w = NW * k, h = NH * k, top = sq ? 130 : 300, bot = (SHV.medi ? Ly.sig - 90 : H - 40) - h;
+    X = p[1] === 'l' ? 36 : W - 36 - w; Y = p[0] === 't' ? top : p[0] === 'b' ? bot : (H - h) / 2;
+  }
+  x.save(); x.translate(X, Y); x.scale(k, k); (kind === 'box' ? xaBox : xaOne)(x, T); x.restore();
 }
 shvRender = ex2Render;
 
@@ -25438,7 +25531,7 @@ function ex2Seek(t) {   // un toucher sur la bande : l'image à cet endroit
 function ex2Opts(k) {
   const A = SHV.A, cal = !!(A && A.ex && A.ex.cal), o = SHV.opts;
   if (k === 'acc') return {t: 'Les accords', o: [['roll', 'Qui défilent', cal], ['one', 'Un à la fois', true], ['box', 'L’encadré', true], ['none', 'Aucun', true]], v: EX2.acc,
-    h: cal ? '« Qui défilent » suit tes accords calés sur la prise.' : 'Cale tes accords d’abord : « Qui défilent » les suit alors sur la prise. Les deux autres marchent au tempo.'};
+    h: (EX2.acc === 'one' ? 'Médi retourne la carte à chaque accord. ' : EX2.acc === 'box' ? 'Tes doigtés défilent, Médi danse dessus. ' : '') + (cal ? '« Qui défilent » suit tes accords calés sur la prise.' : 'Cale tes accords d’abord : « Qui défilent » les suit alors sur la prise. Les autres suivent le tempo.')};
   if (k === 'fmt') return {t: 'Format', o: [['9:16', '9:16', true], ['1:1', '1:1', true]], v: SHV.fmt, h: '9:16 pour les stories, Reels, TikTok.'};
   if (k === 'snd') return {t: 'Le son', o: [['raw', 'Tel quel', true], ['lab', 'Amélioré', true]], v: EX2.snd, h: '« Amélioré » = le réglage « Réseaux » du Labo, même volume.'};
   if (k === 'me') return {t: 'Médi', o: [['on', 'En signature', true], ['off', 'Sans', true]], v: SHV.medi ? 'on' : 'off', h: 'Petit, en bas à gauche, avec le nom de l’appli.'};
@@ -25455,6 +25548,7 @@ function ex2Tool(k) {
   EX2.open = k; const o = ex2Opts(k);
   sh.querySelector('h4').textContent = o.t; sh.querySelector('small').textContent = o.h;
   sh.querySelector('.ex2-chips').innerHTML = o.o.map(x => `<button type="button" class="ex2-ch" data-o="${esc(x[0])}" aria-pressed="${o.v === x[0]}"${x[2] ? '' : ' disabled aria-disabled="true"'} onclick="ex2Opt('${k}',this.dataset.o)">${esc(x[1])}</button>`).join('')
+    + (k === 'acc' && SHV.A.video && (EX2.acc === 'one' || EX2.acc === 'box') ? `<div class="ex2-pos" role="group" aria-label="Où les mettre"><span>Où ?</span>${XA_POS.map(([v, l]) => `<button type="button" data-p="${v}" aria-label="${l}" title="${l}" aria-pressed="${EX2.pos === v}" onclick="ex2Opt('pos','${v}')"><svg viewBox="0 0 20 28" aria-hidden="true"><rect x="1" y="1" width="18" height="26" rx="4"/><rect class="d" x="${v[1] === 'l' ? 4 : 10}" y="${v[0] === 't' ? 4 : v[0] === 'm' ? 11.5 : 19}" width="6" height="5" rx="1.5"/></svg></button>`).join('')}</div>` : '')
     + `<span class="ex2-sb"><button type="button" class="ex2-sp${SHV.play ? ' on' : ''}" onclick="shvPlay()" aria-label="${SHV.play ? 'Mettre en pause' : 'Lancer l’aperçu'}">${EX2_PP}</button><button type="button" class="ex2-ok" onclick="ex2Close()">Terminé</button></span>`;
   sh.classList.add('op'); $('shv').classList.toggle('ex2-cutting', k === 'cut');
   bar.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
@@ -25468,7 +25562,8 @@ NAVX_SW.push(['#ex2-sh', () => ex2Close()]);
 function ex2Opt(k, v) {
   if (SHV.busy) return;
   if (k === 'take') { const i = +v; if (i !== SHV.sel) { SHV.sel = i; shvRebuild(); } return; }
-  if (k === 'acc') { EX2.acc = SHV.acc = v; }
+  if (k === 'pos') { EX2.pos = v; document.querySelectorAll('#ex2-sh .ex2-pos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === v)); if (!SHV.play) shvFrame(SHV.pt); return; }
+  if (k === 'acc') { EX2.acc = SHV.acc = v; if (EX2.open === 'acc') { EX2.open = null; ex2Tool('acc'); } }
   else if (k === 'fmt') { shvFmt(v); }
   else if (k === 'snd') EX2.snd = v;
   else if (k === 'me') SHV.medi = v === 'on';
