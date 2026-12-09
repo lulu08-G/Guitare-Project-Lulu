@@ -1,0 +1,38 @@
+/* ═══════ 09/12, lot 1 : Ranger, fiches d'un même morceau, Mes fiches, bas d'un morceau, J'aime (39-9999999-lot1.js) ═══════ */
+/* Favoris : l'étoile pleine en bas à droite, du même orange que les autres détails */
+.fsg-ic .fv-st{fill:currentColor;stroke:none}
+/* Ranger : une ligne qui défile ; cochée = bord orange, pareil pour tous (Favoris compris) */
+.rc2{padding-bottom:14px!important}
+.rc2-l{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:6px 4px 12px;margin:0 -4px}.rc2-l::-webkit-scrollbar{display:none}
+.rc2-c{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 12px;border-radius:24px;border:1.5px solid transparent;background:var(--card2);color:var(--cream);font:700 15px var(--sans);cursor:pointer;white-space:nowrap}
+.rc2-c .fsg-ic{width:26px;height:26px;color:var(--gold);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rc2-c .fsg-ic .f{fill:currentColor;stroke:none}
+.rc2-c.on{border-color:var(--gold);background:var(--acc-soft)}
+.rc2-add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:24px;border:1.5px dashed var(--card3);background:none;color:var(--cream2);font:700 15px var(--sans);cursor:pointer}
+.rc2-add span{color:var(--gold);font:700 20px/1 var(--sans)}
+.rc2-n{display:flex;gap:8px;align-items:center}
+.rc2-n input{flex:1;min-width:0;height:48px;border-radius:24px;border:1.5px solid var(--gold);background:var(--card2);color:var(--cream);font:500 16px var(--sans);padding:0 16px}
+.rc2-n input:focus{outline:none}
+.rc2-ok{flex:none;height:48px;padding:0 18px;border:0;border-radius:24px;background:var(--gold);color:var(--ink);font:700 15px var(--sans);cursor:pointer}
+/* plusieurs fiches d'un même morceau */
+.vb-nm{color:var(--cream)}
+.vb-ed{display:flex;flex-direction:column;gap:4px;margin:4px 0 12px}.vb-ed span{font:600 12px var(--sans);color:var(--cream3)}
+.vb-ed input{min-height:44px;border-radius:12px;border:1px solid var(--card3);background:transparent;color:var(--cream);font:600 16px var(--sans);padding:0 12px}
+.vb-tag{font:600 11px var(--sans);color:var(--cream3);background:var(--card2);border-radius:6px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+/* Mes fiches : plus de cœur ; le logo du groupe sur la pochette */
+#v-home .card .fav-btn{display:none!important}
+#v-home .card .tile{overflow:visible!important}
+.lt-gb{position:absolute;right:-6px;bottom:-6px;width:26px;height:26px;border-radius:13px;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:2}
+.lt-gb .fsg-ic{width:20px;height:20px;color:var(--gold);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}.lt-gb .fsg-ic .f{fill:currentColor;stroke:none}
+#home-filters .filt[data-f="fav"] .fsg-ic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}#home-filters .filt[data-f="fav"] .fsg-ic .f{fill:currentColor;stroke:none}
+/* page d'un morceau : bas C */
+.dvs-dock.dvs-c{display:flex;align-items:center}
+.dvs-pill{flex:1;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 10px;border:0;border-radius:26px;background:var(--acc-soft);color:var(--cream);font:700 16px var(--sans);cursor:pointer}
+.dvs-pm{flex:none;display:flex}
+/* Découvrir : Médi + pastille cœur + le nombre de J'aime */
+.lt-lk{position:relative;display:inline-flex;align-items:center;gap:6px;font:700 13px var(--display);color:var(--cream3)}
+.lt-lk .medi{display:block;filter:grayscale(1) brightness(.8)}
+.lt-lk i{position:absolute;left:11px;bottom:-2px;width:13px;height:13px;border-radius:7px;background:var(--card3);box-shadow:0 0 0 2px var(--card);display:flex;align-items:center;justify-content:center;color:var(--cream)}
+.lt-lk i svg{fill:currentColor}
+.lt-lk{--rose:#ff5f8f}
+.lt-lk.on{color:var(--rose)}.lt-lk.on .medi{filter:none}.lt-lk.on .medi .mb{fill:var(--rose)}.lt-lk.on i{background:var(--rose);color:var(--cream)}

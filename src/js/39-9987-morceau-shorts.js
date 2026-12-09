@@ -76,9 +76,9 @@ async function dvsAdd() {
       const ov = $('ds-song'), db = ov && ov.querySelector('.dp-b'), sec = db && db.querySelector('.dvv-sec'); if (!sec) return r;
       DVS.s = s; DVS.sk = s.k || moKey(s.t, s.a);
       ov.classList.add('dvs-on');
-      db.querySelectorAll('.mo-wide, .ds-last').forEach(e => e.remove());   // « Créer ma version » passe dans le bloc du bas ; les tutos, dans la rangée du haut
+      db.querySelectorAll('.mo-wide, .ds-last').forEach(e => e.remove());   // « Créer ma version » passe dans le bloc du bas (09/12, bas C : une pilule avec Médi dedans) ; les tutos, dans la rangée du haut
       sec.insertAdjacentHTML('beforebegin', `<section class="ds-sec dvs-sec"><div class="ds-sh"><h2>Apprendre en 1 minute</h2><small>Shorts YouTube</small></div><div class="dvs-row" id="dvs-row"></div></section>`);
-      ov.querySelector('.dp-in').insertAdjacentHTML('beforeend', `<div class="dvs-dock"><span class="dvs-md">${mediSVG('contente', {size: 46})}</span><button type="button" class="dvs-cr" onclick="moCreate(${moArg({...s, k: DVS.sk})})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5h3.8L19 8.8 15.2 5 4.5 15.7z"/></svg>Créer ma version</button></div>`);
+      ov.querySelector('.dp-in').insertAdjacentHTML('beforeend', `<div class="dvs-dock dvs-c"><button type="button" class="dvs-pill" onclick="moCreate(${moArg({...s, k: DVS.sk})})"><span class="dvs-pm">${mediSVG('contente', {size: 34, anim: 'still'})}</span>Créer ma version</button></div>`);
       const LB = {lk: 'Les plus aimées', si: 'Simples', pr: 'Avec prise'};   // V4a : des puces plus courtes
       db.querySelectorAll('.dvv-chips button').forEach(b => { if (LB[b.dataset.m]) b.textContent = LB[b.dataset.m]; });
       dvsRow();
