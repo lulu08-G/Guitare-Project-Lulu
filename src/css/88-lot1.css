@@ -35,13 +35,18 @@
 .lt-lk i{position:absolute;left:11px;bottom:-2px;width:13px;height:13px;border-radius:7px;background:var(--rose);box-shadow:0 0 0 2px var(--card);display:flex;align-items:center;justify-content:center;color:var(--cream)}
 .lt-lk i svg{fill:currentColor}
 .lt-lk.on{color:var(--rose)}.lt-lk.on .medi .mb{fill:var(--rose)}
-/* Modifier, plusieurs fiches d'un même morceau : le titre = un menu déroulant des fiches */
-.ed-ta{position:relative}
-.vb-tt{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:48px;font:800 30px/1.1 var(--display);color:var(--cream)}
-.vb-tt svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--cream3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
-.vb-tt[aria-expanded=true] svg{transform:rotate(180deg)}
-.vb-menu{position:absolute;left:0;right:0;top:52px;z-index:50;background:var(--card2);border-radius:16px;padding:6px;box-shadow:0 12px 30px #000b;display:flex;flex-direction:column;gap:2px}
-.vb-menu button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:52px;padding:4px 12px;border-radius:12px}
-.vb-menu button.on{background:var(--card3)}
-.vb-l{flex:1;display:flex;flex-direction:column}.vb-l b{font:700 15px var(--sans);color:var(--cream)}.vb-l small{font:500 12px var(--sans);color:var(--cream3)}
-.vb-ck{width:10px;height:10px;border-radius:5px;background:var(--gold);flex:none}
+/* Modifier, plusieurs fiches d'un même morceau : le titre écrit tel quel (pas modifiable) */
+.vb-tt{min-height:48px;display:flex;align-items:center;font:800 30px/1.1 var(--display);letter-spacing:-.02em;color:var(--cream)}
+/* Mes fiches : une ligne par morceau, qui déroule ses fiches */
+#v-home .card.vb-hid{display:none!important}
+.vb-n{display:inline-flex;align-items:center;gap:2px;font:600 11px var(--sans);color:var(--cream);background:var(--card2);border-radius:6px;padding:1px 4px 1px 6px;margin-left:6px;white-space:nowrap}
+.vb-n svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.card.vb-grp[aria-expanded=true] .vb-n svg{transform:rotate(180deg)}
+.vb-lm{margin:-2px 0 8px 74px;display:flex;flex-direction:column;gap:2px;animation:ap2In .25s ease}
+.vb-li{display:flex;align-items:center;border-radius:14px;background:var(--card)}
+.vb-li>button:first-child{all:unset;cursor:pointer;flex:1;min-width:0;display:flex;align-items:center;min-height:52px;padding:4px 12px}
+.vb-l{flex:1;min-width:0;display:flex;flex-direction:column}.vb-l b{font:700 15px var(--sans);color:var(--cream)}.vb-l small{font:500 12px var(--sans);color:var(--cream3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Découvrir : toucher Médi = J'aime */
+.lt-lk.tap{cursor:pointer;min-height:44px;min-width:44px;margin:-12px -8px;padding:0 8px;box-sizing:border-box}
+.lt-lk.tap i{left:19px;bottom:10px}
+.lt-lk.pop .medi{animation:dvvPop .4s var(--ease-pop)}
