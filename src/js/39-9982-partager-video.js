@@ -26,7 +26,9 @@ function shvChords(s, opt) {
 /* ── chargement de la prise (vidéo ou audio) + pochette ── */
 function shvCover(s) {
   return new Promise(ok => {
-    let u = ''; try { const d = document.createElement('div'); d.innerHTML = faCover(s, 200, 36); const im = d.querySelector('img'); u = im ? im.getAttribute('src') : ''; } catch (e) {}
+    // 10/12 : une pochette d'Apple ne va pas dans une vidéo (pas de badge possible) : la pochette de Médi la remplace ; ta photo reste
+    let u = ''; try { const d = document.createElement('div'); d.innerHTML = faCover(s, 200, 36); const im = d.querySelector('img');
+      u = im && !im.dataset.ap ? im.getAttribute('src') : 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(moPochMedi(s.title, 200, 0).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')); } catch (e) {}
     if (!u) return ok(null);
     const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => ok(im); im.onerror = () => ok(null); im.src = u;
   });

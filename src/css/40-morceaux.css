@@ -28,14 +28,29 @@
 .mo-b.or{background:var(--gold)}
 .mo-b.gh{background:none;color:var(--bulle-ink);border:1px solid currentColor;opacity:.8}
 .mo-head{align-items:center}
-.mo-lis{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--cream3);text-decoration:underline;text-underline-offset:3px}
 .mp-btn.mo-wide{width:100%;flex:none}
 body.mo-said #cr-hint{display:none}
 .mo-song .dp-b{display:flex;flex-direction:column;gap:14px}
-.mo-b:focus-visible,.mo-chg:focus-visible,.mo-lis:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.mo-b:focus-visible,.mo-chg:focus-visible,.am-b:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
 .mo-art img.mo-cv{border-radius:50%}
 .mo-art .mo-n{font-size:20px}
 /* le rang sur une vraie pochette : chiffre craie dans une pastille sombre, lisible sur toutes les images */
 .ds-top img.mo-cv~.ds-n{left:8px;top:8px;min-width:30px;height:30px;padding:0 7px;border-radius:15px;background:rgba(18,16,20,.78);color:var(--cream);font-size:17px;line-height:30px;text-align:center;opacity:1}
 /* pochette au cadre clair : l'image entière, en retrait, sur un fond de la couleur du cadre */
 img.mo-cv.mo-fr{box-sizing:border-box;padding:7%;object-fit:contain}
+/* 10/12 (L1) : le badge Apple Music à côté de chaque pochette d'Apple (copie dessinée : le fichier officiel d'Apple le remplacera) */
+.am-b{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px 0 8px;border-radius:8px;background:#000;border:1px solid #6d6a72;color:#fff;text-decoration:none;flex:none;margin-top:6px;width:max-content;box-sizing:border-box}
+.am-b svg{width:14px;height:14px;fill:#fff;stroke:none}
+.am-b span{display:flex;flex-direction:column;line-height:1.05;gap:1px}
+.am-b small{font:500 7.5px var(--sans,Inter),sans-serif;letter-spacing:.02em;color:#fff}
+.am-b b{font:600 12px var(--sans,Inter),sans-serif;letter-spacing:-.01em;color:#fff}
+.am-b.s{height:26px;padding:0 7px 0 6px;gap:4px;border-radius:6px}.am-b.s svg{width:10px;height:10px}.am-b.s small{font-size:6.5px}.am-b.s b{font-size:10px}
+.am-cw{position:relative;display:inline-block;flex:none;line-height:0;vertical-align:middle}
+.am-cw>img{display:block}
+.am-b.xs{position:absolute;right:-5px;bottom:-5px;margin:0;height:20px;width:20px;padding:0;justify-content:center;border-radius:5px;box-shadow:0 0 0 2px var(--bg);cursor:pointer}
+.am-b.xs svg{width:11px;height:11px}
+.am-b.xs.xxs{height:16px;width:16px;border-radius:4px;right:-4px;bottom:-4px}.am-b.xs.xxs svg{width:9px;height:9px}
+.flr-ht .am-b{display:flex}
+.fa-am{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:14px 2px 4px}
+.fa-am small{font-size:12px;color:var(--cream3)}
+.mo-plus.mo-ini{border:0;background:var(--card2);border-radius:50%;font:800 17px var(--display);color:var(--cream)}

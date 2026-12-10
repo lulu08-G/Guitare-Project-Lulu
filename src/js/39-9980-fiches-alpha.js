@@ -4,7 +4,7 @@
    chez Apple, la pochette de Médi, ou ta photo). Le capo comme C1, mais discret et pâle (https://claude.ai/artifact/DvFqqQHkUhVbEdmCrX8gYc).
    La pochette choisie est rangée dans la fiche : s.song.artD (adresse ou petite image), s.song.medi = 1 pour la pochette de Médi. */
 const faSong = s => s.song || {k: moKey(s.title, s.artist), t: s.title, a: s.artist};
-function faCover(s, px, rad) { const so = faSong(s); return so.medi ? moPochMedi(s.title, px, rad) : moCover(Object.assign({}, so, {t: s.title, a: s.artist}), px, rad); }
+function faCover(s, px, rad, big) { const so = faSong(s); return so.medi ? moPochMedi(s.title, px, rad) : moCover(Object.assign({}, so, {t: s.title, a: s.artist}), px, rad, big); }
 const faCapo = c => c > 0 ? `<span class="fa-capo">capo ${c}</span>` : '<span class="fa-capo no">sans capo</span>';
 
 /* ── la liste : la pochette à la place de la tuile, le capo en petite étiquette pâle, « Changer la pochette » dans ⋯ ── */
@@ -23,10 +23,10 @@ async function faCovOpen(id) {
   const cur = faSong(s), mine = cur.artD || '';
   const tile = (html, on, fn, l) => `<button type="button" class="fa-ct${on ? ' on' : ''}" onclick="${fn}">${html}<small>${l}</small></button>`;
   const draw = arts => dpOpen('fa-cov', `<h2>La pochette</h2><small class="fa-sub">${esc(s.title)}${s.artist && s.artist !== '—' ? ' · ' + esc(s.artist) : ''}</small>
-    <div class="fa-grid">${arts.map(a => tile(moImg(a.u, s.title, 96, 14), !cur.medi && mine === a.u, `faCovSet('${id}','${esc(a.u)}')`, esc(a.l))).join('')}
+    <div class="fa-grid">${arts.map(a => tile(moImg(a.u, s.title, 96, 14, '', 'big'), !cur.medi && mine === a.u, `faCovSet('${id}','${esc(a.u)}')`, esc(a.l))).join('')}
       ${tile(moPochMedi(s.title, 96, 14), !!cur.medi, `faCovSet('${id}','medi')`, 'La pochette de Médi')}
       ${tile(`<span class="fa-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-9 8"/></svg></span>`, mine.startsWith('data:'), `faCovPhoto('${id}')`, 'Ma photo')}</div>
-    ${arts.length ? '' : `<p class="fa-sub">${navigator.onLine === false ? 'Hors ligne : les pochettes de l’album reviendront avec internet.' : 'Je cherche les pochettes de l’album…'}</p>`}`, 'mp-full');
+    ${arts.length ? `<div class="fa-am">${amBadge(s.title, s.artist, cur.url)}<small>Les pochettes de l’album viennent d’Apple Music.</small></div>` : `<p class="fa-sub">${navigator.onLine === false ? 'Hors ligne : les pochettes de l’album reviendront avec internet.' : 'Je cherche les pochettes de l’album…'}</p>`}`, 'mp-full');
   draw(cur.artD && !cur.artD.startsWith('data:') ? [{u: cur.artD, l: 'Celle-ci'}] : []);
   if (navigator.onLine === false) return;
   try {   // les éditions trouvées chez Apple pour ce titre et cet artiste
@@ -38,8 +38,8 @@ async function faCovOpen(id) {
 }
 async function faCovSet(id, u) {
   const s = sheets.find(x => x.id === id); if (!s) return;
-  s.song = Object.assign({}, faSong(s)); delete s.song.medi; delete s.song.artD;
-  if (u === 'medi') s.song.medi = 1; else s.song.artD = u;
+  s.song = Object.assign({}, faSong(s)); delete s.song.medi; delete s.song.artD; delete s.song.ph;
+  if (u === 'medi') s.song.medi = 1; else { s.song.artD = u; if (u.startsWith('data:')) s.song.ph = 1; }   // ph : ta photo (pas de badge Apple)
   s.updatedAt = Date.now(); await DB.put('sheets', clone(s));
   dpClose($('fa-cov')); renderHome(); toast('Pochette changée.');
 }
