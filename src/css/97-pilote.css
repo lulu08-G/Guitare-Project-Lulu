@@ -1,0 +1,53 @@
+/* ═══════ Labo : juger le pilote « 1 tuto = 1 fiche » (10/12, mode test, 39-99999999-pilote.js) ═══════ */
+.pil{padding-bottom:28px}
+.pil-sub{font-size:14px;color:var(--cream2);line-height:1.45;margin:4px 0 16px}
+.pil-cnt{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--cream2);margin:0 0 8px}
+.pil-cnt b{font-family:var(--display);font-size:18px;color:var(--cream)}
+.pil-bar{flex:1;height:6px;border-radius:3px;background:var(--card2);overflow:hidden}
+.pil-bar i{display:block;height:100%;background:var(--gold);border-radius:3px}
+.pil-h{font-family:var(--display);font-size:16px;font-weight:700;margin:24px 0 8px;display:flex;align-items:center;gap:8px}
+.pil-h span{font-size:12px;font-weight:600;color:var(--cream2);background:var(--card2);border-radius:999px;padding:2px 8px}
+.pil-row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 10px;margin:0 0 6px;border:0;border-radius:14px;background:var(--card);color:var(--cream);text-align:left;font:inherit;cursor:pointer}
+.pil-row img{width:56px;height:42px;object-fit:cover;border-radius:8px;flex:none;background:var(--card2)}
+.pil-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pil-rt b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pil-rt small{font-size:12px;color:var(--cream2)}
+.pil-rt em{font-style:normal}
+.pil-row.done .pil-rt em{color:var(--gold)}
+.pil-chev{color:var(--cream2);font-size:20px;flex:none}
+.pil-foot{margin-top:24px;display:flex;justify-content:center}
+.pil-btn{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--cream);color:var(--bg);font:600 14px var(--sans);cursor:pointer}
+.pil-btn.g{background:var(--card2);color:var(--cream)}
+.pil-top{display:flex;align-items:center;gap:8px;margin:4px 0 6px}
+.pil-top small{font-size:13px;color:var(--cream2)}
+.pil-bk{width:44px;height:44px;margin-left:-10px;border:0;border-radius:50%;background:none;color:var(--cream);display:grid;place-items:center;cursor:pointer}
+.pil-t{font-family:var(--display);font-size:24px;line-height:1.15;margin:0}
+.pil-t small{display:block;font-family:var(--sans);font-size:14px;font-weight:400;color:var(--cream2);margin-top:2px}
+.pil-v{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
+.pil-vb,.pil-vn{font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;background:var(--card2);color:var(--cream)}
+.pil-vb.v-vert{box-shadow:inset 0 0 0 1.5px var(--cream)}
+.pil-vb.v-orange{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--gold)}
+.pil-vb.v-rouge,.pil-vn{color:var(--cream2)}
+.pil-vid{width:min(100%,280px);aspect-ratio:9/16;margin:0 auto;border-radius:16px;overflow:hidden;background:var(--card)}
+.pil-vid iframe{width:100%;height:100%;border:0;display:block}
+.pil-vt{font-size:12px;color:var(--cream2);text-align:center;margin:8px 0 0;line-height:1.4;overflow-wrap:anywhere}
+.pil-vt a{color:var(--cream)}
+.pil-sec,.pil-av{margin-top:24px}
+.pil-sec h2,.pil-av h2{font-family:var(--display);font-size:16px;font-weight:700;margin:0 0 8px}
+.pil-sec ul,.pil-av ul{margin:0;padding-left:18px;font-size:14px;line-height:1.45;color:var(--cream2)}
+.pil-sec li,.pil-av li{margin-bottom:4px}
+.pil-av{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.pil-av h2{color:var(--gold)}
+.pil-av ul{color:var(--cream)}
+.pil-conf{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--cream2);margin-top:8px}
+.pil-conf b{color:var(--cream)}
+.pil-pv{background:var(--paper,#fff);border-radius:12px;overflow:hidden;padding:1px}
+.pil-pv .pg.pf2.ck1-pg2{width:192mm;min-height:0;height:auto;padding:5mm;overflow:visible;margin:0;box-shadow:none}
+.pil-err{font-size:13px;color:var(--gold);padding:12px;margin:0}
+.pil-fa{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pil-q{font-size:14px;color:var(--cream2);margin:0 0 10px}
+.pil-ch{display:flex;gap:8px;flex-wrap:wrap}
+.pil-ch button{flex:1 1 0;min-width:96px;min-height:44px;border:0;border-radius:999px;background:var(--card2);color:var(--cream);font:600 14px var(--sans);cursor:pointer}
+.pil-ch button[aria-pressed="true"]{background:var(--gold);color:var(--on-accent,#121014)}
+#pil-note{width:100%;margin-top:10px;min-height:76px;padding:10px 12px;border:0;border-radius:12px;background:var(--card);color:var(--cream);font:14px/1.4 var(--sans);resize:vertical;box-sizing:border-box}
+.pil-nav{display:flex;gap:8px;justify-content:space-between;margin-top:24px}

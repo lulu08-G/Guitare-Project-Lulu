@@ -31,7 +31,13 @@ Les noms des menus de Supabase et de Google changent parfois un peu : cherche le
      <p>Il marche 1 heure. Si tu n'as rien demandé, ignore cet e-mail.</p>
      ```
    - **Magic Link** : le même sujet et le même message.
-4. Plus tard, avant les stores : un vrai service d'envoi d'e-mails (Emails › SMTP Settings). L'envoi gratuit de Supabase est limité à quelques e-mails par heure : assez pour tester, pas pour la sortie.
+4. **Envoyer les codes depuis le Gmail de l'appli** (10 min, avant de donner l'appli à des testeurs). L'envoi gratuit de Supabase n'écrit qu'aux adresses de l'équipe du projet, et seulement quelques fois par heure : les testeurs ne recevraient pas leur code.
+   - Sur le compte Gmail de l'appli : myaccount.google.com › **Sécurité** › active la **validation en deux étapes**, puis cherche « **Mots de passe des applications** » › crée-en un nommé « Supabase ». Google affiche 16 lettres : c'est ce mot de passe qui servira, pas celui du compte. Ne l'envoie à personne, même pas à moi.
+   - Supabase › **Authentication** › **Emails** › **SMTP Settings** › « Enable custom SMTP » :
+     - adresse de l'expéditeur : le Gmail de l'appli ; nom de l'expéditeur : « Guitar Memory » ;
+     - hôte : `smtp.gmail.com` ; port : `465` ;
+     - nom d'utilisateur : le Gmail de l'appli ; mot de passe : les 16 lettres.
+   - Gmail envoie quelques centaines d'e-mails par jour : assez pour les tests. Avant les stores, on prendra un vrai service d'envoi avec un nom de domaine.
 
 ### Étape 2. Les adresses de retour (3 min)
 1. Ouvre l'appli sur ton téléphone et recopie l'adresse de la barre du navigateur, sans le `?beta`. C'est sans doute `https://lulu08-g.github.io/Guitare-Project-Lulu/`.
@@ -41,16 +47,16 @@ Les noms des menus de Supabase et de Google changent parfois un peu : cherche le
 
 ### Étape 3. Google (10 à 15 min, le plus long)
 
-**A. Chez Google** : console.cloud.google.com, avec ton compte Google.
+**A. Chez Google** : console.cloud.google.com, connecté avec **le Gmail de l'appli** (c'est lui qui sera le propriétaire, pas ton compte perso).
 1. En haut, choisis un projet, puis « Nouveau projet ». Nom : « Guitar Memory ». Créer.
 2. Menu › **API et services** › **Écran de consentement OAuth** (ou « Google Auth Platform »). Remplis :
    - nom de l'appli : « Guitar Memory » ;
-   - e-mail d'assistance : ton adresse ;
+   - e-mail d'assistance : le Gmail de l'appli (les utilisateurs le voient quand ils se connectent) ;
    - public : **Externe** ;
-   - tes coordonnées.
+   - coordonnées du développeur : le Gmail de l'appli.
 
    Ne mets **pas** de logo pour l'instant : un logo oblige Google à vérifier l'appli, ce qui prend des jours.
-3. **Audience** (ou « Utilisateurs test ») : ajoute ton adresse Gmail. Tant que l'appli est « En test », seuls ces comptes peuvent se connecter. On la passera « En production » avant les stores.
+3. **Audience** (ou « Utilisateurs test ») : ajoute ton Gmail perso, le Gmail de l'appli et celui de chaque testeur (100 au plus). Tant que l'appli est « En test », seuls ces comptes peuvent se connecter. On la passera « En production » avant les stores.
 4. **Clients** (ou « Identifiants » › « Créer des identifiants » › « ID client OAuth ») :
    - type : **Application Web** ;
    - nom : « Guitar Memory web » ;
@@ -84,13 +90,10 @@ Les noms des menus de Supabase et de Google changent parfois un peu : cherche le
 Il y a **deux choses différentes**, à ne pas mélanger dans la même table :
 
 1. **Le carnet de chacun** : ses fiches, privées. Chacun ne lit et n'écrit que les siennes.
-2. **La base de fiches de l'équipe** : les fiches Médi « Officiel » de Découvrir. Lisible par tous, écrite seulement par nous (tableau de bord ou clé secrète côté serveur, jamais depuis l'appli).
+2. **La base de fiches de l'équipe** : les fiches Médi « Officiel » de Découvrir. **Faite par ton agent Supabase (10/12)** : table `fiches_medi`, script `supabase/migrations/20261210120000_fiches_medi.sql`, explications `docs/supabase-fiches.md`. Lisible par tous, écrite seulement par nous (tableau de bord ou clé secrète côté serveur, jamais depuis l'appli). Une fiche y est rangée dans la colonne `fiche` au format de l'appli, sans conversion. L'appli ne la lit pas encore : d'abord juger le pilote (Labo › « Fiches de Médi », mode test).
 
-**Le format d'une fiche** = celui du fichier de sauvegarde de l'appli (Réglages › Mes fiches › Sauvegarder) : un objet `{app:'gms', v:3, kind:'backup', sheets:[…]}`. Chaque élément de `sheets` est une fiche complète : `title`, `artist`, `capo`, `tempo`, `parts` (accords, rythme, arpège…), `memo`, `links`, `song` (pochette)… Pour que l'appli lise les fiches de ton agent sans conversion, il faut qu'il range **une fiche de ce format** dans une colonne `data` (jsonb). Le plus simple : demande-lui d'écrire dans le dépôt (`docs/`) les tables qu'il a créées, et je branche l'appli dessus.
-
-### Brouillon du script (ne pas lancer avant d'avoir vu ce que ton agent a créé)
+**Le carnet de chacun** (table `fiches`, privée) reste à créer, au moment de la synchro. Brouillon :
 ```sql
--- 1. Le carnet de chacun (privé)
 create table public.fiches (
   id text not null,
   user_id uuid not null default auth.uid() references auth.users on delete cascade,
@@ -104,18 +107,6 @@ create policy "fiches : les miennes (lire)" on public.fiches for select using ((
 create policy "fiches : les miennes (ajouter)" on public.fiches for insert with check ((select auth.uid()) = user_id);
 create policy "fiches : les miennes (changer)" on public.fiches for update using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 create policy "fiches : les miennes (supprimer)" on public.fiches for delete using ((select auth.uid()) = user_id);
-
--- 2. La base de l'équipe (lecture pour tous, écriture par le tableau de bord seulement)
-create table public.fiches_equipe (
-  id text primary key,
-  titre text not null,
-  artiste text,
-  data jsonb not null,
-  publiee boolean not null default false,
-  updated_at timestamptz not null default now()
-);
-alter table public.fiches_equipe enable row level security;
-create policy "équipe : lecture des fiches publiées" on public.fiches_equipe for select using (publiee);
 ```
 
 **Les prises (audio, vidéo)** iront plus tard dans un espace de fichiers privé (Storage, dossier `prises/<ton id>/…`). L'offre gratuite de Supabase ne donne que 1 Go de fichiers pour **tous** les utilisateurs : au début, on synchronise les fiches seulement, les prises restent dans le téléphone.
