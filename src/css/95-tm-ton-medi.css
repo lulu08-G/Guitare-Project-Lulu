@@ -361,12 +361,12 @@
 .tm .tprf-boite .bx{display:block;transform-origin:50% 12%}
 .tm .tprf-boite svg{display:block;width:40px;height:40px}
 .tm .tprf-boite em{position:absolute;top:0;right:0;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--gold);color:var(--ink);font:800 12px/20px var(--display);font-style:normal;text-align:center}
-/* 10/12 soir (Lucas) : la boîte fait signe toutes les 5 s (saut, balance, halo) pour qu'on voie qu'elle se touche */
-.tm .tprf-boite .bx{animation:prfAppel 5s ease-in-out 2.2s infinite}
-.tm .tprf-boite::before{content:'';position:absolute;inset:2px;z-index:-1;border-radius:16px;border:2px solid var(--gold);opacity:0;pointer-events:none;animation:prfHalo 5s ease-out 2.2s infinite}
-.tm .tprf-cadre.arrive .tprf-boite .bx{animation:prfBalance 1.25s var(--ease-saut) .35s 1,prfAppel 5s ease-in-out 3s infinite}
-@keyframes prfAppel{0%,76%,100%{transform:none}81%{transform:translateY(-7px) rotate(-10deg)}86%{transform:translateY(0) rotate(9deg)}90%{transform:rotate(-6deg)}94%{transform:rotate(3deg)}}
-@keyframes prfHalo{0%,78%{opacity:0;transform:scale(.8)}84%{opacity:.75;transform:scale(1)}100%{opacity:0;transform:scale(1.4)}}
+/* 10/12 soir (Lucas, V1 « plus souvent ») : la boîte fait signe toutes les 2,6 s (saut, balance, halo) pour qu'on voie qu'elle se touche */
+.tm .tprf-boite .bx{animation:prfAppel 2.6s ease-in-out 1.2s infinite}
+.tm .tprf-boite::before{content:'';position:absolute;inset:2px;z-index:-1;border-radius:16px;border:2px solid var(--gold);opacity:0;pointer-events:none;animation:prfHalo 2.6s ease-out 1.2s infinite}
+.tm .tprf-cadre.arrive .tprf-boite .bx{animation:prfBalance 1.25s var(--ease-saut) .35s 1,prfAppel 2.6s ease-in-out 1.8s infinite}
+@keyframes prfAppel{0%,50%,100%{transform:none}9%{transform:translateY(-8px) rotate(-10deg)}19%{transform:translateY(0) rotate(9deg)}28%{transform:rotate(-6deg)}37%{transform:rotate(3deg)}}
+@keyframes prfHalo{0%{opacity:0;transform:scale(.8)}10%{opacity:.75;transform:scale(1)}45%,100%{opacity:0;transform:scale(1.4)}}
 @media(prefers-reduced-motion:reduce){.tm .tprf-boite .bx,.tm .tprf-boite::before{animation:none!important}}
 @keyframes prfBalance{0%{transform:rotate(0)}20%{transform:rotate(-12deg)}45%{transform:rotate(10deg)}65%{transform:rotate(-6deg)}82%{transform:rotate(4deg)}100%{transform:none}}
 .tm .tprf-cadre.regarde .medi .mc{animation:prfRegard 1.5s ease-in-out 1 both}
