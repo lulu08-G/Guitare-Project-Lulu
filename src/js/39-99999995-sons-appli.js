@@ -12,24 +12,24 @@ const SN_R = n => 2 ** (n / 12), SN_OPEN = [40, 45, 50, 55, 59, 64];
 /* les recettes, note pour note comme la maquette ; d = durée en s (pour « un son à la fois »), v = la vibration (ms) ;
    low = un son de fond (bulle, promenade) : il cède la place à un son plus précis */
 const SN_REC = {
-  bulle:   {d: .3,  low: 1, v: [10],  r: P => P.c('toc3', 0, .5)},
-  erreur:  {d: .3,  v: [22],         r: P => P.c('slap', 0, .75)},
-  garde:   {d: 2.4, v: [10, 50, 18], r: P => P.c('solChord', 0, .5, {dur: 2.3, fade: 1.1})},
-  supprime:{d: .7,  v: [10, 100, 10, 130, 20], r: P => { P.n(SN_M.D4, 0, .1, .2); P.n(SN_M.G3, .11, .1, .22); P.c('chk', .25, .35); }},
-  annule:  {d: .8,  v: [10, 90, 10],  r: P => { P.n(SN_M.G3, 0, .1, .2); P.n(SN_M.D4, .1, .11, .6); }},
-  coche:   {d: .2,  v: [10],          r: P => P.c('chk', 0, .3, {hp: 900})},
-  decoche: {d: .2,  v: [10],          r: P => P.c('chk', 0, .26, {rate: .72, hp: 500})},
-  epingle: {d: .3,  v: [14],         r: P => P.c('toc1', 0, .7)},
-  pret:    {d: 1.9, v: [10, 50, 18], r: P => P.c('doChord', 0, .6, {fade: .5})},
-  aime:    {d: .5,  v: [14, 176, 10], r: P => { P.c('toc1', 0, .65); P.c('toc3', .19, .5); }},
-  defi:    {d: 2.9, v: [10, 70, 10, 70, 10, 70, 10, 70, 10, 110, 30], r: P => {
+  bulle:   {d: .3,  low: 1, muet: 1, v: null,  r: P => P.c('toc3', 0, .5)},
+  erreur:  {d: .3,  v: [40, 60, 40],         r: P => P.c('slap', 0, .75)},
+  garde:   {d: 2.4, v: [25, 45, 40], r: P => P.c('solChord', 0, .5, {dur: 2.3, fade: 1.1})},
+  supprime:{d: .7,  v: [25, 85, 25, 115, 40], r: P => { P.n(SN_M.D4, 0, .1, .2); P.n(SN_M.G3, .11, .1, .22); P.c('chk', .25, .35); }},
+  annule:  {d: .8,  v: [25, 75, 25],  r: P => { P.n(SN_M.G3, 0, .1, .2); P.n(SN_M.D4, .1, .11, .6); }},
+  coche:   {d: .2,  v: [20],          r: P => P.c('chk', 0, .3, {hp: 900})},
+  decoche: {d: .2,  v: [20],          r: P => P.c('chk', 0, .26, {rate: .72, hp: 500})},
+  epingle: {d: .3,  v: [30],         r: P => P.c('toc1', 0, .7)},
+  pret:    {d: 1.9, v: [25, 45, 40], r: P => P.c('doChord', 0, .6, {fade: .5})},
+  aime:    {d: .5,  v: [30, 160, 25], r: P => { P.c('toc1', 0, .65); P.c('toc3', .19, .5); }},
+  defi:    {d: 2.9, v: [25, 55, 25, 55, 25, 55, 25, 55, 25, 95, 60], r: P => {
     [SN_M.G3, SN_M.B3, SN_M.D4, SN_M.G4, SN_M.B4].forEach((m, i) => P.n(m, i * .08, .09 + i * .006, .5));
     P.c('solChord', .44, .6, {dur: 2.4, fade: 1.2}); P.c('harmB', .68, .3, {dur: 1.4, fade: .8}); P.c('harmB', .84, .34, {rate: SN_R(3), dur: 1.3, fade: .8}); }},
-  cadeau:  {d: 1.3, v: [10, 50, 10, 50, 10, 50, 14], r: P => [SN_M.G4, SN_M.B4, SN_M.D5, SN_M.G5].forEach((m, i) => P.n(m, i * .06, .09, i === 3 ? .9 : .3))},
-  accorde: {d: 3,   v: [10, 75, 10, 75, 10, 75, 10, 75, 10, 75, 16], r: P => SN_OPEN.forEach((m, i) => P.n(m, i * .085, .085, 2.3 - i * .085))},
-  prise:   {d: 1,   v: [10, 90, 16], r: P => { P.n(SN_M.D4, 0, .1, .2); P.n(SN_M.G4, .1, .11, .8); }},
-  medi:    {d: .8,  v: [10],          r: (P, k) => P.n([SN_M.G3, SN_M.B3, SN_M.D4, SN_M.E4, SN_M.G4, SN_M.B4][k % 6], 0, .1, .7)},
-  pas:     {d: .25, low: 1, v: null, r: (P, k) => P.n([SN_M.G3, SN_M.B3, SN_M.D4, SN_M.E4][k % 4], 0, .05, .18, {lp: 1800})}
+  cadeau:  {d: 1.3, v: [25, 35, 25, 35, 25, 35, 40], r: P => [SN_M.G4, SN_M.B4, SN_M.D5, SN_M.G5].forEach((m, i) => P.n(m, i * .06, .09, i === 3 ? .9 : .3))},
+  accorde: {d: 3,   v: [25, 60, 25, 60, 25, 60, 25, 60, 25, 60, 40], r: P => SN_OPEN.forEach((m, i) => P.n(m, i * .085, .085, 2.3 - i * .085))},
+  prise:   {d: 1,   v: [25, 75, 40], r: P => { P.n(SN_M.D4, 0, .1, .2); P.n(SN_M.G4, .1, .11, .8); }},
+  medi:    {d: .8,  v: [20],          r: (P, k) => P.n([SN_M.G3, SN_M.B3, SN_M.D4, SN_M.E4, SN_M.G4, SN_M.B4][k % 6], 0, .1, .7)},
+  pas:     {d: .25, low: 1, muet: 1, v: [20], r: (P, k) => P.n([SN_M.G3, SN_M.B3, SN_M.D4, SN_M.E4][k % 4], 0, .05, .18, {lp: 1800})}
 };
 const snOff = k => !!LS.get(k, false);
 const snGest = () => { try { return navigator.userActivation ? !!navigator.userActivation.hasBeenActive : SN.gest; } catch (e) { return false; } };
@@ -137,7 +137,7 @@ function son(nom, k, o) {
     if (R.low && SN.precAt && now - SN.precAt < (nom === 'bulle' ? Math.min(900, SN.precD) : SN.precD)) return false;   // un son précis vient de partir : la bulle et la promenade se taisent
     if (nom === 'pas') { if (now - SN.pas < 200 || sonJoue()) return false; SN.pas = now; }
     if (R.v) vibre(R.v, {force: o.force});
-    if (snOff('gms_nosons')) return false;
+    if (R.muet || snOff('gms_nosons')) return false;   // muet : plus de son pour la bulle ni la promenade (Lucas, 10/12 : trop de sons), la promenade garde un petit tic sous le doigt
     if (nom === 'bulle' && sonJoue()) return false;   // sous la musique (métronome, prise), la bulle garde sa vibration mais se tait
     const ac = audio();
     if (ac.state === 'suspended') { ac.resume().catch(() => {}); return false; }   // pas de geste ou téléphone en veille : on ne fait rien
