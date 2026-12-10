@@ -6898,15 +6898,26 @@ body #v-ed .ed-ta .nf-row>.ed-in,.nf-row>.vb-tt{flex:1 1 auto;width:auto;min-wid
 .ga-ln{margin-top:4px}
 .gp2::-webkit-scrollbar{display:none}
 /* 10/12, retours de Lucas */
-/* Mon coffre : « M'enregistrer » sur une ligne, la bascule Audio / Vidéo dessous, sur toute la largeur (le texte n'est plus caché) */
-.cof-rec{flex-wrap:wrap;gap:8px;padding:8px 10px 10px}
-.cof-rb{flex:1 1 100%;min-height:48px}
-.cc1-sw{flex:1 1 100%;height:48px;padding:3px;border-radius:24px}
-.cc1-sw button{flex:1;width:auto;min-height:42px;padding:0 0 0 22px;border-radius:21px;font-size:14px}
-.cc1-sw .th{top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:21px;transition:transform .35s cubic-bezier(.3,1.25,.5,1)}
-.cc1-sw.vid .th{transform:translateX(100%)}
-.cc1-sw .dot{left:calc(25% - 22px);transition:left .35s cubic-bezier(.3,1.25,.5,1),width .3s,height .3s,border-radius .3s}
-.cc1-sw.vid .dot{left:calc(75% - 34px)}
+/* Mon coffre : « M'enregistrer » sur une ligne ; Médi porte le micro ou la caméra en chapeau et tourne au toucher (audio ↔ vidéo) */
+.cof-rec.ccm-w{flex-wrap:nowrap;gap:4px;padding:6px 8px 6px 6px}
+.ccm{position:relative;flex:none;width:60px;height:64px;padding:0;border:0;background:none;cursor:pointer;border-radius:18px;perspective:200px;color:var(--bg)}
+.ccm:active{transform:scale(.95)}
+.ccm:focus-visible{outline:2px solid var(--bg);outline-offset:2px}
+.ccm .mk{position:absolute;left:10px;bottom:4px;display:flex}
+.ccm .mk.hop{animation:flrTurn .55s cubic-bezier(.3,1.3,.5,1)}
+.ccm .car{position:absolute;left:0;right:0;top:0;height:28px}
+.ccm .hc{position:absolute;left:21px;top:2px;display:flex;transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .4s}
+.ccm .hc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ccm .c1,.ccm-w.vid .ccm .c2{z-index:2;transform:none;opacity:1}
+.ccm .c2,.ccm-w.vid .ccm .c1{z-index:1;transform:translate(15px,-2px) scale(.55);opacity:.3}
+.ccm-w.ready .ccm .c1,.ccm-w.ready .ccm .c2{transition-delay:.1s}
+.ccm-w.vid .ccm .c2,.ccm-w:not(.vid) .ccm .c1{animation:ccmHat .5s ease-in-out .45s 2 alternate}
+@keyframes ccmHat{from{rotate:0deg}to{rotate:-8deg}}
+.ccm-w .cof-rb{flex:1;min-width:0;justify-content:space-between;gap:8px;min-height:56px;padding:2px 4px 2px 2px}
+.ccm-w .cof-rb .tx{min-width:0}
+.ccm-w .cof-rb small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccm-rd{flex:none;width:40px;height:40px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 4px var(--bg) inset,0 0 0 0 var(--terra)}
+@media(prefers-reduced-motion:reduce){.ccm .mk.hop,.ccm .hc{animation:none!important;transition:none}}
 /* les filtres : une seule barre, centrée, un curseur qui glisse */
 .cc1-flt{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:3px;border-radius:22px;background:var(--card2);overflow:visible}
 .cc1-flt .th{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px) / 4);border-radius:19px;background:var(--cream);transform:translateX(calc(var(--k, 0) * 100%));transition:transform .35s cubic-bezier(.3,1.25,.5,1)}
@@ -25158,17 +25169,25 @@ function cofHTML() {
   return `<div class="cof-tools">
       <button type="button" class="cof-tool" onclick="go('tuner')"><span class="ic acc-w">${COF_TUN}</span><span><b>Accordeur</b><small>Mi La Ré Sol Si Mi</small></span></button>
       <button type="button" class="cof-tool" onclick="cofMetro()"><span class="ic">${COF_MET()}</span><span><b>Métronome</b><small>Médi et la bande</small></span></button></div>
-    <div class="cof-rec"><button type="button" class="cof-rb" id="cof-rb" onclick="cofRec()"><span class="rd">${mediSVG('contente', {size: 40, anim: 'blink'})}</span><span class="tx"><b>M’enregistrer</b><small>sans créer de fiche</small></span></button>
-      <div class="cc1-sw${vid ? ' vid' : ''}" id="cc1-sw" role="radiogroup" aria-label="Audio ou vidéo"><span class="th"></span>${[['audio', 'Audio'], ['video', 'Vidéo']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${kind === k}" onclick="cofKind('${k}')">${l}</button>`).join('')}<span class="dot" aria-hidden="true">${CC1_SVG.cam}</span></div></div>
+    <div class="cof-rec ccm-w${vid ? ' vid' : ''}" id="cc1-sw">
+      <button type="button" class="ccm" onclick="cofKind(LS.get('gms_cof_k', 'audio') === 'video' ? 'audio' : 'video')" aria-label="${vid ? 'En vidéo : toucher pour passer en audio' : 'En audio : toucher pour passer en vidéo'}"><span class="car"><span class="hc c1">${CCM_IC.mic}</span><span class="hc c2">${CCM_IC.cam}</span></span><span class="mk">${mediSVG('contente', {size: 40, anim: 'blink'})}</span></button>
+      <button type="button" class="cof-rb" id="cof-rb" onclick="cofRec()"><span class="tx"><b>M’enregistrer</b><small id="ccm-sub">${vid ? 'en vidéo' : 'en audio'}, sans créer de fiche</small></span><span class="ccm-rd" aria-hidden="true"></span></button></div>
     <div class="cc1-sum"><div><b>${all.length}</b><small>prise${all.length > 1 ? 's' : ''}</small></div><div><b>${sec ? cc1Time(sec) : '0 min'}</b><small>de jeu</small></div><div><b>${libres}</b><small>libre${libres > 1 ? 's' : ''}</small></div></div>
     <div class="cc1-flt" role="group" aria-label="Filtrer les prises" style="--k:${['all', 'audio', 'video', 'free'].indexOf(CC1.f)}"><span class="th" aria-hidden="true"></span>${[['all', 'Toutes'], ['audio', 'Audio'], ['video', 'Vidéo'], ['free', 'Libres']].map(([k, l]) => `<button type="button" aria-pressed="${CC1.f === k}" class="${CC1.f === k ? 'on' : ''}" onclick="cc1Filter('${k}')">${l}</button>`).join('')}</div>
     <div id="cc1-list">${cc1List()}</div>`;
 }
+/* 10/12 (Lucas) : plus de bascule Audio / Vidéo : Médi porte le micro ou la caméra en chapeau et tourne au toucher (comme le lecteur) */
+const CCM_IC = {
+  mic: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7.2" y="2.2" width="5.6" height="9.6" rx="2.8"/><path d="M4.4 9.6a5.6 5.6 0 0 0 11.2 0M10 15.2v2.6"/></svg>',
+  cam: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.8" y="5.6" width="11" height="9" rx="2.4"/><path d="M12.8 9.2l5.2-2.6v7.2l-5.2-2.6"/></svg>'};
 function cofKind(k) {
   LS.set('gms_cof_k', k);
   const w = $('cc1-sw'); if (!w) return;
-  w.classList.toggle('vid', k === 'video');
-  w.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-checked', (i === 1) === (k === 'video')));
+  w.classList.add('ready'); w.classList.toggle('vid', k === 'video');
+  const b = w.querySelector('.ccm'), mk = w.querySelector('.ccm .mk'), sub = $('ccm-sub');
+  if (b) b.setAttribute('aria-label', k === 'video' ? 'En vidéo : toucher pour passer en audio' : 'En audio : toucher pour passer en vidéo');
+  if (sub) sub.textContent = (k === 'video' ? 'en vidéo' : 'en audio') + ', sans créer de fiche';
+  if (mk) { mk.classList.remove('hop'); void mk.offsetWidth; mk.classList.add('hop'); }
 }
 function cc1Filter(k) {
   CC1.f = k; const f = document.querySelector('.cc1-flt'); if (f) f.style.setProperty('--k', ['all', 'audio', 'video', 'free'].indexOf(k));

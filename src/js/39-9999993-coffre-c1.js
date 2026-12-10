@@ -38,17 +38,25 @@ function cofHTML() {
   return `<div class="cof-tools">
       <button type="button" class="cof-tool" onclick="go('tuner')"><span class="ic acc-w">${COF_TUN}</span><span><b>Accordeur</b><small>Mi La Ré Sol Si Mi</small></span></button>
       <button type="button" class="cof-tool" onclick="cofMetro()"><span class="ic">${COF_MET()}</span><span><b>Métronome</b><small>Médi et la bande</small></span></button></div>
-    <div class="cof-rec"><button type="button" class="cof-rb" id="cof-rb" onclick="cofRec()"><span class="rd">${mediSVG('contente', {size: 40, anim: 'blink'})}</span><span class="tx"><b>M’enregistrer</b><small>sans créer de fiche</small></span></button>
-      <div class="cc1-sw${vid ? ' vid' : ''}" id="cc1-sw" role="radiogroup" aria-label="Audio ou vidéo"><span class="th"></span>${[['audio', 'Audio'], ['video', 'Vidéo']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${kind === k}" onclick="cofKind('${k}')">${l}</button>`).join('')}<span class="dot" aria-hidden="true">${CC1_SVG.cam}</span></div></div>
+    <div class="cof-rec ccm-w${vid ? ' vid' : ''}" id="cc1-sw">
+      <button type="button" class="ccm" onclick="cofKind(LS.get('gms_cof_k', 'audio') === 'video' ? 'audio' : 'video')" aria-label="${vid ? 'En vidéo : toucher pour passer en audio' : 'En audio : toucher pour passer en vidéo'}"><span class="car"><span class="hc c1">${CCM_IC.mic}</span><span class="hc c2">${CCM_IC.cam}</span></span><span class="mk">${mediSVG('contente', {size: 40, anim: 'blink'})}</span></button>
+      <button type="button" class="cof-rb" id="cof-rb" onclick="cofRec()"><span class="tx"><b>M’enregistrer</b><small id="ccm-sub">${vid ? 'en vidéo' : 'en audio'}, sans créer de fiche</small></span><span class="ccm-rd" aria-hidden="true"></span></button></div>
     <div class="cc1-sum"><div><b>${all.length}</b><small>prise${all.length > 1 ? 's' : ''}</small></div><div><b>${sec ? cc1Time(sec) : '0 min'}</b><small>de jeu</small></div><div><b>${libres}</b><small>libre${libres > 1 ? 's' : ''}</small></div></div>
     <div class="cc1-flt" role="group" aria-label="Filtrer les prises" style="--k:${['all', 'audio', 'video', 'free'].indexOf(CC1.f)}"><span class="th" aria-hidden="true"></span>${[['all', 'Toutes'], ['audio', 'Audio'], ['video', 'Vidéo'], ['free', 'Libres']].map(([k, l]) => `<button type="button" aria-pressed="${CC1.f === k}" class="${CC1.f === k ? 'on' : ''}" onclick="cc1Filter('${k}')">${l}</button>`).join('')}</div>
     <div id="cc1-list">${cc1List()}</div>`;
 }
+/* 10/12 (Lucas) : plus de bascule Audio / Vidéo : Médi porte le micro ou la caméra en chapeau et tourne au toucher (comme le lecteur) */
+const CCM_IC = {
+  mic: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7.2" y="2.2" width="5.6" height="9.6" rx="2.8"/><path d="M4.4 9.6a5.6 5.6 0 0 0 11.2 0M10 15.2v2.6"/></svg>',
+  cam: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.8" y="5.6" width="11" height="9" rx="2.4"/><path d="M12.8 9.2l5.2-2.6v7.2l-5.2-2.6"/></svg>'};
 function cofKind(k) {
   LS.set('gms_cof_k', k);
   const w = $('cc1-sw'); if (!w) return;
-  w.classList.toggle('vid', k === 'video');
-  w.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-checked', (i === 1) === (k === 'video')));
+  w.classList.add('ready'); w.classList.toggle('vid', k === 'video');
+  const b = w.querySelector('.ccm'), mk = w.querySelector('.ccm .mk'), sub = $('ccm-sub');
+  if (b) b.setAttribute('aria-label', k === 'video' ? 'En vidéo : toucher pour passer en audio' : 'En audio : toucher pour passer en vidéo');
+  if (sub) sub.textContent = (k === 'video' ? 'en vidéo' : 'en audio') + ', sans créer de fiche';
+  if (mk) { mk.classList.remove('hop'); void mk.offsetWidth; mk.classList.add('hop'); }
 }
 function cc1Filter(k) {
   CC1.f = k; const f = document.querySelector('.cc1-flt'); if (f) f.style.setProperty('--k', ['all', 'audio', 'video', 'free'].indexOf(k));
