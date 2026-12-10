@@ -115,7 +115,7 @@ function shvRender(x, H, t) {
     x.textAlign = 'left';
   }
   if (SHV.medi) {
-    shMedi(x, 72 + 30, Lh.sig - 12, 70); x.fillStyle = SH_C.cream; x.font = shFont(800, 38, 'd'); x.fillText('Guitar Memory', 72 + 82, Lh.sig);
+    tmSig(x, 72 + 30, Lh.sig - 12, 70); x.fillStyle = SH_C.cream; x.font = shFont(800, 38, 'd'); x.fillText('Guitar Memory', 72 + 82, Lh.sig);
     x.fillStyle = SH_C.brume; x.font = shFont(500, 28); x.textAlign = 'right'; x.fillText('ma prise', W - 72, Lh.sig); x.textAlign = 'left';
   }
 }

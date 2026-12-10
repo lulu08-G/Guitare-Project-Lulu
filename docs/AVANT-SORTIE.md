@@ -107,3 +107,6 @@ https://claude.ai/artifact/Bu4buVWn9QSmjSSfQnfvsn (copie `maquettes/9-tous-tes-c
 ### À confirmer
 - Compteur de J'aime : sans les comptes, le seul J'aime connu est **le tien** (0 ou 1) ; les vrais chiffres viendront avec les comptes (jamais de faux chiffres). D'accord pour afficher ça en attendant ?
 - « Quand on ouvre sa fiche dans Mes fiches, on a son nombre de likes » : ce sera le nombre de J'aime **des autres** sur ta version publiée, donc avec les comptes.
+
+## L. À faire après « Ton Médi » (demande de Lucas, 10/12)
+- **Recevoir une vidéo partagée** (menu Partager de TikTok, Instagram, YouTube ou de la galerie → Guitar Memory) : l'appli s'ouvre et propose 1. la mettre dans une de mes fiches, 2. créer une nouvelle fiche avec, 3. créer une fiche vide avec (à remplir plus tard : « si flemme de faire tout de suite, ça arrive souvent »). Aujourd'hui le manifeste ne reçoit que des liens (`share_target` en GET, 19/11) : il faudra un `share_target` en POST avec fichiers + le service worker qui les garde, puis l'équivalent Android (Capacitor) pour l'appli des stores. TikTok / Instagram partagent souvent un lien plutôt que le fichier : à vérifier sur le téléphone de Lucas. Maquette d'abord.

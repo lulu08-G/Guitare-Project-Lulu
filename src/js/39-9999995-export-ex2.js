@@ -99,7 +99,7 @@ function ex2Render(x, H, t) {
   if (SHV.medi) {
     const sg = Ly.sig;
     if (vid) { x.fillStyle = 'rgba(18,16,20,.62)'; x.beginPath(); x.roundRect(60, sg - 62, 470, 84, 42); x.fill(); }
-    shMedi(x, 72 + 34, sg - 14, 70); x.fillStyle = SH_C.cream; x.font = shFont(800, 38, 'd'); x.fillText('Guitar Memory', 72 + 86, sg);
+    tmSig(x, 72 + 34, sg - 14, 70); x.fillStyle = SH_C.cream; x.font = shFont(800, 38, 'd'); x.fillText('Guitar Memory', 72 + 86, sg);
     if (!vid) { x.fillStyle = SH_C.brume; x.font = shFont(500, 28); x.textAlign = 'right'; x.fillText('ma prise', W - 72, sg); x.textAlign = 'left'; }
   }
 }

@@ -79,6 +79,7 @@
       }
     }
   } catch (e) { console.warn('seed', e); }
+  try { if (typeof tmInit === 'function') tmInit(); } catch (e) {}   // « Ton Médi » (mode test) : la migration, après le chargement des fiches
   renderHome(); const navBack = navRestore();   // actualiser : on reste au même endroit (23-6) ; sinon l'app s'ouvre sur Découvrir
   if (!hadSheets && !LS.get('gms_onboarded', false)) onbShow();   // nouvelle installation : 3 écrans d'accueil, une seule fois // l'app s'ouvre sur Découvrir ; ancien commentaire : Fiches (le cahier vide propose « + Créer »)
   gmsShareIn();   // vidéo partagée depuis YouTube (19/11)
