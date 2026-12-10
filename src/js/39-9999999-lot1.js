@@ -102,7 +102,7 @@ function ltTap(i) { const v = DVV_REG.get(i); if (!v || v.kind !== 'medi') retur
   if (v.kind === 'test') return h;
   const m = /dvvOpen\((\d+)\)/.exec(h), lk = ltLike(v.liked || v.lk ? 1 : 0, v.kind === 'medi' && m ? +m[1] : 0);
   h = h.replace(/<span class="on">[\s\S]*?<\/svg><\/span>/, '');
-  return h.includes('class="dvv-st"') ? h.replace('<span class="dvv-st">', `<span class="dvv-st">${lk}`) : h.replace(/<\/button>$/, `<span class="dvv-st">${lk}</span></button>`);
+  return h.includes('class="dvv-st"') ? h.replace(/<\/span><\/button>$/, `${lk}</span></button>`) : h.replace(/<\/button>$/, `<span class="dvv-st">${lk}</span></button>`);
 }; }
 
 

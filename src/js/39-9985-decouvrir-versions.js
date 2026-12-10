@@ -56,7 +56,7 @@ const dvvReg = v => { DVV_REG.set(++DVV_N, v); if (DVV_REG.size > 120) DVV_REG.d
 function dvvCard(v, cov) {
   const i = dvvReg(v), ch = v.ch.slice(0, 6), more = v.ch.length - ch.length;
   const lk = v.kind === 'test' ? (v.lk ? `<span>${dsIc('heart', 15)}${dvvFmt(v.lk)}</span>` : `<span class="z">${dsIc('heart', 15)}0</span>`) : (v.liked ? `<span class="on">${dsIc('heart', 15)}</span>` : '');
-  const st = lk + (v.pr ? `<span class="dvv-pr">${dvvIc('wave', 15)}prise</span>` : '');
+  const st = (v.pr ? `<span class="dvv-pr">${dvvIc('wave', 15)}prise</span>` : '') + lk;   // 10/12 (Lucas) : les likes toujours tout à droite
   return `<button type="button" class="dvv-vc" onclick="dvvOpen(${i})">${cov ? `<span class="dvv-cv">${cov}</span>` : ''}<span class="dvv-t${v.song ? ' tf' : ''}">${dvvWho(v.who, 26)}<span class="dvv-vt">${esc(v.ti)}</span><span class="dvv-sub">${esc(v.sub || '')}</span>
     <span class="dvv-cns">${ch.map(c => `<span>${esc(c)}</span>`).join('')}${more > 0 ? `<span class="m">+${more}</span>` : ''}</span></span>${st ? `<span class="dvv-st">${st}</span>` : ''}</button>`;
 }
@@ -145,7 +145,7 @@ function dvvSong(s) {
 function dvvVerHTML(v, o) {
   const x = o.x, ch = v.ch, song = o.song;
   const rh = o.rh || '';
-  const head = `<div class="dvv-vh">${moCover(song, 64, 12, true)}<span class="dvv-vht"><b>${esc(v.ti)}</b><small>${esc(song.t)} · ${esc(song.a || '')}${o.meta ? ' · ' + esc(o.meta) : ''}</small>${moIsAp(song) ? amBadge(song.t, song.a, song.url, 's') : ''}</span></div>`;
+  const head = `<div class="dvv-vh">${moCover(song, 64, 12)}<span class="dvv-vht"><b>${esc(v.ti)}</b><small>${esc(song.t)} · ${esc(song.a || '')}${o.meta ? ' · ' + esc(o.meta) : ''}</small></span></div>`;
   const au = `<div class="dvv-au">${dvvAv(v.who, 40)}<span class="dvv-aut"><b>${esc(dvvName(v.who))}${v.who === 'medi' ? ' <span class="dvv-off">Officiel</span>' : ''}</b><small>${esc(o.auSub)}</small></span>${o.suivre ? '<button type="button" class="dvv-fol" onclick="this.setAttribute(\'aria-pressed\',this.getAttribute(\'aria-pressed\')!==\'true\');this.textContent=this.getAttribute(\'aria-pressed\')===\'true\'?\'Suivi\':\'Suivre\'" aria-pressed="false">Suivre</button>' : ''}</div>`;
   const pl = v.pr ? `<button type="button" class="dvv-pl" onclick="toast('Prise d’exemple : le mode test ne joue pas de son.')" aria-label="Lire la prise"><span class="dvv-pb"></span><span class="dvv-tr"><i style="width:28%"></i><u style="left:28%"></u></span><span class="dvv-tm">0:31 / 1:52</span></button>` : '';
   const part = `<div class="ds-part dvv-part"><div class="dvv-pn">Les accords${o.rep ? `<span>${esc(o.rep)}</span>` : ''}</div>

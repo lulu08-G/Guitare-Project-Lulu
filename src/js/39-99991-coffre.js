@@ -12,7 +12,8 @@ const cofSave = () => LS.set('gms_coffre', {media: COF_BOX.media});
 const cofIsBox = s => s === COF_BOX;
 const COF_TUN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="acc-arc" d="M4 17.5 A8 8 0 0 1 20 17.5"/><path class="acc-tk" d="M12 3.6v2.6"/><g class="acc-n"><path transform="translate(7.3 9.4) scale(.047)" d="${MEDI_BODY_PATH()}"/></g></svg>`;
 function MEDI_BODY_PATH() { return typeof FS_BODY !== 'undefined' ? FS_BODY : 'M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z'; }
-const COF_MET = () => `<svg class="cof-met" viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M6.3 15h11.4L19 20.5H5z"/><path d="M9 3.5h6l4 17H5z"/><path d="M6.3 15h11.4"/><g class="tbx-tick"><path d="M12 15l3.6-10"/><circle class="fl" cx="14.6" cy="7.8" r="1.7"/></g></svg>`;   // métronome craie, socle et masse orange (Lucas, 04/12), son aiguille se balance
+// 10/12 (Lucas) : l'ancien logo de l'onglet S'entraîner revient : le métronome-Médi orange, ses deux yeux sur le socle ; le haut transparent (contour blanc), le socle orange, aiguille blanche ; elle se balance une fois à l'ouverture de l'appli
+const COF_MET = () => `<svg class="cof-met cmx" viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M6.2 14.6h11.6L19 20.5H5z"/><path class="w" d="M6.4 15L9 3.5h6l2.6 11.5"/><g class="tbx-tick"><path class="w" d="M12 15l3.6-10"/><circle class="wf" cx="14.5" cy="8" r="1.6"/></g><path class="k" d="M10.4 16.7v2M13.6 16.7v2" stroke-width="2"/></svg>`;
 
 /* ── toutes les prises : les fiches + le coffre ── */
 function cofAll() {

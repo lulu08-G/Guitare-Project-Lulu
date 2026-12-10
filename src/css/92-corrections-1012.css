@@ -1,0 +1,43 @@
+/* 10/12, retours de Lucas */
+/* Mon coffre : « M'enregistrer » sur une ligne ; Médi porte le micro ou la caméra en chapeau et tourne au toucher (audio ↔ vidéo) */
+.cof-rec.ccm-w{flex-wrap:nowrap;gap:4px;padding:6px 8px 6px 6px}
+.ccm{position:relative;flex:none;width:60px;height:64px;padding:0;border:0;background:none;cursor:pointer;border-radius:18px;perspective:200px;color:var(--bg)}
+.ccm:active{transform:scale(.95)}
+.ccm:focus-visible{outline:2px solid var(--bg);outline-offset:2px}
+.ccm .mk{position:absolute;left:10px;bottom:4px;display:flex}
+.ccm .mk.hop{animation:flrTurn .55s cubic-bezier(.3,1.3,.5,1)}
+.ccm .car{position:absolute;left:0;right:0;top:0;height:28px}
+.ccm .hc{position:absolute;left:21px;top:2px;display:flex;transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .4s}
+.ccm .hc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ccm .c1,.ccm-w.vid .ccm .c2{z-index:2;transform:none;opacity:1}
+.ccm .c2,.ccm-w.vid .ccm .c1{z-index:1;transform:translate(15px,-2px) scale(.55);opacity:.3}
+.ccm-w.ready .ccm .c1,.ccm-w.ready .ccm .c2{transition-delay:.1s}
+.ccm-w.vid .ccm .c2,.ccm-w:not(.vid) .ccm .c1{animation:ccmHat .5s ease-in-out .45s 2 alternate}
+@keyframes ccmHat{from{rotate:0deg}to{rotate:-8deg}}
+.ccm-w .cof-rb{flex:1;min-width:0;justify-content:space-between;gap:8px;min-height:56px;padding:2px 4px 2px 2px}
+.ccm-w .cof-rb .tx{min-width:0}
+.ccm-w .cof-rb small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccm-rd{flex:none;width:40px;height:40px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 4px var(--bg) inset,0 0 0 0 var(--terra)}
+@media(prefers-reduced-motion:reduce){.ccm .mk.hop,.ccm .hc{animation:none!important;transition:none}}
+/* les filtres : une seule barre, centrée, un curseur qui glisse */
+.cc1-flt{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:3px;border-radius:22px;background:var(--card2);overflow:visible}
+.cc1-flt .th{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px) / 4);border-radius:19px;background:var(--cream);transform:translateX(calc(var(--k, 0) * 100%));transition:transform .35s cubic-bezier(.3,1.25,.5,1)}
+.cc1-flt button,.cc1-flt button.on{position:relative;z-index:1;min-height:38px;padding:0 4px;background:none;border-radius:19px;transition:color .25s}
+.cc1-flt button.on{color:var(--bg)}
+@media(prefers-reduced-motion:reduce){.cc1-flt .th{transition:none}}
+/* le logo du métronome : le métronome-Médi orange de l'ancien S'entraîner */
+.cof-met.cmx .b{fill:var(--gold);stroke:var(--gold);stroke-width:1.9;stroke-linejoin:round}
+.cof-met.cmx .w{stroke-linejoin:round}
+.cof-met.cmx .k{fill:none;stroke:var(--bg);stroke-width:1.8;stroke-linecap:round}
+.cof-met.cmx .w{fill:none;stroke:var(--cream);stroke-width:1.9;stroke-linecap:round}
+.cof-met.cmx .wf{fill:var(--cream);stroke:none}
+/* accordeur et métronome : animés une seule fois par ouverture de l'appli (body.lg-done posé 5 s après le chargement, 40-boot) */
+.cof-met .tbx-tick{animation:cofTick1 1.2s ease-in-out .5s 1}
+@keyframes cofTick1{0%{transform:none}25%{transform:rotate(-26deg)}75%{transform:rotate(26deg)}100%{transform:none}}
+.acc-n{animation-iteration-count:1}
+.acc-tk{animation:accTk1 4s ease-in-out 1}
+@keyframes accTk1{0%,62%{opacity:.35}72%,100%{opacity:1}}
+body.lg-done .acc-n,body.lg-done .acc-tk,body.lg-done .cof-met .tbx-tick{animation:none}
+/* page d'un morceau : « Créer ma version » plus compacte, centrée, son contenu centré */
+.dvs-dock.dvs-c{justify-content:center;padding-left:16px;padding-right:16px}
+.dvs-pill{flex:0 1 auto;justify-content:center;gap:8px;min-height:48px;padding:0 22px 0 12px;font-size:15px}

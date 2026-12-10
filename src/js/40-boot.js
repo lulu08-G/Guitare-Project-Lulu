@@ -87,3 +87,6 @@
 
 // App installable : le service de fonctionnement hors ligne ne s'active que sur un vrai site (pas en fichier local ni dans un aperçu)
 try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && window.top === window.self) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+
+// 10/12 (Lucas) : les logos de l'accordeur et du métronome ne s'animent qu'une fois par ouverture de l'appli
+setTimeout(() => document.body.classList.add('lg-done'), 5000);

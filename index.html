@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <!-- Ce que la page a le droit de charger (04/12, audit de sécurité) : seulement l’appli et les services qu’elle utilise vraiment. Un nouveau service = l’ajouter ici. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://itunes.apple.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.mzstatic.com https://i.ytimg.com https://*.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' data: blob: https://itunes.apple.com https://*.mzstatic.com https://www.youtube.com https://noembed.com https://www.googleapis.com https://api.github.com https://api.audd.io https://*.supabase.co; frame-src https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Guitar Memory</title>
 <meta name="description" content="Retiens tes morceaux appris sur le tas et passe les murs de la guitare.">
 <meta name="theme-color" content="#121014">
@@ -6897,6 +6897,71 @@ body #v-ed .ed-ta .nf-row>.ed-in,.nf-row>.vb-tt{flex:1 1 auto;width:auto;min-wid
 .ga-t.on b{color:var(--gold)}
 .ga-ln{margin-top:4px}
 .gp2::-webkit-scrollbar{display:none}
+/* 10/12, retours de Lucas */
+/* Mon coffre : « M'enregistrer » sur une ligne ; Médi porte le micro ou la caméra en chapeau et tourne au toucher (audio ↔ vidéo) */
+.cof-rec.ccm-w{flex-wrap:nowrap;gap:4px;padding:6px 8px 6px 6px}
+.ccm{position:relative;flex:none;width:60px;height:64px;padding:0;border:0;background:none;cursor:pointer;border-radius:18px;perspective:200px;color:var(--bg)}
+.ccm:active{transform:scale(.95)}
+.ccm:focus-visible{outline:2px solid var(--bg);outline-offset:2px}
+.ccm .mk{position:absolute;left:10px;bottom:4px;display:flex}
+.ccm .mk.hop{animation:flrTurn .55s cubic-bezier(.3,1.3,.5,1)}
+.ccm .car{position:absolute;left:0;right:0;top:0;height:28px}
+.ccm .hc{position:absolute;left:21px;top:2px;display:flex;transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .4s}
+.ccm .hc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ccm .c1,.ccm-w.vid .ccm .c2{z-index:2;transform:none;opacity:1}
+.ccm .c2,.ccm-w.vid .ccm .c1{z-index:1;transform:translate(15px,-2px) scale(.55);opacity:.3}
+.ccm-w.ready .ccm .c1,.ccm-w.ready .ccm .c2{transition-delay:.1s}
+.ccm-w.vid .ccm .c2,.ccm-w:not(.vid) .ccm .c1{animation:ccmHat .5s ease-in-out .45s 2 alternate}
+@keyframes ccmHat{from{rotate:0deg}to{rotate:-8deg}}
+.ccm-w .cof-rb{flex:1;min-width:0;justify-content:space-between;gap:8px;min-height:56px;padding:2px 4px 2px 2px}
+.ccm-w .cof-rb .tx{min-width:0}
+.ccm-w .cof-rb small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccm-rd{flex:none;width:40px;height:40px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 4px var(--bg) inset,0 0 0 0 var(--terra)}
+@media(prefers-reduced-motion:reduce){.ccm .mk.hop,.ccm .hc{animation:none!important;transition:none}}
+/* les filtres : une seule barre, centrée, un curseur qui glisse */
+.cc1-flt{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:3px;border-radius:22px;background:var(--card2);overflow:visible}
+.cc1-flt .th{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px) / 4);border-radius:19px;background:var(--cream);transform:translateX(calc(var(--k, 0) * 100%));transition:transform .35s cubic-bezier(.3,1.25,.5,1)}
+.cc1-flt button,.cc1-flt button.on{position:relative;z-index:1;min-height:38px;padding:0 4px;background:none;border-radius:19px;transition:color .25s}
+.cc1-flt button.on{color:var(--bg)}
+@media(prefers-reduced-motion:reduce){.cc1-flt .th{transition:none}}
+/* le logo du métronome : le métronome-Médi orange de l'ancien S'entraîner */
+.cof-met.cmx .b{fill:var(--gold);stroke:var(--gold);stroke-width:1.9;stroke-linejoin:round}
+.cof-met.cmx .w{stroke-linejoin:round}
+.cof-met.cmx .k{fill:none;stroke:var(--bg);stroke-width:1.8;stroke-linecap:round}
+.cof-met.cmx .w{fill:none;stroke:var(--cream);stroke-width:1.9;stroke-linecap:round}
+.cof-met.cmx .wf{fill:var(--cream);stroke:none}
+/* accordeur et métronome : animés une seule fois par ouverture de l'appli (body.lg-done posé 5 s après le chargement, 40-boot) */
+.cof-met .tbx-tick{animation:cofTick1 1.2s ease-in-out .5s 1}
+@keyframes cofTick1{0%{transform:none}25%{transform:rotate(-26deg)}75%{transform:rotate(26deg)}100%{transform:none}}
+.acc-n{animation-iteration-count:1}
+.acc-tk{animation:accTk1 4s ease-in-out 1}
+@keyframes accTk1{0%,62%{opacity:.35}72%,100%{opacity:1}}
+body.lg-done .acc-n,body.lg-done .acc-tk,body.lg-done .cof-met .tbx-tick{animation:none}
+/* page d'un morceau : « Créer ma version » plus compacte, centrée, son contenu centré */
+.dvs-dock.dvs-c{justify-content:center;padding-left:16px;padding-right:16px}
+.dvs-pill{flex:0 1 auto;justify-content:center;gap:8px;min-height:48px;padding:0 22px 0 12px;font-size:15px}
+/* 10/12 : Mon coffre, chercher + trier (39-99999994-coffre-chercher.js) */
+/* recherche */
+.cv-bar{display:flex;gap:8px;margin-top:12px}
+.cv-q{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:22px;background:var(--card2);color:var(--cream3)}
+.cv-q svg,.cv-sb svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.cv-q input{flex:1;min-width:0;border:0;background:none;outline:none;color:var(--cream);font:500 14.5px var(--sans)}
+.cv-q input::placeholder{color:var(--cream3)}
+.cv-q:focus-within{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.cv-sb{flex:none;display:flex;align-items:center;gap:6px;height:44px;padding:0 14px;border:0;border-radius:22px;background:var(--card2);color:var(--cream);font:700 13px var(--sans);cursor:pointer}
+.cv-pop{position:fixed;z-index:2600;min-width:210px;background:var(--card2);border-radius:16px;padding:8px;box-shadow:0 12px 30px #000c;display:flex;flex-direction:column;animation:cvPop .22s cubic-bezier(.3,1.3,.5,1)}
+@keyframes cvPop{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+.cv-pop b{font:700 11px var(--sans);color:var(--cream3);text-transform:uppercase;letter-spacing:.06em;padding:4px 10px 6px}
+.cv-pop button{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 10px;border:0;background:none;border-radius:10px;color:var(--cream);font:600 14px var(--sans);cursor:pointer;text-align:left}
+.cv-pop button[aria-checked=true]{color:var(--gold)}
+.cv-pop i{width:8px;height:8px;border-radius:4px;background:var(--gold)}
+/* en-têtes de morceau */
+.cv-gh{display:flex;align-items:center;gap:12px;width:100%;margin:16px 0 8px;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit}
+.cv-gh>:first-child{flex:none}
+.cv-gt{flex:1;min-width:0}
+.cv-gt b{display:block;font:800 16px var(--display);color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-gt small{display:block;font:500 12.5px var(--sans);color:var(--cream3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-free{display:flex;align-items:center;justify-content:center;border-radius:10px;border:1.5px dashed var(--border2);box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -20445,8 +20510,8 @@ async function moSong(s) {
   if (st && !s.artD) { s.art = st; if (s.src !== 'it' || !s.url) { s.url = 'https://music.apple.com/fr/search?term=' + encodeURIComponent(s.t + ' ' + moA1(s.a)); s.src = 'it'; } }
   if (!MO_AP.test(s.art || '')) s.art = moArts()[s.k] || '';
   if (!MO_AP.test(s.art || '')) { s.art = ''; if (s.src === 'dz') { s.url = ''; s.src = ''; } }   // 10/12 : plus rien de Deezer
-  const lis = moIsAp(s) ? amBadge(s.t, s.a, s.url) : '';   // le badge d'Apple, juste à côté de sa pochette
-  let h = `<div class="ds-head mo-head"><span id="mo-hcv">${moCover(s, 96, 16, true)}</span><div><h2>${esc(s.t)}</h2><small>${esc(s.a)}${s.y ? ' · ' + esc(s.y) : ''}${x ? (x.capo ? ` · capo ${x.capo}` : ' · sans capo') : ''}</small>${lis}</div></div>`;
+  const lis = '';   // 10/12 (Lucas) : le petit badge d'Apple sur la pochette, comme partout
+  let h = `<div class="ds-head mo-head"><span id="mo-hcv">${moCover(s, 96, 16)}</span><div><h2>${esc(s.t)}</h2><small>${esc(s.a)}${s.y ? ' · ' + esc(s.y) : ''}${x ? (x.capo ? ` · capo ${x.capo}` : ' · sans capo') : ''}</small>${lis}</div></div>`;
   if (x) h += `<div class="ds-best"><div class="ds-bh">${mediSVG('contente', {size: 26})}<b>La version de l’équipe</b><small>préparée par Médi</small></div>
       <div class="ds-bc">${[...new Set(x.ch)].map(esc).join(' · ')}</div>
       <div class="ds-bs"><span>${dsIc('heart', 14)}${lk ? 1 : 0}</span><span>${dsIc('carnet', 14)}${mine.length ? 'dans ton carnet' : 'pas encore dans ton carnet'}</span><button type="button" class="mp-btn cr" onclick="dvvVerMedi(${k})">Ouvrir</button></div></div>`;
@@ -20464,8 +20529,7 @@ async function moSong(s) {
   dpOpen('ds-song', h, 'mp-full mo-song');
   if (!s.art && navigator.onLine !== false) try {   // la vraie pochette, si on la trouve
     const r = (await moOnline(s.t + ' ' + moA1(s.a))).songs.find(r => moKey(r.t, r.a) === s.k);
-    if (r && r.art) { moArtSave(s.k, r.art); const c = $('mo-hcv'); if (c) c.innerHTML = moCover({...s, art: r.art}, 96, 16, true);
-      const d = document.querySelector('#ds-song .mo-head > div'); if (d && !d.querySelector('.am-b')) d.insertAdjacentHTML('beforeend', amBadge(s.t, s.a, r.url)); }
+    if (r && r.art) { moArtSave(s.k, r.art); const c = $('mo-hcv'); if (c) c.innerHTML = moCover({...s, art: r.art, url: r.url}, 96, 16); }
   } catch (e) {}
 }
 const MO_ARGS = [];
@@ -22081,7 +22145,7 @@ const dvvReg = v => { DVV_REG.set(++DVV_N, v); if (DVV_REG.size > 120) DVV_REG.d
 function dvvCard(v, cov) {
   const i = dvvReg(v), ch = v.ch.slice(0, 6), more = v.ch.length - ch.length;
   const lk = v.kind === 'test' ? (v.lk ? `<span>${dsIc('heart', 15)}${dvvFmt(v.lk)}</span>` : `<span class="z">${dsIc('heart', 15)}0</span>`) : (v.liked ? `<span class="on">${dsIc('heart', 15)}</span>` : '');
-  const st = lk + (v.pr ? `<span class="dvv-pr">${dvvIc('wave', 15)}prise</span>` : '');
+  const st = (v.pr ? `<span class="dvv-pr">${dvvIc('wave', 15)}prise</span>` : '') + lk;   // 10/12 (Lucas) : les likes toujours tout à droite
   return `<button type="button" class="dvv-vc" onclick="dvvOpen(${i})">${cov ? `<span class="dvv-cv">${cov}</span>` : ''}<span class="dvv-t${v.song ? ' tf' : ''}">${dvvWho(v.who, 26)}<span class="dvv-vt">${esc(v.ti)}</span><span class="dvv-sub">${esc(v.sub || '')}</span>
     <span class="dvv-cns">${ch.map(c => `<span>${esc(c)}</span>`).join('')}${more > 0 ? `<span class="m">+${more}</span>` : ''}</span></span>${st ? `<span class="dvv-st">${st}</span>` : ''}</button>`;
 }
@@ -22170,7 +22234,7 @@ function dvvSong(s) {
 function dvvVerHTML(v, o) {
   const x = o.x, ch = v.ch, song = o.song;
   const rh = o.rh || '';
-  const head = `<div class="dvv-vh">${moCover(song, 64, 12, true)}<span class="dvv-vht"><b>${esc(v.ti)}</b><small>${esc(song.t)} · ${esc(song.a || '')}${o.meta ? ' · ' + esc(o.meta) : ''}</small>${moIsAp(song) ? amBadge(song.t, song.a, song.url, 's') : ''}</span></div>`;
+  const head = `<div class="dvv-vh">${moCover(song, 64, 12)}<span class="dvv-vht"><b>${esc(v.ti)}</b><small>${esc(song.t)} · ${esc(song.a || '')}${o.meta ? ' · ' + esc(o.meta) : ''}</small></span></div>`;
   const au = `<div class="dvv-au">${dvvAv(v.who, 40)}<span class="dvv-aut"><b>${esc(dvvName(v.who))}${v.who === 'medi' ? ' <span class="dvv-off">Officiel</span>' : ''}</b><small>${esc(o.auSub)}</small></span>${o.suivre ? '<button type="button" class="dvv-fol" onclick="this.setAttribute(\'aria-pressed\',this.getAttribute(\'aria-pressed\')!==\'true\');this.textContent=this.getAttribute(\'aria-pressed\')===\'true\'?\'Suivi\':\'Suivre\'" aria-pressed="false">Suivre</button>' : ''}</div>`;
   const pl = v.pr ? `<button type="button" class="dvv-pl" onclick="toast('Prise d’exemple : le mode test ne joue pas de son.')" aria-label="Lire la prise"><span class="dvv-pb"></span><span class="dvv-tr"><i style="width:28%"></i><u style="left:28%"></u></span><span class="dvv-tm">0:31 / 1:52</span></button>` : '';
   const part = `<div class="ds-part dvv-part"><div class="dvv-pn">Les accords${o.rep ? `<span>${esc(o.rep)}</span>` : ''}</div>
@@ -23360,7 +23424,8 @@ const cofSave = () => LS.set('gms_coffre', {media: COF_BOX.media});
 const cofIsBox = s => s === COF_BOX;
 const COF_TUN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="acc-arc" d="M4 17.5 A8 8 0 0 1 20 17.5"/><path class="acc-tk" d="M12 3.6v2.6"/><g class="acc-n"><path transform="translate(7.3 9.4) scale(.047)" d="${MEDI_BODY_PATH()}"/></g></svg>`;
 function MEDI_BODY_PATH() { return typeof FS_BODY !== 'undefined' ? FS_BODY : 'M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z'; }
-const COF_MET = () => `<svg class="cof-met" viewBox="0 0 24 24" aria-hidden="true"><path class="fl" d="M6.3 15h11.4L19 20.5H5z"/><path d="M9 3.5h6l4 17H5z"/><path d="M6.3 15h11.4"/><g class="tbx-tick"><path d="M12 15l3.6-10"/><circle class="fl" cx="14.6" cy="7.8" r="1.7"/></g></svg>`;   // métronome craie, socle et masse orange (Lucas, 04/12), son aiguille se balance
+// 10/12 (Lucas) : l'ancien logo de l'onglet S'entraîner revient : le métronome-Médi orange, ses deux yeux sur le socle ; le haut transparent (contour blanc), le socle orange, aiguille blanche ; elle se balance une fois à l'ouverture de l'appli
+const COF_MET = () => `<svg class="cof-met cmx" viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M6.2 14.6h11.6L19 20.5H5z"/><path class="w" d="M6.4 15L9 3.5h6l2.6 11.5"/><g class="tbx-tick"><path class="w" d="M12 15l3.6-10"/><circle class="wf" cx="14.5" cy="8" r="1.6"/></g><path class="k" d="M10.4 16.7v2M13.6 16.7v2" stroke-width="2"/></svg>`;
 
 /* ── toutes les prises : les fiches + le coffre ── */
 function cofAll() {
@@ -25124,6 +25189,7 @@ function cc1Row(o) {
 function cc1List() {
   const f = CC1.f, all = cofAll().filter(o => f === 'all' || (f === 'audio' && o.m.kind === 'audio') || (f === 'video' && o.m.kind === 'video') || (f === 'free' && cc1Free(o)));
   if (!all.length) return `<div class="cc1-empty">${mediSVG('curieuse', {size: 40})}<p>${cofAll().length ? 'Rien dans ce rangement pour l’instant.' : 'Joue, et garde-le ici : un audio ou une vidéo, avec ou sans fiche.'}</p></div>`;
+  all.sort((x, y) => (y.m.at || 0) - (x.m.at || 0));   // 10/12 (Lucas) : par date, la plus récente en haut
   const groups = [];
   all.forEach(o => { const k = cc1DayLbl(o.m.at || 0), g = groups[groups.length - 1]; if (g && g.k === k) g.l.push(o); else groups.push({k, l: [o]}); });
   return groups.map(g => `<p class="cc1-day">${g.k}</p>${g.l.map(cc1Row).join('')}`).join('');
@@ -25134,20 +25200,28 @@ function cofHTML() {
   return `<div class="cof-tools">
       <button type="button" class="cof-tool" onclick="go('tuner')"><span class="ic acc-w">${COF_TUN}</span><span><b>Accordeur</b><small>Mi La Ré Sol Si Mi</small></span></button>
       <button type="button" class="cof-tool" onclick="cofMetro()"><span class="ic">${COF_MET()}</span><span><b>Métronome</b><small>Médi et la bande</small></span></button></div>
-    <div class="cof-rec"><button type="button" class="cof-rb" id="cof-rb" onclick="cofRec()"><span class="rd">${mediSVG('contente', {size: 40, anim: 'blink'})}</span><span class="tx"><b>M’enregistrer</b><small>sans créer de fiche</small></span></button>
-      <div class="cc1-sw${vid ? ' vid' : ''}" id="cc1-sw" role="radiogroup" aria-label="Audio ou vidéo"><span class="th"></span>${[['audio', 'Audio'], ['video', 'Vidéo']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${kind === k}" onclick="cofKind('${k}')">${l}</button>`).join('')}<span class="dot" aria-hidden="true">${CC1_SVG.cam}</span></div></div>
+    <div class="cof-rec ccm-w${vid ? ' vid' : ''}" id="cc1-sw">
+      <button type="button" class="ccm" onclick="cofKind(LS.get('gms_cof_k', 'audio') === 'video' ? 'audio' : 'video')" aria-label="${vid ? 'En vidéo : toucher pour passer en audio' : 'En audio : toucher pour passer en vidéo'}"><span class="car"><span class="hc c1">${CCM_IC.mic}</span><span class="hc c2">${CCM_IC.cam}</span></span><span class="mk">${mediSVG('contente', {size: 40, anim: 'blink'})}</span></button>
+      <button type="button" class="cof-rb" id="cof-rb" onclick="cofRec()"><span class="tx"><b>M’enregistrer</b><small id="ccm-sub">${vid ? 'en vidéo' : 'en audio'}, sans créer de fiche</small></span><span class="ccm-rd" aria-hidden="true"></span></button></div>
     <div class="cc1-sum"><div><b>${all.length}</b><small>prise${all.length > 1 ? 's' : ''}</small></div><div><b>${sec ? cc1Time(sec) : '0 min'}</b><small>de jeu</small></div><div><b>${libres}</b><small>libre${libres > 1 ? 's' : ''}</small></div></div>
-    <div class="cc1-flt" role="group" aria-label="Filtrer les prises">${[['all', 'Toutes'], ['audio', 'Audio'], ['video', 'Vidéo'], ['free', 'Libres']].map(([k, l]) => `<button type="button" aria-pressed="${CC1.f === k}" class="${CC1.f === k ? 'on' : ''}" onclick="cc1Filter('${k}')">${l}</button>`).join('')}</div>
+    <div class="cc1-flt" role="group" aria-label="Filtrer les prises" style="--k:${['all', 'audio', 'video', 'free'].indexOf(CC1.f)}"><span class="th" aria-hidden="true"></span>${[['all', 'Toutes'], ['audio', 'Audio'], ['video', 'Vidéo'], ['free', 'Libres']].map(([k, l]) => `<button type="button" aria-pressed="${CC1.f === k}" class="${CC1.f === k ? 'on' : ''}" onclick="cc1Filter('${k}')">${l}</button>`).join('')}</div>
     <div id="cc1-list">${cc1List()}</div>`;
 }
+/* 10/12 (Lucas) : plus de bascule Audio / Vidéo : Médi porte le micro ou la caméra en chapeau et tourne au toucher (comme le lecteur) */
+const CCM_IC = {
+  mic: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7.2" y="2.2" width="5.6" height="9.6" rx="2.8"/><path d="M4.4 9.6a5.6 5.6 0 0 0 11.2 0M10 15.2v2.6"/></svg>',
+  cam: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.8" y="5.6" width="11" height="9" rx="2.4"/><path d="M12.8 9.2l5.2-2.6v7.2l-5.2-2.6"/></svg>'};
 function cofKind(k) {
   LS.set('gms_cof_k', k);
   const w = $('cc1-sw'); if (!w) return;
-  w.classList.toggle('vid', k === 'video');
-  w.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-checked', (i === 1) === (k === 'video')));
+  w.classList.add('ready'); w.classList.toggle('vid', k === 'video');
+  const b = w.querySelector('.ccm'), mk = w.querySelector('.ccm .mk'), sub = $('ccm-sub');
+  if (b) b.setAttribute('aria-label', k === 'video' ? 'En vidéo : toucher pour passer en audio' : 'En audio : toucher pour passer en vidéo');
+  if (sub) sub.textContent = (k === 'video' ? 'en vidéo' : 'en audio') + ', sans créer de fiche';
+  if (mk) { mk.classList.remove('hop'); void mk.offsetWidth; mk.classList.add('hop'); }
 }
 function cc1Filter(k) {
-  CC1.f = k;
+  CC1.f = k; const f = document.querySelector('.cc1-flt'); if (f) f.style.setProperty('--k', ['all', 'audio', 'video', 'free'].indexOf(k));
   document.querySelectorAll('.cc1-flt button').forEach(b => { const on = b.getAttribute('onclick').includes("'" + k + "'"); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   const l = $('cc1-list'); if (l) { l.innerHTML = cc1List(); cofHydrate(l); }
 }
@@ -26368,7 +26442,7 @@ function ltTap(i) { const v = DVV_REG.get(i); if (!v || v.kind !== 'medi') retur
   if (v.kind === 'test') return h;
   const m = /dvvOpen\((\d+)\)/.exec(h), lk = ltLike(v.liked || v.lk ? 1 : 0, v.kind === 'medi' && m ? +m[1] : 0);
   h = h.replace(/<span class="on">[\s\S]*?<\/svg><\/span>/, '');
-  return h.includes('class="dvv-st"') ? h.replace('<span class="dvv-st">', `<span class="dvv-st">${lk}`) : h.replace(/<\/button>$/, `<span class="dvv-st">${lk}</span></button>`);
+  return h.includes('class="dvv-st"') ? h.replace(/<\/span><\/button>$/, `${lk}</span></button>`) : h.replace(/<\/button>$/, `<span class="dvv-st">${lk}</span></button>`);
 }; }
 
 
@@ -26802,6 +26876,62 @@ function gaGo(a) {
     if (m && !$('gp')) { m.insertAdjacentHTML('beforebegin', gpHTML() + gaHTML()); gpFetch(GPS.i); } } catch (e) { console.error(e); }
   return r;
 }; }
+/* ═══════ 10/12, choix de Lucas (maquette A, https://claude.ai/artifact/7WL1A9uydbmBW4vWdKn26g) : un gros coffre ═══════
+   Au-dessus des filtres : une recherche (nom de la prise, morceau, artiste, fiche) et « Trier » : les plus récentes (par jour),
+   les plus anciennes, par morceau (pochette en en-tête, les libres à la fin), les plus longues, de A à Z. Le tri est gardé (gms_cof_sort). */
+const CV = {q: '', sort: LS.get('gms_cof_sort', 'new')};
+const CV_LOUPE = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6"/><path d="M12.8 12.8l4.4 4.4"/></svg>';
+const CV_SORT = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5h12M6 10h8M8 14.5h4"/></svg>';
+const CV_SORTS = [['new', 'Les plus récentes', 'Récentes'], ['old', 'Les plus anciennes', 'Anciennes'], ['song', 'Par morceau', 'Par morceau'], ['long', 'Les plus longues', 'Longues'], ['az', 'De A à Z', 'A à Z']];
+const cvSec = m => m.b ? m.b - (m.a || 0) : (m.dur || 0);
+const cvKey = o => cofIsBox(o.s) ? (o.m.song && o.m.song.t ? 'song:' + moN(o.m.song.t) : 'free') : 'sheet:' + o.s.id;
+const cvName = o => cofIsBox(o.s) ? (o.m.song && o.m.song.t ? o.m.song.t : 'Libres') : o.s.title;
+const cvArt = o => cofIsBox(o.s) ? (o.m.song && o.m.song.a || '') : (o.s.artist && o.s.artist !== '—' ? o.s.artist : '');
+function cvCov(o, px) {
+  if (!cofIsBox(o.s)) return faCover(o.s, px, 10);
+  if (o.m.song && o.m.song.t) return moCover(o.m.song, px, 10);
+  return `<span class="cv-free" style="width:${px}px;height:${px}px">${mediSVG('curieuse', {size: Math.round(px * .62), anim: 'still'})}</span>`;
+}
+function cvItems() {
+  const f = CC1.f, q = hmN(CV.q).trim();
+  let L = cofAll().filter(o => f === 'all' || (f === 'audio' && o.m.kind === 'audio') || (f === 'video' && o.m.kind === 'video') || (f === 'free' && cc1Free(o)));
+  if (q) L = L.filter(o => hmN([o.m.name, cvName(o), cvArt(o)].join(' ')).includes(q));
+  return L.sort((x, y) => (y.m.at || 0) - (x.m.at || 0));
+}
+function cvGroups(L) {
+  const g = new Map(); L.forEach(o => { const k = cvKey(o); if (!g.has(k)) g.set(k, {k, l: [], o}); g.get(k).l.push(o); });
+  return [...g.values()].sort((a, b) => (a.k === 'free') - (b.k === 'free') || ((b.l[0].m.at || 0) - (a.l[0].m.at || 0)));
+}
+const cvByDay = L => { const G = []; L.forEach(o => { const k = cc1DayLbl(o.m.at || 0), g = G[G.length - 1]; if (g && g.k === k) g.l.push(o); else G.push({k, l: [o]}); }); return G.map(g => `<p class="cc1-day">${g.k}</p>${g.l.map(cc1Row).join('')}`).join(''); };
+const cvHead = g => `<div class="cv-gh${g.k === 'free' ? ' free' : ''}">${cvCov(g.o, 44)}<span class="cv-gt"><b>${esc(cvName(g.o))}</b><small>${g.l.length} prise${g.l.length > 1 ? 's' : ''} · ${cc1DayLbl(g.l[0].m.at || 0).toLowerCase()}${cvArt(g.o) ? ' · ' + esc(cvArt(g.o)) : ''}</small></span></div>`;
+cc1List = function () {
+  const all = cofAll(), L = cvItems();
+  if (!L.length) return `<div class="cc1-empty">${mediSVG('curieuse', {size: 40})}<p>${!all.length ? 'Joue, et garde-le ici : un audio ou une vidéo, avec ou sans fiche.' : CV.q ? `Rien pour « ${esc(CV.q)} ». Essaie le nom d’un morceau ou d’une prise.` : 'Rien dans ce rangement pour l’instant.'}</p></div>`;
+  if (CV.sort === 'song') return cvGroups(L).map(g => cvHead(g) + g.l.map(cc1Row).join('')).join('');
+  if (CV.sort === 'old') return cvByDay(L.reverse());
+  if (CV.sort === 'long') return L.sort((a, b) => cvSec(b.m) - cvSec(a.m)).map(cc1Row).join('');
+  if (CV.sort === 'az') return L.sort((a, b) => (a.m.name || '').localeCompare(b.m.name || '', 'fr')).map(cc1Row).join('');
+  return cvByDay(L);
+};
+function cvBar() {
+  const s = CV_SORTS.find(x => x[0] === CV.sort) || CV_SORTS[0];
+  return `<div class="cv-bar"><label class="cv-q">${CV_LOUPE}<input id="cv-q" type="search" enterkeyhint="search" placeholder="Prise, morceau…" aria-label="Chercher une prise ou un morceau" value="${esc(CV.q)}" oninput="cvQ(this.value)" autocomplete="off"></label><button type="button" class="cv-sb" onclick="cvSortOpen()" aria-haspopup="menu" aria-label="Trier : ${s[1]}">${CV_SORT}<span>${s[2]}</span></button></div>`;
+}
+function cvDraw() { const l = $('cc1-list'); if (l) { l.innerHTML = cc1List(); cofHydrate(l); } }
+function cvQ(v) { CV.q = v; cvDraw(); }
+function cvPopClose() { const p = $('cv-pop'); if (p) p.remove(); }
+function cvSortOpen() {
+  if ($('cv-pop')) { cvPopClose(); return; }
+  const b = document.querySelector('.cv-sb'); if (!b) return; const r = b.getBoundingClientRect();
+  document.body.insertAdjacentHTML('beforeend', `<div class="cv-pop" id="cv-pop" role="menu" style="top:${r.bottom + 6}px;right:${innerWidth - r.right}px"><b>Trier</b>${CV_SORTS.map(([k, l]) => `<button type="button" role="menuitemradio" aria-checked="${CV.sort === k}" onclick="cvSortSet('${k}')">${l}${CV.sort === k ? '<i></i>' : ''}</button>`).join('')}</div>`);
+  setTimeout(() => document.addEventListener('pointerdown', function c(e) { if (!e.target.closest('#cv-pop,.cv-sb')) { cvPopClose(); document.removeEventListener('pointerdown', c); } }), 0);
+}
+function cvSortSet(k) { CV.sort = k; LS.set('gms_cof_sort', k); cvPopClose(); const b = document.querySelector('.cv-bar'); if (b) b.outerHTML = cvBar(); cvDraw(); }
+NAVX.unshift(['#cv-pop', cvPopClose]);
+{ const _r = cofRender; cofRender = function () {
+  _r.apply(this, arguments);
+  const f = document.querySelector('#cof-body .cc1-flt'); if (f && !$('cv-q')) f.insertAdjacentHTML('beforebegin', cvBar());
+}; }
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });
@@ -26899,6 +27029,9 @@ document.addEventListener('keydown', e => {
 
 // App installable : le service de fonctionnement hors ligne ne s'active que sur un vrai site (pas en fichier local ni dans un aperçu)
 try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && window.top === window.self) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+
+// 10/12 (Lucas) : les logos de l'accordeur et du métronome ne s'animent qu'une fois par ouverture de l'appli
+setTimeout(() => document.body.classList.add('lg-done'), 5000);
 </script>
 <script>
 /* ═══════ SAMPLES GUITARE ═══════

@@ -538,8 +538,8 @@ async function moSong(s) {
   if (st && !s.artD) { s.art = st; if (s.src !== 'it' || !s.url) { s.url = 'https://music.apple.com/fr/search?term=' + encodeURIComponent(s.t + ' ' + moA1(s.a)); s.src = 'it'; } }
   if (!MO_AP.test(s.art || '')) s.art = moArts()[s.k] || '';
   if (!MO_AP.test(s.art || '')) { s.art = ''; if (s.src === 'dz') { s.url = ''; s.src = ''; } }   // 10/12 : plus rien de Deezer
-  const lis = moIsAp(s) ? amBadge(s.t, s.a, s.url) : '';   // le badge d'Apple, juste à côté de sa pochette
-  let h = `<div class="ds-head mo-head"><span id="mo-hcv">${moCover(s, 96, 16, true)}</span><div><h2>${esc(s.t)}</h2><small>${esc(s.a)}${s.y ? ' · ' + esc(s.y) : ''}${x ? (x.capo ? ` · capo ${x.capo}` : ' · sans capo') : ''}</small>${lis}</div></div>`;
+  const lis = '';   // 10/12 (Lucas) : le petit badge d'Apple sur la pochette, comme partout
+  let h = `<div class="ds-head mo-head"><span id="mo-hcv">${moCover(s, 96, 16)}</span><div><h2>${esc(s.t)}</h2><small>${esc(s.a)}${s.y ? ' · ' + esc(s.y) : ''}${x ? (x.capo ? ` · capo ${x.capo}` : ' · sans capo') : ''}</small>${lis}</div></div>`;
   if (x) h += `<div class="ds-best"><div class="ds-bh">${mediSVG('contente', {size: 26})}<b>La version de l’équipe</b><small>préparée par Médi</small></div>
       <div class="ds-bc">${[...new Set(x.ch)].map(esc).join(' · ')}</div>
       <div class="ds-bs"><span>${dsIc('heart', 14)}${lk ? 1 : 0}</span><span>${dsIc('carnet', 14)}${mine.length ? 'dans ton carnet' : 'pas encore dans ton carnet'}</span><button type="button" class="mp-btn cr" onclick="dvvVerMedi(${k})">Ouvrir</button></div></div>`;
@@ -557,8 +557,7 @@ async function moSong(s) {
   dpOpen('ds-song', h, 'mp-full mo-song');
   if (!s.art && navigator.onLine !== false) try {   // la vraie pochette, si on la trouve
     const r = (await moOnline(s.t + ' ' + moA1(s.a))).songs.find(r => moKey(r.t, r.a) === s.k);
-    if (r && r.art) { moArtSave(s.k, r.art); const c = $('mo-hcv'); if (c) c.innerHTML = moCover({...s, art: r.art}, 96, 16, true);
-      const d = document.querySelector('#ds-song .mo-head > div'); if (d && !d.querySelector('.am-b')) d.insertAdjacentHTML('beforeend', amBadge(s.t, s.a, r.url)); }
+    if (r && r.art) { moArtSave(s.k, r.art); const c = $('mo-hcv'); if (c) c.innerHTML = moCover({...s, art: r.art, url: r.url}, 96, 16); }
   } catch (e) {}
 }
 const MO_ARGS = [];
