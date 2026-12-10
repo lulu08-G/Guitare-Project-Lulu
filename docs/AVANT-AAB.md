@@ -17,7 +17,7 @@
 6. **Écouteurs débranchés** : pause au lieu de partir dans le haut-parleur.
 7. **« Tape avec moi »** : écouteurs sans fil détectés → proposer de taper 8 fois sur le clic, Médi recale le métronome ; ne jamais afficher de millisecondes ; conseiller le micro du téléphone.
 8. **Vibrations** : passer `vibre()` par l'haptique native dans l'appli (les motifs de `SN_REC` restent la référence), aucune pendant une prise ni quand l'accordeur écoute.
-9. **Comptes** : le retour de Google dans l'appli par lien profond (`docs/COMPTES.md`).
+9. **Comptes** (projet Supabase branché le 10/12, connexion en mode test seulement) : le retour de Google dans l'appli par lien profond (`docs/COMPTES.md`).
 10. **Fabriquer l'AAB** : Lucas n'a pas de PC (navigateur + GitHub seulement) → build par GitHub Actions. **La clé de signature et les mots de passe : jamais dans le dépôt ni dans un message**, seulement en secrets GitHub posés par Lucas. Lui seul a le compte Google Play.
 
 ## Comment faire
