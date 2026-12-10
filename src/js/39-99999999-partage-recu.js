@@ -1,0 +1,181 @@
+/* ═══════ RECEVOIR UNE VIDÉO PARTAGÉE (10/12, choix de Lucas : B + F1, https://claude.ai/artifact/6jE36pzYh9xy9sgyVExLxr) ═══════
+   Android, appli installée : TikTok, Instagram, YouTube (un lien) ou la galerie (le fichier) › Partager › Guitar Memory.
+   Le manifeste envoie un POST (share_target) ; sw.js le range dans le cache « gm-share » et ouvre ./?partage=1.
+   B : Médi attrape la vidéo ; « Le morceau » (deviné, ou à écrire quand Médi ne le reconnaît pas) ; puis
+   la mettre dans une fiche, une nouvelle fiche avec, ou une nouvelle fiche vide (F1 : étiquette « À finir » dans Mes fiches,
+   retirée quand on garde la fiche dans Modifier). Un lien va dans les tutos de la fiche, un fichier dans Mes prises.
+   L'ancien partage en GET (?url=…, avant ce manifeste) passe aussi par ici. */
+const PRC = {sh: null, scr: 'b', q: ''};
+const PRC_IC = {
+  into: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="12" height="15" rx="2.5"/><path d="M10 6.5v6M7.5 10 10 12.5l2.5-2.5"/></svg>',
+  plus: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="12" height="15" rx="2.5"/><path d="M10 7.5v6M7 10.5h6"/></svg>',
+  later: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="12" height="15" rx="2.5" stroke-dasharray="2.4 2.2"/><circle cx="10" cy="10.5" r="3"/><path d="M10 9.2v1.5l1 .7"/></svg>',
+  play: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5.5v9l7-4.5z" fill="currentColor" stroke="none"/></svg>',
+  mic: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7.2" y="2.2" width="5.6" height="9.6" rx="2.8"/><path d="M4.4 9.6a5.6 5.6 0 0 0 11.2 0M10 15.2v2.6"/></svg>',
+  back: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>',
+  x: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>',
+  loupe: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.3 3.3"/></svg>'};
+const prcSrc = u => /tiktok\./i.test(u) ? 'TikTok' : /instagram\./i.test(u) ? 'Instagram' : ytId(u) ? 'YouTube' : /facebook\.|fb\.watch/i.test(u) ? 'Facebook' : '';
+const prcDur = s => s ? Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0') : '';
+const prcWhere = () => PRC.sh && PRC.sh.file ? 'Mes prises' : 'les tutos';
+// le titre du morceau, deviné à partir du titre de la vidéo (« Wonderwall - Oasis | tuto guitare » › « Wonderwall »)
+function prcGuess(t) {
+  t = String(t || '').replace(/https?:\/\/\S+/g, ' ').replace(/[#@][\p{L}\p{N}_.]+/gu, ' ');
+  if (/regarde|check (this|out)|watch|vidéo de|video by|sur tiktok|on tiktok/i.test(t)) return '';
+  t = t.replace(/\b(tuto(rial)?s?|guitare?|cover|lesson|cours|facile|easy|how to play|comment jouer|accords?|chords?|d[ée]butants?|beginners?|acoustique|acoustic|fingerstyle|tabs?|tablature|en \d+ ?(s|min)|part(ie)? ?\d)\b/gi, ' ');
+  t = t.split(/\s[-–—|:]\s|[|(\[]/)[0].replace(/[\s,.!?:;–—-]+$/g, '').replace(/^[\s,.!?:;–—-]+/g, '').replace(/\s+/g, ' ').trim();
+  return t.length >= 2 && t.length <= 60 ? t : '';
+}
+const prcMatch = t => { const n = hmN(t); return n ? sheets.find(s => hmN(s.title) === n) || sheets.find(s => n.length > 3 && hmN(s.title).startsWith(n)) : null; };
+
+/* ── à l'ouverture de l'appli : ce que le service hors ligne a gardé (POST), ou l'ancien partage en GET ── */
+gmsShareIn = async function () {
+  const q = new URLSearchParams(location.search);
+  if (!q.has('partage') && !q.has('url') && !q.has('text')) return;
+  let sh = null;
+  if (q.has('partage')) {
+    try {
+      const c = await caches.open('gm-share'), m = await c.match('./partage'), f = await c.match('./partage-fichier');
+      if (m) { sh = await m.json(); if (f) { sh.file = await f.blob(); if (sh.type && !sh.file.type) sh.file = new Blob([sh.file], {type: sh.type}); } }
+      await c.delete('./partage'); await c.delete('./partage-fichier');
+    } catch (e) {}
+  } else sh = {url: q.get('url') || '', text: q.get('text') || '', title: q.get('title') || ''};
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  if (sh) prcOpen(sh);
+};
+
+async function prcOpen(sh) {
+  if (sh.file && !sh.file.size) sh.file = null;
+  if (!sh.file) {
+    const m = [sh.url, sh.text, sh.title].filter(Boolean).join(' ').match(/https?:\/\/[^\s"'<>]+/), u = m ? safeUrl(m[0]) : '';
+    if (!u) { toast('Je n’ai rien reçu : partage la vidéo, ou son lien.', true); return; }
+    sh.link = u;
+  }
+  sh.kind = sh.file && /^audio/.test(sh.file.type || '') ? 'audio' : 'video';
+  sh.vt = String((sh.title || sh.text || '').replace(/https?:\/\/\S+/g, '').trim()).slice(0, 140);
+  sh.guess = prcGuess(sh.vt);
+  if (sh.file) sh.vt = '';
+  if (sh.file) { sh.obj = URL.createObjectURL(sh.file); sh.dur = await new Promise(ok => { const v = document.createElement(sh.kind === 'audio' ? 'audio' : 'video'); v.preload = 'metadata'; v.onloadedmetadata = () => ok(isFinite(v.duration) ? v.duration : 0); v.onerror = () => ok(0); setTimeout(() => ok(0), 4000); v.src = sh.obj; }); }
+  PRC.sh = sh; PRC.scr = 'b'; PRC.q = ''; PRC.title = null;
+  prcDraw();
+  const id = sh.link && ytId(sh.link);
+  if (id) ytMeta(id).then(r => { if (!r || PRC.sh !== sh) return; sh.vt = r.t; sh.by = r.by; const g = prcGuess(r.t); const i = $('prc-t'); if (g && i && !i.dataset.touched) { sh.guess = g; i.value = g; prcHint(); } const t = document.querySelector('#prc .prc-cd .t'); if (t) t.textContent = r.t; });
+}
+function prcClose() {
+  const L = $('prc'); if (!L) return;
+  L.classList.remove('on'); setTimeout(() => L.remove(), 250);
+  if (PRC.sh && PRC.sh.obj && !PRC.kept) setTimeout(() => URL.revokeObjectURL(PRC.sh.obj), 400);
+  PRC.sh = null; PRC.kept = false;
+}
+function prcCard() {
+  const sh = PRC.sh, id = sh.link && ytId(sh.link);
+  const th = sh.file ? (sh.kind === 'audio' ? `<span class="prc-th">${PRC_IC.mic}</span>` : `<span class="prc-th"><video src="${sh.obj}#t=0.1" muted playsinline preload="metadata" aria-hidden="true"></video>${PRC_IC.play}</span>`)
+    : `<span class="prc-th">${id ? `<img src="https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg" alt="" onerror="this.remove()">` : ''}${PRC_IC.play}</span>`;
+  const t = sh.file ? (sh.kind === 'audio' ? 'Un audio' : 'Une vidéo') + ' de ton téléphone' : (sh.vt || 'Une vidéo');
+  const a = sh.file ? [sh.kind === 'audio' ? 'Audio' : 'Vidéo', prcDur(sh.dur)].filter(Boolean).join(' · ') : 'Lien ' + (prcSrc(sh.link) || 'internet');
+  return `<div class="prc-cd">${th}<div><div class="t">${esc(t)}</div><div class="a">${esc(a)}</div></div></div>`;
+}
+function prcHint() {
+  const i = $('prc-t'), h = $('prc-h'); if (!i || !h) return;
+  const v = i.value.trim(), m = v && prcMatch(v);
+  h.textContent = !v ? 'Médi ne le reconnaît pas : écris son titre, si tu le connais.' : m ? `Tu as déjà une fiche « ${m.title} ».` : (PRC.sh.guess && v === PRC.sh.guess ? 'Deviné par Médi : change-le si ce n’est pas ça.' : '');
+}
+function prcDraw() {
+  let L = $('prc');
+  if (!L) { document.body.insertAdjacentHTML('beforeend', '<div id="prc" class="prc" role="dialog" aria-modal="true" aria-label="Médi a reçu ta vidéo"><div class="prc-in"></div></div>'); L = $('prc'); requestAnimationFrame(() => L.classList.add('on')); }
+  const box = L.querySelector('.prc-in'), sh = PRC.sh;
+  if (PRC.scr === 'b') {
+    const keep = $('prc-t') ? $('prc-t').value : PRC.title != null ? PRC.title : sh.guess;
+    box.innerHTML = `<div class="prc-top"><button type="button" class="prc-ib" onclick="prcClose()" aria-label="Fermer">${PRC_IC.x}</button></div>
+      <div class="prc-b">
+        <div class="prc-bul">Je l’ai attrapée. On en fait quoi ?</div>
+        <div class="prc-stage">${mediSVG('contente', {size: 150, anim: 'blink'})}${prcCard()}</div>
+        <label class="prc-fld"><small>Le morceau</small><input id="prc-t" type="text" maxlength="200" autocomplete="off" placeholder="Le titre du morceau" value="${esc(keep || '')}"></label>
+        <p class="prc-h" id="prc-h"></p>
+        <p class="prc-why">Elle ira dans ${prcWhere()} de la fiche.</p>
+        <button type="button" class="prc-pill on" onclick="prcGo('pick')">${PRC_IC.into}La mettre dans une fiche</button>
+        <button type="button" class="prc-pill" onclick="prcNew(false)">${PRC_IC.plus}Nouvelle fiche avec</button>
+        <button type="button" class="prc-pill" onclick="prcNew(true)">${PRC_IC.later}Nouvelle fiche vide, je la finis plus tard</button>
+      </div>`;
+    const i = $('prc-t'); i.addEventListener('input', () => { i.dataset.touched = '1'; prcHint(); }); prcHint();
+    if (!keep) setTimeout(() => { if ($('prc-t') === i) i.focus(); }, 500);
+  } else {
+    box.innerHTML = `<div class="prc-top"><button type="button" class="prc-ib" onclick="prcGo('b')" aria-label="Retour">${PRC_IC.back}</button><b>Dans quelle fiche ?</b></div>
+      <label class="prc-srch">${PRC_IC.loupe}<input id="prc-q" type="search" placeholder="Chercher une fiche" autocomplete="off" value="${esc(PRC.q)}"></label>
+      <div class="prc-list" id="prc-l"></div>`;
+    const q = $('prc-q'); q.addEventListener('input', () => { PRC.q = q.value; prcList(); }); prcList();
+  }
+}
+function prcGo(scr) {
+  if (scr === 'pick') { const i = $('prc-t'); PRC.title = i ? i.value.trim() : ''; }
+  PRC.scr = scr; prcDraw(); const L = $('prc'); if (L) L.querySelector('.prc-in').scrollTop = 0;
+}
+function prcList() {
+  const n = hmN(PRC.q), pro = !n && PRC.title ? prcMatch(PRC.title) : null;
+  const all = sheets.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).filter(s => s !== pro && (!n || hmN(s.title + ' ' + (s.artist || '')).includes(n)));
+  const row = (s, c) => `<button type="button" class="prc-row${c ? ' ' + c : ''}" onclick="prcInto('${s.id}')">${faCover(s, 48, 10)}<span><span class="t">${esc(s.title)}</span><span class="a">${esc(s.artist && s.artist !== '—' ? s.artist : '')}</span></span></button>`;
+  $('prc-l').innerHTML = (pro ? `<div class="prc-lab">${mediSVG('neutre', {size: 24, anim: 'blink'})}Médi te propose</div>${row(pro, 'pro')}<div class="prc-lab">Toutes tes fiches</div>` : '')
+    + (all.map(s => row(s)).join('') || `<p class="prc-none">Aucune fiche « ${esc(PRC.q)} ».</p>`);
+}
+// la vidéo dans une fiche (s) : un lien dans les tutos, un fichier dans Mes prises ; rend ce qu'il faut pour annuler
+async function prcPut(s, name, sh = PRC.sh) {
+  if (sh.file) {
+    const mediaId = uid();
+    await DB.put('media', {id: mediaId, blob: sh.file, type: sh.file.type || (sh.kind === 'audio' ? 'audio/mp4' : 'video/mp4')});
+    s.media = s.media || [];
+    s.media.push({id: uid(), mediaId, name: name || '', kind: sh.kind, at: Date.now(), dur: +(sh.dur || 0).toFixed(1)});
+    return mediaId;
+  }
+  s.links = s.links || []; s.links.unshift({id: uid(), url: sh.link, title: (sh.vt || 'Tuto').slice(0, 200)});
+  s.blocks = s.blocks || {}; s.blocks.coffre = true;
+  return null;
+}
+async function prcInto(id) {
+  const s = sheets.find(x => x.id === id); if (!s || !PRC.sh) return;
+  const snap = clone(s), where = prcWhere();
+  const mid = await prcPut(s, PRC.title); s.updatedAt = Date.now();
+  await DB.put('sheets', clone(s)); PRC.kept = true; prcClose();
+  if (typeof son === 'function') son('garde');
+  viewSheet(id);
+  toast(`Rangée dans ${s.title}, dans ${where}.`, false, async () => {
+    const i = sheets.findIndex(x => x.id === id); if (i >= 0) sheets[i] = snap;
+    await DB.put('sheets', clone(snap)); if (mid) await DB.del('media', mid);
+    viewSheet(id);
+  });
+}
+async function prcNew(vide) {
+  const sh = PRC.sh; if (!sh) return;
+  const i = $('prc-t'), t = (i ? i.value : '').trim().replace(/\s+/g, ' ').slice(0, 200), where = prcWhere();
+  if (!vide) {
+    PRC.kept = true; prcClose();
+    newSheet();
+    if (t) { $('f-title').value = t; if (typeof edSyncSave === 'function') edSyncSave(); }
+    await prcPut(draft, t, sh); draft.know = false;
+    if (sh.file) { if (typeof crMpRender === 'function') crMpRender(); } else if (typeof edLinksRender === 'function') edLinksRender();
+    toast(`La vidéo est dans ${where}. Ajoute tes accords quand tu veux.`);
+    return;
+  }
+  const d = new Date(), s = newSheet_();
+  const base = t || `Fiche du ${d.getDate()} ${['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'][d.getMonth()]}`;
+  s.title = titleTaken(base) ? uniqueTitle(base) : base;
+  s.artist = '—'; s.afinir = 1; s.color = COLORS[sheets.length % COLORS.length][0];
+  const mid = await prcPut(s, t);
+  sheets.push(s); await DB.put('sheets', clone(s));
+  PRC.kept = true; prcClose();
+  if (typeof son === 'function') son('garde');
+  go('home');
+  toast('Rangée dans tes fiches. Tu la finiras quand tu veux.', false, async () => {
+    sheets = sheets.filter(x => x.id !== s.id); await DB.del('sheets', s.id); if (mid) await DB.del('media', mid);
+    if (curView === 'home') renderHome();
+  });
+}
+
+/* ── F1 : « À finir » en pointillés à côté du titre, dans Mes fiches ── */
+{ const _rh = renderHome; renderHome = function () {
+  const r = _rh.apply(this, arguments);
+  try { document.querySelectorAll('#v-home .card[data-id]').forEach(card => { const s = sheets.find(x => x.id === card.dataset.id), h = card.querySelector('h3'); if (s && s.afinir && h && !h.querySelector('.prc-af')) h.insertAdjacentHTML('beforeend', ' <span class="prc-af">À finir</span>'); }); } catch (e) {}
+  return r;
+}; }
+// garder la fiche dans Modifier (ou Créer) : elle n'est plus « à finir »
+{ const _sv = saveSheet; saveSheet = async function (...a) { if (draft && draft.afinir) delete draft.afinir; return _sv.apply(this, a); }; }
+NAVX.unshift(['#prc.on', () => { if (PRC.scr === 'pick') prcGo('b'); else prcClose(); }]);
