@@ -24652,9 +24652,10 @@ setInterval(() => {
    Sans SDK : l'API d'auth de Supabase en fetch. SB_URL / SB_KEY = l'adresse du projet et sa clé publique « anon » : elle est faite pour être
    dans l'appli (elle désigne le projet, elle ne donne aucun droit) ; ce sont les règles RLS de Supabase qui protègent les données.
    Tant qu'elles sont vides, aucun bouton de connexion n'apparaît nulle part. Session : localStorage gms_session. ═══════ */
-const SB_URL = '';   // https://<projet>.supabase.co (à remplir quand le projet existe)
-const SB_KEY = '';   // clé publique « anon » du projet
-const sbOn = () => !!(SB_URL && SB_KEY);
+const SB_URL = 'https://vbdubsywwosarrudbsgp.supabase.co';   // projet créé par Lucas le 10/12/2026
+const SB_KEY = 'sb_publishable_lY0Z9claSTV5dtktKVXnVA__euSTI78';   // clé publique (« publishable ») du projet : jamais la clé secrète
+// 10/12 : branché seulement en mode test (?beta) tant que Lucas n'a pas essayé la connexion sur son téléphone
+const sbOn = () => !!(SB_URL && SB_KEY) && IS_TEST;
 const SB = {s: LS.get('gms_session', null)};
 const sbUser = () => SB.s && SB.s.user || null;
 async function sbFetch(path, o = {}) {
