@@ -6940,6 +6940,28 @@ body.lg-done .acc-n,body.lg-done .acc-tk,body.lg-done .cof-met .tbx-tick{animati
 /* page d'un morceau : « Créer ma version » plus compacte, centrée, son contenu centré */
 .dvs-dock.dvs-c{justify-content:center;padding-left:16px;padding-right:16px}
 .dvs-pill{flex:0 1 auto;justify-content:center;gap:8px;min-height:48px;padding:0 22px 0 12px;font-size:15px}
+/* 10/12 : Mon coffre, chercher + trier (39-99999994-coffre-chercher.js) */
+/* recherche */
+.cv-bar{display:flex;gap:8px;margin-top:12px}
+.cv-q{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:22px;background:var(--card2);color:var(--cream3)}
+.cv-q svg,.cv-sb svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.cv-q input{flex:1;min-width:0;border:0;background:none;outline:none;color:var(--cream);font:500 14.5px var(--sans)}
+.cv-q input::placeholder{color:var(--cream3)}
+.cv-q:focus-within{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.cv-sb{flex:none;display:flex;align-items:center;gap:6px;height:44px;padding:0 14px;border:0;border-radius:22px;background:var(--card2);color:var(--cream);font:700 13px var(--sans);cursor:pointer}
+.cv-pop{position:fixed;z-index:2600;min-width:210px;background:var(--card2);border-radius:16px;padding:8px;box-shadow:0 12px 30px #000c;display:flex;flex-direction:column;animation:cvPop .22s cubic-bezier(.3,1.3,.5,1)}
+@keyframes cvPop{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+.cv-pop b{font:700 11px var(--sans);color:var(--cream3);text-transform:uppercase;letter-spacing:.06em;padding:4px 10px 6px}
+.cv-pop button{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 10px;border:0;background:none;border-radius:10px;color:var(--cream);font:600 14px var(--sans);cursor:pointer;text-align:left}
+.cv-pop button[aria-checked=true]{color:var(--gold)}
+.cv-pop i{width:8px;height:8px;border-radius:4px;background:var(--gold)}
+/* en-têtes de morceau */
+.cv-gh{display:flex;align-items:center;gap:12px;width:100%;margin:16px 0 8px;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit}
+.cv-gh>:first-child{flex:none}
+.cv-gt{flex:1;min-width:0}
+.cv-gt b{display:block;font:800 16px var(--display);color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-gt small{display:block;font:500 12.5px var(--sans);color:var(--cream3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-free{display:flex;align-items:center;justify-content:center;border-radius:10px;border:1.5px dashed var(--border2);box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -26853,6 +26875,62 @@ function gaGo(a) {
   try { const b = $('disc-body'), m = b && b.querySelector('.dvv-sec');
     if (m && !$('gp')) { m.insertAdjacentHTML('beforebegin', gpHTML() + gaHTML()); gpFetch(GPS.i); } } catch (e) { console.error(e); }
   return r;
+}; }
+/* ═══════ 10/12, choix de Lucas (maquette A, https://claude.ai/artifact/7WL1A9uydbmBW4vWdKn26g) : un gros coffre ═══════
+   Au-dessus des filtres : une recherche (nom de la prise, morceau, artiste, fiche) et « Trier » : les plus récentes (par jour),
+   les plus anciennes, par morceau (pochette en en-tête, les libres à la fin), les plus longues, de A à Z. Le tri est gardé (gms_cof_sort). */
+const CV = {q: '', sort: LS.get('gms_cof_sort', 'new')};
+const CV_LOUPE = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6"/><path d="M12.8 12.8l4.4 4.4"/></svg>';
+const CV_SORT = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5h12M6 10h8M8 14.5h4"/></svg>';
+const CV_SORTS = [['new', 'Les plus récentes', 'Récentes'], ['old', 'Les plus anciennes', 'Anciennes'], ['song', 'Par morceau', 'Par morceau'], ['long', 'Les plus longues', 'Longues'], ['az', 'De A à Z', 'A à Z']];
+const cvSec = m => m.b ? m.b - (m.a || 0) : (m.dur || 0);
+const cvKey = o => cofIsBox(o.s) ? (o.m.song && o.m.song.t ? 'song:' + moN(o.m.song.t) : 'free') : 'sheet:' + o.s.id;
+const cvName = o => cofIsBox(o.s) ? (o.m.song && o.m.song.t ? o.m.song.t : 'Libres') : o.s.title;
+const cvArt = o => cofIsBox(o.s) ? (o.m.song && o.m.song.a || '') : (o.s.artist && o.s.artist !== '—' ? o.s.artist : '');
+function cvCov(o, px) {
+  if (!cofIsBox(o.s)) return faCover(o.s, px, 10);
+  if (o.m.song && o.m.song.t) return moCover(o.m.song, px, 10);
+  return `<span class="cv-free" style="width:${px}px;height:${px}px">${mediSVG('curieuse', {size: Math.round(px * .62), anim: 'still'})}</span>`;
+}
+function cvItems() {
+  const f = CC1.f, q = hmN(CV.q).trim();
+  let L = cofAll().filter(o => f === 'all' || (f === 'audio' && o.m.kind === 'audio') || (f === 'video' && o.m.kind === 'video') || (f === 'free' && cc1Free(o)));
+  if (q) L = L.filter(o => hmN([o.m.name, cvName(o), cvArt(o)].join(' ')).includes(q));
+  return L.sort((x, y) => (y.m.at || 0) - (x.m.at || 0));
+}
+function cvGroups(L) {
+  const g = new Map(); L.forEach(o => { const k = cvKey(o); if (!g.has(k)) g.set(k, {k, l: [], o}); g.get(k).l.push(o); });
+  return [...g.values()].sort((a, b) => (a.k === 'free') - (b.k === 'free') || ((b.l[0].m.at || 0) - (a.l[0].m.at || 0)));
+}
+const cvByDay = L => { const G = []; L.forEach(o => { const k = cc1DayLbl(o.m.at || 0), g = G[G.length - 1]; if (g && g.k === k) g.l.push(o); else G.push({k, l: [o]}); }); return G.map(g => `<p class="cc1-day">${g.k}</p>${g.l.map(cc1Row).join('')}`).join(''); };
+const cvHead = g => `<div class="cv-gh${g.k === 'free' ? ' free' : ''}">${cvCov(g.o, 44)}<span class="cv-gt"><b>${esc(cvName(g.o))}</b><small>${g.l.length} prise${g.l.length > 1 ? 's' : ''} · ${cc1DayLbl(g.l[0].m.at || 0).toLowerCase()}${cvArt(g.o) ? ' · ' + esc(cvArt(g.o)) : ''}</small></span></div>`;
+cc1List = function () {
+  const all = cofAll(), L = cvItems();
+  if (!L.length) return `<div class="cc1-empty">${mediSVG('curieuse', {size: 40})}<p>${!all.length ? 'Joue, et garde-le ici : un audio ou une vidéo, avec ou sans fiche.' : CV.q ? `Rien pour « ${esc(CV.q)} ». Essaie le nom d’un morceau ou d’une prise.` : 'Rien dans ce rangement pour l’instant.'}</p></div>`;
+  if (CV.sort === 'song') return cvGroups(L).map(g => cvHead(g) + g.l.map(cc1Row).join('')).join('');
+  if (CV.sort === 'old') return cvByDay(L.reverse());
+  if (CV.sort === 'long') return L.sort((a, b) => cvSec(b.m) - cvSec(a.m)).map(cc1Row).join('');
+  if (CV.sort === 'az') return L.sort((a, b) => (a.m.name || '').localeCompare(b.m.name || '', 'fr')).map(cc1Row).join('');
+  return cvByDay(L);
+};
+function cvBar() {
+  const s = CV_SORTS.find(x => x[0] === CV.sort) || CV_SORTS[0];
+  return `<div class="cv-bar"><label class="cv-q">${CV_LOUPE}<input id="cv-q" type="search" enterkeyhint="search" placeholder="Prise, morceau…" aria-label="Chercher une prise ou un morceau" value="${esc(CV.q)}" oninput="cvQ(this.value)" autocomplete="off"></label><button type="button" class="cv-sb" onclick="cvSortOpen()" aria-haspopup="menu" aria-label="Trier : ${s[1]}">${CV_SORT}<span>${s[2]}</span></button></div>`;
+}
+function cvDraw() { const l = $('cc1-list'); if (l) { l.innerHTML = cc1List(); cofHydrate(l); } }
+function cvQ(v) { CV.q = v; cvDraw(); }
+function cvPopClose() { const p = $('cv-pop'); if (p) p.remove(); }
+function cvSortOpen() {
+  if ($('cv-pop')) { cvPopClose(); return; }
+  const b = document.querySelector('.cv-sb'); if (!b) return; const r = b.getBoundingClientRect();
+  document.body.insertAdjacentHTML('beforeend', `<div class="cv-pop" id="cv-pop" role="menu" style="top:${r.bottom + 6}px;right:${innerWidth - r.right}px"><b>Trier</b>${CV_SORTS.map(([k, l]) => `<button type="button" role="menuitemradio" aria-checked="${CV.sort === k}" onclick="cvSortSet('${k}')">${l}${CV.sort === k ? '<i></i>' : ''}</button>`).join('')}</div>`);
+  setTimeout(() => document.addEventListener('pointerdown', function c(e) { if (!e.target.closest('#cv-pop,.cv-sb')) { cvPopClose(); document.removeEventListener('pointerdown', c); } }), 0);
+}
+function cvSortSet(k) { CV.sort = k; LS.set('gms_cof_sort', k); cvPopClose(); const b = document.querySelector('.cv-bar'); if (b) b.outerHTML = cvBar(); cvDraw(); }
+NAVX.unshift(['#cv-pop', cvPopClose]);
+{ const _r = cofRender; cofRender = function () {
+  _r.apply(this, arguments);
+  const f = document.querySelector('#cof-body .cc1-flt'); if (f && !$('cv-q')) f.insertAdjacentHTML('beforebegin', cvBar());
 }; }
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
