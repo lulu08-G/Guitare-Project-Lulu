@@ -56,7 +56,7 @@ const dvvReg = v => { DVV_REG.set(++DVV_N, v); if (DVV_REG.size > 120) DVV_REG.d
 function dvvCard(v, cov) {
   const i = dvvReg(v), ch = v.ch.slice(0, 6), more = v.ch.length - ch.length;
   const lk = v.kind === 'test' ? (v.lk ? `<span>${dsIc('heart', 15)}${dvvFmt(v.lk)}</span>` : `<span class="z">${dsIc('heart', 15)}0</span>`) : (v.liked ? `<span class="on">${dsIc('heart', 15)}</span>` : '');
-  const st = lk + (v.pr ? `<span class="dvv-pr">${dvvIc('wave', 15)}prise</span>` : '');
+  const st = (v.pr ? `<span class="dvv-pr">${dvvIc('wave', 15)}prise</span>` : '') + lk;   // 10/12 (Lucas) : les likes toujours tout à droite
   return `<button type="button" class="dvv-vc" onclick="dvvOpen(${i})">${cov ? `<span class="dvv-cv">${cov}</span>` : ''}<span class="dvv-t${v.song ? ' tf' : ''}">${dvvWho(v.who, 26)}<span class="dvv-vt">${esc(v.ti)}</span><span class="dvv-sub">${esc(v.sub || '')}</span>
     <span class="dvv-cns">${ch.map(c => `<span>${esc(c)}</span>`).join('')}${more > 0 ? `<span class="m">+${more}</span>` : ''}</span></span>${st ? `<span class="dvv-st">${st}</span>` : ''}</button>`;
 }
