@@ -21,7 +21,7 @@ const SN_REC = {
   decoche: {d: .2,  v: [20],          r: P => P.c('chk', 0, .26, {rate: .72, hp: 500})},
   epingle: {d: .3,  v: [30],         r: P => P.c('toc1', 0, .7)},
   pret:    {d: 1.9, v: [25, 45, 40], r: P => P.c('doChord', 0, .6, {fade: .5})},
-  aime:    {d: .5,  v: [30, 160, 25], r: P => { P.c('toc1', 0, .65); P.c('toc3', .19, .5); }},
+  aime:    {d: .5,  muet: 1, v: [30, 160, 25], r: P => { P.c('toc1', 0, .65); P.c('toc3', .19, .5); }},
   defi:    {d: 2.9, v: [25, 55, 25, 55, 25, 55, 25, 55, 25, 95, 60], r: P => {
     [SN_M.G3, SN_M.B3, SN_M.D4, SN_M.G4, SN_M.B4].forEach((m, i) => P.n(m, i * .08, .09 + i * .006, .5));
     P.c('solChord', .44, .6, {dur: 2.4, fade: 1.2}); P.c('harmB', .68, .3, {dur: 1.4, fade: .8}); P.c('harmB', .84, .34, {rate: SN_R(3), dur: 1.3, fade: .8}); }},
