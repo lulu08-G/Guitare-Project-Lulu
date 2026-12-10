@@ -14,16 +14,11 @@ const FLR_IC = {
 const flrIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${FLR_IC[k]}</svg>`;
 
 /* ── l'en-tête et la note ── */
-/* 09/12 (choix P1 de Lucas) : la pochette vient d'Apple Music, on le dit à côté, jamais dessus : un lien sous l'artiste.
-   Pas de lien pour la pochette de Médi ni pour ta photo. Le lien du morceau s'il est connu, sinon la recherche Apple Music. */
-function flrAm(s) {   // 10/12 (L1) : le badge Apple Music, seulement quand la pochette affichée est celle d'Apple
-  const so = faSong(s); if (so.medi || !s.title || !moIsAp(Object.assign({}, so, {t: s.title, a: s.artist}))) return '';
-  return amBadge(s.title, s.artist, so.url, 'flr-amb');
-}
+// 10/12 (Lucas : « Écouter sur Apple Music » trop gros) : dans la fiche, seulement le petit badge sur la pochette, comme les listes.
 function flrHead(s) {
   const h = $('flr-head'); if (!h) return;
   const meta = [s.artist && s.artist !== '—' ? esc(s.artist) : '', s.capo > 0 ? 'capo ' + s.capo : 'sans capo', s.tuning && !/^\s*standard\s*$/i.test(s.tuning) ? esc(s.tuning) : '', s.bpm ? 'tempo ' + s.bpm : ''].filter(Boolean).join(' · ');
-  h.innerHTML = `<span class="flr-cv">${faCover(s, 76, 14, true)}</span><div class="flr-ht"><h2>${esc(s.title)}</h2><p>${meta}</p>${flrAm(s)}</div>`;
+  h.innerHTML = `<span class="flr-cv">${faCover(s, 76, 14)}</span><div class="flr-ht"><h2>${esc(s.title)}</h2><p>${meta}</p></div>`;
   // 02/12 (retour vocal n° 10, maquette N4) : les notes vont DANS les parties (voir viewSheet plus bas) ; ici, seulement s'il n'y a aucune partie.
   const n = $('flr-note'); if (!n) return;
   n.innerHTML = !(s.parts || []).length && (s.memo || '').trim() ? flrNoteHTML(s.memo) : ''; flrNoteFit(n);
