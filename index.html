@@ -6913,7 +6913,7 @@ body #v-ed .ed-ta .nf-row>.ed-in,.nf-row>.vb-tt{flex:1 1 auto;width:auto;min-wid
 .ccm-w.ready .ccm .c1,.ccm-w.ready .ccm .c2{transition-delay:.1s}
 .ccm-w.vid .ccm .c2,.ccm-w:not(.vid) .ccm .c1{animation:ccmHat .5s ease-in-out .45s 2 alternate}
 @keyframes ccmHat{from{rotate:0deg}to{rotate:-8deg}}
-.ccm-w .cof-rb{flex:1;min-width:0;justify-content:space-between;gap:8px;min-height:56px;padding:2px 4px 2px 2px}
+.ccm-w .cof-rb{flex:0 1 auto;min-width:0;justify-content:flex-start;gap:8px;min-height:56px;padding:2px 4px 2px 2px}
 .ccm-w .cof-rb .tx{min-width:0}
 .ccm-w .cof-rb small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ccm-rd{flex:none;width:40px;height:40px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 4px var(--bg) inset,0 0 0 0 var(--terra)}
@@ -6940,6 +6940,11 @@ body.lg-done .acc-n,body.lg-done .acc-tk,body.lg-done .cof-met .tbx-tick{animati
 /* page d'un morceau : « Créer ma version » plus compacte, centrée, son contenu centré */
 .dvs-dock.dvs-c{justify-content:center;padding-left:16px;padding-right:16px}
 .dvs-pill{flex:0 1 auto;justify-content:center;gap:8px;min-height:48px;padding:0 22px 0 12px;font-size:15px}
+
+/* 10/12 soir (Lucas) : Médi au micro / à la caméra à droite de « M’enregistrer », le rond rouge tout à droite */
+.ccm-rdb{margin-left:auto;flex:none;width:52px;height:56px;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer;border-radius:16px}
+.ccm-rdb:active{transform:scale(.95)}
+.ccm-rdb:focus-visible{outline:2px solid var(--bg);outline-offset:2px}
 /* 10/12 : Mon coffre, chercher + trier (39-99999994-coffre-chercher.js) */
 /* recherche */
 .cv-bar{display:flex;gap:8px;margin-top:12px}
@@ -7337,7 +7342,13 @@ body.lg-done .acc-n,body.lg-done .acc-tk,body.lg-done .cof-met .tbx-tick{animati
 .tm .tprf-boite .bx{display:block;transform-origin:50% 12%}
 .tm .tprf-boite svg{display:block;width:40px;height:40px}
 .tm .tprf-boite em{position:absolute;top:0;right:0;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--gold);color:var(--ink);font:800 12px/20px var(--display);font-style:normal;text-align:center}
-.tm .tprf-cadre.arrive .tprf-boite .bx{animation:prfBalance 1.25s var(--ease-saut) .35s 1 both}
+/* 10/12 soir (Lucas) : la boîte fait signe toutes les 5 s (saut, balance, halo) pour qu'on voie qu'elle se touche */
+.tm .tprf-boite .bx{animation:prfAppel 5s ease-in-out 2.2s infinite}
+.tm .tprf-boite::before{content:'';position:absolute;inset:2px;z-index:-1;border-radius:16px;border:2px solid var(--gold);opacity:0;pointer-events:none;animation:prfHalo 5s ease-out 2.2s infinite}
+.tm .tprf-cadre.arrive .tprf-boite .bx{animation:prfBalance 1.25s var(--ease-saut) .35s 1,prfAppel 5s ease-in-out 3s infinite}
+@keyframes prfAppel{0%,76%,100%{transform:none}81%{transform:translateY(-7px) rotate(-10deg)}86%{transform:translateY(0) rotate(9deg)}90%{transform:rotate(-6deg)}94%{transform:rotate(3deg)}}
+@keyframes prfHalo{0%,78%{opacity:0;transform:scale(.8)}84%{opacity:.75;transform:scale(1)}100%{opacity:0;transform:scale(1.4)}}
+@media(prefers-reduced-motion:reduce){.tm .tprf-boite .bx,.tm .tprf-boite::before{animation:none!important}}
 @keyframes prfBalance{0%{transform:rotate(0)}20%{transform:rotate(-12deg)}45%{transform:rotate(10deg)}65%{transform:rotate(-6deg)}82%{transform:rotate(4deg)}100%{transform:none}}
 .tm .tprf-cadre.regarde .medi .mc{animation:prfRegard 1.5s ease-in-out 1 both}
 @keyframes prfRegard{0%{transform:none}18%,78%{transform:translateX(10px)}100%{transform:none}}
@@ -25860,8 +25871,9 @@ function cofHTML() {
       <button type="button" class="cof-tool" onclick="go('tuner')"><span class="ic acc-w">${COF_TUN}</span><span><b>Accordeur</b><small>Mi La Ré Sol Si Mi</small></span></button>
       <button type="button" class="cof-tool" onclick="cofMetro()"><span class="ic">${COF_MET()}</span><span><b>Métronome</b><small>Médi et la bande</small></span></button></div>
     <div class="cof-rec ccm-w${vid ? ' vid' : ''}" id="cc1-sw">
+      <button type="button" class="cof-rb" id="cof-rb" onclick="cofRec()"><span class="tx"><b>M’enregistrer</b><small id="ccm-sub">${vid ? 'en vidéo' : 'en audio'}, sans créer de fiche</small></span></button>
       <button type="button" class="ccm" onclick="cofKind(LS.get('gms_cof_k', 'audio') === 'video' ? 'audio' : 'video')" aria-label="${vid ? 'En vidéo : toucher pour passer en audio' : 'En audio : toucher pour passer en vidéo'}"><span class="car"><span class="hc c1">${CCM_IC.mic}</span><span class="hc c2">${CCM_IC.cam}</span></span><span class="mk">${mediSVG('contente', {size: 40, anim: 'blink'})}</span></button>
-      <button type="button" class="cof-rb" id="cof-rb" onclick="cofRec()"><span class="tx"><b>M’enregistrer</b><small id="ccm-sub">${vid ? 'en vidéo' : 'en audio'}, sans créer de fiche</small></span><span class="ccm-rd" aria-hidden="true"></span></button></div>
+      <button type="button" class="ccm-rdb" onclick="cofRec()" aria-label="M’enregistrer"><span class="ccm-rd" aria-hidden="true"></span></button></div>
     <div class="cc1-sum"><div><b>${all.length}</b><small>prise${all.length > 1 ? 's' : ''}</small></div><div><b>${sec ? cc1Time(sec) : '0 min'}</b><small>de jeu</small></div><div><b>${libres}</b><small>libre${libres > 1 ? 's' : ''}</small></div></div>
     <div class="cc1-flt" role="group" aria-label="Filtrer les prises" style="--k:${['all', 'audio', 'video', 'free'].indexOf(CC1.f)}"><span class="th" aria-hidden="true"></span>${[['all', 'Toutes'], ['audio', 'Audio'], ['video', 'Vidéo'], ['free', 'Libres']].map(([k, l]) => `<button type="button" aria-pressed="${CC1.f === k}" class="${CC1.f === k ? 'on' : ''}" onclick="cc1Filter('${k}')">${l}</button>`).join('')}</div>
     <div id="cc1-list">${cc1List()}</div>`;
