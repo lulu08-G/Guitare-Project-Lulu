@@ -54,6 +54,7 @@ async function backupAll() {
     const media = [];
     for (const m of await DB.all('media')) media.push({id: m.id, type: m.type || (m.blob && m.blob.type) || '', data: m.blob ? await blobToData(m.blob) : null});
     const data = {app: 'gms', v: 3, kind: 'backup', at: new Date().toISOString(), sheets: sheets.map(clone), media};
+    if (TM_PRET && TME) data.perso = TME;   // « Ton Médi » (mode test) : les pièces gagnées suivent la sauvegarde
     const a = document.createElement('a'), d = new Date();
     a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type: 'application/json'}));
     a.download = `guitare-sauvegarde-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
@@ -72,6 +73,7 @@ async function restoreBackup(d) {
     if (ids.has(s.id)) { const k = sheets.findIndex(x => x.id === s.id); sheets[k] = s; upd++; } else { sheets.push(s); add++; }
     await DB.put('sheets', s);
   }
+  if (d.perso && typeof tmRestaure === 'function') { try { tmRestaure(d.perso); } catch (e) {} }
   renderHome(); toast(`Sauvegarde restaurée : ${add} ajoutée${add > 1 ? 's' : ''}, ${upd} mise${upd > 1 ? 's' : ''} à jour`);
 }
 // rappel discret dans Fiches : jamais sauvegardé, ou plus de 14 jours et des fiches ont changé
