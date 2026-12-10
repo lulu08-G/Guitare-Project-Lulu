@@ -20255,6 +20255,11 @@ async function moOnline(q) {
     seenA.add(x.artistId); artists.push({artist: true, id: x.artistId, t: x.artistName, a: 'Artiste', k: 'artist:' + x.artistId});
   }
   artists.splice(2);
+  // 10/12 (Lucas : les artistes n'avaient pas de pochette) : Apple ne donne pas de photo d'artiste, on prend la pochette de son morceau le plus écouté
+  await Promise.all(artists.map(async A => {
+    const r = (it.value.results || []).find(x => x.artistId === A.id && x.artworkUrl100) || (await moItTop(A.id, 1).catch(() => []))[0];
+    if (r && r.artworkUrl100) { A.art = r.artworkUrl100; A.src = 'it'; A.url = r.artistViewUrl || ''; }
+  }));
   // titre et artiste tapés ensemble : le reste se cherche dans les morceaux de l'artiste
   for (const A of artists) {
     const rest = ws.filter(w => !moWords(A.t).includes(w)); if (!rest.length) continue;
@@ -20328,7 +20333,7 @@ function moDraw(inp, q, list, st, title) {
   const dd = inp._modd; inp._mor = [...list, {own: true, t: q}];
   const head = st === 'off' ? `<div class="mo-off"><i></i>Hors ligne : je cherche dans les morceaux de l’appli</div>` : title ? `<div class="mo-h">${esc(title)}</div>` : (!list.length && st === 'load' ? `<div class="mo-h">Je cherche…</div>` : '');
   dd.innerHTML = head + list.map((r, i) => r.artist
-    ? `<button type="button" class="mo-r mo-art" role="option" data-i="${i}"><span class="mo-plus mo-ini">${esc((r.t || '?').trim().charAt(0).toUpperCase())}</span><span class="mo-tx"><b>${moHl(r.t, q)}</b><small>Artiste · voir ses morceaux</small></span><span class="mo-n">›</span></button>`
+    ? `<button type="button" class="mo-r mo-art" role="option" data-i="${i}">${r.art ? moCover({t: r.t, a: '', art: r.art, src: 'it', url: r.url}, 40, 8) : `<span class="mo-plus mo-ini">${esc((r.t || '?').trim().charAt(0).toUpperCase())}</span>`}<span class="mo-tx"><b>${moHl(r.t, q)}</b><small>Artiste · voir ses morceaux</small></span><span class="mo-n">›</span></button>`
     : `<button type="button" class="mo-r" role="option" data-i="${i}">${moCover(r, 40, 8)}<span class="mo-tx"><b>${moHl(r.t, q)}</b><small>${moHl(r.a, q)}${r.y ? ' · ' + esc(r.y) : ''}</small></span><span class="mo-n">${moRowNote(r)}</span></button>`).join('')
     + (o => o.own === false ? '' : `<button type="button" class="mo-r mo-own" role="option" data-i="${list.length}"><span class="mo-plus">+</span><span class="mo-tx"><b>${esc(o.ownLabel || 'Mon morceau à moi')}</b><small>« ${esc(q)} » ${st === 'off' ? 'je le rangerai quand tu auras du réseau' : 'n’est pas dans la liste'}</small></span></button>`)(inp._mo);
   if (inp._mo.own === false) inp._mor.pop();
