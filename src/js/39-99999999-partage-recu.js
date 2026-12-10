@@ -23,6 +23,7 @@ function prcGuess(t) {
   t = String(t || '').replace(/https?:\/\/\S+/g, ' ').replace(/[#@][\p{L}\p{N}_.]+/gu, ' ');
   if (/regarde|check (this|out)|watch|vidéo de|video by|sur tiktok|on tiktok/i.test(t)) return '';
   t = t.replace(/\b(tuto(rial)?s?|guitare?|cover|lesson|cours|facile|easy|how to play|comment jouer|accords?|chords?|d[ée]butants?|beginners?|acoustique|acoustic|fingerstyle|tabs?|tablature|en \d+ ?(s|min)|part(ie)? ?\d)\b/gi, ' ');
+  t = t.replace(/ギター|弾いてみた|弾き語り|ソロギター|コード|タブ譜?|簡単|初心者|講座|기타|강좌/g, ' ');   // les mots « tuto, guitare » en japonais et en coréen
   t = t.split(/\s[-–—|:]\s|[|(\[]/)[0].replace(/[\s,.!?:;–—-]+$/g, '').replace(/^[\s,.!?:;–—-]+/g, '').replace(/\s+/g, ' ').trim();
   return t.length >= 2 && t.length <= 60 ? t : '';
 }
@@ -56,7 +57,7 @@ async function prcOpen(sh) {
   sh.guess = prcGuess(sh.vt);
   if (sh.file) sh.vt = '';
   if (sh.file) { sh.obj = URL.createObjectURL(sh.file); sh.dur = await new Promise(ok => { const v = document.createElement(sh.kind === 'audio' ? 'audio' : 'video'); v.preload = 'metadata'; v.onloadedmetadata = () => ok(isFinite(v.duration) ? v.duration : 0); v.onerror = () => ok(0); setTimeout(() => ok(0), 4000); v.src = sh.obj; }); }
-  PRC.sh = sh; PRC.scr = 'b'; PRC.q = ''; PRC.title = null;
+  PRC.sh = sh; PRC.scr = 'b'; PRC.q = ''; PRC.title = null; PRC.song = null;
   prcDraw();
   const id = sh.link && ytId(sh.link);
   if (id) ytMeta(id).then(r => { if (!r || PRC.sh !== sh) return; sh.vt = r.t; sh.by = r.by; const g = prcGuess(r.t); const i = $('prc-t'); if (g && i && !i.dataset.touched) { sh.guess = g; i.value = g; prcHint(); } const t = document.querySelector('#prc .prc-cd .t'); if (t) t.textContent = r.t; });
@@ -78,7 +79,7 @@ function prcCard() {
 function prcHint() {
   const i = $('prc-t'), h = $('prc-h'); if (!i || !h) return;
   const v = i.value.trim(), m = v && prcMatch(v);
-  h.textContent = !v ? 'Médi ne le reconnaît pas : écris son titre, si tu le connais.' : m ? `Tu as déjà une fiche « ${m.title} ».` : (PRC.sh.guess && v === PRC.sh.guess ? 'Deviné par Médi : change-le si ce n’est pas ça.' : '');
+  h.textContent = !v ? 'Médi ne le reconnaît pas : écris son titre, si tu le connais.' : m ? `Tu as déjà une fiche « ${m.title} ».` : PRC.song && PRC.song.a ? PRC.song.a : (PRC.sh.guess && v === PRC.sh.guess ? 'Deviné par Médi : change-le si ce n’est pas ça.' : '');
 }
 function prcDraw() {
   let L = $('prc');
@@ -97,7 +98,9 @@ function prcDraw() {
         <button type="button" class="prc-pill" onclick="prcNew(false)">${PRC_IC.plus}Nouvelle fiche avec</button>
         <button type="button" class="prc-pill" onclick="prcNew(true)">${PRC_IC.later}Nouvelle fiche vide, je la finis plus tard</button>
       </div>`;
-    const i = $('prc-t'); i.addEventListener('input', () => { i.dataset.touched = '1'; prcHint(); }); prcHint();
+    const i = $('prc-t'); i.addEventListener('input', () => { i.dataset.touched = '1'; if (PRC.song && hmN(i.value) !== hmN(PRC.song.t)) PRC.song = null; prcHint(); }); prcHint();
+    // 10/12 (Lucas) : en écrivant, les vrais morceaux (ceux de l'appli, tes fiches, puis Apple), comme dans Créer
+    moAttach(i, {after: el => el.closest('label') || el, ownLabel: 'Garder ce titre', onPick: song => { PRC.song = song; if (song) i.value = song.t; i.dataset.touched = '1'; prcHint(); }});
     if (!keep) setTimeout(() => { if ($('prc-t') === i) i.focus(); }, 500);
   } else {
     box.innerHTML = `<div class="prc-top"><button type="button" class="prc-ib" onclick="prcGo('b')" aria-label="Retour">${PRC_IC.back}</button><b>Dans quelle fiche ?</b></div>
@@ -145,20 +148,29 @@ async function prcInto(id) {
 }
 async function prcNew(vide) {
   const sh = PRC.sh; if (!sh) return;
-  const i = $('prc-t'), t = (i ? i.value : '').trim().replace(/\s+/g, ' ').slice(0, 200), where = prcWhere();
+  const i = $('prc-t'), t = (i ? i.value : '').trim().replace(/\s+/g, ' ').slice(0, 200), where = prcWhere(), song = PRC.song && hmN(PRC.song.t) === hmN(t) ? PRC.song : null;
   if (!vide) {
+    // 10/12 (Lucas) : « Créer avec un tuto », la vidéo en haut de l'écran pendant qu'on note les accords
+    const id = sh.link && ytId(sh.link), so = sh.link && !id ? vSocialV(sh.link) : null;
+    const x = sh.file ? {id: 'f' + uid(), k: 'file', kind: sh.kind, obj: sh.obj, v: sh.kind !== 'audio', t: t || (sh.kind === 'audio' ? 'Ton audio' : 'Ta vidéo'), by: 'Mes prises'}
+      : id ? {id: 'y' + id, k: /shorts\//.test(sh.link) ? 'sh' : 'yt', yt: id, v: /shorts\//.test(sh.link), c: 0, t: sh.vt || 'Vidéo YouTube', by: sh.by || 'YouTube', url: /shorts\//.test(sh.link) ? 'https://www.youtube.com/shorts/' + id : 'https://www.youtube.com/watch?v=' + id}
+      : so ? Object.assign(so, {t: (sh.vt || so.t).slice(0, 200)}) : null;
     PRC.kept = true; prcClose();
     newSheet();
-    if (t) { $('f-title').value = t; if (typeof edSyncSave === 'function') edSyncSave(); }
-    await prcPut(draft, t, sh); draft.know = false;
-    if (sh.file) { if (typeof crMpRender === 'function') crMpRender(); } else if (typeof edLinksRender === 'function') edLinksRender();
-    toast(`La vidéo est dans ${where}. Ajoute tes accords quand tu veux.`);
+    if (song) { moSetSong(song); const ti = $('f-title'); ti._mopicked = true; if (ti._modd) ti._modd.hidden = true; ti.blur(); }
+    else if (t) { $('f-title').value = t; draft.title = t; edSyncSave(); }
+    if (sh.file || !x) await prcPut(draft, t, sh);
+    draft.know = false;
+    if (x) { CR.tuto = true; $('ed-title').textContent = 'Avec un tuto'; if (x.k === 'file') { CR.vid = x; crTutoRender(); crHint(); } else crSet(x); }
+    if (sh.file) crMpRender(); else edLinksRender();
+    toast(x ? 'La vidéo est en haut : note tes accords pendant qu’elle joue.' : `La vidéo est dans ${where}. Ajoute tes accords quand tu veux.`);
     return;
   }
   const d = new Date(), s = newSheet_();
   const base = t || `Fiche du ${d.getDate()} ${['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'][d.getMonth()]}`;
-  s.title = titleTaken(base) ? uniqueTitle(base) : base;
-  s.artist = '—'; s.afinir = 1; s.color = COLORS[sheets.length % COLORS.length][0];
+  const ti = song ? song.t : base;
+  s.title = titleTaken(ti) ? uniqueTitle(ti) : ti;
+  s.artist = song && song.a ? song.a : '—'; s.afinir = 1; if (song) s.song = song; s.color = COLORS[sheets.length % COLORS.length][0];
   const mid = await prcPut(s, t);
   sheets.push(s); await DB.put('sheets', clone(s));
   PRC.kept = true; prcClose();

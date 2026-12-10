@@ -1,0 +1,7 @@
+/* ═══════ Vraies vidéos TikTok / Instagram, vidéo de ton téléphone au-dessus de Créer (10/12, 39-99999999-videos.js) ═══════ */
+.vx-out{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:var(--card);color:var(--cream)}
+.vx-out p{margin:0;font-size:14px;line-height:1.4;color:var(--cream2);max-width:240px}
+.vx-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--cream);color:var(--bg);font:600 14px var(--sans);text-decoration:none;align-self:center}
+.ft-said+.vx-btn{margin:4px auto 6px;display:flex;width:max-content}
+.cr-v.file video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.cr-v.file audio{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);width:calc(100% - 32px)}

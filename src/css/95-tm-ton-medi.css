@@ -621,11 +621,13 @@
 .tm.tprf-pf{padding:0 0 4px}
 /* l'onglet Profil : ton Médi à la place de l'icône, et le point orange quand une boîte attend */
 .tm-tab{position:relative}
-.tm-tab>svg{display:none}
-.tm-tabm{display:block;width:36px;height:30px;margin:-3px auto 0;pointer-events:none}
-.tm-tabm>svg{display:block;width:100%;height:100%;overflow:visible}
-#nl-plus .tm-tabm{width:30px;height:26px;margin:0}
-.tprf-pt{position:absolute;top:4px;left:calc(50% + 10px);width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--bg);pointer-events:none}
+/* 10/12 (Lucas) : ton Médi prend exactement la place des autres icônes (24 px, corps ≈ 22 px de haut, chapeau qui dépasse), jamais deux icônes */
+#tabbar button.tm-tab>svg,#tabbar button.tm-tab.on>svg,.nav-link.tm-tab>svg{display:none!important}
+.tm-tabm{display:block;position:relative;flex:none;width:24px;height:24px;margin:0 auto;pointer-events:none}
+#tabbar .tm-tabm>svg,#nl-plus .tm-tabm>svg{position:absolute;left:0;top:-4px;width:24px;height:27.3px;overflow:visible}   /* corps de Médi ≈ 18 × 20 px, centré sur la case de 24 px comme les autres icônes */
+#tabbar button.tm-tab.on .tm-tabm{animation:tbPop .32s var(--ease-out)}
+#nl-plus .tm-tabm{margin:0}
+.tprf-pt{position:absolute;top:6px;left:calc(50% + 12px);width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--bg);pointer-events:none}
 #tb-plus,#nl-plus{position:relative}
 /* Réglages › Médi : le cadre du Profil */
 .tm-set{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-top:1px solid var(--border)}

@@ -210,6 +210,7 @@ Place des grands hommes|Patrick Bruel
 Highway to Hell|AC/DC`.split('\n').map((l, i) => { const [t, a] = l.split('|'); return {t, a, r: i + 1}; });
 const moN = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const moA1 = a => String(a || '').split(/\s*(?:&|,|\bfeat\.?|\bft\.?|\bet\b|\band\b)\s*/i)[0];
+const moTk = t => moN(String(t || '').replace(/\s*[([][^)\]]*[)\]]/g, '').replace(/^the /i, ''));   // le titre seul, sans parenthèses : pour ne pas montrer deux fois le même morceau
 const moKey = (t, a) => moN(String(t || '').replace(/^the /i, '')) + '|' + moN(moA1(a).replace(/^the /i, ''));
 const moClean = t => String(t || '').replace(/\s*[([](?:feat\.?|ft\.?|featuring|with|avec|en duo avec|duet with)\s[^)\]]*[)\]]/gi, '').replace(/\s+[-–]?\s*(?:feat\.?|ft\.)\s.*$/i, '').replace(/\s*[-–]\s*(?:\d{4}\s*)?(?:remaster|live|version|mono|stereo|edit|radio|acoustic|unplugged|single).*$/i, '').replace(/\s*[([][^)\]]*\b(?:remaster|live|version|mono|stereo|edit|bonus|deluxe|radio|unplugged|acoustic|single|in[ée]dit)[^)\]]*[)\]]/gi, '').trim();
 const MO = {n: 0, t: null, seq: 0, off: false};
@@ -381,10 +382,11 @@ async function moOnline(q) {
   }
   songs = songs.map(r => ({...r, sc: moScore(r, ws)})).filter(r => r.sc >= (ws.length > 1 ? .5 : 1)).sort((x, y) => (y.sc - x.sc) || (y.rk - x.rk));
   // un même titre chanté par plein de monde : on garde les versions les mieux classées
-  const tk = r => moN(r.t) + '#' + r.sc, seenK = new Set(), nT = new Map();
+  const tk = r => moTk(r.t) + '#' + r.sc, seenK = new Set(), nT = new Map();
   songs = songs.filter(r => { const k = moKey(r.t, r.a); if (seenK.has(k)) return false; seenK.add(k); return true; });
-  // 03/12 (retour n° 13) : un même titre au plus deux fois
-  songs = songs.filter(r => { const k = tk(r), n = (nT.get(k) || 0) + 1; nT.set(k, n); return n <= 2; });
+  // 10/12 (Lucas : « les doublons, c'est très chiant ») : un même titre une seule fois, la version la plus écoutée (avant : deux, retour n° 13) ;
+  // taper l'artiste fait remonter sa version (son score est plus haut, donc une autre clé)
+  songs = songs.filter(r => { const k = tk(r), n = (nT.get(k) || 0) + 1; nT.set(k, n); return n <= 1; });
   // un « artiste » qui porte juste le nom du morceau cherché (« Wonderwall », « Chemise ») n'est pas utile
   const top = songs[0];
   const arts = artists.filter(A => !(top && moN(top.t).includes(moN(A.t)) && moN(top.a) !== moN(A.t)));
@@ -436,10 +438,10 @@ function moRun(inp) {
     let on = [], ar = [], st = '';
     try { const R = await moOnline(q); on = R.songs; ar = R.artists; MO.off = false; } catch (e) { st = 'off'; MO.off = true; }
     if (seq !== MO.seq || inp.value.trim() !== q) return;
-    const seen = new Set(loc.map(r => r.k)), all = loc.slice();
+    const seen = new Set(loc.map(r => r.k)), all = loc.slice(), qw = moWords(q);
     for (const r of on) { if (!r.t || !r.a) continue; r.k = moKey(r.t, r.a); if (r.art) moArtSave(r.k, r.art);
       const j = all.findIndex(x => x.k === r.k); if (j >= 0) { if (!all[j].art) Object.assign(all[j], {art: r.art, y: r.y, url: r.url, src: all[j].src === 'mo' ? r.src : all[j].src}); continue; }
-      if (seen.has(r.k)) continue; seen.add(r.k); all.push(r); }
+      if (seen.has(r.k) || (all.some(x => !x.artist && moTk(x.t) === moTk(r.t)) && !moWords(moA1(r.a)).some(w => qw.includes(w)))) continue; seen.add(r.k); all.push(r); }
     moDraw(inp, q, [...all.slice(0, 10 - ar.length), ...ar], st);   // 10 au plus
   }, 260);
 }

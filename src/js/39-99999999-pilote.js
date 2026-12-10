@@ -52,7 +52,7 @@ function pilOneHTML(i) {
     <div class="pil-top"><button type="button" class="pil-bk" onclick="labGo('pil')" aria-label="Retour à la liste"><svg viewBox="0 0 20 20" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button><small>Tuto ${i + 1} sur ${T.length}</small></div>
     <h1 class="pil-t">${esc(pilT(t))}${t.fiche && t.fiche.artist ? `<small>${esc(t.fiche.artist)}</small>` : ''}</h1>
     <p class="pil-v"><span class="pil-vb v-${esc(t.verdict)}">${esc(PIL_V[t.verdict] || t.verdict)}</span>${t.fiche ? '' : '<span class="pil-vn">sans fiche</span>'}</p>
-    <div class="pil-vid"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(t.video)}?playsinline=1&rel=0&modestbranding=1" title="${esc(t.titre_video || 'Le tuto')}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <div class="pil-vid"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(t.video)}?playsinline=1&rel=0&modestbranding=1" title="${esc(t.titre_video || 'Le tuto')}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <p class="pil-vt">${esc(t.titre_video || '')}${safeUrl(t.url) ? ` · <a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">ouvrir sur YouTube</a>` : ''}</p>
     ${t.a_verifier && t.a_verifier.length ? `<section class="pil-av"><h2>À vérifier</h2><ul>${li(t.a_verifier)}</ul></section>` : ''}
     <section class="pil-sec"><h2>Ce que l’agent a vu</h2><ul>${li(t.raisons)}</ul>${conf ? `<div class="pil-conf">Confiance : ${conf}</div>` : ''}</section>

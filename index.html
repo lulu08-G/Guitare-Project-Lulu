@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- Ce que la page a le droit de charger (04/12, audit de sécurité) : seulement l’appli et les services qu’elle utilise vraiment. Un nouveau service = l’ajouter ici. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://itunes.apple.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.mzstatic.com https://i.ytimg.com https://*.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' data: blob: https://itunes.apple.com https://*.mzstatic.com https://www.youtube.com https://noembed.com https://www.googleapis.com https://api.github.com https://api.audd.io https://*.supabase.co; frame-src https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://itunes.apple.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.mzstatic.com https://i.ytimg.com https://*.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' data: blob: https://itunes.apple.com https://*.mzstatic.com https://www.youtube.com https://noembed.com https://www.googleapis.com https://api.github.com https://api.audd.io https://*.supabase.co https://www.tiktok.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.instagram.com https://www.tiktok.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Guitar Memory</title>
 <meta name="description" content="Retiens tes morceaux appris sur le tas et passe les murs de la guitare.">
@@ -7602,11 +7602,13 @@ body.lg-done .acc-n,body.lg-done .acc-tk,body.lg-done .cof-met .tbx-tick{animati
 .tm.tprf-pf{padding:0 0 4px}
 /* l'onglet Profil : ton Médi à la place de l'icône, et le point orange quand une boîte attend */
 .tm-tab{position:relative}
-.tm-tab>svg{display:none}
-.tm-tabm{display:block;width:36px;height:30px;margin:-3px auto 0;pointer-events:none}
-.tm-tabm>svg{display:block;width:100%;height:100%;overflow:visible}
-#nl-plus .tm-tabm{width:30px;height:26px;margin:0}
-.tprf-pt{position:absolute;top:4px;left:calc(50% + 10px);width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--bg);pointer-events:none}
+/* 10/12 (Lucas) : ton Médi prend exactement la place des autres icônes (24 px, corps ≈ 22 px de haut, chapeau qui dépasse), jamais deux icônes */
+#tabbar button.tm-tab>svg,#tabbar button.tm-tab.on>svg,.nav-link.tm-tab>svg{display:none!important}
+.tm-tabm{display:block;position:relative;flex:none;width:24px;height:24px;margin:0 auto;pointer-events:none}
+#tabbar .tm-tabm>svg,#nl-plus .tm-tabm>svg{position:absolute;left:0;top:-4px;width:24px;height:27.3px;overflow:visible}   /* corps de Médi ≈ 18 × 20 px, centré sur la case de 24 px comme les autres icônes */
+#tabbar button.tm-tab.on .tm-tabm{animation:tbPop .32s var(--ease-out)}
+#nl-plus .tm-tabm{margin:0}
+.tprf-pt{position:absolute;top:6px;left:calc(50% + 12px);width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--bg);pointer-events:none}
 #tb-plus,#nl-plus{position:relative}
 /* Réglages › Médi : le cadre du Profil */
 .tm-set{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-top:1px solid var(--border)}
@@ -7720,6 +7722,13 @@ body.tm-on:has(#tm-loge.on) #toast.toast,body.tm-on:has(#tm-loge.on) #toast.toas
 .pil-ch button[aria-pressed="true"]{background:var(--gold);color:var(--on-accent,#121014)}
 #pil-note{width:100%;margin-top:10px;min-height:76px;padding:10px 12px;border:0;border-radius:12px;background:var(--card);color:var(--cream);font:14px/1.4 var(--sans);resize:vertical;box-sizing:border-box}
 .pil-nav{display:flex;gap:8px;justify-content:space-between;margin-top:24px}
+/* ═══════ Vraies vidéos TikTok / Instagram, vidéo de ton téléphone au-dessus de Créer (10/12, 39-99999999-videos.js) ═══════ */
+.vx-out{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:var(--card);color:var(--cream)}
+.vx-out p{margin:0;font-size:14px;line-height:1.4;color:var(--cream2);max-width:240px}
+.vx-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--cream);color:var(--bg);font:600 14px var(--sans);text-decoration:none;align-self:center}
+.ft-said+.vx-btn{margin:4px auto 6px;display:flex;width:max-content}
+.cr-v.file video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.cr-v.file audio{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);width:calc(100% - 32px)}
 </style>
 </head>
 <body>
@@ -19320,7 +19329,7 @@ async function ytFixLinks(s, after) {
 // un lien YouTube collé : on le lit tout de suite dans la bulle
 function ftLink() {
   const u = ($('ft-lnk').value || '').trim(), id = ytId(u);
-  if (!id) { toast('Ce n’est pas un lien YouTube', true); return; }
+  if (!id) { const so = vSocialV(u); if (so) { FT.vid = so; FT.from = null; FT.play = false; ftDraw(); return; } toast('Ce lien n’est pas une vidéo YouTube, TikTok ou Instagram', true); return; }
   const sh = /shorts\//.test(u);
   FT.vid = {id, k: sh ? 'sh' : 'yt', yt: id, v: sh, c: 0, t: 'Vidéo YouTube', by: 'YouTube', url: sh ? 'https://www.youtube.com/shorts/' + id : 'https://www.youtube.com/watch?v=' + id};
   FT.from = null; ftDraw();
@@ -19331,17 +19340,7 @@ function ftBack() { if (FT.from === 'fiche') { ftClose(); return; } FT.vid = nul
 // TikTok / Instagram : le navigateur intégré (simulé)
 const ftBrowser = (k, inner, u) => `<div class="ft-br ${k}"><div class="ft-url">${fpI('lock')}<span>${esc(u)}</span><em>dans l’appli</em></div>
   <div class="ft-site"><i class="lg"></i>${FT_SRC[k]}${FT.login[k] ? '<small>connecté</small>' : ''}</div>${inner}</div>`;
-function ftSocialHTML(k) {
-  const n = FT_SRC[k];
-  if (!FT.login[k]) return ftSaid(`Connecte-toi une fois à ${n} : tu le vois ici comme dans son appli, et tu m’envoies la vidéo qui te plaît.`)
-    + ftBrowser(k, `<div class="ft-login"><i class="lg"></i><b>Se connecter à ${n}</b><p>Ton compte reste chez ${n}. Guitar Memory voit seulement la vidéo que tu ajoutes.</p>
-      <button type="button" class="ft-lb" onclick="ftLogin('${k}')">Se connecter</button><button type="button" class="ft-la" onclick="ftLogin('${k}')">Continuer sans compte</button></div>`, k === 'tt' ? 'tiktok.com/login' : 'instagram.com/accounts/login')
-      + `<p class="ft-demo">Simulé : dans l’appli des stores, ce sera la vraie page de ${n}.</p>`;
-  FT.list = ftDemo(k);
-  return ftBrowser(k, `<div class="ft-g3">${FT.list.map((v, j) => `<button type="button" class="ft-c${v.c}" onclick="ftPick(${j})" aria-label="${esc(v.t)}"><span class="ft-gt"></span><em>▶ ${esc(v.d)}</em></button>`).join('')}</div>`,
-    (k === 'tt' ? 'tiktok.com/search?q=' : 'instagram.com/explore/search/?q=') + encodeURIComponent(FT.q))
-    + ftSaid('Touche une vidéo : l’encart orange apparaît pour l’ajouter.', 28) + `<p class="ft-demo">Simulé : exemples de la maquette.</p>`;
-}
+function ftSocialHTML(k) { return vSocialPanel(k, FT.q, 'ftLink', 'ft-lnk'); }   // 10/12 : plus de fausses vidéos (39-99999999-videos.js)
 function ftLogin(k) { FT.login[k] = true; LS.set('gms_ft_login', FT.login); ftDraw(); }
 // une vidéo : « Ajouter à la fiche » au-dessus, le lecteur dessous
 function ftHave(v) { return (cur.links || []).some(l => (v.link && l === v.link) || l.url === v.url && !v.demo || l.demoId === v.id); }
@@ -19355,11 +19354,11 @@ function ftVidHTML(v) {
     : `<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>`}</div>`;
   const back = `<button type="button" class="ft-back" onclick="ftBack()">‹ ${FT.from === 'fiche' ? 'Retour à la fiche' : 'Les autres vidéos'}</button>`;
   const meta = `<div class="ft-meta"><b>${esc(v.t)}</b><small>${esc(v.by || '')} · ${FT_SRC[v.k] || ''}</small></div>`;
-  if (v.k === 'tt' || v.k === 'ig') return tab + `<div class="ft-full">` + ftBrowser(v.k, `<div class="ft-pv ft-c${v.c}" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span>
+  if ((v.k === 'tt' || v.k === 'ig') && v.demo) return tab + `<div class="ft-full">` + ftBrowser(v.k, `<div class="ft-pv ft-c${v.c}" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span>
       <span class="side"><i></i>${esc(v.d || '')}<i></i>2,1 k<i></i>Partager</span><span class="cap"><b>${esc(v.by || '')}</b>${esc(v.t)} #guitare #tuto</span></div>`,
     (v.k === 'tt' ? 'tiktok.com/' : 'instagram.com/reel/') + (v.by || '').replace(/^@/, '')) + `</div>` + back;
-  const player = v.yt && !v.demo
-    ? `<div class="ft-vid${v.v ? ' v' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?playsinline=1&rel=0&modestbranding=1" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
+  const emb = vEmbedHTML(v), wait = !emb && vTtFind(v, () => { if (FT.vid === v) ftDraw(); });
+  const player = emb ? `<div class="ft-vid${v.v ? ' v' : ''}">${emb}</div>` : (v.k === 'tt' || v.k === 'ig') ? `<div class="ft-vid v vx">${vOutHTML(v, wait)}</div>`
     : `<div class="ft-vid${v.v ? ' v' : ''} ft-c${v.c} drawn" onclick="if(!event.target.closest('.ft-tab'))this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span><span class="bar"><i></i></span></div>`;
   return tab + player + (v.v ? '' : meta) + back;
 }
@@ -19579,7 +19578,7 @@ function crPreRender() {
   const tabs = `<div class="ft-tabs" role="tablist">${Object.keys(FT_SRC).map(t => `<button type="button" role="tab" aria-selected="${k === t}" class="${k === t ? 'on' : ''}" onclick="CR.tab='${t}';crPreSearch()">${FT_SRC[t]}</button>`).join('')}</div>`;
   const paste = `<p class="ft-or">Tu as déjà le lien d’une vidéo ?</p><div class="ft-key"><input id="cr-lnk" type="url" inputmode="url" placeholder="Colle un lien YouTube" autocomplete="off" onkeydown="if(event.key==='Enter')crLink()"><button type="button" onclick="crLink()">Voir</button></div>`;
   let list;
-  if (k === 'tt' || k === 'ig') { CR.list = ftDemo(k).map(x => Object.assign(x, {t: x.t.replace(/^[^:]+ :/, q + ' :')})); list = `<div class="ft-grid">${CR.list.map((x, j) => `<button type="button" class="ft-gi${P.pick && P.pick.id === x.id ? ' on' : ''}" onclick="crPick(${j})">${ftTh(x)}<span>${esc(x.t)}</span></button>`).join('')}</div><p class="ft-demo">Simulé : dans l’appli des stores, ce sera la vraie page de ${FT_SRC[k]}.</p>`; }
+  if (k === 'tt' || k === 'ig') list = vSocialPanel(k, q, 'crLink', 'cr-lnk');   // 10/12 : plus de fausses vidéos (39-99999999-videos.js)
   else if (CR.load || !res) list = '<p class="ft-demo">Je cherche…</p>';
   else if (res.nokey) list = `<p class="ft-demo">Pour chercher sur YouTube ici, il me faut ta clé YouTube (gratuite).</p><div class="ft-key"><input id="cr-key" placeholder="Ta clé YouTube (AIza…)" autocomplete="off" spellcheck="false"><button type="button" onclick="crKey()">OK</button></div>` + paste;
   else if (!res.list || !res.list.length) list = `<p class="ft-demo">${res.err ? 'YouTube ne répond pas.' : 'Rien trouvé.'}</p>` + paste;
@@ -19599,7 +19598,7 @@ async function crPreSearch() {
 function crKey() { const v = ($('cr-key').value || '').trim(); if (!v) return; LS.set('gms_ytkey', v); FT.res = {}; crPreSearch(); }
 function crLink() {
   const u = ($('cr-lnk').value || '').trim(), id = ytId(u);
-  if (!id) { toast('Ce n’est pas un lien YouTube', true); return; }
+  if (!id) { const so = vSocialV(u); if (so) { so.t = CR.pre.q.trim() || so.t; crPreDone(so); return; } toast('Ce lien n’est pas une vidéo YouTube, TikTok ou Instagram', true); return; }
   const sh = /shorts\//.test(u);
   CR.pre.pick = {id, k: sh ? 'sh' : 'yt', yt: id, v: sh, c: 0, t: 'Vidéo YouTube', by: 'YouTube', url: sh ? 'https://www.youtube.com/shorts/' + id : 'https://www.youtube.com/watch?v=' + id};
   const x = CR.pre.pick; crPreDone(x);
@@ -19629,8 +19628,10 @@ function crTutoRender() {
   if (!CR.tuto || !CR.vid) { v.innerHTML = ''; v.className = ''; v.style.height = ''; delete v.dataset.id; return; }
   const x = CR.vid; if (v.dataset.id === x.id) return;
   v.dataset.id = x.id;
-  v.innerHTML = `<div class="cr-v${x.v ? ' vt' : ''}">${x.yt && !x.demo ? `<iframe src="https://www.youtube-nocookie.com/embed/${x.yt}?playsinline=1&rel=0&modestbranding=1" title="${esc(x.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>` : `<div class="ft-vid drawn ft-c${x.c || 0}" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span><span class="bar"><i></i></span></div>`}</div>
-    <div class="cr-vm"><span><b>${esc(x.t)}</b><small>${esc(x.by || '')} · ${FT_SRC[x.k] || ''}</small></span></div>`;
+  const emb = x.k === 'file' ? (x.kind === 'audio' ? `<audio src="${esc(x.obj)}" controls preload="metadata"></audio>` : `<video src="${esc(x.obj)}" controls playsinline preload="metadata"></video>`) : vEmbedHTML(x);
+  const wait = !emb && vTtFind(x, () => { const w = $('cr-tuv'); if (w && CR.vid === x) { delete w.dataset.id; crTutoRender(); } });
+  v.innerHTML = `<div class="cr-v${x.v ? ' vt' : ''}${x.k === 'file' ? ' file' : ''}">${emb || (x.demo ? `<div class="ft-vid drawn ft-c${x.c || 0}" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span><span class="bar"><i></i></span></div>` : vOutHTML(x, wait))}</div>
+    <div class="cr-vm"><span><b>${esc(x.t)}</b><small>${esc([x.by, FT_SRC[x.k]].filter(Boolean).join(' · '))}</small></span></div>`;
 }
 // la vidéo choisie devient le tuto de la fiche (rangé en bas, dans Tutos)
 function crSet(x) {
@@ -20952,6 +20953,7 @@ Place des grands hommes|Patrick Bruel
 Highway to Hell|AC/DC`.split('\n').map((l, i) => { const [t, a] = l.split('|'); return {t, a, r: i + 1}; });
 const moN = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const moA1 = a => String(a || '').split(/\s*(?:&|,|\bfeat\.?|\bft\.?|\bet\b|\band\b)\s*/i)[0];
+const moTk = t => moN(String(t || '').replace(/\s*[([][^)\]]*[)\]]/g, '').replace(/^the /i, ''));   // le titre seul, sans parenthèses : pour ne pas montrer deux fois le même morceau
 const moKey = (t, a) => moN(String(t || '').replace(/^the /i, '')) + '|' + moN(moA1(a).replace(/^the /i, ''));
 const moClean = t => String(t || '').replace(/\s*[([](?:feat\.?|ft\.?|featuring|with|avec|en duo avec|duet with)\s[^)\]]*[)\]]/gi, '').replace(/\s+[-–]?\s*(?:feat\.?|ft\.)\s.*$/i, '').replace(/\s*[-–]\s*(?:\d{4}\s*)?(?:remaster|live|version|mono|stereo|edit|radio|acoustic|unplugged|single).*$/i, '').replace(/\s*[([][^)\]]*\b(?:remaster|live|version|mono|stereo|edit|bonus|deluxe|radio|unplugged|acoustic|single|in[ée]dit)[^)\]]*[)\]]/gi, '').trim();
 const MO = {n: 0, t: null, seq: 0, off: false};
@@ -21123,10 +21125,11 @@ async function moOnline(q) {
   }
   songs = songs.map(r => ({...r, sc: moScore(r, ws)})).filter(r => r.sc >= (ws.length > 1 ? .5 : 1)).sort((x, y) => (y.sc - x.sc) || (y.rk - x.rk));
   // un même titre chanté par plein de monde : on garde les versions les mieux classées
-  const tk = r => moN(r.t) + '#' + r.sc, seenK = new Set(), nT = new Map();
+  const tk = r => moTk(r.t) + '#' + r.sc, seenK = new Set(), nT = new Map();
   songs = songs.filter(r => { const k = moKey(r.t, r.a); if (seenK.has(k)) return false; seenK.add(k); return true; });
-  // 03/12 (retour n° 13) : un même titre au plus deux fois
-  songs = songs.filter(r => { const k = tk(r), n = (nT.get(k) || 0) + 1; nT.set(k, n); return n <= 2; });
+  // 10/12 (Lucas : « les doublons, c'est très chiant ») : un même titre une seule fois, la version la plus écoutée (avant : deux, retour n° 13) ;
+  // taper l'artiste fait remonter sa version (son score est plus haut, donc une autre clé)
+  songs = songs.filter(r => { const k = tk(r), n = (nT.get(k) || 0) + 1; nT.set(k, n); return n <= 1; });
   // un « artiste » qui porte juste le nom du morceau cherché (« Wonderwall », « Chemise ») n'est pas utile
   const top = songs[0];
   const arts = artists.filter(A => !(top && moN(top.t).includes(moN(A.t)) && moN(top.a) !== moN(A.t)));
@@ -21178,10 +21181,10 @@ function moRun(inp) {
     let on = [], ar = [], st = '';
     try { const R = await moOnline(q); on = R.songs; ar = R.artists; MO.off = false; } catch (e) { st = 'off'; MO.off = true; }
     if (seq !== MO.seq || inp.value.trim() !== q) return;
-    const seen = new Set(loc.map(r => r.k)), all = loc.slice();
+    const seen = new Set(loc.map(r => r.k)), all = loc.slice(), qw = moWords(q);
     for (const r of on) { if (!r.t || !r.a) continue; r.k = moKey(r.t, r.a); if (r.art) moArtSave(r.k, r.art);
       const j = all.findIndex(x => x.k === r.k); if (j >= 0) { if (!all[j].art) Object.assign(all[j], {art: r.art, y: r.y, url: r.url, src: all[j].src === 'mo' ? r.src : all[j].src}); continue; }
-      if (seen.has(r.k)) continue; seen.add(r.k); all.push(r); }
+      if (seen.has(r.k) || (all.some(x => !x.artist && moTk(x.t) === moTk(r.t)) && !moWords(moA1(r.a)).some(w => qw.includes(w)))) continue; seen.add(r.k); all.push(r); }
     moDraw(inp, q, [...all.slice(0, 10 - ar.length), ...ar], st);   // 10 au plus
   }, 260);
 }
@@ -23093,7 +23096,7 @@ function dfCheck() {
      gardée 7 jours par morceau (gms_shorts) pour ne pas user la clé ; la version des stores passera par notre serveur (une recherche par morceau) ;
    - les liens que tu colles sur cette page (gms_shorts_lnk, par morceau) et les tutos YouTube de tes fiches de ce morceau ;
    - sinon : « Chercher sur YouTube » (ouvre la recherche) et « Coller un lien ». Rien d'inventé.
-   Toucher un Short : il se lit ici (lecteur officiel de YouTube, sans cookies). Un lien TikTok / Instagram s'ouvre dans son appli. */
+   Toucher un Short : il se lit ici (lecteur officiel de YouTube). Un lien TikTok / Instagram s'ouvre dans son appli. */
 const DVS = {sk: '', s: null};
 const dvsCache = () => LS.get('gms_shorts', {});
 const dvsLnk = () => LS.get('gms_shorts_lnk', {});
@@ -23137,7 +23140,7 @@ function dvsYT() { const s = DVS.s; if (!s) return; window.open('https://www.you
 function dvsPlay(j) {
   const v = DVS.l && DVS.l[j]; if (!v) return;
   if (!v.id) { const u = safeUrl(v.url); if (u) window.open(u, '_blank', 'noopener'); return; }
-  dpOpen('dvs-play', `<div class="dvs-vid"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="${esc(v.t || 'Short YouTube')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>${v.t ? `<p class="dvs-vt">${esc(v.t)}</p>` : ''}`, 'mp-full dvs-pov');
+  dpOpen('dvs-play', `<div class="dvs-vid"><iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="${esc(v.t || 'Short YouTube')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>${v.t ? `<p class="dvs-vt">${esc(v.t)}</p>` : ''}`, 'mp-full dvs-pov');
 }
 function dvsPaste() {
   dpOpen('dvs-lk', `<div class="mo-say">${mediSVG('curieuse', {size: 40})}<div><p>Colle le lien d’un Short, d’un TikTok ou d’un Instagram : il restera sur la page de ce morceau.</p></div></div>
@@ -30020,6 +30023,7 @@ function prcGuess(t) {
   t = String(t || '').replace(/https?:\/\/\S+/g, ' ').replace(/[#@][\p{L}\p{N}_.]+/gu, ' ');
   if (/regarde|check (this|out)|watch|vidéo de|video by|sur tiktok|on tiktok/i.test(t)) return '';
   t = t.replace(/\b(tuto(rial)?s?|guitare?|cover|lesson|cours|facile|easy|how to play|comment jouer|accords?|chords?|d[ée]butants?|beginners?|acoustique|acoustic|fingerstyle|tabs?|tablature|en \d+ ?(s|min)|part(ie)? ?\d)\b/gi, ' ');
+  t = t.replace(/ギター|弾いてみた|弾き語り|ソロギター|コード|タブ譜?|簡単|初心者|講座|기타|강좌/g, ' ');   // les mots « tuto, guitare » en japonais et en coréen
   t = t.split(/\s[-–—|:]\s|[|(\[]/)[0].replace(/[\s,.!?:;–—-]+$/g, '').replace(/^[\s,.!?:;–—-]+/g, '').replace(/\s+/g, ' ').trim();
   return t.length >= 2 && t.length <= 60 ? t : '';
 }
@@ -30053,7 +30057,7 @@ async function prcOpen(sh) {
   sh.guess = prcGuess(sh.vt);
   if (sh.file) sh.vt = '';
   if (sh.file) { sh.obj = URL.createObjectURL(sh.file); sh.dur = await new Promise(ok => { const v = document.createElement(sh.kind === 'audio' ? 'audio' : 'video'); v.preload = 'metadata'; v.onloadedmetadata = () => ok(isFinite(v.duration) ? v.duration : 0); v.onerror = () => ok(0); setTimeout(() => ok(0), 4000); v.src = sh.obj; }); }
-  PRC.sh = sh; PRC.scr = 'b'; PRC.q = ''; PRC.title = null;
+  PRC.sh = sh; PRC.scr = 'b'; PRC.q = ''; PRC.title = null; PRC.song = null;
   prcDraw();
   const id = sh.link && ytId(sh.link);
   if (id) ytMeta(id).then(r => { if (!r || PRC.sh !== sh) return; sh.vt = r.t; sh.by = r.by; const g = prcGuess(r.t); const i = $('prc-t'); if (g && i && !i.dataset.touched) { sh.guess = g; i.value = g; prcHint(); } const t = document.querySelector('#prc .prc-cd .t'); if (t) t.textContent = r.t; });
@@ -30075,7 +30079,7 @@ function prcCard() {
 function prcHint() {
   const i = $('prc-t'), h = $('prc-h'); if (!i || !h) return;
   const v = i.value.trim(), m = v && prcMatch(v);
-  h.textContent = !v ? 'Médi ne le reconnaît pas : écris son titre, si tu le connais.' : m ? `Tu as déjà une fiche « ${m.title} ».` : (PRC.sh.guess && v === PRC.sh.guess ? 'Deviné par Médi : change-le si ce n’est pas ça.' : '');
+  h.textContent = !v ? 'Médi ne le reconnaît pas : écris son titre, si tu le connais.' : m ? `Tu as déjà une fiche « ${m.title} ».` : PRC.song && PRC.song.a ? PRC.song.a : (PRC.sh.guess && v === PRC.sh.guess ? 'Deviné par Médi : change-le si ce n’est pas ça.' : '');
 }
 function prcDraw() {
   let L = $('prc');
@@ -30094,7 +30098,9 @@ function prcDraw() {
         <button type="button" class="prc-pill" onclick="prcNew(false)">${PRC_IC.plus}Nouvelle fiche avec</button>
         <button type="button" class="prc-pill" onclick="prcNew(true)">${PRC_IC.later}Nouvelle fiche vide, je la finis plus tard</button>
       </div>`;
-    const i = $('prc-t'); i.addEventListener('input', () => { i.dataset.touched = '1'; prcHint(); }); prcHint();
+    const i = $('prc-t'); i.addEventListener('input', () => { i.dataset.touched = '1'; if (PRC.song && hmN(i.value) !== hmN(PRC.song.t)) PRC.song = null; prcHint(); }); prcHint();
+    // 10/12 (Lucas) : en écrivant, les vrais morceaux (ceux de l'appli, tes fiches, puis Apple), comme dans Créer
+    moAttach(i, {after: el => el.closest('label') || el, ownLabel: 'Garder ce titre', onPick: song => { PRC.song = song; if (song) i.value = song.t; i.dataset.touched = '1'; prcHint(); }});
     if (!keep) setTimeout(() => { if ($('prc-t') === i) i.focus(); }, 500);
   } else {
     box.innerHTML = `<div class="prc-top"><button type="button" class="prc-ib" onclick="prcGo('b')" aria-label="Retour">${PRC_IC.back}</button><b>Dans quelle fiche ?</b></div>
@@ -30142,20 +30148,29 @@ async function prcInto(id) {
 }
 async function prcNew(vide) {
   const sh = PRC.sh; if (!sh) return;
-  const i = $('prc-t'), t = (i ? i.value : '').trim().replace(/\s+/g, ' ').slice(0, 200), where = prcWhere();
+  const i = $('prc-t'), t = (i ? i.value : '').trim().replace(/\s+/g, ' ').slice(0, 200), where = prcWhere(), song = PRC.song && hmN(PRC.song.t) === hmN(t) ? PRC.song : null;
   if (!vide) {
+    // 10/12 (Lucas) : « Créer avec un tuto », la vidéo en haut de l'écran pendant qu'on note les accords
+    const id = sh.link && ytId(sh.link), so = sh.link && !id ? vSocialV(sh.link) : null;
+    const x = sh.file ? {id: 'f' + uid(), k: 'file', kind: sh.kind, obj: sh.obj, v: sh.kind !== 'audio', t: t || (sh.kind === 'audio' ? 'Ton audio' : 'Ta vidéo'), by: 'Mes prises'}
+      : id ? {id: 'y' + id, k: /shorts\//.test(sh.link) ? 'sh' : 'yt', yt: id, v: /shorts\//.test(sh.link), c: 0, t: sh.vt || 'Vidéo YouTube', by: sh.by || 'YouTube', url: /shorts\//.test(sh.link) ? 'https://www.youtube.com/shorts/' + id : 'https://www.youtube.com/watch?v=' + id}
+      : so ? Object.assign(so, {t: (sh.vt || so.t).slice(0, 200)}) : null;
     PRC.kept = true; prcClose();
     newSheet();
-    if (t) { $('f-title').value = t; if (typeof edSyncSave === 'function') edSyncSave(); }
-    await prcPut(draft, t, sh); draft.know = false;
-    if (sh.file) { if (typeof crMpRender === 'function') crMpRender(); } else if (typeof edLinksRender === 'function') edLinksRender();
-    toast(`La vidéo est dans ${where}. Ajoute tes accords quand tu veux.`);
+    if (song) { moSetSong(song); const ti = $('f-title'); ti._mopicked = true; if (ti._modd) ti._modd.hidden = true; ti.blur(); }
+    else if (t) { $('f-title').value = t; draft.title = t; edSyncSave(); }
+    if (sh.file || !x) await prcPut(draft, t, sh);
+    draft.know = false;
+    if (x) { CR.tuto = true; $('ed-title').textContent = 'Avec un tuto'; if (x.k === 'file') { CR.vid = x; crTutoRender(); crHint(); } else crSet(x); }
+    if (sh.file) crMpRender(); else edLinksRender();
+    toast(x ? 'La vidéo est en haut : note tes accords pendant qu’elle joue.' : `La vidéo est dans ${where}. Ajoute tes accords quand tu veux.`);
     return;
   }
   const d = new Date(), s = newSheet_();
   const base = t || `Fiche du ${d.getDate()} ${['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'][d.getMonth()]}`;
-  s.title = titleTaken(base) ? uniqueTitle(base) : base;
-  s.artist = '—'; s.afinir = 1; s.color = COLORS[sheets.length % COLORS.length][0];
+  const ti = song ? song.t : base;
+  s.title = titleTaken(ti) ? uniqueTitle(ti) : ti;
+  s.artist = song && song.a ? song.a : '—'; s.afinir = 1; if (song) s.song = song; s.color = COLORS[sheets.length % COLORS.length][0];
   const mid = await prcPut(s, t);
   sheets.push(s); await DB.put('sheets', clone(s));
   PRC.kept = true; prcClose();
@@ -30230,7 +30245,7 @@ function pilOneHTML(i) {
     <div class="pil-top"><button type="button" class="pil-bk" onclick="labGo('pil')" aria-label="Retour à la liste"><svg viewBox="0 0 20 20" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button><small>Tuto ${i + 1} sur ${T.length}</small></div>
     <h1 class="pil-t">${esc(pilT(t))}${t.fiche && t.fiche.artist ? `<small>${esc(t.fiche.artist)}</small>` : ''}</h1>
     <p class="pil-v"><span class="pil-vb v-${esc(t.verdict)}">${esc(PIL_V[t.verdict] || t.verdict)}</span>${t.fiche ? '' : '<span class="pil-vn">sans fiche</span>'}</p>
-    <div class="pil-vid"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(t.video)}?playsinline=1&rel=0&modestbranding=1" title="${esc(t.titre_video || 'Le tuto')}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <div class="pil-vid"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(t.video)}?playsinline=1&rel=0&modestbranding=1" title="${esc(t.titre_video || 'Le tuto')}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <p class="pil-vt">${esc(t.titre_video || '')}${safeUrl(t.url) ? ` · <a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">ouvrir sur YouTube</a>` : ''}</p>
     ${t.a_verifier && t.a_verifier.length ? `<section class="pil-av"><h2>À vérifier</h2><ul>${li(t.a_verifier)}</ul></section>` : ''}
     <section class="pil-sec"><h2>Ce que l’agent a vu</h2><ul>${li(t.raisons)}</ul>${conf ? `<div class="pil-conf">Confiance : ${conf}</div>` : ''}</section>
@@ -30303,6 +30318,55 @@ NAVX.unshift(['#pil-one', () => labGo('pil')]);
   edClean(); NAV.force = true; go('labo'); NAV.force = false; labGo('pil:' + i);
   toast('Fiche corrigée, gardée avec ton jugement.');
 }; }
+/* ═══════ LES VRAIES VIDÉOS TIKTOK / INSTAGRAM (10/12, retour de Lucas : « une vidéo Instagram ajoutée affiche encore l'ancienne maquette ») ═══════
+   Un lien Instagram (reel, p, tv) ou TikTok (…/video/<id>) se lit dans les lecteurs officiels de ces sites (iframe, comme YouTube).
+   Un lien court de TikTok (vm.tiktok.com/…) n'a pas l'id : on le demande au oEmbed de TikTok, et on le garde dans le lien (l.ttid).
+   Si rien ne marche : une carte honnête « Ouvrir dans TikTok / Instagram », plus jamais la fausse vidéo de la maquette.
+   Les exemples simulés (anciens liens « demo ») gardent leur dessin. Les sites sont dans la CSP (frame-src, connect-src). */
+const vIg = u => { const m = String(u || '').match(/instagram\.com\/(?:[\w.]+\/)?(reels?|p|tv)\/([\w-]{5,})/i); return m ? {t: /^reels?$/i.test(m[1]) ? 'reel' : m[1].toLowerCase(), c: m[2]} : null; };
+const vTt = u => { const m = String(u || '').match(/tiktok\.com\/(?:@[\w.-]+\/(?:video|photo)|v|embed(?:\/v2)?|player\/v1)\/(\d{8,})/i); return m ? m[1] : ''; };
+const vKind = u => /tiktok\./i.test(u) ? 'tt' : /instagram\./i.test(u) ? 'ig' : '';
+const vUrl = x => x.url || (x.link && x.link.url) || '';
+function vEmbedSrc(x) {
+  if (x.yt && !x.demo) return 'https://www.youtube.com/embed/' + encodeURIComponent(x.yt) + '?playsinline=1&rel=0&modestbranding=1';
+  if (x.demo) return '';
+  const u = vUrl(x), ig = vIg(u); if (ig) return `https://www.instagram.com/${ig.t}/${encodeURIComponent(ig.c)}/embed/`;
+  const tt = x.ttid || (x.link && x.link.ttid) || vTt(u); if (tt) return `https://www.tiktok.com/player/v1/${tt}?description=1&music_info=0&rel=0`;
+  return '';
+}
+const vEmbedHTML = x => { const s = vEmbedSrc(x); return s ? `<iframe src="${esc(s)}" title="${esc(x.t || 'La vidéo')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>` : ''; };
+// un lien court de TikTok : on cherche l'id une fois (oEmbed), puis on redessine
+const V_TT = {};
+function vTtFind(x, done) {
+  const u = vUrl(x); if (vKind(u) !== 'tt' || vEmbedSrc(x)) return false;
+  if (V_TT[u] === false) return false;
+  if (V_TT[u] === 'wait') return true;
+  if (V_TT[u]) { x.ttid = V_TT[u]; if (x.link) x.link.ttid = V_TT[u]; return false; }
+  V_TT[u] = 'wait';
+  fetch('https://www.tiktok.com/oembed?url=' + encodeURIComponent(u)).then(r => r.ok ? r.json() : null).then(j => {
+    const id = j && (j.embed_product_id || vTt(j.html || '') || ((j.html || '').match(/data-video-id="(\d{8,})"/) || [])[1]);
+    V_TT[u] = id || false; if (id) { x.ttid = id; if (x.link) x.link.ttid = id; }
+  }).catch(() => { V_TT[u] = false; }).finally(() => { try { done(); } catch (e) {} });
+  return true;
+}
+// quand la vidéo ne peut pas se lire ici
+function vOutHTML(x, wait) {
+  const n = FT_SRC[x.k] || (vKind(vUrl(x)) === 'tt' ? 'TikTok' : 'Instagram'), u = safeUrl(vUrl(x));
+  return `<div class="vx-out">${mediSVG('curieuse', {size: 44})}<p>${wait ? 'Je cherche la vidéo…' : `${n} ne la laisse pas lire ici.`}</p>${u && !wait ? `<a class="vx-btn" href="${esc(u)}" target="_blank" rel="noopener">Ouvrir dans ${n}</a>` : ''}</div>`;
+}
+// la vidéo d'un lien TikTok / Instagram collé (au format d'une vidéo du tuto)
+function vSocialV(u) {
+  const k = vKind(u); if (!k || !safeUrl(u)) return null;
+  const n = FT_SRC[k];
+  return {id: 's' + Math.abs([...u].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)), k, v: true, c: k === 'tt' ? 2 : 3, t: 'Vidéo ' + n, by: '', url: safeUrl(u)};
+}
+// la recherche TikTok / Instagram : ces sites ne laissent pas chercher depuis une autre appli (plus de fausses vidéos)
+function vSocialPanel(k, q, pasteFn, pasteId) {
+  const n = FT_SRC[k], su = k === 'tt' ? 'https://www.tiktok.com/search?q=' + encodeURIComponent(q) : 'https://www.instagram.com/explore/search/keyword/?q=' + encodeURIComponent(q);
+  return `<div class="ft-said">${mediSVG('curieuse', {size: 34})}<p>${n} ne laisse pas chercher ses vidéos depuis une autre appli. Trouve-la dans ${n}, puis Partager › Guitar Memory : elle arrive ici.</p></div>
+    <a class="vx-btn" href="${esc(su)}" target="_blank" rel="noopener">Chercher dans ${n}</a>
+    <p class="ft-or">Tu as déjà son lien ?</p><div class="ft-key"><input id="${pasteId}" type="url" inputmode="url" placeholder="Colle un lien ${n}" autocomplete="off" onkeydown="if(event.key==='Enter')${pasteFn}()"><button type="button" onclick="${pasteFn}()">Voir</button></div>`;
+}
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });

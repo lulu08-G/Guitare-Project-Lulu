@@ -7,7 +7,7 @@
      gardée 7 jours par morceau (gms_shorts) pour ne pas user la clé ; la version des stores passera par notre serveur (une recherche par morceau) ;
    - les liens que tu colles sur cette page (gms_shorts_lnk, par morceau) et les tutos YouTube de tes fiches de ce morceau ;
    - sinon : « Chercher sur YouTube » (ouvre la recherche) et « Coller un lien ». Rien d'inventé.
-   Toucher un Short : il se lit ici (lecteur officiel de YouTube, sans cookies). Un lien TikTok / Instagram s'ouvre dans son appli. */
+   Toucher un Short : il se lit ici (lecteur officiel de YouTube). Un lien TikTok / Instagram s'ouvre dans son appli. */
 const DVS = {sk: '', s: null};
 const dvsCache = () => LS.get('gms_shorts', {});
 const dvsLnk = () => LS.get('gms_shorts_lnk', {});
@@ -51,7 +51,7 @@ function dvsYT() { const s = DVS.s; if (!s) return; window.open('https://www.you
 function dvsPlay(j) {
   const v = DVS.l && DVS.l[j]; if (!v) return;
   if (!v.id) { const u = safeUrl(v.url); if (u) window.open(u, '_blank', 'noopener'); return; }
-  dpOpen('dvs-play', `<div class="dvs-vid"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="${esc(v.t || 'Short YouTube')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>${v.t ? `<p class="dvs-vt">${esc(v.t)}</p>` : ''}`, 'mp-full dvs-pov');
+  dpOpen('dvs-play', `<div class="dvs-vid"><iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="${esc(v.t || 'Short YouTube')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>${v.t ? `<p class="dvs-vt">${esc(v.t)}</p>` : ''}`, 'mp-full dvs-pov');
 }
 function dvsPaste() {
   dpOpen('dvs-lk', `<div class="mo-say">${mediSVG('curieuse', {size: 40})}<div><p>Colle le lien d’un Short, d’un TikTok ou d’un Instagram : il restera sur la page de ce morceau.</p></div></div>
