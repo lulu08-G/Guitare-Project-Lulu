@@ -27,6 +27,7 @@ function cc1Row(o) {
 function cc1List() {
   const f = CC1.f, all = cofAll().filter(o => f === 'all' || (f === 'audio' && o.m.kind === 'audio') || (f === 'video' && o.m.kind === 'video') || (f === 'free' && cc1Free(o)));
   if (!all.length) return `<div class="cc1-empty">${mediSVG('curieuse', {size: 40})}<p>${cofAll().length ? 'Rien dans ce rangement pour l’instant.' : 'Joue, et garde-le ici : un audio ou une vidéo, avec ou sans fiche.'}</p></div>`;
+  all.sort((x, y) => (y.m.at || 0) - (x.m.at || 0));   // 10/12 (Lucas) : par date, la plus récente en haut
   const groups = [];
   all.forEach(o => { const k = cc1DayLbl(o.m.at || 0), g = groups[groups.length - 1]; if (g && g.k === k) g.l.push(o); else groups.push({k, l: [o]}); });
   return groups.map(g => `<p class="cc1-day">${g.k}</p>${g.l.map(cc1Row).join('')}`).join('');
@@ -40,7 +41,7 @@ function cofHTML() {
     <div class="cof-rec"><button type="button" class="cof-rb" id="cof-rb" onclick="cofRec()"><span class="rd">${mediSVG('contente', {size: 40, anim: 'blink'})}</span><span class="tx"><b>M’enregistrer</b><small>sans créer de fiche</small></span></button>
       <div class="cc1-sw${vid ? ' vid' : ''}" id="cc1-sw" role="radiogroup" aria-label="Audio ou vidéo"><span class="th"></span>${[['audio', 'Audio'], ['video', 'Vidéo']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${kind === k}" onclick="cofKind('${k}')">${l}</button>`).join('')}<span class="dot" aria-hidden="true">${CC1_SVG.cam}</span></div></div>
     <div class="cc1-sum"><div><b>${all.length}</b><small>prise${all.length > 1 ? 's' : ''}</small></div><div><b>${sec ? cc1Time(sec) : '0 min'}</b><small>de jeu</small></div><div><b>${libres}</b><small>libre${libres > 1 ? 's' : ''}</small></div></div>
-    <div class="cc1-flt" role="group" aria-label="Filtrer les prises">${[['all', 'Toutes'], ['audio', 'Audio'], ['video', 'Vidéo'], ['free', 'Libres']].map(([k, l]) => `<button type="button" aria-pressed="${CC1.f === k}" class="${CC1.f === k ? 'on' : ''}" onclick="cc1Filter('${k}')">${l}</button>`).join('')}</div>
+    <div class="cc1-flt" role="group" aria-label="Filtrer les prises" style="--k:${['all', 'audio', 'video', 'free'].indexOf(CC1.f)}"><span class="th" aria-hidden="true"></span>${[['all', 'Toutes'], ['audio', 'Audio'], ['video', 'Vidéo'], ['free', 'Libres']].map(([k, l]) => `<button type="button" aria-pressed="${CC1.f === k}" class="${CC1.f === k ? 'on' : ''}" onclick="cc1Filter('${k}')">${l}</button>`).join('')}</div>
     <div id="cc1-list">${cc1List()}</div>`;
 }
 function cofKind(k) {
@@ -50,7 +51,7 @@ function cofKind(k) {
   w.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-checked', (i === 1) === (k === 'video')));
 }
 function cc1Filter(k) {
-  CC1.f = k;
+  CC1.f = k; const f = document.querySelector('.cc1-flt'); if (f) f.style.setProperty('--k', ['all', 'audio', 'video', 'free'].indexOf(k));
   document.querySelectorAll('.cc1-flt button').forEach(b => { const on = b.getAttribute('onclick').includes("'" + k + "'"); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   const l = $('cc1-list'); if (l) { l.innerHTML = cc1List(); cofHydrate(l); }
 }

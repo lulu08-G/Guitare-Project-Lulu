@@ -145,7 +145,7 @@ function dvvSong(s) {
 function dvvVerHTML(v, o) {
   const x = o.x, ch = v.ch, song = o.song;
   const rh = o.rh || '';
-  const head = `<div class="dvv-vh">${moCover(song, 64, 12, true)}<span class="dvv-vht"><b>${esc(v.ti)}</b><small>${esc(song.t)} · ${esc(song.a || '')}${o.meta ? ' · ' + esc(o.meta) : ''}</small>${moIsAp(song) ? amBadge(song.t, song.a, song.url, 's') : ''}</span></div>`;
+  const head = `<div class="dvv-vh">${moCover(song, 64, 12)}<span class="dvv-vht"><b>${esc(v.ti)}</b><small>${esc(song.t)} · ${esc(song.a || '')}${o.meta ? ' · ' + esc(o.meta) : ''}</small></span></div>`;
   const au = `<div class="dvv-au">${dvvAv(v.who, 40)}<span class="dvv-aut"><b>${esc(dvvName(v.who))}${v.who === 'medi' ? ' <span class="dvv-off">Officiel</span>' : ''}</b><small>${esc(o.auSub)}</small></span>${o.suivre ? '<button type="button" class="dvv-fol" onclick="this.setAttribute(\'aria-pressed\',this.getAttribute(\'aria-pressed\')!==\'true\');this.textContent=this.getAttribute(\'aria-pressed\')===\'true\'?\'Suivi\':\'Suivre\'" aria-pressed="false">Suivre</button>' : ''}</div>`;
   const pl = v.pr ? `<button type="button" class="dvv-pl" onclick="toast('Prise d’exemple : le mode test ne joue pas de son.')" aria-label="Lire la prise"><span class="dvv-pb"></span><span class="dvv-tr"><i style="width:28%"></i><u style="left:28%"></u></span><span class="dvv-tm">0:31 / 1:52</span></button>` : '';
   const part = `<div class="ds-part dvv-part"><div class="dvv-pn">Les accords${o.rep ? `<span>${esc(o.rep)}</span>` : ''}</div>
