@@ -26,7 +26,8 @@
 .cc1-flt button.on{color:var(--bg)}
 @media(prefers-reduced-motion:reduce){.cc1-flt .th{transition:none}}
 /* le logo du métronome : le métronome-Médi orange de l'ancien S'entraîner */
-.cof-met.cmx .b{fill:var(--gold);stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round}
+.cof-met.cmx .b{fill:var(--gold);stroke:var(--gold);stroke-width:1.9;stroke-linejoin:round}
+.cof-met.cmx .w{stroke-linejoin:round}
 .cof-met.cmx .k{fill:none;stroke:var(--bg);stroke-width:1.8;stroke-linecap:round}
 .cof-met.cmx .w{fill:none;stroke:var(--cream);stroke-width:1.9;stroke-linecap:round}
 .cof-met.cmx .wf{fill:var(--cream);stroke:none}
