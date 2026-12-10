@@ -1,0 +1,12 @@
+/* Les sons de l'appli + les vibrations (10/12) : les deux lignes des réglages, section « L'appli » (même dessin que les lignes de Médi).
+   Les règles de base de l'interrupteur (.shv-sw) avaient disparu avec l'export EX2 : on les remet sur les interrupteurs des réglages. */
+.sn-sw.shv-sw{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:64px;padding:0 4px;border:0;border-radius:0;background:none;color:var(--cream);text-align:left}
+.sn-sw+.sn-sw{border-top:1px solid var(--card2)}
+.sn-sw span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sn-sw b{font:700 15px var(--sans)}.sn-sw small{color:var(--cream3);font:500 12.5px var(--sans)}
+.rgm-sw i,.sn-sw i{position:relative;flex:none;width:44px;height:26px;border-radius:13px;background:var(--card3)}
+.rgm-sw i::after,.sn-sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--cream2);transition:transform .2s}
+.rgm-sw.on i,.sn-sw.on i{background:var(--gold)}
+.rgm-sw.on i::after,.sn-sw.on i::after{transform:translateX(18px);background:var(--ink)}
+.rgm .rgm-sw{display:flex;align-items:center;justify-content:space-between;gap:14px}
+@media (prefers-reduced-motion:reduce){.rgm-sw i::after,.sn-sw i::after{transition:none}}

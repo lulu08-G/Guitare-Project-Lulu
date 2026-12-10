@@ -342,8 +342,9 @@ function tnJuste(si) {
   const nx = [0, 1, 2, 3, 4, 5].find(i => !tn.tuned.has(i));
   // 02/12 (écoutes de Lucas) : le micro entendait le « ding » (1318,5 Hz = un Mi, lu « Mi aigu juste » ou « Mi grave
   // juste », qui relançait un ding…) et la vibration du téléphone. On n'écoute plus pendant qu'ils sonnent.
-  tn.muteT = performance.now() + (nx == null && !again ? 1300 : 900);
-  if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {}
+  // 10/12 : les six cordes à vide (13A) durent ~3 s : l'accordeur s'ignore pendant toute leur durée (sinon il se ré-entend)
+  tn.muteT = performance.now() + (nx == null && !again ? (sonOn() ? 3400 : 1300) : 900);
+  if (!(nx == null && !again && sonOn())) vibre([30], {force: true});   // passe par « Les vibrations » ; à la fin, la vibration des six cordes part avec le son (tnDing)
   const r = $('tn-ring'); if (r) { r.classList.remove('go'); void r.getBoundingClientRect(); r.classList.add('go'); }
   // la fête « corde juste » (19/11) : l'arc se remplit, double onde, étincelles, ding, la case se coche
   const st = document.querySelector('#v-tuner .tn-stage');
@@ -357,6 +358,7 @@ function tnJuste(si) {
   tn.pop = -1;
 }
 function tnDing(big) {   // petit carillon, deux notes si tout est juste
+  if (big && curView === 'tuner' && sonOn() && son('accorde', 0, {force: true})) return;   // 10/12 : à la fin de l'accordage, tes six cordes à vide ; le carillon reste si « Les sons de l'appli » est coupé
   try {
     const ac = audio(); if (ac.state === 'suspended') ac.resume();
     const t = ac.currentTime + .01;

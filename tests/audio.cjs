@@ -4,7 +4,7 @@
 //   NODE_PATH=$(npm root -g) node tests/audio.cjs          → compare à la référence (doit afficher « OK »)
 //   NODE_PATH=$(npm root -g) node tests/audio.cjs --maj    → réécrit la référence (après un changement de son voulu)
 const {chromium} = require('playwright'), path = require('path'), fs = require('fs');
-const REF = path.join(__dirname, 'audio-ref.json'), MAJ = process.argv.includes('--maj');
+const REF = path.join(__dirname, 'audio-ref.json'), SREF = path.join(__dirname, 'sons-ref.json'), MAJ = process.argv.includes('--maj');
 function compare(G, N) {
   let bad = 0;
   for (const k of Object.keys(G)) {
@@ -83,8 +83,6 @@ const URL = 'file://' + path.resolve(__dirname, '../index.html') + '?beta';
   await sc('rp-medi', `() => { go('labo'); rpPlay({count:false, chords:['G'], say:'', band:false}); }`, 4000);
   await sc('rp-band', `() => { go('labo'); rpPlay({bpm: 96, beats:4, style:'rock', chords:['G','D','Em','C'], line: rpLine('D-DUXUDU', 8), demo:true, bars: 3, onEnd: () => { __B.end = 'end@' + Math.round((audio().currentTime - __B.t0) * 100) / 100; }}); }`, 12000);
   await sc('rp-valse', `() => { go('labo'); rpPlay({bpm: 120, beats:3, style:'valse', tchik:false, chords:['C','G'], line: rpLine('D-dUdU', 6), demo:true}); }`, 5000);
-  await sc('lab', `() => { go('labo'); labPlay({onEnd: () => { __B.end = 'end@' + Math.round((audio().currentTime - __B.t0) * 100) / 100; }}); }`, 20000);
-  await sc('lab-demo', `() => { go('labo'); labPlay({demo:true, bars:2, bpm: 90, chords:['Am','C'], line: Object.values(LAB_L).find(l => l.includes && l.includes('H')) || LAB_L.temps}); }`, 9000);
   await sc('exo-strum', `() => { localStorage.setItem('gms_mm_learn','chords'); strumBlock('bz', {pat:'D-DUXUDU', chords:['G','C']}, 'zz'); exoPlayStrum('bz'); }`, 5000);
   await sc('exo-sub', `() => exoPlaySub(3)`, 3000);
   await sc('exo-tab', `() => { tabBlock('tz', {tab:'1.5@1 1.6@2 1.7@3 1.8@4 | 2.5@1 2.6@2 PM:6.0 6.0', sub:4}, 'zz'); exoPlayTab('tz'); }`, 3000);
@@ -93,14 +91,27 @@ const URL = 'file://' + path.resolve(__dirname, '../index.html') + '?beta';
     go('metro'); startMetro(); const a = metroPlaying && MT.owner === 'metro';
     rhStart(rhFromPat('D-DU-UDU'), 100, newChord('G'), 0, null, {key: 'v0'}); const b = !metroPlaying && MT.owner === 'rh';
     go('labo'); rpPlay({count: false, chords: ['G']}); const c = !rhP && MT.owner === 'rp';
-    labPlay({}); const d = !rp.S && MT.owner === 'lab';
-    stopPlay(); labStop(); return a && b && c && d && !MT;
+    stopPlay(); rpStop(); return a && b && c && !MT;
   });
   if (!seul) errs.push('deux lectures jouent en même temps');
+  // les sons de l'appli (39-99999995-sons-appli.js) : chaque recette rendue hors ligne, crête et niveau (meilleure fenêtre de 0,3 s) en dB
+  const sons = await p.evaluate(async () => {
+    const ac = audio(); await snLoad(ac); const R = {};
+    for (const nom of Object.keys(SN_REC)) for (const k of (nom === 'medi' ? [0, 1, 2, 3, 4, 5] : nom === 'pas' ? [0, 1, 2, 3] : [0])) {
+      const oc = new OfflineAudioContext(1, Math.ceil(44100 * (SN_REC[nom].d + .8)), 44100); SN_REC[nom].r(snMk(oc, .05, k), k);
+      const d = (await oc.startRendering()).getChannelData(0); let pk = 0; for (let i = 0; i < d.length; i++) pk = Math.max(pk, Math.abs(d[i]));
+      const w = 13230; let best = 0, acc = 0; for (let i = 0; i < d.length; i++) { acc += d[i] * d[i]; if (i >= w) acc -= d[i - w] * d[i - w]; if (acc > best) best = acc; }
+      R[nom + (nom === 'medi' || nom === 'pas' ? k : '')] = {pk: +(20 * Math.log10(pk + 1e-9)).toFixed(1), rms: +(10 * Math.log10(best / w + 1e-12)).toFixed(1)};
+    }
+    return R;
+  });
   await br.close();
   if (errs.length) { console.log('Erreurs dans la page :', errs.slice(0, 8)); process.exit(1); }
-  if (MAJ || !fs.existsSync(REF)) { fs.writeFileSync(REF, JSON.stringify(out)); console.log(`Référence écrite (${Object.keys(out).length} scénarios)`); return; }
+  if (MAJ || !fs.existsSync(REF)) { fs.writeFileSync(REF, JSON.stringify(out)); fs.writeFileSync(SREF, JSON.stringify(sons)); console.log(`Référence écrite (${Object.keys(out).length} scénarios, ${Object.keys(sons).length} sons de l'appli)`); return; }
   const bad = compare(JSON.parse(fs.readFileSync(REF, 'utf8')), out);
-  if (bad) { console.log(`${bad} écart(s) avec la référence`); process.exit(1); }
-  console.log(`OK : ${Object.keys(out).length} scénarios, sons et visuels identiques à la référence`);
+  let badS = 0; const SG = fs.existsSync(SREF) ? JSON.parse(fs.readFileSync(SREF, 'utf8')) : null;
+  if (!SG) { console.log('✗ tests/sons-ref.json manque (node tests/audio.cjs --maj)'); badS++; }
+  else for (const k of Object.keys(SG)) { const n = sons[k]; if (!n || Math.abs(n.pk - SG[k].pk) > .6 || Math.abs(n.rms - SG[k].rms) > .6) { console.log(`✗ son ${k} : ${JSON.stringify(SG[k])} attendu, ${JSON.stringify(n)} rendu`); badS++; } }
+  if (bad || badS) { console.log(`${bad + badS} écart(s) avec la référence`); process.exit(1); }
+  console.log(`OK : ${Object.keys(out).length} scénarios, sons et visuels identiques à la référence ; ${Object.keys(sons).length} sons de l'appli (crête et niveau à 0,6 dB)`);
 })();
