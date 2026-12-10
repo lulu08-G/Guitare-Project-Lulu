@@ -28,7 +28,15 @@
 /* le logo du métronome : le métronome-Médi orange de l'ancien S'entraîner */
 .cof-met.cmx .b{fill:var(--gold);stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round}
 .cof-met.cmx .k{fill:none;stroke:var(--bg);stroke-width:1.8;stroke-linecap:round}
-.cof-met.cmx .kf{fill:var(--bg);stroke:none}
+.cof-met.cmx .w{fill:none;stroke:var(--cream);stroke-width:1.9;stroke-linecap:round}
+.cof-met.cmx .wf{fill:var(--cream);stroke:none}
+/* accordeur et métronome : animés une seule fois par ouverture de l'appli (body.lg-done posé 5 s après le chargement, 40-boot) */
+.cof-met .tbx-tick{animation:cofTick1 1.2s ease-in-out .5s 1}
+@keyframes cofTick1{0%{transform:none}25%{transform:rotate(-26deg)}75%{transform:rotate(26deg)}100%{transform:none}}
+.acc-n{animation-iteration-count:1}
+.acc-tk{animation:accTk1 4s ease-in-out 1}
+@keyframes accTk1{0%,62%{opacity:.35}72%,100%{opacity:1}}
+body.lg-done .acc-n,body.lg-done .acc-tk,body.lg-done .cof-met .tbx-tick{animation:none}
 /* page d'un morceau : « Créer ma version » plus compacte, centrée, son contenu centré */
 .dvs-dock.dvs-c{justify-content:center;padding-left:16px;padding-right:16px}
 .dvs-pill{flex:0 1 auto;justify-content:center;gap:8px;min-height:48px;padding:0 22px 0 12px;font-size:15px}

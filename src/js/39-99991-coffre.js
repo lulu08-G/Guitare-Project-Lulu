@@ -12,8 +12,8 @@ const cofSave = () => LS.set('gms_coffre', {media: COF_BOX.media});
 const cofIsBox = s => s === COF_BOX;
 const COF_TUN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="acc-arc" d="M4 17.5 A8 8 0 0 1 20 17.5"/><path class="acc-tk" d="M12 3.6v2.6"/><g class="acc-n"><path transform="translate(7.3 9.4) scale(.047)" d="${MEDI_BODY_PATH()}"/></g></svg>`;
 function MEDI_BODY_PATH() { return typeof FS_BODY !== 'undefined' ? FS_BODY : 'M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z'; }
-// 10/12 (Lucas) : l'ancien logo de l'onglet S'entraîner revient : le métronome-Médi orange, ses deux yeux sur le socle, l'aiguille se balance
-const COF_MET = () => `<svg class="cof-met cmx" viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M9 3.5h6l4 17H5z"/><path class="k" d="M6.5 15h11"/><g class="tbx-tick"><path class="k" d="M12 15l3.6-10"/><circle class="kf" cx="14.5" cy="8" r="1.2"/></g><path class="k" d="M10.4 16.7v2M13.6 16.7v2" stroke-width="2"/></svg>`;
+// 10/12 (Lucas) : l'ancien logo de l'onglet S'entraîner revient : le métronome-Médi orange, ses deux yeux sur le socle ; aiguille et repère blancs, elle se balance une fois à l'ouverture de l'appli
+const COF_MET = () => `<svg class="cof-met cmx" viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M9 3.5h6l4 17H5z"/><path class="w" d="M6.5 15h11"/><g class="tbx-tick"><path class="w" d="M12 15l3.6-10"/><circle class="wf" cx="14.5" cy="8" r="1.6"/></g><path class="k" d="M10.4 16.7v2M13.6 16.7v2" stroke-width="2"/></svg>`;
 
 /* ── toutes les prises : les fiches + le coffre ── */
 function cofAll() {
