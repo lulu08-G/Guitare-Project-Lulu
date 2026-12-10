@@ -11,10 +11,41 @@ function vEmbedSrc(x) {
   if (x.yt && !x.demo) return 'https://www.youtube.com/embed/' + encodeURIComponent(x.yt) + '?playsinline=1&rel=0&modestbranding=1';
   if (x.demo) return '';
   const u = vUrl(x), ig = vIg(u); if (ig) return `https://www.instagram.com/${ig.t}/${encodeURIComponent(ig.c)}/embed/`;
-  const tt = x.ttid || (x.link && x.link.ttid) || vTt(u); if (tt) return `https://www.tiktok.com/player/v1/${tt}?description=1&music_info=0&rel=0`;
+  const tt = x.ttid || (x.link && x.link.ttid) || vTt(u); if (tt) return `https://www.tiktok.com/player/v1/${tt}?description=1&music_info=0&rel=0&loop=1`;
   return '';
 }
-const vEmbedHTML = x => { const s = vEmbedSrc(x); return s ? `<iframe src="${esc(s)}" title="${esc(x.t || 'La vidéo')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>` : ''; };
+function vEmbedHTML(x) {
+  const s = vEmbedSrc(x); if (!s) return '';
+  const a = `src="${esc(s)}" title="${esc(x.t || 'La vidéo')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"`;
+  if (!/^https:\/\/www\.instagram\.com\//.test(s)) return `<iframe ${a}></iframe>`;
+  // Instagram (retour de Lucas, 10/12 : « je ne vois que le haut », « à la fin, play m'envoie sur Instagram ») :
+  // le lecteur d'Instagram est une carte haute (nom, vidéo, j'aime) : on la réduit pour qu'elle tienne en entier ;
+  // il est bridé (sandbox sans popups ni navigation du haut) pour ne plus sortir de l'appli ; « Revoir » le relance.
+  requestAnimationFrame(vIgScan);
+  return `<div class="vx-ig"><iframe ${a} scrolling="no" sandbox="allow-scripts allow-same-origin allow-presentation" onload="vIgFit(this)"></iframe><button type="button" class="vx-again" onclick="vIgAgain(this)" aria-label="Revoir la vidéo"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10a5.5 5.5 0 1 0 1.8-4.1"/><path d="M4 3.5v3.2h3.2"/></svg>Revoir</button></div>`;
+}
+// la carte d'Instagram : largeur fixe, hauteur donnée par Instagram (message MEASURE), sinon estimée
+const V_IGW = 360, V_IGH = new WeakMap();
+const V_RO = typeof ResizeObserver === 'function' ? new ResizeObserver(es => es.forEach(e => { const f = e.target.querySelector('iframe'); if (f) vIgFit(f); })) : null;
+function vIgScan() { document.querySelectorAll('.vx-ig>iframe:not([data-fit])').forEach(vIgFit); }
+function vIgFit(f) {
+  const w = f && f.parentElement; if (!w || !f.isConnected) return;
+  if (!f.dataset.fit) { f.dataset.fit = '1'; if (V_RO) V_RO.observe(w); }
+  const cw = w.clientWidth, ch = w.clientHeight; if (!cw || !ch) return;
+  const W = V_IGW, H = V_IGH.get(f) || Math.round(W * 16 / 9 + 220), k = Math.min(1, ch / H, cw / W);
+  f.style.width = W + 'px'; f.style.height = H + 'px';
+  const m = Math.round((cw - W * k) / 2);
+  f.style.transform = `translate(${m}px,${Math.round((ch - H * k) / 2)}px) scale(${k.toFixed(4)})`;
+  // « Revoir » : à droite de la vidéo s'il y a la place, sinon dans son coin du bas
+  const b = w.querySelector('.vx-again'), bw = b && b.offsetWidth; if (bw) b.style.right = (m >= bw + 16 ? m - bw - 8 : m + 8) + 'px';
+}
+function vIgAgain(b) { const f = b && b.parentElement && b.parentElement.querySelector('iframe'); if (f) f.setAttribute('src', f.getAttribute('src')); }
+addEventListener('message', e => {
+  if (e.origin !== 'https://www.instagram.com') return;
+  let d = e.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (er) { return; } }
+  const h = d && d.type === 'MEASURE' && d.details && +d.details.height; if (!(h > 100 && h < 4000)) return;
+  document.querySelectorAll('.vx-ig>iframe').forEach(f => { if (f.contentWindow === e.source && V_IGH.get(f) !== h) { V_IGH.set(f, h); vIgFit(f); } });
+});
 // un lien court de TikTok : on cherche l'id une fois (oEmbed), puis on redessine
 const V_TT = {};
 function vTtFind(x, done) {
