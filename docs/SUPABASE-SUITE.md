@@ -4,7 +4,10 @@
 - Jeton d'accès : dans les secrets réseau de l'environnement (`api.supabase.com`), donné par Lucas avec le formulaire.
 - La table `fiches_medi` n'avait jamais été posée : faite, avec les deux nouvelles migrations (suivi dans `supabase_migrations.schema_migrations`).
 - **Point 1** : fonction `lien` publiée (sans vérification JWT). Mais sur le lien de test elle rend `introuvable` : Instagram ne redirige
-  pas les serveurs de Supabase (sans doute bloqués comme robots). L'appli garde « Ouvrir dans Instagram ». À creuser avec Lucas.
+  pas les serveurs de Supabase. Creusé le 11/12 : Instagram leur sert sa page d'erreur (`pageID: httpErrorPage`, 200, sans
+  redirection ni lien de la vidéo dans la page) : il bloque les requêtes de serveurs non connectés. On ne contourne pas sa protection
+  (règles d'Instagram). Piste retenue : dans l'appli des stores (Capacitor), le téléphone suit lui-même le lien (requête native, pas de
+  CORS). D'ici là : « Ouvrir dans Instagram ». La fonction reste en ligne (inoffensive).
 - **Point 2** : table `carnet` + `carnet_envoyer` + `supprimer_mon_compte` (`20261211120000_carnet.sql`) ; appli `src/js/39-99999999-zsynchro.js`.
   Testé de bout en bout avec un compte d'essai (supprimé) : 3 téléphones, même carnet sans doublons, modif / suppression / groupes en ~3 s,
   hors ligne rattrapé. Mode test seulement (`sbOn`).
