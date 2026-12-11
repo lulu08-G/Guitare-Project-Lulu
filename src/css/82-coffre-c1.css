@@ -1,0 +1,70 @@
+/* ═══════ 08/12 : Mon coffre C1 + bascule SW2, cadeau du jour de Médi, bulle « équipe » de Créer (préfixe cc1-) ═══════ */
+/* M'enregistrer + bascule Audio / Vidéo (SW2) */
+.cof-rec{gap:6px;padding:10px 12px 10px 10px}
+.cof-rb{gap:8px}
+.cof-rb b{font-size:17px}
+.cof-rb small{font-size:12px}
+.cc1-sw{position:relative;flex:none;display:flex;height:52px;padding:4px;border-radius:26px;background:var(--bg)}
+.cc1-sw button{position:relative;z-index:1;width:64px;min-height:44px;border:0;background:none;font:800 13px var(--sans);color:var(--cream3);cursor:pointer;border-radius:22px;padding:0}
+.cc1-sw button[aria-checked=true]{color:var(--cream)}
+.cc1-sw .th{position:absolute;top:4px;bottom:4px;left:4px;width:64px;border-radius:22px;background:var(--card3);transition:transform .4s cubic-bezier(.34,1.5,.5,1)}
+.cc1-sw.vid .th{transform:translateX(64px)}
+.cc1-sw .dot{position:absolute;top:-8px;right:-4px;width:18px;height:18px;border-radius:9px;background:var(--terra);box-shadow:0 0 0 3px var(--cream);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:width .35s,border-radius .35s,background .35s}
+.cc1-sw .dot svg{width:0;height:0;fill:none;stroke:var(--bg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:width .3s,height .3s}
+.cc1-sw.vid .dot{width:26px;border-radius:7px;background:var(--bg);box-shadow:0 0 0 3px var(--cream)}
+.cc1-sw.vid .dot svg{width:16px;height:14px;stroke:var(--cream)}
+/* résumé, filtres */
+.cc1-sum{display:flex;gap:6px;margin-top:10px}
+.cc1-sum div{flex:1;min-width:0;padding:7px 10px;border-radius:14px;background:var(--card)}
+.cc1-sum b{display:block;font:800 18px var(--display);color:var(--cream)}
+.cc1-sum small{font:500 11.5px var(--sans);color:var(--cream3)}
+.cc1-flt{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.cc1-flt button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:var(--card2);color:var(--cream3);font:700 13px var(--sans);cursor:pointer}
+.cc1-flt button.on{background:var(--cream);color:var(--bg)}
+/* les prises par jour */
+.cc1-day{margin:14px 2px 4px;font:700 12.5px var(--sans);color:var(--cream3)}
+.cc1-row{display:flex;align-items:center;gap:10px;margin-top:6px;padding:8px;border-radius:16px;background:var(--card)}
+.cc1-th{flex:none;width:64px;height:48px;padding:0;border:0;border-radius:10px;background:none;cursor:pointer;position:relative}
+.cc1-th::after{content:"";position:absolute;inset:-4px}
+.cc1-th .fp-th{width:64px;height:48px;border-radius:10px}
+.cc1-th .fp-du,.cc1-th .fp-pl{display:none}
+.cc1-th .fp-pc{width:100%;height:100%}
+.cc1-tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.cc1-nm{max-width:100%;min-height:26px;padding:0;border:0;background:none;color:var(--cream);font:800 14.5px var(--display);text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button.cc1-lk{position:relative;max-width:100%;padding:0;border:0;background:none;cursor:pointer}
+button.cc1-lk::after{content:"";position:absolute;left:-6px;right:-6px;top:-8px;bottom:-8px}
+.cc1-lk>span{display:inline-block;max-width:100%;padding:1px 8px;border-radius:8px;background:var(--bulle);color:var(--bulle-ink);font:700 11.5px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+.cc1-lk.free>span{background:var(--card3);color:var(--cream3)}
+.cc1-du{flex:none;font:700 12px var(--sans);color:var(--cream3)}
+.cc1-empty{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px;border-radius:16px;background:var(--card);color:var(--cream3);font-size:13.5px}
+.cc1-empty p{margin:0}
+/* cadeau du jour (éditeur de Médi) */
+.cc1-gift{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin-top:18px;padding:10px 12px;border:0;border-radius:18px;background:var(--bulle);color:var(--bulle-ink);text-align:left;cursor:pointer}
+.cc1-gift.open{cursor:default}
+.cc1-gift .tx{flex:1;min-width:0}
+.cc1-gift b{display:block;font:800 15px var(--display)}
+.cc1-gift small{display:block;font:500 12px var(--sans);opacity:.85}
+.cc1-gift .box{position:relative;flex:none;width:48px;height:44px}
+.cc1-gift .bx{position:absolute;left:4px;right:4px;bottom:0;height:26px;border-radius:5px;background:var(--gold)}
+.cc1-gift .rib{position:absolute;left:50%;margin-left:-3px;width:6px;top:8px;bottom:0;background:var(--bg);opacity:.25}
+.cc1-gift .lid{position:absolute;left:0;right:0;top:8px;height:12px;border-radius:4px;background:var(--gold3);transform-origin:10% 100%;transition:transform .5s cubic-bezier(.34,1.5,.5,1)}
+.cc1-gift.open .lid{transform:rotate(-38deg) translateY(-6px)}
+.cc1-gift:not(.open) .box{animation:cc1Wob 2.4s ease-in-out 1s 2}
+@keyframes cc1Wob{0%,100%{transform:none}20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-3deg)}}
+/* bulle « fiche de l'équipe » dans Créer (B1) */
+.cc1-say{align-items:center}
+.cc1-say>div{flex:1;gap:6px;padding:6px 6px 10px 12px}
+.cc1-hd{display:flex;align-items:flex-start;gap:4px}
+.cc1-hd p{flex:1;padding-top:8px}
+.cc1-x{flex:none;width:44px;height:44px;margin:-4px -2px -4px 0;border:0;background:none;color:var(--bulle-ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cc1-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.cc1-say .mo-b{min-height:44px;padding:0 16px}
+.cc1-say .mo-say-b{padding-right:6px}
+@media(prefers-reduced-motion:reduce){.cc1-sw .th,.cc1-gift .lid,.cc1-gift .box{animation:none;transition:none}}
+
+/* 09/12 (Lucas) : la petite caméra ne dépasse plus de la carte : point rouge / caméra DANS la bascule, à gauche du mot choisi */
+.cc1-sw button{width:72px;padding-left:16px}
+.cc1-sw .th{width:72px}.cc1-sw.vid .th{transform:translateX(72px)}
+.cc1-sw .dot{top:50%;right:auto;left:14px;transform:translateY(-50%);width:8px;height:8px;border-radius:4px;box-shadow:none;transition:left .4s cubic-bezier(.34,1.5,.5,1),width .3s,height .3s,border-radius .3s;pointer-events:none;z-index:2}
+.cc1-sw.vid .dot{left:84px;width:18px;height:14px;border-radius:4px;background:none;box-shadow:none}
+.cc1-sw.vid .dot svg{width:16px;height:13px}

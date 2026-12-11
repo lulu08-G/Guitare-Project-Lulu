@@ -167,16 +167,17 @@ async function fpSave() { cur.updatedAt = Date.now(); await DB.put('sheets', clo
 
 /* ── l'infobulle (une prise, l'enregistreur) ── */
 // la petite croix en haut à droite de chaque infobulle (Lucas, 28/11 : toucher à côté n'est pas instinctif)
-const FP_X = `<button type="button" class="fp-px" onclick="fpPopClose()" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>`;
+const FP_X = `<button type="button" class="fp-px" onclick="fpXClose()" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>`;
 function fpPopOpen(anchor, html, cls) {
   anchor = anchor || $('fp-perso') || document.body; html += FP_X;
-  const old = $('fp-pop');
-  if (old && FP.anchor === anchor && !FP.R) { fpPlStop(); old.className = 'fp-pop swap ' + (cls || ''); old.innerHTML = html; fpPlace(); return old; }
+  const old = $('fp-pop'), dock = /\bfp-dock\b/.test(cls || '');
+  if (!dock && old && FP.anchor === anchor && !FP.R) { fpPlStop(); old.className = 'fp-pop swap ' + (cls || ''); old.innerHTML = html; fpPlace(); return old; }
   fpPopClose(true);
-  const d = document.createElement('div'); d.id = 'fp-dim'; d.onclick = () => fpPopClose(); document.body.appendChild(d);
+  const d = document.createElement('div'); d.id = 'fp-dim'; d.onclick = fpDimTap; if (dock) { d.className = 'dock'; fpShield(d); } document.body.appendChild(d);
   const p = document.createElement('div'); p.id = 'fp-pop'; p.className = 'fp-pop ' + (cls || ''); p.setAttribute('role', 'dialog'); p.innerHTML = html;
   document.body.appendChild(p);
   FP.anchor = anchor; FP.adj = false;
+  if (dock) return p;
   fpPlace();
   if (fpCenter(anchor, () => { if ($('fp-pop') === p) { p.classList.remove('wait'); fpPlace(); } })) p.classList.add('wait');   // la fiche glisse vite, la bulle sort du bouton juste avant l'arrivée
   return p;
@@ -184,7 +185,7 @@ function fpPopOpen(anchor, html, cls) {
 // l'infobulle s'ouvre depuis le bouton touché (avec sa pointe), et la fiche défile pour amener le tout au milieu de l'écran
 // (Lucas, 29/11 : « centré, mais en faisant défiler l'appli, pas affiché direct au milieu : on perd l'effet »)
 function fpPlace() {
-  const p = $('fp-pop'), a = FP.anchor; if (!p) return;
+  const p = $('fp-pop'), a = FP.anchor; if (!p || p.classList.contains('fp-dock')) return;
   const W = Math.min(innerWidth - 24, 400), H = innerHeight - 24;
   p.style.width = W + 'px'; p.style.maxHeight = ''; p.style.overflowY = '';
   let h = p.offsetHeight;
@@ -229,14 +230,44 @@ addEventListener('scroll', () => { const p = $('fp-pop'); if (p && !p.classList.
 const fpNoScroll = e => { const p = $('fp-pop') || $('ft'); if (!p || $('fp-cam')) return; if (e.type !== 'keydown' && e.target.closest && (e.target.closest('#ft-body') || e.target.closest('#fp-pop') && p.scrollHeight > p.clientHeight + 2)) return; if (e.type === 'keydown' && (!/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key) || /INPUT|TEXTAREA/.test(e.target.tagName))) return; e.preventDefault(); };
 addEventListener('touchmove', fpNoScroll, {passive: false}); addEventListener('wheel', fpNoScroll, {passive: false}); addEventListener('keydown', fpNoScroll);
 addEventListener('resize', () => { if ($('fp-pop')) fpPlace(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && $('fp-pop')) fpPopClose(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && ($('fp-pop') || rqOpen())) fpXClose(); });
 function fpPopClose(quiet) {
-  fpPlStop();
+  fpPlStop(); fpDockOff();
   if (FP.R && !FP.R.cam) fpRecAbort();
   const p = $('fp-pop'), d = $('fp-dim');
   if (p) p.remove(); if (d) d.remove();
   FP.anchor = null; FP.T = null;
 }
+// rien ne part sans le vouloir (Lucas, 11/12 : « 2 minutes, la meilleure de sa vie, paf, tout est supprimé ») :
+// l'enregistreur ouvert, toucher à côté ne ferme plus rien (la croix fait signe) ; une prise en cours ou pas encore gardée,
+// la croix et le retour du téléphone demandent d'abord à Médi
+const fpRisk = () => { const R = FP.R; return R && (R.stage === 'rec' || R.stage === 'after') ? R : null; };
+function fpDimTap() {
+  if (!FP.R) { fpPopClose(); return; }
+  const x = document.querySelector('#fp-pop .fp-px'); if (x) { x.classList.remove('nudge'); void x.offsetWidth; x.classList.add('nudge'); }
+}
+function fpXClose() {
+  if (rqOpen()) { rqAskClose(); return; }
+  if (fpRisk()) { rqAsk(() => { fpRecAbort(); fpPopClose(); }); return; }
+  fpPopClose();
+}
+function fpCamX() {
+  if (rqOpen()) { rqAskClose(); return; }
+  if (fpRisk()) { rqAsk(() => fpCamClose()); return; }
+  fpCamClose();
+}
+const rqOpen = () => { const m = $('rq-ask'); return !!(m && m.classList.contains('on')); };
+function rqAsk(quit) {
+  const k = FP.R ? FP.R.kind : '', what = k === 'rh' ? 'ton rythme' : k === 'video' ? 'ta vidéo' : 'ton audio';
+  let m = $('rq-ask');
+  if (!m) { m = document.createElement('div'); m.id = 'rq-ask'; m.setAttribute('role', 'alertdialog'); m.setAttribute('aria-modal', 'true'); m.addEventListener('click', e => { if (e.target === m) rqAskClose(); }); document.body.appendChild(m); }
+  m.innerHTML = `<div class="sh-box fh-askb">${mediSVG('curieuse', {size: 60, anim: 'still'})}<p class="bulle">Tu abandonnes ${what} ? Rien ne sera gardé.</p>
+    <div class="fh-btns"><button type="button" class="mp-btn dk" onclick="rqAskClose()">Continuer</button><button type="button" class="mp-btn fh-go" onclick="rqQuit()">Abandonner</button></div></div>`;
+  FP.quit = quit; m.classList.add('on');
+  const b = m.querySelector('.mp-btn.dk'); if (b) b.focus();
+}
+function rqAskClose() { const m = $('rq-ask'); if (m) m.classList.remove('on'); FP.quit = null; }
+function rqQuit() { const q = FP.quit; rqAskClose(); if (q) q(); }
 // le tempo de lecture : Médi glisse sur la barre ; le petit trait = le tempo d'origine
 const FP_R0 = .5, FP_R1 = 1.25;
 const fpTempoHTML = () => `<div class="fp-tempo"><span class="l">Tempo</span><div class="fp-sl" role="slider" tabindex="0" aria-label="Tempo de lecture" aria-valuemin="50" aria-valuemax="125" onpointerdown="fpTempoDown(event)" onkeydown="fpTempoKey(event)"><i class="tr"></i><i class="tf"></i><i class="o" style="left:${((1 - FP_R0) / (FP_R1 - FP_R0) * 100).toFixed(1)}%"></i><span class="th">${fpMedi('')}</span></div><b class="v"></b></div>`;
@@ -459,12 +490,65 @@ function fpStreamStop(R) {
   R.stream = null;
 }
 function fpRecAbort() { const R = FP.R; if (!R) return; FP.R = null; R.dead = true; try { if (R.mr && R.mr.state === 'recording') R.mr.stop(); } catch (e) {} fpStreamStop(R); if (R.url) URL.revokeObjectURL(R.url); }
+/* ── s'enregistrer avec la fiche sous les yeux (Lucas, 11/12 : « jouer sans la fiche, c'est pas pratique » ; A1 et V1) ──
+   La fiche reste à l'écran : l'enregistreur audio descend en bas, la caméra se met dans un coin (la vidéo garde toute la caméra).
+   Un voile transparent la garde des touchers (rien ne part sans le vouloir) mais la laisse défiler au doigt. */
+const fpFiche = () => { const f = curView === 'ed' ? draft : curView === 'sheet' ? cur : null; return f && (f.parts || []).length && !(typeof cofIsBox === 'function' && cofIsBox(f)) ? f : null; };
+const fpFicheCtx = () => !!fpFiche();
+function fpDockOn(anchor, part) {
+  fpDockOff();
+  const a = anchor && anchor.isConnected && anchor !== document.body ? anchor : ($('v-' + curView) || document.body).firstElementChild || document.body;
+  const sc = fpScroller(a), D = FP.dock = {sc};
+  const sp = D.sp = document.createElement('div'); sp.className = 'fp-dsp'; sp.setAttribute('aria-hidden', 'true');
+  (sc === document.scrollingElement || sc === document.documentElement ? document.body : sc).appendChild(sp);   // la fin de la fiche peut monter au-dessus de l'enregistreur
+  const c = part != null ? document.querySelector(`#parts-ed .part-card[data-i="${part}"]`) || (a.closest && a.closest('.part-card')) : null;
+  if (c) {   // la partie dont on enregistre le rythme : entourée, et amenée en haut
+    c.classList.add('fp-hl'); D.hl = c;
+    const top = Math.max(0, sc.getBoundingClientRect ? sc.getBoundingClientRect().top : 0);
+    try { sc.scrollTo({top: sc.scrollTop + c.getBoundingClientRect().top - Math.max(0, top) - 64, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); } catch (e) { sc.scrollTop += c.getBoundingClientRect().top - 64; }
+  }
+}
+function fpDockOff() { const D = FP.dock; if (!D) return; FP.dock = null; if (D.hl) D.hl.classList.remove('fp-hl'); if (D.sp) D.sp.remove(); }
+// le voile : un toucher ne touche rien, un glissé fait défiler la fiche (avec un peu d'élan)
+function fpShield(el) {
+  if (!el) return; let y = null, v = 0, t = 0, raf = 0;
+  const sc = () => FP.dock && FP.dock.sc;
+  el.addEventListener('touchstart', e => { cancelAnimationFrame(raf); y = e.touches[0].clientY; t = performance.now(); v = 0; }, {passive: true});
+  el.addEventListener('touchmove', e => {
+    const s = sc(); if (y == null || !s) return;
+    const ny = e.touches[0].clientY, now = performance.now();
+    s.scrollTop -= ny - y; v = (ny - y) / Math.max(1, now - t); y = ny; t = now;
+    if (e.cancelable) e.preventDefault();
+  }, {passive: false});
+  el.addEventListener('touchend', () => {
+    y = null; const s = sc(); if (!s || Math.abs(v) < .05) return;
+    let vv = v * 16; const step = () => { if (Math.abs(vv) < .4 || !FP.dock) return; s.scrollTop -= vv; vv *= .95; raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+  });
+  el.addEventListener('wheel', e => { const s = sc(); if (s) s.scrollTop += e.deltaY; e.preventDefault(); }, {passive: false});
+}
+// la petite image de la caméra se déplace au doigt et se range dans le coin le plus proche
+function fpCamDrag(v) {
+  if (!v) return; let on = false, sx = 0, sy = 0, ox = 0, oy = 0;
+  const place = (x, y) => { v.style.left = x + 'px'; v.style.top = y + 'px'; v.style.right = 'auto'; };
+  v.addEventListener('pointerdown', e => { on = true; try { v.setPointerCapture(e.pointerId); } catch (_) {} const r = v.getBoundingClientRect(); ox = r.left; oy = r.top; sx = e.clientX; sy = e.clientY; v.style.transition = 'none'; place(ox, oy); });
+  v.addEventListener('pointermove', e => { if (on) place(ox + e.clientX - sx, oy + e.clientY - sy); });
+  const up = () => {
+    if (!on) return; on = false;
+    const r = v.getBoundingClientRect(), top = $('fp-cam') && $('fp-cam').querySelector('.fp-ctop'), bot = $('fp-cam') && $('fp-cam').querySelector('.fp-cbot');
+    const y0 = (top ? top.getBoundingClientRect().bottom : 0) + 10, y1 = (bot ? bot.getBoundingClientRect().top : innerHeight) - r.height - 10;
+    v.style.transition = 'left .35s cubic-bezier(.3,1.3,.5,1),top .35s cubic-bezier(.3,1.3,.5,1)';
+    place(r.left + r.width / 2 < innerWidth / 2 ? 12 : innerWidth - r.width - 12, r.top + r.height / 2 < innerHeight / 2 ? y0 : y1);
+  };
+  v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
+}
 // D : audio (rythme ou audio pour mes prises), dans l'infobulle
 async function fpRecAudio(kind, el, part) {
   if (!window.MediaRecorder || !navigator.mediaDevices) { toast('Enregistrement non disponible ici', true); return; }
   const pn = kind === 'rh' && cur.parts.length > 1 ? ' · ' + esc(cur.parts[part].name || 'Partie ' + (part + 1)) : '';
   const pop = fpPopOpen(el, `<div class="fp-rr"><span class="fp-rk">${fpI(kind === 'rh' ? 'rh' : 'mic')}${kind === 'rh' ? 'Rythme' : 'Audio'}${pn}</span><span class="fp-time"><i></i><b>0:00</b></span></div>
-    ${fpCountHTML()}<p class="fp-go">Touche le médiator : je compte 4 temps, puis je t’écoute.</p><div class="fp-live">${fpStrings()}</div><div class="fp-rr c"><button type="button" class="fp-stop" onclick="fpRecStop()" aria-label="Enregistrer">${FP_RECM}</button></div>`, 'fp-rp fp-recing');
+    ${fpCountHTML()}<p class="fp-go">Touche le médiator : je compte 4 temps, puis je t’écoute.</p><div class="fp-live">${fpStrings()}</div><div class="fp-rr c"><button type="button" class="fp-stop" onclick="fpRecStop()" aria-label="Enregistrer">${FP_RECM}</button></div>`, 'fp-rp fp-recing' + (fpFicheCtx() ? ' fp-dock' : ''));
+  if (pop.classList.contains('fp-dock')) fpDockOn(el, kind === 'rh' ? part : null);
   // rien ne part tout seul (Lucas, 28/11) : on attend qu'on touche le médiator
   const R = FP.R = {kind, part, stage: 'ready'};
   R.go = new Promise(r => { R.start = r; });
@@ -580,10 +664,12 @@ async function fpCamOpen() {
   fpPopClose();
   if (!window.MediaRecorder || !navigator.mediaDevices) { fpCamFile(); return; }
   const ov = document.createElement('div'); ov.id = 'fp-cam'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Filmer une prise');
-  ov.innerHTML = `<video autoplay muted playsinline></video><div class="fp-ctop"><button type="button" class="fp-x" onclick="fpCamClose()" aria-label="Fermer">×</button><span class="fp-time"><i></i><b>0:00</b></span></div>
+  const v1 = fpFicheCtx();
+  ov.innerHTML = `${v1 ? '<div class="fp-shield"></div>' : ''}<video autoplay muted playsinline></video><div class="fp-ctop"><button type="button" class="fp-x" onclick="fpCamX()" aria-label="Fermer">×</button>${v1 ? `<b class="fp-ctl">Vidéo · ${esc(fpFiche().title || 'ma fiche')}</b>` : ''}<span class="fp-time"><i></i><b>0:00</b></span></div>
     ${fpCountHTML('big')}<span class="fp-corner">${fpMedi('fp-cm listen', `<g class="eo">${FP_EYES}</g><g class="ec">${FP_SHUT}</g>`)}</span>
     <div class="fp-cbot"><button type="button" class="fp-sm" onclick="fpCamFlip()" aria-label="Retourner la caméra">${fpI('flip')}</button><button type="button" class="fp-stop" onclick="fpCamGo()" aria-label="Enregistrer">${FP_RECM}</button><span class="fp-sm hid"></span></div>`;
   document.body.appendChild(ov);
+  if (v1) { ov.classList.add('v1'); fpDockOn(null, null); fpShield(ov.querySelector('.fp-shield')); fpCamDrag(ov.querySelector('video')); }
   const R = FP.R = {kind: 'video', cam: true, stage: 'ready'};
   if (!await fpCamStream(R)) { fpCamClose(); fpCamFile(); }
 }
@@ -606,7 +692,7 @@ async function fpCamGo() {
   fpRecBegin(R, ov);
 }
 function fpCamClose(keep) {
-  const ov = $('fp-cam');
+  const ov = $('fp-cam'); fpDockOff();
   if (!keep) fpRecAbort(); else if (FP.R) fpStreamStop(FP.R);
   if (ov) ov.remove();
 }

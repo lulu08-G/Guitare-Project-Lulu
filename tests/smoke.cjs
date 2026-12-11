@@ -23,8 +23,9 @@ const URL = 'file://' + path.resolve(__dirname, '../index.html');
     await p.evaluate(() => { go('blocs'); blocOpen('b1'); lvPlay('lv-b-b1-1'); }); await p.waitForTimeout(1200);
     if (!await p.evaluate(() => !!(lv && lv.k === 'b1-1'))) fail(`${n} : la vidéo ne démarre pas`);
     await p.evaluate(() => { lvStop(); printSheet(sheets[0].id); }); await p.waitForTimeout(300);
-    if (!await p.evaluate(() => document.querySelectorAll('#pp-preview .pg').length)) fail(`${n} : aperçu d'impression vide`);
-    await p.evaluate(() => closePrintModal());
+    if (!await p.evaluate(() => document.querySelectorAll('#ck1-pv .pg').length)) fail(`${n} : aperçu d'impression vide`);
+    if (!await p.evaluate(() => { selIds = new Set([sheets[0].id]); const ok = buildPrintPages().includes('class="pg '); selIds.clear(); return ok; })) fail(`${n} : PDF vide`);
+    await p.evaluate(() => fhClose());
     // sauvegarde complète puis restauration dans une app vierge
     const [dl] = await Promise.all([p.waitForEvent('download'), p.evaluate(() => backupAll())]);
     const file = path.join(os.tmpdir(), 'gms-test-sauvegarde.json'); await dl.saveAs(file);

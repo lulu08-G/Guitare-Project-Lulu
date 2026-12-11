@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avant la sortie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* VOICE : un tableau de bord clair, comme une feuille de route collée au mur.
+   IDEA : les feux de chaque point, et la marche où il sera réglé.
+   PICTURE : la frise des 6 étapes en tête, puis chaque point avec son feu.
+   COLOUR and TYPE : nuit de l'appli, trois feux (vert, jaune, rouge) + l'orange pour les étapes ; Bricolage pour les titres, Inter pour le texte.
+   LAYOUT : une colonne de téléphone, filtres par couleur, une ligne par point. */
+:root{color-scheme:dark;--nuit:#121014;--s1:#1d1b21;--s2:#28252c;--cr:#f6f1ea;--br:#a19ca8;--or:#ff8a2a;--vt:#4cc77a;--jn:#f2c14e;--rg:#ef5a5a;--d:"Bricolage Grotesque",Inter,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nuit);color:var(--cr);font:15px/1.5 Inter,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.w{max-width:560px;margin:0 auto;padding:22px 14px 60px}
+h1{font:800 28px/1.1 var(--d);margin:0}.sub{color:var(--br);margin:6px 0 0;font-size:14px}
+.leg{display:flex;flex-direction:column;gap:6px;margin:16px 0;background:var(--s1);border-radius:18px;padding:12px 14px;font-size:13.5px}
+.leg div{display:flex;gap:10px;align-items:flex-start}
+.dot{width:14px;height:14px;border-radius:7px;flex:none;margin-top:3px}.v{background:var(--vt)}.j{background:var(--jn)}.r{background:var(--rg)}
+.steps{display:flex;flex-direction:column;gap:0;margin:8px 0 18px;position:relative}
+.st{display:flex;gap:12px;align-items:flex-start;padding:6px 0}
+.st .n{width:30px;height:30px;border-radius:15px;background:var(--s2);font:800 15px var(--d);display:flex;align-items:center;justify-content:center;flex:none;color:var(--or)}
+.st.done .n{background:var(--or);color:var(--nuit)}
+.st b{font:800 15px var(--d);display:block}.st small{color:var(--br);font-size:12.5px;display:block;line-height:1.35}
+.st .c{font-size:12px;color:var(--br);margin-left:auto;white-space:nowrap;padding-top:4px}
+.fil{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px;position:sticky;top:0;background:var(--nuit);padding:8px 0;z-index:2}
+.fil button{height:40px;padding:0 12px;border-radius:20px;background:var(--s2);font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;color:var(--br)}
+.fil button[aria-pressed=true]{background:var(--cr);color:var(--nuit)}.fil .dot{margin:0;width:10px;height:10px}
+h2{font:800 17px var(--d);margin:20px 2px 6px;color:var(--br)}
+.it{display:flex;gap:10px;background:var(--s1);border-radius:16px;padding:11px 12px;margin-top:6px}
+.it .tx{flex:1}.it b{font-weight:700;font-size:14.5px;display:block}.it span{color:var(--br);font-size:13px;display:block;line-height:1.4;margin-top:1px}
+.et{flex:none;align-self:flex-start;background:var(--s2);border-radius:10px;padding:3px 8px;font-size:11.5px;font-weight:700;color:var(--or);text-align:center;line-height:1.25;max-width:96px}
+.et.ok{background:var(--or);color:var(--nuit)}
+.hid{display:none}
+.tot{display:flex;gap:8px;margin-top:10px}.tot div{flex:1;background:var(--s1);border-radius:14px;padding:8px 10px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--br)}.tot b{font:800 20px var(--d);color:var(--cr)}
+</style></head>
+<body><div class="w">
+<h1>Avant la sortie : où on en est</h1>
+<p class="sub">Point du 7 décembre (avec ton tour de l’appli). Chaque point a son feu et l'étape où il sera réglé.</p>
+<div class="leg">
+<div><i class="dot v"></i><span><b>Vert</b> : c'est clair, on sait quoi faire (souvent : on le retire), ou c'est déjà fait.</span></div>
+<div><i class="dot j"></i><span><b>Jaune</b> : la direction est décidée, il reste une maquette à valider ou du vrai travail.</span></div>
+<div><i class="dot r"></i><span><b>Rouge</b> : bloqué : il faut ta décision, ta clé, ou de vrais téléphones.</span></div>
+</div>
+<div class="tot" id="tot"></div>
+<h2>Les étapes</h2>
+<div class="steps" id="steps"></div>
+<div class="fil" id="fil"><button type="button" aria-pressed="true" data-f="">Tout</button><button type="button" aria-pressed="false" data-f="v"><i class="dot v"></i>Vert</button><button type="button" aria-pressed="false" data-f="j"><i class="dot j"></i>Jaune</button><button type="button" aria-pressed="false" data-f="r"><i class="dot r"></i>Rouge</button></div>
+<div id="list"></div>
+</div>
+<script>
+{
+const STEPS=[
+ ['Fait','4 décembre',1],
+ ['Tes choix sur les maquettes, puis le code','les écrans à revoir',0],
+ ['Plus rien de « maquette », petites corrections','clé YouTube, faux résultats, « bientôt », petits bugs',0],
+ ['Les comptes','dès que tu m’envoies l’adresse et la clé Supabase',0],
+ ['La vraie appli Android et les tests sur téléphones','APK, micro, caméra, vidéo, bouton retour',0],
+ ['Les langues et le contenu','français, anglais, espagnol ; tutos par morceau et par pays',0],
+ ['Ce qui se paie','Médi à débloquer, options payantes',0],
+ ['Le dossier des stores et le marketing','fiches, déclarations, stratégie',0],
+ ['Après la sortie (V2)','communauté, prises des autres',0]];
+const G=[
+ ['Notes vocales du 4/12',[
+  ['v','20 · Le retour ne quitte plus l’appli','Au pire il ramène à Mes fiches ; il ne sort que depuis Mes fiches.',1],
+  ['v','15-16 · Le cœur devient rose','Page d’une version : Médi et sa pastille passent en rose quand tu aimes.',1],
+  ['j','14 · Bandeau du bas d’un morceau','Comme celui d’une version (Médi cœur + carnet). Maquette 14A-14C.',2],
+  ['j','17 · Accords / Arpège sur le ruban','Plus petit, sur la ligne du nom de la partie. Maquette 17A-17C.',2],
+  ['j','18 · Un geste sur une seule corde','Le départ vient de l’accord, tu montres l’arrivée. Maquette 18A-18C.',2],
+  ['j','19 · La loupe tablature','L’arpège défile dans la taille d’une carte, puis Médi découpe en accords. Maquette 19A-19B.',2],
+  ['v','11, 12, 13 · Déjà faits','À fermer sur GitHub (avec les 15, 16, 20).',1]]],
+ ['Ton tour de l’appli du 7/12 : écrans à revoir',[
+  ['j','« Dans ton carnet · Ouvrir » (page d’une version)','Un bouton en deux, séparé au bout : Ouvrir et Retirer, pour l’enlever du carnet facilement. Va avec la maquette 14C.',2],
+  ['j','Ranger / aimer une fiche','Trop de catégories : seulement Favoris, avec un vrai cœur (ou une étoile) ; Médi seul ne dit pas « favori ».',2],
+  ['j','Profil et Mon coffre','Mes prises fait doublon avec le coffre : un Profil plus compact, un coffre plus riche. Animation du choix Audio / Vidéo dans le coffre.',2],
+  ['j','Le nom des fiches','Pouvoir garder deux versions du même morceau sans confusion (nom de la version, ou « Ma version 2 »).',2],
+  ['j','Le lecteur quand les accords sont calés','Accords calés sur ta prise : un défilé des accords qui en jette. Pas calés : pas de détection automatique proposée (ou « disponible quand tu cales tes accords »).',2],
+  ['j','Un rythme par accord','Plusieurs petites bulles de rythme, une par accord, en flèches (le calage existe, pas encore relié aux flèches de cette façon).',2],
+  ['j','Le carnet en PDF','Sommaire coché et noir et blanc par défaut ; vérifier qu’il ne reste rien des anciens bâtons ; un vrai format livret à plier ; le carnet en images remplacé ou retiré ; options (sans conseils, autres affichages).',2],
+  ['j','La bulle « Créer ma version » (depuis Découvrir)','« Partir d’elle / prendre son rythme / faire la mienne » : trop grosse, boutons mal répartis.',2]]],
+ ['Ton tour du 7/12 : petites corrections',[
+  ['v','Fiches du moment : les deux petites flèches','Le Médi qui tourne entre son et flèches s’affiche alors qu’il n’y a rien à changer : à retirer partout où il n’y a qu’une face.',3],
+  ['v','Vidéo pas centrée','Quand on affiche une vidéo (prise), elle n’est pas au centre.',3],
+  ['v','Bulles de Médi mal espacées dans Créer','Sous le titre, et « Touche + Accord pour noter les accords ».',3],
+  ['v','Logos en haut (métronome)','Reprendre les logos de l’ancien S’entraîner encore visibles.',3],
+  ['v','Couleurs spéciales de Médi','Une couleur spéciale ne s’obtient pas : bug à corriger.',3],
+  ['v','Le labo dans le coffre','Il n’apparaît qu’en mode test (ton téléphone le garde) : ?beta=0 le cache. À retirer aussi du mode test si tu préfères.',3]]],
+ ['Export vidéo',[
+  ['j','Vidéo brute + encadré des accords + son du Labo','Brute par défaut ; encadré placé où tu veux (Médi discret, toutes les parties, rythme au choix) ; son amélioré en option. Maquette E1-E3.',2]]],
+ ['Ce qui fait encore maquette',[
+  ['v','Clé YouTube demandée à l’utilisateur','On la retire. Tutos = lien collé + « Chercher sur YouTube / TikTok » par-dessus l’appli.',3],
+  ['v','Faux résultats TikTok / Instagram','Retirés ; un vrai lien collé se lit avec le lecteur officiel.',3],
+  ['v','Les « bientôt »','Lien de la fiche caché jusqu’aux comptes, murs vides cachés, phrase des médias retirée.',3],
+  ['r','Les pochettes Apple','Lire les conditions d’Apple et de Deezer, puis tu décides (garder le lien Apple Music, ou seulement Médi et ta photo).',8]]],
+ ['Les langues et le contenu',[
+  ['j','L’appli en français, anglais, espagnol','Au moins ces trois langues (puis peut-être allemand, hindi… selon les marchés). Remplace « français uniquement ».',6],
+  ['r','Les tutos par morceau, par pays','Nos liens de tutos choisis à la main, une liste par langue ; à séparer : morceaux avec tutos et bannière vidéo, morceaux plus rares avec seulement les versions. Mis de côté jusqu’à la fin de l’appli.',6]]],
+ ['Ce qui se paie',[
+  ['r','Médi à personnaliser = un revenu','Ce qu’on débloque et comment (se connecter chaque jour…), des choses très stylées tout de suite, un aperçu avant d’acheter, un petit prix qui débloque beaucoup ; reprendre ce qui marche ailleurs ; écran à refaire.',7],
+  ['r','Options payantes possibles','La détection automatique des accords sur ta prise ; plus de vidéos par fiche (aujourd’hui on peut déjà en mettre plusieurs : à trancher).',7]]],
+ ['Ce que les stores exigent',[
+  ['j','Politique de confidentialité publique','Une page sur GitHub Pages, la même que dans l’appli, réécrite pour les comptes.',4],
+  ['j','Supprimer son compte','Dans l’appli (Mon compte) et sur une page web ; une fonction Supabase efface tout.',4],
+  ['j','Déclaration des données','Brouillon des réponses Google Play et Apple, préparé dans le dépôt.',8],
+  ['r','La stratégie marketing','À trancher plus tard.',8]]],
+ ['Fragile, pas bloquant',[
+  ['r','APK sur de vrais téléphones','Micro, caméra, fabrication de la vidéo, retour, écran allumé : liste de tests pour toi et les testeurs.',5],
+  ['j','Remontée d’erreurs','Une table Supabase « erreurs », anonyme, sans service tiers.',4],
+  ['j','Code en couches','On remet en ordre seulement l’enregistrement des données, avant la synchro.',4]]],
+ ['Après la sortie (V2)',[
+  ['r','Le rythme choisi par la communauté','Voter pour le meilleur rythme d’un morceau.',9],
+  ['r','Diffuser les prises des autres','Il faudrait l’accord de la SACEM ; d’ici là, on partage seulement des flèches.',9]]],
+ ['Dépend de toi',[
+  ['r','L’adresse et la clé Supabase','La Project URL et la clé « anon » (pas la service_role). Pas-à-pas : docs/COMPTES.md.',4]]]];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n={v:0,j:0,r:0};G.forEach(g=>g[1].forEach(i=>n[i[0]]++));
+document.getElementById('tot').innerHTML=[['v','vert'],['j','jaune'],['r','rouge']].map(c=>`<div><i class="dot ${c[0]}"></i><b>${n[c[0]]}</b>${c[1]}</div>`).join('');
+document.getElementById('steps').innerHTML=STEPS.map((s,i)=>{const k=G.reduce((a,g)=>a+g[1].filter(x=>x[3]===i+1).length,0);return `<div class="st${s[2]?' done':''}"><span class="n">${i+1}</span><div><b>${esc(s[0])}</b><small>${esc(s[1])}</small></div><span class="c">${k} point${k>1?'s':''}</span></div>`;}).join('');
+document.getElementById('list').innerHTML=G.map(g=>`<h2>${esc(g[0])}</h2>`+g[1].map(i=>`<div class="it" data-c="${i[0]}"><i class="dot ${i[0]}"></i><div class="tx"><b>${esc(i[1])}</b><span>${esc(i[2])}</span></div><span class="et${i[3]===1?' ok':''}">${i[3]===1?'Fait':'Étape '+i[3]}</span></div>`).join('')).join('');
+const fb=document.querySelectorAll('#fil button');
+fb.forEach(b=>b.onclick=()=>{const f=b.dataset.f;fb.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.it').forEach(e=>e.classList.toggle('hid',!!f&&e.dataset.c!==f));document.querySelectorAll('#list h2').forEach(h=>{let e=h.nextElementSibling,vis=false;while(e&&e.tagName!=='H2'){if(!e.classList.contains('hid'))vis=true;e=e.nextElementSibling;}h.classList.toggle('hid',!vis);});});
+}
+</script></body></html>

@@ -62,7 +62,7 @@ function pfeHold(el, pin, tap) {
 // Le reste de la page s'assombrit ; au-dessus des épinglées, une place en pointillés montre où elle va se poser.
 function pfeStart(el, pin, e0) {
   const it = pfeItem(pin), sec = document.querySelector('#plus-body .pfe'); if (!it || !sec) return null;
-  if (navigator.vibrate) try { navigator.vibrate(12); } catch (_) {}
+  vibre([12]);   // (10/12) passe par « Les vibrations »
   const box = sec.querySelector('.pfe-band,.pfe-row'), row = sec.querySelector('.pfe-row');
   const mine = row ? [...row.querySelectorAll('.pfe-pt')].find(b => b.dataset.pin === pin) : null;
   document.body.classList.add('pfe-drag'); sec.classList.add('pfe-dz');
@@ -89,7 +89,7 @@ function pfeStart(el, pin, e0) {
     if (e) move(e);
     const P = pfGet(); let pins = (P.pins || []).filter(p => pfeItem(p));
     const i0 = pins.indexOf(pin);
-    if (over) { if (i0 >= 0) pins.splice(i0, 1); pins.splice(Math.min(at, pins.length), 0, pin); pins = pins.slice(0, PFE_N); if (i0 < 0) toast('Épinglée.'); }
+    if (over) { son('epingle'); if (i0 >= 0) pins.splice(i0, 1); pins.splice(Math.min(at, pins.length), 0, pin); pins = pins.slice(0, PFE_N); if (i0 < 0) toast('Épinglée.'); }
     else if (i0 >= 0 && e) { pins.splice(i0, 1); toast('Retirée de tes épinglées.'); }
     P.pins = pins; LS.set('gms_prof', P);
     document.body.classList.remove('pfe-drag'); el.classList.remove('pfe-src'); gh.remove();

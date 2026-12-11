@@ -1,0 +1,12 @@
+/* ═══════ Vraies vidéos TikTok / Instagram, vidéo de ton téléphone au-dessus de Créer (10/12, 39-99999999-videos.js) ═══════ */
+.vx-out{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:var(--card);color:var(--cream)}
+.vx-out p{margin:0;font-size:14px;line-height:1.4;color:var(--cream2);max-width:240px}
+.vx-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--cream);color:var(--bg);font:600 14px var(--sans);text-decoration:none;align-self:center}
+.ft-said+.vx-btn{margin:4px auto 6px;display:flex;width:max-content}
+.cr-v.file video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.cr-v.file audio{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%);width:calc(100% - 32px)}
+/* Instagram : la vidéo seule (reel) ou la carte entière réduite au cadre, « Revoir » en rond (le lecteur ne sort plus de l'appli) */
+.vx-ig{position:absolute;inset:0;overflow:hidden;background:#000}
+.vx-ig>iframe{position:absolute;left:0;top:0;right:auto;bottom:auto;width:360px;height:860px;border:0;transform-origin:0 0;background:transparent}
+.vx-again{position:absolute;right:8px;bottom:8px;z-index:2;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--card2);color:var(--cream);box-shadow:0 4px 12px rgba(0,0,0,.35);cursor:pointer}
+#cr-tuv.mini .vx-again{position:absolute;right:8px;bottom:8px;z-index:2;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--card2);color:var(--cream);box-shadow:0 4px 12px rgba(0,0,0,.35);cursor:pointer}

@@ -14,6 +14,7 @@ const FLR_IC = {
 const flrIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${FLR_IC[k]}</svg>`;
 
 /* ── l'en-tête et la note ── */
+// 10/12 (Lucas : « Écouter sur Apple Music » trop gros) : dans la fiche, seulement le petit badge sur la pochette, comme les listes.
 function flrHead(s) {
   const h = $('flr-head'); if (!h) return;
   const meta = [s.artist && s.artist !== '—' ? esc(s.artist) : '', s.capo > 0 ? 'capo ' + s.capo : 'sans capo', s.tuning && !/^\s*standard\s*$/i.test(s.tuning) ? esc(s.tuning) : '', s.bpm ? 'tempo ' + s.bpm : ''].filter(Boolean).join(' · ');

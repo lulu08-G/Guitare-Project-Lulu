@@ -146,7 +146,7 @@ async function ytFixLinks(s, after) {
 // un lien YouTube collé : on le lit tout de suite dans la bulle
 function ftLink() {
   const u = ($('ft-lnk').value || '').trim(), id = ytId(u);
-  if (!id) { toast('Ce n’est pas un lien YouTube', true); return; }
+  if (!id) { const so = vSocialV(u); if (so) { FT.vid = so; FT.from = null; FT.play = false; ftDraw(); return; } toast('Ce lien n’est pas une vidéo YouTube, TikTok ou Instagram', true); return; }
   const sh = /shorts\//.test(u);
   FT.vid = {id, k: sh ? 'sh' : 'yt', yt: id, v: sh, c: 0, t: 'Vidéo YouTube', by: 'YouTube', url: sh ? 'https://www.youtube.com/shorts/' + id : 'https://www.youtube.com/watch?v=' + id};
   FT.from = null; ftDraw();
@@ -157,17 +157,7 @@ function ftBack() { if (FT.from === 'fiche') { ftClose(); return; } FT.vid = nul
 // TikTok / Instagram : le navigateur intégré (simulé)
 const ftBrowser = (k, inner, u) => `<div class="ft-br ${k}"><div class="ft-url">${fpI('lock')}<span>${esc(u)}</span><em>dans l’appli</em></div>
   <div class="ft-site"><i class="lg"></i>${FT_SRC[k]}${FT.login[k] ? '<small>connecté</small>' : ''}</div>${inner}</div>`;
-function ftSocialHTML(k) {
-  const n = FT_SRC[k];
-  if (!FT.login[k]) return ftSaid(`Connecte-toi une fois à ${n} : tu le vois ici comme dans son appli, et tu m’envoies la vidéo qui te plaît.`)
-    + ftBrowser(k, `<div class="ft-login"><i class="lg"></i><b>Se connecter à ${n}</b><p>Ton compte reste chez ${n}. Guitar Memory voit seulement la vidéo que tu ajoutes.</p>
-      <button type="button" class="ft-lb" onclick="ftLogin('${k}')">Se connecter</button><button type="button" class="ft-la" onclick="ftLogin('${k}')">Continuer sans compte</button></div>`, k === 'tt' ? 'tiktok.com/login' : 'instagram.com/accounts/login')
-      + `<p class="ft-demo">Simulé : dans l’appli des stores, ce sera la vraie page de ${n}.</p>`;
-  FT.list = ftDemo(k);
-  return ftBrowser(k, `<div class="ft-g3">${FT.list.map((v, j) => `<button type="button" class="ft-c${v.c}" onclick="ftPick(${j})" aria-label="${esc(v.t)}"><span class="ft-gt"></span><em>▶ ${esc(v.d)}</em></button>`).join('')}</div>`,
-    (k === 'tt' ? 'tiktok.com/search?q=' : 'instagram.com/explore/search/?q=') + encodeURIComponent(FT.q))
-    + ftSaid('Touche une vidéo : l’encart orange apparaît pour l’ajouter.', 28) + `<p class="ft-demo">Simulé : exemples de la maquette.</p>`;
-}
+function ftSocialHTML(k) { return vSocialPanel(k, FT.q, 'ftLink', 'ft-lnk'); }   // 10/12 : plus de fausses vidéos (39-99999999-videos.js)
 function ftLogin(k) { FT.login[k] = true; LS.set('gms_ft_login', FT.login); ftDraw(); }
 // une vidéo : « Ajouter à la fiche » au-dessus, le lecteur dessous
 function ftHave(v) { return (cur.links || []).some(l => (v.link && l === v.link) || l.url === v.url && !v.demo || l.demoId === v.id); }
@@ -181,11 +171,11 @@ function ftVidHTML(v) {
     : `<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>`}</div>`;
   const back = `<button type="button" class="ft-back" onclick="ftBack()">‹ ${FT.from === 'fiche' ? 'Retour à la fiche' : 'Les autres vidéos'}</button>`;
   const meta = `<div class="ft-meta"><b>${esc(v.t)}</b><small>${esc(v.by || '')} · ${FT_SRC[v.k] || ''}</small></div>`;
-  if (v.k === 'tt' || v.k === 'ig') return tab + `<div class="ft-full">` + ftBrowser(v.k, `<div class="ft-pv ft-c${v.c}" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span>
+  if ((v.k === 'tt' || v.k === 'ig') && v.demo) return tab + `<div class="ft-full">` + ftBrowser(v.k, `<div class="ft-pv ft-c${v.c}" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span>
       <span class="side"><i></i>${esc(v.d || '')}<i></i>2,1 k<i></i>Partager</span><span class="cap"><b>${esc(v.by || '')}</b>${esc(v.t)} #guitare #tuto</span></div>`,
     (v.k === 'tt' ? 'tiktok.com/' : 'instagram.com/reel/') + (v.by || '').replace(/^@/, '')) + `</div>` + back;
-  const player = v.yt && !v.demo
-    ? `<div class="ft-vid${v.v ? ' v' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?playsinline=1&rel=0&modestbranding=1" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
+  const emb = vEmbedHTML(v), wait = !emb && vTtFind(v, () => { if (FT.vid === v) ftDraw(); });
+  const player = emb ? `<div class="ft-vid${v.v ? ' v' : ''}">${emb}</div>${vBarHTML(v)}` : (v.k === 'tt' || v.k === 'ig') ? `<div class="ft-vid v vx">${vOutHTML(v, wait)}</div>`
     : `<div class="ft-vid${v.v ? ' v' : ''} ft-c${v.c} drawn" onclick="if(!event.target.closest('.ft-tab'))this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span><span class="bar"><i></i></span></div>`;
   return tab + player + (v.v ? '' : meta) + back;
 }

@@ -1,0 +1,15 @@
+/* 09/12 : un arpège sur un accord (39-9999997) */
+.ea-g .str.mu{stroke-dasharray:3 5;opacity:.5}
+.ea-g .fb{fill:var(--card2)}
+.ea-g .fbt{font:800 12px Inter,sans-serif;fill:var(--cream3);text-anchor:middle}.ea-g .fbt.mu{fill:var(--cream4)}
+.ea-hd{display:flex;align-items:center;gap:10px}
+.ea-dg{display:flex;opacity:.55}
+.ea-pats{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 10px;font:600 12px Inter,sans-serif;color:var(--cream3)}
+.ea-pats>span{width:100%}
+.ea-pt{min-height:44px;padding:0 14px;border-radius:22px;border:0;background:var(--card2);color:var(--cream);font:700 13px Inter,sans-serif;cursor:pointer}
+.ea-pt.on{background:var(--cream);color:var(--bg)}
+.ea-mini path{stroke:var(--cream4);fill:none}.ea-mini circle{fill:var(--gold)}
+.ea-mk{display:flex;justify-content:center;margin-top:2px}
+.chord-cell .ea-mini{display:block;margin:4px auto 0}
+.ea-chip .ea-mini{margin-right:6px}
+.ea-chip{cursor:pointer}

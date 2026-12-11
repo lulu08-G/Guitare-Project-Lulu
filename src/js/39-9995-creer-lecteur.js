@@ -36,6 +36,8 @@ function crlDecorate() {
     const lbl = rh.querySelector('.cr-rl');
     (lbl || rh.firstChild).insertAdjacentHTML(lbl ? 'afterend' : 'beforebegin', `<div class="crl">${pl}<div class="crl-row">${alt}${more}</div></div>`);
     rh.classList.add('crl-on');
+    // R2 (Lucas, 11/12) : refaire son rythme sans passer par ⋯, sur la ligne « Rythme » (aucune place en plus)
+    if (rec && lbl && !lbl.querySelector('.crl-re')) { lbl.classList.add('crl-rl'); lbl.insertAdjacentHTML('beforeend', `<button type="button" class="crl-re" onclick="event.stopPropagation();fpRec('rh',this,${i})" aria-label="Refaire mon rythme">${FP_RECM}<span>Refaire</span></button>`); }
     const w = rh.querySelector('.crl .flr-way'); if (!w) return;
     w.style.setProperty('--dz', (120 / bpm).toFixed(3) + 's');
     // toucher les flèches : les modifier

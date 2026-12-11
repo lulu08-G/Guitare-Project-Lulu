@@ -1,5 +1,5 @@
 /* ═══════ LE LABO DE TESTS ═══════
-   Seulement avec ?beta (IS_TEST) : Réglages › Tests, ou Coffre › « Le labo de tests ».
+   Seulement avec ?beta (IS_TEST) : Réglages › Tests.
    04/12 (Lucas) : on garde trois choses : « Le son de tes prises » (39-996), « Médi chante » (39-997) et l'ancien S'entraîner (vue « ent », 39-9977).
    Les réponses restent sur l'appareil (gms_labo) ; « Envoyer mes réponses » les partage en texte. */
 const LAB_Q = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();

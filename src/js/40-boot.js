@@ -79,6 +79,7 @@
       }
     }
   } catch (e) { console.warn('seed', e); }
+  try { if (typeof tmInit === 'function') tmInit(); } catch (e) {}   // « Ton Médi » (mode test) : la migration, après le chargement des fiches
   renderHome(); const navBack = navRestore();   // actualiser : on reste au même endroit (23-6) ; sinon l'app s'ouvre sur Découvrir
   if (!hadSheets && !LS.get('gms_onboarded', false)) onbShow();   // nouvelle installation : 3 écrans d'accueil, une seule fois // l'app s'ouvre sur Découvrir ; ancien commentaire : Fiches (le cahier vide propose « + Créer »)
   gmsShareIn();   // vidéo partagée depuis YouTube (19/11)
@@ -87,3 +88,6 @@
 
 // App installable : le service de fonctionnement hors ligne ne s'active que sur un vrai site (pas en fichier local ni dans un aperçu)
 try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && window.top === window.self) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+
+// 10/12 (Lucas) : les logos de l'accordeur et du métronome ne s'animent qu'une fois par ouverture de l'appli
+setTimeout(() => document.body.classList.add('lg-done'), 5000);

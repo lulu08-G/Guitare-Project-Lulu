@@ -1,0 +1,48 @@
+/* 09/12 : les effets d'un accord (39-9999998) */
+.eg-gs{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:8px 0 12px}
+.eg-gs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;padding:6px 0;border-radius:16px;border:0;background:var(--card2);color:var(--cream2);font:700 11px Inter,sans-serif;cursor:pointer;transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
+.eg-gs button svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.eg-gs button svg.fill{stroke:none;fill:var(--gold)}
+.eg-gs button.on{background:var(--cream);color:var(--bg);transform:translateY(-2px)}
+.eg-gs button.on svg{stroke:var(--bg)}.eg-gs button.on svg.fill{fill:var(--bg);stroke:none}
+.rf-sh .eg-hd{align-items:baseline;gap:10px}
+.eg-nth{font:700 12px Inter,sans-serif;color:var(--gold)}
+.eg-gw6{position:relative;touch-action:none;cursor:pointer;margin-top:4px;border-radius:12px;outline:none}
+.eg-gw6:focus-visible{box-shadow:0 0 0 2px var(--gold)}
+.eg6{display:block;overflow:visible}
+.eg6 .str.dim{opacity:.35}
+.eg6 .fb.on{fill:var(--card3);stroke:var(--cream4);stroke-width:1}
+.eg6 .nut{stroke:var(--cream3);stroke-width:3.5;stroke-linecap:round}
+.eg6 .fw{stroke:var(--card3);stroke-width:1.6}
+.eg6 .in{fill:var(--card3)}
+.eg6 .cn{fill:none;stroke:var(--cream4);stroke-width:1.1;stroke-dasharray:3 3}.eg6 .cn.dim{opacity:.3}
+.eg6 .ct.on{fill:var(--cream);font-weight:800}
+.eg-pk path{fill:var(--cream);stroke:var(--bg);stroke-width:.5}
+.eg-pk text{font:800 11px var(--display);fill:var(--bg);text-anchor:middle;pointer-events:none}
+.eg-pk.sel path{stroke:var(--gold);stroke-width:1.5}
+.eg-pk.pale,.eg-ln.pale,.eg-l.pale{opacity:.28}
+.eg-ln{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.eg-l{font:800 11px Inter,sans-serif;fill:var(--gold);text-anchor:middle}
+.eg-fing{position:absolute;top:0;left:0;transform:translateX(-50%);opacity:0;pointer-events:none;transition:left .9s cubic-bezier(.45,0,.3,1),opacity .2s}
+.eg-fing.on{opacity:1;animation:egHop .45s cubic-bezier(.3,1.3,.5,1) 2 alternate}
+@keyframes egHop{from{margin-top:0}to{margin-top:-6px}}
+/* l'ordre, dans l'infobulle de l'accord */
+.eg-ord{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.eg-or{position:relative;display:flex;align-items:center;gap:2px;background:var(--card2);border-radius:14px;padding-right:2px;transition:transform .2s cubic-bezier(.3,1.3,.5,1)}
+.eg-or.drag{transition:none;z-index:2;background:var(--card3);box-shadow:0 8px 20px #0009}
+.eg-gr{flex:none;width:34px;height:48px;display:grid;place-items:center;color:var(--cream4);cursor:grab;touch-action:none;border-radius:12px;outline:none}
+.eg-gr:focus-visible{box-shadow:0 0 0 2px var(--gold)}
+.eg-gr svg{fill:currentColor}
+.eg-or.drag .eg-gr{cursor:grabbing;color:var(--cream)}
+.eg-ob{flex:1;display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 8px;border:0;background:none;color:var(--cream);text-align:left;cursor:pointer}
+.eg-ob>b{width:22px;height:22px;border-radius:50%;background:var(--cream);color:var(--bg);display:grid;place-items:center;font:800 12px var(--display);flex:none}
+.eg-oi svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;display:block}.eg-oi svg.fill{fill:var(--gold);stroke:none}
+.eg-ot{display:flex;flex-direction:column;font:700 13.5px Inter,sans-serif}.eg-ot small{font:500 12px Inter,sans-serif;color:var(--cream3)}
+.eg-ox{width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--cream3);font:700 17px Inter,sans-serif;cursor:pointer;flex:none}
+/* le petit dessin */
+.ea-mini path.g{stroke:var(--gold);stroke-width:1.1;fill:none}
+.ea-mini circle.w{fill:var(--cream)}
+/* 09/12 (Lucas) : « Médi te propose » tient sur une ligne */
+.ea-pats{display:grid;grid-template-columns:auto auto auto;justify-content:start;gap:6px}
+.ea-pats>span{grid-column:1/-1;width:auto}
+.ea-pats .ea-pt{padding:0 11px;font-size:12.5px;white-space:nowrap}

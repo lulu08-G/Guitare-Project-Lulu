@@ -26,7 +26,9 @@ function shvChords(s, opt) {
 /* ── chargement de la prise (vidéo ou audio) + pochette ── */
 function shvCover(s) {
   return new Promise(ok => {
-    let u = ''; try { const d = document.createElement('div'); d.innerHTML = faCover(s, 200, 36); const im = d.querySelector('img'); u = im ? im.getAttribute('src') : ''; } catch (e) {}
+    // 10/12 : une pochette d'Apple ne va pas dans une vidéo (pas de badge possible) : la pochette de Médi la remplace ; ta photo reste
+    let u = ''; try { const d = document.createElement('div'); d.innerHTML = faCover(s, 200, 36); const im = d.querySelector('img');
+      u = im && !im.dataset.ap ? im.getAttribute('src') : 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(moPochMedi(s.title, 200, 0).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')); } catch (e) {}
     if (!u) return ok(null);
     const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => ok(im); im.onerror = () => ok(null); im.src = u;
   });
@@ -113,7 +115,7 @@ function shvRender(x, H, t) {
     x.textAlign = 'left';
   }
   if (SHV.medi) {
-    shMedi(x, 72 + 30, Lh.sig - 12, 70); x.fillStyle = SH_C.cream; x.font = shFont(800, 38, 'd'); x.fillText('Guitar Memory', 72 + 82, Lh.sig);
+    tmSig(x, 72 + 30, Lh.sig - 12, 70); x.fillStyle = SH_C.cream; x.font = shFont(800, 38, 'd'); x.fillText('Guitar Memory', 72 + 82, Lh.sig);
     x.fillStyle = SH_C.brume; x.font = shFont(500, 28); x.textAlign = 'right'; x.fillText('ma prise', W - 72, Lh.sig); x.textAlign = 'left';
   }
 }
@@ -181,7 +183,7 @@ function shvPlay() {
 /* ── fabriquer la vidéo dans le téléphone, puis le menu Partager ── */
 const shvMime = () => {
   if (typeof MediaRecorder === 'undefined') return null;
-  const L = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+  const L = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4;codecs=avc1,opus', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
   return L.find(m => MediaRecorder.isTypeSupported(m)) || '';
 };
 async function shvMake(onProg) {
@@ -190,14 +192,15 @@ async function shvMake(onProg) {
   const c = document.createElement('canvas'); c.width = 1080; c.height = H; const x = c.getContext('2d');
   const AC = window.AudioContext || window.webkitAudioContext, ac = new AC(), dest = ac.createMediaStreamDestination();
   await ac.resume().catch(() => {});
+  const sink = SHV.sink ? await SHV.sink(ac, dest) : dest;   // 08/12 (EX2) : le son « Amélioré » passe par la chaîne du Labo
   const stream = c.captureStream(30); dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
   let src = null, vid = null;
   if (A.video) {
     vid = document.createElement('video'); vid.playsInline = true; vid.preload = 'auto'; vid.src = A.url;
     await new Promise(ok => { vid.onloadeddata = ok; vid.onerror = ok; });
-    ac.createMediaElementSource(vid).connect(dest);
+    ac.createMediaElementSource(vid).connect(sink);
     await new Promise(ok => { vid.onseeked = ok; vid.currentTime = A.a; setTimeout(ok, 800); });
-  } else { src = ac.createBufferSource(); src.buffer = A.buf; src.connect(dest); if (A.opt.loop) { src.loop = true; src.loopStart = A.a; src.loopEnd = A.b; } }
+  } else { src = ac.createBufferSource(); src.buffer = A.buf; src.connect(sink); if (A.opt.loop) { src.loop = true; src.loopStart = A.a; src.loopEnd = A.b; } }
   const prev = A.video; A.video = vid;   // le dessin lit cette vidéo-ci le temps de la fabrication
   try {
     const rec = new MediaRecorder(stream, Object.assign(mime ? {mimeType: mime} : {}, {videoBitsPerSecond: 5e6})), chunks = [];

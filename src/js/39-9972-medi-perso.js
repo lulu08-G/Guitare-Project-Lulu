@@ -15,6 +15,8 @@ const MP_CATS = [['col', 'Couleur', MP_COLS], ['mot', 'Motif', MP_MOT], ['eye', 
 const MP_BODY = 'M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z';
 const mpStar = (x, y, r) => { let p = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; p += (i ? 'L' : 'M') + (x + rr * Math.cos(a)).toFixed(1) + ' ' + (y + rr * Math.sin(a)).toFixed(1); } return p + 'Z'; };
 let MP_UID = 0;
+// « Ton Médi » (10/12) : les nouvelles pièces se branchent ici (fichiers 39-99999997, mode test seulement) ; vide hors du mode test : le dessin reste celui d’avant
+const MP_PLUS = {hat: {}, out: {}, acc: {}, eye: {}, dos: {}, libre: {}, cacheYeux: {}, aura: {}};
 function mpSVG(st, size, o = {}) {
   const id = 'mp' + (MP_UID++), c = st.col, c2 = st.col2 || '#121014';
   const out = mpDark(c) ? `stroke="#f6f1ea" stroke-opacity=".35" stroke-width="5"` : '';
@@ -30,7 +32,7 @@ function mpSVG(st, size, o = {}) {
     clin: `<rect x="66" y="62" width="22" height="44" rx="11" fill="${ink}"/><path d="M116 88Q129 76 142 88" stroke="${ink}" stroke-width="11" fill="none" stroke-linecap="round"/>`,
     ro: `<circle cx="77" cy="84" r="14" fill="${ink}"/><circle cx="129" cy="84" r="14" fill="${ink}"/><circle cx="82" cy="79" r="4.5" fill="#fff"/><circle cx="134" cy="79" r="4.5" fill="#fff"/>`,
     pl: `<path d="M64 86h26M116 86h26" stroke="${ink}" stroke-width="11" stroke-linecap="round"/>`,
-    et: `<path d="${mpStar(77, 84, 21)}" fill="${ink}"/><path d="${mpStar(129, 84, 21)}" fill="${ink}"/>`}[st.eye || 'cl'];
+    et: `<path d="${mpStar(77, 84, 21)}" fill="${ink}"/><path d="${mpStar(129, 84, 21)}" fill="${ink}"/>`}[MP_PLUS.eye[st.eye] ? '' : (st.eye || 'cl')] || (MP_PLUS.eye[st.eye] ? MP_PLUS.eye[st.eye](st, ink) : '');
   const H = {
     bonnet: `<path d="M30 40Q34 -30 100 -32Q166 -30 170 40Z" fill="#e24a3b"/><path d="M58 24Q62 -12 96 -20" stroke="#fff" stroke-opacity=".28" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="26" y="26" width="148" height="26" rx="13" fill="#f6f1ea"/>${[44, 62, 80, 98, 116, 134, 152].map(x => `<path d="M${x} 32v14" stroke="#d6cdc0" stroke-width="4" stroke-linecap="round"/>`).join('')}<circle cx="100" cy="-40" r="16" fill="#f6f1ea"/><circle cx="94" cy="-45" r="5" fill="#fff"/>`,
     casq: `<path d="M38 36Q42 -22 100 -24Q156 -22 160 36Z" fill="#2c6be0"/><path d="M100 -22V34M70 -14Q62 8 62 34M130 -14Q138 8 138 34" stroke="#1f4fae" stroke-width="3" fill="none"/><path d="M56 22Q56 -6 80 -16" stroke="#fff" stroke-opacity=".28" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M150 30Q200 22 226 34L222 44Q190 38 152 44Z" fill="#1f4fae"/><circle cx="100" cy="-22" r="6" fill="#1f4fae"/>`,
@@ -42,7 +44,7 @@ function mpSVG(st, size, o = {}) {
     cour: `<path d="M50 30L42 -22L72 4L100 -36L128 4L158 -22L150 30Z" fill="#ffd84a" stroke="#c49a12" stroke-width="4" stroke-linejoin="round"/><path d="M50 22H150" stroke="#c49a12" stroke-width="4"/><circle cx="100" cy="10" r="8" fill="#e24a3b"/><circle cx="72" cy="14" r="5" fill="#2c6be0"/><circle cx="128" cy="14" r="5" fill="#3fa36b"/>${[[42, -22], [100, -36], [158, -22]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#fff3c2"/>`).join('')}`,
     flamme: `<path d="M34 34Q20 -6 46 -28Q48 0 62 2Q54 -40 92 -66Q88 -24 108 -12Q112 -44 140 -54Q128 -18 146 4Q160 -10 166 -28Q186 10 166 34Z" fill="#ff5a1e"/><path d="M54 34Q48 10 62 -4Q66 14 78 16Q76 -14 98 -32Q98 -2 112 6Q118 -16 134 -22Q128 2 140 18Q150 10 152 2Q160 22 148 34Z" fill="#ffb020"/><path d="M78 34Q76 18 86 8Q90 22 100 22Q102 6 114 -2Q114 18 124 34Z" fill="#fff1a8"/>`,
     audio: `<path d="M18 96Q14 -26 100 -28Q186 -26 182 96" stroke="#2a2730" stroke-width="14" fill="none"/><rect x="4" y="72" width="30" height="50" rx="12" fill="#2a2730"/><rect x="166" y="72" width="30" height="50" rx="12" fill="#2a2730"/><rect x="10" y="82" width="14" height="30" rx="6" fill="#ff8a2a"/><rect x="176" y="82" width="14" height="30" rx="6" fill="#ff8a2a"/>`
-  }[st.hat] || '';
+  }[MP_PLUS.hat[st.hat] ? '' : st.hat] || (MP_PLUS.hat[st.hat] ? MP_PLUS.hat[st.hat](st, ink) : '');
   const O = {
     ech: `<path d="M34 120Q100 150 166 120L160 146Q100 172 40 146Z" fill="#2c6be0"/><path d="M124 140l26 58-22 6-18-56z" fill="#2c6be0"/><path d="M128 198l22-6M131 205l22-6" stroke="#f6f1ea" stroke-width="4" opacity=".7"/><ellipse cx="124" cy="146" rx="14" ry="12" fill="#1f4fae"/><path d="M48 128l8 18M78 136l4 20M104 138l0 18M146 130l-6 18" stroke="#f6f1ea" stroke-width="5" opacity=".7"/>`,
     noeud: `<path d="M100 138L66 118Q60 138 66 158ZM100 138L134 118Q140 138 134 158Z" fill="#e24a3b"/><path d="M74 128l16 8M126 128l-16 8" stroke="#a8261c" stroke-width="3" stroke-linecap="round"/><rect x="91" y="129" width="18" height="18" rx="6" fill="#a8261c"/>`,
@@ -51,7 +53,7 @@ function mpSVG(st, size, o = {}) {
     haw: `<path d="M34 126Q100 140 166 126L136 190Q100 230 64 190Z" fill="#2fbfa0"/>${[[70, 150], [110, 160], [92, 188], [134, 140]].map(([x, y]) => `<g fill="#ffd84a">${[0, 72, 144, 216, 288].map(a => `<circle cx="${(x + 8 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(y + 8 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="5"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="4" fill="#e24a3b"/>`).join('')}<path d="M84 128l16 18 16-18" stroke="#f6f1ea" stroke-width="5" fill="none"/>`,
     cape: `<path d="M58 122Q100 136 142 122" stroke="#ffd84a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="100" cy="131" r="11" fill="#ffd84a" stroke="#c49a12" stroke-width="3"/><circle cx="97" cy="128" r="3" fill="#fff3c2"/>`,
     col: `<path d="M38 122Q100 146 162 122L154 154Q100 176 46 154Z" fill="#2a2730"/><path d="M46 132Q100 154 156 132M44 142Q100 164 158 142" stroke="#f6f1ea" stroke-opacity=".18" stroke-width="3" fill="none"/>`
-  }[st.out] || '';
+  }[MP_PLUS.out[st.out] ? '' : st.out] || (MP_PLUS.out[st.out] ? MP_PLUS.out[st.out](st, ink) : '');
   const A = {
     pipe: `<path d="M112 122Q140 134 160 128" stroke="#4a2f17" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M152 106h32v20q0 18-16 18t-16-18z" fill="#6b4422"/><ellipse cx="168" cy="106" rx="16" ry="5" fill="#2a1a0e"/><path d="M158 114v14" stroke="#fff" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/><circle cx="172" cy="88" r="7" fill="#f6f1ea" opacity=".5"/><circle cx="182" cy="70" r="9" fill="#f6f1ea" opacity=".35"/><circle cx="174" cy="50" r="11" fill="#f6f1ea" opacity=".2"/>`,
     sol: `<rect x="52" y="64" width="44" height="34" rx="12" fill="#121014"/><rect x="108" y="64" width="44" height="34" rx="12" fill="#121014"/><path d="M96 76h12M52 74L30 66M152 74l22-8" stroke="#121014" stroke-width="6"/><path d="M60 70l12 0" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>`,
@@ -61,8 +63,9 @@ function mpSVG(st, size, o = {}) {
     badge: `<g transform="translate(96 122) scale(.25)"><path d="${MP_BODY}" fill="#f6f1ea" stroke="#121014" stroke-width="14"/><path d="M100 64v80M60 104h80" stroke="#ff8a2a" stroke-width="24" stroke-linecap="round"/></g><circle cx="120" cy="126" r="3.5" fill="#a19ca8"/>`,
     micro: `<path d="M146 146L118 206" stroke="#2a2730" stroke-width="13" stroke-linecap="round"/><path d="M140 160l-8 18" stroke="#ff8a2a" stroke-width="4" stroke-linecap="round"/><circle cx="152" cy="130" r="22" fill="#a19ca8"/><path d="M134 122h36M131 132h42M135 142h34" stroke="#5d5863" stroke-width="3"/><circle cx="146" cy="120" r="5" fill="#fff" opacity=".45"/>`,
     harmo: `<rect x="66" y="116" width="74" height="24" rx="6" fill="#c8ccd4" stroke="#6f6a76" stroke-width="3"/><path d="M70 121h66" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>${[76, 88, 100, 112, 124].map(x => `<rect x="${x}" y="126" width="7" height="9" rx="1.5" fill="#5d5863"/>`).join('')}`
-  }[st.acc] || '';
+  }[MP_PLUS.acc[st.acc] ? '' : st.acc] || (MP_PLUS.acc[st.acc] ? MP_PLUS.acc[st.acc](st, ink) : '');
   let back = '';
+  ['hat', 'out', 'acc'].forEach(k => { const f = MP_PLUS.dos[k + ':' + st[k]]; if (f) back += f(st, ink); });
   if (st.out === 'cape') back += `<path d="M34 92Q2 160 2 238Q40 228 66 242Q100 228 134 242Q160 228 198 238Q198 160 166 92Z" fill="#c8243a"/><path d="M52 104Q26 170 28 230Q100 218 172 230Q174 170 148 104Z" fill="#9e1a2d"/>`;
   if (st.acc === 'guit') back += `<g transform="rotate(32 100 110)"><rect x="92" y="-86" width="16" height="176" rx="4" fill="#5a3a1e"/>${[-60, -36, -12, 12, 36].map(y => `<path d="M92 ${y}h16" stroke="#d9d4dc" stroke-width="2"/>`).join('')}<path d="M86 -82L90 -110H110L114 -82Z" fill="#2a1a0e"/>${[0, 1, 2].map(i => `<circle cx="84" cy="${-104 + i * 9}" r="3.5" fill="#d9d4dc"/><circle cx="116" cy="${-104 + i * 9}" r="3.5" fill="#d9d4dc"/>`).join('')}<path d="M100 66C64 66 50 92 56 118C60 134 44 144 42 170C40 214 70 238 100 238C130 238 160 214 158 170C156 144 140 134 144 118C150 92 136 66 100 66Z" fill="#d1782f" stroke="#8a4a1a" stroke-width="6"/><circle cx="100" cy="150" r="18" fill="#2a1a0e"/><rect x="80" y="196" width="40" height="9" rx="3" fill="#2a1a0e"/>${[94, 98, 102, 106].map(x => `<path d="M${x} -82V200" stroke="#f6f1ea" stroke-opacity=".6" stroke-width="1.4"/>`).join('')}</g>`;
   let fill = c, defs = '', extra = '', stroke2 = out;
@@ -73,13 +76,14 @@ function mpSVG(st, size, o = {}) {
   if (M === 'nuit') { fill = '#1c2346'; stroke2 = `stroke="#8fc8ff" stroke-opacity=".35" stroke-width="4"`; }
   const nuitStars = M === 'nuit' ? [[50, 40], [140, 30], [90, 150], [150, 120], [40, 120], [110, 190], [70, 90]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 3 : 5}" fill="#fff7d6"/>`).join('') : '';
   const lv = st.aura || 0, an = o.anim;
-  let aura = '';
-  if (lv >= 2) { defs += `<radialGradient id="a${id}"><stop offset=".35" stop-color="${M ? '#ffd84a' : c}" stop-opacity=".55"/><stop offset="1" stop-color="${M ? '#ffd84a' : c}" stop-opacity="0"/></radialGradient>`; aura += `<ellipse cx="100" cy="112" rx="${lv > 2 ? 160 : 135}" ry="${lv > 2 ? 168 : 145}" fill="url(#a${id})"${an ? ' class="au-pulse"' : ''}/>`; }
-  if (lv >= 3) aura += `<g${an ? ' class="au-spin"' : ''}><circle cx="100" cy="112" r="150" fill="none" stroke="#ffd84a" stroke-width="5" stroke-dasharray="2 26" stroke-linecap="round" opacity=".8"/></g>`;
-  if (lv >= 1) aura += [[-22, 30, 14], [222, 50, 11], [214, 196, 15], [-12, 186, 10]].map(([x, y, r], i) => `<path d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="#ffd84a"${an ? ` class="au-tw" style="animation-delay:${i * .4}s"` : ''}/>`).join('');
-  const glassesHide = st.acc === 'sol';
-  return `<svg width="${size}" height="${size * 1.12}" viewBox="-40 -80 290 330" style="display:block;overflow:visible${o.style ? ';' + o.style : ''}" aria-hidden="true"><defs><clipPath id="${id}"><path d="${MP_BODY}"/></clipPath>${defs}</defs>${aura}
-    <g transform="rotate(-14 100 110)">${back}${extra}<path d="${MP_BODY}" fill="${fill}" ${stroke2}/><g clip-path="url(#${id})">${M ? nuitStars : mot}${st.out === 'sangle' ? '' : O}</g>${st.out === 'sangle' ? O : ''}${glassesHide ? '' : E}${A}${H}</g></svg>`;
+  let aura = '', auraDevant = '';
+  if (MP_PLUS.aura[lv]) { const r = MP_PLUS.aura[lv](st, an, id) || {}; aura = r.derriere || ''; auraDevant = r.devant || ''; defs += r.defs || ''; }
+  else if (lv >= 2) { defs += `<radialGradient id="a${id}"><stop offset=".35" stop-color="${M ? '#ffd84a' : c}" stop-opacity=".55"/><stop offset="1" stop-color="${M ? '#ffd84a' : c}" stop-opacity="0"/></radialGradient>`; aura += `<ellipse cx="100" cy="112" rx="${lv > 2 ? 160 : 135}" ry="${lv > 2 ? 168 : 145}" fill="url(#a${id})"${an ? ' class="au-pulse"' : ''}/>`; }
+  if (!MP_PLUS.aura[lv] && lv >= 3) aura += `<g${an ? ' class="au-spin"' : ''}><circle cx="100" cy="112" r="150" fill="none" stroke="#ffd84a" stroke-width="5" stroke-dasharray="2 26" stroke-linecap="round" opacity=".8"/></g>`;
+  if (!MP_PLUS.aura[lv] && lv >= 1) aura += [[-22, 30, 14], [222, 50, 11], [214, 196, 15], [-12, 186, 10]].map(([x, y, r], i) => `<path d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="#ffd84a"${an ? ` class="au-tw" style="animation-delay:${i * .4}s"` : ''}/>`).join('');
+  const glassesHide = st.acc === 'sol' || !!MP_PLUS.cacheYeux[st.acc];
+  return `<svg${IS_TEST ? ` class="medi mp${o.anim && typeof o.anim === 'string' ? ' a-' + o.anim : ''}${o.cls ? ' ' + o.cls : ''}"` : ''} width="${size}" height="${size * 1.12}" viewBox="-40 -80 290 330" style="display:block;overflow:visible${o.style ? ';' + o.style : ''}" aria-hidden="true"><defs><clipPath id="${id}"><path d="${MP_BODY}"/></clipPath>${defs}</defs>${aura}
+    <g class="mv"><g transform="rotate(-14 100 110)">${back}${extra}<path class="mp-corps" d="${MP_BODY}" fill="${fill}" ${stroke2}/><g clip-path="url(#${id})">${M ? nuitStars : mot}${st.out === 'sangle' || MP_PLUS.libre[st.out] ? '' : O}</g>${st.out === 'sangle' || MP_PLUS.libre[st.out] ? O : ''}${glassesHide ? '' : '<g class="mc">' + E + '</g>'}${A}${H}</g></g>${auraDevant}</svg>`;
 }
 // O est dessiné dans le corps (découpé), sauf la sangle qui dépasse
 
@@ -104,8 +108,12 @@ const MP_PRE = [
 ];
 // les couleurs spéciales, à gagner avec les défis (MP_MATS[i] = [nom, valeur, aperçu CSS])
 const MP_MATS = [['Doré', 'or', 'linear-gradient(135deg,#fff3c2,#ffcf4a 45%,#d9962a 70%,#ffe08a)'], ['Holographique', 'holo', 'linear-gradient(135deg,#ff9fd8,#9fe8ff 35%,#fff39a 65%,#c3a8ff)'], ['Néon', 'neon', 'radial-gradient(circle,#1b1730 52%,#7fe0c0 56%,#1b1730 70%)'], ['Nuit étoilée', 'nuit', 'radial-gradient(circle at 30% 30%,#fff7d6 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,#fff7d6 0 2px,transparent 3px),#1c2346']];
-const mpGet = () => LS.get('gms_medi', null);
-const mpMe = o => { const m = mpGet() || MP_PRE[3]; return Object.assign({}, m, {aura: typeof dfAura === 'function' ? dfAura() : 0}, o || {}); };
+// « Ton Médi » (10/12) : en mode test, ton Médi vient de gms_perso (TME, 39-99999998) ; sinon gms_medi comme avant
+function mpGet() { return typeof TM_PRET !== 'undefined' && TM_PRET ? (TME.premier ? null : TME.medi) : LS.get('gms_medi', null); }
+function mpMe(o) {
+  if (typeof TM_PRET !== 'undefined' && TM_PRET) return Object.assign({}, TM_ST0, mpGet() || MP_PRE[3], o || {});
+  const m = mpGet() || MP_PRE[3]; return Object.assign({}, m, {aura: typeof dfAura === 'function' ? dfAura() : 0}, o || {});
+}
 // ton Médi dans un rond (petites têtes : jamais animé)
 const mpAvatar = (st, s) => `<span class="mp-av" style="width:${s}px;height:${s}px">${mpSVG(st || mpMe(), s * 1.3, {style: 'transform:translateY(-4%)'})}</span>`;
 

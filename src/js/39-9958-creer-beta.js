@@ -171,7 +171,7 @@ function crPreRender() {
   const tabs = `<div class="ft-tabs" role="tablist">${Object.keys(FT_SRC).map(t => `<button type="button" role="tab" aria-selected="${k === t}" class="${k === t ? 'on' : ''}" onclick="CR.tab='${t}';crPreSearch()">${FT_SRC[t]}</button>`).join('')}</div>`;
   const paste = `<p class="ft-or">Tu as déjà le lien d’une vidéo ?</p><div class="ft-key"><input id="cr-lnk" type="url" inputmode="url" placeholder="Colle un lien YouTube" autocomplete="off" onkeydown="if(event.key==='Enter')crLink()"><button type="button" onclick="crLink()">Voir</button></div>`;
   let list;
-  if (k === 'tt' || k === 'ig') { CR.list = ftDemo(k).map(x => Object.assign(x, {t: x.t.replace(/^[^:]+ :/, q + ' :')})); list = `<div class="ft-grid">${CR.list.map((x, j) => `<button type="button" class="ft-gi${P.pick && P.pick.id === x.id ? ' on' : ''}" onclick="crPick(${j})">${ftTh(x)}<span>${esc(x.t)}</span></button>`).join('')}</div><p class="ft-demo">Simulé : dans l’appli des stores, ce sera la vraie page de ${FT_SRC[k]}.</p>`; }
+  if (k === 'tt' || k === 'ig') list = vSocialPanel(k, q, 'crLink', 'cr-lnk');   // 10/12 : plus de fausses vidéos (39-99999999-videos.js)
   else if (CR.load || !res) list = '<p class="ft-demo">Je cherche…</p>';
   else if (res.nokey) list = `<p class="ft-demo">Pour chercher sur YouTube ici, il me faut ta clé YouTube (gratuite).</p><div class="ft-key"><input id="cr-key" placeholder="Ta clé YouTube (AIza…)" autocomplete="off" spellcheck="false"><button type="button" onclick="crKey()">OK</button></div>` + paste;
   else if (!res.list || !res.list.length) list = `<p class="ft-demo">${res.err ? 'YouTube ne répond pas.' : 'Rien trouvé.'}</p>` + paste;
@@ -191,7 +191,7 @@ async function crPreSearch() {
 function crKey() { const v = ($('cr-key').value || '').trim(); if (!v) return; LS.set('gms_ytkey', v); FT.res = {}; crPreSearch(); }
 function crLink() {
   const u = ($('cr-lnk').value || '').trim(), id = ytId(u);
-  if (!id) { toast('Ce n’est pas un lien YouTube', true); return; }
+  if (!id) { const so = vSocialV(u); if (so) { so.t = CR.pre.q.trim() || so.t; crPreDone(so); return; } toast('Ce lien n’est pas une vidéo YouTube, TikTok ou Instagram', true); return; }
   const sh = /shorts\//.test(u);
   CR.pre.pick = {id, k: sh ? 'sh' : 'yt', yt: id, v: sh, c: 0, t: 'Vidéo YouTube', by: 'YouTube', url: sh ? 'https://www.youtube.com/shorts/' + id : 'https://www.youtube.com/watch?v=' + id};
   const x = CR.pre.pick; crPreDone(x);
@@ -221,8 +221,11 @@ function crTutoRender() {
   if (!CR.tuto || !CR.vid) { v.innerHTML = ''; v.className = ''; v.style.height = ''; delete v.dataset.id; return; }
   const x = CR.vid; if (v.dataset.id === x.id) return;
   v.dataset.id = x.id;
-  v.innerHTML = `<div class="cr-v${x.v ? ' vt' : ''}">${x.yt && !x.demo ? `<iframe src="https://www.youtube-nocookie.com/embed/${x.yt}?playsinline=1&rel=0&modestbranding=1" title="${esc(x.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>` : `<div class="ft-vid drawn ft-c${x.c || 0}" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span><span class="bar"><i></i></span></div>`}</div>
-    <div class="cr-vm"><span><b>${esc(x.t)}</b><small>${esc(x.by || '')} · ${FT_SRC[x.k] || ''}</small></span></div>`;
+  const emb = x.k === 'file' ? (x.kind === 'audio' ? `<audio src="${esc(x.obj)}" controls preload="metadata"></audio>` : `<video src="${esc(x.obj)}" controls playsinline preload="metadata"></video>`) : vEmbedHTML(x);
+  const wait = !emb && vTtFind(x, () => { const w = $('cr-tuv'); if (w && CR.vid === x) { delete w.dataset.id; crTutoRender(); } });
+  v.innerHTML = `<div class="cr-v${x.v ? ' vt' : ''}${x.k === 'file' ? ' file' : ''}">${emb || (x.demo ? `<div class="ft-vid drawn ft-c${x.c || 0}" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span><span class="bar"><i></i></span></div>` : vOutHTML(x, wait))}</div>
+${emb && x.k !== 'file' ? vBarHTML(x) : ''}
+    <div class="cr-vm"><span><b>${esc(x.t)}</b><small>${esc([x.by, FT_SRC[x.k]].filter(Boolean).join(' · '))}</small></span></div>`;
 }
 // la vidéo choisie devient le tuto de la fiche (rangé en bas, dans Tutos)
 function crSet(x) {

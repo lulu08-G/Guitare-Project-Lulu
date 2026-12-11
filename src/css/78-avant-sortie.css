@@ -7,7 +7,6 @@ body.beta .ed-capo{height:52px;padding-right:4px}
 body.beta .ed-capo button{width:44px;height:44px}
 body.beta .part-tools button{width:44px;height:44px}
 body.beta .ed-ctx::after{content:'';position:absolute;inset:-8px;border-radius:50%}
-body.beta .cof-seg button{min-height:44px}
 /* 10 : la mesure de l'arpège, au-dessus des cordes ; une barre entre deux mesures */
 .rf-sig{display:flex;gap:6px;margin:0 0 10px}
 .rf-sig button{min-width:52px;min-height:44px;padding:0 12px;border:0;border-radius:22px;background:var(--card3);color:var(--cream2);font:700 14px var(--display);cursor:pointer}

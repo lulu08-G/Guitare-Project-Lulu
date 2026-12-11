@@ -1,0 +1,34 @@
+/* la barre du lecteur des tutos (I2, 11/12) : temps · −5 s · Médi ▶ · +5 s · vitesse · loupe */
+.vbr{position:relative;display:flex;align-items:center;justify-content:space-between;gap:2px;height:60px;padding:0 6px 0 14px;background:var(--card);flex:none}
+.ft-vid+.vbr{margin:0 0 4px;border-radius:0 0 16px 16px}
+.vbr-t{min-width:40px;font:700 13px var(--display);color:var(--cream3);font-variant-numeric:tabular-nums}
+.vbr button{position:relative;min-width:44px;height:44px;padding:0;border:0;border-radius:22px;background:none;color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vbr button:active{transform:scale(.92)}
+.vbr-b svg,.vbr-z svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vbr-b text{font:800 7px var(--display);fill:currentColor;stroke:none;text-anchor:middle}
+.vbr .off{opacity:.35}
+.vbr button.vbr-r{height:32px;min-width:52px;padding:0 10px;border-radius:16px;background:var(--card3);font:800 14px var(--display)}
+.vbr-r:before{content:"";position:absolute;inset:-6px 0}
+.vbr .lit{color:var(--gold)}
+.vbr button.vbr-m{width:58px;height:58px}
+.vbr-m .gm{display:block;transform-origin:50% 100%;margin:-4px 4px 0 0}
+.vbr-m .bd{position:absolute;right:5px;bottom:5px;width:22px;height:22px;border-radius:11px;background:var(--gold);box-shadow:0 0 0 3px var(--card);display:flex;align-items:center;justify-content:center}
+.vbr-m .bd svg{fill:var(--bg)}
+.vbr-m .bd .ia path{fill:none;stroke:var(--bg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vbr-m .iz{display:none}.vbr.on .vbr-m .iz{display:block}.vbr.on .vbr-m .ip{display:none}
+.vbr.on .vbr-m .gm{animation:flrDance .69s ease-in-out infinite}
+.vbr-m.hop .gm{animation:vbHop .5s cubic-bezier(.3,1.3,.5,1)}
+@keyframes vbHop{0%,100%{transform:none}35%{transform:translateY(-8px) scale(.95,1.06)}70%{transform:scale(1.06,.94)}}
+.vbr-say{position:absolute;left:10px;right:10px;bottom:calc(100% + 8px);z-index:6;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 6px;border-radius:18px;background:var(--bulle);color:var(--bulle-ink);box-shadow:0 10px 26px rgba(0,0,0,.45);animation:vbSay .3s cubic-bezier(.3,1.3,.5,1) both}
+.vbr-say svg{flex:none}
+.vbr-say p{flex:1;min-width:0;margin:0;font:600 14px/1.3 Inter,sans-serif}
+.vbr-say.out{opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.vbr-out{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 14px;border-radius:22px;background:var(--cream);color:var(--bg);font:800 13px var(--display);text-decoration:none}
+.vbr-out svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@keyframes vbSay{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.vbz{overflow:hidden}
+.vbz>:first-child{transform:translate(var(--zx,0),var(--zy,0)) scale(2);transform-origin:0 0}
+.vbr-pan{position:absolute;inset:0;z-index:4;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.ft-vid .vx-again,#cr-tuv:not(.mini) .vx-again{display:none}
+#cr-tuv.mini .vbr{display:none}
+@media(prefers-reduced-motion:reduce){.vbr.on .vbr-m .gm,.vbr-m.hop .gm,.vbr-say{animation:none}}

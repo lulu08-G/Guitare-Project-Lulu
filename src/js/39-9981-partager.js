@@ -133,7 +133,7 @@ function shDraw(s) {
     y += h + 30;
   }
   // Médi en signature
-  y = H - 70; shMedi(x, P + 22, y - 10, 62);
+  y = H - 70; tmSig(x, P + 22, y - 10, 62);
   x.fillStyle = SH_C.cream; x.font = shFont(800, 34, 'd'); x.textAlign = 'left'; x.fillText('Guitar Memory', P + 70, y);
   x.fillStyle = SH_C.brume; x.font = shFont(500, 26); x.textAlign = 'right'; x.fillText('ma fiche, faite dans l’appli', W - P, y);
   return c;

@@ -78,7 +78,7 @@ function shRhDraw(x, r, ox, oy, inner) {
       x.fillStyle = SH_C.or; x.fillRect(P - 24, y + 20, 6, h - 40);
       x.fillStyle = SH_C.cream; x.font = shFont(500, 32); x.textAlign = 'left'; memo.forEach((l, i) => x.fillText(l, P + 16, y + 56 + i * 46));
     }
-    const sy = H - 70; shMedi(x, P + 22, sy - 10, 62);
+    const sy = H - 70; tmSig(x, P + 22, sy - 10, 62);
     x.fillStyle = SH_C.cream; x.font = shFont(800, 34, 'd'); x.textAlign = 'left'; x.fillText('Guitar Memory', P + 70, sy);
     x.fillStyle = SH_C.brume; x.font = shFont(500, 26); x.textAlign = 'right'; x.fillText('ma fiche, faite dans l’appli', W - P, sy);
     return c;

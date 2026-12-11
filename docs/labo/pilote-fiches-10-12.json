@@ -1,0 +1,2976 @@
+{
+ "pilote": "1 tuto = 1 fiche, formats courts",
+ "date": "2026-12-10",
+ "tutos": [
+  {
+   "video": "tzP2PhVKjww",
+   "url": "https://www.youtube.com/watch?v=tzP2PhVKjww",
+   "titre_video": "Easy to play \"Zombie\" by Cranberries 🎸 Try This‼️✅#guitartutorial #guitarra #guitarchords #easysong",
+   "verdict": "vert",
+   "raisons": [
+    "Accords Em C G D lus sur les diagrammes, doigtés compris (G en 320033, D en xx0232)",
+    "Motif ↓↓↓↓↑ affiché, placement confirmé à l oreille (4 bas espacés de 0,44 s, le haut 0,21 s après le 4e)",
+    "Changement d accord toutes les ~3,5 s = 1 mesure à 68 BPM (beat_this + battements)"
+   ],
+   "a_verifier": [
+    "Tempo : 68 à la noire (motif en doubles) ; on peut aussi le lire 137 en croches, le son est le même"
+   ],
+   "limites_appli": [],
+   "confiance": {
+    "accords": 0.95,
+    "rythme": 0.9,
+    "structure": 0.85,
+    "tempo": 0.8
+   },
+   "fiche": {
+    "id": "medi-tzP2PhVKjww",
+    "title": "Zombie",
+    "artist": "The Cranberries",
+    "color": "gold",
+    "favorite": false,
+    "capo": 0,
+    "tuning": "Standard",
+    "bpm": 68,
+    "difficulty": "Débutant",
+    "memo": "",
+    "links": [
+     {
+      "id": "l2p6riz8ur",
+      "url": "https://www.youtube.com/watch?v=tzP2PhVKjww",
+      "title": "Easy to play \"Zombie\" by Cranberries 🎸 Try This‼️✅#guitartutorial #guitarra #guitarchords #easysong",
+      "kind": "tuto",
+      "src": "yt",
+      "by": "PlayGuitarEasy"
+     }
+    ],
+    "media": [],
+    "tabImage": null,
+    "blocks": {},
+    "parts": [
+     {
+      "id": "p83mqa2g",
+      "name": "Couplet",
+      "collapsed": false,
+      "chords": [
+       {
+        "id": "cfa0sfj6",
+        "name": "Em",
+        "frets": [
+         0,
+         2,
+         2,
+         0,
+         0,
+         0
+        ],
+        "fingers": [
+         0,
+         2,
+         3,
+         0,
+         0,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cu31ck1c",
+        "name": "C",
+        "frets": [
+         -1,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "ccgbecwc",
+        "name": "G",
+        "frets": [
+         3,
+         2,
+         0,
+         0,
+         3,
+         3
+        ],
+        "fingers": [
+         2,
+         1,
+         0,
+         0,
+         3,
+         4
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "ch9erv8s",
+        "name": "D",
+        "frets": [
+         -1,
+         -1,
+         0,
+         2,
+         3,
+         2
+        ],
+        "fingers": [
+         0,
+         0,
+         0,
+         1,
+         3,
+         2
+        ],
+        "base": 1,
+        "arp": []
+       }
+      ],
+      "rhythm": {
+       "v": 2,
+       "mes": "4/4",
+       "res": 16,
+       "bars": 1,
+       "swing": 0,
+       "cells": [
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        }
+       ]
+      },
+      "tabText": "",
+      "note": "Motif affiché : ↓ ↓ ↓ ↓↑ (joué 2 fois par accord). Entendu : 4 coups bas réguliers + 1 haut juste après le dernier. 1 accord par mesure, Em C G D en boucle. G joué 320033 (diagramme du tuto).",
+      "way": "rh"
+     }
+    ],
+    "createdAt": 1796936746450,
+    "updatedAt": 1796936746450,
+    "vname": "Tuto PlayGuitarEasy"
+   }
+  },
+  {
+   "video": "5LyfQb5k-AE",
+   "url": "https://www.youtube.com/watch?v=5LyfQb5k-AE",
+   "titre_video": "5 Chords in 1–100 Songs (Let Her Go) 🎸",
+   "verdict": "orange",
+   "raisons": [
+    "5 accords lus sur les diagrammes (Em, C, D, Bm en barré case 2, G 320003)",
+    "Motif ↓↓↓↓ affiché (statique), coups réguliers à ~0,45 s entendus"
+   ],
+   "a_verifier": [
+    "Durée de chaque accord : l affichage change tous les 1 à 3 s, pas toujours sur une mesure ; les durées dans la fiche sont approximatives",
+    "Découpage Couplet / Refrain / Fin fait par moi d après l ordre des accords, le tuto ne le nomme pas",
+    "Tempo ~133 (ou 67 si on compte les 4 coups en croches)",
+    "Capodastre : aucun vu (vidéo 360p), à vérifier",
+    "Tempo : 133 BPM dans la fiche, peut-être le double du vrai tempo (66) : à vérifier au métronome"
+   ],
+   "limites_appli": [
+    "Accords de durées inégales (2 temps, 3 temps, 2 mesures) : 1 accord = 1 mesure ne suffit pas"
+   ],
+   "confiance": {
+    "accords": 0.9,
+    "rythme": 0.8,
+    "structure": 0.5,
+    "tempo": 0.6
+   },
+   "fiche": {
+    "id": "medi-5LyfQb5k-AE",
+    "title": "Let Her Go",
+    "artist": "Passenger",
+    "color": "gold",
+    "favorite": false,
+    "capo": 0,
+    "tuning": "Standard",
+    "bpm": 133,
+    "difficulty": "Débutant",
+    "memo": "",
+    "links": [
+     {
+      "id": "lewk91j18d",
+      "url": "https://www.youtube.com/watch?v=5LyfQb5k-AE",
+      "title": "5 Chords in 1–100 Songs (Let Her Go) 🎸",
+      "kind": "tuto",
+      "src": "yt",
+      "by": "GuitarJamz"
+     }
+    ],
+    "media": [],
+    "tabImage": null,
+    "blocks": {},
+    "parts": [
+     {
+      "id": "pmzr4a3k",
+      "name": "Couplet",
+      "collapsed": false,
+      "chords": [
+       {
+        "id": "cb5dy40n",
+        "name": "Em",
+        "frets": [
+         0,
+         2,
+         2,
+         0,
+         0,
+         0
+        ],
+        "fingers": [
+         0,
+         2,
+         3,
+         0,
+         0,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cbb8xm43",
+        "name": "C",
+        "frets": [
+         -1,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "c4jserxa",
+        "name": "D",
+        "frets": [
+         -1,
+         -1,
+         0,
+         2,
+         3,
+         2
+        ],
+        "fingers": [
+         0,
+         0,
+         0,
+         1,
+         3,
+         2
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cx1izkfs",
+        "name": "Bm",
+        "frets": [
+         -1,
+         2,
+         4,
+         4,
+         3,
+         2
+        ],
+        "fingers": [
+         0,
+         1,
+         3,
+         4,
+         2,
+         1
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "c0vh82jj",
+        "name": "Em",
+        "frets": [
+         0,
+         2,
+         2,
+         0,
+         0,
+         0
+        ],
+        "fingers": [
+         0,
+         2,
+         3,
+         0,
+         0,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "c4bu8bxz",
+        "name": "C",
+        "frets": [
+         -1,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cip8eob7",
+        "name": "D",
+        "frets": [
+         -1,
+         -1,
+         0,
+         2,
+         3,
+         2
+        ],
+        "fingers": [
+         0,
+         0,
+         0,
+         1,
+         3,
+         2
+        ],
+        "base": 1,
+        "arp": []
+       }
+      ],
+      "rhythm": {
+       "v": 2,
+       "mes": "4/4",
+       "res": 8,
+       "bars": 1,
+       "swing": 0,
+       "cells": [
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null
+       ]
+      },
+      "tabText": "",
+      "note": "Diagrammes affichés dans cet ordre (0:00-0:14). Les durées varient : Bm et C ne durent qu environ 2 temps. Grattage affiché : ↓ ↓ ↓ ↓ (4 coups bas par mesure).",
+      "way": "rh"
+     },
+     {
+      "id": "pk2y2rrc",
+      "name": "Refrain",
+      "collapsed": false,
+      "chords": [
+       {
+        "id": "c4b3lx5m",
+        "name": "Em",
+        "frets": [
+         0,
+         2,
+         2,
+         0,
+         0,
+         0
+        ],
+        "fingers": [
+         0,
+         2,
+         3,
+         0,
+         0,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cooh9alk",
+        "name": "C",
+        "frets": [
+         -1,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cr1w9zh5",
+        "name": "G",
+        "frets": [
+         3,
+         2,
+         0,
+         0,
+         0,
+         3
+        ],
+        "fingers": [
+         2,
+         1,
+         0,
+         0,
+         0,
+         3
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "c0yj8n74",
+        "name": "D",
+        "frets": [
+         -1,
+         -1,
+         0,
+         2,
+         3,
+         2
+        ],
+        "fingers": [
+         0,
+         0,
+         0,
+         1,
+         3,
+         2
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cn6ft8cr",
+        "name": "Em",
+        "frets": [
+         0,
+         2,
+         2,
+         0,
+         0,
+         0
+        ],
+        "fingers": [
+         0,
+         2,
+         3,
+         0,
+         0,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cl9fd8lz",
+        "name": "C",
+        "frets": [
+         -1,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cx0eou71",
+        "name": "G",
+        "frets": [
+         3,
+         2,
+         0,
+         0,
+         0,
+         3
+        ],
+        "fingers": [
+         2,
+         1,
+         0,
+         0,
+         0,
+         3
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cf4h0itx",
+        "name": "D",
+        "frets": [
+         -1,
+         -1,
+         0,
+         2,
+         3,
+         2
+        ],
+        "fingers": [
+         0,
+         0,
+         0,
+         1,
+         3,
+         2
+        ],
+        "base": 1,
+        "arp": []
+       }
+      ],
+      "rhythm": {
+       "v": 2,
+       "mes": "4/4",
+       "res": 8,
+       "bars": 1,
+       "swing": 0,
+       "cells": [
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null
+       ]
+      },
+      "tabText": "",
+      "note": "0:14-0:30. C dure environ 2 temps, G et D plus longs.",
+      "way": "rh"
+     },
+     {
+      "id": "pfpiu6xd",
+      "name": "Fin",
+      "collapsed": false,
+      "chords": [
+       {
+        "id": "coavbkxq",
+        "name": "C",
+        "frets": [
+         -1,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "c9in52xz",
+        "name": "G",
+        "frets": [
+         3,
+         2,
+         0,
+         0,
+         0,
+         3
+        ],
+        "fingers": [
+         2,
+         1,
+         0,
+         0,
+         0,
+         3
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "c2jtib35",
+        "name": "D",
+        "frets": [
+         -1,
+         -1,
+         0,
+         2,
+         3,
+         2
+        ],
+        "fingers": [
+         0,
+         0,
+         0,
+         1,
+         3,
+         2
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cuxd060e",
+        "name": "Em",
+        "frets": [
+         0,
+         2,
+         2,
+         0,
+         0,
+         0
+        ],
+        "fingers": [
+         0,
+         2,
+         3,
+         0,
+         0,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "clwl7xmf",
+        "name": "C",
+        "frets": [
+         -1,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "c15u4b51",
+        "name": "G",
+        "frets": [
+         3,
+         2,
+         0,
+         0,
+         0,
+         3
+        ],
+        "fingers": [
+         2,
+         1,
+         0,
+         0,
+         0,
+         3
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cgk2gtjh",
+        "name": "D",
+        "frets": [
+         -1,
+         -1,
+         0,
+         2,
+         3,
+         2
+        ],
+        "fingers": [
+         0,
+         0,
+         0,
+         1,
+         3,
+         2
+        ],
+        "base": 1,
+        "arp": []
+       }
+      ],
+      "rhythm": {
+       "v": 2,
+       "mes": "4/4",
+       "res": 8,
+       "bars": 1,
+       "swing": 0,
+       "cells": [
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null
+       ]
+      },
+      "tabText": "",
+      "note": "0:30-0:44, se termine sur D.",
+      "way": "rh"
+     }
+    ],
+    "createdAt": 1796936746452,
+    "updatedAt": 1796936746452,
+    "vname": "Tuto GuitarJamz"
+   }
+  },
+  {
+   "video": "3pPFx2idk0s",
+   "url": "https://www.youtube.com/watch?v=3pPFx2idk0s",
+   "titre_video": "Riptide – Vance Joy | Easy Acoustic Guitar Tutorial 🎸#riptide #vancejoy #guitarlesson",
+   "verdict": "orange",
+   "raisons": [
+    "Motif D DUDU écrit à l écran, placement confirmé à l oreille et par analyse.py (D-D--UDU)",
+    "Accords Am G C lus sur les diagrammes (x02210, 320003, x32010) avec leur durée d affichage"
+   ],
+   "a_verifier": [
+    "Tempo : ~180 à la noire si 1 mesure = 1 tour du motif (1,33 s) ; on peut aussi compter 90 en doubles",
+    "Capodastre : non visible à cette résolution",
+    "Tempo : 180 BPM dans la fiche, peut-être le double du vrai tempo (90) : à vérifier au métronome"
+   ],
+   "limites_appli": [],
+   "confiance": {
+    "accords": 0.95,
+    "rythme": 0.85,
+    "structure": 0.85,
+    "tempo": 0.65
+   },
+   "fiche": {
+    "id": "medi-3pPFx2idk0s",
+    "title": "Riptide",
+    "artist": "Vance Joy",
+    "color": "gold",
+    "favorite": false,
+    "capo": 0,
+    "tuning": "Standard",
+    "bpm": 180,
+    "difficulty": "Débutant",
+    "memo": "",
+    "links": [
+     {
+      "id": "lqg0imrtns",
+      "url": "https://www.youtube.com/watch?v=3pPFx2idk0s",
+      "title": "Riptide – Vance Joy | Easy Acoustic Guitar Tutorial 🎸#riptide #vancejoy #guitarlesson",
+      "kind": "tuto",
+      "src": "yt",
+      "by": ""
+     }
+    ],
+    "media": [],
+    "tabImage": null,
+    "blocks": {},
+    "parts": [
+     {
+      "id": "p81b28dr",
+      "name": "Couplet",
+      "collapsed": false,
+      "chords": [
+       {
+        "id": "clh0t419",
+        "name": "Am",
+        "frets": [
+         -1,
+         0,
+         2,
+         2,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         0,
+         2,
+         3,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "csptzquf",
+        "name": "G",
+        "frets": [
+         3,
+         2,
+         0,
+         0,
+         0,
+         3
+        ],
+        "fingers": [
+         2,
+         1,
+         0,
+         0,
+         0,
+         3
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cpeucllu",
+        "name": "C",
+        "frets": [
+         -1,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cdo0gjck",
+        "name": "C",
+        "frets": [
+         -1,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       }
+      ],
+      "rhythm": {
+       "v": 2,
+       "mes": "4/4",
+       "res": 8,
+       "bars": 1,
+       "swing": 0,
+       "cells": [
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        null,
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        }
+       ]
+      },
+      "tabText": "",
+      "note": "Motif écrit à l écran : D DUDU. Placement entendu : 1, 2, 3&, 4, 4& (D . D . . U D U). Diagrammes : Am 1 mesure, G 1 mesure, C 2 mesures, 2 fois. Tempo rapide (~180 à la noire, soit ~90 en comptant le motif en doubles).",
+      "way": "rh"
+     }
+    ],
+    "createdAt": 1796936834948,
+    "updatedAt": 1796936834948,
+    "vname": "Tuto Short YouTube"
+   }
+  },
+  {
+   "video": "pkcE3L9i0eg",
+   "url": "https://www.youtube.com/watch?v=pkcE3L9i0eg",
+   "titre_video": "riptide - beginner friendly guitar tutorial #guitar",
+   "verdict": "orange",
+   "raisons": [
+    "Am, G, C lus sur de tout petits diagrammes (doigtés standard, lisibles mais flous)",
+    "Grattage DDUDU écrit en toutes lettres",
+    "Standard et sans capo : dit à l écran"
+   ],
+   "a_verifier": [
+    "Durée de chaque accord : le tuto ne l affiche pas ; Am 1 / G 1 / C 2 mesures mis d après l écoute (changement sur le chant), à confirmer",
+    "Placement des 5 coups dans la mesure (D . D . . U D U) : le chant gêne la détection, à vérifier",
+    "Tempo ~173 (tour du motif = 1,39 s), incertain",
+    "Tempo : 173 BPM dans la fiche, peut-être le double du vrai tempo (86) : à vérifier au métronome"
+   ],
+   "limites_appli": [
+    "Aucune (mais la vidéo fait surtout la publicité d une appli : 30 s de pub pour 12 s de jeu)"
+   ],
+   "confiance": {
+    "accords": 0.85,
+    "rythme": 0.55,
+    "structure": 0.5,
+    "tempo": 0.5
+   },
+   "fiche": {
+    "id": "medi-pkcE3L9i0eg",
+    "title": "Riptide",
+    "artist": "Vance Joy",
+    "color": "gold",
+    "favorite": false,
+    "capo": 0,
+    "tuning": "Standard",
+    "bpm": 173,
+    "difficulty": "Débutant",
+    "memo": "",
+    "links": [
+     {
+      "id": "l6vmrcng7t",
+      "url": "https://www.youtube.com/watch?v=pkcE3L9i0eg",
+      "title": "riptide - beginner friendly guitar tutorial #guitar",
+      "kind": "tuto",
+      "src": "yt",
+      "by": ""
+     }
+    ],
+    "media": [],
+    "tabImage": null,
+    "blocks": {},
+    "parts": [
+     {
+      "id": "pwt1fyj2",
+      "name": "Couplet",
+      "collapsed": false,
+      "chords": [
+       {
+        "id": "cxwxcp3u",
+        "name": "Am",
+        "frets": [
+         -1,
+         0,
+         2,
+         2,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         0,
+         2,
+         3,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cen17qzz",
+        "name": "G",
+        "frets": [
+         3,
+         2,
+         0,
+         0,
+         0,
+         3
+        ],
+        "fingers": [
+         2,
+         1,
+         0,
+         0,
+         0,
+         3
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "ce0ulea5",
+        "name": "C",
+        "frets": [
+         -1,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cirwb5o4",
+        "name": "C",
+        "frets": [
+         -1,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       }
+      ],
+      "rhythm": {
+       "v": 2,
+       "mes": "4/4",
+       "res": 8,
+       "bars": 1,
+       "swing": 0,
+       "cells": [
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        null,
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        }
+       ]
+      },
+      "tabText": "",
+      "note": "Le tuto dit : accordage standard, pas de capo, 3 accords pour toute la chanson (Am, G, C), grattage DDUDU. Elle joue et chante le début (\"I was scared of dentists and the dark\") de 0:29 à 0:41.",
+      "way": "rh"
+     }
+    ],
+    "createdAt": 1796936834948,
+    "updatedAt": 1796936834948,
+    "vname": "Tuto Short YouTube"
+   }
+  },
+  {
+   "video": "JIkrcYJD0ws",
+   "url": "https://www.youtube.com/watch?v=JIkrcYJD0ws",
+   "titre_video": "Riptide Guitar Strumming Tutorial - Vance Joy - #guitar #chords #tutorial",
+   "verdict": "orange",
+   "raisons": [
+    "Accords Am G C lus sur les diagrammes (x02210, 320003, x32010)",
+    "5 flèches lues à l écran, placement mesuré sur l allumage des flèches et confirmé à l oreille",
+    "Durées Am 1 / G 1 / C 2 mesures d après l affichage des diagrammes"
+   ],
+   "a_verifier": [
+    "Tempo : ~133 au 1er passage, ~175 au 2e (la vidéo accélère) : quel tempo garder ?",
+    "Capodastre : aucun vu, mais l image est trop petite (144 px) pour en être sûr",
+    "Tempo : 133 BPM dans la fiche, peut-être le double du vrai tempo (66) : à vérifier au métronome"
+   ],
+   "limites_appli": [
+    "Changement de tempo en cours de vidéo"
+   ],
+   "confiance": {
+    "accords": 0.9,
+    "rythme": 0.85,
+    "structure": 0.8,
+    "tempo": 0.6
+   },
+   "fiche": {
+    "id": "medi-JIkrcYJD0ws",
+    "title": "Riptide",
+    "artist": "Vance Joy",
+    "color": "gold",
+    "favorite": false,
+    "capo": 0,
+    "tuning": "Standard",
+    "bpm": 133,
+    "difficulty": "Débutant",
+    "memo": "",
+    "links": [
+     {
+      "id": "ltkq0zz3od",
+      "url": "https://www.youtube.com/watch?v=JIkrcYJD0ws",
+      "title": "Riptide Guitar Strumming Tutorial - Vance Joy - #guitar #chords #tutorial",
+      "kind": "tuto",
+      "src": "yt",
+      "by": ""
+     }
+    ],
+    "media": [],
+    "tabImage": null,
+    "blocks": {},
+    "parts": [
+     {
+      "id": "phtwg323",
+      "name": "Couplet",
+      "collapsed": false,
+      "chords": [
+       {
+        "id": "caf2p3eo",
+        "name": "Am",
+        "frets": [
+         -1,
+         0,
+         2,
+         2,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         0,
+         2,
+         3,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cbbhots6",
+        "name": "G",
+        "frets": [
+         3,
+         2,
+         0,
+         0,
+         0,
+         3
+        ],
+        "fingers": [
+         2,
+         1,
+         0,
+         0,
+         0,
+         3
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cgidmkjt",
+        "name": "C",
+        "frets": [
+         -1,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "c1v3a0v9",
+        "name": "C",
+        "frets": [
+         -1,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       }
+      ],
+      "rhythm": {
+       "v": 2,
+       "mes": "4/4",
+       "res": 8,
+       "bars": 1,
+       "swing": 0,
+       "cells": [
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        null,
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        }
+       ]
+      },
+      "tabText": "",
+      "note": "Flèches affichées : ↓ ↓ ↑ ↓ ↑ (5 coups). Placement d après l allumage des flèches et le son : 1, 2, 3&, 4, 4&. Am 1 mesure, G 1 mesure, C 2 mesures. Le tempo accélère au 2e passage (~133 puis ~175).",
+      "way": "rh"
+     }
+    ],
+    "createdAt": 1796936746450,
+    "updatedAt": 1796936746450,
+    "vname": "Tuto Short YouTube"
+   }
+  },
+  {
+   "video": "0liS3AZPFi4",
+   "url": "https://www.youtube.com/watch?v=0liS3AZPFi4",
+   "titre_video": "Comment jouer What's up - 4 non blondes à la guitare",
+   "verdict": "orange",
+   "raisons": [
+    "Aucun texte ni diagramme : vidéo en noir et blanc, jeu seul",
+    "Accords entendus (analyse.py : A A Bm Bm D D A A en boucle), cohérents d un tour à l autre",
+    "Rythme entendu : attaques toutes les 0,235 s, motif stable sur 2 mesures"
+   ],
+   "a_verifier": [
+    "Case du capo : vu près du sillet, 2 probable mais à confirmer",
+    "Formes d accords : main gauche cachée, G Am C G déduits du son + capo 2",
+    "3e accord du 1er tour : F#m ou D ? (analyse hésite)",
+    "Sens des coups (bas/haut) déduit de l alternance, pas vu"
+   ],
+   "limites_appli": [],
+   "confiance": {
+    "accords": 0.6,
+    "rythme": 0.65,
+    "structure": 0.6,
+    "tempo": 0.8
+   },
+   "fiche": {
+    "id": "medi-0liS3AZPFi4",
+    "title": "What's Up",
+    "artist": "4 Non Blondes",
+    "color": "gold",
+    "favorite": false,
+    "capo": 2,
+    "tuning": "Standard",
+    "bpm": 128,
+    "difficulty": "Débutant",
+    "memo": "",
+    "links": [
+     {
+      "id": "lpeo65rcgp",
+      "url": "https://www.youtube.com/watch?v=0liS3AZPFi4",
+      "title": "Comment jouer What's up - 4 non blondes à la guitare",
+      "kind": "tuto",
+      "src": "yt",
+      "by": ""
+     }
+    ],
+    "media": [],
+    "tabImage": null,
+    "blocks": {},
+    "parts": [
+     {
+      "id": "pk09llnx",
+      "name": "Couplet",
+      "collapsed": false,
+      "chords": [
+       {
+        "id": "cv80731l",
+        "name": "G",
+        "frets": [
+         3,
+         2,
+         0,
+         0,
+         0,
+         3
+        ],
+        "fingers": [
+         2,
+         1,
+         0,
+         0,
+         0,
+         3
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "c3ofrhgs",
+        "name": "G",
+        "frets": [
+         3,
+         2,
+         0,
+         0,
+         0,
+         3
+        ],
+        "fingers": [
+         2,
+         1,
+         0,
+         0,
+         0,
+         3
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cpx5dvfv",
+        "name": "Am",
+        "frets": [
+         -1,
+         0,
+         2,
+         2,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         0,
+         2,
+         3,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "c3lccef5",
+        "name": "Am",
+        "frets": [
+         -1,
+         0,
+         2,
+         2,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         0,
+         2,
+         3,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "ca7uf1qr",
+        "name": "C",
+        "frets": [
+         -1,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cr723mim",
+        "name": "C",
+        "frets": [
+         -1,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "clizx6oy",
+        "name": "G",
+        "frets": [
+         3,
+         2,
+         0,
+         0,
+         0,
+         3
+        ],
+        "fingers": [
+         2,
+         1,
+         0,
+         0,
+         0,
+         3
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cixm9tv4",
+        "name": "G",
+        "frets": [
+         3,
+         2,
+         0,
+         0,
+         0,
+         3
+        ],
+        "fingers": [
+         2,
+         1,
+         0,
+         0,
+         0,
+         3
+        ],
+        "base": 1,
+        "arp": []
+       }
+      ],
+      "rhythm": {
+       "v": 2,
+       "mes": "4/4",
+       "res": 8,
+       "bars": 2,
+       "swing": 0,
+       "cells": [
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        }
+       ]
+      },
+      "tabText": "",
+      "note": "Rien n est affiché : tout est relevé à l oreille. Capo vu vers la case 2. Sonne A A | Bm Bm | D D | A A, soit en formes avec capo 2 : G | Am | C | G, 2 mesures chacun. Rythme sur 2 mesures : D . D U D . D U puis 8 croches D U D U D U D U. Au 1er tour, le 3e accord ressemble à F#m (forme Em) plutôt qu à D (forme C).",
+      "way": "rh"
+     }
+    ],
+    "createdAt": 1796936891622,
+    "updatedAt": 1796936891622,
+    "vname": "Tuto Short YouTube"
+   }
+  },
+  {
+   "video": "joU5Ue065k0",
+   "url": "https://www.youtube.com/watch?v=joU5Ue065k0",
+   "titre_video": "Wonderwall guitar strumming tutorial - Oasis #guitar #guitartutorial #strummingpattern#shorts",
+   "verdict": "orange",
+   "raisons": [
+    "Grille de 32 flèches lue à l écran et confirmée à l oreille (attaques toutes les 0,2 s, motif identique)",
+    "Accords Em7 G Dsus4 A7sus4 lus sur les diagrammes (022033, 320033, xx0233, x02233)",
+    "Flèches vertes = changements d accord : début des lignes 1, 2, 3 et dernière flèche de la ligne 3"
+   ],
+   "a_verifier": [
+    "Capodastre visible sur le manche mais case illisible (image 144 px) : 2 mis par défaut, à vérifier",
+    "Tempo réel ~75 à la noire ; fiche à 150 car 1 ligne de 2 temps = 1 mesure de l appli",
+    "Tempo : 150 BPM dans la fiche, peut-être le double du vrai tempo (75) : à vérifier au métronome"
+   ],
+   "limites_appli": [
+    "2 accords par mesure de 4/4 (chaque accord dure 2 temps) : contourné en doublant le tempo",
+    "Changement d accord anticipé sur la dernière double croche (A7sus4 sur le dernier U de la ligne 3)"
+   ],
+   "confiance": {
+    "accords": 0.95,
+    "rythme": 0.9,
+    "structure": 0.8,
+    "tempo": 0.75
+   },
+   "fiche": {
+    "id": "medi-joU5Ue065k0",
+    "title": "Wonderwall",
+    "artist": "Oasis",
+    "color": "gold",
+    "favorite": false,
+    "capo": 2,
+    "tuning": "Standard",
+    "bpm": 150,
+    "difficulty": "Intermediaire",
+    "memo": "",
+    "links": [
+     {
+      "id": "lvsrn4zcej",
+      "url": "https://www.youtube.com/watch?v=joU5Ue065k0",
+      "title": "Wonderwall guitar strumming tutorial - Oasis #guitar #guitartutorial #strummingpattern#shorts",
+      "kind": "tuto",
+      "src": "yt",
+      "by": ""
+     }
+    ],
+    "media": [],
+    "tabImage": null,
+    "blocks": {},
+    "parts": [
+     {
+      "id": "pfuuog9q",
+      "name": "Couplet",
+      "collapsed": false,
+      "chords": [
+       {
+        "id": "c3hwiyo5",
+        "name": "Em7",
+        "frets": [
+         0,
+         2,
+         2,
+         0,
+         3,
+         3
+        ],
+        "fingers": [
+         0,
+         1,
+         2,
+         0,
+         3,
+         4
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "c880epsl",
+        "name": "G",
+        "frets": [
+         3,
+         2,
+         0,
+         0,
+         3,
+         3
+        ],
+        "fingers": [
+         2,
+         1,
+         0,
+         0,
+         3,
+         4
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cgl6tise",
+        "name": "Dsus4",
+        "frets": [
+         -1,
+         -1,
+         0,
+         2,
+         3,
+         3
+        ],
+        "fingers": [
+         0,
+         0,
+         0,
+         1,
+         3,
+         4
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cpnamork",
+        "name": "A7sus4",
+        "frets": [
+         -1,
+         0,
+         2,
+         2,
+         3,
+         3
+        ],
+        "fingers": [
+         0,
+         0,
+         1,
+         2,
+         3,
+         4
+        ],
+        "base": 1,
+        "arp": []
+       }
+      ],
+      "rhythm": {
+       "v": 2,
+       "mes": "4/4",
+       "res": 8,
+       "bars": 1,
+       "swing": 0,
+       "cells": [
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        null,
+        {
+         "d": "U",
+         "a": 1
+        }
+       ]
+      },
+      "tabText": "",
+      "note": "Grille du tuto : 4 lignes de 8 cases (doubles croches), 1 ligne = 1 accord = 2 temps à ~75 BPM. Ici 1 mesure de l appli = 1 ligne (8 croches), d où 150 BPM. Chaque accord a son propre rythme (ligne 1 à 4). Le dernier U de la ligne 3 se joue déjà en A7sus4 (flèche verte = changement d accord).",
+      "way": "rh",
+      "rhs": [
+       {
+        "ids": [
+         "c3hwiyo5"
+        ]
+       },
+       {
+        "r": {
+         "v": 2,
+         "mes": "4/4",
+         "res": 8,
+         "bars": 1,
+         "swing": 0,
+         "cells": [
+          {
+           "d": "D",
+           "a": 1
+          },
+          {
+           "d": "U",
+           "a": 1
+          },
+          {
+           "d": "D",
+           "a": 1
+          },
+          null,
+          {
+           "d": "D",
+           "a": 1
+          },
+          null,
+          null,
+          {
+           "d": "U",
+           "a": 1
+          }
+         ]
+        },
+        "ids": [
+         "c880epsl"
+        ]
+       },
+       {
+        "r": {
+         "v": 2,
+         "mes": "4/4",
+         "res": 8,
+         "bars": 1,
+         "swing": 0,
+         "cells": [
+          {
+           "d": "D",
+           "a": 1
+          },
+          {
+           "d": "U",
+           "a": 1
+          },
+          {
+           "d": "D",
+           "a": 1
+          },
+          null,
+          {
+           "d": "D",
+           "a": 1
+          },
+          null,
+          {
+           "d": "D",
+           "a": 1
+          },
+          {
+           "d": "U",
+           "a": 1
+          }
+         ]
+        },
+        "ids": [
+         "cgl6tise"
+        ]
+       },
+       {
+        "r": {
+         "v": 2,
+         "mes": "4/4",
+         "res": 8,
+         "bars": 1,
+         "swing": 0,
+         "cells": [
+          null,
+          {
+           "d": "U",
+           "a": 1
+          },
+          {
+           "d": "D",
+           "a": 1
+          },
+          {
+           "d": "U",
+           "a": 1
+          },
+          {
+           "d": "D",
+           "a": 1
+          },
+          {
+           "d": "U",
+           "a": 1
+          },
+          {
+           "d": "D",
+           "a": 1
+          },
+          {
+           "d": "U",
+           "a": 1
+          }
+         ]
+        },
+        "ids": [
+         "cpnamork"
+        ]
+       }
+      ]
+     }
+    ],
+    "createdAt": 1796936850739,
+    "updatedAt": 1796936850739,
+    "vname": "Tuto Short YouTube"
+   }
+  },
+  {
+   "video": "ImhGXfWKre0",
+   "url": "https://www.youtube.com/watch?v=ImhGXfWKre0",
+   "titre_video": "DX DU XU DU",
+   "verdict": "a_part",
+   "raisons": [
+    "Leçon de rythme au ukulélé : « DX-DU-XU-DU » à l'écran, main droite seule en gros plan.",
+    "Aucun accord montré (main gauche hors champ) : pas de fiche.",
+    "Rythme lisible : D X D U X U D U en croches (X = coup étouffé / chop), ~103 bpm."
+   ],
+   "a_verifier": [
+    "Accord joué (inconnu)."
+   ],
+   "limites_appli": [
+    "Ukulélé non géré."
+   ],
+   "confiance": {
+    "accords": 0.0,
+    "rythme": 0.9,
+    "structure": 0.5,
+    "tempo": 0.7
+   },
+   "fiche": null
+  },
+  {
+   "video": "ZY1Tb51SsDg",
+   "url": "https://www.youtube.com/watch?v=ZY1Tb51SsDg",
+   "titre_video": "Strumming Patterns #5 - Strumming with mutes",
+   "verdict": "a_part",
+   "raisons": [
+    "Leçon de rythme « 5. Right Hand Mutes », main droite seule, guitare classique.",
+    "4 motifs enchaînés à l'écran : « Du mute Du mute », « Du mute u Du mute u », « Du mute u mute u mute u », « Du mute u   u mute ».",
+    "Aucun accord montré : pas de fiche."
+   ],
+   "a_verifier": [
+    "Placement exact de chaque coup dans la mesure (texte non rythmé) ; accord inconnu. Tempo ~88 bpm."
+   ],
+   "limites_appli": [
+    "Plusieurs rythmes successifs sur le même accord : il faudrait une partie par motif, ou plusieurs rythmes par partie."
+   ],
+   "confiance": {
+    "accords": 0.0,
+    "rythme": 0.6,
+    "structure": 0.6,
+    "tempo": 0.5
+   },
+   "fiche": null
+  },
+  {
+   "video": "EpofligWQg4",
+   "url": "https://www.youtube.com/watch?v=EpofligWQg4",
+   "titre_video": "How to Play the DDU UDU Strumming Pattern | Easy Guitar Tutorial for Beginners",
+   "verdict": "a_part",
+   "raisons": [
+    "Leçon de rythme : seul texte à l'écran « DDU UDU », démonstration en gros plan (14 s, d'abord un métronome à 100 bpm).",
+    "Aucun accord nommé ; main gauche posée vers les cases 12-14 (étouffement ou accord non identifiable) : pas d'accord précis, donc pas de fiche.",
+    "Rythme : D - D U - U D U (motif classique, cohérent avec le son)."
+   ],
+   "a_verifier": [
+    "Ce que fait la main gauche (accord ou cordes étouffées)."
+   ],
+   "limites_appli": [],
+   "confiance": {
+    "accords": 0.0,
+    "rythme": 0.8,
+    "structure": 0.5,
+    "tempo": 0.8
+   },
+   "fiche": null
+  },
+  {
+   "video": "FJp55kXpKZw",
+   "url": "https://www.youtube.com/watch?v=FJp55kXpKZw",
+   "titre_video": "Your First Down-Up Strumming Pattern",
+   "verdict": "a_part",
+   "raisons": [
+    "Leçon de rythme (Guitar Made Clear), pas un morceau : grattage bas-haut en croches sur Em tenu tout du long.",
+    "Tout est affiché : diagramme Em, flèches ↓↑↓↑↓↑↓↑ sous 1 & 2 & 3 & 4 &, consignes « Down on the numbers, up on the ands », « Upstrokes catch the thinner strings (1-3) ».",
+    "Rythme précis sur un accord précis : fiche faite, titre = nom du rythme.",
+    "Tempo : métronome audible, 4 clics à 0,5 s d'intervalle = 120 bpm."
+   ],
+   "a_verifier": [
+    "Numéros de doigts de Em (2 et 3 supposés ; diagramme trop petit pour lire les chiffres)."
+   ],
+   "limites_appli": [
+    "Cordes touchées par coup (bas = 6 cordes, haut = cordes 1-3) : pas notable dans la grille de rythme, mis en note."
+   ],
+   "confiance": {
+    "accords": 1.0,
+    "rythme": 1.0,
+    "structure": 1.0,
+    "tempo": 0.9
+   },
+   "fiche": {
+    "id": "medi-FJp55kXpKZw",
+    "title": "Bas-haut en croches (DUDU DUDU)",
+    "artist": "Guitar Made Clear",
+    "color": "gold",
+    "favorite": false,
+    "capo": 0,
+    "tuning": "Standard",
+    "bpm": 120,
+    "difficulty": "Débutant",
+    "memo": "Leçon de rythme, pas un morceau. Em tenu tout du long.",
+    "links": [
+     {
+      "id": "lFJp55k",
+      "url": "https://www.youtube.com/watch?v=FJp55kXpKZw",
+      "title": "Your First Down-Up Strumming Pattern",
+      "kind": "tuto",
+      "src": "yt",
+      "by": "Guitar Made Clear"
+     }
+    ],
+    "media": [],
+    "tabImage": null,
+    "blocks": {},
+    "parts": [
+     {
+      "id": "p1",
+      "name": "Exercice",
+      "collapsed": false,
+      "chords": [
+       {
+        "id": "c1",
+        "name": "Em",
+        "frets": [
+         0,
+         2,
+         2,
+         0,
+         0,
+         0
+        ],
+        "fingers": [
+         0,
+         2,
+         3,
+         0,
+         0,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       }
+      ],
+      "rhythm": {
+       "v": 2,
+       "mes": "4/4",
+       "res": 8,
+       "bars": 1,
+       "swing": 0,
+       "cells": [
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        }
+       ]
+      },
+      "tabText": "",
+      "note": "Bas sur les chiffres (1 2 3 4), haut sur les « et ». Bas = les 6 cordes, haut = cordes aiguës 1-3 seulement. Petit et détendu. Garder Em tout du long ; si perdu, compter et continuer le mouvement.",
+      "way": "rh"
+     }
+    ],
+    "createdAt": 1796936583666,
+    "updatedAt": 1796936583666,
+    "vname": "Tuto Short YouTube"
+   }
+  },
+  {
+   "video": "_1nK6BJFzc4",
+   "url": "https://www.youtube.com/watch?v=_1nK6BJFzc4",
+   "titre_video": "ESSENTIAL STRUMMING PATTERN YOU MUST KNOW.",
+   "verdict": "a_part",
+   "raisons": [
+    "Leçon de rythme (format vertical) puis application à « Riptide » avec les diagrammes Am, G, C affichés : rythme précis sur accords précis, donc fiche faite.",
+    "Motif affiché : ↓ (cordes graves seulement) ↓ (toutes les cordes) ↑ ↓ ↑ ; placement confirmé à l'oreille : coups sur 1, 2, 3&, 4, 4& (D - D - - U D U).",
+    "Le tuto accélère (« Now go faster », « And faster ») : tempo variable."
+   ],
+   "a_verifier": [
+    "Case du capo (un capo est visible sur la partie Riptide, case illisible en 144x256).",
+    "Durée de chaque accord dans Riptide (Am, G, C : une mesure chacun supposé).",
+    "Accord de l'exercice (avant Riptide) non lisible.",
+    "Tempo : ~113 bpm en vitesse moyenne, la vidéo accélère."
+   ],
+   "limites_appli": [
+    "Coup « cordes graves seulement » (premier bas) : pas notable dans la grille, mis en note.",
+    "Changement de tempo en cours de partie (accélération progressive).",
+    "Capo : vidéo trop petite pour lire la case (pas une limite de l'appli)."
+   ],
+   "confiance": {
+    "accords": 0.9,
+    "rythme": 0.8,
+    "structure": 0.5,
+    "tempo": 0.5
+   },
+   "fiche": {
+    "id": "medi-_1nK6BJFzc4",
+    "title": "Basse - bas - haut bas haut (Riptide)",
+    "artist": "",
+    "color": "gold",
+    "favorite": false,
+    "capo": 0,
+    "tuning": "Standard",
+    "bpm": 113,
+    "difficulty": "Débutant",
+    "memo": "Leçon de rythme, puis application sur Riptide (Am G C). Capo visible sur Riptide : case à vérifier. Le tuto accélère au fur et à mesure.",
+    "links": [
+     {
+      "id": "l_1nK6B",
+      "url": "https://www.youtube.com/watch?v=_1nK6BJFzc4",
+      "title": "ESSENTIAL STRUMMING PATTERN YOU MUST KNOW.",
+      "kind": "tuto",
+      "src": "yt",
+      "by": ""
+     }
+    ],
+    "media": [],
+    "tabImage": null,
+    "blocks": {},
+    "parts": [
+     {
+      "id": "p1",
+      "name": "Riptide (application)",
+      "collapsed": false,
+      "chords": [
+       {
+        "id": "c1",
+        "name": "Am",
+        "frets": [
+         -1,
+         0,
+         2,
+         2,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         0,
+         2,
+         3,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "c2",
+        "name": "G",
+        "frets": [
+         3,
+         2,
+         0,
+         0,
+         3,
+         3
+        ],
+        "fingers": [
+         2,
+         1,
+         0,
+         0,
+         3,
+         4
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "c3",
+        "name": "C",
+        "frets": [
+         -1,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       }
+      ],
+      "rhythm": {
+       "v": 2,
+       "mes": "4/4",
+       "res": 8,
+       "bars": 1,
+       "swing": 0,
+       "cells": [
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        null,
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        }
+       ]
+      },
+      "tabText": "",
+      "note": "1er bas : cordes graves seulement ; 2e bas : toutes les cordes ; puis haut-bas-haut. Lent, puis « Now go faster », « And faster ». Doigtés : Am x02210, G 320033, C x32010. Capo : case à vérifier.",
+      "way": "rh"
+     }
+    ],
+    "createdAt": 1796936583666,
+    "updatedAt": 1796936583666,
+    "vname": "Tuto Short YouTube"
+   }
+  },
+  {
+   "video": "gR_rpsd-DVU",
+   "url": "https://www.youtube.com/watch?v=gR_rpsd-DVU",
+   "titre_video": "basic ukulele strumming pattern down down up up down up",
+   "verdict": "a_part",
+   "raisons": [
+    "Leçon de rythme au ukulélé, pas un morceau : « Basic 4 beat strumming pattern », « I am using D chord here », « Down Down Up Up Down Up » à l'écran.",
+    "Placement des coups non écrit : déduit à l'oreille, cycle de 8 croches où les coups tombent sur 1, 2, 2&, 3&, 4, 4& (D - D U - U D U), régulier sur toute la vidéo.",
+    "Fiche faite (rythme précis + accord précis), mais l'accord est un D de ukulélé."
+   ],
+   "a_verifier": [
+    "Accord : le tuto joue le D du ukulélé (2-2-2-0) ; la fiche met un D de guitare (xx0232) faute de mieux.",
+    "Placement des coups (déduit à l'oreille, pas affiché).",
+    "Tempo ~82 bpm (mesuré sur les attaques ; beat_this disait 68)."
+   ],
+   "limites_appli": [
+    "Ukulélé : diagrammes 4 cordes non gérés."
+   ],
+   "confiance": {
+    "accords": 0.5,
+    "rythme": 0.8,
+    "structure": 1.0,
+    "tempo": 0.6
+   },
+   "fiche": {
+    "id": "medi-gR_rpsd-DVU",
+    "title": "Down Down Up Up Down Up (ukulélé)",
+    "artist": "",
+    "color": "gold",
+    "favorite": false,
+    "capo": 0,
+    "tuning": "Standard",
+    "bpm": 82,
+    "difficulty": "Débutant",
+    "memo": "Leçon de rythme au ukulélé, pas un morceau. Accord D tenu.",
+    "links": [
+     {
+      "id": "lgR_rps",
+      "url": "https://www.youtube.com/watch?v=gR_rpsd-DVU",
+      "title": "basic ukulele strumming pattern down down up up down up",
+      "kind": "tuto",
+      "src": "yt",
+      "by": ""
+     }
+    ],
+    "media": [],
+    "tabImage": null,
+    "blocks": {},
+    "parts": [
+     {
+      "id": "p1",
+      "name": "Exercice",
+      "collapsed": false,
+      "chords": [
+       {
+        "id": "c1",
+        "name": "D",
+        "frets": [
+         -1,
+         -1,
+         0,
+         2,
+         3,
+         2
+        ],
+        "fingers": [
+         0,
+         0,
+         0,
+         1,
+         3,
+         2
+        ],
+        "base": 1,
+        "arp": []
+       }
+      ],
+      "rhythm": {
+       "v": 2,
+       "mes": "4/4",
+       "res": 8,
+       "bars": 1,
+       "swing": 0,
+       "cells": [
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        },
+        null,
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        }
+       ]
+      },
+      "tabText": "",
+      "note": "Vidéo au ukulélé : D de uké = 2-2-2-0 (ici doigté guitare). Bas Bas Haut Haut Bas Haut : le 3 est sauté (main qui passe sans toucher).",
+      "way": "rh"
+     }
+    ],
+    "createdAt": 1796936583666,
+    "updatedAt": 1796936583666,
+    "vname": "Tuto Short YouTube"
+   }
+  },
+  {
+   "video": "DqmQ_52Dg3o",
+   "url": "https://www.youtube.com/watch?v=DqmQ_52Dg3o",
+   "titre_video": "Flamenco Guitar Rhythm Tutorial (Arrows + Chords)  #guitar  #guitartutorial #flamenco",
+   "verdict": "a_part",
+   "raisons": [
+    "Leçon de rythme flamenco, pas un morceau : un motif précis sur des accords précis (cadence andalouse Am G F E), donc fiche faite avec pour titre le nom du rythme",
+    "Accords et doigtés lus sur les diagrammes (Am 577555, G 355433, F 133211, E 022100)",
+    "Motif ↓↑↓↑×↑↓↑ lu à l écran ; au son, 8 attaques par seconde (doubles croches à 120)"
+   ],
+   "a_verifier": [
+    "Le × est-il une frappe étouffée de la main droite (golpe/chasquido) ou un coup bas étouffé ? noté X",
+    "Le 1er passage (0:00-0:11) a des durées d accords irrégulières, non reporté"
+   ],
+   "limites_appli": [],
+   "confiance": {
+    "accords": 0.95,
+    "rythme": 0.85,
+    "structure": 0.8,
+    "tempo": 0.8
+   },
+   "fiche": {
+    "id": "medi-DqmQ_52Dg3o",
+    "title": "Rythme flamenco ↓↑↓↑×↑↓↑ (cadence Am-G-F-E)",
+    "artist": "",
+    "color": "gold",
+    "favorite": false,
+    "capo": 0,
+    "tuning": "Standard",
+    "bpm": 120,
+    "difficulty": "Intermediaire",
+    "memo": "",
+    "links": [
+     {
+      "id": "lbc33ryd1w",
+      "url": "https://www.youtube.com/watch?v=DqmQ_52Dg3o",
+      "title": "Flamenco Guitar Rhythm Tutorial (Arrows + Chords)  #guitar  #guitartutorial #flamenco",
+      "kind": "tuto",
+      "src": "yt",
+      "by": ""
+     }
+    ],
+    "media": [],
+    "tabImage": null,
+    "blocks": {},
+    "parts": [
+     {
+      "id": "p2syfi44",
+      "name": "Cadence",
+      "collapsed": false,
+      "chords": [
+       {
+        "id": "c36u0ofr",
+        "name": "Am",
+        "frets": [
+         5,
+         7,
+         7,
+         5,
+         5,
+         5
+        ],
+        "fingers": [
+         1,
+         3,
+         4,
+         1,
+         1,
+         1
+        ],
+        "base": 5,
+        "arp": []
+       },
+       {
+        "id": "cf09h2kq",
+        "name": "G",
+        "frets": [
+         3,
+         5,
+         5,
+         4,
+         3,
+         3
+        ],
+        "fingers": [
+         1,
+         3,
+         4,
+         2,
+         1,
+         1
+        ],
+        "base": 3,
+        "arp": []
+       },
+       {
+        "id": "cv85kvsi",
+        "name": "F",
+        "frets": [
+         1,
+         3,
+         3,
+         2,
+         1,
+         1
+        ],
+        "fingers": [
+         1,
+         3,
+         4,
+         2,
+         1,
+         1
+        ],
+        "base": 1,
+        "arp": []
+       },
+       {
+        "id": "cfisjoxa",
+        "name": "E",
+        "frets": [
+         0,
+         2,
+         2,
+         1,
+         0,
+         0
+        ],
+        "fingers": [
+         0,
+         2,
+         3,
+         1,
+         0,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       }
+      ],
+      "rhythm": {
+       "v": 2,
+       "mes": "4/4",
+       "res": 16,
+       "bars": 1,
+       "swing": 0,
+       "cells": [
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "X",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "X",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        },
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        }
+       ]
+      },
+      "tabText": "",
+      "note": "Flèches affichées : ↓ ↑ ↓ ↑ × ↑ ↓ ↑ (× = coup étouffé). Le motif dure 2 temps (8 doubles croches), joué 2 fois par accord. Accords barrés : Am case 5, G case 3, F case 1, puis E ouvert, 1 mesure chacun. Au début (0:00-0:11) les accords sont montrés plus lentement.",
+      "way": "rh"
+     }
+    ],
+    "createdAt": 1796937009213,
+    "updatedAt": 1796937009213,
+    "vname": "Tuto Short YouTube"
+   }
+  },
+  {
+   "video": "aKV2ukpXG_8",
+   "url": "https://www.youtube.com/watch?v=aKV2ukpXG_8",
+   "titre_video": "01. Strumming Diagram",
+   "verdict": "a_part",
+   "raisons": [
+    "Leçon de rythme (guitar-book.com), pas un morceau, sur un accord affiché : « Chord: C ».",
+    "Diagramme affiché en 4/4 : 1 + 2 + 3 + 4 + avec flèches pleines sur 1, +, 3, 4 et flèches creuses (main qui passe sans toucher) sur 2, +, +, + ; notation croche, noire pointée, noire, noire.",
+    "Fiche faite : tout est lu à l'écran."
+   ],
+   "a_verifier": [
+    "Tempo : ~60 bpm (coups toutes les 0,5 s = croches), possible tempo doublé 120."
+   ],
+   "limites_appli": [],
+   "confiance": {
+    "accords": 1.0,
+    "rythme": 1.0,
+    "structure": 1.0,
+    "tempo": 0.6
+   },
+   "fiche": {
+    "id": "medi-aKV2ukpXG_8",
+    "title": "Strumming Diagram 01 (1 + . . 3 . 4 .)",
+    "artist": "guitar-book.com",
+    "color": "gold",
+    "favorite": false,
+    "capo": 0,
+    "tuning": "Standard",
+    "bpm": 60,
+    "difficulty": "Débutant",
+    "memo": "Leçon de rythme, pas un morceau. Accord C tenu, à répéter.",
+    "links": [
+     {
+      "id": "laKV2uk",
+      "url": "https://www.youtube.com/watch?v=aKV2ukpXG_8",
+      "title": "01. Strumming Diagram",
+      "kind": "tuto",
+      "src": "yt",
+      "by": "guitar-book.com"
+     }
+    ],
+    "media": [],
+    "tabImage": null,
+    "blocks": {},
+    "parts": [
+     {
+      "id": "p1",
+      "name": "Exercice",
+      "collapsed": false,
+      "chords": [
+       {
+        "id": "c3",
+        "name": "C",
+        "frets": [
+         -1,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "fingers": [
+         0,
+         3,
+         2,
+         0,
+         1,
+         0
+        ],
+        "base": 1,
+        "arp": []
+       }
+      ],
+      "rhythm": {
+       "v": 2,
+       "mes": "4/4",
+       "res": 8,
+       "bars": 1,
+       "swing": 0,
+       "cells": [
+        {
+         "d": "D",
+         "a": 1
+        },
+        {
+         "d": "U",
+         "a": 1
+        },
+        null,
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null,
+        {
+         "d": "D",
+         "a": 1
+        },
+        null
+       ]
+      },
+      "tabText": "",
+      "note": "Bas sur 1, haut sur « et », puis la main continue sans toucher sur 2 et « et », bas sur 3, bas sur 4 (les haut restent dans le vide). Répéter.",
+      "way": "rh"
+     }
+    ],
+    "createdAt": 1796936583666,
+    "updatedAt": 1796936583666,
+    "vname": "Tuto Short YouTube"
+   }
+  },
+  {
+   "video": "khP02lOplsI",
+   "url": "https://www.youtube.com/watch?v=khP02lOplsI",
+   "titre_video": "Mit dem Stück haust du an der Gitarre alle um 🎸",
+   "verdict": "rouge",
+   "raisons": [
+    "Démonstration, pas un tuto : Michel (Onlinegitarrenschule) joue Folsom Prison Blues en fingerstyle Travis picking ; l'écran dit « Willst du diesen Song als Tutorial? » (le tuto n'existe pas encore).",
+    "Aucun accord ni tablature affiché ; seuls textes : « Folsom Prison Blues », « Fingerstyle (Travis picking) ».",
+    "L'audio suggère E / A / B (tonalité de Mi), main gauche en première position, mais l'ordre et la durée des accords ne sont pas sûrs."
+   ],
+   "a_verifier": [
+    "Accords probables E, A, B7 (à l'oreille, non montrés).",
+    "Motif de Travis picking avec mélodie : non lisible sur la vidéo."
+   ],
+   "limites_appli": [
+    "Travis picking avec mélodie jouée en même temps que la basse alternée (riff/mélodie) : pas notable avec un arpège par accord."
+   ],
+   "confiance": {
+    "accords": 0.3,
+    "rythme": 0.1,
+    "structure": 0.1,
+    "tempo": 0.4
+   },
+   "fiche": null
+  },
+  {
+   "video": "yzr4GeVBn4c",
+   "url": "https://www.youtube.com/watch?v=yzr4GeVBn4c",
+   "titre_video": "Aap jaisa koi guitar cover | Qurbani",
+   "verdict": "rouge",
+   "raisons": [
+    "Reprise chantée au ukulélé (pas à la guitare malgré le titre), sans rien d'affiché.",
+    "Main gauche floue et souvent cachée : accords de ukulélé non lisibles.",
+    "L'analyse audio (accords par mesure) est incohérente : Em/Dm, Am, G, Bb..."
+   ],
+   "a_verifier": [
+    "Tout : accords, rythme (doubles croches ?), structure. Tempo audio ~120 bpm."
+   ],
+   "limites_appli": [
+    "Ukulélé (4 cordes, GCEA) : la fiche ne gère que la guitare 6 cordes."
+   ],
+   "confiance": {
+    "accords": 0.0,
+    "rythme": 0.2,
+    "structure": 0.0,
+    "tempo": 0.4
+   },
+   "fiche": null
+  },
+  {
+   "video": "IaG-XbgKbKE",
+   "url": "https://www.youtube.com/watch?v=IaG-XbgKbKE",
+   "titre_video": "How to play Little Roma French Romance flamenco acoustic guitar strumming pattern tutorial",
+   "verdict": "rouge",
+   "raisons": [
+    "Rythme lisible et sûr : 8 temps comptés 1 à 8 : ↓ ↑ × ↓ × ↑ ↓ ↑ (× = coup étouffé / golpe), soit D U X D X U D U en croches",
+    "Accords : diagrammes minuscules (vidéo 144 px), noms illisibles, et la moitié des points cachés sous la caisse de la guitare (diagramme transparent)",
+    "Quelques formes reconnaissables (Bm x24432 vers 0:10, B7 x21202 vers 0:45, un C ou dérivé vers 0:20) mais pas l enchaînement complet ni les durées",
+    "analyse.py ne donne pas de grille cohérente (G, Am, C, D, E, Bm mélangés)"
+   ],
+   "a_verifier": [
+    "Si Lucas veut une fiche : relever les accords sur la vidéo en meilleure qualité ; le rythme D U X D X U D U peut être repris tel quel"
+   ],
+   "limites_appli": [],
+   "confiance": {
+    "accords": 0.2,
+    "rythme": 0.9,
+    "structure": 0.1,
+    "tempo": 0.3
+   },
+   "fiche": null
+  },
+  {
+   "video": "3RbIa2DRTO4",
+   "url": "https://www.youtube.com/watch?v=3RbIa2DRTO4",
+   "titre_video": "Chuck Berry - Johnny B Goode ( Acoustic Cover )",
+   "verdict": "rouge",
+   "raisons": [
+    "Ce n est pas un tuto : reprise jouée de 18 s, aucun texte, aucun diagramme",
+    "Main gauche illisible (contre-jour, bord de l image, noir et blanc)",
+    "Son : jeu en shuffle (croches inégales 0,37/0,17 s) ; analyse.py donne Bb, Eb, F, Dm sans grille cohérente sur 7 mesures"
+   ],
+   "a_verifier": [
+    "Si Lucas veut la garder : tonalité probable Bb (blues), à relever à l oreille"
+   ],
+   "limites_appli": [
+    "Shuffle / croches swinguées style boogie (le champ swing existe mais ici il faudrait aussi noter le riff de basse)",
+    "Riff boogie Chuck Berry (alternance quinte/sixte) : pas de notation de riff"
+   ],
+   "confiance": {
+    "accords": 0.2,
+    "rythme": 0.3,
+    "structure": 0.1,
+    "tempo": 0.5
+   },
+   "fiche": null
+  },
+  {
+   "video": "vmvqfFzmNOs",
+   "url": "https://www.youtube.com/watch?v=vmvqfFzmNOs",
+   "titre_video": "Little bones",
+   "verdict": "rouge",
+   "raisons": [
+    "Ce n'est pas un tuto : vidéo amateur filmée au téléphone dans un salon (un homme chante et gratte sur un canapé, des amis rient).",
+    "Rien d'affiché à l'écran, image floue 480x360 : main gauche illisible, aucun accord visible.",
+    "Son de téléphone avec voix et rires : l'analyse audio donne des accords incohérents (A/B, F#, Em/B, C#...)."
+   ],
+   "a_verifier": [
+    "Accords et rythme entièrement inconnus ; tempo audio ~140 bpm (peu fiable)."
+   ],
+   "limites_appli": [],
+   "confiance": {
+    "accords": 0.0,
+    "rythme": 0.1,
+    "structure": 0.0,
+    "tempo": 0.3
+   },
+   "fiche": null
+  }
+ ]
+}

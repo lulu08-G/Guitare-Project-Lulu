@@ -53,21 +53,21 @@ function rfaSayHTML(runs) {
   const ns = runs.map(r => r.n), k = ns.length;
   const list = k === 2 ? `${ns[0]}, puis ${ns[1]}` : `${ns.slice(0, -1).join(', ')}, puis ${ns[k - 1]}`;
   const en = k <= 4 ? 'en ' + rfaNums[k] : `en ${k}`;
-  return `<div class="rfa-say">${mediBulle('contente', `J’ai vu ${esc(list)}. Je coupe ton arpège ${en}, un par accord ?`, {size: 32, anim: 'blink'})}
-    <div class="rfa-bt"><button type="button" class="rf-b" onclick="rfaNo()">Laisser</button><button type="button" class="rf-ok" onclick="rfaCut()">Couper</button></div></div>`;
+  return `<div class="rfa-say">${mediBulle('contente', `J’ai vu ${esc(list)}. Je découpe ton arpège ${en}, un par accord ?`, {size: 32, anim: 'blink'})}
+    <div class="rfa-bt"><button type="button" class="rf-b" onclick="rfaNo()">Laisser</button><button type="button" class="rf-ok" onclick="rfaCut()">Découper</button></div></div>`;
 }
 function rfaDress() {
   const h = $('rf-sh'), c = rfC(); if (!h || !c) return;
   const ms = rfaMeasures(c);
   const gw0 = h.querySelector('.rf-gw');
-  if (!ms.some(m => m.has) && gw0) gw0.insertAdjacentHTML('beforebegin', `<p class="rfa-lb">Les accords que j’entends</p><p class="rfa-wait">Écris quelques notes, je te dis quel accord c’est.</p>`);
+  if (!ms.some(m => m.has) && gw0) gw0.insertAdjacentHTML('beforebegin', `<p class="rfa-lb">Médi reconnaît :</p><p class="rfa-wait">Écris quelques notes, je te dis quel accord c’est.</p>`);
   else if (ms.some(m => m.has)) {
     const gx = 38, ox = 22, W = ox + c.arpN.length * gx + 6;
     const cells = ms.map((m, i) => { const key = i + ':' + m.n, nw = m.n && !RFA.seen.has(key); if (m.n) RFA.seen.add(key);
       return `<span class="rfa-m" style="left:${ox + i * rfSpm(c) * gx + 2}px">${m.n ? `<b class="${nw ? 'nw' : ''}">${esc(m.n)}</b>` : m.has ? '<b class="q">?</b>' : ''}</span>`; }).join('');
     const gw = h.querySelector('.rf-gw');
     if (gw) {
-      gw.insertAdjacentHTML('beforebegin', `<p class="rfa-lb">Les accords que j’entends</p>`);
+      gw.insertAdjacentHTML('beforebegin', `<p class="rfa-lb">Médi reconnaît :</p>`);
       gw.insertAdjacentHTML('afterbegin', `<div class="rfa-row" style="width:${W}px">${cells}</div>`);
     }
   }

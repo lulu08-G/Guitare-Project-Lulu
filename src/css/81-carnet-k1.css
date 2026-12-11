@@ -1,0 +1,124 @@
+/* ═══════ MON CARNET EN PDF, K1 (08/12) : format en deux cartes, options, aperçu vrai, schéma du livret (préfixe ck1-) ═══════ */
+.ck1>*{flex:none}
+.ck1-list{max-height:min(22vh,176px)}
+.ck1-fmt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.ck1-fmt button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;padding:10px;border-radius:16px;background:var(--card2);border:2px solid transparent;text-align:left;color:var(--cream)}
+.ck1-fmt button.on{border-color:var(--gold)}
+.ck1-fmt b{font:800 15px var(--display)}
+.ck1-fmt small{font:500 12px/1.3 var(--sans);color:var(--cream3)}
+.ck1-pic{height:58px;width:100%;display:flex;align-items:center;justify-content:center;gap:2px;margin-bottom:6px}
+.ck1-pg{display:flex;flex-direction:column;gap:5px;justify-content:center;padding:0 6px;width:32px;height:44px;border-radius:3px;background:var(--cream)}
+.ck1-pg.g{background:var(--cream3)}
+.ck1-pg i{display:block;height:3px;border-radius:2px;background:rgba(26,13,2,.28)}
+.ck1-pg.l{width:28px;height:38px;border-radius:3px 0 0 3px;transform:skewY(5deg)}
+.ck1-pg.r{width:28px;height:38px;border-radius:0 3px 3px 0;transform:skewY(-5deg)}
+.ck1-opt{display:flex;align-items:center;gap:10px;min-height:48px;border-top:1px solid var(--border)}
+.ck1-opt.off{opacity:.4;pointer-events:none}
+.ck1-lb{flex:1;font:600 14px var(--sans);color:var(--cream)}
+.ck1-lb small{display:block;font-weight:400;font-size:12px;color:var(--cream3)}
+.ck1-ck{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none}
+.ck1-ck i{width:26px;height:26px;border-radius:13px;border:2px solid var(--cream3);display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s}
+.ck1-ck i svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.ck1-ck[aria-checked=true] i{background:var(--gold);border-color:var(--gold)}
+.ck1-ck[aria-checked=true] i svg{opacity:1}
+.ck1-seg{display:flex;background:var(--card2);border-radius:22px;padding:3px}
+.ck1-seg button{min-height:44px;padding:0 14px;border-radius:19px;background:none;font:700 13px var(--sans);color:var(--cream3)}
+.ck1-seg button.on{background:var(--cream);color:var(--ink)}
+.ck1-pvh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:6px}
+.ck1-pvh b{font:800 15px var(--display);color:var(--cream)}
+.ck1-pvh span{font:500 12px var(--sans);color:var(--cream3);text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* l'aperçu : la fiche telle qu'elle sort dans le PDF, réduite pour tenir dans la largeur, rognée en bas */
+.ck1-pv{border-radius:12px;overflow:hidden;border:1px solid var(--border2);max-height:300px;position:relative;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.ck1-no{padding:26px 14px;text-align:center;font:500 13px var(--sans);color:var(--cream3)}
+.ck1-pv .pg.pf2.ck1-pg2{width:192mm;min-height:0;height:auto;padding:5mm;overflow:visible}
+.ck1-pv .pg.pf2.ck1-pg2.pf-a5{width:138mm}
+/* le schéma du livret : une feuille A4 couchée, deux pages côte à côte, qui se plie au milieu */
+.ck1-liv{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card2);border-radius:20px;padding:14px 12px}
+.ck1-liv[hidden]{display:none}
+.ck1-hd{align-self:flex-start;font:800 15px var(--display);color:var(--cream)}
+.ck1-fold{width:260px;height:170px;position:relative;perspective:900px;margin-top:4px}
+.ck1-sheet{position:absolute;left:0;top:8px;width:260px;height:150px;display:flex;transform-style:preserve-3d}
+.ck1-half{width:130px;height:150px;background:var(--cream);color:var(--ink);position:relative;display:flex;align-items:center;justify-content:center;font:800 32px var(--display);transition:transform 1s var(--ease-pop);backface-visibility:hidden}
+.ck1-half small{position:absolute;bottom:6px;font:600 10px var(--sans);color:#6b6672}
+.ck1-half.l{border-right:1px dashed #b5aebf;transform-origin:100% 50%}.ck1-half.r{transform-origin:0 50%}
+.ck1-half .ln{position:absolute;left:14px;right:14px;height:4px;border-radius:2px;background:#d7d0dc}
+.ck1-fold.go .ck1-half.l{transform:rotateY(180deg)}
+.ck1-flab{font:500 12.5px var(--sans);color:var(--cream3);text-align:center}
+.ck1-fb{min-height:44px;padding:0 22px}
+.ck1-imp{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;margin-top:4px}
+.ck1-imp div{background:var(--card3);border-radius:12px;padding:8px;text-align:center;font:500 12px var(--sans);color:var(--cream3)}
+.ck1-imp b{display:flex;justify-content:center;gap:2px;margin-bottom:4px}
+.ck1-imp b span{width:34px;height:44px;background:var(--cream);color:var(--ink);border-radius:2px;display:flex;align-items:center;justify-content:center;font:800 15px var(--display)}
+.ck1-ex{font:500 11.5px var(--sans);color:var(--cream3);text-align:center}
+.ck1-med{align-self:stretch;margin-top:4px}
+.ck1-go{min-height:52px;width:100%;font:800 16px var(--display);margin-top:6px}
+.ck1-go:disabled{opacity:.45}
+@media(prefers-reduced-motion:reduce){.ck1-half{transition:none}}
+/* ── dans le PDF : le livret = pages A5 (148,5 x 210 mm) mises par deux sur des feuilles A4 couchées ── */
+@media print{
+  .ck1-sh{display:flex;width:297mm;height:209.6mm;overflow:hidden;page-break-after:always;break-after:page}
+  .ck1-sh:last-child{page-break-after:auto;break-after:auto}
+  .ck1-sh .pg{page-break-after:auto;break-after:auto}
+}
+.pg.pf2.pf-a5{width:148.5mm;height:209.6mm;min-height:0;padding:10mm 10mm 17mm;overflow:hidden;flex:none}
+.pg.pf2.pf-a5 .pf-frm{left:5mm;right:5mm;top:5mm;bottom:5mm}
+.pg.pf2.pf-a5 .pf-side{display:none}
+.pg.pf2.pf-a5 .pf-foot{bottom:8mm;left:10mm;right:10mm}
+.pg.pf2.pf-a5.pf-blank{background:var(--p-bg)}
+.pf-a5 .pf2-pn{width:60px}
+.pf-a5 .pf2-line{flex-wrap:wrap;gap:6px 12px}
+.pf-a5 .pf2-way{margin-left:0}
+.pf-a5 .pf-toc-h{padding:16px 18px}.pf-a5 .pf-toc-h h2{font-size:24px}
+.pf2-tip b{color:var(--p-acc-txt)}
+.pf2-tip span{flex:1;min-width:0}
+/* les pastilles Capo / Tempo du PDF : le Profil a aussi des .pf-chip (39-medi-defis.css), on remet celles du PDF (08/12) */
+.pg .pf-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.pg .pf-chip{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 12px;border-radius:14px;border:1.2px solid var(--p-chip-bd);background:var(--p-card);color:var(--p-mist);font:500 12.5px var(--sans);cursor:auto}
+.pg.pf2 .pf2-h .pf-chips{margin:0}.pg.pf2 .pf2-h .pf-chip{height:24px;padding:0 10px;font-size:12px}
+@media print{#fh-pop{display:none!important}}
+/* 08/12 (Lucas) : en deux temps, épuré. 1. les fiches ; 2. que faire */
+.ck1 .ck1-s2{display:none}
+.ck1.st2 .ck1-s1{display:none}
+.ck1.st2 .ck1-s2{display:flex;flex-direction:column;gap:10px}
+.ck1-s1{display:flex;flex-direction:column;gap:10px}
+.ck1-h2{justify-content:flex-start;gap:6px}
+.ck1-bk{width:44px;height:44px;margin-left:-10px;border:0;border-radius:22px;background:none;color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ck1-bk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ck1 .ck1-opt .ck1-lb small{display:none}
+/* 09/12 (choix 1A) : écran 1 = la grande liste presque plein écran, avec une recherche */
+.sh-box.ck1:not(.st2){height:92vh;max-height:92vh;display:flex;flex-direction:column}
+.ck1:not(.st2) .ck1-s1{flex:1;min-height:0}
+.ck1 .ck1-list{flex:1;min-height:0;max-height:none}
+.ck1 .ck1-list .fh-it{min-height:72px;padding:8px 10px}
+.ck1 .ck1-list .fh-it>:first-child,.ck1 .ck1-list .fh-it>:first-child img,.ck1 .ck1-list .fh-it>svg:first-child{width:56px!important;height:56px!important}
+.ck1 .ck1-list .fh-it b{font-size:16.5px}.ck1 .ck1-list .fh-it small{font-size:13px}
+.ck1 .ck1-list .fh-it[hidden]{display:none}
+.ck1-srch{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;border-radius:23px;background:var(--card2)}
+.ck1-srch svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--cream3);stroke-width:2;stroke-linecap:round}
+.ck1-srch input{flex:1;min-width:0;border:0;background:none;color:var(--cream);font:500 15px var(--sans);outline:none}
+/* 09/12 (choix 2C) : les options en tuiles dessinées */
+.ck1-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ck1-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:78px;padding:6px 4px;border:0;border-radius:16px;background:var(--card2);color:var(--cream3);font:700 12.5px/1.2 var(--sans);text-align:center;cursor:pointer;transition:background .2s,color .2s}
+.ck1-tile>svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ck1-tile.on{background:var(--cream);color:var(--ink)}
+.ck1-tile.off{opacity:.35;pointer-events:none}
+.ck1-tk{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;background:var(--card3);display:grid;place-items:center}
+.ck1-tk svg{width:12px;height:12px;fill:none;stroke:var(--card3);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ck1-tile.on .ck1-tk{background:var(--gold)}.ck1-tile.on .ck1-tk svg{stroke:var(--ink)}
+/* 09/12 (choix 9) : « Ta fiche en PDF » = la même fenêtre, ouverte sur l'étape 2 */
+.ck1-more{display:none;margin-left:auto;min-height:44px;padding:0 14px;border-radius:22px;border:0;background:var(--card2);color:var(--cream);font:700 13px var(--sans);cursor:pointer;flex:none}
+.ck1.one .ck1-more{display:block}.ck1.one .ck1-bk{display:none}
+.ck1-h2 h3{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 09/12 (choix 10) : l'aperçu du livret par doubles pages */
+.ck1-pv.liv{max-height:none;-webkit-mask-image:none;mask-image:none;border:0;overflow:visible;border-radius:0}
+.ck1-lsay{margin-bottom:8px}
+.ck1-sprs{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.ck1-spr{flex:none;display:flex;gap:2px;scroll-snap-align:start;filter:drop-shadow(0 4px 10px #0008)}
+.ck1-lp.no{visibility:hidden}
+.ck1-lh{font:500 12px var(--sans);color:var(--cream3);margin:4px 2px 0}
+/* le livret : la page laissée blanche pour qu'un morceau de deux pages tombe face à face */
+.pf-blank{display:flex;align-items:center;justify-content:center}
+.pf-blank-t{font:600 15px var(--sans);color:var(--p-mist);opacity:.5}
+/* 09/12 (choix 1) : les effets d'un accord en petit dessin sous son doigté ; à l'encre noire en noir et blanc */
+.pf-fx{display:block;margin-top:2px}.pf-fx .ea-mini{display:block;margin:0 auto}
+.pg.pf-nb .ea-mini path{stroke:#aaa}.pg.pf-nb .ea-mini path.g{stroke:#111;stroke-width:1.2}.pg.pf-nb .ea-mini circle{fill:#111}.pg.pf-nb .ea-mini circle.w{fill:#fff;stroke:#111;stroke-width:.9}

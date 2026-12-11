@@ -1,0 +1,60 @@
+/* 08/12, choix de Lucas : O1, T1, VC1, S1 (39-9999994-choix-0812.js) */
+/* O1 : Ouvrir | Retirer */
+.dvv-b2 .o1-sp{flex:1;min-width:0;display:flex;height:52px;border-radius:26px;background:var(--bulle);color:var(--bulle-ink);overflow:hidden}
+.dvv-b2 .o1-sp .ds-add.o1-o{flex:1;min-width:0;height:52px;border-radius:0;background:none;margin:0}
+.dvv-b2 .o1-x{flex:none;width:92px;height:52px;border:0;border-left:2px solid var(--bg);border-radius:0;background:none;color:var(--bulle-ink);font:700 13px var(--sans);cursor:pointer}
+#toast.toast{transition:transform .3s,opacity .3s,bottom .2s}
+
+/* T1 : une seule ligne en haut du métronome et de l'accordeur */
+.t1-back{display:none;width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--cream);align-items:center;justify-content:center;flex:none;cursor:pointer;margin:0 2px 0 -10px}
+.t1-back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:899px){
+  body.mtx-m1 .t1-back,body.mtx-tn .t1-back{display:flex}
+  body.mtx-m1 .m1-top{display:none}
+  /* sans la barre du haut de M1, Médi ne remonte plus sous le titre ; la page est centrée entre le titre et la barre du bas */
+  body.mtx-m1 .m1-mb,body.mtx-m1 .m1-medi{margin-top:0}
+  body.mtx-m1 .m1{display:flex;flex-direction:column;justify-content:center;height:calc(100dvh - 142px);padding-top:0;padding-bottom:0;box-sizing:border-box;overflow:hidden}
+  body.mtx-m1 .m1 .m1-rs{margin-top:4px}
+  body.mtx-tn .tn-top .tn-back{display:none}
+}
+/* métronome sur les petits écrans : tout tient entre le titre et la barre du bas */
+@media(max-width:899px) and (max-height:700px){
+  body.mtx-m1 .m1-medi svg.medi{width:52px;height:54px}
+  body.mtx-m1 .m1-pa{width:26px;height:26px}
+  body.mtx-m1 .m1-bpm{margin:2px 0}
+  body.mtx-m1 .m1-big b{font-size:40px}
+  body.mtx-m1 .m1-beats{margin:6px 0 2px}
+  body.mtx-m1 .m1-chips{margin:6px 0}
+  body.mtx-m1 .m1-chips button{min-height:40px}
+}
+/* VC1 : le cadre prend la forme de la vidéo */
+.fp-vid.vc1{margin-left:auto;margin-right:auto}
+.fp-vid.vc1-h{width:min(100%,calc(58vh * var(--vr)));max-width:100%}
+.fp-vid.sm.vc1-h{width:min(100%,calc(34vh * var(--vr)))}
+video[controls]{display:block;max-width:100%;max-height:62vh;margin:0 auto}
+
+/* S1 : essayer une couleur spéciale */
+.mp-stage{position:relative}
+.s1-tag{position:absolute;top:10px;left:10px;background:var(--bulle);color:var(--bulle-ink);font:800 12px var(--sans);border-radius:10px;padding:2px 9px}
+.s1-bar{display:flex;gap:8px;margin:10px 0 4px}.s1-bar .mp-btn{flex:1;min-height:44px}
+
+/* lecteur fixe (sans prise) : plus de petit Médi aux deux flèches, rien à changer */
+.flr-tg.fx{display:none}
+/* la bulle de Médi prenait la moitié de l'écran (right:50%) : elle prend la largeur de son texte */
+@media(max-width:899px){#toast.toast.mt{width:max-content;max-width:calc(100vw - 32px)}}
+
+/* 08/12, vérification (testeur) */
+/* accordeur sur les petits écrans : le cadran rétrécit pour que les six cordes restent au-dessus de la barre du bas */
+@media(max-width:899px) and (max-height:760px){
+  body.mtx-tn .tn{gap:8px;padding-bottom:0}
+  body.mtx-tn .tn-stage{width:min(350px,100%,calc((100dvh - 400px) * 350 / 236))}
+  body.mtx-tn .tn-note{min-height:56px}
+  body.mtx-tn .tn-strings button{height:56px}
+}
+/* métronome : zones de toucher de 44 px même quand la page se serre */
+body.mtx-m1 .m1-chips button,body.mtx-m1 .m1-tap{min-height:44px}
+.mtx-x::after{content:'';position:absolute;inset:-14px}
+.mtx-x{z-index:1}
+/* Accords / Arpège : la pilule reste fine, la zone de toucher fait 44 px */
+.arb-sw button{position:relative}
+.arb-sw button::after{content:'';position:absolute;left:0;right:0;top:-8px;bottom:-8px}

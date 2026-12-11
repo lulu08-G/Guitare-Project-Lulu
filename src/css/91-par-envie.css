@@ -1,0 +1,21 @@
+/* 10/12 : Découvrir, « Par envie » (tuiles + Médi des thèmes) et « Les artistes les plus joués » (39-99999993-par-envie.js) */
+.gp{gap:12px}
+.gp-row>button{width:96px}
+.gp-row>button.in{animation:gpIn .4s cubic-bezier(.3,1.3,.5,1) both;animation-delay:calc(var(--i)*40ms)}
+@keyframes gpIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.gp-tag{align-self:flex-start;margin-top:3px;font:600 10.5px Inter,sans-serif;color:var(--gold)}
+.gp-sz{font:700 11px Inter,sans-serif;color:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:1px 7px;white-space:nowrap;align-self:center}
+.gp2{overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;display:grid;grid-auto-flow:column;grid-template-rows:78px;grid-auto-columns:164px;gap:8px}
+.gp2-t{all:unset;cursor:pointer;position:relative;overflow:hidden;border-radius:10px;background:var(--card2);padding:10px 12px;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.gp2-t b{font:800 15px/1.1 var(--display);color:var(--cream);max-width:88px}
+.gp2-t .gp-sz{align-self:flex-start;font-size:10px}
+.gp2-cv{position:absolute;right:-14px;bottom:-12px;transform:rotate(22deg);line-height:0;box-shadow:0 4px 14px #000a;border-radius:8px}
+.gp2-t.on{box-shadow:inset 0 0 0 2px var(--gold)}
+.gp-poch{display:block}
+.gp2-ln{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:14px 0 2px;font:500 13px Inter,sans-serif;color:var(--cream3)}
+.gp2-ln b{font:800 15px var(--display);color:var(--cream)}
+.gp2-ln .gp-sz{font-size:10px}
+.ga-t .moc,.ga-t>svg,.ga-t>span:first-child{border-radius:18px}
+.ga-t.on b{color:var(--gold)}
+.ga-ln{margin-top:4px}
+.gp2::-webkit-scrollbar{display:none}

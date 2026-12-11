@@ -7,7 +7,7 @@
      gardée 7 jours par morceau (gms_shorts) pour ne pas user la clé ; la version des stores passera par notre serveur (une recherche par morceau) ;
    - les liens que tu colles sur cette page (gms_shorts_lnk, par morceau) et les tutos YouTube de tes fiches de ce morceau ;
    - sinon : « Chercher sur YouTube » (ouvre la recherche) et « Coller un lien ». Rien d'inventé.
-   Toucher un Short : il se lit ici (lecteur officiel de YouTube, sans cookies). Un lien TikTok / Instagram s'ouvre dans son appli. */
+   Toucher un Short : il se lit ici (lecteur officiel de YouTube). Un lien TikTok / Instagram s'ouvre dans son appli. */
 const DVS = {sk: '', s: null};
 const dvsCache = () => LS.get('gms_shorts', {});
 const dvsLnk = () => LS.get('gms_shorts_lnk', {});
@@ -51,7 +51,7 @@ function dvsYT() { const s = DVS.s; if (!s) return; window.open('https://www.you
 function dvsPlay(j) {
   const v = DVS.l && DVS.l[j]; if (!v) return;
   if (!v.id) { const u = safeUrl(v.url); if (u) window.open(u, '_blank', 'noopener'); return; }
-  dpOpen('dvs-play', `<div class="dvs-vid"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="${esc(v.t || 'Short YouTube')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>${v.t ? `<p class="dvs-vt">${esc(v.t)}</p>` : ''}`, 'mp-full dvs-pov');
+  dpOpen('dvs-play', `<div class="dvs-vid"><iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="${esc(v.t || 'Short YouTube')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>${v.t ? `<p class="dvs-vt">${esc(v.t)}</p>` : ''}`, 'mp-full dvs-pov');
 }
 function dvsPaste() {
   dpOpen('dvs-lk', `<div class="mo-say">${mediSVG('curieuse', {size: 40})}<div><p>Colle le lien d’un Short, d’un TikTok ou d’un Instagram : il restera sur la page de ce morceau.</p></div></div>
@@ -76,9 +76,9 @@ async function dvsAdd() {
       const ov = $('ds-song'), db = ov && ov.querySelector('.dp-b'), sec = db && db.querySelector('.dvv-sec'); if (!sec) return r;
       DVS.s = s; DVS.sk = s.k || moKey(s.t, s.a);
       ov.classList.add('dvs-on');
-      db.querySelectorAll('.mo-wide, .ds-last').forEach(e => e.remove());   // « Créer ma version » passe dans le bloc du bas ; les tutos, dans la rangée du haut
+      db.querySelectorAll('.mo-wide, .ds-last').forEach(e => e.remove());   // « Créer ma version » passe dans le bloc du bas (09/12, bas C : une pilule avec Médi dedans) ; les tutos, dans la rangée du haut
       sec.insertAdjacentHTML('beforebegin', `<section class="ds-sec dvs-sec"><div class="ds-sh"><h2>Apprendre en 1 minute</h2><small>Shorts YouTube</small></div><div class="dvs-row" id="dvs-row"></div></section>`);
-      ov.querySelector('.dp-in').insertAdjacentHTML('beforeend', `<div class="dvs-dock"><span class="dvs-md">${mediSVG('contente', {size: 46})}</span><button type="button" class="dvs-cr" onclick="moCreate(${moArg({...s, k: DVS.sk})})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5h3.8L19 8.8 15.2 5 4.5 15.7z"/></svg>Créer ma version</button></div>`);
+      ov.querySelector('.dp-in').insertAdjacentHTML('beforeend', `<div class="dvs-dock dvs-c"><button type="button" class="dvs-pill" onclick="moCreate(${moArg({...s, k: DVS.sk})})"><span class="dvs-pm">${mediSVG('contente', {size: 34, anim: 'still'})}</span>Créer ma version</button></div>`);
       const LB = {lk: 'Les plus aimées', si: 'Simples', pr: 'Avec prise'};   // V4a : des puces plus courtes
       db.querySelectorAll('.dvv-chips button').forEach(b => { if (LB[b.dataset.m]) b.textContent = LB[b.dataset.m]; });
       dvsRow();

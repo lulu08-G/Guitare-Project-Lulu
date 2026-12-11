@@ -19,22 +19,8 @@
 .cof-rb{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:56px;padding:2px 4px;border:0;background:none;color:inherit;text-align:left;cursor:pointer;border-radius:16px}
 .cof-rb:active{transform:scale(.97)}
 .cof-rb .rd{position:relative;flex:none;display:flex}
-.cof-rb .rd em{position:absolute;right:-3px;bottom:1px;width:16px;height:16px;border-radius:8px;background:var(--terra);border:2.5px solid var(--cream);animation:cofPulse 1.6s ease-in-out infinite}
-@keyframes cofPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 .cof-rb b{display:block;font:800 19px var(--display)}
 .cof-rb small{display:block;font:500 12.5px var(--sans);color:var(--cream4)}
-.cof-seg{flex:none;display:flex;background:var(--cream2);border-radius:18px;padding:3px}
-.cof-seg button{min-height:38px;min-width:44px;padding:0 10px;border:0;border-radius:15px;background:none;font:700 12px var(--sans);color:var(--bg);cursor:pointer}
-.cof-seg button.on{background:var(--bg);color:var(--cream)}
-/* les prises, par jour */
-.cof-t{margin:22px 2px 0;font:800 20px var(--display);color:var(--cream)}
-.cof-day{font:700 13px var(--sans);color:var(--cream3);margin:14px 2px 8px}
-.cof-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.cof-g .fp-po{padding:5px 5px 8px;border-radius:16px}
-.cof-g .fp-th{height:auto;aspect-ratio:1;border-radius:12px}
-.cof-g .fp-po b{font-size:12.5px}
-.cof .fp-empty{margin-top:10px}
-.cof-lab{display:block;margin:26px auto 0;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:none;color:var(--cream3);font:600 13px var(--sans);cursor:pointer}
 /* relier une prise */
 .cof-sh .cof-nm{display:block;width:100%}
 .cof-ll{margin:16px 2px 2px;font:700 13px var(--sans);color:var(--cream3)}
@@ -62,4 +48,4 @@
 .cof-shs button>:first-child{width:56px;height:56px;border-radius:12px;overflow:hidden}
 .cof-shs b{width:100%;font:600 11.5px var(--sans);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cof-ok{display:block;width:100%;min-height:50px;margin-top:16px;border-radius:25px;font-size:16px}
-@media(prefers-reduced-motion:reduce){.cof-met .tbx-tick,.cof-rb .rd em{animation:none}}
+@media(prefers-reduced-motion:reduce){.cof-met .tbx-tick{animation:none}}

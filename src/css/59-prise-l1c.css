@@ -1,9 +1,8 @@
 /* 03/12 — le lecteur d'une prise, L1C (bêta) */
 #fp-pop.l1c{padding-top:12px}
 .l1c-top{display:flex;align-items:center;gap:10px;padding-right:46px;margin-bottom:12px}
-.l1c-md{flex:none;display:flex}
 .l1c-bb{position:relative;flex:1;min-width:0;display:flex;justify-content:space-between;padding:2px 4px;border-radius:18px;background:var(--bulle);color:var(--bulle-ink)}
-.l1c-bb::before{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:0;border-right-color:var(--bulle)}
+.l1c-bb::before{display:none;content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:0;border-right-color:var(--bulle)}
 .l1c-t{flex:1;min-width:0;max-width:48px;height:44px;border:0;border-radius:14px;background:none;color:var(--bulle-ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .l1c-t svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .l1c-t svg .fi{fill:currentColor;stroke:none}

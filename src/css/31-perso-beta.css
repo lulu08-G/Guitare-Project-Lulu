@@ -261,3 +261,46 @@ body.beta #sv-more,body.beta #v-sheet .pv-take{display:none}
 .fp-act .fp-ic{width:18px;height:18px}
 .fp-act:active{background:var(--card3)}.fp-act.del{color:#e88b7e}
 .fp-ph .fp-nm+small{display:block;margin-top:1px}
+/* abandonner une prise : Médi demande d'abord (11/12) ; toucher à côté de l'enregistreur fait signe à la croix */
+#rq-ask{position:fixed;inset:0;z-index:990;display:none;align-items:flex-end;justify-content:center;background:rgba(5,4,6,.78)}
+#rq-ask.on{display:flex}
+@media(min-width:900px){#rq-ask{align-items:center}}
+.fp-px.nudge{animation:fpNudge .5s cubic-bezier(.3,1.3,.5,1)}
+@keyframes fpNudge{0%,100%{transform:none}30%{transform:scale(1.3)}60%{transform:scale(.9)}}
+@media(prefers-reduced-motion:reduce){.fp-px.nudge{animation:none}}
+/* s'enregistrer avec la fiche sous les yeux (11/12) : A1, l'enregistreur audio en bas ; V1, la caméra dans un coin */
+#fp-dim.dock{background:transparent;animation:none;touch-action:none}
+.fp-pop.fp-dock{left:0;right:0;bottom:0;top:auto;width:auto;max-width:560px;margin:0 auto;border-radius:26px 26px 0 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:60px minmax(0,1fr) 66px;grid-template-areas:"hd hd hd" "md lv st";column-gap:10px;row-gap:2px;box-shadow:0 -12px 30px rgba(0,0,0,.5);animation:fpDockIn .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes fpDockIn{from{transform:translateY(100%)}to{transform:none}}
+.fp-dock>.fp-rr:first-child{grid-area:hd;padding-right:40px;min-height:30px}
+.fp-dock>.fp-cnt{grid-area:md;height:66px;padding-bottom:4px;align-self:end}
+.fp-dock .fp-cm{width:46px;height:48px}
+.fp-dock .fp-shd{width:38px;margin-left:-19px;bottom:2px}
+.fp-dock .fp-rg{width:52px;margin-left:-26px;bottom:-2px}
+.fp-dock .fp-n{bottom:54px}
+.fp-dock>.fp-go{grid-area:lv;align-self:center;margin:0;text-align:left;line-height:1.35}
+.fp-dock>.fp-live{grid-area:lv;align-self:center;opacity:0;transition:opacity .3s}
+.fp-dock.go>.fp-live{opacity:1}.fp-dock.go>.fp-go{display:none}
+.fp-dock>.fp-rr.c{grid-area:st;justify-content:center;align-self:center}
+.fp-dock .fp-stop .fp-recm{width:56px;height:56px}
+.fp-pop.fp-dock::before{display:none}
+.fp-dsp{height:220px;pointer-events:none}
+.part-card.fp-hl{outline:2px solid var(--gold);outline-offset:3px}
+#fp-cam .fp-ctl{display:none}
+#fp-cam.v1{background:transparent;padding:0;pointer-events:none}
+#fp-cam.v1>*{pointer-events:auto}
+#fp-cam.v1 .fp-shield{position:fixed;inset:0;z-index:0;touch-action:none}
+#fp-cam.v1 .fp-ctop{position:fixed;left:0;right:0;top:0;z-index:3;height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0 8px;box-sizing:border-box;background:var(--bg);border-bottom:1px solid var(--border2);gap:6px;justify-content:flex-start}
+#fp-cam.v1 .fp-ctl{display:block;flex:1;min-width:0;font:800 16px var(--display);color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fp-cam.v1 .fp-x{width:44px;height:44px;background:transparent}
+#fp-cam.v1 .fp-time{text-shadow:none;margin-left:auto;font-size:18px}
+#fp-cam.v1 video{position:fixed;inset:auto;right:12px;top:calc(66px + env(safe-area-inset-top));width:96px;height:128px;border-radius:18px;z-index:3;box-shadow:0 0 0 2px var(--card2),0 10px 24px rgba(0,0,0,.5);touch-action:none;cursor:grab;background:#000}
+#fp-cam.v1 .fp-cbot{position:fixed;left:0;right:0;bottom:0;z-index:3;height:calc(104px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;background:var(--card2);border-radius:26px 26px 0 0;box-shadow:0 -12px 30px rgba(0,0,0,.5)}
+#fp-cam.v1>.fp-cnt{position:fixed;left:10px;right:auto;width:70px;bottom:calc(16px + env(safe-area-inset-bottom));height:84px;z-index:4;pointer-events:none}
+#fp-cam.v1>.fp-cnt .fp-cm{width:48px;height:50px}
+#fp-cam.v1>.fp-cnt .fp-shd{width:40px;margin-left:-20px}
+#fp-cam.v1>.fp-cnt .fp-n{bottom:62px;font-size:28px}#fp-cam.v1>.fp-cnt .fp-n.big{font-size:34px}
+#fp-cam.v1.rec>.fp-cnt{opacity:1;transform:none}
+#fp-cam.v1 .fp-corner{display:none}
+#fp-cam.v1 .fp-stop .fp-recm{width:68px;height:68px}
+
