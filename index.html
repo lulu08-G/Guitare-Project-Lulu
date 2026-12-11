@@ -3769,6 +3769,13 @@ body.beta #sv-more,body.beta #v-sheet .pv-take{display:none}
 .fp-act .fp-ic{width:18px;height:18px}
 .fp-act:active{background:var(--card3)}.fp-act.del{color:#e88b7e}
 .fp-ph .fp-nm+small{display:block;margin-top:1px}
+/* abandonner une prise : Médi demande d'abord (11/12) ; toucher à côté de l'enregistreur fait signe à la croix */
+#rq-ask{position:fixed;inset:0;z-index:990;display:none;align-items:flex-end;justify-content:center;background:rgba(5,4,6,.78)}
+#rq-ask.on{display:flex}
+@media(min-width:900px){#rq-ask{align-items:center}}
+.fp-px.nudge{animation:fpNudge .5s cubic-bezier(.3,1.3,.5,1)}
+@keyframes fpNudge{0%,100%{transform:none}30%{transform:scale(1.3)}60%{transform:scale(.9)}}
+@media(prefers-reduced-motion:reduce){.fp-px.nudge{animation:none}}
 /* ═══════ QUITTER L'ÉDITEUR SANS AVOIR ENREGISTRÉ (Lucas, 27/11) : 23-6-retour-actualiser.js ═══════ */
 .edl{position:fixed;inset:0;z-index:970;background:rgba(10,9,11,.6);display:flex;align-items:flex-end;justify-content:center;animation:edlFade .25s both}
 .edl-box{width:100%;max-width:480px;box-sizing:border-box;background:var(--card);border-radius:26px 26px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;animation:edlUp .35s cubic-bezier(.2,.9,.3,1) both}
@@ -13556,8 +13563,8 @@ function navPush(v) {
 // ce qui est ouvert par-dessus l'écran : on le ferme (true si quelque chose a été fermé)
 function navCloseTop() {
   if ($('ed-leave')) { edLeaveClose(); return true; }
-  if ($('fp-cam')) { fpCamClose(); return true; }
-  if ($('fp-pop')) { fpPopClose(); return true; }
+  if ($('fp-cam')) { fpCamX(); return true; }
+  if ($('fp-pop')) { fpXClose(); return true; }
   if ($('cma')) { cmaClose(); return true; }
   { const o = [...document.querySelectorAll('.dp-ov:not(.off)')].pop(); if (o) { dpClose(o); return true; } }   // grandes bulles du profil, de Découvrir, des défis, de Médi (bêta)
   if ($('cr-pre')) { if (CR.pre && CR.pre.step === 2) { CR.pre.step = 1; crPreRender(); } else crPreClose(); return true; }
@@ -18553,13 +18560,13 @@ async function fpSave() { cur.updatedAt = Date.now(); await DB.put('sheets', clo
 
 /* ── l'infobulle (une prise, l'enregistreur) ── */
 // la petite croix en haut à droite de chaque infobulle (Lucas, 28/11 : toucher à côté n'est pas instinctif)
-const FP_X = `<button type="button" class="fp-px" onclick="fpPopClose()" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>`;
+const FP_X = `<button type="button" class="fp-px" onclick="fpXClose()" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>`;
 function fpPopOpen(anchor, html, cls) {
   anchor = anchor || $('fp-perso') || document.body; html += FP_X;
   const old = $('fp-pop');
   if (old && FP.anchor === anchor && !FP.R) { fpPlStop(); old.className = 'fp-pop swap ' + (cls || ''); old.innerHTML = html; fpPlace(); return old; }
   fpPopClose(true);
-  const d = document.createElement('div'); d.id = 'fp-dim'; d.onclick = () => fpPopClose(); document.body.appendChild(d);
+  const d = document.createElement('div'); d.id = 'fp-dim'; d.onclick = fpDimTap; document.body.appendChild(d);
   const p = document.createElement('div'); p.id = 'fp-pop'; p.className = 'fp-pop ' + (cls || ''); p.setAttribute('role', 'dialog'); p.innerHTML = html;
   document.body.appendChild(p);
   FP.anchor = anchor; FP.adj = false;
@@ -18615,7 +18622,7 @@ addEventListener('scroll', () => { const p = $('fp-pop'); if (p && !p.classList.
 const fpNoScroll = e => { const p = $('fp-pop') || $('ft'); if (!p || $('fp-cam')) return; if (e.type !== 'keydown' && e.target.closest && (e.target.closest('#ft-body') || e.target.closest('#fp-pop') && p.scrollHeight > p.clientHeight + 2)) return; if (e.type === 'keydown' && (!/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key) || /INPUT|TEXTAREA/.test(e.target.tagName))) return; e.preventDefault(); };
 addEventListener('touchmove', fpNoScroll, {passive: false}); addEventListener('wheel', fpNoScroll, {passive: false}); addEventListener('keydown', fpNoScroll);
 addEventListener('resize', () => { if ($('fp-pop')) fpPlace(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && $('fp-pop')) fpPopClose(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && ($('fp-pop') || rqOpen())) fpXClose(); });
 function fpPopClose(quiet) {
   fpPlStop();
   if (FP.R && !FP.R.cam) fpRecAbort();
@@ -18623,6 +18630,36 @@ function fpPopClose(quiet) {
   if (p) p.remove(); if (d) d.remove();
   FP.anchor = null; FP.T = null;
 }
+// rien ne part sans le vouloir (Lucas, 11/12 : « 2 minutes, la meilleure de sa vie, paf, tout est supprimé ») :
+// l'enregistreur ouvert, toucher à côté ne ferme plus rien (la croix fait signe) ; une prise en cours ou pas encore gardée,
+// la croix et le retour du téléphone demandent d'abord à Médi
+const fpRisk = () => { const R = FP.R; return R && (R.stage === 'rec' || R.stage === 'after') ? R : null; };
+function fpDimTap() {
+  if (!FP.R) { fpPopClose(); return; }
+  const x = document.querySelector('#fp-pop .fp-px'); if (x) { x.classList.remove('nudge'); void x.offsetWidth; x.classList.add('nudge'); }
+}
+function fpXClose() {
+  if (rqOpen()) { rqAskClose(); return; }
+  if (fpRisk()) { rqAsk(() => { fpRecAbort(); fpPopClose(); }); return; }
+  fpPopClose();
+}
+function fpCamX() {
+  if (rqOpen()) { rqAskClose(); return; }
+  if (fpRisk()) { rqAsk(() => fpCamClose()); return; }
+  fpCamClose();
+}
+const rqOpen = () => { const m = $('rq-ask'); return !!(m && m.classList.contains('on')); };
+function rqAsk(quit) {
+  const k = FP.R ? FP.R.kind : '', what = k === 'rh' ? 'ton rythme' : k === 'video' ? 'ta vidéo' : 'ton audio';
+  let m = $('rq-ask');
+  if (!m) { m = document.createElement('div'); m.id = 'rq-ask'; m.setAttribute('role', 'alertdialog'); m.setAttribute('aria-modal', 'true'); m.addEventListener('click', e => { if (e.target === m) rqAskClose(); }); document.body.appendChild(m); }
+  m.innerHTML = `<div class="sh-box fh-askb">${mediSVG('curieuse', {size: 60, anim: 'still'})}<p class="bulle">Tu abandonnes ${what} ? Rien ne sera gardé.</p>
+    <div class="fh-btns"><button type="button" class="mp-btn dk" onclick="rqAskClose()">Continuer</button><button type="button" class="mp-btn fh-go" onclick="rqQuit()">Abandonner</button></div></div>`;
+  FP.quit = quit; m.classList.add('on');
+  const b = m.querySelector('.mp-btn.dk'); if (b) b.focus();
+}
+function rqAskClose() { const m = $('rq-ask'); if (m) m.classList.remove('on'); FP.quit = null; }
+function rqQuit() { const q = FP.quit; rqAskClose(); if (q) q(); }
 // le tempo de lecture : Médi glisse sur la barre ; le petit trait = le tempo d'origine
 const FP_R0 = .5, FP_R1 = 1.25;
 const fpTempoHTML = () => `<div class="fp-tempo"><span class="l">Tempo</span><div class="fp-sl" role="slider" tabindex="0" aria-label="Tempo de lecture" aria-valuemin="50" aria-valuemax="125" onpointerdown="fpTempoDown(event)" onkeydown="fpTempoKey(event)"><i class="tr"></i><i class="tf"></i><i class="o" style="left:${((1 - FP_R0) / (FP_R1 - FP_R0) * 100).toFixed(1)}%"></i><span class="th">${fpMedi('')}</span></div><b class="v"></b></div>`;
@@ -18966,7 +19003,7 @@ async function fpCamOpen() {
   fpPopClose();
   if (!window.MediaRecorder || !navigator.mediaDevices) { fpCamFile(); return; }
   const ov = document.createElement('div'); ov.id = 'fp-cam'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Filmer une prise');
-  ov.innerHTML = `<video autoplay muted playsinline></video><div class="fp-ctop"><button type="button" class="fp-x" onclick="fpCamClose()" aria-label="Fermer">×</button><span class="fp-time"><i></i><b>0:00</b></span></div>
+  ov.innerHTML = `<video autoplay muted playsinline></video><div class="fp-ctop"><button type="button" class="fp-x" onclick="fpCamX()" aria-label="Fermer">×</button><span class="fp-time"><i></i><b>0:00</b></span></div>
     ${fpCountHTML('big')}<span class="fp-corner">${fpMedi('fp-cm listen', `<g class="eo">${FP_EYES}</g><g class="ec">${FP_SHUT}</g>`)}</span>
     <div class="fp-cbot"><button type="button" class="fp-sm" onclick="fpCamFlip()" aria-label="Retourner la caméra">${fpI('flip')}</button><button type="button" class="fp-stop" onclick="fpCamGo()" aria-label="Enregistrer">${FP_RECM}</button><span class="fp-sm hid"></span></div>`;
   document.body.appendChild(ov);
@@ -25323,6 +25360,9 @@ const MTX_X = '<i class="mtx-x" aria-hidden="true"><svg viewBox="0 0 24 24"><pat
    - Filet : toute autre fenêtre ouverte (role="dialog" visible) se ferme par son bouton Fermer / Retour / ×.
    - Toutes les feuilles qui montent du bas se baissent au doigt (quand leur contenu est tout en haut). */
 const NAVX = [
+  ['#rq-ask.on', () => rqAskClose()],   // l'enregistreur demande avant d'abandonner (11/12) : le retour = Continuer
+  ['#fp-cam', () => fpCamX()],
+  ['#fp-pop', () => fpXClose()],
   ['#shv.on', () => shvClose()],
   ['#rf-sh', () => rfClose()],
   ['#cof-sh', () => cofLinkClose()],
@@ -25352,7 +25392,7 @@ function navxGeneric() {
 }; }
 
 /* ── les feuilles du bas se baissent au doigt ── */
-const NAVX_SW = [['#sh-pop .sh-box', () => shClose()], ['#fh-pop .sh-box', () => fhClose()], ['#fh-ask .sh-box', () => fhAskClose()],
+const NAVX_SW = [['#rq-ask .sh-box', () => rqAskClose()], ['#sh-pop .sh-box', () => shClose()], ['#fh-pop .sh-box', () => fhClose()], ['#fh-ask .sh-box', () => fhAskClose()],
   ['#fs-grp .fsg-box', () => fsGroupsClose()], ['#cof-sh', () => cofLinkClose()], ['#create-ask .ca-box', () => createAskClose()],
   ['.dp-ov .dp-in', el => dpClose(el.closest('.dp-ov'))]];   // réglages, mes défis, choisir son Médi…
 function navxSwipe(el, close) {

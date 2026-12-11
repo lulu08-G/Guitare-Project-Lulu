@@ -167,13 +167,13 @@ async function fpSave() { cur.updatedAt = Date.now(); await DB.put('sheets', clo
 
 /* ── l'infobulle (une prise, l'enregistreur) ── */
 // la petite croix en haut à droite de chaque infobulle (Lucas, 28/11 : toucher à côté n'est pas instinctif)
-const FP_X = `<button type="button" class="fp-px" onclick="fpPopClose()" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>`;
+const FP_X = `<button type="button" class="fp-px" onclick="fpXClose()" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>`;
 function fpPopOpen(anchor, html, cls) {
   anchor = anchor || $('fp-perso') || document.body; html += FP_X;
   const old = $('fp-pop');
   if (old && FP.anchor === anchor && !FP.R) { fpPlStop(); old.className = 'fp-pop swap ' + (cls || ''); old.innerHTML = html; fpPlace(); return old; }
   fpPopClose(true);
-  const d = document.createElement('div'); d.id = 'fp-dim'; d.onclick = () => fpPopClose(); document.body.appendChild(d);
+  const d = document.createElement('div'); d.id = 'fp-dim'; d.onclick = fpDimTap; document.body.appendChild(d);
   const p = document.createElement('div'); p.id = 'fp-pop'; p.className = 'fp-pop ' + (cls || ''); p.setAttribute('role', 'dialog'); p.innerHTML = html;
   document.body.appendChild(p);
   FP.anchor = anchor; FP.adj = false;
@@ -229,7 +229,7 @@ addEventListener('scroll', () => { const p = $('fp-pop'); if (p && !p.classList.
 const fpNoScroll = e => { const p = $('fp-pop') || $('ft'); if (!p || $('fp-cam')) return; if (e.type !== 'keydown' && e.target.closest && (e.target.closest('#ft-body') || e.target.closest('#fp-pop') && p.scrollHeight > p.clientHeight + 2)) return; if (e.type === 'keydown' && (!/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key) || /INPUT|TEXTAREA/.test(e.target.tagName))) return; e.preventDefault(); };
 addEventListener('touchmove', fpNoScroll, {passive: false}); addEventListener('wheel', fpNoScroll, {passive: false}); addEventListener('keydown', fpNoScroll);
 addEventListener('resize', () => { if ($('fp-pop')) fpPlace(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && $('fp-pop')) fpPopClose(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && ($('fp-pop') || rqOpen())) fpXClose(); });
 function fpPopClose(quiet) {
   fpPlStop();
   if (FP.R && !FP.R.cam) fpRecAbort();
@@ -237,6 +237,36 @@ function fpPopClose(quiet) {
   if (p) p.remove(); if (d) d.remove();
   FP.anchor = null; FP.T = null;
 }
+// rien ne part sans le vouloir (Lucas, 11/12 : « 2 minutes, la meilleure de sa vie, paf, tout est supprimé ») :
+// l'enregistreur ouvert, toucher à côté ne ferme plus rien (la croix fait signe) ; une prise en cours ou pas encore gardée,
+// la croix et le retour du téléphone demandent d'abord à Médi
+const fpRisk = () => { const R = FP.R; return R && (R.stage === 'rec' || R.stage === 'after') ? R : null; };
+function fpDimTap() {
+  if (!FP.R) { fpPopClose(); return; }
+  const x = document.querySelector('#fp-pop .fp-px'); if (x) { x.classList.remove('nudge'); void x.offsetWidth; x.classList.add('nudge'); }
+}
+function fpXClose() {
+  if (rqOpen()) { rqAskClose(); return; }
+  if (fpRisk()) { rqAsk(() => { fpRecAbort(); fpPopClose(); }); return; }
+  fpPopClose();
+}
+function fpCamX() {
+  if (rqOpen()) { rqAskClose(); return; }
+  if (fpRisk()) { rqAsk(() => fpCamClose()); return; }
+  fpCamClose();
+}
+const rqOpen = () => { const m = $('rq-ask'); return !!(m && m.classList.contains('on')); };
+function rqAsk(quit) {
+  const k = FP.R ? FP.R.kind : '', what = k === 'rh' ? 'ton rythme' : k === 'video' ? 'ta vidéo' : 'ton audio';
+  let m = $('rq-ask');
+  if (!m) { m = document.createElement('div'); m.id = 'rq-ask'; m.setAttribute('role', 'alertdialog'); m.setAttribute('aria-modal', 'true'); m.addEventListener('click', e => { if (e.target === m) rqAskClose(); }); document.body.appendChild(m); }
+  m.innerHTML = `<div class="sh-box fh-askb">${mediSVG('curieuse', {size: 60, anim: 'still'})}<p class="bulle">Tu abandonnes ${what} ? Rien ne sera gardé.</p>
+    <div class="fh-btns"><button type="button" class="mp-btn dk" onclick="rqAskClose()">Continuer</button><button type="button" class="mp-btn fh-go" onclick="rqQuit()">Abandonner</button></div></div>`;
+  FP.quit = quit; m.classList.add('on');
+  const b = m.querySelector('.mp-btn.dk'); if (b) b.focus();
+}
+function rqAskClose() { const m = $('rq-ask'); if (m) m.classList.remove('on'); FP.quit = null; }
+function rqQuit() { const q = FP.quit; rqAskClose(); if (q) q(); }
 // le tempo de lecture : Médi glisse sur la barre ; le petit trait = le tempo d'origine
 const FP_R0 = .5, FP_R1 = 1.25;
 const fpTempoHTML = () => `<div class="fp-tempo"><span class="l">Tempo</span><div class="fp-sl" role="slider" tabindex="0" aria-label="Tempo de lecture" aria-valuemin="50" aria-valuemax="125" onpointerdown="fpTempoDown(event)" onkeydown="fpTempoKey(event)"><i class="tr"></i><i class="tf"></i><i class="o" style="left:${((1 - FP_R0) / (FP_R1 - FP_R0) * 100).toFixed(1)}%"></i><span class="th">${fpMedi('')}</span></div><b class="v"></b></div>`;
@@ -580,7 +610,7 @@ async function fpCamOpen() {
   fpPopClose();
   if (!window.MediaRecorder || !navigator.mediaDevices) { fpCamFile(); return; }
   const ov = document.createElement('div'); ov.id = 'fp-cam'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Filmer une prise');
-  ov.innerHTML = `<video autoplay muted playsinline></video><div class="fp-ctop"><button type="button" class="fp-x" onclick="fpCamClose()" aria-label="Fermer">×</button><span class="fp-time"><i></i><b>0:00</b></span></div>
+  ov.innerHTML = `<video autoplay muted playsinline></video><div class="fp-ctop"><button type="button" class="fp-x" onclick="fpCamX()" aria-label="Fermer">×</button><span class="fp-time"><i></i><b>0:00</b></span></div>
     ${fpCountHTML('big')}<span class="fp-corner">${fpMedi('fp-cm listen', `<g class="eo">${FP_EYES}</g><g class="ec">${FP_SHUT}</g>`)}</span>
     <div class="fp-cbot"><button type="button" class="fp-sm" onclick="fpCamFlip()" aria-label="Retourner la caméra">${fpI('flip')}</button><button type="button" class="fp-stop" onclick="fpCamGo()" aria-label="Enregistrer">${FP_RECM}</button><span class="fp-sm hid"></span></div>`;
   document.body.appendChild(ov);

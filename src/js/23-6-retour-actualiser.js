@@ -23,8 +23,8 @@ function navPush(v) {
 // ce qui est ouvert par-dessus l'écran : on le ferme (true si quelque chose a été fermé)
 function navCloseTop() {
   if ($('ed-leave')) { edLeaveClose(); return true; }
-  if ($('fp-cam')) { fpCamClose(); return true; }
-  if ($('fp-pop')) { fpPopClose(); return true; }
+  if ($('fp-cam')) { fpCamX(); return true; }
+  if ($('fp-pop')) { fpXClose(); return true; }
   if ($('cma')) { cmaClose(); return true; }
   { const o = [...document.querySelectorAll('.dp-ov:not(.off)')].pop(); if (o) { dpClose(o); return true; } }   // grandes bulles du profil, de Découvrir, des défis, de Médi (bêta)
   if ($('cr-pre')) { if (CR.pre && CR.pre.step === 2) { CR.pre.step = 1; crPreRender(); } else crPreClose(); return true; }

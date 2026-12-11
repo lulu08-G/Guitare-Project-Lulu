@@ -4,6 +4,9 @@
    - Filet : toute autre fenêtre ouverte (role="dialog" visible) se ferme par son bouton Fermer / Retour / ×.
    - Toutes les feuilles qui montent du bas se baissent au doigt (quand leur contenu est tout en haut). */
 const NAVX = [
+  ['#rq-ask.on', () => rqAskClose()],   // l'enregistreur demande avant d'abandonner (11/12) : le retour = Continuer
+  ['#fp-cam', () => fpCamX()],
+  ['#fp-pop', () => fpXClose()],
   ['#shv.on', () => shvClose()],
   ['#rf-sh', () => rfClose()],
   ['#cof-sh', () => cofLinkClose()],
@@ -33,7 +36,7 @@ function navxGeneric() {
 }; }
 
 /* ── les feuilles du bas se baissent au doigt ── */
-const NAVX_SW = [['#sh-pop .sh-box', () => shClose()], ['#fh-pop .sh-box', () => fhClose()], ['#fh-ask .sh-box', () => fhAskClose()],
+const NAVX_SW = [['#rq-ask .sh-box', () => rqAskClose()], ['#sh-pop .sh-box', () => shClose()], ['#fh-pop .sh-box', () => fhClose()], ['#fh-ask .sh-box', () => fhAskClose()],
   ['#fs-grp .fsg-box', () => fsGroupsClose()], ['#cof-sh', () => cofLinkClose()], ['#create-ask .ca-box', () => createAskClose()],
   ['.dp-ov .dp-in', el => dpClose(el.closest('.dp-ov'))]];   // réglages, mes défis, choisir son Médi…
 function navxSwipe(el, close) {
