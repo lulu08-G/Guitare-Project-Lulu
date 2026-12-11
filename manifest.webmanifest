@@ -1,6 +1,6 @@
 {
-  "name": "Guitar Memory",
-  "short_name": "Guitar Memory",
+  "name": "Médi : carnet de guitare",
+  "short_name": "Médi",
   "description": "Retiens tes morceaux appris sur le tas et passe les murs de la guitare.",
   "lang": "fr",
   "start_url": "./",

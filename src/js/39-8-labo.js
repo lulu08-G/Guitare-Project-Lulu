@@ -95,7 +95,7 @@ function labSave(id) {
 }
 async function labExport() {
   const A = labAns();
-  const txt = 'Guitar Memory, labo de tests\n' + (navigator.userAgent || '') + '\n\n' + LAB_TESTS27.concat(typeof RP_AVIS !== 'undefined' ? RP_AVIS : []).filter(t => A[t.id]).map(t => {
+  const txt = 'Médi, labo de tests\n' + (navigator.userAgent || '') + '\n\n' + LAB_TESTS27.concat(typeof RP_AVIS !== 'undefined' ? RP_AVIS : []).filter(t => A[t.id]).map(t => {
     const a = A[t.id];
     return `■ ${t.t}\n` + (a.choix ? `  Préféré : ${a.choix}\n` : '') + LAB_QS.map(([k, l]) => a[k] ? `  ${l} ${a[k]}\n` : '').join('')
       + (a.score != null ? `  Score : ${a.score}/3\n` : '') + (a.mesures ? `  Mesures : ${JSON.stringify(a.mesures)}\n` : '') + (a.note ? `  Remarque : ${a.note}\n` : '');

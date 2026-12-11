@@ -103,7 +103,7 @@ function refreshPrintPreview() {
 const pLight = () => (!printOpts || printOpts.theme === 'nb') && 'nb';   // 'nb' : les doigtés au trait noir (02-, 03-)
 // les accords d'une partie : leurs noms en grand (les doigtés sont une fois en haut de la fiche)
 const pMedi = (expr, size) => mediSVG(expr, {size, anim: 'still'});
-const pFoot = (left, n) => `<div class="pf-foot"><span class="pf-brand">${pMedi('contente', 18)}<b>Guitar Memory</b>${left ? `<i>${esc(left)}</i>` : ''}</span>${n ? `<span class="pf-n">${n}</span>` : ''}</div>`;
+const pFoot = (left, n) => `<div class="pf-foot"><span class="pf-brand">${pMedi('contente', 18)}<b>Médi</b>${left ? `<i>${esc(left)}</i>` : ''}</span>${n ? `<span class="pf-n">${n}</span>` : ''}</div>`;
 function buildPrintPages() {
   const B = pBuild(); let pages = B.pages;
   if (B.liv) pages = ck1Impose(pages, B.th);
@@ -120,7 +120,7 @@ function pBuild() {
   const pages = [], two = []; let blank = 0;
   // le cadre et la phrase sur le côté sur chaque page ; sans sommaire, l'en-tête du sommaire ouvre le carnet (ou la fiche seule)
   const hasToc = toc && list.length > 1;
-  const frm = '<div class="pf-frm"></div><div class="pf-side"><b>Guitar Memory</b> · Mes morceaux</div>';
+  const frm = '<div class="pf-frm"></div><div class="pf-side"><b>Médi</b> · Mes morceaux</div>';
   const head = !hasToc ? `<div class="pf-toc-h pf-ov-h"><div><small>${list.length > 1 ? `Mon carnet de guitare · ${list.length} morceaux` : 'Ma fiche de guitare'}</small><h2>${list.length > 1 ? 'Mes morceaux' : 'Mon morceau'}</h2></div>${pMedi('clin', 84)}</div>` : '';
   if (hasToc) {
     pages.push(`<div class="pg ${th} pf-toc">${frm}<div class="pf-toc-h"><div><small>Mon carnet de guitare · ${list.length} morceaux</small><h2>Mes morceaux</h2></div>${pMedi('clin', 84)}</div>
