@@ -6995,6 +6995,10 @@ body.lg-done .acc-n,body.lg-done .acc-tk,body.lg-done .cof-met .tbx-tick{animati
 .ccm-rdb{margin-left:-6px;flex:none;width:52px;height:56px;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer;border-radius:16px}
 .ccm-rdb:active{transform:scale(.95)}
 .ccm-rdb:focus-visible{outline:2px solid var(--bg);outline-offset:2px}
+
+/* 11/12 : le nom en long (« Médi » + « carnet de guitare » dessous) à l'ouverture et sur le logo PC */
+.launch i{font:600 15px var(--sans);font-style:normal;color:var(--ink);opacity:.72;margin-top:-8px;animation:lnTitle .5s .65s var(--ease-out) both}
+.logo-text small{display:block;font:500 11px var(--sans);letter-spacing:0;color:var(--cream3);margin-top:1px}
 /* 10/12 : Mon coffre, chercher + trier (39-99999994-coffre-chercher.js) */
 /* recherche */
 .cv-bar{display:flex;gap:8px;margin-top:12px}
@@ -7826,7 +7830,7 @@ body.tm-on:has(#tm-loge.on) #toast.toast,body.tm-on:has(#tm-loge.on) #toast.toas
 <nav>
   <div class="logo" onclick="go('disc')">
     <svg class="logo-mark" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="var(--gold)"/><path d="M19 9.5c5.2 0 9 1.9 9 5.8 0 4.9-4.7 10.4-9 13.200-4.300-2.800-9-8.300-9-13.200 0-3.900 3.800-5.800 9-5.800z" fill="var(--ink)"/></svg>
-    <span class="logo-text">Médi</span>
+    <span class="logo-text">Médi<small>carnet de guitare</small></span>
   </div>
   <span id="nav-title"></span>
   <div class="nav-right">
@@ -16287,7 +16291,7 @@ function refreshPrintPreview() {
 const pLight = () => (!printOpts || printOpts.theme === 'nb') && 'nb';   // 'nb' : les doigtés au trait noir (02-, 03-)
 // les accords d'une partie : leurs noms en grand (les doigtés sont une fois en haut de la fiche)
 const pMedi = (expr, size) => mediSVG(expr, {size, anim: 'still'});
-const pFoot = (left, n) => `<div class="pf-foot"><span class="pf-brand">${pMedi('contente', 18)}<b>Médi</b>${left ? `<i>${esc(left)}</i>` : ''}</span>${n ? `<span class="pf-n">${n}</span>` : ''}</div>`;
+const pFoot = (left, n) => `<div class="pf-foot"><span class="pf-brand">${pMedi('contente', 18)}<b>Médi : carnet de guitare</b>${left ? `<i>${esc(left)}</i>` : ''}</span>${n ? `<span class="pf-n">${n}</span>` : ''}</div>`;
 function buildPrintPages() {
   const B = pBuild(); let pages = B.pages;
   if (B.liv) pages = ck1Impose(pages, B.th);
@@ -16563,7 +16567,7 @@ function launchSplash() {
   try { if (sessionStorage.getItem('gms_splash')) return; sessionStorage.setItem('gms_splash', '1'); } catch (e) {}
   if (mReduced() || !document.body) return;
   const el = document.createElement('div'); el.className = 'launch'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `<div class="ln-m">${mediSVG('neutre', {size: 120, anim: 'blink'})}</div><b>Médi</b>`;
+  el.innerHTML = `<div class="ln-m">${mediSVG('neutre', {size: 120, anim: 'blink'})}</div><b>Médi</b><i>carnet de guitare</i>`;
   document.body.appendChild(el);
   setTimeout(() => el.classList.add('out'), 1250); setTimeout(() => el.remove(), 1700);
 }
