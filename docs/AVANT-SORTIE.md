@@ -110,3 +110,6 @@ https://claude.ai/artifact/Bu4buVWn9QSmjSSfQnfvsn (copie `maquettes/9-tous-tes-c
 
 ## L. À faire après « Ton Médi » (demande de Lucas, 10/12)
 - **Recevoir une vidéo partagée** (menu Partager de TikTok, Instagram, YouTube ou de la galerie → Guitar Memory) : l'appli s'ouvre et propose 1. la mettre dans une de mes fiches, 2. créer une nouvelle fiche avec, 3. créer une fiche vide avec (à remplir plus tard : « si flemme de faire tout de suite, ça arrive souvent »). Aujourd'hui le manifeste ne reçoit que des liens (`share_target` en GET, 19/11) : il faudra un `share_target` en POST avec fichiers + le service worker qui les garde, puis l'équivalent Android (Capacitor) pour l'appli des stores. TikTok / Instagram partagent souvent un lien plutôt que le fichier : à vérifier sur le téléphone de Lucas. Maquette d'abord.
+
+## Supabase (11/12)
+- Refermer fiches_medi_a_juger (lecture et juger_fiche_medi réservés aux admins) avant les stores. Ouvert à tous pendant la période de test (migration `20261211140000_a_juger_ouvert.sql`) : retirer la règle `a_juger_lecture_test` et remettre le test `est_admin()` dans `juger_fiche_medi` (révoquer anon).

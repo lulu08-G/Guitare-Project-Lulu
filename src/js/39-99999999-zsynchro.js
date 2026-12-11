@@ -177,16 +177,17 @@ async function syMerge() {
 const RT = {ws: null, ref: 0, hb: 0, rt: 0, tok: '', subs: {}};
 function rtSend(topic, event, payload) { try { if (RT.ws && RT.ws.readyState === 1) RT.ws.send(JSON.stringify({topic, event, payload, ref: String(++RT.ref)})); } catch (e) {} }
 function rtJoin(topic) {
-  const s = RT.subs[topic]; if (!s || !SB.s) return;
-  rtSend(topic, 'phx_join', {config: {broadcast: {self: false}, presence: {key: ''}, postgres_changes: s.pc}, access_token: SB.s.access_token});
+  const s = RT.subs[topic]; if (!s) return;   // sans compte : la clé publique (rôle anon), seulement pour ce que RLS ouvre à tous
+  const pl = {config: {broadcast: {self: false}, presence: {key: ''}, postgres_changes: s.pc}}; if (SB.s) pl.access_token = SB.s.access_token;
+  rtSend(topic, 'phx_join', pl);
 }
 // sbRtOn('realtime:…', [{event:'*', schema:'public', table:'…', filter?}], fonction appelée à chaque changement)
 function sbRtOn(topic, pc, cb) { RT.subs[topic] = {pc, cb}; if (RT.ws && RT.ws.readyState === 1) rtJoin(topic); else rtOpen(); }
 function sbRtOff(topic) { if (!RT.subs[topic]) return; delete RT.subs[topic]; rtSend(topic, 'phx_leave', {}); if (!Object.keys(RT.subs).length) rtClose(); }
 function rtOpen() {
-  if (RT.ws || !sbOn() || !SB.s || !navigator.onLine || document.hidden || !Object.keys(RT.subs).length) return;
+  if (RT.ws || !sbOn() || !navigator.onLine || document.hidden || !Object.keys(RT.subs).length) return;
   let ws; try { ws = new WebSocket(SB_URL.replace(/^http/, 'ws') + '/realtime/v1/websocket?apikey=' + encodeURIComponent(SB_KEY) + '&vsn=1.0.0'); } catch (e) { return; }
-  RT.ws = ws; RT.tok = SB.s.access_token;
+  RT.ws = ws; RT.tok = SB.s ? SB.s.access_token : '';
   ws.onopen = () => {
     Object.keys(RT.subs).forEach(rtJoin);
     clearInterval(RT.hb);
@@ -220,7 +221,7 @@ function syBoot() {
 { const _k = sbKeep; sbKeep = function () { const was = sbUser() && sbUser().id; const r = _k.apply(this, arguments); const now = sbUser() && sbUser().id; if (now && now !== was) setTimeout(syBoot, 400); return r; }; }
 { const _f = sbForget; sbForget = function () { rtClose(); RT.subs = {}; ['gms_sync_q', 'gms_sync_maj', 'gms_sync_pr', 'gms_sync_at', 'gms_sync_uid'].forEach(k => LS.set(k, /_(q|maj|pr)$/.test(k) ? {} : '')); return _f.apply(this, arguments); }; }
 window.addEventListener('online', () => { if (!SY.booted) return; if (!syReady()) { if (sbOn() && sbUser()) syMerge(); return; } syFlush(); syPull(); rtOpen(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) rtClose(); else if (SY.booted && sbOn() && SB.s) { rtOpen(); if (syReady()) { syFlush(); syPull(); } } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) rtClose(); else if (SY.booted && sbOn()) { rtOpen(); if (syReady()) { syFlush(); syPull(); } } });
 
 // l'état, dans « Mon compte » (réglages)
 function syStateTxt() {

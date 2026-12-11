@@ -7,7 +7,8 @@
    jamais dans Mes fiches. Jugements : gms_pilote_juge {video: {jugement, note, fiche_corrigee, at}}.
    « Exporter mes jugements » : [{video, jugement, note, fiche_corrigee | null}] pour l'agent.
    11/12 : les fiches que l'agent du ZBook dépose sur le serveur (deposer_fiche_medi → table fiches_medi_a_juger) arrivent ici en
-   temps réel, rangées par lot, pour un compte admin (est_admin) ; leurs jugements partent sur le serveur (juger_fiche_medi).
+   temps réel, rangées par lot ; leurs jugements partent sur le serveur (juger_fiche_medi). Période de test (11/12) : sans compte,
+   en mode test seulement (migration 20261211140000_a_juger_ouvert.sql, à refermer avant les stores : docs/AVANT-SORTIE.md).
    PIL.src = 'serveur' (les dépôts) ou 'fichier' (le pilote du 10/12, jugements sur le téléphone). Clé d'un tuto : pilK. */
 const PIL = {d: null, fd: null, sd: null, src: 'fichier', st: '', sJ: {}, pend: {}, err: '', fix: -1, tk: 0};
 const PIL_GR = [['vert', 'Fiches sûres'], ['orange', 'À vérifier'], ['a_part', 'Leçons de rythme'], ['rouge', 'Pas de fiche']];
@@ -26,15 +27,14 @@ async function pilLoad() {
 }
 /* ── les dépôts de l'agent, sur le serveur ── */
 async function pilSrvLoad() {
-  if (!sbOn() || !sbUser()) { PIL.st = 'off'; return; }
+  if (!sbOn()) { PIL.st = 'off'; return; }
   try {
-    if (!(await sbFresh())) { PIL.st = 'off'; return; }
-    if (!(await sbFetch('/rest/v1/rpc/est_admin', {method: 'POST', auth: 1, body: {}}))) { PIL.st = 'pasadmin'; return; }
+    await sbFresh();   // connecté ou non : la clé publique suffit pendant la période de test
     const rows = await sbFetch('/rest/v1/fiches_medi_a_juger?select=*&order=depose_le.asc,id.asc&limit=1000', {auth: 1});
     const old = PIL.sd ? PIL.sd.tutos.length : -1;
     PIL.sd = {tutos: rows.map(r => Object.assign({}, r.resultat, {_id: r.id, _lot: r.lot, _at: r.depose_le}))};
     const J = {}; rows.forEach(r => { const k = 'd' + r.id; J[k] = PIL.pend[k] ? PIL.sJ[k] : {jugement: r.verdict, note: r.note || '', fiche_corrigee: r.fiche_corrigee, at: r.juge_le}; });
-    PIL.sJ = J; PIL.st = 'admin';
+    PIL.sJ = J; PIL.st = 'ok';
     if (old >= 0 && rows.length > old) toast(rows.length - old > 1 ? `${rows.length - old} nouvelles fiches de l’agent.` : 'Une nouvelle fiche de l’agent.');
     sbRtOn('realtime:gms-a-juger', [{event: '*', schema: 'public', table: 'fiches_medi_a_juger'}], pilSrvLive);
   } catch (e) { PIL.st = 'err'; PIL.err = String(e && e.message || e); }
@@ -80,10 +80,8 @@ function pilListHTML() {
     return `<button type="button" class="pil-row${j.jugement ? ' done' : ''}" onclick="labGo('pil:${i}')"><img src="https://i.ytimg.com/vi/${encodeURIComponent(t.video || '')}/default.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="pil-rt"><b>${esc(pilT(t))}</b><small>${esc(PIL_V[t.verdict] || t.verdict || '')}${t.fiche ? '' : ' · sans fiche'} · <em>${esc(st)}</em></small></span><span class="pil-chev" aria-hidden="true">›</span></button>`;
   };
   const fn = PIL.fd ? PIL.fd.tutos.length : 0, sn = PIL.sd ? PIL.sd.tutos.length : 0;
-  const tabs = PIL.st === 'admin' ? `<div class="pil-src" role="group" aria-label="Quelles fiches"><button type="button" aria-pressed="${pilSrv()}" onclick="pilUse('serveur');labGo('pil')">Dépôts de l’agent · ${sn}</button><button type="button" aria-pressed="${!pilSrv()}" onclick="pilUse('fichier');labGo('pil')">Pilote du 10/12 · ${fn}</button></div>` : '';
-  const why = PIL.st === 'off' ? 'Connecte-toi (Profil › réglages) pour voir en direct les fiches que dépose l’agent.'
-    : PIL.st === 'pasadmin' ? 'Ton compte n’est pas encore admin : demande à Claude de t’ajouter, puis reviens ici.'
-    : PIL.st === 'err' ? `Les dépôts de l’agent ne se chargent pas (${esc(PIL.err)}).` : '';
+  const tabs = PIL.st === 'ok' ? `<div class="pil-src" role="group" aria-label="Quelles fiches"><button type="button" aria-pressed="${pilSrv()}" onclick="pilUse('serveur');labGo('pil')">Dépôts de l’agent · ${sn}</button><button type="button" aria-pressed="${!pilSrv()}" onclick="pilUse('fichier');labGo('pil')">Pilote du 10/12 · ${fn}</button></div>` : '';
+  const why = PIL.st === 'err' ? `Les dépôts de l’agent ne se chargent pas (${esc(PIL.err)}).` : '';
   const groups = pilSrv()
     ? [...new Set(T.map(t => t._lot))].map(l => { const L = T.map((t, i) => [t, i]).filter(([t]) => t._lot === l); return `<h2 class="pil-h">${esc(l)}<span>${L.length}</span></h2>${L.map(([t, i]) => row(t, i)).join('')}`; }).join('')
       || '<p class="pil-sub">Rien de déposé pour l’instant. Les fiches de l’agent apparaîtront ici dès qu’il les envoie.</p>'
