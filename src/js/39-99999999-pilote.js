@@ -5,67 +5,119 @@
    D'accord / Pas d'accord avec le verdict quand il n'y a pas de fiche, plus une note libre.
    « Corriger la fiche » l'ouvre dans Créer comme une copie de test (draft._lab = 'pil') : « Terminé » la garde avec le jugement,
    jamais dans Mes fiches. Jugements : gms_pilote_juge {video: {jugement, note, fiche_corrigee, at}}.
-   « Exporter mes jugements » : [{video, jugement, note, fiche_corrigee | null}] pour l'agent. Rien n'est écrit dans Supabase. */
-const PIL = {d: null, err: '', fix: -1, tk: 0};
+   « Exporter mes jugements » : [{video, jugement, note, fiche_corrigee | null}] pour l'agent.
+   11/12 : les fiches que l'agent du ZBook dépose sur le serveur (deposer_fiche_medi → table fiches_medi_a_juger) arrivent ici en
+   temps réel, rangées par lot, pour un compte admin (est_admin) ; leurs jugements partent sur le serveur (juger_fiche_medi).
+   PIL.src = 'serveur' (les dépôts) ou 'fichier' (le pilote du 10/12, jugements sur le téléphone). Clé d'un tuto : pilK. */
+const PIL = {d: null, fd: null, sd: null, src: 'fichier', st: '', sJ: {}, pend: {}, err: '', fix: -1, tk: 0};
 const PIL_GR = [['vert', 'Fiches sûres'], ['orange', 'À vérifier'], ['a_part', 'Leçons de rythme'], ['rouge', 'Pas de fiche']];
 const PIL_V = {vert: 'Sûre', orange: 'À vérifier', a_part: 'Leçon de rythme', rouge: 'Pas de fiche'};
 const PIL_J = {bonne: 'Bonne', a_corriger: 'À corriger', a_jeter: 'À jeter', verdict_ok: 'D’accord', verdict_faux: 'Pas d’accord'};
 const PIL_IC = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/><path d="M14.5 17.5l1.6 1.6 3.4-3.6" stroke="var(--gold)"/></svg>';
-const pilJ = () => LS.get('gms_pilote_juge', {});
-const pilT = t => (t.fiche && t.fiche.title) || t.titre_video || t.video;
+const pilSrv = () => PIL.src === 'serveur';
+const pilJ = () => pilSrv() ? PIL.sJ : LS.get('gms_pilote_juge', {});
+const pilK = t => t._id ? 'd' + t._id : t.video;
+const pilT = t => (t.fiche && t.fiche.title) || t.titre_video || t.video || 'Fiche n° ' + t._id;
 async function pilLoad() {
-  if (PIL.d) return PIL.d;
-  try { const r = await fetch('docs/labo/pilote-fiches-10-12.json', {cache: 'no-cache'}); if (!r.ok) throw new Error('HTTP ' + r.status); const d = await r.json(); if (!d || !Array.isArray(d.tutos)) throw new Error('format'); PIL.d = d; }
+  if (PIL.fd) return PIL.fd;
+  try { const r = await fetch('docs/labo/pilote-fiches-10-12.json', {cache: 'no-cache'}); if (!r.ok) throw new Error('HTTP ' + r.status); const d = await r.json(); if (!d || !Array.isArray(d.tutos)) throw new Error('format'); PIL.fd = d; }
   catch (e) { PIL.err = String(e && e.message || e); }
-  return PIL.d;
+  return PIL.fd;
+}
+/* ── les dépôts de l'agent, sur le serveur ── */
+async function pilSrvLoad() {
+  if (!sbOn() || !sbUser()) { PIL.st = 'off'; return; }
+  try {
+    if (!(await sbFresh())) { PIL.st = 'off'; return; }
+    if (!(await sbFetch('/rest/v1/rpc/est_admin', {method: 'POST', auth: 1, body: {}}))) { PIL.st = 'pasadmin'; return; }
+    const rows = await sbFetch('/rest/v1/fiches_medi_a_juger?select=*&order=depose_le.asc,id.asc&limit=1000', {auth: 1});
+    const old = PIL.sd ? PIL.sd.tutos.length : -1;
+    PIL.sd = {tutos: rows.map(r => Object.assign({}, r.resultat, {_id: r.id, _lot: r.lot, _at: r.depose_le}))};
+    const J = {}; rows.forEach(r => { const k = 'd' + r.id; J[k] = PIL.pend[k] ? PIL.sJ[k] : {jugement: r.verdict, note: r.note || '', fiche_corrigee: r.fiche_corrigee, at: r.juge_le}; });
+    PIL.sJ = J; PIL.st = 'admin';
+    if (old >= 0 && rows.length > old) toast(rows.length - old > 1 ? `${rows.length - old} nouvelles fiches de l’agent.` : 'Une nouvelle fiche de l’agent.');
+    sbRtOn('realtime:gms-a-juger', [{event: '*', schema: 'public', table: 'fiches_medi_a_juger'}], pilSrvLive);
+  } catch (e) { PIL.st = 'err'; PIL.err = String(e && e.message || e); }
+}
+// un dépôt ou un jugement (d'ici ou d'ailleurs) : on recharge ; la liste se redessine, un tuto ouvert garde ce qu'on y tape
+async function pilSrvLive() {
+  if (!/^pil/.test(lab.view)) { sbRtOff('realtime:gms-a-juger'); return; }
+  await pilSrvLoad();
+  if (pilSrv()) PIL.d = PIL.sd;
+  const h = $('lab-body'); if (h && lab.view === 'pil') h.innerHTML = pilListHTML();
+}
+function pilUse(src) { PIL.src = src === 'serveur' && PIL.sd ? 'serveur' : 'fichier'; PIL.d = pilSrv() ? PIL.sd : PIL.fd; }
+// un jugement part sur le serveur 0,6 s après le dernier changement (la note se tape)
+function pilSrvSave(k) {
+  PIL.pend[k] = true; clearTimeout(PIL['t' + k]);
+  PIL['t' + k] = setTimeout(async () => {
+    const j = PIL.sJ[k] || {};
+    try { await sbFresh(); await sbFetch('/rest/v1/rpc/juger_fiche_medi', {method: 'POST', auth: 1, body: {p_id: +k.slice(1), p_verdict: j.jugement || null, p_note: j.note || '', p_fiche_corrigee: j.fiche_corrigee || null}}); delete PIL.pend[k]; }
+    catch (e) { toast('Ton jugement n’est pas parti. Vérifie internet, je réessaie.', true); setTimeout(() => pilSrvSave(k), 15e3); }
+  }, 600);
 }
 function pilCardHTML() {
-  const J = pilJ(), n = Object.values(J).filter(j => j && j.jugement).length;
-  return `<button type="button" class="lsn-card" onclick="labGo('pil')"><span class="lsn-ci">${PIL_IC}</span><span class="lsn-cc"><small>Pilote du 10/12</small><b>Fiches de Médi</b><small>20 tutos à juger${n ? ` · ${n} jugé${n > 1 ? 's' : ''}` : ''}</small></span></button>`;
+  const J = LS.get('gms_pilote_juge', {}), n = Object.values(J).filter(j => j && j.jugement).length;
+  const sd = PIL.sd && PIL.sd.tutos.length, sn = sd ? Object.values(PIL.sJ).filter(j => j && j.jugement).length : 0;
+  return `<button type="button" class="lsn-card" onclick="labGo('pil')"><span class="lsn-ci">${PIL_IC}</span><span class="lsn-cc"><small>Pilote du 10/12</small><b>Fiches de Médi</b><small>${sd ? `${sd} dépôt${sd > 1 ? 's' : ''} de l’agent${sn ? ` · ${sn} jugé${sn > 1 ? 's' : ''}` : ''}` : `20 tutos à juger${n ? ` · ${n} jugé${n > 1 ? 's' : ''}` : ''}`}</small></span></button>`;
 }
 async function pilShow(h) {
   const tk = ++PIL.tk;
-  if (!PIL.d) { h.innerHTML = '<div class="pil"><p class="pil-sub">Je charge le pilote…</p></div>'; await pilLoad(); if (tk !== PIL.tk || !/^pil/.test(lab.view)) return; }
+  if (!PIL.d) {
+    h.innerHTML = '<div class="pil"><p class="pil-sub">Je charge le pilote…</p></div>';
+    await Promise.all([pilLoad(), pilSrvLoad()]); if (tk !== PIL.tk || !/^pil/.test(lab.view)) return;
+    pilUse(PIL.sd && PIL.sd.tutos.length ? 'serveur' : 'fichier');
+  }
   if (!PIL.d) { h.innerHTML = `<div class="pil"><div class="rp-top"><div><small>Le labo</small><h1>Fiches de Médi</h1></div></div><p class="pil-sub">Le pilote ne se charge pas (${esc(PIL.err)}). Il faut être en ligne.</p></div>`; return; }
   if (lab.view === 'pil') { h.innerHTML = pilListHTML(); return; }
   const i = +lab.view.slice(4); if (!PIL.d.tutos[i]) { labGo('pil'); return; }
   h.innerHTML = pilOneHTML(i); pilAfter(i);
 }
 function pilListHTML() {
-  const T = PIL.d.tutos, J = pilJ(), n = T.filter(t => J[t.video] && J[t.video].jugement).length;
+  const T = PIL.d.tutos, J = pilJ(), n = T.filter(t => J[pilK(t)] && J[pilK(t)].jugement).length;
   const row = (t, i) => {
-    const j = J[t.video] || {}, st = j.jugement ? PIL_J[j.jugement] + (j.fiche_corrigee ? ' · corrigée' : '') : 'pas encore jugé';
-    return `<button type="button" class="pil-row${j.jugement ? ' done' : ''}" onclick="labGo('pil:${i}')"><img src="https://i.ytimg.com/vi/${encodeURIComponent(t.video)}/default.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="pil-rt"><b>${esc(pilT(t))}</b><small>${esc(PIL_V[t.verdict] || t.verdict)}${t.fiche ? '' : ' · sans fiche'} · <em>${esc(st)}</em></small></span><span class="pil-chev" aria-hidden="true">›</span></button>`;
+    const j = J[pilK(t)] || {}, st = j.jugement ? PIL_J[j.jugement] + (j.fiche_corrigee ? ' · corrigée' : '') : 'pas encore jugé';
+    return `<button type="button" class="pil-row${j.jugement ? ' done' : ''}" onclick="labGo('pil:${i}')"><img src="https://i.ytimg.com/vi/${encodeURIComponent(t.video || '')}/default.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="pil-rt"><b>${esc(pilT(t))}</b><small>${esc(PIL_V[t.verdict] || t.verdict || '')}${t.fiche ? '' : ' · sans fiche'} · <em>${esc(st)}</em></small></span><span class="pil-chev" aria-hidden="true">›</span></button>`;
   };
-  return `<div class="pil" id="pil-list"><div class="rp-top"><div><small>Le labo · pilote du 10/12</small><h1>Fiches de Médi</h1></div></div>
-    <p class="pil-sub">Des agents ont regardé ${T.length} tutos courts et tiré une fiche par tuto. Juge chaque résultat : rien ne part dans l’appli avant toi.</p>
-    <div class="pil-cnt"><span><b>${n}</b> jugé${n > 1 ? 's' : ''} sur ${T.length}</span><span class="pil-bar"><i style="width:${Math.round(n / T.length * 100)}%"></i></span></div>
-    ${PIL_GR.map(([v, l]) => { const L = T.map((t, i) => [t, i]).filter(([t]) => t.verdict === v); return L.length ? `<h2 class="pil-h">${l}<span>${L.length}</span></h2>${L.map(([t, i]) => row(t, i)).join('')}` : ''; }).join('')}
+  const fn = PIL.fd ? PIL.fd.tutos.length : 0, sn = PIL.sd ? PIL.sd.tutos.length : 0;
+  const tabs = PIL.st === 'admin' ? `<div class="pil-src" role="group" aria-label="Quelles fiches"><button type="button" aria-pressed="${pilSrv()}" onclick="pilUse('serveur');labGo('pil')">Dépôts de l’agent · ${sn}</button><button type="button" aria-pressed="${!pilSrv()}" onclick="pilUse('fichier');labGo('pil')">Pilote du 10/12 · ${fn}</button></div>` : '';
+  const why = PIL.st === 'off' ? 'Connecte-toi (Profil › réglages) pour voir en direct les fiches que dépose l’agent.'
+    : PIL.st === 'pasadmin' ? 'Ton compte n’est pas encore admin : demande à Claude de t’ajouter, puis reviens ici.'
+    : PIL.st === 'err' ? `Les dépôts de l’agent ne se chargent pas (${esc(PIL.err)}).` : '';
+  const groups = pilSrv()
+    ? [...new Set(T.map(t => t._lot))].map(l => { const L = T.map((t, i) => [t, i]).filter(([t]) => t._lot === l); return `<h2 class="pil-h">${esc(l)}<span>${L.length}</span></h2>${L.map(([t, i]) => row(t, i)).join('')}`; }).join('')
+      || '<p class="pil-sub">Rien de déposé pour l’instant. Les fiches de l’agent apparaîtront ici dès qu’il les envoie.</p>'
+    : PIL_GR.map(([v, l]) => { const L = T.map((t, i) => [t, i]).filter(([t]) => t.verdict === v); return L.length ? `<h2 class="pil-h">${l}<span>${L.length}</span></h2>${L.map(([t, i]) => row(t, i)).join('')}` : ''; }).join('');
+  return `<div class="pil" id="pil-list"><div class="rp-top"><div><small>Le labo · ${pilSrv() ? 'en direct du serveur' : 'pilote du 10/12'}</small><h1>Fiches de Médi</h1></div></div>
+    ${tabs}${why ? `<p class="pil-sub pil-why">${why}</p>` : ''}
+    <p class="pil-sub">${pilSrv() ? `L’agent dépose ses fiches ici, lot par lot. Juge chaque résultat : ton jugement part tout de suite sur le serveur.` : `Des agents ont regardé ${T.length} tutos courts et tiré une fiche par tuto. Juge chaque résultat : rien ne part dans l’appli avant toi.`}</p>
+    <div class="pil-cnt"><span><b>${n}</b> jugé${n > 1 ? 's' : ''} sur ${T.length}</span><span class="pil-bar"><i style="width:${T.length ? Math.round(n / T.length * 100) : 0}%"></i></span></div>
+    ${groups}
     <div class="pil-foot"><button type="button" class="pil-btn" onclick="pilExport()">Exporter mes jugements</button></div></div>`;
 }
 function pilOneHTML(i) {
-  const T = PIL.d.tutos, t = T[i], j = pilJ()[t.video] || {}, f = j.fiche_corrigee || t.fiche, c = t.confiance || {};
+  const T = PIL.d.tutos, t = T[i], j = pilJ()[pilK(t)] || {}, f = j.fiche_corrigee || t.fiche, c = t.confiance || {};
   const li = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('');
   const conf = Object.keys(c).map(k => `<span>${esc(k)} <b>${Math.round((+c[k] || 0) * 100)} %</b></span>`).join('');
   const choix = t.fiche ? [['bonne', 'Bonne'], ['a_corriger', 'À corriger'], ['a_jeter', 'À jeter']] : [['verdict_ok', 'D’accord'], ['verdict_faux', 'Pas d’accord']];
   return `<div class="pil pil-one" id="pil-one">
     <div class="pil-top"><button type="button" class="pil-bk" onclick="labGo('pil')" aria-label="Retour à la liste"><svg viewBox="0 0 20 20" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button><small>Tuto ${i + 1} sur ${T.length}</small></div>
     <h1 class="pil-t">${esc(pilT(t))}${t.fiche && t.fiche.artist ? `<small>${esc(t.fiche.artist)}</small>` : ''}</h1>
-    <p class="pil-v"><span class="pil-vb v-${esc(t.verdict)}">${esc(PIL_V[t.verdict] || t.verdict)}</span>${t.fiche ? '' : '<span class="pil-vn">sans fiche</span>'}</p>
-    <div class="pil-vid"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(t.video)}?playsinline=1&rel=0&modestbranding=1" title="${esc(t.titre_video || 'Le tuto')}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <p class="pil-v">${t._lot ? `<span class="pil-vn">${esc(t._lot)}</span>` : ''}${t.verdict ? `<span class="pil-vb v-${esc(t.verdict)}">${esc(PIL_V[t.verdict] || t.verdict)}</span>` : ''}${t.fiche ? '' : '<span class="pil-vn">sans fiche</span>'}</p>
+    ${/^[\w-]{6,20}$/.test(t.video || '') ? `<div class="pil-vid"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(t.video)}?playsinline=1&rel=0&modestbranding=1" title="${esc(t.titre_video || 'Le tuto')}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>` : ''}
     <p class="pil-vt">${esc(t.titre_video || '')}${safeUrl(t.url) ? ` · <a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">ouvrir sur YouTube</a>` : ''}</p>
     ${t.a_verifier && t.a_verifier.length ? `<section class="pil-av"><h2>À vérifier</h2><ul>${li(t.a_verifier)}</ul></section>` : ''}
     <section class="pil-sec"><h2>Ce que l’agent a vu</h2><ul>${li(t.raisons)}</ul>${conf ? `<div class="pil-conf">Confiance : ${conf}</div>` : ''}</section>
     ${t.limites_appli && t.limites_appli.length ? `<section class="pil-sec"><h2>Ce que l’appli ne sait pas noter</h2><ul>${li(t.limites_appli)}</ul></section>` : ''}
     ${f ? `<section class="pil-sec"><h2>${j.fiche_corrigee ? 'La fiche, corrigée par toi' : 'La fiche'}</h2><div class="pil-pv" id="pil-pv"></div>
       <div class="pil-fa"><button type="button" class="pil-btn" onclick="pilFix(${i})">Corriger la fiche</button>${j.fiche_corrigee ? `<button type="button" class="pil-btn g" onclick="pilUnfix(${i})">Reprendre celle de l’agent</button>` : ''}</div></section>` : ''}
-    <section class="pil-sec pil-jg"><h2>Ton jugement</h2>${t.fiche ? '<p class="pil-q">La fiche reflète-t-elle le tuto ?</p>' : `<p class="pil-q">Le verdict « ${esc(PIL_V[t.verdict] || t.verdict)} » te semble juste ?</p>`}
+    <section class="pil-sec pil-jg"><h2>Ton jugement</h2>${t.fiche ? '<p class="pil-q">La fiche reflète-t-elle le tuto ?</p>' : `<p class="pil-q">Le verdict « ${esc(PIL_V[t.verdict] || t.verdict || 'sans fiche')} » te semble juste ?</p>`}
       <div class="pil-ch" role="group" aria-label="Ton jugement">${choix.map(([k, l]) => `<button type="button" data-j="${k}" aria-pressed="${j.jugement === k}" onclick="pilSet(${i},'${k}')">${l}</button>`).join('')}</div>
       <textarea id="pil-note" rows="3" maxlength="4000" placeholder="Ce qui est faux, la bonne valeur…">${esc(j.note || '')}</textarea></section>
     <div class="pil-nav"><button type="button" class="pil-btn g" onclick="labGo('pil')">La liste</button>${i + 1 < T.length ? `<button type="button" class="pil-btn" onclick="labGo('pil:${i + 1}')">Tuto suivant</button>` : ''}</div></div>`;
 }
 function pilAfter(i) {
-  const t = PIL.d.tutos[i], j = pilJ()[t.video] || {}, f = j.fiche_corrigee || t.fiche, box = $('pil-pv');
+  const t = PIL.d.tutos[i], j = pilJ()[pilK(t)] || {}, f = j.fiche_corrigee || t.fiche, box = $('pil-pv');
   if (f && box) {
     try {
       printOpts = printOpts || {};
@@ -75,31 +127,31 @@ function pilAfter(i) {
     } catch (e) { box.innerHTML = `<p class="pil-err">La fiche ne s’affiche pas : ${esc(String(e && e.message || e))}</p>`; }
   }
   const n = $('pil-note');
-  if (n) n.addEventListener('input', () => { clearTimeout(n._t); n._t = setTimeout(() => pilSave(t.video, {note: n.value.trim()}), 400); });
+  if (n) n.addEventListener('input', () => { clearTimeout(n._t); n._t = setTimeout(() => pilSave(pilK(t), {note: n.value.trim()}), 400); });
 }
-function pilSave(v, o) { const J = pilJ(); J[v] = Object.assign(J[v] || {}, o, {at: Date.now()}); LS.set('gms_pilote_juge', J); }
+function pilSave(v, o) { const J = pilJ(); J[v] = Object.assign(J[v] || {}, o, {at: Date.now()}); if (pilSrv()) pilSrvSave(v); else LS.set('gms_pilote_juge', J); }
 function pilSet(i, k) {
-  const t = PIL.d.tutos[i], j = pilJ()[t.video] || {}, on = j.jugement !== k, n = $('pil-note');
-  pilSave(t.video, {jugement: on ? k : null, note: n ? n.value.trim() : j.note || ''});
+  const t = PIL.d.tutos[i], j = pilJ()[pilK(t)] || {}, on = j.jugement !== k, n = $('pil-note');
+  pilSave(pilK(t), {jugement: on ? k : null, note: n ? n.value.trim() : j.note || ''});
   document.querySelectorAll('#pil-one .pil-ch button').forEach(b => b.setAttribute('aria-pressed', on && b.dataset.j === k));
   if (on && typeof son === 'function') son('coche');
 }
 function pilFix(i) {
-  const t = PIL.d.tutos[i], j = pilJ()[t.video] || {}, f = j.fiche_corrigee || t.fiche; if (!f) return;
-  const n = $('pil-note'); if (n && n.value.trim() !== (j.note || '')) pilSave(t.video, {note: n.value.trim()});
+  const t = PIL.d.tutos[i], j = pilJ()[pilK(t)] || {}, f = j.fiche_corrigee || t.fiche; if (!f) return;
+  const n = $('pil-note'); if (n && n.value.trim() !== (j.note || '')) pilSave(pilK(t), {note: n.value.trim()});
   draft = clone(f); draft._lab = 'pil'; draft.media = []; PIL.fix = i;
   openEditor('Corriger la fiche');
   toast('Copie de test : « Terminé » la garde avec ton jugement, pas dans tes fiches.');
 }
 function pilUnfix(i) {
-  const t = PIL.d.tutos[i], J = pilJ(); if (!J[t.video]) return;
-  const old = J[t.video].fiche_corrigee; delete J[t.video].fiche_corrigee; LS.set('gms_pilote_juge', J); labGo('pil:' + i);
-  toast('La fiche de l’agent est revenue.', false, () => { pilSave(t.video, {fiche_corrigee: old}); labGo('pil:' + i); });
+  const t = PIL.d.tutos[i], k = pilK(t), J = pilJ(); if (!J[k]) return;
+  const old = J[k].fiche_corrigee; pilSave(k, {fiche_corrigee: null}); labGo('pil:' + i);
+  toast('La fiche de l’agent est revenue.', false, () => { pilSave(k, {fiche_corrigee: old}); labGo('pil:' + i); });
 }
 async function pilExport() {
-  if (!PIL.d) await pilLoad();
-  const J = pilJ(), out = (PIL.d ? PIL.d.tutos : []).filter(t => J[t.video] && (J[t.video].jugement || J[t.video].note || J[t.video].fiche_corrigee))
-    .map(t => { const j = J[t.video]; return {video: t.video, jugement: j.jugement || null, note: j.note || '', fiche_corrigee: j.fiche_corrigee || null}; });
+  if (!PIL.d) { await pilLoad(); pilUse('fichier'); }
+  const J = pilJ(), out = (PIL.d ? PIL.d.tutos : []).filter(t => J[pilK(t)] && (J[pilK(t)].jugement || J[pilK(t)].note || J[pilK(t)].fiche_corrigee))
+    .map(t => { const j = J[pilK(t)]; return {video: t.video, jugement: j.jugement || null, note: j.note || '', fiche_corrigee: j.fiche_corrigee || null}; });
   if (!out.length) { toast('Juge au moins un tuto d’abord.', true); return; }
   const txt = JSON.stringify(out, null, 1), name = 'jugements-pilote-10-12.json';
   try { const f = new File([txt], name, {type: 'application/json'}); if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f], title: 'Mes jugements du pilote'}); return; } }
@@ -111,7 +163,7 @@ async function pilExport() {
 
 /* ── branchements : une carte dans le Labo, ses deux vues, le retour, et « Terminé » qui garde la copie corrigée ── */
 { const _h = labHomeHTML; labHomeHTML = function () { return _h.apply(this, arguments).replace('<div class="lab-cards">', '<div class="lab-cards">' + pilCardHTML()); }; }
-{ const _r = labRender; labRender = function () { const h = $('lab-body'); if (h && /^pil/.test(lab.view)) { pilShow(h); return; } return _r.apply(this, arguments); }; }
+{ const _r = labRender; labRender = function () { const h = $('lab-body'); if (h && /^pil/.test(lab.view)) { pilShow(h); return; } if (typeof sbRtOff === 'function') sbRtOff('realtime:gms-a-juger'); return _r.apply(this, arguments); }; }
 NAVX.unshift(['#pil-one', () => labGo('pil')]);
 { const _sv = saveSheet; saveSheet = async function (...a) {
   if (!draft || draft._lab !== 'pil') return _sv.apply(this, a);
@@ -120,8 +172,8 @@ NAVX.unshift(['#pil-one', () => labGo('pil')]);
   if (ti) draft.title = ti; draft.artist = ar || draft.artist;
   if (($('f-chords').value || '').trim()) addChordLine();
   const d = clone(draft); delete d._lab; d.media = []; d.id = t.fiche ? t.fiche.id : d.id; d.updatedAt = Date.now();
-  const j = pilJ()[t.video] || {};
-  pilSave(t.video, {fiche_corrigee: d, jugement: j.jugement || 'a_corriger'});
+  const j = pilJ()[pilK(t)] || {};
+  pilSave(pilK(t), {fiche_corrigee: d, jugement: j.jugement || 'a_corriger'});
   edClean(); NAV.force = true; go('labo'); NAV.force = false; labGo('pil:' + i);
   toast('Fiche corrigée, gardée avec ton jugement.');
 }; }

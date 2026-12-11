@@ -1,5 +1,21 @@
 # Supabase : la suite (note de passage, 11/12/2026)
 
+## Fait le 11/12 (session suivante)
+- Jeton d'accès : dans les secrets réseau de l'environnement (`api.supabase.com`), donné par Lucas avec le formulaire.
+- La table `fiches_medi` n'avait jamais été posée : faite, avec les deux nouvelles migrations (suivi dans `supabase_migrations.schema_migrations`).
+- **Point 1** : fonction `lien` publiée (sans vérification JWT). Mais sur le lien de test elle rend `introuvable` : Instagram ne redirige
+  pas les serveurs de Supabase. Creusé le 11/12 : Instagram leur sert sa page d'erreur (`pageID: httpErrorPage`, 200, sans
+  redirection ni lien de la vidéo dans la page) : il bloque les requêtes de serveurs non connectés. On ne contourne pas sa protection
+  (règles d'Instagram). Piste retenue : dans l'appli des stores (Capacitor), le téléphone suit lui-même le lien (requête native, pas de
+  CORS). D'ici là : « Ouvrir dans Instagram ». La fonction reste en ligne (inoffensive).
+- **Point 2** : table `carnet` + `carnet_envoyer` + `supprimer_mon_compte` (`20261211120000_carnet.sql`) ; appli `src/js/39-99999999-zsynchro.js`.
+  Testé de bout en bout avec un compte d'essai (supprimé) : 3 téléphones, même carnet sans doublons, modif / suppression / groupes en ~3 s,
+  hors ligne rattrapé. Mode test seulement (`sbOn`).
+- **Point 3** : `20261211120100_fiches_a_juger.sql` ; Labo › « Fiches de Médi » : onglet « Dépôts de l'agent » en direct, jugements sur le serveur.
+  **Reste** : faire de Lucas un admin. Quand il s'est connecté une fois (mode test), une session fait
+  `insert into private.admins select id from auth.users` en vérifiant d'abord qu'il est le seul compte (jamais d'e-mail dans le dépôt).
+
+
 Pour la session qui reprend. Lucas dira : « lis `docs/SUPABASE-SUITE.md` et fais-le ».
 Réponses courtes, en français, sans jargon.
 
@@ -8,6 +24,12 @@ Réponses courtes, en français, sans jargon.
 - Un ancien jeton a été montré en photo : il doit être révoqué. Ne jamais réutiliser un jeton vu dans une image.
 - Règles de Lucas : jamais de clé, jeton, e-mail ou identifiant dans le dépôt ; jamais la clé `service_role` dans l'appli ; la clé publique (« publishable ») peut y être. Le Gmail de l'appli, le secret Google : Lucas les saisit lui-même dans Supabase.
 - Projet : `SB_URL` / `SB_KEY` dans `src/js/39-999998-compte.js`. `sbOn()` exige le mode test (`IS_TEST`) tant que Lucas n'a pas essayé.
+
+## 11/12 après-midi : réglages Supabase
+- Faits par Claude (API) : Site URL + Redirect URLs `https://lulu08-g.github.io/Guitare-Project-Lulu/**`, code e-mail à 6 chiffres (1 h).
+- Bloqués : les modèles d'e-mail (`{{ .Token }}`) exigent un SMTP perso sur le plan gratuit → Lucas fait l'étape 1.4 de `docs/COMPTES.md`
+  (Gmail de l'appli), puis Claude pose les modèles. Google : étape 3 de `docs/COMPTES.md`, par Lucas (ID + secret client).
+- Appli : sans Google activé, « Continuer avec Google » le dit au lieu d'ouvrir la page d'erreur de Supabase.
 
 ## Point 1 : publier la fonction `lien`
 - Code : `supabase/functions/lien/index.ts` (lien court Instagram `instagram.com/share/…` → vraie adresse `/reel/<code>/`).

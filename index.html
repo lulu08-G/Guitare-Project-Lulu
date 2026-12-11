@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- Ce que la page a le droit de charger (04/12, audit de sécurité) : seulement l’appli et les services qu’elle utilise vraiment. Un nouveau service = l’ajouter ici. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://itunes.apple.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.mzstatic.com https://i.ytimg.com https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' data: blob: https://itunes.apple.com https://*.mzstatic.com https://www.youtube.com https://noembed.com https://www.googleapis.com https://api.github.com https://api.audd.io https://*.supabase.co https://www.tiktok.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.instagram.com https://www.tiktok.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://itunes.apple.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.mzstatic.com https://i.ytimg.com https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' data: blob: https://itunes.apple.com https://*.mzstatic.com https://www.youtube.com https://noembed.com https://www.googleapis.com https://api.github.com https://api.audd.io https://*.supabase.co wss://*.supabase.co https://www.tiktok.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.instagram.com https://www.tiktok.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Médi : carnet de guitare</title>
 <meta name="description" content="Retiens tes morceaux appris sur le tas et passe les murs de la guitare.">
@@ -3770,9 +3770,9 @@ body.beta #sv-more,body.beta #v-sheet .pv-take{display:none}
 .fp-act:active{background:var(--card3)}.fp-act.del{color:#e88b7e}
 .fp-ph .fp-nm+small{display:block;margin-top:1px}
 /* abandonner une prise : Médi demande d'abord (11/12) ; toucher à côté de l'enregistreur fait signe à la croix */
-#rq-ask{position:fixed;inset:0;z-index:990;display:none;align-items:flex-end;justify-content:center;background:rgba(5,4,6,.78)}
-#rq-ask.on{display:flex}
-@media(min-width:900px){#rq-ask{align-items:center}}
+#rq-ask,#sy-del{position:fixed;inset:0;z-index:990;display:none;align-items:flex-end;justify-content:center;background:rgba(5,4,6,.78)}
+#rq-ask.on,#sy-del.on{display:flex}
+@media(min-width:900px){#rq-ask,#sy-del{align-items:center}}
 .fp-px.nudge{animation:fpNudge .5s cubic-bezier(.3,1.3,.5,1)}
 @keyframes fpNudge{0%,100%{transform:none}30%{transform:scale(1.3)}60%{transform:scale(.9)}}
 @media(prefers-reduced-motion:reduce){.fp-px.nudge{animation:none}}
@@ -7795,6 +7795,11 @@ button.prc-cd{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer
 .pil-ch button[aria-pressed="true"]{background:var(--gold);color:var(--on-accent,#121014)}
 #pil-note{width:100%;margin-top:10px;min-height:76px;padding:10px 12px;border:0;border-radius:12px;background:var(--card);color:var(--cream);font:14px/1.4 var(--sans);resize:vertical;box-sizing:border-box}
 .pil-nav{display:flex;gap:8px;justify-content:space-between;margin-top:24px}
+/* 11/12 : dépôts de l'agent (serveur) / pilote du 10/12 */
+.pil-src{display:flex;gap:6px;margin:4px 0 10px;padding:4px;border-radius:999px;background:var(--card)}
+.pil-src button{flex:1 1 0;min-height:44px;border:0;border-radius:999px;background:none;color:var(--cream2);font:600 13.5px var(--sans);cursor:pointer}
+.pil-src button[aria-pressed="true"]{background:var(--card3);color:var(--cream)}
+.pil-why{color:var(--gold)}
 /* ═══════ Vraies vidéos TikTok / Instagram, vidéo de ton téléphone au-dessus de Créer (10/12, 39-99999999-videos.js) ═══════ */
 .vx-out{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:var(--card);color:var(--cream)}
 .vx-out p{margin:0;font-size:14px;line-height:1.4;color:var(--cream2);max-width:240px}
@@ -25658,6 +25663,8 @@ const sbB64 = a => btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g
 async function sbGoogle(from) {
   if (!sbOn()) return;
   if (!navigator.onLine) { toast('Il faut internet pour te connecter.', true); return; }
+  // 11/12 : si Google n'est pas activé côté Supabase, on le dit ici au lieu d'ouvrir une page d'erreur
+  try { const st = await sbFetch('/auth/v1/settings'); if (!(st.external && st.external.google)) { toast('La connexion Google n’est pas encore prête. Essaie avec ton e-mail.', true); return; } } catch (e) {}
   const v = sbB64(crypto.getRandomValues(new Uint8Array(48)));
   let ch = v, m = 'plain';
   try { ch = sbB64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v))); m = 's256'; } catch (e) {}
@@ -25744,7 +25751,7 @@ function sbBtnsHTML(from, then, later) {
   return `<div class="sb-btns"><button type="button" class="sb-g" onclick="sbGoogle('${from}')">${SB_G}Continuer avec Google</button>
     <button type="button" class="sb-m" onclick="sbMail(${then})">${SB_MAIL}Continuer avec mon e-mail</button>
     ${later ? `<button type="button" class="sb-later" onclick="${later}">Plus tard, je reste sur ce téléphone</button>` : ''}
-    <p class="sb-note">Ton compte garde tes fiches et tes prises à l’abri, et les ramène sur un autre téléphone.</p></div>`;
+    <p class="sb-note">Ton compte garde tes fiches à l’abri et les ramène sur un autre téléphone. Tes prises restent sur ce téléphone.</p></div>`;
 }
 async function sbOut() {
   try { await sbFresh(); if (SB.s) await sbFetch('/auth/v1/logout', {method: 'POST', auth: 1}); } catch (e) {}
@@ -25757,7 +25764,9 @@ function sbSetHTML() {
   const u = sbUser(), re = "dpClose($('pf-set'));setTimeout(pfSettings,280)";
   const row = u
     ? `<div class="mo-row sb-me"><span class="mo-i">${mpAvatar(mpMe(), 32)}</span><span class="mo-t"><b>Connecté</b><small>${esc(u.email || '')}</small></span></div>
-       <button type="button" class="mo-row" onclick="sbOut()"><span class="mo-t"><b>Me déconnecter</b><small>Tes fiches restent sur ce téléphone</small></span></button>`
+       <div class="mo-row sb-sy"><span class="mo-t"><b>Synchro</b><small id="sy-state">${esc(syStateTxt())}</small></span></div>
+       <button type="button" class="mo-row" onclick="sbOut()"><span class="mo-t"><b>Me déconnecter</b><small>Tes fiches restent sur ce téléphone</small></span></button>
+       <button type="button" class="mo-row sb-del" onclick="syDelAsk()"><span class="mo-t"><b>Supprimer mon compte</b><small>Ton carnet part du serveur, sans retour</small></span></button>`
     : `<div class="sb-in">${sbBtnsHTML('set', `()=>{${re}}`, '')}</div>`;
   return `<section class="mo-g sb-set"><h2>Mon compte</h2><div class="mo-box">${row}</div></section>`;
 }
@@ -30449,67 +30458,119 @@ NAVX.unshift(['#prc.on', () => { if (PRC.scr === 'pick') prcGo('b'); else prcClo
    D'accord / Pas d'accord avec le verdict quand il n'y a pas de fiche, plus une note libre.
    « Corriger la fiche » l'ouvre dans Créer comme une copie de test (draft._lab = 'pil') : « Terminé » la garde avec le jugement,
    jamais dans Mes fiches. Jugements : gms_pilote_juge {video: {jugement, note, fiche_corrigee, at}}.
-   « Exporter mes jugements » : [{video, jugement, note, fiche_corrigee | null}] pour l'agent. Rien n'est écrit dans Supabase. */
-const PIL = {d: null, err: '', fix: -1, tk: 0};
+   « Exporter mes jugements » : [{video, jugement, note, fiche_corrigee | null}] pour l'agent.
+   11/12 : les fiches que l'agent du ZBook dépose sur le serveur (deposer_fiche_medi → table fiches_medi_a_juger) arrivent ici en
+   temps réel, rangées par lot, pour un compte admin (est_admin) ; leurs jugements partent sur le serveur (juger_fiche_medi).
+   PIL.src = 'serveur' (les dépôts) ou 'fichier' (le pilote du 10/12, jugements sur le téléphone). Clé d'un tuto : pilK. */
+const PIL = {d: null, fd: null, sd: null, src: 'fichier', st: '', sJ: {}, pend: {}, err: '', fix: -1, tk: 0};
 const PIL_GR = [['vert', 'Fiches sûres'], ['orange', 'À vérifier'], ['a_part', 'Leçons de rythme'], ['rouge', 'Pas de fiche']];
 const PIL_V = {vert: 'Sûre', orange: 'À vérifier', a_part: 'Leçon de rythme', rouge: 'Pas de fiche'};
 const PIL_J = {bonne: 'Bonne', a_corriger: 'À corriger', a_jeter: 'À jeter', verdict_ok: 'D’accord', verdict_faux: 'Pas d’accord'};
 const PIL_IC = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/><path d="M14.5 17.5l1.6 1.6 3.4-3.6" stroke="var(--gold)"/></svg>';
-const pilJ = () => LS.get('gms_pilote_juge', {});
-const pilT = t => (t.fiche && t.fiche.title) || t.titre_video || t.video;
+const pilSrv = () => PIL.src === 'serveur';
+const pilJ = () => pilSrv() ? PIL.sJ : LS.get('gms_pilote_juge', {});
+const pilK = t => t._id ? 'd' + t._id : t.video;
+const pilT = t => (t.fiche && t.fiche.title) || t.titre_video || t.video || 'Fiche n° ' + t._id;
 async function pilLoad() {
-  if (PIL.d) return PIL.d;
-  try { const r = await fetch('docs/labo/pilote-fiches-10-12.json', {cache: 'no-cache'}); if (!r.ok) throw new Error('HTTP ' + r.status); const d = await r.json(); if (!d || !Array.isArray(d.tutos)) throw new Error('format'); PIL.d = d; }
+  if (PIL.fd) return PIL.fd;
+  try { const r = await fetch('docs/labo/pilote-fiches-10-12.json', {cache: 'no-cache'}); if (!r.ok) throw new Error('HTTP ' + r.status); const d = await r.json(); if (!d || !Array.isArray(d.tutos)) throw new Error('format'); PIL.fd = d; }
   catch (e) { PIL.err = String(e && e.message || e); }
-  return PIL.d;
+  return PIL.fd;
+}
+/* ── les dépôts de l'agent, sur le serveur ── */
+async function pilSrvLoad() {
+  if (!sbOn() || !sbUser()) { PIL.st = 'off'; return; }
+  try {
+    if (!(await sbFresh())) { PIL.st = 'off'; return; }
+    if (!(await sbFetch('/rest/v1/rpc/est_admin', {method: 'POST', auth: 1, body: {}}))) { PIL.st = 'pasadmin'; return; }
+    const rows = await sbFetch('/rest/v1/fiches_medi_a_juger?select=*&order=depose_le.asc,id.asc&limit=1000', {auth: 1});
+    const old = PIL.sd ? PIL.sd.tutos.length : -1;
+    PIL.sd = {tutos: rows.map(r => Object.assign({}, r.resultat, {_id: r.id, _lot: r.lot, _at: r.depose_le}))};
+    const J = {}; rows.forEach(r => { const k = 'd' + r.id; J[k] = PIL.pend[k] ? PIL.sJ[k] : {jugement: r.verdict, note: r.note || '', fiche_corrigee: r.fiche_corrigee, at: r.juge_le}; });
+    PIL.sJ = J; PIL.st = 'admin';
+    if (old >= 0 && rows.length > old) toast(rows.length - old > 1 ? `${rows.length - old} nouvelles fiches de l’agent.` : 'Une nouvelle fiche de l’agent.');
+    sbRtOn('realtime:gms-a-juger', [{event: '*', schema: 'public', table: 'fiches_medi_a_juger'}], pilSrvLive);
+  } catch (e) { PIL.st = 'err'; PIL.err = String(e && e.message || e); }
+}
+// un dépôt ou un jugement (d'ici ou d'ailleurs) : on recharge ; la liste se redessine, un tuto ouvert garde ce qu'on y tape
+async function pilSrvLive() {
+  if (!/^pil/.test(lab.view)) { sbRtOff('realtime:gms-a-juger'); return; }
+  await pilSrvLoad();
+  if (pilSrv()) PIL.d = PIL.sd;
+  const h = $('lab-body'); if (h && lab.view === 'pil') h.innerHTML = pilListHTML();
+}
+function pilUse(src) { PIL.src = src === 'serveur' && PIL.sd ? 'serveur' : 'fichier'; PIL.d = pilSrv() ? PIL.sd : PIL.fd; }
+// un jugement part sur le serveur 0,6 s après le dernier changement (la note se tape)
+function pilSrvSave(k) {
+  PIL.pend[k] = true; clearTimeout(PIL['t' + k]);
+  PIL['t' + k] = setTimeout(async () => {
+    const j = PIL.sJ[k] || {};
+    try { await sbFresh(); await sbFetch('/rest/v1/rpc/juger_fiche_medi', {method: 'POST', auth: 1, body: {p_id: +k.slice(1), p_verdict: j.jugement || null, p_note: j.note || '', p_fiche_corrigee: j.fiche_corrigee || null}}); delete PIL.pend[k]; }
+    catch (e) { toast('Ton jugement n’est pas parti. Vérifie internet, je réessaie.', true); setTimeout(() => pilSrvSave(k), 15e3); }
+  }, 600);
 }
 function pilCardHTML() {
-  const J = pilJ(), n = Object.values(J).filter(j => j && j.jugement).length;
-  return `<button type="button" class="lsn-card" onclick="labGo('pil')"><span class="lsn-ci">${PIL_IC}</span><span class="lsn-cc"><small>Pilote du 10/12</small><b>Fiches de Médi</b><small>20 tutos à juger${n ? ` · ${n} jugé${n > 1 ? 's' : ''}` : ''}</small></span></button>`;
+  const J = LS.get('gms_pilote_juge', {}), n = Object.values(J).filter(j => j && j.jugement).length;
+  const sd = PIL.sd && PIL.sd.tutos.length, sn = sd ? Object.values(PIL.sJ).filter(j => j && j.jugement).length : 0;
+  return `<button type="button" class="lsn-card" onclick="labGo('pil')"><span class="lsn-ci">${PIL_IC}</span><span class="lsn-cc"><small>Pilote du 10/12</small><b>Fiches de Médi</b><small>${sd ? `${sd} dépôt${sd > 1 ? 's' : ''} de l’agent${sn ? ` · ${sn} jugé${sn > 1 ? 's' : ''}` : ''}` : `20 tutos à juger${n ? ` · ${n} jugé${n > 1 ? 's' : ''}` : ''}`}</small></span></button>`;
 }
 async function pilShow(h) {
   const tk = ++PIL.tk;
-  if (!PIL.d) { h.innerHTML = '<div class="pil"><p class="pil-sub">Je charge le pilote…</p></div>'; await pilLoad(); if (tk !== PIL.tk || !/^pil/.test(lab.view)) return; }
+  if (!PIL.d) {
+    h.innerHTML = '<div class="pil"><p class="pil-sub">Je charge le pilote…</p></div>';
+    await Promise.all([pilLoad(), pilSrvLoad()]); if (tk !== PIL.tk || !/^pil/.test(lab.view)) return;
+    pilUse(PIL.sd && PIL.sd.tutos.length ? 'serveur' : 'fichier');
+  }
   if (!PIL.d) { h.innerHTML = `<div class="pil"><div class="rp-top"><div><small>Le labo</small><h1>Fiches de Médi</h1></div></div><p class="pil-sub">Le pilote ne se charge pas (${esc(PIL.err)}). Il faut être en ligne.</p></div>`; return; }
   if (lab.view === 'pil') { h.innerHTML = pilListHTML(); return; }
   const i = +lab.view.slice(4); if (!PIL.d.tutos[i]) { labGo('pil'); return; }
   h.innerHTML = pilOneHTML(i); pilAfter(i);
 }
 function pilListHTML() {
-  const T = PIL.d.tutos, J = pilJ(), n = T.filter(t => J[t.video] && J[t.video].jugement).length;
+  const T = PIL.d.tutos, J = pilJ(), n = T.filter(t => J[pilK(t)] && J[pilK(t)].jugement).length;
   const row = (t, i) => {
-    const j = J[t.video] || {}, st = j.jugement ? PIL_J[j.jugement] + (j.fiche_corrigee ? ' · corrigée' : '') : 'pas encore jugé';
-    return `<button type="button" class="pil-row${j.jugement ? ' done' : ''}" onclick="labGo('pil:${i}')"><img src="https://i.ytimg.com/vi/${encodeURIComponent(t.video)}/default.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="pil-rt"><b>${esc(pilT(t))}</b><small>${esc(PIL_V[t.verdict] || t.verdict)}${t.fiche ? '' : ' · sans fiche'} · <em>${esc(st)}</em></small></span><span class="pil-chev" aria-hidden="true">›</span></button>`;
+    const j = J[pilK(t)] || {}, st = j.jugement ? PIL_J[j.jugement] + (j.fiche_corrigee ? ' · corrigée' : '') : 'pas encore jugé';
+    return `<button type="button" class="pil-row${j.jugement ? ' done' : ''}" onclick="labGo('pil:${i}')"><img src="https://i.ytimg.com/vi/${encodeURIComponent(t.video || '')}/default.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="pil-rt"><b>${esc(pilT(t))}</b><small>${esc(PIL_V[t.verdict] || t.verdict || '')}${t.fiche ? '' : ' · sans fiche'} · <em>${esc(st)}</em></small></span><span class="pil-chev" aria-hidden="true">›</span></button>`;
   };
-  return `<div class="pil" id="pil-list"><div class="rp-top"><div><small>Le labo · pilote du 10/12</small><h1>Fiches de Médi</h1></div></div>
-    <p class="pil-sub">Des agents ont regardé ${T.length} tutos courts et tiré une fiche par tuto. Juge chaque résultat : rien ne part dans l’appli avant toi.</p>
-    <div class="pil-cnt"><span><b>${n}</b> jugé${n > 1 ? 's' : ''} sur ${T.length}</span><span class="pil-bar"><i style="width:${Math.round(n / T.length * 100)}%"></i></span></div>
-    ${PIL_GR.map(([v, l]) => { const L = T.map((t, i) => [t, i]).filter(([t]) => t.verdict === v); return L.length ? `<h2 class="pil-h">${l}<span>${L.length}</span></h2>${L.map(([t, i]) => row(t, i)).join('')}` : ''; }).join('')}
+  const fn = PIL.fd ? PIL.fd.tutos.length : 0, sn = PIL.sd ? PIL.sd.tutos.length : 0;
+  const tabs = PIL.st === 'admin' ? `<div class="pil-src" role="group" aria-label="Quelles fiches"><button type="button" aria-pressed="${pilSrv()}" onclick="pilUse('serveur');labGo('pil')">Dépôts de l’agent · ${sn}</button><button type="button" aria-pressed="${!pilSrv()}" onclick="pilUse('fichier');labGo('pil')">Pilote du 10/12 · ${fn}</button></div>` : '';
+  const why = PIL.st === 'off' ? 'Connecte-toi (Profil › réglages) pour voir en direct les fiches que dépose l’agent.'
+    : PIL.st === 'pasadmin' ? 'Ton compte n’est pas encore admin : demande à Claude de t’ajouter, puis reviens ici.'
+    : PIL.st === 'err' ? `Les dépôts de l’agent ne se chargent pas (${esc(PIL.err)}).` : '';
+  const groups = pilSrv()
+    ? [...new Set(T.map(t => t._lot))].map(l => { const L = T.map((t, i) => [t, i]).filter(([t]) => t._lot === l); return `<h2 class="pil-h">${esc(l)}<span>${L.length}</span></h2>${L.map(([t, i]) => row(t, i)).join('')}`; }).join('')
+      || '<p class="pil-sub">Rien de déposé pour l’instant. Les fiches de l’agent apparaîtront ici dès qu’il les envoie.</p>'
+    : PIL_GR.map(([v, l]) => { const L = T.map((t, i) => [t, i]).filter(([t]) => t.verdict === v); return L.length ? `<h2 class="pil-h">${l}<span>${L.length}</span></h2>${L.map(([t, i]) => row(t, i)).join('')}` : ''; }).join('');
+  return `<div class="pil" id="pil-list"><div class="rp-top"><div><small>Le labo · ${pilSrv() ? 'en direct du serveur' : 'pilote du 10/12'}</small><h1>Fiches de Médi</h1></div></div>
+    ${tabs}${why ? `<p class="pil-sub pil-why">${why}</p>` : ''}
+    <p class="pil-sub">${pilSrv() ? `L’agent dépose ses fiches ici, lot par lot. Juge chaque résultat : ton jugement part tout de suite sur le serveur.` : `Des agents ont regardé ${T.length} tutos courts et tiré une fiche par tuto. Juge chaque résultat : rien ne part dans l’appli avant toi.`}</p>
+    <div class="pil-cnt"><span><b>${n}</b> jugé${n > 1 ? 's' : ''} sur ${T.length}</span><span class="pil-bar"><i style="width:${T.length ? Math.round(n / T.length * 100) : 0}%"></i></span></div>
+    ${groups}
     <div class="pil-foot"><button type="button" class="pil-btn" onclick="pilExport()">Exporter mes jugements</button></div></div>`;
 }
 function pilOneHTML(i) {
-  const T = PIL.d.tutos, t = T[i], j = pilJ()[t.video] || {}, f = j.fiche_corrigee || t.fiche, c = t.confiance || {};
+  const T = PIL.d.tutos, t = T[i], j = pilJ()[pilK(t)] || {}, f = j.fiche_corrigee || t.fiche, c = t.confiance || {};
   const li = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('');
   const conf = Object.keys(c).map(k => `<span>${esc(k)} <b>${Math.round((+c[k] || 0) * 100)} %</b></span>`).join('');
   const choix = t.fiche ? [['bonne', 'Bonne'], ['a_corriger', 'À corriger'], ['a_jeter', 'À jeter']] : [['verdict_ok', 'D’accord'], ['verdict_faux', 'Pas d’accord']];
   return `<div class="pil pil-one" id="pil-one">
     <div class="pil-top"><button type="button" class="pil-bk" onclick="labGo('pil')" aria-label="Retour à la liste"><svg viewBox="0 0 20 20" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button><small>Tuto ${i + 1} sur ${T.length}</small></div>
     <h1 class="pil-t">${esc(pilT(t))}${t.fiche && t.fiche.artist ? `<small>${esc(t.fiche.artist)}</small>` : ''}</h1>
-    <p class="pil-v"><span class="pil-vb v-${esc(t.verdict)}">${esc(PIL_V[t.verdict] || t.verdict)}</span>${t.fiche ? '' : '<span class="pil-vn">sans fiche</span>'}</p>
-    <div class="pil-vid"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(t.video)}?playsinline=1&rel=0&modestbranding=1" title="${esc(t.titre_video || 'Le tuto')}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <p class="pil-v">${t._lot ? `<span class="pil-vn">${esc(t._lot)}</span>` : ''}${t.verdict ? `<span class="pil-vb v-${esc(t.verdict)}">${esc(PIL_V[t.verdict] || t.verdict)}</span>` : ''}${t.fiche ? '' : '<span class="pil-vn">sans fiche</span>'}</p>
+    ${/^[\w-]{6,20}$/.test(t.video || '') ? `<div class="pil-vid"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(t.video)}?playsinline=1&rel=0&modestbranding=1" title="${esc(t.titre_video || 'Le tuto')}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>` : ''}
     <p class="pil-vt">${esc(t.titre_video || '')}${safeUrl(t.url) ? ` · <a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">ouvrir sur YouTube</a>` : ''}</p>
     ${t.a_verifier && t.a_verifier.length ? `<section class="pil-av"><h2>À vérifier</h2><ul>${li(t.a_verifier)}</ul></section>` : ''}
     <section class="pil-sec"><h2>Ce que l’agent a vu</h2><ul>${li(t.raisons)}</ul>${conf ? `<div class="pil-conf">Confiance : ${conf}</div>` : ''}</section>
     ${t.limites_appli && t.limites_appli.length ? `<section class="pil-sec"><h2>Ce que l’appli ne sait pas noter</h2><ul>${li(t.limites_appli)}</ul></section>` : ''}
     ${f ? `<section class="pil-sec"><h2>${j.fiche_corrigee ? 'La fiche, corrigée par toi' : 'La fiche'}</h2><div class="pil-pv" id="pil-pv"></div>
       <div class="pil-fa"><button type="button" class="pil-btn" onclick="pilFix(${i})">Corriger la fiche</button>${j.fiche_corrigee ? `<button type="button" class="pil-btn g" onclick="pilUnfix(${i})">Reprendre celle de l’agent</button>` : ''}</div></section>` : ''}
-    <section class="pil-sec pil-jg"><h2>Ton jugement</h2>${t.fiche ? '<p class="pil-q">La fiche reflète-t-elle le tuto ?</p>' : `<p class="pil-q">Le verdict « ${esc(PIL_V[t.verdict] || t.verdict)} » te semble juste ?</p>`}
+    <section class="pil-sec pil-jg"><h2>Ton jugement</h2>${t.fiche ? '<p class="pil-q">La fiche reflète-t-elle le tuto ?</p>' : `<p class="pil-q">Le verdict « ${esc(PIL_V[t.verdict] || t.verdict || 'sans fiche')} » te semble juste ?</p>`}
       <div class="pil-ch" role="group" aria-label="Ton jugement">${choix.map(([k, l]) => `<button type="button" data-j="${k}" aria-pressed="${j.jugement === k}" onclick="pilSet(${i},'${k}')">${l}</button>`).join('')}</div>
       <textarea id="pil-note" rows="3" maxlength="4000" placeholder="Ce qui est faux, la bonne valeur…">${esc(j.note || '')}</textarea></section>
     <div class="pil-nav"><button type="button" class="pil-btn g" onclick="labGo('pil')">La liste</button>${i + 1 < T.length ? `<button type="button" class="pil-btn" onclick="labGo('pil:${i + 1}')">Tuto suivant</button>` : ''}</div></div>`;
 }
 function pilAfter(i) {
-  const t = PIL.d.tutos[i], j = pilJ()[t.video] || {}, f = j.fiche_corrigee || t.fiche, box = $('pil-pv');
+  const t = PIL.d.tutos[i], j = pilJ()[pilK(t)] || {}, f = j.fiche_corrigee || t.fiche, box = $('pil-pv');
   if (f && box) {
     try {
       printOpts = printOpts || {};
@@ -30519,31 +30580,31 @@ function pilAfter(i) {
     } catch (e) { box.innerHTML = `<p class="pil-err">La fiche ne s’affiche pas : ${esc(String(e && e.message || e))}</p>`; }
   }
   const n = $('pil-note');
-  if (n) n.addEventListener('input', () => { clearTimeout(n._t); n._t = setTimeout(() => pilSave(t.video, {note: n.value.trim()}), 400); });
+  if (n) n.addEventListener('input', () => { clearTimeout(n._t); n._t = setTimeout(() => pilSave(pilK(t), {note: n.value.trim()}), 400); });
 }
-function pilSave(v, o) { const J = pilJ(); J[v] = Object.assign(J[v] || {}, o, {at: Date.now()}); LS.set('gms_pilote_juge', J); }
+function pilSave(v, o) { const J = pilJ(); J[v] = Object.assign(J[v] || {}, o, {at: Date.now()}); if (pilSrv()) pilSrvSave(v); else LS.set('gms_pilote_juge', J); }
 function pilSet(i, k) {
-  const t = PIL.d.tutos[i], j = pilJ()[t.video] || {}, on = j.jugement !== k, n = $('pil-note');
-  pilSave(t.video, {jugement: on ? k : null, note: n ? n.value.trim() : j.note || ''});
+  const t = PIL.d.tutos[i], j = pilJ()[pilK(t)] || {}, on = j.jugement !== k, n = $('pil-note');
+  pilSave(pilK(t), {jugement: on ? k : null, note: n ? n.value.trim() : j.note || ''});
   document.querySelectorAll('#pil-one .pil-ch button').forEach(b => b.setAttribute('aria-pressed', on && b.dataset.j === k));
   if (on && typeof son === 'function') son('coche');
 }
 function pilFix(i) {
-  const t = PIL.d.tutos[i], j = pilJ()[t.video] || {}, f = j.fiche_corrigee || t.fiche; if (!f) return;
-  const n = $('pil-note'); if (n && n.value.trim() !== (j.note || '')) pilSave(t.video, {note: n.value.trim()});
+  const t = PIL.d.tutos[i], j = pilJ()[pilK(t)] || {}, f = j.fiche_corrigee || t.fiche; if (!f) return;
+  const n = $('pil-note'); if (n && n.value.trim() !== (j.note || '')) pilSave(pilK(t), {note: n.value.trim()});
   draft = clone(f); draft._lab = 'pil'; draft.media = []; PIL.fix = i;
   openEditor('Corriger la fiche');
   toast('Copie de test : « Terminé » la garde avec ton jugement, pas dans tes fiches.');
 }
 function pilUnfix(i) {
-  const t = PIL.d.tutos[i], J = pilJ(); if (!J[t.video]) return;
-  const old = J[t.video].fiche_corrigee; delete J[t.video].fiche_corrigee; LS.set('gms_pilote_juge', J); labGo('pil:' + i);
-  toast('La fiche de l’agent est revenue.', false, () => { pilSave(t.video, {fiche_corrigee: old}); labGo('pil:' + i); });
+  const t = PIL.d.tutos[i], k = pilK(t), J = pilJ(); if (!J[k]) return;
+  const old = J[k].fiche_corrigee; pilSave(k, {fiche_corrigee: null}); labGo('pil:' + i);
+  toast('La fiche de l’agent est revenue.', false, () => { pilSave(k, {fiche_corrigee: old}); labGo('pil:' + i); });
 }
 async function pilExport() {
-  if (!PIL.d) await pilLoad();
-  const J = pilJ(), out = (PIL.d ? PIL.d.tutos : []).filter(t => J[t.video] && (J[t.video].jugement || J[t.video].note || J[t.video].fiche_corrigee))
-    .map(t => { const j = J[t.video]; return {video: t.video, jugement: j.jugement || null, note: j.note || '', fiche_corrigee: j.fiche_corrigee || null}; });
+  if (!PIL.d) { await pilLoad(); pilUse('fichier'); }
+  const J = pilJ(), out = (PIL.d ? PIL.d.tutos : []).filter(t => J[pilK(t)] && (J[pilK(t)].jugement || J[pilK(t)].note || J[pilK(t)].fiche_corrigee))
+    .map(t => { const j = J[pilK(t)]; return {video: t.video, jugement: j.jugement || null, note: j.note || '', fiche_corrigee: j.fiche_corrigee || null}; });
   if (!out.length) { toast('Juge au moins un tuto d’abord.', true); return; }
   const txt = JSON.stringify(out, null, 1), name = 'jugements-pilote-10-12.json';
   try { const f = new File([txt], name, {type: 'application/json'}); if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f], title: 'Mes jugements du pilote'}); return; } }
@@ -30555,7 +30616,7 @@ async function pilExport() {
 
 /* ── branchements : une carte dans le Labo, ses deux vues, le retour, et « Terminé » qui garde la copie corrigée ── */
 { const _h = labHomeHTML; labHomeHTML = function () { return _h.apply(this, arguments).replace('<div class="lab-cards">', '<div class="lab-cards">' + pilCardHTML()); }; }
-{ const _r = labRender; labRender = function () { const h = $('lab-body'); if (h && /^pil/.test(lab.view)) { pilShow(h); return; } return _r.apply(this, arguments); }; }
+{ const _r = labRender; labRender = function () { const h = $('lab-body'); if (h && /^pil/.test(lab.view)) { pilShow(h); return; } if (typeof sbRtOff === 'function') sbRtOff('realtime:gms-a-juger'); return _r.apply(this, arguments); }; }
 NAVX.unshift(['#pil-one', () => labGo('pil')]);
 { const _sv = saveSheet; saveSheet = async function (...a) {
   if (!draft || draft._lab !== 'pil') return _sv.apply(this, a);
@@ -30564,8 +30625,8 @@ NAVX.unshift(['#pil-one', () => labGo('pil')]);
   if (ti) draft.title = ti; draft.artist = ar || draft.artist;
   if (($('f-chords').value || '').trim()) addChordLine();
   const d = clone(draft); delete d._lab; d.media = []; d.id = t.fiche ? t.fiche.id : d.id; d.updatedAt = Date.now();
-  const j = pilJ()[t.video] || {};
-  pilSave(t.video, {fiche_corrigee: d, jugement: j.jugement || 'a_corriger'});
+  const j = pilJ()[pilK(t)] || {};
+  pilSave(pilK(t), {fiche_corrigee: d, jugement: j.jugement || 'a_corriger'});
   edClean(); NAV.force = true; go('labo'); NAV.force = false; labGo('pil:' + i);
   toast('Fiche corrigée, gardée avec ton jugement.');
 }; }
@@ -30840,6 +30901,255 @@ function vThumbHTML(v) {
   requestAnimationFrame(vIgScan);
   return `<span class="${cls} on" aria-hidden="true"><span class="vx-ig"><iframe src="${esc(s)}" title="Aperçu" tabindex="-1"${/\/reel\//.test(s) ? ' data-ig="reel"' : ''} scrolling="no" sandbox="allow-scripts allow-same-origin" loading="lazy" onload="vIgFit(this)"></iframe></span></span>`;
 }
+/* ═══════ Le carnet synchronisé (11/12, point 2 de docs/SUPABASE-SUITE.md) ═══════
+   Connecté, tout le carnet est sauvegardé sur le compte à chaque changement et arrive en temps réel sur les autres téléphones.
+   Mode test seulement tant que Lucas n'a pas essayé (sbOn exige IS_TEST).
+   - Sur le serveur, table `carnet` (supabase/migrations/20261211120000_carnet.sql) : une ligne par fiche (genre 'fiche') ou par
+     préférence de SY_KEYS (genre 'reglage', contenu {v}) ; `maj` = l'heure du changement sur le téléphone ; le plus récent gagne.
+   - Les prises audio / vidéo restent sur le téléphone : la fiche garde seulement leur référence.
+   - Hors ligne : les changements attendent dans gms_sync_q et partent au retour d'internet.
+   - 1re connexion sur ce téléphone (gms_sync_uid ≠ le compte) : fusion, rien n'est perdu (les fiches identiques, comme les fiches
+     de l'équipe ajoutées sur chaque téléphone, ne sont pas doublées ; les préférences sont réunies).
+   - Temps réel : un WebSocket Realtime (sans SDK) prévient qu'une ligne a changé, le téléphone va alors chercher les lignes. ═══════ */
+const SY_KEYS = ['gms_prof', 'gms_groups', 'gms_likes', 'gms_medi', 'gms_perso', 'gms_df', 'gms_coffre', 'gms_lefty', 'gms_mm', 'gms_mm2'];
+const SY = {busy: false, merging: false, quiet: 0, ft: 0, err: 0};
+const syQ = () => LS.get('gms_sync_q', {});        // 'genre:id' → {genre, id, contenu, maj, supprime}
+const syMaj = () => LS.get('gms_sync_maj', {});    // 'genre:id' → maj de la version que ce téléphone a
+const syReady = () => sbOn() && !!sbUser() && !!SB.s && LS.get('gms_sync_uid', '') === sbUser().id;
+const syN = () => Object.keys(syQ()).length;
+
+// tout ce qui s'écrit dans le carnet passe par là (sauf ce qui vient du serveur : SY.quiet)
+function syPut(genre, id, contenu, supprime) {
+  const k = genre + ':' + id, M = syMaj(), Q = syQ(), maj = Math.max(Date.now(), (M[k] || 0) + 1);
+  let c = contenu;   // supprimée : seulement {pr}, l'empreinte (pour qu'un autre téléphone ne la recrée pas)
+  if (c != null) { try { c = JSON.parse(JSON.stringify(c)); if (JSON.stringify(c).length > 1900000) { console.warn('synchro : trop gros', k); return; } } catch (e) { return; } }
+  Q[k] = {genre, id, contenu: c, maj, supprime: !!supprime}; M[k] = maj;
+  LS.set('gms_sync_q', Q); LS.set('gms_sync_maj', M);
+  clearTimeout(SY.ft); SY.ft = setTimeout(syFlush, 1200);
+}
+{ const _set = LS.set; LS.set = function (k, v) { _set.call(LS, k, v); if (!SY.quiet && SY_KEYS.includes(k) && syReady()) syPut('reglage', k, {v}, false); }; }
+{ const _put = DB.put, _del = DB.del;
+  DB.put = function (store, v) { const r = _put.call(DB, store, v); if (store === 'sheets' && v && v.id && syReady()) { syPrSet(v); if (!SY.quiet) syPut('fiche', v.id, v, false); } return r; };
+  DB.del = function (store, key) { const r = _del.call(DB, store, key); if (store === 'sheets' && key && !SY.quiet && syReady()) { const pr = LS.get('gms_sync_pr', {})[key]; syPut('fiche', key, pr ? {pr} : null, true); } return r; };
+}
+
+// envoi : par paquets de 25, seulement si internet ; ce qui a encore changé pendant l'envoi reste dans la file
+async function syFlush() {
+  if (SY.busy || SY.merging || !syReady() || !navigator.onLine) return;
+  const all = Object.entries(syQ()); if (!all.length) { syPaint(); return; }
+  SY.busy = true;
+  try {
+    if (!(await sbFresh())) return;
+    for (let i = 0; i < all.length; i += 25) {
+      const part = all.slice(i, i + 25);
+      await sbFetch('/rest/v1/rpc/carnet_envoyer', {method: 'POST', auth: 1, body: {p_lignes: part.map(([, x]) => x)}});
+      const Q = syQ(); part.forEach(([k, x]) => { if (Q[k] && Q[k].maj === x.maj) delete Q[k]; }); LS.set('gms_sync_q', Q);
+    }
+    SY.err = 0;
+  } catch (e) { SY.err++; clearTimeout(SY.ft); SY.ft = setTimeout(syFlush, Math.min(300e3, 15e3 * SY.err)); }
+  finally { SY.busy = false; syPaint(); }
+}
+
+// réception : les lignes changées depuis la dernière fois (10 s de marge : une écriture lente arrive parfois après une plus récente)
+async function syRows(since) {
+  const out = [], L = 500;
+  for (let off = 0; off < 100000; off += L) {
+    const q = `/rest/v1/carnet?select=genre,id,contenu,maj,supprime,serveur_le&order=serveur_le.asc&limit=${L}&offset=${off}` + (since ? '&serveur_le=gt.' + encodeURIComponent(since) : '');
+    const r = await sbFetch(q, {auth: 1}); out.push(...r); if (r.length < L) break;
+  }
+  return out;
+}
+async function syPull() {
+  if (SY.merging || !syReady() || !navigator.onLine) return;
+  try {
+    if (!(await sbFresh())) return;
+    const at = LS.get('gms_sync_at', ''), since = at ? new Date(Date.parse(at) - 10e3).toISOString() : '';
+    const rows = await syRows(since);
+    await syApply(rows);
+  } catch (e) {}
+}
+// une fiche qui vient du serveur prend sa place dans le carnet du téléphone (sans repartir vers le serveur)
+async function syApply(rows, merge) {
+  const M = syMaj(), Q = syQ(), seen = new Set(); let at = LS.get('gms_sync_at', ''), fic = false;
+  SY.quiet++;
+  try {
+    for (const r of rows) {
+      if (r.serveur_le && (!at || r.serveur_le > at)) at = r.serveur_le;
+      const k = r.genre + ':' + r.id;
+      if (Q[k] && Q[k].maj >= r.maj) continue;             // ce téléphone a plus récent : il l'enverra
+      if (!merge && (M[k] || 0) >= r.maj) continue;         // déjà là (ou c'est notre propre envoi qui revient)
+      if (r.genre === 'fiche') {
+        const i = sheets.findIndex(s => s.id === r.id);
+        if (r.supprime) {
+          if (i >= 0) { const s = sheets[i]; sheets.splice(i, 1); await DB.del('sheets', r.id); await syDropMedia(s); }
+        } else if (r.contenu && r.contenu.id === r.id) {
+          if (i >= 0) sheets[i] = r.contenu; else sheets.push(r.contenu);
+          await DB.put('sheets', r.contenu);
+        }
+        fic = true; seen.add(r.id);
+      } else if (r.genre === 'reglage' && SY_KEYS.includes(r.id)) {
+        if (r.supprime || !r.contenu) localStorage.removeItem(r.id);
+        else LS.set(r.id, merge ? syFuse(LS.get(r.id, null), r.contenu.v) : r.contenu.v);
+      }
+      M[k] = r.maj; delete Q[k];
+    }
+  } finally { SY.quiet--; }
+  LS.set('gms_sync_maj', M); LS.set('gms_sync_q', Q); if (at) LS.set('gms_sync_at', at);
+  if (fic) syRefresh(seen);
+}
+// les prises d'une fiche supprimée sur un autre téléphone partent aussi d'ici (comme « Supprimer » sur ce téléphone)
+async function syDropMedia(s) {
+  try {
+    for (const m of (s.media || [])) if (m && m.mediaId) await DB.del('media', m.mediaId);
+    for (const p of (s.parts || [])) for (const r of [p.rec, ...(p.recAlt || [])]) if (r && r.mediaId) await DB.del('media', r.mediaId);
+  } catch (e) {}
+}
+function syRefresh(ids) {
+  try {
+    if (curView === 'home') renderHome();
+    else if (curView === 'sheet' && cur && ids.has(cur.id)) { if (sheets.some(s => s.id === cur.id)) viewSheet(cur.id, true); else go('home'); }
+  } catch (e) {}
+}
+// deux préférences réunies : listes sans doublon (même id = même élément), objets clé par clé, sinon celle du compte
+function syFuse(a, b) {
+  if (Array.isArray(a) && Array.isArray(b)) {
+    const key = x => x && typeof x === 'object' && x.id != null ? 'id:' + x.id : JSON.stringify(x), out = [...b], have = new Set(b.map(key));
+    a.forEach(x => { if (!have.has(key(x))) { have.add(key(x)); out.push(x); } }); return out;
+  }
+  if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) {
+    const o = Object.assign({}, a); Object.keys(b).forEach(k => { o[k] = k in a ? syFuse(a[k], b[k]) : b[k]; }); return o;
+  }
+  return b === undefined || b === null ? a : b;
+}
+// l'empreinte d'une fiche sans ses identifiants ni ses dates : deux fiches de l'équipe ajoutées sur deux téléphones sont « la même »
+function syEmpr(s) {
+  const z = x => Array.isArray(x) ? x.map(z) : x && typeof x === 'object'
+    ? Object.keys(x).filter(k => !/^(id|createdAt|updatedAt|at|mediaId)$/.test(k)).sort().reduce((o, k) => (o[k] = z(x[k]), o), {}) : x;
+  try { return JSON.stringify(z(s)); } catch (e) { return ''; }
+}
+
+// une fiche de l'équipe (ou l'exemple) que ce téléphone a ajoutée au démarrage et que personne n'a touchée
+const sySeed = s => Math.abs((+s.updatedAt || 0) - (+s.createdAt || 0)) < 1000 && (s.fromCat || (typeof CAT_NOTE === 'string' && (s.memo || '').includes(CAT_NOTE)) || /^Capo 2 obligatoire\. Laisser sonner/.test(s.memo || ''));
+const syTA = s => ((s.title || '') + '|' + (s.artist || '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9|]/g, '');
+const syHasMedia = s => (s.media || []).length > 0 || (s.parts || []).some(p => p.rec || (p.recAlt || []).length);
+// l'empreinte courte d'une fiche, gardée par id (une fiche supprimée l'emporte avec elle sur le serveur)
+function syPrint(s) { const t = syEmpr(s); let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return h.toString(16) + '-' + t.length; }
+function syPrSet(s) { const P = LS.get('gms_sync_pr', {}); P[s.id] = syPrint(s); LS.set('gms_sync_pr', P); }
+// 1re connexion de ce compte sur ce téléphone : on réunit les deux carnets
+async function syMerge() {
+  if (SY.merging || !sbOn() || !sbUser() || !navigator.onLine) return;
+  SY.merging = true;
+  try {
+    if (!(await sbFresh())) return;
+    const uid = sbUser().id, rows = await syRows('');
+    const R = rows.filter(r => r.genre === 'fiche'), byId = new Map(R.map(r => [r.id, r]));
+    const prints = new Map(); R.filter(r => !r.supprime && r.contenu).forEach(r => { const p = syEmpr(r.contenu); if (p && !prints.has(p)) prints.set(p, r.id); });
+    const names = new Set(R.filter(r => !r.supprime && r.contenu).map(r => syTA(r.contenu)));
+    const dead = new Set(R.filter(r => r.supprime && r.contenu && r.contenu.pr).map(r => r.contenu.pr));
+    LS.set('gms_sync_pr', Object.fromEntries(sheets.map(s => [s.id, syPrint(s)])));
+    LS.set('gms_sync_q', {}); LS.set('gms_sync_maj', {}); LS.set('gms_sync_at', '');
+    const M = {}, Q = {};
+    SY.quiet++;
+    try {
+      for (const s of [...sheets]) {
+        const r = byId.get(s.id), t = +s.updatedAt || +s.createdAt || 1;
+        if (!r) {
+          const twin = prints.get(syEmpr(s));
+          if (twin && !syHasMedia(s) && !sheets.some(x => x.id === twin)) { sheets.splice(sheets.indexOf(s), 1); await DB.del('sheets', s.id); continue; }   // déjà sur le compte : on garde celle du compte
+          if (!syHasMedia(s) && sySeed(s) && names.has(syTA(s))) { sheets.splice(sheets.indexOf(s), 1); await DB.del('sheets', s.id); continue; }   // le compte a déjà ce morceau (peut-être modifié ailleurs)
+          if (!syHasMedia(s) && dead.has(syPrint(s))) { sheets.splice(sheets.indexOf(s), 1); await DB.del('sheets', s.id); continue; }   // supprimée sur un autre téléphone (une fiche de l'équipe recréée ici)
+          Q['fiche:' + s.id] = {genre: 'fiche', id: s.id, contenu: JSON.parse(JSON.stringify(s)), maj: t, supprime: false}; M['fiche:' + s.id] = t;
+        } else if (!r.supprime && t > r.maj) { Q['fiche:' + s.id] = {genre: 'fiche', id: s.id, contenu: JSON.parse(JSON.stringify(s)), maj: t, supprime: false}; M['fiche:' + s.id] = t; }
+        else if (r.supprime) { Q['fiche:' + s.id] = {genre: 'fiche', id: s.id, contenu: JSON.parse(JSON.stringify(s)), maj: Math.max(t, r.maj + 1), supprime: false}; M['fiche:' + s.id] = Q['fiche:' + s.id].maj; }   // supprimée ailleurs mais encore ici : on la garde (rien n'est perdu)
+      }
+    } finally { SY.quiet--; }
+    LS.set('gms_sync_q', Q); LS.set('gms_sync_maj', M);
+    await syApply(rows.filter(r => !(r.genre === 'fiche' && r.supprime)), true);
+    // préférences : réunies, puis renvoyées
+    const now = Date.now(), Q2 = syQ(), M2 = syMaj();
+    SY_KEYS.forEach(k => { const v = LS.get(k, null); if (v != null) { Q2['reglage:' + k] = {genre: 'reglage', id: k, contenu: {v}, maj: now, supprime: false}; M2['reglage:' + k] = now; } });
+    LS.set('gms_sync_q', Q2); LS.set('gms_sync_maj', M2);
+    LS.set('gms_sync_uid', uid);
+    const n = sheets.length; renderHome(); syRt();
+    setTimeout(() => toast(`Ton carnet est relié à ton compte : ${n} fiche${n > 1 ? 's' : ''}.`), 300);
+  } catch (e) { console.warn('synchro', e); }
+  finally { SY.merging = false; syFlush(); }
+}
+
+/* ── Temps réel (Realtime de Supabase, protocole Phoenix, sans SDK) : une seule connexion, plusieurs abonnements ── */
+const RT = {ws: null, ref: 0, hb: 0, rt: 0, tok: '', subs: {}};
+function rtSend(topic, event, payload) { try { if (RT.ws && RT.ws.readyState === 1) RT.ws.send(JSON.stringify({topic, event, payload, ref: String(++RT.ref)})); } catch (e) {} }
+function rtJoin(topic) {
+  const s = RT.subs[topic]; if (!s || !SB.s) return;
+  rtSend(topic, 'phx_join', {config: {broadcast: {self: false}, presence: {key: ''}, postgres_changes: s.pc}, access_token: SB.s.access_token});
+}
+// sbRtOn('realtime:…', [{event:'*', schema:'public', table:'…', filter?}], fonction appelée à chaque changement)
+function sbRtOn(topic, pc, cb) { RT.subs[topic] = {pc, cb}; if (RT.ws && RT.ws.readyState === 1) rtJoin(topic); else rtOpen(); }
+function sbRtOff(topic) { if (!RT.subs[topic]) return; delete RT.subs[topic]; rtSend(topic, 'phx_leave', {}); if (!Object.keys(RT.subs).length) rtClose(); }
+function rtOpen() {
+  if (RT.ws || !sbOn() || !SB.s || !navigator.onLine || document.hidden || !Object.keys(RT.subs).length) return;
+  let ws; try { ws = new WebSocket(SB_URL.replace(/^http/, 'ws') + '/realtime/v1/websocket?apikey=' + encodeURIComponent(SB_KEY) + '&vsn=1.0.0'); } catch (e) { return; }
+  RT.ws = ws; RT.tok = SB.s.access_token;
+  ws.onopen = () => {
+    Object.keys(RT.subs).forEach(rtJoin);
+    clearInterval(RT.hb);
+    RT.hb = setInterval(async () => {
+      rtSend('phoenix', 'heartbeat', {});
+      const s = await sbFresh();   // la session dure une heure : le canal reçoit la nouvelle
+      if (s && s.access_token !== RT.tok) { RT.tok = s.access_token; Object.keys(RT.subs).forEach(t => rtSend(t, 'access_token', {access_token: RT.tok})); }
+    }, 25e3);
+    Object.values(RT.subs).forEach(s => { try { s.cb(); } catch (e) {} });   // rattraper ce qui a changé pendant qu'on n'écoutait pas
+  };
+  ws.onmessage = e => {
+    let m; try { m = JSON.parse(e.data); } catch (x) { return; }
+    const s = RT.subs[m.topic]; if (!s || m.event !== 'postgres_changes') return;
+    clearTimeout(s.t); s.t = setTimeout(() => { try { s.cb(m.payload); } catch (x) {} }, 350);
+  };
+  ws.onclose = () => { clearInterval(RT.hb); if (RT.ws === ws) RT.ws = null; clearTimeout(RT.rt); if (Object.keys(RT.subs).length) RT.rt = setTimeout(rtOpen, 5e3); };
+  ws.onerror = () => { try { ws.close(); } catch (x) {} };
+}
+function rtClose() { clearTimeout(RT.rt); clearInterval(RT.hb); const w = RT.ws; RT.ws = null; if (w) { w.onclose = null; try { w.close(); } catch (e) {} } }
+function syRt() { if (syReady()) sbRtOn('realtime:gms-carnet', [{event: '*', schema: 'public', table: 'carnet', filter: 'user_id=eq.' + sbUser().id}], () => syPull()); }
+
+/* ── branchements ── */
+// au démarrage (fin de 40-boot) : fusion si ce compte n'a jamais été relié ici, sinon envoi de la file + réception
+function syStart() { SY.booted = true; syBoot(); }
+function syBoot() {
+  if (!SY.booted || !sbOn() || !sbUser()) return;
+  if (!syReady()) { syMerge(); return; }
+  syFlush(); syRt();
+}
+// connexion : on relie le carnet ; déconnexion : on coupe (les fiches restent sur le téléphone)
+{ const _k = sbKeep; sbKeep = function () { const was = sbUser() && sbUser().id; const r = _k.apply(this, arguments); const now = sbUser() && sbUser().id; if (now && now !== was) setTimeout(syBoot, 400); return r; }; }
+{ const _f = sbForget; sbForget = function () { rtClose(); RT.subs = {}; ['gms_sync_q', 'gms_sync_maj', 'gms_sync_pr', 'gms_sync_at', 'gms_sync_uid'].forEach(k => LS.set(k, /_(q|maj|pr)$/.test(k) ? {} : '')); return _f.apply(this, arguments); }; }
+window.addEventListener('online', () => { if (!SY.booted) return; if (!syReady()) { if (sbOn() && sbUser()) syMerge(); return; } syFlush(); syPull(); rtOpen(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) rtClose(); else if (SY.booted && sbOn() && SB.s) { rtOpen(); if (syReady()) { syFlush(); syPull(); } } });
+
+// l'état, dans « Mon compte » (réglages)
+function syStateTxt() {
+  if (!syReady()) return SY.merging ? 'Je relie ton carnet…' : 'Ton carnet n’est pas encore relié.';
+  const n = syN();
+  return !n ? 'Ton carnet est à jour sur ton compte.' : `${n} changement${n > 1 ? 's' : ''} à envoyer${navigator.onLine ? '…' : ' dès que tu as internet'}.`;
+}
+function syPaint() { const e = $('sy-state'); if (e) e.textContent = syStateTxt(); }
+
+// Supprimer mon compte (obligatoire pour les stores) : Médi demande, puis le compte et son carnet partent du serveur
+function syDelAsk() {
+  let m = $('sy-del'); if (m) m.remove();
+  m = document.createElement('div'); m.id = 'sy-del'; m.className = 'on'; m.setAttribute('role', 'alertdialog'); m.setAttribute('aria-modal', 'true');
+  m.addEventListener('click', e => { if (e.target === m) m.remove(); });
+  m.innerHTML = `<div class="sh-box fh-askb">${mediSVG('curieuse', {size: 60, anim: 'still'})}<p class="bulle">Tu supprimes ton compte ? Ton carnet part du serveur, sans retour. Tes fiches restent sur ce téléphone.</p>
+    <div class="fh-btns"><button type="button" class="mp-btn dk" onclick="$('sy-del').remove()">Garder</button><button type="button" class="mp-btn fh-go" onclick="syDelGo()">Supprimer</button></div></div>`;
+  document.body.appendChild(m); const b = m.querySelector('.mp-btn.dk'); if (b) b.focus();
+}
+async function syDelGo() {
+  const m = $('sy-del'); if (m) m.remove();
+  if (!navigator.onLine) { toast('Il faut internet pour supprimer ton compte.', true); return; }
+  try { await sbFresh(); await sbFetch('/rest/v1/rpc/supprimer_mon_compte', {method: 'POST', auth: 1, body: {}}); }
+  catch (e) { toast('Je n’arrive pas à supprimer ton compte. Réessaie dans un instant.', true); return; }
+  sbForget(); toast('Ton compte est supprimé. Tes fiches restent sur ce téléphone.');
+  if ($('pf-set')) { dpClose($('pf-set')); setTimeout(pfSettings, 280); }
+}
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });
@@ -30932,6 +31242,7 @@ document.addEventListener('keydown', e => {
   try { if (typeof tmInit === 'function') tmInit(); } catch (e) {}   // « Ton Médi » (mode test) : la migration, après le chargement des fiches
   renderHome(); const navBack = navRestore();   // actualiser : on reste au même endroit (23-6) ; sinon l'app s'ouvre sur Découvrir
   if (!hadSheets && !LS.get('gms_onboarded', false)) onbShow();   // nouvelle installation : 3 écrans d'accueil, une seule fois // l'app s'ouvre sur Découvrir ; ancien commentaire : Fiches (le cahier vide propose « + Créer »)
+  try { syStart(); } catch (e) {}   // 11/12 : le carnet synchronisé avec le compte (mode test)
   gmsShareIn();   // vidéo partagée depuis YouTube (19/11)
   if (LAB_OPEN && !LAB_Q.has('url') && !navBack) go('home');   // 03/12 : avec ?beta, l'appli s'ouvre sur Mes fiches (le labo : Coffre › Le labo de tests)
 })();
