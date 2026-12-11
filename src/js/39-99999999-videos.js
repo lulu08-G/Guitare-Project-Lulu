@@ -8,7 +8,7 @@ const vTt = u => { const m = String(u || '').match(/tiktok\.com\/(?:@[\w.-]+\/(?
 const vKind = u => /tiktok\./i.test(u) ? 'tt' : /instagram\./i.test(u) ? 'ig' : '';
 const vUrl = x => x.url || (x.link && x.link.url) || '';
 function vEmbedSrc(x) {
-  if (x.yt && !x.demo) return 'https://www.youtube.com/embed/' + encodeURIComponent(x.yt) + '?playsinline=1&rel=0&modestbranding=1';
+  if (x.yt && !x.demo) return 'https://www.youtube.com/embed/' + encodeURIComponent(x.yt) + '?playsinline=1&rel=0&modestbranding=1&enablejsapi=1';
   if (x.demo) return '';
   const u = vUrl(x), ig = vIg(u); if (ig) return `https://www.instagram.com/${ig.t}/${encodeURIComponent(ig.c)}/embed/`;
   const tt = x.ttid || (x.link && x.link.ttid) || vTt(u); if (tt) return `https://www.tiktok.com/player/v1/${tt}?description=1&music_info=0&rel=0&loop=1`;

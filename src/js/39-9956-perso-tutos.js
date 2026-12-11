@@ -175,7 +175,7 @@ function ftVidHTML(v) {
       <span class="side"><i></i>${esc(v.d || '')}<i></i>2,1 k<i></i>Partager</span><span class="cap"><b>${esc(v.by || '')}</b>${esc(v.t)} #guitare #tuto</span></div>`,
     (v.k === 'tt' ? 'tiktok.com/' : 'instagram.com/reel/') + (v.by || '').replace(/^@/, '')) + `</div>` + back;
   const emb = vEmbedHTML(v), wait = !emb && vTtFind(v, () => { if (FT.vid === v) ftDraw(); });
-  const player = emb ? `<div class="ft-vid${v.v ? ' v' : ''}">${emb}</div>` : (v.k === 'tt' || v.k === 'ig') ? `<div class="ft-vid v vx">${vOutHTML(v, wait)}</div>`
+  const player = emb ? `<div class="ft-vid${v.v ? ' v' : ''}">${emb}</div>${vBarHTML(v)}` : (v.k === 'tt' || v.k === 'ig') ? `<div class="ft-vid v vx">${vOutHTML(v, wait)}</div>`
     : `<div class="ft-vid${v.v ? ' v' : ''} ft-c${v.c} drawn" onclick="if(!event.target.closest('.ft-tab'))this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span><span class="bar"><i></i></span></div>`;
   return tab + player + (v.v ? '' : meta) + back;
 }

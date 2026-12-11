@@ -224,6 +224,7 @@ function crTutoRender() {
   const emb = x.k === 'file' ? (x.kind === 'audio' ? `<audio src="${esc(x.obj)}" controls preload="metadata"></audio>` : `<video src="${esc(x.obj)}" controls playsinline preload="metadata"></video>`) : vEmbedHTML(x);
   const wait = !emb && vTtFind(x, () => { const w = $('cr-tuv'); if (w && CR.vid === x) { delete w.dataset.id; crTutoRender(); } });
   v.innerHTML = `<div class="cr-v${x.v ? ' vt' : ''}${x.k === 'file' ? ' file' : ''}">${emb || (x.demo ? `<div class="ft-vid drawn ft-c${x.c || 0}" onclick="this.classList.toggle('ft-play')"><span class="ft-gt"></span><span class="ft-big"></span><span class="bar"><i></i></span></div>` : vOutHTML(x, wait))}</div>
+${emb && x.k !== 'file' ? vBarHTML(x) : ''}
     <div class="cr-vm"><span><b>${esc(x.t)}</b><small>${esc([x.by, FT_SRC[x.k]].filter(Boolean).join(' · '))}</small></span></div>`;
 }
 // la vidéo choisie devient le tuto de la fiche (rangé en bas, dans Tutos)
