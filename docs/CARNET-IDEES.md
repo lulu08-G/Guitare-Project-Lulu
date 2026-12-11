@@ -58,3 +58,14 @@ Idées sorties des discussions avec Lucas (03-04/12/2026). Rien n'est décidé i
 
 ## Le nom (11/12)
 - Choix de Lucas : **« Médi : carnet de guitare »** (M majuscule, é, espace deux-points espace). Recherches web : aucune appli de guitare ni mascotte de ce nom ; « Medi » seul est encombré (santé, medi GmbH, Medi1), donc toujours avec « guitare » ou « médiator ». Base des marques de l'INPI non vérifiée par l'agent (site fermé aux robots) : à faire par Lucas, classes 9 et 41, avant toute pub payante.
+
+## Voix off « Le barré » (11/12, en attente de la voix)
+Vidéo : `wtf-2-le-barre.mp4` (1re version, 9 s, sans crêpes), à étirer vers ~20 s. Voix off calme de prof un peu blasé ; Médi répond en bulles. Voix : ElevenLabs (connecteur ajouté par Lucas, connexion à finir ; offre gratuite = test seulement, pas de pub publiée) ou la voix de Lucas au téléphone. Les fichiers de la vidéo sont dans le scratchpad de la session du 08-11/12 (perdus avec elle) : la refaire si besoin.
+1. Médi arrive sur le Fa — « Bon, Médi. Aujourd'hui, on attaque le barré. » — bulle « Facile. »
+2. bzzz — « Non. Tout l'index, bien à plat. »
+3. BZZZZ, gros yeux — « Pas plus fort… plus à plat. »
+4. BZZZZZZ, colère — « Médi. Respire. »
+5. il saute en l'air — « Non, non, on ne saute pas sur le manche… »
+6. le cratère — « …Bon. Tu as cassé le manche. »
+7. la corde sonne, joie — « Attends… ça sonne ? Bravo ! » — bulle « Normal. »
+8. page tournée : Bm — « Accord suivant : si mineur. Encore un barré. » — bulle « … » puis il fond
