@@ -10,3 +10,9 @@
 .vx-ig>iframe{position:absolute;left:0;top:0;right:auto;bottom:auto;width:360px;height:860px;border:0;transform-origin:0 0;background:transparent}
 .vx-again{position:absolute;right:8px;bottom:8px;z-index:2;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--card2);color:var(--cream);box-shadow:0 4px 12px rgba(0,0,0,.35);cursor:pointer}
 #cr-tuv.mini .vx-again{position:absolute;right:8px;bottom:8px;z-index:2;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--card2);color:var(--cream);box-shadow:0 4px 12px rgba(0,0,0,.35);cursor:pointer}
+/* 11/12 : vraie vignette d'un tuto TikTok / Instagram (plus le fond dessiné de la maquette) */
+.ft-th.vth{background-color:var(--card3);background-image:none}
+.ft-th.vth.on{background-size:cover;background-position:center}
+.ft-th.vth.ig.on:after{display:none}
+.ft-th.vth .vx-ig{position:absolute;inset:0;overflow:hidden;pointer-events:none;display:block}
+.ft-th.vth iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}

@@ -26,7 +26,7 @@ const ftLinkV = l => {   // un tuto de la fiche, au format d'une vidéo
   return {id: 'l' + l.id, link: l, k, yt: id, t: l.title && l.title !== 'Video' ? l.title : id ? 'Tuto YouTube' : host || l.url, by: l.by || host, d: l.d || '', c: l.c != null ? l.c : 0, v: k !== 'yt' && k !== 'web', demo: l.demo, th: l.th};
 };
 // la vignette : la vraie image YouTube si on l'a, sinon un fond dessiné
-const ftTh = v => v.k === 'web' ? `<span class="ft-th w">${fpI('link')}</span>` : `<span class="ft-th ft-c${v.c || 0}${v.v ? ' v' : ''}"${v.yt || v.th ? ` style="background-image:url('${esc(v.th || 'https://i.ytimg.com/vi/' + v.yt + '/mqdefault.jpg')}')"` : ''}><span class="ft-gt"></span>${v.d ? `<em>${esc(v.d)}</em>` : ''}</span>`;
+const ftTh = v => (v.k === 'tt' || v.k === 'ig') && !v.demo && !v.th ? vThumbHTML(v) : v.k === 'web' ? `<span class="ft-th w">${fpI('link')}</span>` : `<span class="ft-th ft-c${v.c || 0}${v.v ? ' v' : ''}"${v.yt || v.th ? ` style="background-image:url('${esc(v.th || 'https://i.ytimg.com/vi/' + v.yt + '/mqdefault.jpg')}')"` : ''}><span class="ft-gt"></span>${v.d ? `<em>${esc(v.d)}</em>` : ''}</span>`;
 const ftRow = (v, fn, src) => `<button type="button" class="ft-it" onclick="${fn}">${ftTh(v)}<span class="tx">${src ? `<span class="src">${FT_SRC[v.k] || 'Lien'}</span>` : ''}<b>${esc(v.t)}</b><small>${esc(v.by || '')}${v.n ? ' · ' + esc(v.n) : ''}</small></span></button>`;
 
 // la loupe façon Médi (choix 3 de Lucas, 29/11) : un œil de Médi devient la loupe
