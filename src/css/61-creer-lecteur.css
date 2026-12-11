@@ -22,3 +22,10 @@ body.no-prof .prn .flr-lun{display:none}
 .flr-way.nofr .flr-st{gap:10px!important;padding-top:0!important;min-height:0!important}
 .flr-way.nofr .flr-ab{border:0;padding:20px 0 0;min-height:0;border-radius:0}
 .flr-way.nofr .flr-ab .cl{left:2px;top:0;padding:0;background:none;color:var(--cream2);font-size:13px}
+/* R2 (11/12) : « Refaire » sur la ligne Rythme, au-dessus de Médi ▶, sans place en plus */
+.cr-rl.crl-rl{display:flex;align-items:center;justify-content:space-between;min-height:17px}
+.crl-re{position:relative;height:30px;margin:-7px 0;padding:0 12px 0 6px;border:0;border-radius:15px;background:var(--card3);color:var(--cream);display:inline-flex;align-items:center;gap:4px;font:800 13px var(--display);letter-spacing:0;cursor:pointer}
+.crl-re:before{content:"";position:absolute;inset:-7px -4px}
+.crl-re .fp-recm{width:20px;height:20px}.crl-re .fp-recm .rd{animation:none}
+.crl-re:active{transform:scale(.95)}
+
