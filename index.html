@@ -27423,7 +27423,7 @@ NAVX.unshift(['#v-home .vb-lm', () => { const m = document.querySelector('#v-hom
 const LT_HP = 'M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0110 6.3a3.6 3.6 0 016.5 2.1C16.5 13.1 10 17 10 17z';
 const ltLike = (n, i) => `<span class="lt-lk${n ? ' on' : ''}${i ? ' tap' : ''}"${i ? ` role="button" tabindex="0" aria-pressed="${!!n}" onclick="event.stopPropagation();ltTap(${i})" onkeydown="if(event.key==='Enter'){event.stopPropagation();ltTap(${i})}"` : ''} aria-label="${n} J’aime${n ? ', dont le tien' : ''}${i ? ' : toucher pour aimer' : ''}">${mediSVG('contente', {size: 20, anim: 'still'})}<i><svg width="9" height="9" viewBox="0 0 20 20" aria-hidden="true"><path d="${LT_HP}"/></svg></i><b>${n}</b></span>`;
 // toucher Médi sur une version (Lucas, 09/12) : on l'aime tout de suite, sans ouvrir la version (celle de Médi ; la tienne ne s'aime pas)
-function ltTap(i) { const v = DVV_REG.get(i); if (!v || v.kind !== 'medi') return; dsLike(v.k); setTimeout(() => document.querySelectorAll('.lt-lk.on.tap').forEach(e => { e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); }), 30); }
+function ltTap(i) { const v = DVV_REG.get(i); if (!v || v.kind !== 'medi') return; dsLike(v.k); setTimeout(() => document.querySelectorAll('.lt-lk.on.tap').forEach(e => { const m = /ltTap\((\d+)\)/.exec(e.getAttribute('onclick') || ''), w = m && DVV_REG.get(+m[1]); if (!w || w.k !== v.k) return; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); }), 30); } // 11/12 : seule la version aimée saute, plus toutes les autres
 { const _c = dvvCard; dvvCard = function (v) {
   let h = _c.apply(this, arguments);
   if (v.kind === 'test') return h;
