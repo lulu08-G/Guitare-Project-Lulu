@@ -2,7 +2,7 @@
 // La page est d'abord demandée au réseau, sans le cache du navigateur (pour recevoir les mises à jour tout de suite) ;
 // si le réseau ne répond pas en 3 s (métro, réseau faible) ou pas du tout, l'appli s'ouvre depuis le cache et la mise à jour est gardée pour la prochaine fois.
 // Les pochettes des morceaux sont gardées après le premier chargement (400 au plus).
-const CACHE = 'gm-v5', ART = 'gm-art', SHARE = 'gm-share', SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
+const CACHE = 'gm-v6', ART = 'gm-art', SHARE = 'gm-share', SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './fonts/inter-latin.woff2', './fonts/inter-latin-ext.woff2', './fonts/bricolage-latin.woff2', './fonts/bricolage-latin-ext.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== ART && k !== SHARE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

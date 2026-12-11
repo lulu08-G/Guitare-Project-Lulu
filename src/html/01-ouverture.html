@@ -4,7 +4,7 @@
 <div id="app-shell">
 <nav>
   <div class="logo" onclick="go('disc')">
-    <svg class="logo-mark" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="var(--gold)"/><path d="M19 9.5c5.2 0 9 1.9 9 5.8 0 4.9-4.7 10.4-9 13.200-4.300-2.800-9-8.300-9-13.200 0-3.900 3.800-5.800 9-5.800z" fill="var(--ink)"/></svg>
+    <svg class="logo-mark" viewBox="-10 -10 220 240" aria-hidden="true"><g transform="rotate(-14 100 110)"><path d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z" fill="var(--gold)"/><rect x="66" y="62" width="20" height="40" rx="10" fill="var(--ink)"/><rect x="114" y="62" width="20" height="40" rx="10" fill="var(--ink)"/></g></svg>
     <span class="logo-text">Médi<small>carnet de guitare</small></span>
   </div>
   <span id="nav-title"></span>
@@ -14,7 +14,7 @@
       <button class="nav-link" id="nl-fiches" onclick="go('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v12a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M15 3v4h4"/><path d="M10 11v3M14 11v3" stroke-width="2.4"/></svg>Fiches</button>
       <button class="nav-link" id="nl-train" onclick="goTrain()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="8" height="5" rx="1.2"/><rect x="13" y="6" width="8" height="5" rx="1.2"/><rect x="8" y="13" width="8" height="5" rx="1.2"/></svg>S’entraîner</button>
       <button class="nav-link" id="nl-plus" onclick="go('plus')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4.500 14-4.500 15 0"/></svg>Moi</button>
-      <button class="nav-link nl-create" id="nl-creer" onclick="createAsk(event)" aria-label="Créer une fiche"><svg class="nl-pick" viewBox="-10 -10 220 240" aria-hidden="true"><g class="tb-pk"><g transform="rotate(-14 100 110)"><path d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z"/></g><path class="tb-plus" d="M100 54 V130 M62 92 H138"/></g></svg>Créer</button>
+      <button class="nav-link nl-create" id="nl-creer" onclick="createAsk(event)" aria-label="Créer une fiche"><span class="nlc-ey" aria-hidden="true"><i></i><i></i></span><svg class="nlc-plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>Créer</button>
     </div>
     <div class="nav-tools"></div>
   </div>
