@@ -18,26 +18,34 @@ function vEmbedHTML(x) {
   const s = vEmbedSrc(x); if (!s) return '';
   const a = `src="${esc(s)}" title="${esc(x.t || 'La vidéo')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"`;
   if (!/^https:\/\/www\.instagram\.com\//.test(s)) return `<iframe ${a}></iframe>`;
-  // Instagram (retour de Lucas, 10/12 : « je ne vois que le haut », « à la fin, play m'envoie sur Instagram ») :
-  // le lecteur d'Instagram est une carte haute (nom, vidéo, j'aime) : on la réduit pour qu'elle tienne en entier ;
+  // Instagram (retours de Lucas, 10/12 : « je ne vois que le haut », « à la fin, play m'envoie sur Instagram »,
+  // puis 11/12 : « on ne voit pas que la vidéo ») : le lecteur d'Instagram est une carte (nom, vidéo, j'aime) ;
+  // pour un reel on ne montre que la vidéo (le reste est coupé), sinon la carte entière réduite au cadre ;
   // il est bridé (sandbox sans popups ni navigation du haut) pour ne plus sortir de l'appli ; « Revoir » le relance.
   requestAnimationFrame(vIgScan);
-  return `<div class="vx-ig"><iframe ${a} scrolling="no" sandbox="allow-scripts allow-same-origin allow-presentation" onload="vIgFit(this)"></iframe><button type="button" class="vx-again" onclick="vIgAgain(this)" aria-label="Revoir la vidéo"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10a5.5 5.5 0 1 0 1.8-4.1"/><path d="M4 3.5v3.2h3.2"/></svg>Revoir</button></div>`;
+  return `<div class="vx-ig"><iframe ${a}${/\/reel\//.test(s) ? ' data-ig="reel"' : ''} scrolling="no" sandbox="allow-scripts allow-same-origin allow-presentation" onload="vIgFit(this)"></iframe><button type="button" class="vx-again" onclick="vIgAgain(this)" aria-label="Revoir la vidéo" title="Revoir"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10a5.5 5.5 0 1 0 1.8-4.1"/><path d="M4 3.5v3.2h3.2"/></svg></button></div>`;
 }
-// la carte d'Instagram : largeur fixe, hauteur donnée par Instagram (message MEASURE), sinon estimée
-const V_IGW = 360, V_IGH = new WeakMap();
+// la carte d'Instagram, à 360 px de large (relevé sur le téléphone de Lucas, 11/12) : le nom en haut (54 px),
+// la vidéo d'un reel dans un cadre 4:5 (450 px, la vidéo 9:16 au milieu, bandes noires), puis j'aime et commentaires.
+// Sa hauteur totale vient d'Instagram (message MEASURE) ; si elle ne colle pas à ce relevé, on montre la carte entière.
+const V_IGW = 360, V_IGT = 54, V_IGM = 450, V_IGH = new WeakMap();
 const V_RO = typeof ResizeObserver === 'function' ? new ResizeObserver(es => es.forEach(e => { const f = e.target.querySelector('iframe'); if (f) vIgFit(f); })) : null;
 function vIgScan() { document.querySelectorAll('.vx-ig>iframe:not([data-fit])').forEach(vIgFit); }
 function vIgFit(f) {
   const w = f && f.parentElement; if (!w || !f.isConnected) return;
   if (!f.dataset.fit) { f.dataset.fit = '1'; if (V_RO) V_RO.observe(w); }
   const cw = w.clientWidth, ch = w.clientHeight; if (!cw || !ch) return;
-  const W = V_IGW, H = V_IGH.get(f) || Math.round(W * 16 / 9 + 220), k = Math.min(1, ch / H, cw / W);
+  const W = V_IGW, reel = f.dataset.ig === 'reel', H = V_IGH.get(f) || (reel ? V_IGT + V_IGM + 154 : Math.round(W * 16 / 9 + 220));
+  const foot = H - V_IGT - V_IGM, cut = reel && foot > 60 && foot < 320;
+  const y0 = cut ? V_IGT + 2 : 0, rh = cut ? V_IGM - 4 : H, k = Math.min(1.6, ch / rh, cw / W);
   f.style.width = W + 'px'; f.style.height = H + 'px';
+  f.style.clipPath = cut ? `inset(${y0}px 2px ${H - y0 - rh}px 2px)` : '';
   const m = Math.round((cw - W * k) / 2);
-  f.style.transform = `translate(${m}px,${Math.round((ch - H * k) / 2)}px) scale(${k.toFixed(4)})`;
-  // « Revoir » : à droite de la vidéo s'il y a la place, sinon dans son coin du bas
-  const b = w.querySelector('.vx-again'), bw = b && b.offsetWidth; if (bw) b.style.right = (m >= bw + 16 ? m - bw - 8 : m + 8) + 'px';
+  f.style.transform = `translate(${m}px,${Math.round((ch - rh * k) / 2 - y0 * k)}px) scale(${k.toFixed(4)})`;
+  // « Revoir » : dans le noir à droite de la vidéo s'il y a la place (bandes du reel comprises), sinon dans son coin du bas
+  const b = w.querySelector('.vx-again'); if (!b) return;
+  const g = m + (cut ? Math.round((W - V_IGM * 9 / 16) / 2 * k) : 0);
+  b.style.right = (g >= 52 ? Math.max(4, Math.round((g - 44) / 2)) : m + 8) + 'px';
 }
 function vIgAgain(b) { const f = b && b.parentElement && b.parentElement.querySelector('iframe'); if (f) f.setAttribute('src', f.getAttribute('src')); }
 addEventListener('message', e => {
