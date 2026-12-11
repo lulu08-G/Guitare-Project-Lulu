@@ -5,13 +5,13 @@
 <!-- Ce que la page a le droit de charger (04/12, audit de sécurité) : seulement l’appli et les services qu’elle utilise vraiment. Un nouveau service = l’ajouter ici. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://itunes.apple.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.mzstatic.com https://i.ytimg.com https://*.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' data: blob: https://itunes.apple.com https://*.mzstatic.com https://www.youtube.com https://noembed.com https://www.googleapis.com https://api.github.com https://api.audd.io https://*.supabase.co https://www.tiktok.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.instagram.com https://www.tiktok.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Guitar Memory</title>
+<title>Médi : carnet de guitare</title>
 <meta name="description" content="Retiens tes morceaux appris sur le tas et passe les murs de la guitare.">
 <meta name="theme-color" content="#121014">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Guitar Memory">
+<meta name="apple-mobile-web-app-title" content="Médi">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -6995,6 +6995,15 @@ body.lg-done .acc-n,body.lg-done .acc-tk,body.lg-done .cof-met .tbx-tick{animati
 .ccm-rdb{margin-left:-6px;flex:none;width:52px;height:56px;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer;border-radius:16px}
 .ccm-rdb:active{transform:scale(.95)}
 .ccm-rdb:focus-visible{outline:2px solid var(--bg);outline-offset:2px}
+
+/* 11/12 : le nom en long (« Médi » + « carnet de guitare » dessous) à l'ouverture et sur le logo PC */
+.launch i{font:600 15px var(--sans);font-style:normal;color:var(--ink);opacity:.72;margin-top:-8px;animation:lnTitle .5s .65s var(--ease-out) both}
+.logo-text small{display:block;font:500 11px var(--sans);letter-spacing:0;color:var(--cream3);margin-top:1px}
+/* 11/12 : PC, logo = Médi (plus l'ancien carré), bouton Créer = les yeux de Médi + « + » comme la barre du téléphone */
+.logo-mark{width:34px;height:36px}
+.nl-create .nlc-ey{display:inline-flex;gap:4px;transform:rotate(-14deg)}
+.nl-create .nlc-ey i{width:5px;height:11px;border-radius:3px;background:var(--ink)}
+.nl-create .nlc-plus{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
 /* 10/12 : Mon coffre, chercher + trier (39-99999994-coffre-chercher.js) */
 /* recherche */
 .cv-bar{display:flex;gap:8px;margin-top:12px}
@@ -7825,8 +7834,8 @@ body.tm-on:has(#tm-loge.on) #toast.toast,body.tm-on:has(#tm-loge.on) #toast.toas
 <div id="app-shell">
 <nav>
   <div class="logo" onclick="go('disc')">
-    <svg class="logo-mark" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="var(--gold)"/><path d="M19 9.5c5.2 0 9 1.9 9 5.8 0 4.9-4.7 10.4-9 13.200-4.300-2.800-9-8.300-9-13.200 0-3.900 3.800-5.800 9-5.800z" fill="var(--ink)"/></svg>
-    <span class="logo-text">Guitar Memory</span>
+    <svg class="logo-mark" viewBox="-10 -10 220 240" aria-hidden="true"><g transform="rotate(-14 100 110)"><path d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z" fill="var(--gold)"/><rect x="66" y="62" width="20" height="40" rx="10" fill="var(--ink)"/><rect x="114" y="62" width="20" height="40" rx="10" fill="var(--ink)"/></g></svg>
+    <span class="logo-text">Médi<small>carnet de guitare</small></span>
   </div>
   <span id="nav-title"></span>
   <div class="nav-right">
@@ -7835,7 +7844,7 @@ body.tm-on:has(#tm-loge.on) #toast.toast,body.tm-on:has(#tm-loge.on) #toast.toas
       <button class="nav-link" id="nl-fiches" onclick="go('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v12a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M15 3v4h4"/><path d="M10 11v3M14 11v3" stroke-width="2.4"/></svg>Fiches</button>
       <button class="nav-link" id="nl-train" onclick="goTrain()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="8" height="5" rx="1.2"/><rect x="13" y="6" width="8" height="5" rx="1.2"/><rect x="8" y="13" width="8" height="5" rx="1.2"/></svg>S’entraîner</button>
       <button class="nav-link" id="nl-plus" onclick="go('plus')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4.500 14-4.500 15 0"/></svg>Moi</button>
-      <button class="nav-link nl-create" id="nl-creer" onclick="createAsk(event)" aria-label="Créer une fiche"><svg class="nl-pick" viewBox="-10 -10 220 240" aria-hidden="true"><g class="tb-pk"><g transform="rotate(-14 100 110)"><path d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z"/></g><path class="tb-plus" d="M100 54 V130 M62 92 H138"/></g></svg>Créer</button>
+      <button class="nav-link nl-create" id="nl-creer" onclick="createAsk(event)" aria-label="Créer une fiche"><span class="nlc-ey" aria-hidden="true"><i></i><i></i></span><svg class="nlc-plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>Créer</button>
     </div>
     <div class="nav-tools"></div>
   </div>
@@ -8186,7 +8195,7 @@ body.tm-on:has(#tm-loge.on) #toast.toast,body.tm-on:has(#tm-loge.on) #toast.toas
 <div class="view" id="v-privacy">
   <div class="wrap-narrow priv" style="padding-bottom:60px">
     <div class="hm-top hide-m"><h1>Confidentialité</h1></div>
-    <p class="priv-lead">Guitar Memory n’a pas de compte, pas de publicité et ne suit pas ce que tu fais. Tes fiches restent sur ton appareil.</p>
+    <p class="priv-lead">Médi n’a pas de compte, pas de publicité et ne suit pas ce que tu fais. Tes fiches restent sur ton appareil.</p>
     <h2>Ce qui reste sur ton appareil</h2>
     <p>Tes fiches, tes enregistrements, tes photos et tes réglages sont rangés dans le stockage de ton navigateur ou de l’app. Rien n’est envoyé à un serveur. Si tu effaces les données du site ou désinstalles l’app, elles disparaissent : pense à « Sauvegarder toutes mes fiches » (Profil › Réglages). Le fichier de sauvegarde t’appartient, tu le ranges où tu veux.</p>
     <h2>Le micro</h2>
@@ -16287,7 +16296,7 @@ function refreshPrintPreview() {
 const pLight = () => (!printOpts || printOpts.theme === 'nb') && 'nb';   // 'nb' : les doigtés au trait noir (02-, 03-)
 // les accords d'une partie : leurs noms en grand (les doigtés sont une fois en haut de la fiche)
 const pMedi = (expr, size) => mediSVG(expr, {size, anim: 'still'});
-const pFoot = (left, n) => `<div class="pf-foot"><span class="pf-brand">${pMedi('contente', 18)}<b>Guitar Memory</b>${left ? `<i>${esc(left)}</i>` : ''}</span>${n ? `<span class="pf-n">${n}</span>` : ''}</div>`;
+const pFoot = (left, n) => `<div class="pf-foot"><span class="pf-brand">${pMedi('contente', 18)}<b>Médi : carnet de guitare</b>${left ? `<i>${esc(left)}</i>` : ''}</span>${n ? `<span class="pf-n">${n}</span>` : ''}</div>`;
 function buildPrintPages() {
   const B = pBuild(); let pages = B.pages;
   if (B.liv) pages = ck1Impose(pages, B.th);
@@ -16304,7 +16313,7 @@ function pBuild() {
   const pages = [], two = []; let blank = 0;
   // le cadre et la phrase sur le côté sur chaque page ; sans sommaire, l'en-tête du sommaire ouvre le carnet (ou la fiche seule)
   const hasToc = toc && list.length > 1;
-  const frm = '<div class="pf-frm"></div><div class="pf-side"><b>Guitar Memory</b> · Mes morceaux</div>';
+  const frm = '<div class="pf-frm"></div><div class="pf-side"><b>Médi</b> · Mes morceaux</div>';
   const head = !hasToc ? `<div class="pf-toc-h pf-ov-h"><div><small>${list.length > 1 ? `Mon carnet de guitare · ${list.length} morceaux` : 'Ma fiche de guitare'}</small><h2>${list.length > 1 ? 'Mes morceaux' : 'Mon morceau'}</h2></div>${pMedi('clin', 84)}</div>` : '';
   if (hasToc) {
     pages.push(`<div class="pg ${th} pf-toc">${frm}<div class="pf-toc-h"><div><small>Mon carnet de guitare · ${list.length} morceaux</small><h2>Mes morceaux</h2></div>${pMedi('clin', 84)}</div>
@@ -16563,7 +16572,7 @@ function launchSplash() {
   try { if (sessionStorage.getItem('gms_splash')) return; sessionStorage.setItem('gms_splash', '1'); } catch (e) {}
   if (mReduced() || !document.body) return;
   const el = document.createElement('div'); el.className = 'launch'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `<div class="ln-m">${mediSVG('neutre', {size: 120, anim: 'blink'})}</div><b>Guitar Memory</b>`;
+  el.innerHTML = `<div class="ln-m">${mediSVG('neutre', {size: 120, anim: 'blink'})}</div><b>Médi</b><i>carnet de guitare</i>`;
   document.body.appendChild(el);
   setTimeout(() => el.classList.add('out'), 1250); setTimeout(() => el.remove(), 1700);
 }
@@ -16682,7 +16691,7 @@ function labSave(id) {
 }
 async function labExport() {
   const A = labAns();
-  const txt = 'Guitar Memory, labo de tests\n' + (navigator.userAgent || '') + '\n\n' + LAB_TESTS27.concat(typeof RP_AVIS !== 'undefined' ? RP_AVIS : []).filter(t => A[t.id]).map(t => {
+  const txt = 'Médi, labo de tests\n' + (navigator.userAgent || '') + '\n\n' + LAB_TESTS27.concat(typeof RP_AVIS !== 'undefined' ? RP_AVIS : []).filter(t => A[t.id]).map(t => {
     const a = A[t.id];
     return `■ ${t.t}\n` + (a.choix ? `  Préféré : ${a.choix}\n` : '') + LAB_QS.map(([k, l]) => a[k] ? `  ${l} ${a[k]}\n` : '').join('')
       + (a.score != null ? `  Score : ${a.score}/3\n` : '') + (a.mesures ? `  Mesures : ${JSON.stringify(a.mesures)}\n` : '') + (a.note ? `  Remarque : ${a.note}\n` : '');
@@ -22309,7 +22318,7 @@ function shDraw(s) {
   }
   // Médi en signature
   y = H - 70; tmSig(x, P + 22, y - 10, 62);
-  x.fillStyle = SH_C.cream; x.font = shFont(800, 34, 'd'); x.textAlign = 'left'; x.fillText('Guitar Memory', P + 70, y);
+  x.fillStyle = SH_C.cream; x.font = shFont(800, 34, 'd'); x.textAlign = 'left'; x.fillText('Médi : carnet de guitare', P + 70, y);
   x.fillStyle = SH_C.brume; x.font = shFont(500, 26); x.textAlign = 'right'; x.fillText('ma fiche, faite dans l’appli', W - P, y);
   return c;
 }
@@ -22452,7 +22461,7 @@ function shvRender(x, H, t) {
     x.textAlign = 'left';
   }
   if (SHV.medi) {
-    tmSig(x, 72 + 30, Lh.sig - 12, 70); x.fillStyle = SH_C.cream; x.font = shFont(800, 38, 'd'); x.fillText('Guitar Memory', 72 + 82, Lh.sig);
+    tmSig(x, 72 + 30, Lh.sig - 12, 70); x.fillStyle = SH_C.cream; x.font = shFont(800, 38, 'd'); x.fillText('Médi : carnet de guitare', 72 + 82, Lh.sig);
     x.fillStyle = SH_C.brume; x.font = shFont(500, 28); x.textAlign = 'right'; x.fillText('ma prise', W - 72, Lh.sig); x.textAlign = 'left';
   }
 }
@@ -25079,7 +25088,7 @@ function shRhDraw(x, r, ox, oy, inner) {
       x.fillStyle = SH_C.cream; x.font = shFont(500, 32); x.textAlign = 'left'; memo.forEach((l, i) => x.fillText(l, P + 16, y + 56 + i * 46));
     }
     const sy = H - 70; tmSig(x, P + 22, sy - 10, 62);
-    x.fillStyle = SH_C.cream; x.font = shFont(800, 34, 'd'); x.textAlign = 'left'; x.fillText('Guitar Memory', P + 70, sy);
+    x.fillStyle = SH_C.cream; x.font = shFont(800, 34, 'd'); x.textAlign = 'left'; x.fillText('Médi : carnet de guitare', P + 70, sy);
     x.fillStyle = SH_C.brume; x.font = shFont(500, 26); x.textAlign = 'right'; x.fillText('ma fiche, faite dans l’appli', W - P, sy);
     return c;
   } catch (e) { return _d.apply(this, arguments); }
@@ -26432,8 +26441,8 @@ function ex2Render(x, H, t) {
   }
   if (SHV.medi) {
     const sg = Ly.sig;
-    if (vid) { x.fillStyle = 'rgba(18,16,20,.62)'; x.beginPath(); x.roundRect(60, sg - 62, 470, 84, 42); x.fill(); }
-    tmSig(x, 72 + 34, sg - 14, 70); x.fillStyle = SH_C.cream; x.font = shFont(800, 38, 'd'); x.fillText('Guitar Memory', 72 + 86, sg);
+    if (vid) { x.fillStyle = 'rgba(18,16,20,.62)'; x.beginPath(); x.font = shFont(800, 38, 'd'); x.roundRect(60, sg - 62, 72 + 86 - 60 + x.measureText('Médi : carnet de guitare').width + 34, 84, 42); x.fill(); }
+    tmSig(x, 72 + 34, sg - 14, 70); x.fillStyle = SH_C.cream; x.font = shFont(800, 38, 'd'); x.fillText('Médi : carnet de guitare', 72 + 86, sg);
     if (!vid) { x.fillStyle = SH_C.brume; x.font = shFont(500, 28); x.textAlign = 'right'; x.fillText('ma prise', W - 72, sg); x.textAlign = 'left'; }
   }
 }
@@ -29937,7 +29946,7 @@ function ovVuesMoi() {
     {t: 'L’onglet Profil', large: 1, img: `<div class="tov-tab" aria-hidden="true">${ov.tab()}</div>`},
     {t: 'Le cadre du Profil', large: 1, img: `<div class="tov-cadre" aria-hidden="true"><div class="tov-cd">${plateau(E.medi, {h: 104, taille: 100, anim: 'none'})}</div><div class="tov-id"><b>${esc(ov.nom())}</b><span>Ma collection · ${c.a} sur ${c.sur}</span></div></div>`},
     {t: 'La fête d’un défi', img: `<div class="tov-fete" aria-hidden="true"><i class="tov-piece">${boitePiece}</i>${monMedi(78, {})}<span class="tov-bout">Le mettre</span></div>`},
-    {t: 'Ta vidéo partagée', img: `<div class="tov-video" aria-hidden="true"><div class="tov-v9"><div class="tov-poch">${mediSVG('neutre', {size: 34, anim: 'none'})}</div><b>Em</b><div class="tov-sig">${monMedi(18, {})}<span>Guitar Memory</span></div></div></div>`},
+    {t: 'Ta vidéo partagée', img: `<div class="tov-video" aria-hidden="true"><div class="tov-v9"><div class="tov-poch">${mediSVG('neutre', {size: 34, anim: 'none'})}</div><b>Em</b><div class="tov-sig">${monMedi(18, {})}<span>Médi</span></div></div></div>`},
     {t: 'À côté de ta version, dans Découvrir', large: 1, img: `<div class="tov-vers" aria-hidden="true">
         <div class="tov-vc"><span class="tov-av">${ov.rond(mediSVG('neutre', {size: 30, anim: 'none'}), 30)}<i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></span><div><em><b>Médi</b><u>Officiel</u></em><span>Wonderwall</span></div></div>
         <div class="tov-vc"><span class="tov-av">${ov.rond(monMedi(34, {}), 30)}</span><div><em><b>Toi</b><small>ta version</small></em><span>Wonderwall</span></div></div></div>`},
@@ -30694,7 +30703,7 @@ function vSocialV(u) {
 // la recherche TikTok / Instagram : ces sites ne laissent pas chercher depuis une autre appli (plus de fausses vidéos)
 function vSocialPanel(k, q, pasteFn, pasteId) {
   const n = FT_SRC[k], su = k === 'tt' ? 'https://www.tiktok.com/search?q=' + encodeURIComponent(q) : 'https://www.instagram.com/explore/search/keyword/?q=' + encodeURIComponent(q);
-  return `<div class="ft-said">${mediSVG('curieuse', {size: 34})}<p>${n} ne laisse pas chercher ses vidéos depuis une autre appli. Trouve-la dans ${n}, puis Partager › Guitar Memory : elle arrive ici.</p></div>
+  return `<div class="ft-said">${mediSVG('curieuse', {size: 34})}<p>${n} ne laisse pas chercher ses vidéos depuis une autre appli. Trouve-la dans ${n}, puis Partager › Médi : elle arrive ici.</p></div>
     <a class="vx-btn" href="${esc(su)}" target="_blank" rel="noopener">Chercher dans ${n}</a>
     <p class="ft-or">Tu as déjà son lien ?</p><div class="ft-key"><input id="${pasteId}" type="url" inputmode="url" placeholder="Colle un lien ${n}" autocomplete="off" onkeydown="if(event.key==='Enter')${pasteFn}()"><button type="button" onclick="${pasteFn}()">Voir</button></div>`;
 }

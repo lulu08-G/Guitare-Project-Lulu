@@ -6,7 +6,7 @@ function launchSplash() {
   try { if (sessionStorage.getItem('gms_splash')) return; sessionStorage.setItem('gms_splash', '1'); } catch (e) {}
   if (mReduced() || !document.body) return;
   const el = document.createElement('div'); el.className = 'launch'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `<div class="ln-m">${mediSVG('neutre', {size: 120, anim: 'blink'})}</div><b>Guitar Memory</b>`;
+  el.innerHTML = `<div class="ln-m">${mediSVG('neutre', {size: 120, anim: 'blink'})}</div><b>Médi</b><i>carnet de guitare</i>`;
   document.body.appendChild(el);
   setTimeout(() => el.classList.add('out'), 1250); setTimeout(() => el.remove(), 1700);
 }

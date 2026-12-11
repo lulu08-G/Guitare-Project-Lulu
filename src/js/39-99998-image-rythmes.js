@@ -79,7 +79,7 @@ function shRhDraw(x, r, ox, oy, inner) {
       x.fillStyle = SH_C.cream; x.font = shFont(500, 32); x.textAlign = 'left'; memo.forEach((l, i) => x.fillText(l, P + 16, y + 56 + i * 46));
     }
     const sy = H - 70; tmSig(x, P + 22, sy - 10, 62);
-    x.fillStyle = SH_C.cream; x.font = shFont(800, 34, 'd'); x.textAlign = 'left'; x.fillText('Guitar Memory', P + 70, sy);
+    x.fillStyle = SH_C.cream; x.font = shFont(800, 34, 'd'); x.textAlign = 'left'; x.fillText('Médi : carnet de guitare', P + 70, sy);
     x.fillStyle = SH_C.brume; x.font = shFont(500, 26); x.textAlign = 'right'; x.fillText('ma fiche, faite dans l’appli', W - P, sy);
     return c;
   } catch (e) { return _d.apply(this, arguments); }

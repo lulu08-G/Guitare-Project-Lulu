@@ -1124,7 +1124,7 @@ function ovVuesMoi() {
     {t: 'L’onglet Profil', large: 1, img: `<div class="tov-tab" aria-hidden="true">${ov.tab()}</div>`},
     {t: 'Le cadre du Profil', large: 1, img: `<div class="tov-cadre" aria-hidden="true"><div class="tov-cd">${plateau(E.medi, {h: 104, taille: 100, anim: 'none'})}</div><div class="tov-id"><b>${esc(ov.nom())}</b><span>Ma collection · ${c.a} sur ${c.sur}</span></div></div>`},
     {t: 'La fête d’un défi', img: `<div class="tov-fete" aria-hidden="true"><i class="tov-piece">${boitePiece}</i>${monMedi(78, {})}<span class="tov-bout">Le mettre</span></div>`},
-    {t: 'Ta vidéo partagée', img: `<div class="tov-video" aria-hidden="true"><div class="tov-v9"><div class="tov-poch">${mediSVG('neutre', {size: 34, anim: 'none'})}</div><b>Em</b><div class="tov-sig">${monMedi(18, {})}<span>Guitar Memory</span></div></div></div>`},
+    {t: 'Ta vidéo partagée', img: `<div class="tov-video" aria-hidden="true"><div class="tov-v9"><div class="tov-poch">${mediSVG('neutre', {size: 34, anim: 'none'})}</div><b>Em</b><div class="tov-sig">${monMedi(18, {})}<span>Médi</span></div></div></div>`},
     {t: 'À côté de ta version, dans Découvrir', large: 1, img: `<div class="tov-vers" aria-hidden="true">
         <div class="tov-vc"><span class="tov-av">${ov.rond(mediSVG('neutre', {size: 30, anim: 'none'}), 30)}<i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></span><div><em><b>Médi</b><u>Officiel</u></em><span>Wonderwall</span></div></div>
         <div class="tov-vc"><span class="tov-av">${ov.rond(monMedi(34, {}), 30)}</span><div><em><b>Toi</b><small>ta version</small></em><span>Wonderwall</span></div></div></div>`},
