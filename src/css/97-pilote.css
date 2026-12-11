@@ -51,3 +51,8 @@
 .pil-ch button[aria-pressed="true"]{background:var(--gold);color:var(--on-accent,#121014)}
 #pil-note{width:100%;margin-top:10px;min-height:76px;padding:10px 12px;border:0;border-radius:12px;background:var(--card);color:var(--cream);font:14px/1.4 var(--sans);resize:vertical;box-sizing:border-box}
 .pil-nav{display:flex;gap:8px;justify-content:space-between;margin-top:24px}
+/* 11/12 : dépôts de l'agent (serveur) / pilote du 10/12 */
+.pil-src{display:flex;gap:6px;margin:4px 0 10px;padding:4px;border-radius:999px;background:var(--card)}
+.pil-src button{flex:1 1 0;min-height:44px;border:0;border-radius:999px;background:none;color:var(--cream2);font:600 13.5px var(--sans);cursor:pointer}
+.pil-src button[aria-pressed="true"]{background:var(--card3);color:var(--cream)}
+.pil-why{color:var(--gold)}

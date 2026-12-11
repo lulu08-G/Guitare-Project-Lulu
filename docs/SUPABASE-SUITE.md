@@ -1,5 +1,18 @@
 # Supabase : la suite (note de passage, 11/12/2026)
 
+## Fait le 11/12 (session suivante)
+- Jeton d'accès : dans les secrets réseau de l'environnement (`api.supabase.com`), donné par Lucas avec le formulaire.
+- La table `fiches_medi` n'avait jamais été posée : faite, avec les deux nouvelles migrations (suivi dans `supabase_migrations.schema_migrations`).
+- **Point 1** : fonction `lien` publiée (sans vérification JWT). Mais sur le lien de test elle rend `introuvable` : Instagram ne redirige
+  pas les serveurs de Supabase (sans doute bloqués comme robots). L'appli garde « Ouvrir dans Instagram ». À creuser avec Lucas.
+- **Point 2** : table `carnet` + `carnet_envoyer` + `supprimer_mon_compte` (`20261211120000_carnet.sql`) ; appli `src/js/39-99999999-zsynchro.js`.
+  Testé de bout en bout avec un compte d'essai (supprimé) : 3 téléphones, même carnet sans doublons, modif / suppression / groupes en ~3 s,
+  hors ligne rattrapé. Mode test seulement (`sbOn`).
+- **Point 3** : `20261211120100_fiches_a_juger.sql` ; Labo › « Fiches de Médi » : onglet « Dépôts de l'agent » en direct, jugements sur le serveur.
+  **Reste** : faire de Lucas un admin. Quand il s'est connecté une fois (mode test), une session fait
+  `insert into private.admins select id from auth.users` en vérifiant d'abord qu'il est le seul compte (jamais d'e-mail dans le dépôt).
+
+
 Pour la session qui reprend. Lucas dira : « lis `docs/SUPABASE-SUITE.md` et fais-le ».
 Réponses courtes, en français, sans jargon.
 

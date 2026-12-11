@@ -123,7 +123,7 @@ function sbBtnsHTML(from, then, later) {
   return `<div class="sb-btns"><button type="button" class="sb-g" onclick="sbGoogle('${from}')">${SB_G}Continuer avec Google</button>
     <button type="button" class="sb-m" onclick="sbMail(${then})">${SB_MAIL}Continuer avec mon e-mail</button>
     ${later ? `<button type="button" class="sb-later" onclick="${later}">Plus tard, je reste sur ce téléphone</button>` : ''}
-    <p class="sb-note">Ton compte garde tes fiches et tes prises à l’abri, et les ramène sur un autre téléphone.</p></div>`;
+    <p class="sb-note">Ton compte garde tes fiches à l’abri et les ramène sur un autre téléphone. Tes prises restent sur ce téléphone.</p></div>`;
 }
 async function sbOut() {
   try { await sbFresh(); if (SB.s) await sbFetch('/auth/v1/logout', {method: 'POST', auth: 1}); } catch (e) {}
@@ -136,7 +136,9 @@ function sbSetHTML() {
   const u = sbUser(), re = "dpClose($('pf-set'));setTimeout(pfSettings,280)";
   const row = u
     ? `<div class="mo-row sb-me"><span class="mo-i">${mpAvatar(mpMe(), 32)}</span><span class="mo-t"><b>Connecté</b><small>${esc(u.email || '')}</small></span></div>
-       <button type="button" class="mo-row" onclick="sbOut()"><span class="mo-t"><b>Me déconnecter</b><small>Tes fiches restent sur ce téléphone</small></span></button>`
+       <div class="mo-row sb-sy"><span class="mo-t"><b>Synchro</b><small id="sy-state">${esc(syStateTxt())}</small></span></div>
+       <button type="button" class="mo-row" onclick="sbOut()"><span class="mo-t"><b>Me déconnecter</b><small>Tes fiches restent sur ce téléphone</small></span></button>
+       <button type="button" class="mo-row sb-del" onclick="syDelAsk()"><span class="mo-t"><b>Supprimer mon compte</b><small>Ton carnet part du serveur, sans retour</small></span></button>`
     : `<div class="sb-in">${sbBtnsHTML('set', `()=>{${re}}`, '')}</div>`;
   return `<section class="mo-g sb-set"><h2>Mon compte</h2><div class="mo-box">${row}</div></section>`;
 }
