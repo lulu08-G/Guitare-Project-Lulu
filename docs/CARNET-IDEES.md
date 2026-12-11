@@ -13,6 +13,7 @@ Idées sorties des discussions avec Lucas (03-04/12/2026). Rien n'est décidé i
 3. **Vrai conseil** (une chose fondamentale, « ah mais oui c'est vrai »).
 4. **Suite d'accords facile / présentation d'une fiche** : utile même sans l'appli.
 5. **Phrase « leçon de vie »** avec une voix (voix générée de bonne qualité, licence commerciale à vérifier). À tester en petit. Piste de Lucas : « la musique est plus à l'intérieur de nous que tout le reste ; c'est le mouvement, et le mouvement c'est la vie ».
+6. **Série « Médi a tort »** (idée de Lucas, 11/12 ; le jeu de mot = « médiator »). Running gag : Médi se trompe tout le temps et il faut tout lui expliquer, les gens le corrigent en commentaire. Nom de série seulement, pas nom de compte (un gag s'use, « a tort » dans une marque est négatif, `mediatort` se lit « média tort »). À trancher avant : dans l'appli Médi est celui qui sait (professeur, mini-cours, « Officiel »). Test : trois vidéos postées, on arrête si personne ne le corrige.
 
 ## Sujets notés
 - **« Dix secondes de son valent mieux que dix lignes de flèches »** : l'idée de départ de l'appli (les sites d'accords ne donnent pas le rythme).
@@ -49,3 +50,6 @@ Idées sorties des discussions avec Lucas (03-04/12/2026). Rien n'est décidé i
 2. Les comptes et la connexion.
 3. Une adresse e-mail dédiée, puis les comptes des réseaux (trois pour commencer) et des stores.
 4. Premières vidéos publiées, en parallèle.
+
+## Le nom (11/12)
+- Choix de Lucas : **« Médi : carnet de guitare »** (M majuscule, é, espace deux-points espace). Recherches web : aucune appli de guitare ni mascotte de ce nom ; « Medi » seul est encombré (santé, medi GmbH, Medi1), donc toujours avec « guitare » ou « médiator ». Base des marques de l'INPI non vérifiée par l'agent (site fermé aux robots) : à faire par Lucas, classes 9 et 41, avant toute pub payante.
