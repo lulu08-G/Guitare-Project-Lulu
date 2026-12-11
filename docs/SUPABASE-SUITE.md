@@ -22,6 +22,12 @@ Réponses courtes, en français, sans jargon.
 - Règles de Lucas : jamais de clé, jeton, e-mail ou identifiant dans le dépôt ; jamais la clé `service_role` dans l'appli ; la clé publique (« publishable ») peut y être. Le Gmail de l'appli, le secret Google : Lucas les saisit lui-même dans Supabase.
 - Projet : `SB_URL` / `SB_KEY` dans `src/js/39-999998-compte.js`. `sbOn()` exige le mode test (`IS_TEST`) tant que Lucas n'a pas essayé.
 
+## 11/12 après-midi : réglages Supabase
+- Faits par Claude (API) : Site URL + Redirect URLs `https://lulu08-g.github.io/Guitare-Project-Lulu/**`, code e-mail à 6 chiffres (1 h).
+- Bloqués : les modèles d'e-mail (`{{ .Token }}`) exigent un SMTP perso sur le plan gratuit → Lucas fait l'étape 1.4 de `docs/COMPTES.md`
+  (Gmail de l'appli), puis Claude pose les modèles. Google : étape 3 de `docs/COMPTES.md`, par Lucas (ID + secret client).
+- Appli : sans Google activé, « Continuer avec Google » le dit au lieu d'ouvrir la page d'erreur de Supabase.
+
 ## Point 1 : publier la fonction `lien`
 - Code : `supabase/functions/lien/index.ts` (lien court Instagram `instagram.com/share/…` → vraie adresse `/reel/<code>/`).
 - Publier **sans vérification JWT** (l'appli envoie seulement l'en-tête `apikey`). Équivalent de `supabase functions deploy lien --no-verify-jwt`.
