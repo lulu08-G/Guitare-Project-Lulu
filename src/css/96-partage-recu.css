@@ -46,3 +46,17 @@
 /* F1 : une fiche à finir, dans Mes fiches */
 .prc-af{display:inline-block;vertical-align:2px;margin-left:4px;padding:0 8px;border:1.5px dashed var(--cream3);border-radius:10px;font:500 12px/18px var(--sans);color:var(--cream3)}
 @media(prefers-reduced-motion:reduce){.prc-cd,.prc-stage>svg.medi{animation:none}}
+/* 11/12 : la carte se touche (la vidéo en grand), aperçu Instagram en tout petit, nom à toi en pâle */
+button.prc-cd{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.prc-ig{position:absolute;inset:0;pointer-events:none}
+.prc-ig .vx-ig{position:absolute;inset:0;overflow:hidden}
+.prc-ig iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+.prc-ig .vx-ig{display:block}
+#prc-t.auto{color:var(--cream3)}
+.prc-see{position:fixed;inset:0;z-index:10001;background:rgba(18,16,20,.94);display:grid;place-items:center;padding:64px 16px 24px;opacity:0;transition:opacity .2s}
+.prc-see.on{opacity:1}
+.prc-see>.prc-ib{position:absolute;top:12px;right:12px}
+.prc-sv{position:relative;width:min(100%,360px);aspect-ratio:9/16;max-height:calc(100vh - 100px);border-radius:16px;overflow:hidden;background:#000}
+.prc-see.au .prc-sv{aspect-ratio:auto;background:none}
+.prc-sv>iframe,.prc-sv>video,.prc-sv>.vx-ig{position:absolute;inset:0;width:100%;height:100%;border:0}
+.prc-see.au .prc-sv>audio{position:static;width:100%}

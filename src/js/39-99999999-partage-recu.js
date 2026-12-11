@@ -60,9 +60,46 @@ async function prcOpen(sh) {
   PRC.sh = sh; PRC.scr = 'b'; PRC.q = ''; PRC.title = null; PRC.song = null;
   prcDraw();
   const id = sh.link && ytId(sh.link);
-  if (id) ytMeta(id).then(r => { if (!r || PRC.sh !== sh) return; sh.vt = r.t; sh.by = r.by; const g = prcGuess(r.t); const i = $('prc-t'); if (g && i && !i.dataset.touched) { sh.guess = g; i.value = g; prcHint(); } const t = document.querySelector('#prc .prc-cd .t'); if (t) t.textContent = r.t; });
+  const meta = r => { if (!r || PRC.sh !== sh) return; if (r.t) sh.vt = r.t; if (r.by) sh.by = r.by; const g = prcGuess(r.t); const i = $('prc-t');
+    if (i && !i.dataset.touched) { if (g) { sh.guess = g; delete i.dataset.auto; i.value = g; } else i.value = i.dataset.auto = sh.auto = prcAuto(sh); prcHint(); }
+    const t = document.querySelector('#prc .prc-cd .t'); if (t && r.t) t.textContent = r.t; if (r.th) prcThumb(); };
+  if (id) ytMeta(id).then(meta);
+  // 11/12 (Lucas : « on n'a pas l'aperçu, c'est dommage ») : TikTok donne l'image, la légende et l'auteur (oEmbed)
+  else if (sh.link && vKind(sh.link) === 'tt') fetch('https://www.tiktok.com/oembed?url=' + encodeURIComponent(sh.link)).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j) return; const tid = j.embed_product_id || vTt(j.html || ''); if (tid) sh.ttid = tid;
+    sh.th = /^https:\/\//.test(j.thumbnail_url || '') ? j.thumbnail_url : '';
+    meta({t: String(j.title || '').slice(0, 140), by: j.author_name ? '@' + String(j.author_name).replace(/^@/, '') : '', th: 1});
+  }).catch(() => {});
 }
+// 11/12 (Lucas) : un morceau pas reconnu a quand même un nom, qui se voit comme un nom à toi (pas un vrai titre)
+function prcAuto(sh) {
+  const d = new Date().toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'}).replace(/\.$/, '');
+  if (sh.file) return (sh.kind === 'audio' ? 'Mon audio du ' : 'Ma vidéo du ') + d;
+  return sh.by ? 'Vidéo de ' + sh.by : 'Vidéo ' + (prcSrc(sh.link) || 'partagée') + ' du ' + d;
+}
+// l'aperçu de la vidéo dans la carte : l'image (YouTube, TikTok) ou le lecteur d'Instagram en tout petit
+function prcThHTML(sh) {
+  const id = sh.link && ytId(sh.link);
+  if (id) return `<img src="https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg" alt="" onerror="this.remove()">`;
+  if (sh.th) return `<img src="${esc(sh.th)}" alt="" onerror="this.remove()">`;
+  // (pas de bouton dans la carte, qui est déjà un bouton : le lecteur d'Instagram seul, sans « Revoir »)
+  const s = sh.link && vIg(sh.link) && vEmbedSrc({url: sh.link});
+  if (s) { requestAnimationFrame(vIgScan); return `<span class="prc-ig" aria-hidden="true"><span class="vx-ig"><iframe src="${esc(s)}" title="Aperçu" tabindex="-1"${/\/reel\//.test(s) ? ' data-ig="reel"' : ''} scrolling="no" sandbox="allow-scripts allow-same-origin" onload="vIgFit(this)"></iframe></span></span>`; }
+  return '';
+}
+function prcThumb() { const th = document.querySelector('#prc .prc-cd .prc-th'); if (th && PRC.sh) th.innerHTML = prcThHTML(PRC.sh) + PRC_IC.play; }
+// toucher la carte : la vidéo en grand, pour la regarder avant de la ranger
+function prcSee() {
+  const sh = PRC.sh; if (!sh) return;
+  const yt = sh.link && ytId(sh.link), x = {url: sh.link, yt, ttid: sh.ttid, t: sh.vt || 'La vidéo'};
+  const inner = sh.file ? `<${sh.kind === 'audio' ? 'audio' : 'video'} src="${sh.obj}" controls playsinline autoplay></${sh.kind === 'audio' ? 'audio' : 'video'}>` : vEmbedHTML(x);
+  if (!inner) { const u = safeUrl(sh.link); if (u) open(u, '_blank', 'noopener'); return; }
+  document.body.insertAdjacentHTML('beforeend', `<div id="prc-see" class="prc-see${sh.kind === 'audio' ? ' au' : ''}" role="dialog" aria-modal="true" aria-label="La vidéo"><button type="button" class="prc-ib" onclick="prcSeeX()" aria-label="Fermer">${PRC_IC.x}</button><div class="prc-sv">${inner}</div></div>`);
+  requestAnimationFrame(() => { const L = $('prc-see'); if (L) L.classList.add('on'); });
+}
+function prcSeeX() { const L = $('prc-see'); if (!L) return false; L.classList.remove('on'); setTimeout(() => L.remove(), 200); return true; }
 function prcClose() {
+  prcSeeX();
   const L = $('prc'); if (!L) return;
   L.classList.remove('on'); setTimeout(() => L.remove(), 250);
   if (PRC.sh && PRC.sh.obj && !PRC.kept) setTimeout(() => URL.revokeObjectURL(PRC.sh.obj), 400);
@@ -71,22 +108,23 @@ function prcClose() {
 function prcCard() {
   const sh = PRC.sh, id = sh.link && ytId(sh.link);
   const th = sh.file ? (sh.kind === 'audio' ? `<span class="prc-th">${PRC_IC.mic}</span>` : `<span class="prc-th"><video src="${sh.obj}#t=0.1" muted playsinline preload="metadata" aria-hidden="true"></video>${PRC_IC.play}</span>`)
-    : `<span class="prc-th">${id ? `<img src="https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg" alt="" onerror="this.remove()">` : ''}${PRC_IC.play}</span>`;
+    : `<span class="prc-th">${prcThHTML(sh)}${PRC_IC.play}</span>`;
   const t = sh.file ? (sh.kind === 'audio' ? 'Un audio' : 'Une vidéo') + ' de ton téléphone' : (sh.vt || 'Une vidéo');
   const a = sh.file ? [sh.kind === 'audio' ? 'Audio' : 'Vidéo', prcDur(sh.dur)].filter(Boolean).join(' · ') : 'Lien ' + (prcSrc(sh.link) || 'internet');
-  return `<div class="prc-cd">${th}<div><div class="t">${esc(t)}</div><div class="a">${esc(a)}</div></div></div>`;
+  return `<button type="button" class="prc-cd" onclick="prcSee()" aria-label="Voir la vidéo">${th}<div><div class="t">${esc(t)}</div><div class="a">${esc(a)}</div></div></button>`;
 }
 function prcHint() {
   const i = $('prc-t'), h = $('prc-h'); if (!i || !h) return;
   const v = i.value.trim(), m = v && prcMatch(v);
-  h.textContent = !v ? 'Médi ne le reconnaît pas : écris son titre, si tu le connais.' : m ? `Tu as déjà une fiche « ${m.title} ».` : PRC.song && PRC.song.a ? PRC.song.a : (PRC.sh.guess && v === PRC.sh.guess ? 'Deviné par Médi : change-le si ce n’est pas ça.' : '');
+  const au = v && v === i.dataset.auto; i.classList.toggle('auto', !!au);
+  h.textContent = !v ? 'Médi ne le reconnaît pas : écris son titre, si tu le connais.' : au ? 'Médi ne reconnaît pas le morceau : c’est un nom à toi, change-le si tu veux.' : m ? `Tu as déjà une fiche « ${m.title} ».` : PRC.song && PRC.song.a ? PRC.song.a : (PRC.sh.guess && v === PRC.sh.guess ? 'Deviné par Médi : change-le si ce n’est pas ça.' : '');
 }
 function prcDraw() {
   let L = $('prc');
   if (!L) { document.body.insertAdjacentHTML('beforeend', '<div id="prc" class="prc" role="dialog" aria-modal="true" aria-label="Médi a reçu ta vidéo"><div class="prc-in"></div></div>'); L = $('prc'); requestAnimationFrame(() => L.classList.add('on')); }
   const box = L.querySelector('.prc-in'), sh = PRC.sh;
   if (PRC.scr === 'b') {
-    const keep = $('prc-t') ? $('prc-t').value : PRC.title != null ? PRC.title : sh.guess;
+    const keep = $('prc-t') ? $('prc-t').value : PRC.title != null ? PRC.title : sh.guess || (sh.auto = sh.auto || prcAuto(sh));
     box.innerHTML = `<div class="prc-top"><button type="button" class="prc-ib" onclick="prcClose()" aria-label="Fermer">${PRC_IC.x}</button></div>
       <div class="prc-b">
         <div class="prc-bul">Je l’ai attrapée. On en fait quoi ?</div>
@@ -98,7 +136,8 @@ function prcDraw() {
         <button type="button" class="prc-pill" onclick="prcNew(false)">${PRC_IC.plus}Nouvelle fiche avec</button>
         <button type="button" class="prc-pill" onclick="prcNew(true)">${PRC_IC.later}Nouvelle fiche vide, je la finis plus tard</button>
       </div>`;
-    const i = $('prc-t'); i.addEventListener('input', () => { i.dataset.touched = '1'; if (PRC.song && hmN(i.value) !== hmN(PRC.song.t)) PRC.song = null; prcHint(); }); prcHint();
+    const i = $('prc-t'); if (sh.auto && !sh.guess) i.dataset.auto = sh.auto;
+    i.addEventListener('input', () => { i.dataset.touched = '1'; if (PRC.song && hmN(i.value) !== hmN(PRC.song.t)) PRC.song = null; prcHint(); }); prcHint();
     // 10/12 (Lucas) : en écrivant, les vrais morceaux (ceux de l'appli, tes fiches, puis Apple), comme dans Créer
     moAttach(i, {after: el => el.closest('label') || el, ownLabel: 'Garder ce titre', onPick: song => { PRC.song = song; if (song) i.value = song.t; i.dataset.touched = '1'; prcHint(); }});
     if (!keep) setTimeout(() => { if ($('prc-t') === i) i.focus(); }, 500);
