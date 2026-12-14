@@ -564,7 +564,7 @@ async function fpRecAudio(kind, el, part) {
 }
 function fpRecBegin(R, host) {
   R.chunks = []; R.stage = 'rec';
-  const mr = R.mr = new MediaRecorder(R.stream);
+  const mr = R.mr = new MediaRecorder(R.stream, R.kind === 'video' && typeof vidBps === 'function' ? {videoBitsPerSecond: vidBps()} : undefined);   // 14/12 : qualité Légère / Belle (39-99999999-zstores)
   mr.ondataavailable = e => { if (e.data.size) R.chunks.push(e.data); };
   mr.onstop = () => fpRecDone(R);
   mr.start();

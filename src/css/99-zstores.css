@@ -1,0 +1,10 @@
+/* 14/12 : l'appli des stores (39-99999999-zstores.js) */
+#nt-ask{position:fixed;inset:0;z-index:990;display:none;align-items:flex-end;justify-content:center;background:rgba(5,4,6,.78)}
+#nt-ask.on{display:flex}
+@media(min-width:900px){#nt-ask{align-items:center}}
+.vq-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0}
+.vq-row>span{flex:1;min-width:0}.vq-row b{display:block;font:600 15px var(--sans);color:var(--cream)}.vq-row small{display:block;font:500 12px var(--sans);color:var(--cream3)}
+.vq-pills{display:flex;flex:none;padding:3px;border-radius:99px;background:var(--card2)}
+.vq-pills button{min-width:64px;min-height:44px;padding:0 12px;border:0;border-radius:99px;background:none;color:var(--cream3);font:700 13px var(--sans);cursor:pointer}
+.vq-pills button.on{background:var(--cream);color:var(--ink)}
+.nt-store{text-align:left}
