@@ -22,3 +22,6 @@
 /* un seul Médi : celui qui porte l'outil (la bulle du haut disparaît) */
 #rf-sh .rf-say{display:none}
 .rx-lb span.say{color:var(--cream)}
+/* 14/12 (Lucas : la Gomme était coupée au bord) : les six outils sur deux lignes, tous visibles */
+.rx-row{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}
+.rx-row button{justify-content:center;padding:0 8px}
