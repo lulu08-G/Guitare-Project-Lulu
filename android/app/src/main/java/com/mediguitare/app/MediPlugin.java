@@ -6,7 +6,13 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.database.ContentObserver;
+import android.media.AudioDeviceCallback;
+import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.os.VibratorManager;
+import com.getcapacitor.JSArray;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
@@ -29,6 +35,8 @@ import com.google.android.play.core.review.ReviewManagerFactory;
  *  - place()      : la place libre sur le téléphone, en octets.
  *  - son()        : le volume des médias et le mode silencieux ; événement « son » quand ça change.
  *  - événement « ecouteurs » : les écouteurs viennent de se débrancher (le son allait partir dans le haut-parleur).
+ *  - sortie()     : le son part-il dans des écouteurs sans fil ? ; événement « sortie » quand ça change (Tape avec moi).
+ *  - vibre({m})   : la vibration du téléphone (petits tocs nets pour les motifs courts, sinon le motif tel quel).
  */
 @CapacitorPlugin(name = "Medi")
 public class MediPlugin extends Plugin {
@@ -56,6 +64,53 @@ public class MediPlugin extends Plugin {
         };
         recevoir(noisy, AudioManager.ACTION_AUDIO_BECOMING_NOISY);
         recevoir(ringer, AudioManager.RINGER_MODE_CHANGED_ACTION);
+        devCb = new AudioDeviceCallback() {
+            @Override
+            public void onAudioDevicesAdded(AudioDeviceInfo[] d) { notifyListeners("sortie", etatSortie()); }
+            @Override
+            public void onAudioDevicesRemoved(AudioDeviceInfo[] d) { notifyListeners("sortie", etatSortie()); }
+        };
+        am.registerAudioDeviceCallback(devCb, new Handler(Looper.getMainLooper()));
+    }
+
+    private AudioDeviceCallback devCb;
+
+    private JSObject etatSortie() {
+        boolean bt = false;
+        for (AudioDeviceInfo d : am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)) {
+            int t = d.getType();
+            if (t == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || t == AudioDeviceInfo.TYPE_BLUETOOTH_SCO
+                || (Build.VERSION.SDK_INT >= 31 && (t == AudioDeviceInfo.TYPE_BLE_HEADSET || t == AudioDeviceInfo.TYPE_BLE_SPEAKER))) bt = true;
+        }
+        JSObject o = new JSObject();
+        o.put("bt", bt);
+        return o;
+    }
+
+    @PluginMethod
+    public void sortie(PluginCall call) { call.resolve(etatSortie()); }
+
+    @PluginMethod
+    public void vibre(PluginCall call) {
+        try {
+            JSArray a = call.getArray("m");
+            long[] m = new long[a == null ? 0 : a.length()];
+            for (int i = 0; i < m.length; i++) m[i] = a.getLong(i);
+            if (m.length == 0) { call.resolve(); return; }
+            Vibrator v;
+            if (Build.VERSION.SDK_INT >= 31) v = ((VibratorManager) getContext().getSystemService(Context.VIBRATOR_MANAGER_SERVICE)).getDefaultVibrator();
+            else v = (Vibrator) getContext().getSystemService(Context.VIBRATOR_SERVICE);
+            if (v == null || !v.hasVibrator()) { call.resolve(); return; }
+            if (m.length == 1 && m[0] <= 45 && Build.VERSION.SDK_INT >= 29)
+                v.vibrate(VibrationEffect.createPredefined(m[0] <= 25 ? VibrationEffect.EFFECT_TICK : VibrationEffect.EFFECT_CLICK));
+            else if (m.length == 1) v.vibrate(VibrationEffect.createOneShot(m[0], VibrationEffect.DEFAULT_AMPLITUDE));
+            else {
+                long[] w = new long[m.length + 1];   // Android commence par une pause
+                w[0] = 0; System.arraycopy(m, 0, w, 1, m.length);
+                v.vibrate(VibrationEffect.createWaveform(w, -1));
+            }
+        } catch (Exception e) {}
+        call.resolve();
     }
 
     private void recevoir(BroadcastReceiver r, String action) {
@@ -70,6 +125,7 @@ public class MediPlugin extends Plugin {
         try { c.getContentResolver().unregisterContentObserver(volObs); } catch (Exception e) {}
         try { c.unregisterReceiver(noisy); } catch (Exception e) {}
         try { c.unregisterReceiver(ringer); } catch (Exception e) {}
+        try { am.unregisterAudioDeviceCallback(devCb); } catch (Exception e) {}
     }
 
     private JSObject etatSon() {

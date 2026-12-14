@@ -8,6 +8,8 @@
 - Règles des stores relevées : `docs/REGLES-STORES.md` (« lu » / « pas pu lire » : relire les pages non lues avant de coder, surtout Capacitor).
 - Déjà codé pour le web (`src/js/39-99999996-vraie-vie.js`) : décompte dans la main, « Sentir le temps », prise gardée quand on quitte l'appli. Sons et vibrations : `39-99999995-sons-appli.js` (`son`, `vibre`, `sonMuet`).
 
+**14/12 : faits** : 1 (enveloppe), 2 (note), 4 (place), 5 (silencieux), 6 (écouteurs), 7 (« Tape avec moi » + « Calibrer les écouteurs » dans Réglages › L'appli), 8 (vibrations natives). Reste : 3 (rappels), 9 (avec Google), 10 (AAB).
+
 ## Les points, dans l'ordre
 1. **Enveloppe Android (Capacitor)** autour de l'appli, sans changer `src/` : `webDir` = un dossier fabriqué par le build (index.html, sw.js, manifest, icons, fonts). Garder `node build.mjs` et la version web intactes. Permissions : micro, caméra, notifications, vibration. Vérifier dans la vue web : micro / caméra, MediaRecorder, IndexedDB, bouton retour (`23-6`, `39-999996-retour.js`), écran allumé (`wakeOn`), menu Partager (`shSend`), CSP (`00-head.html`), service worker.
 2. **Demande de note** : N1 (fenêtre du téléphone seule, après une réussite : fiche gardée, prise gardée ; jamais à l'ouverture ni pendant une prise ; 2 semaines d'écart au moins ; aucun message avant ni après) + N3 (ligne « Noter l'appli » dans Réglages › L'appli, qui ouvre la page du store, pas la fenêtre). **N2 interdit** (question de Médi avant la fenêtre).
@@ -17,7 +19,7 @@
 6. **Écouteurs débranchés** : pause au lieu de partir dans le haut-parleur.
 7. **« Tape avec moi »** : écouteurs sans fil détectés → proposer de taper 8 fois sur le clic, Médi recale le métronome ; ne jamais afficher de millisecondes ; conseiller le micro du téléphone.
 8. **Vibrations** : passer `vibre()` par l'haptique native dans l'appli (les motifs de `SN_REC` restent la référence), aucune pendant une prise ni quand l'accordeur écoute.
-9. **Comptes** (projet Supabase branché le 10/12, connexion en mode test seulement) : le retour de Google dans l'appli par lien profond (`docs/COMPTES.md`).
+9. **Comptes** (projet Supabase branché le 10/12, connexion en mode test seulement) : le retour de Google dans l'appli par lien profond (`docs/COMPTES.md`). **14/12, Lucas : à faire plus tard, en même temps que la connexion Google** (lien `com.mediguitare.app://…` déclaré dans `AndroidManifest.xml`, ajouté aux adresses de retour de Supabase, écouté par le pont `natif()`).
 10. **Fabriquer l'AAB** : Lucas n'a pas de PC (navigateur + GitHub seulement) → build par GitHub Actions. **La clé de signature et les mots de passe : jamais dans le dépôt ni dans un message**, seulement en secrets GitHub posés par Lucas. Lui seul a le compte Google Play.
 
 ## Comment faire

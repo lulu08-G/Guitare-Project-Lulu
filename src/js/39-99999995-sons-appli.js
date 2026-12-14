@@ -62,6 +62,7 @@ function vibre(motif, o) {
   try {
     if (!motif || !navigator.vibrate || snOff('gms_novib') || !snGest()) return false;
     if (!(o && o.force) && sonMuet()) return false;
+    if (natif() && typeof natCall === 'function') { natCall('vibre', {m: [].concat(motif)}); return true; }   // 14/12 : la vibration du téléphone (appli Android)
     return navigator.vibrate(motif);
   } catch (e) { return false; }
 }
