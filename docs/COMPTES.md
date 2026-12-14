@@ -24,9 +24,9 @@ Les noms des menus de Supabase et de Google changent parfois un peu : cherche le
    - « Email OTP Length » : **6** (l'appli attend 6 chiffres) ;
    - « Email OTP Expiration » : 3600 (1 heure).
 3. **Emails** › **Templates**. Il faut changer **deux** modèles, car un nouveau compte reçoit « Confirm signup » et un compte qui existe reçoit « Magic Link ».
-   - **Confirm signup** : sujet « Ton code Guitar Memory », message :
+   - **Confirm signup** : sujet « Ton code Médi », message :
      ```html
-     <h2>Ton code Guitar Memory</h2>
+     <h2>Ton code Médi</h2>
      <p>Tape ce code dans l'appli : <strong>{{ .Token }}</strong></p>
      <p>Il marche 1 heure. Si tu n'as rien demandé, ignore cet e-mail.</p>
      ```
@@ -34,7 +34,7 @@ Les noms des menus de Supabase et de Google changent parfois un peu : cherche le
 4. **Envoyer les codes depuis le Gmail de l'appli** (10 min, avant de donner l'appli à des testeurs). L'envoi gratuit de Supabase n'écrit qu'aux adresses de l'équipe du projet, et seulement quelques fois par heure : les testeurs ne recevraient pas leur code.
    - Sur le compte Gmail de l'appli : myaccount.google.com › **Sécurité** › active la **validation en deux étapes**, puis cherche « **Mots de passe des applications** » › crée-en un nommé « Supabase ». Google affiche 16 lettres : c'est ce mot de passe qui servira, pas celui du compte. Ne l'envoie à personne, même pas à moi.
    - Supabase › **Authentication** › **Emails** › **SMTP Settings** › « Enable custom SMTP » :
-     - adresse de l'expéditeur : le Gmail de l'appli ; nom de l'expéditeur : « Guitar Memory » ;
+     - adresse de l'expéditeur : le Gmail de l'appli ; nom de l'expéditeur : « Médi » ;
      - hôte : `smtp.gmail.com` ; port : `465` ;
      - nom d'utilisateur : le Gmail de l'appli ; mot de passe : les 16 lettres.
    - Gmail envoie quelques centaines d'e-mails par jour : assez pour les tests. Avant les stores, on prendra un vrai service d'envoi avec un nom de domaine.
@@ -48,9 +48,9 @@ Les noms des menus de Supabase et de Google changent parfois un peu : cherche le
 ### Étape 3. Google (10 à 15 min, le plus long)
 
 **A. Chez Google** : console.cloud.google.com, connecté avec **le Gmail de l'appli** (c'est lui qui sera le propriétaire, pas ton compte perso).
-1. En haut, choisis un projet, puis « Nouveau projet ». Nom : « Guitar Memory ». Créer.
+1. En haut, choisis un projet, puis « Nouveau projet ». Nom : « Médi ». Créer.
 2. Menu › **API et services** › **Écran de consentement OAuth** (ou « Google Auth Platform »). Remplis :
-   - nom de l'appli : « Guitar Memory » ;
+   - nom de l'appli : « Médi » ;
    - e-mail d'assistance : le Gmail de l'appli (les utilisateurs le voient quand ils se connectent) ;
    - public : **Externe** ;
    - coordonnées du développeur : le Gmail de l'appli.
