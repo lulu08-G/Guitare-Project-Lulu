@@ -11,8 +11,8 @@ Le mot de passe de la base, la clé secrète (`service_role` / `sb_secret_…`),
 | Tables du carnet + synchro + « Supprimer mon compte » | Fait (11/12), en mode test |
 | Code à 6 chiffres, durée 1 h | Fait |
 | Adresses de retour (Site URL, Redirect URLs) | Fait |
-| Envoi des e-mails par le Gmail de l'appli (SMTP) | **À faire par toi** : étape A |
-| Modèles d'e-mail « Ton code Médi » | **Je le fais**, juste après l'étape A |
+| Envoi des e-mails par le Gmail de l'appli (SMTP) | Fait (14/12) |
+| Modèles d'e-mail « Ton code Médi » | Fait (14/12) |
 | Connexion Google | **À faire par toi** : étape B |
 | Page Confidentialité, retour de Google dans l'appli Android | Plus tard, avant les stores |
 
