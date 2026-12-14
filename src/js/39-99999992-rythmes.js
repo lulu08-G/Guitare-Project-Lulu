@@ -17,6 +17,8 @@ function rmSync(p) {   // un accord ajouté après coup rejoint le rythme 1 ; un
   p.rhs.forEach(b => { b.ids = (b.ids || []).filter(id => all.includes(id)); });
 }
 const rmIn = (p, i) => rmChs(p).filter(c => p.rhs[i].ids.includes(c.id));
+// 14/12 : au-dessus d'un rythme, chaque accord une seule fois (« Am · Em · G », plus « Am · Am · Em · Em… » qui débordait)
+const rmUq = L => L.filter((c, k) => L.findIndex(d => d.name === c.name) === k);
 const rmWhere = (p, id) => p.rhs.map((b, i) => b.ids.includes(id) ? i : -1).filter(i => i >= 0);
 const rmRh = (p, i) => i === 0 ? p.rhythm : p.rhs[i].r;
 const rmEmpty = r => Object.assign(JSON.parse(JSON.stringify(r)), {cells: r.cells.map(() => null)});
@@ -121,12 +123,12 @@ const rmNm = c => esc((typeof FB !== 'undefined' && FB.simp ? fsSimp(c) : c).nam
   if (!rmOk(p) || pWay(p) !== 'rh') return _a.apply(this, arguments);
   rmSync(p);
   return `<div class="rmf">${p.rhs.map((b, i) => { const L = rmIn(p, i), r = rmRh(p, i), n = (rhNorm(JSON.parse(JSON.stringify(r))) || {cells: []}).cells.length || 8;
-    return `<div class="flr-ab rmf-g" style="flex:${n} 1 ${n * 12}px"><span class="cl">${L.length ? L.map(rmNm).join(' · ') : 'Rythme ' + (i + 1)}</span><span class="band">${flrCells(r)}</span></div>`; }).join('')}</div>`;
+    return `<div class="flr-ab rmf-g" style="flex:${n} 1 ${n * 12}px"><span class="cl">${L.length ? rmUq(L).map(rmNm).join(' · ') : 'Rythme ' + (i + 1)}</span><span class="band">${flrCells(r)}</span></div>`; }).join('')}</div>`;
 }; }
 // le PDF : les rythmes côte à côte, chacun avec ses accords
 { const _p = pPrintWay; pPrintWay = function (p, h, mini) {
   if (!rmOk(p) || pWay(p) !== 'rh') return _p.apply(this, arguments);
   rmSync(p);
   return `<div style="display:flex;flex-wrap:wrap;gap:6px 16px;align-items:flex-end">${p.rhs.map((b, i) => { const L = rmIn(p, i);
-    return `<div style="display:flex;flex-direction:column;gap:2px;max-width:100%"><b style="font-size:.85em">${L.length ? L.map(c => esc(c.name)).join(' · ') : 'Rythme ' + (i + 1)}</b>${pRhBlocks(rmRh(p, i), true, true)}</div>`; }).join('')}</div>`;
+    return `<div style="display:flex;flex-direction:column;gap:2px;max-width:100%"><b style="font-size:.85em">${L.length ? rmUq(L).map(c => esc(c.name)).join(' · ') : 'Rythme ' + (i + 1)}</b>${pRhBlocks(rmRh(p, i), true, true)}</div>`; }).join('')}</div>`;
 }; }

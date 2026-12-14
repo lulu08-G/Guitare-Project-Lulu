@@ -3086,6 +3086,8 @@ body.mj-on{overflow:hidden}
 .pf2-line{display:flex;align-items:center;gap:16px}
 .pf2-line .pf2-chs{flex:1 1 auto;min-width:0}
 .pf2-way{flex:none;margin-left:auto}
+/* 14/12 : un rythme très large (plusieurs rythmes, longues mesures) passe sous les accords au lieu de les écraser en colonne */
+.pf2-line{flex-wrap:wrap}.pf2-line .pf2-chs{flex-basis:220px}.pf2-way{max-width:100%}
 .pf2-chs{display:flex;flex-wrap:wrap;gap:4px 10px}
 .pf2-ch{display:flex;flex-direction:column;align-items:center}
 .pf2-ch b{font:800 20px/1 var(--display);color:var(--p-ink);margin-bottom:-4px}
@@ -27614,6 +27616,8 @@ function rmSync(p) {   // un accord ajouté après coup rejoint le rythme 1 ; un
   p.rhs.forEach(b => { b.ids = (b.ids || []).filter(id => all.includes(id)); });
 }
 const rmIn = (p, i) => rmChs(p).filter(c => p.rhs[i].ids.includes(c.id));
+// 14/12 : au-dessus d'un rythme, chaque accord une seule fois (« Am · Em · G », plus « Am · Am · Em · Em… » qui débordait)
+const rmUq = L => L.filter((c, k) => L.findIndex(d => d.name === c.name) === k);
 const rmWhere = (p, id) => p.rhs.map((b, i) => b.ids.includes(id) ? i : -1).filter(i => i >= 0);
 const rmRh = (p, i) => i === 0 ? p.rhythm : p.rhs[i].r;
 const rmEmpty = r => Object.assign(JSON.parse(JSON.stringify(r)), {cells: r.cells.map(() => null)});
@@ -27718,14 +27722,14 @@ const rmNm = c => esc((typeof FB !== 'undefined' && FB.simp ? fsSimp(c) : c).nam
   if (!rmOk(p) || pWay(p) !== 'rh') return _a.apply(this, arguments);
   rmSync(p);
   return `<div class="rmf">${p.rhs.map((b, i) => { const L = rmIn(p, i), r = rmRh(p, i), n = (rhNorm(JSON.parse(JSON.stringify(r))) || {cells: []}).cells.length || 8;
-    return `<div class="flr-ab rmf-g" style="flex:${n} 1 ${n * 12}px"><span class="cl">${L.length ? L.map(rmNm).join(' · ') : 'Rythme ' + (i + 1)}</span><span class="band">${flrCells(r)}</span></div>`; }).join('')}</div>`;
+    return `<div class="flr-ab rmf-g" style="flex:${n} 1 ${n * 12}px"><span class="cl">${L.length ? rmUq(L).map(rmNm).join(' · ') : 'Rythme ' + (i + 1)}</span><span class="band">${flrCells(r)}</span></div>`; }).join('')}</div>`;
 }; }
 // le PDF : les rythmes côte à côte, chacun avec ses accords
 { const _p = pPrintWay; pPrintWay = function (p, h, mini) {
   if (!rmOk(p) || pWay(p) !== 'rh') return _p.apply(this, arguments);
   rmSync(p);
   return `<div style="display:flex;flex-wrap:wrap;gap:6px 16px;align-items:flex-end">${p.rhs.map((b, i) => { const L = rmIn(p, i);
-    return `<div style="display:flex;flex-direction:column;gap:2px;max-width:100%"><b style="font-size:.85em">${L.length ? L.map(c => esc(c.name)).join(' · ') : 'Rythme ' + (i + 1)}</b>${pRhBlocks(rmRh(p, i), true, true)}</div>`; }).join('')}</div>`;
+    return `<div style="display:flex;flex-direction:column;gap:2px;max-width:100%"><b style="font-size:.85em">${L.length ? rmUq(L).map(c => esc(c.name)).join(' · ') : 'Rythme ' + (i + 1)}</b>${pRhBlocks(rmRh(p, i), true, true)}</div>`; }).join('')}</div>`;
 }; }
 /* 10/12 (choix de Lucas, maquette https://claude.ai/artifact/5dZ1tpxKg6JQgE5da78eUE) : Découvrir, après « Les plus joués à la guitare ».
    « Par envie » : une ligne de tuiles comme Spotify, chaque pochette est Médi habillé dans le décor du thème ; dessous une ligne compacte

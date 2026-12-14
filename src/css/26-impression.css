@@ -89,6 +89,8 @@
 .pf2-line{display:flex;align-items:center;gap:16px}
 .pf2-line .pf2-chs{flex:1 1 auto;min-width:0}
 .pf2-way{flex:none;margin-left:auto}
+/* 14/12 : un rythme très large (plusieurs rythmes, longues mesures) passe sous les accords au lieu de les écraser en colonne */
+.pf2-line{flex-wrap:wrap}.pf2-line .pf2-chs{flex-basis:220px}.pf2-way{max-width:100%}
 .pf2-chs{display:flex;flex-wrap:wrap;gap:4px 10px}
 .pf2-ch{display:flex;flex-direction:column;align-items:center}
 .pf2-ch b{font:800 20px/1 var(--display);color:var(--p-ink);margin-bottom:-4px}
