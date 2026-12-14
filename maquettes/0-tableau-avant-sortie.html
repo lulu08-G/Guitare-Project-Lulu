@@ -37,7 +37,7 @@ h2{font:800 17px var(--d);margin:20px 2px 6px;color:var(--br)}
 </style></head>
 <body><div class="w">
 <h1>Avant la sortie : où on en est</h1>
-<p class="sub">Point du 7 décembre (avec ton tour de l’appli). Chaque point a son feu et l'étape où il sera réglé.</p>
+<p class="sub">Point du 14 décembre (mis à jour depuis le 9/12 : ce qui est fait passe en « Fait », nouveaux points ajoutés). Chaque point a son feu et l'étape où il sera réglé.</p>
 <div class="leg">
 <div><i class="dot v"></i><span><b>Vert</b> : c'est clair, on sait quoi faire (souvent : on le retire), ou c'est déjà fait.</span></div>
 <div><i class="dot j"></i><span><b>Jaune</b> : la direction est décidée, il reste une maquette à valider ou du vrai travail.</span></div>
@@ -52,67 +52,98 @@ h2{font:800 17px var(--d);margin:20px 2px 6px;color:var(--br)}
 <script>
 {
 const STEPS=[
- ['Fait','4 décembre',1],
- ['Tes choix sur les maquettes, puis le code','les écrans à revoir',0],
- ['Plus rien de « maquette », petites corrections','clé YouTube, faux résultats, « bientôt », petits bugs',0],
- ['Les comptes','dès que tu m’envoies l’adresse et la clé Supabase',0],
- ['La vraie appli Android et les tests sur téléphones','APK, micro, caméra, vidéo, bouton retour',0],
- ['Les langues et le contenu','français, anglais, espagnol ; tutos par morceau et par pays',0],
- ['Ce qui se paie','Médi à débloquer, options payantes',0],
- ['Le dossier des stores et le marketing','fiches, déclarations, stratégie',0],
+ ['Fait','jusqu’au 14 décembre',1],
+ ['Tes choix sur les maquettes, puis le code','ce qu’on regarde en ce moment',0],
+ ['Plus rien de « maquette », petites corrections','clé YouTube, faux résultats, « bientôt », pochettes',0],
+ ['Les comptes (Supabase)','projet branché le 10/12, en mode test ; reste Google, les courriels, ton essai',0],
+ ['La V1 finale, au format des stores','test sur de vrais téléphones (test interne Google Play, TestFlight)',0],
+ ['Le dossier des stores','confidentialité, déclaration des données, captures',0],
+ ['V1.5','les langues, Médi à personnaliser, options payantes, marketing',0],
  ['Après la sortie (V2)','communauté, prises des autres',0]];
 const G=[
- ['Notes vocales du 4/12',[
+ ['Fait depuis le 4/12',[
   ['v','20 · Le retour ne quitte plus l’appli','Au pire il ramène à Mes fiches ; il ne sort que depuis Mes fiches.',1],
-  ['v','15-16 · Le cœur devient rose','Page d’une version : Médi et sa pastille passent en rose quand tu aimes.',1],
-  ['j','14 · Bandeau du bas d’un morceau','Comme celui d’une version (Médi cœur + carnet). Maquette 14A-14C.',2],
-  ['j','17 · Accords / Arpège sur le ruban','Plus petit, sur la ligne du nom de la partie. Maquette 17A-17C.',2],
-  ['j','18 · Un geste sur une seule corde','Le départ vient de l’accord, tu montres l’arrivée. Maquette 18A-18C.',2],
-  ['j','19 · La loupe tablature','L’arpège défile dans la taille d’une carte, puis Médi découpe en accords. Maquette 19A-19B.',2],
+  ['v','15-16 · Le cœur devient rose','Page d’une version : Médi et sa pastille passent en rose quand tu aimes ; le nombre de J’aime est sur chaque carte.',1],
+  ['v','14 · Bas de la page d’un morceau','Pilule « Créer ma version » avec Médi dedans ; « Ouvrir | Retirer » quand la version est déjà dans ton carnet.',1],
+  ['v','17 · Accords / Arpège sur le ruban','Petite pilule à droite du nom de la partie.',1],
+  ['v','18 · Les effets d’un accord','Hammer, Pull, Glissé, Tiré, Vibrato et Arpège : six tuiles, sur une corde, dans l’ordre ; petit dessin sous l’accord et dans le PDF.',1],
+  ['v','19 · L’arpège A2','Six cordes, un médiator numéroté par note, l’accord reconnu au-dessus ; loupe dans la fiche.',1],
+  ['v','Ranger / Favoris','Une ligne de groupes, Favoris = Médi étoile comme les autres, bouton « Créer un nouveau groupe ».',1],
+  ['v','Plusieurs fiches d’un morceau','Une seule ligne « 2 fiches ▾ » dans Mes fiches, « Nom de cette fiche » dans Modifier, et « Nouvelle fiche de ce son » (copier ou à vide).',1],
+  ['v','Le carnet en PDF','Grande liste, options en tuiles, livret A5 à plier (morceau de 2 pages face à face), « Ta fiche en PDF » dans la même fenêtre.',1],
+  ['v','Profil et Mon coffre','Coffre refait (C1) avec la bascule Audio / Vidéo ; le Profil reste tel quel (ton choix).',1],
+  ['v','La bulle « Créer ma version »','Bulle courte : « Partir d’elle » / « Son rythme ».',1],
+  ['v','Export vidéo EX2','Plein écran, outils en bas, le lecteur de la fiche, Rogner par les bords, feuilles qui se baissent avec ▶/⏸.',1],
+  ['v','Petites corrections du 7/12','Flèches des fiches du moment, vidéo centrée, logos du métronome, couleurs spéciales, Labo sorti du coffre, bulles de Créer gardées.',1],
+  ['v','Les accords dans la vidéo','« Un à la fois » = la carte que Médi retourne, « L’encadré » = le ruban de doigtés ; en petit, 6 places au choix.',1],
+  ['v','Son de l’export + bulle d’une prise','L’aperçu de l’export a le son, la vidéo fabriquée garde le son (mp4 AAC en priorité) ; la bulle d’outils d’une prise sans Médi ni « Renommer ».',1],
+  ['v','Plusieurs rythmes dans une partie','Chaque rythme a ses accords (un accord peut aller dans plusieurs) ; dans la fiche et le PDF, les rythmes côte à côte.',1],
+  ['v','Les accords calés dans l’export','Plus d’accords au tempo : on les glisse sur la prise, comme dans Créer.',1],
+  ['v','Le défilé des accords calés','Les accords ne s’affichent dans la vidéo que s’ils sont calés sur ta prise ; sans calage, rien d’automatique.',1],
   ['v','11, 12, 13 · Déjà faits','À fermer sur GitHub (avec les 15, 16, 20).',1]]],
- ['Ton tour de l’appli du 7/12 : écrans à revoir',[
-  ['j','« Dans ton carnet · Ouvrir » (page d’une version)','Un bouton en deux, séparé au bout : Ouvrir et Retirer, pour l’enlever du carnet facilement. Va avec la maquette 14C.',2],
-  ['j','Ranger / aimer une fiche','Trop de catégories : seulement Favoris, avec un vrai cœur (ou une étoile) ; Médi seul ne dit pas « favori ».',2],
-  ['j','Profil et Mon coffre','Mes prises fait doublon avec le coffre : un Profil plus compact, un coffre plus riche. Animation du choix Audio / Vidéo dans le coffre.',2],
-  ['j','Le nom des fiches','Pouvoir garder deux versions du même morceau sans confusion (nom de la version, ou « Ma version 2 »).',2],
-  ['j','Le lecteur quand les accords sont calés','Accords calés sur ta prise : un défilé des accords qui en jette. Pas calés : pas de détection automatique proposée (ou « disponible quand tu cales tes accords »).',2],
-  ['j','Un rythme par accord','Plusieurs petites bulles de rythme, une par accord, en flèches (le calage existe, pas encore relié aux flèches de cette façon).',2],
-  ['j','Le carnet en PDF','Sommaire coché et noir et blanc par défaut ; vérifier qu’il ne reste rien des anciens bâtons ; un vrai format livret à plier ; le carnet en images remplacé ou retiré ; options (sans conseils, autres affichages).',2],
-  ['j','La bulle « Créer ma version » (depuis Découvrir)','« Partir d’elle / prendre son rythme / faire la mienne » : trop grosse, boutons mal répartis.',2]]],
- ['Ton tour du 7/12 : petites corrections',[
-  ['v','Fiches du moment : les deux petites flèches','Le Médi qui tourne entre son et flèches s’affiche alors qu’il n’y a rien à changer : à retirer partout où il n’y a qu’une face.',3],
-  ['v','Vidéo pas centrée','Quand on affiche une vidéo (prise), elle n’est pas au centre.',3],
-  ['v','Bulles de Médi mal espacées dans Créer','Sous le titre, et « Touche + Accord pour noter les accords ».',3],
-  ['v','Logos en haut (métronome)','Reprendre les logos de l’ancien S’entraîner encore visibles.',3],
-  ['v','Couleurs spéciales de Médi','Une couleur spéciale ne s’obtient pas : bug à corriger.',3],
-  ['v','Le labo dans le coffre','Il n’apparaît qu’en mode test (ton téléphone le garde) : ?beta=0 le cache. À retirer aussi du mode test si tu préfères.',3]]],
- ['Export vidéo',[
-  ['j','Vidéo brute + encadré des accords + son du Labo','Brute par défaut ; encadré placé où tu veux (Médi discret, toutes les parties, rythme au choix) ; son amélioré en option. Maquette E1-E3.',2]]],
+ ['Fait du 10 au 14/12',[
+  ['v','Pochettes : Deezer retiré, Apple partout','Recherche et artistes chez Apple seulement, petit badge Apple Music sur chaque pochette ; dans les exports, la pochette Médi ou ta photo.',1],
+  ['v','Découvrir « Par envie » + artistes','11 thèmes en tuiles (Noël de saison), puis les artistes les plus joués.',1],
+  ['v','Mon coffre : chercher et trier','Recherche + « Trier » (récentes, anciennes, par morceau, les plus longues, A à Z).',1],
+  ['v','Les sons et les vibrations de l’appli','Vrais sons de guitare, allégés après ton retour ; interrupteurs dans Réglages.',1],
+  ['v','Le décompte dans la main, « Sentir le temps »','Tics à 1, 2, 3 ; toc sur le premier temps du métronome (éteint d’entrée).',1],
+  ['v','Recevoir une vidéo partagée','Partager › Médi depuis TikTok, Instagram, YouTube ou la galerie : Médi l’attrape et la range.',1],
+  ['v','Vraies vidéos TikTok / Instagram','Lecteurs officiels, plus aucun faux résultat ; barre sous la vidéo (−5 s, Médi ▶, +5 s, vitesse, loupe).',1],
+  ['v','L’enregistreur protégé','Toucher à côté ne ferme plus ; Médi demande avant d’abandonner une prise.',1],
+  ['v','S’enregistrer avec la fiche sous les yeux','Audio en bas, la partie entourée ; vidéo : caméra en petit dans un coin.',1],
+  ['v','« Refaire » sur la ligne Rythme','Un médiator, sans prendre de place.',1],
+  ['v','Le nom : « Médi : carnet de guitare »','« Médi » sous l’icône ; rien n’est perdu (mêmes données).',1],
+  ['v','Importer de mon téléphone','Sous Audio / Vidéo, partout ; dans le coffre aussi.',1],
+  ['v','PDF : plusieurs rythmes et tab d’arpège','Plus d’accords écrasés en colonne, la tab ne sort plus de la page.',1],
+  ['v','L’appli Android (Capacitor)','APK de test fabriqué par GitHub à chaque envoi (Releases › apk-test), captures dans un émulateur.',1],
+  ['v','Demande de note','Fenêtre officielle du Play Store après un bon moment, une fois tous les 4 mois ; « Noter l’appli » dans Réglages.',1],
+  ['v','La place sur le téléphone','Médi prévient sous 5 min de vidéo, propose l’audio sous 2 min, garde la prise si c’est plein ; qualité Légère / Belle.',1],
+  ['v','Silencieux et écouteurs','Son à zéro : Médi le dit ; écouteurs débranchés : pause.',1],
+  ['v','« Tape avec moi » / Calibrer les écouteurs','Médi mesure le retard des écouteurs sans fil et se cale dessus ; ligne dans Réglages.',1],
+  ['v','Vibrations natives','Dans l’appli Android, la vraie vibration du téléphone.',1],
+  ['v','Supabase branché','Ton projet est créé, l’adresse et la clé publique sont dans l’appli (mode test).',1],
+  ['v','La synchro du carnet (mode test)','Tes fiches sur tous tes appareils, en direct ; les prises restent sur le téléphone.',1],
+  ['v','« Ton Médi » (mode test)','Choix parmi 3, cadeau du jour, la loge, défis : codé, visible seulement en mode test.',1]]],
+ ['Maquettes qui attendent ton choix',[
+  ['j','Créateur : ce qui manque','Arpège jouable, Serrer / Lier / Tenir / Étouffer / Coller une tab, Basse dans le rythme : 8 questions.',2],
+  ['j','Arpège : la dernière ligne et la lecture','Dernière mesure seule, repères, accords de Médi cachés sur une mélodie : 3 questions.',2],
+  ['j','Les réglages refaits','R1 la liste rangée, R2 les tiroirs, R3 Médi fait le point.',2],
+  ['j','Profil sobre + badges à collectionner','5 styles de badges ; et retirer ou non les mini-cours et la personnalisation de Médi pour la V1.',2],
+  ['j','Les tutos de l’appli','Médi montre la 1re fiche, la 1re lecture, comment partager vers Médi ; 3 styles.',2]]],
  ['Ce qui fait encore maquette',[
   ['v','Clé YouTube demandée à l’utilisateur','On la retire. Tutos = lien collé + « Chercher sur YouTube / TikTok » par-dessus l’appli.',3],
   ['v','Faux résultats TikTok / Instagram','Retirés ; un vrai lien collé se lit avec le lecteur officiel.',3],
   ['v','Les « bientôt »','Lien de la fiche caché jusqu’aux comptes, murs vides cachés, phrase des médias retirée.',3],
-  ['r','Les pochettes Apple','Lire les conditions d’Apple et de Deezer, puis tu décides (garder le lien Apple Music, ou seulement Médi et ta photo).',8]]],
- ['Les langues et le contenu',[
-  ['j','L’appli en français, anglais, espagnol','Au moins ces trois langues (puis peut-être allemand, hindi… selon les marchés). Remplace « français uniquement ».',6],
-  ['r','Les tutos par morceau, par pays','Nos liens de tutos choisis à la main, une liste par langue ; à séparer : morceaux avec tutos et bannière vidéo, morceaux plus rares avec seulement les versions. Mis de côté jusqu’à la fin de l’appli.',6]]],
- ['Ce qui se paie',[
-  ['r','Médi à personnaliser = un revenu','Ce qu’on débloque et comment (se connecter chaque jour…), des choses très stylées tout de suite, un aperçu avant d’acheter, un petit prix qui débloque beaucoup ; reprendre ce qui marche ailleurs ; écran à refaire.',7],
-  ['r','Options payantes possibles','La détection automatique des accords sur ta prise ; plus de vidéos par fiche (aujourd’hui on peut déjà en mettre plusieurs : à trancher).',7]]],
+  ['j','Le badge officiel d’Apple Music','Le badge est dessiné par nous : le remplacer par le fichier officiel d’Apple avant les stores.',3]]],
+ ['La V1 finale',[
+  ['r','La version des stores sur de vrais téléphones','Tu installes l’APK à la fin ; puis l’AAB via le test interne de Google Play (iPhone : TestFlight). Micro, caméra, vidéo, note, place, écouteurs, vibrations, partage reçu.',5],
+  ['j','Les rappels','Toi qui les allumes et choisis l’heure, « vers 19 h », un par jour, jamais de reproche, Médi se tait après 3 sans suite.',5],
+  ['r','L’identifiant de l’appli','com.mediguitare.app : à confirmer par toi avant le 1er envoi au Play Store (définitif ensuite).',5],
+  ['r','La clé de signature','Pour fabriquer l’AAB : la clé et ses mots de passe dans les secrets GitHub, posés par toi, jamais dans un message.',5],
+  ['j','Liens courts d’Instagram','Instagram bloque nos serveurs : à refaire dans l’appli Android, depuis le téléphone.',5]]],
  ['Ce que les stores exigent',[
-  ['j','Politique de confidentialité publique','Une page sur GitHub Pages, la même que dans l’appli, réécrite pour les comptes.',4],
-  ['j','Supprimer son compte','Dans l’appli (Mon compte) et sur une page web ; une fonction Supabase efface tout.',4],
-  ['j','Déclaration des données','Brouillon des réponses Google Play et Apple, préparé dans le dépôt.',8],
-  ['r','La stratégie marketing','À trancher plus tard.',8]]],
- ['Fragile, pas bloquant',[
-  ['r','APK sur de vrais téléphones','Micro, caméra, fabrication de la vidéo, retour, écran allumé : liste de tests pour toi et les testeurs.',5],
-  ['j','Remontée d’erreurs','Une table Supabase « erreurs », anonyme, sans service tiers.',4],
-  ['j','Code en couches','On remet en ordre seulement l’enregistrement des données, avant la synchro.',4]]],
+  ['r','Le nom à l’INPI','« Médi » : vérifier les classes 9 et 41 (toi).',6],
+  ['j','Licences des sons et refermer la période de test','Les sons Freesound (CC0) à noter ; refermer l’accès ouvert aux fiches à juger.',6],
+  ['j','Politique de confidentialité publique','Après les comptes : une seule version (elle doit parler des comptes), faite avant d’envoyer aux stores.',6],
+  ['j','Déclaration des données','Le questionnaire des stores (Google « Sécurité des données », Apple « étiquette de confidentialité ») : quelles données l’appli collecte, pourquoi, si elles quittent le téléphone.',6]]],
+ ['V1.5',[
+  ['j','L’appli en plusieurs langues','La V1 sort en français (France, Belgique, Suisse, Québec) ; la traduction arrive par une mise à jour, comme n’importe quelle nouveauté.',7],
+  ['j','Les tutos par morceau, selon le pays','Les fiches restent pour tout le monde ; les tutos affichés suivent la langue de l’utilisateur (sa langue, sinon l’anglais, sinon le français).',7],
+  ['r','Médi à personnaliser = un revenu','Le cadeau du jour est là ; reste ce qu’on débloque, l’aperçu avant d’acheter, le prix.',7],
+  ['r','Options payantes possibles','La détection automatique des accords sur ta prise ; plusieurs vidéos par fiche (une seule pour l’instant).',7],
+  ['r','La stratégie marketing','À trancher plus tard.',7],
+  ['j','Refaire l’écran d’export vidéo','Il rame quand on referme une option, et on ne peut pas choisir le tempo. Suffisant pour la V1.',7]]],
  ['Après la sortie (V2)',[
-  ['r','Le rythme choisi par la communauté','Voter pour le meilleur rythme d’un morceau.',9],
-  ['r','Diffuser les prises des autres','Il faudrait l’accord de la SACEM ; d’ici là, on partage seulement des flèches.',9]]],
- ['Dépend de toi',[
-  ['r','L’adresse et la clé Supabase','La Project URL et la clé « anon » (pas la service_role). Pas-à-pas : docs/COMPTES.md.',4]]]];
+  ['r','Le rythme choisi par la communauté','Voter pour le meilleur rythme d’un morceau.',8],
+  ['r','Diffuser les prises des autres','Il faudrait l’accord de la SACEM ; d’ici là, on partage seulement des flèches.',8]]],
+ ['Dépend de toi : Supabase, puis tout ce qui en dépend',[
+  ['r','Google et les courriels des codes','Dans Supabase : l’ID client Google et le Gmail de l’appli pour envoyer les codes (pas-à-pas : docs/COMPTES.md). Ensuite, ton premier essai, puis je te passe admin.',4],
+  ['j','Le retour de Google dans l’appli','Un lien qui rouvre Médi après la connexion Google : à faire en même temps que Google (ton choix du 14/12).',4],
+  ['j','Les comptes pour tout le monde','Aujourd’hui en mode test seulement ; on les ouvre quand ton essai est bon.',4],
+  ['j','Supprimer son compte','Fait dans l’appli (Mon compte) ; reste la page web demandée par les stores.',4],
+  ['j','Remontée d’erreurs','Quand l’appli plante chez quelqu’un, elle nous envoie le message d’erreur (sans nom ni contenu) dans une table Supabase : on corrige sans attendre qu’on nous le dise.',4],
+  ['j','Code en couches','L’appli est faite de couches ajoutées au fil des semaines. Avant la synchro, on remet en ordre seulement le chemin d’enregistrement des fiches, pour que rien ne se perde.',4],
+  ['j','La confidentialité, version comptes','La page complétée (e-mail, fiches envoyées au serveur) et la déclaration des données mise à jour.',4]]]];
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const n={v:0,j:0,r:0};G.forEach(g=>g[1].forEach(i=>n[i[0]]++));
 document.getElementById('tot').innerHTML=[['v','vert'],['j','jaune'],['r','rouge']].map(c=>`<div><i class="dot ${c[0]}"></i><b>${n[c[0]]}</b>${c[1]}</div>`).join('');
