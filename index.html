@@ -6750,6 +6750,16 @@ html.ap2-lock,html.ap2-lock body{overflow:hidden!important;overscroll-behavior:n
 .ap2-all .ap2-row{padding:2px 0}
 /* l'interrupteur verrouillé côté Accords : Accords pâle, comme Arpège pâle de l'autre côté */
 .arb-sw.lockac .ap{opacity:1}.arb-sw.lockac .ac{opacity:.4}
+/* 14/12 (Lucas) : repères (noms des cordes, compte) et schéma d'un accord */
+.ap2-s .lt{font:600 10px Inter,sans-serif;fill:var(--cream3);text-anchor:middle}
+.ap2-s .ct{font:600 9px Inter,sans-serif;fill:var(--cream3);text-anchor:middle}.ap2-s .ct.et{fill:var(--cream4)}
+.ap2-s .cn{cursor:pointer;pointer-events:auto}
+.ap2-zw{position:relative;display:flex}
+.ap2-zw .ap2-z{flex:1;min-width:0}
+.ap2-lt{position:relative;flex:none;width:16px}
+.ap2-lt span{position:absolute;left:0;width:14px;text-align:center;transform:translateY(-50%);font:600 10px Inter,sans-serif;color:var(--cream3)}
+.ap2-pop{position:fixed;z-index:999;background:var(--card2);border-radius:14px;padding:8px 10px 6px;box-shadow:0 8px 24px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;pointer-events:auto;animation:ap2In .25s cubic-bezier(.3,1.3,.5,1)}
+.ap2-pop b{font:800 16px var(--display);color:var(--cream)}
 /* 09/12 : un arpège sur un accord (39-9999997) */
 .ea-g .str.mu{stroke-dasharray:3 5;opacity:.5}
 .ea-g .fb{fill:var(--card2)}
@@ -26875,19 +26885,22 @@ function ap2Merge(p) {
   L[0].arpN = [].concat(...L.map(ap2Pad)); p.chords = p.chords.filter(c => !rfIs(c) || c === L[0]);
 }
 // tout l'arpège, mesure par mesure : MW = largeur d'une mesure
+const AP2_LT = ['e', 'B', 'G', 'D', 'A', 'E'], AP2_G = 16;   // 14/12 : les repères (noms des cordes à gauche, compte dessous)
 function ap2SVG(c, MW, o = {}) {
   const N = c.arpN || [], spm = rfSpm(c), nM = Math.max(1, Math.ceil(N.length / spm)), gx = MW / spm, gy = o.gy || 14, top = o.names === false ? 10 : 34;
-  const W = nM * MW, H = top + 5 * gy + 12, M = rfaMeasures(c);
+  const L = o.lt ? AP2_G : 0, W = L + nM * MW, H = top + 5 * gy + (o.ct ? 24 : 12), M = rfaMeasures(c);
   let s = `<svg class="ap2-s" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">`;
-  for (let r = 0; r < 6; r++) s += `<path class="str" stroke-width="${(.8 + r * .34).toFixed(2)}" d="M0 ${top + r * gy}H${W}"/>`;
+  if (L) AP2_LT.forEach((t, r) => { s += `<text class="lt" x="${L / 2 - 2}" y="${top + r * gy + 3.5}">${t}</text>`; });
+  for (let r = 0; r < 6; r++) s += `<path class="str" stroke-width="${(.8 + r * .34).toFixed(2)}" d="M${L} ${top + r * gy}H${W}"/>`;
   for (let m = 0; m < nM; m++) {
-    const x0 = m * MW;
+    const x0 = L + m * MW;
     if (m) s += `<path class="bar" d="M${x0} ${top - 2}V${top + 5 * gy + 2}"/>`;
-    if (o.names !== false) { const n = M[m] && M[m].n; if (n) s += `<text class="cn" x="${x0 + 6}" y="20">${esc(n)}</text>`; }
     if (o.tap) s += `<rect class="hit" data-m="${m}" x="${x0}" y="0" width="${MW}" height="${H}"/>`;
+    if (o.names !== false) { const n = M[m] && M[m].n; if (n) s += `<text class="cn" data-cn="${esc(n)}" x="${x0 + 6}" y="20">${esc(n)}</text>`; }
   }
+  if (o.ct) for (let k = 0; k < nM * spm; k++) s += `<text class="ct${rfWeak(c, k) ? ' et' : ''}" x="${(L + (k + .5) * gx).toFixed(1)}" y="${H - 5}">${rfLab(c, k)}</text>`;
   N.forEach((st, k) => (st || []).forEach(x => {
-    const cx = (k + .5) * gx, cy = top + (5 - x.s) * gy, sc = (o.pk || 1);
+    const cx = L + (k + .5) * gx, cy = top + (5 - x.s) * gy, sc = (o.pk || 1);
     s += `<g class="pk" transform="translate(${cx.toFixed(1)} ${cy}) scale(${sc})"><path d="${AP2_PK}" transform="rotate(-14)"/><text y="3.6">${x.f}</text></g>`;
   }));
   return s + '</svg>';
@@ -26917,7 +26930,7 @@ function ap2Read() {
     }
     const html = `<div class="ap2 in" role="group" aria-label="L’arpège : ${nM} mesures">
       ${nM > 2 ? `<div class="ap2-mini" aria-label="Tout l’arpège : glisse le cadre"><div class="win"></div></div>` : ''}
-      <div class="ap2-z" tabindex="0" aria-label="L’arpège en grand : fais défiler"></div>
+      <div class="ap2-zw"><div class="ap2-lt" aria-hidden="true">${AP2_LT.map((t, r) => `<span style="top:${34 + r * 14}px">${t}</span>`).join('')}</div><div class="ap2-z" tabindex="0" aria-label="L’arpège en grand : fais défiler"></div></div>
       <div class="ap2-lg"><span>${nM} mesures · ${esc(c.mes || '4/4')}</span><span class="pos"></span></div></div>`;
     (row || b.lastElementChild).insertAdjacentHTML('afterend', html);
     ap2Wire(b.querySelector('.ap2'), c);
@@ -26929,7 +26942,7 @@ function ap2Wire(box, c) {
   const paint = () => {
     const w = z.clientWidth; if (!w) return;
     const MW = Math.round(nM > 1 ? w / 2 : w);
-    if (z._w !== w) { z._w = w; z.innerHTML = `<div class="ap2-in" style="width:${nM * MW}px">${ap2SVG(c, MW)}${Array.from({length: nM}, (_, m) => `<i style="left:${m * MW}px"></i>`).join('')}</div>`; if (mi) { const o = mi.querySelector('svg'); if (o) o.remove(); mi.insertAdjacentHTML('afterbegin', ap2Mini(c, mi.clientWidth)); } }
+    if (z._w !== w) { z._w = w; z.innerHTML = `<div class="ap2-in" style="width:${nM * MW}px">${ap2SVG(c, MW, {ct: true})}${Array.from({length: nM}, (_, m) => `<i style="left:${m * MW}px"></i>`).join('')}</div>`; if (mi) { const o = mi.querySelector('svg'); if (o) o.remove(); mi.insertAdjacentHTML('afterbegin', ap2Mini(c, mi.clientWidth)); } }
     const TW = nM * MW, a = Math.round(z.scrollLeft / MW) + 1;
     if (win) { win.style.width = Math.min(mi.clientWidth, w / TW * mi.clientWidth) + 'px'; win.style.left = (z.scrollLeft / TW * mi.clientWidth) + 'px'; }
     if (pos) pos.textContent = nM > 2 ? `mesures ${a} et ${Math.min(nM, a + 1)}` : '';
@@ -26965,14 +26978,36 @@ function ap2Tg(i) {
 }
 // tout l'arpège, deux mesures par ligne (comme dans Modifier)
 function ap2Rows(c, W, tap) {
-  const spm = rfSpm(c), nM = Math.max(1, Math.ceil(c.arpN.length / spm)); let rows = '';
+  const spm = rfSpm(c), nM = Math.max(1, Math.ceil(c.arpN.length / spm)), MW = (W - AP2_G) / 2; let rows = '';
   for (let m = 0; m < nM; m += 2) {
-    const part = Object.assign({}, c, {arpN: c.arpN.slice(m * spm, (m + 2) * spm)});
-    const sv = ap2SVG(part, W / 2, {gy: 12, pk: .86});
+    const part = Object.assign({}, c, {arpN: c.arpN.slice(m * spm, (m + 2) * spm)}), one = m + 1 >= nM;
+    // 14/12 (Lucas) : la dernière mesure seule prend la moitié de la ligne (même taille que les autres, calée à gauche)
+    const sv = ap2SVG(part, MW, {gy: 12, pk: .86, lt: true, ct: true}).replace('<svg ', `<svg style="width:${one ? ((AP2_G + MW) / W * 100).toFixed(2) : 100}%" `);
     rows += tap ? `<button type="button" class="ap2-row" data-m="${m}" aria-label="Mesures ${m + 1}${m + 1 < nM ? ' et ' + (m + 2) : ''} : changer les notes">${sv}</button>` : `<div class="ap2-row">${sv}</div>`;
   }
   return rows;
 }
+
+/* ── 14/12 : toucher (ou survoler sur PC) le nom d'un accord = son petit schéma ── */
+function ap2Pop(el) {
+  ap2PopX(); const n = el.dataset.cn; let ch = null; try { ch = newChord(n); } catch (e) {}
+  if (!ch || !(ch.frets || []).some(f => f >= 0)) return;
+  const r = el.getBoundingClientRect(), d = document.createElement('div');
+  d.className = 'ap2-pop'; d.innerHTML = `<b>${esc(n)}</b>${chordSVG(ch, {size: 1})}`;
+  document.body.appendChild(d);
+  const w = d.offsetWidth, x = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+  let y = r.bottom + 6; if (y + d.offsetHeight > innerHeight - 8) y = r.top - d.offsetHeight - 6;
+  d.style.left = x + 'px'; d.style.top = y + 'px'; d._el = el;
+}
+function ap2PopX() { document.querySelectorAll('.ap2-pop').forEach(x => x.remove()); }
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('.ap2-s .cn');
+  if (t) { e.stopPropagation(); e.preventDefault(); const o = document.querySelector('.ap2-pop'); if (o && o._el === t) ap2PopX(); else ap2Pop(t); return; }
+  if (!(e.target.closest && e.target.closest('.ap2-pop'))) ap2PopX();
+}, true);
+document.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const t = e.target.closest && e.target.closest('.ap2-s .cn'); if (t) ap2Pop(t); });
+document.addEventListener('pointerout', e => { if (e.pointerType !== 'mouse') return; const t = e.target.closest && e.target.closest('.ap2-s .cn'); if (t) ap2PopX(); });
+addEventListener('scroll', ap2PopX, true);
 
 /* ── 2. Modifier / Créer : l'arpège entier (deux mesures par ligne), toucher une mesure = l'écran des notes à cet endroit ── */
 function ap2Edit() {
