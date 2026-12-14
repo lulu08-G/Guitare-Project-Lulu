@@ -27,3 +27,9 @@
 .rx-row button{justify-content:center;padding:0 8px}
 /* tenue : zigzag fin, bien visible mais léger */
 .ap2-s .tn,.rx-g .tn{stroke:var(--cream);stroke-width:1.4;stroke-linejoin:round;fill:none;opacity:.8}
+/* PDF / petites tabs : liens, tenues */
+.rft .lk{fill:none;stroke:var(--gold);stroke-width:1.2;stroke-linecap:round}
+.rft .lt{fill:var(--gold);font-family:var(--sans);font-weight:800;text-anchor:middle}
+.rft .tn{fill:none;stroke:var(--cream);stroke-width:1;opacity:.7}
+.pg .rft .lk{stroke:var(--p-ink)}.pg .rft .lt{fill:var(--p-ink)}.pg .rft .tn{stroke:var(--p-ink)}
+.pfr-bd{fill:var(--p-ink)}

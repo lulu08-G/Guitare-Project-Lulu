@@ -24,6 +24,11 @@ function shRhDraw(x, r, ox, oy, inner) {
           x.strokeStyle = col; x.fillStyle = col; x.lineWidth = w; x.lineCap = 'round'; x.lineJoin = 'round';
           x.beginPath(); x.moveTo(cx, y1); x.lineTo(cx, y2 + hd * 6); x.stroke();
           x.beginPath(); x.moveTo(cx - 13, y2 + hd * 15); x.lineTo(cx, y2); x.lineTo(cx + 13, y2 + hd * 15); x.stroke();
+        } else if (c && c.d === 'B') {   // 14/12 : la basse seule (un point, une petite flèche)
+          const col = c.a === 2 ? SH_C.or : SH_C.cream; x.strokeStyle = col; x.fillStyle = col; x.lineWidth = 6; x.lineCap = 'round'; x.lineJoin = 'round';
+          x.beginPath(); x.arc(cx, mid - 18, 7, 0, 7); x.fill();
+          x.beginPath(); x.moveTo(cx, mid - 4); x.lineTo(cx, mid + 24); x.stroke();
+          x.beginPath(); x.moveTo(cx - 10, mid + 14); x.lineTo(cx, mid + 24); x.lineTo(cx + 10, mid + 14); x.stroke();
         } else if (c && c.d === 'X') {
           x.strokeStyle = c.a === 2 ? SH_C.or : SH_C.cream; x.lineWidth = c.a === 2 ? 8 : 5; x.lineCap = 'round';
           x.beginPath(); x.moveTo(cx - 13, mid - 15); x.lineTo(cx + 13, mid + 15); x.moveTo(cx + 13, mid - 15); x.lineTo(cx - 13, mid + 15); x.stroke();

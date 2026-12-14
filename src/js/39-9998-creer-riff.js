@@ -37,10 +37,18 @@ function rfTabSVG(c, o = {}) {
   let s = `<svg class="rft${o.cls ? ' ' + o.cls : ''}" viewBox="0 0 ${W} ${H}" width="${o.w || W}" aria-hidden="true"><g class="l">`;
   for (let r = 0; r < 6; r++) s += `<path d="M${ox} ${oy + r * gy}H${W - ox}"/>`;
   s += '</g>';
+  // 14/12 : cases serrées (deux notes dans une case), liens h / p / glissé, tenues en zigzag, notes étouffées (×)
+  const sp = k => !!(c && c.sp && c.sp.includes(k)), X = (k, h) => ox + (k + (sp(k) ? (h ? .75 : .25) : .5)) * gx, Y = si => oy + (5 - si) * gy;
+  if (typeof ap2Seq === 'function') for (let si = 0; si < 6; si++) { const q = ap2Seq(c, si); q.forEach((a, i) => {
+    const b = q[i + 1], x1 = X(a.k, a.x.h), y = Y(si);
+    if (a.x.t) s += `<path class="tn" d="${ap2Zig(x1 + gy * .7, b ? X(b.k, b.x.h) - gy * .7 : W - ox, y)}"/>`;
+    if (a.x.l && b) { const x2 = X(b.k, b.x.h), mx = (x1 + x2) / 2;
+      s += a.x.l === 'g' ? `<path class="lk" d="M${x1 + gy * .65} ${y + gy * .35}L${x2 - gy * .65} ${y - gy * .35}"/>` : `<path class="lk" d="M${x1 + 1} ${y - gy * .65}Q${mx} ${y - gy * 1.4} ${x2 - 1} ${y - gy * .65}"/><text class="lt" x="${mx}" y="${y - gy * 1.05}" font-size="${gy * .8}">${a.x.l}</text>`; }
+  }); }
   N.forEach((st, k) => (st || []).forEach(x => {
-    const cx = ox + (k + .5) * gx, cy = oy + (5 - x.s) * gy;
-    s += o.num ? `<rect class="n" x="${cx - gy * .62}" y="${cy - gy * .62}" width="${gy * 1.24}" height="${gy * 1.24}" rx="${gy * .3}"/><text class="t" x="${cx}" y="${cy + gy * .36}" font-size="${gy}">${x.f}</text>`
-      : `<circle class="n" cx="${cx}" cy="${cy}" r="${Math.min(gx, gy) * .36}"/>`;
+    const cx = X(k, x.h), cy = Y(x.s), z = sp(k) ? .85 : 1, f = x.f === 'x' ? '×' : x.f;
+    s += o.num ? `<rect class="n${x.f === 'x' ? ' mx' : ''}" x="${cx - gy * .62 * z}" y="${cy - gy * .62 * z}" width="${gy * 1.24 * z}" height="${gy * 1.24 * z}" rx="${gy * .3}"/><text class="t" x="${cx}" y="${cy + gy * .36 * z}" font-size="${gy * z}">${f}</text>`
+      : `<circle class="n" cx="${cx}" cy="${cy}" r="${Math.min(gx, gy) * .36 * z}"/>`;
   }));
   return s + '</svg>';
 }

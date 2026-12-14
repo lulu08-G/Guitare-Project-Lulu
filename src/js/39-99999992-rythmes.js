@@ -26,7 +26,7 @@ function rmMini(r) {   // la 1re mesure en petites flèches
   if (!r) return '';
   r = rhNorm(JSON.parse(JSON.stringify(r))); if (!r) return '';
   const per = rhPerBar(r.mes, r.res), cells = r.cells.slice(0, Math.min(per, 8));
-  return `<span class="rm-mini">${cells.map(x => !x ? '<i class="z"></i>' : `<i>${x.d === 'X' ? R1_AR.X : R1_AR[x.d]}</i>`).join('')}</span>`;
+  return `<span class="rm-mini">${cells.map(x => !x ? '<i class="z"></i>' : `<i>${x.d === 'X' ? R1_AR.X : (R1_AR[x.d] || R1_AR.D)}</i>`).join('')}</span>`;
 }
 
 /* ── dans l'éditeur : le rythme ouvert est toujours p.rhythm ; le rythme 1 attend dans we.r0 ── */

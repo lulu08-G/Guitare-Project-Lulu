@@ -7900,6 +7900,12 @@ button.prc-cd{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer
 .rx-row button{justify-content:center;padding:0 8px}
 /* tenue : zigzag fin, bien visible mais léger */
 .ap2-s .tn,.rx-g .tn{stroke:var(--cream);stroke-width:1.4;stroke-linejoin:round;fill:none;opacity:.8}
+/* PDF / petites tabs : liens, tenues */
+.rft .lk{fill:none;stroke:var(--gold);stroke-width:1.2;stroke-linecap:round}
+.rft .lt{fill:var(--gold);font-family:var(--sans);font-weight:800;text-anchor:middle}
+.rft .tn{fill:none;stroke:var(--cream);stroke-width:1;opacity:.7}
+.pg .rft .lk{stroke:var(--p-ink)}.pg .rft .lt{fill:var(--p-ink)}.pg .rft .tn{stroke:var(--p-ink)}
+.pfr-bd{fill:var(--p-ink)}
 /* 14/12 : Coller une tab (39-99999999-zarp-tab) */
 .rf-sig{align-items:center}
 .rf-sig .tb-go{margin-left:auto;flex:none;display:flex;align-items:center;gap:5px;min-width:0;min-height:44px;padding:0 10px;border:1.5px solid var(--card3);border-radius:22px;background:none;color:var(--cream2);font:700 12.5px var(--sans);cursor:pointer;white-space:nowrap}
@@ -16551,6 +16557,7 @@ function pRhBlocks(rh, mini, arrows) {   // arrows : des flèches ↓ ↑ à la 
     s += `<rect class="${lk ? 'pfr-lk' : 'pfr-b'}" x="${pF(x0)}" y="0" width="${pF(x1 - x0)}" height="${H}" rx="${mini ? 7 : 10}"/>`;
     for (let c = k.s; c <= k.e; c++) {
       const cell = rh.cells[c], x = X(c), my = H / 2;
+      if (cell.d === 'B') { const k2 = mini ? .7 : 1, h = 4 * k2; s += `<circle class="pfr-bd" cx="${pF(x)}" cy="${pF(my - 7 * k2)}" r="${pF(2.6 * k2)}"/><path class="pfr-ar" d="M${pF(x)} ${pF(my - 2 * k2)}V${pF(my + 9 * k2)}M${pF(x - h)} ${pF(my + 9 * k2 - h)}L${pF(x)} ${pF(my + 9 * k2)}L${pF(x + h)} ${pF(my + 9 * k2 - h)}"/>`; continue; }
       if (cell.d === 'X') { const r = mini ? 3.5 : 5; s += `<path class="pfr-x" d="M${pF(x - r)} ${pF(my - r)}L${pF(x + r)} ${pF(my + r)}M${pF(x + r)} ${pF(my - r)}L${pF(x - r)} ${pF(my + r)}"/>`; continue; }
       const a = amp(cell.a), bw = (3.6 + 2.4 * a) * (mini ? .8 : 1), bh = (10 + 22 * a) * (mini ? .7 : 1);
       if (arrows) { const up = cell.d === 'U', y0 = my - bh / 2, y1 = my + bh / 2, tip = up ? y0 : y1, h = (mini ? 3.4 : 4.6), sg = up ? 1 : -1;
@@ -16594,7 +16601,7 @@ const pRfSolo = p => (p.chords || []).length > 0 && p.chords.every(c => c.rf);
 // la tab d'un arpège coupée mesure par mesure : elle passe à la ligne au lieu de sortir de la page (même taille partout)
 function pRfTab(c) {
   const N = c.arpN || [], spm = rfSpm(c), nM = Math.max(1, Math.ceil(N.length / spm));
-  return `<div class="pf2-rft">${Array.from({length: nM}, (_, m) => `<span class="pf2-rfm">${rfTabSVG(Object.assign({}, c, {arpN: N.slice(m * spm, (m + 1) * spm).concat(Array(Math.max(0, (m + 1) * spm - N.length)).fill([]))}), {num: 1, gx: 18, gy: 10})}</span>`).join('')}</div>`;
+  return `<div class="pf2-rft">${Array.from({length: nM}, (_, m) => `<span class="pf2-rfm">${rfTabSVG(Object.assign({}, c, {sp: (c.sp || []).filter(k => k >= m * spm && k < (m + 1) * spm).map(k => k - m * spm), arpN: N.slice(m * spm, (m + 1) * spm).concat(Array(Math.max(0, (m + 1) * spm - N.length)).fill([]))}), {num: 1, gx: 18, gy: 10})}</span>`).join('')}</div>`;
 }
 function pRiffs(p, rfs) {
   const l = (p.chords || []).filter(c => c.rf && Array.isArray(c.arpN) && c.arpN.some(a => a && a.length)); if (!l.length) return '';
@@ -22957,7 +22964,7 @@ const FLR_AR = up => `<svg class="ar" width="14" height="24" viewBox="0 0 14 24"
 function flrCells(rh) {
   rh = rhNorm(JSON.parse(JSON.stringify(rh))); if (!rh || !rh.cells.length) return '';
   const per = rhPerBar(rh.mes, rh.res);
-  return rh.cells.map((c, k) => (k && k % per === 0 ? '<i class="sep"></i>' : '') + `<span class="cell">${!c ? '<span class="rest"></span>' : c.d === 'X' ? '<svg class="ar" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>' : FLR_AR(c.d === 'U')}</span>`).join('');
+  return rh.cells.map((c, k) => (k && k % per === 0 ? '<i class="sep"></i>' : '') + `<span class="cell">${!c ? '<span class="rest"></span>' : c.d === 'X' ? '<svg class="ar" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>' : (c.d === 'B' ? FLR_B : FLR_AR(c.d === 'U'))}</span>`).join('');
 }
 // … ou l'arpège (maquette 3 « les vraies cordes », choix de Lucas du 02/12) : six cordes à leur épaisseur, une note = un petit médiator
 function flrArpHTML(p) {
@@ -23901,7 +23908,7 @@ function calHTML(p) {
   if (snd) inner = `<span class="cal-wv">${Array.from({length: CAL_N}, () => '<i style="--h:10"></i>').join('')}</span>`;
   else if (rh) {
     const per = rhPerBar(rh.mes, rh.res);
-    inner = `<span class="cal-ar">${rh.cells.map((c, k) => (k && k % per === 0 ? '<i class="sep"></i>' : '') + `<span class="cell" data-a="${k}">${!c ? '<span class="rest"></span>' : c.d === 'X' ? '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>' : FLR_AR(c.d === 'U')}</span>`).join('')}</span>`;
+    inner = `<span class="cal-ar">${rh.cells.map((c, k) => (k && k % per === 0 ? '<i class="sep"></i>' : '') + `<span class="cell" data-a="${k}">${!c ? '<span class="rest"></span>' : c.d === 'X' ? '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>' : (c.d === 'B' ? FLR_B : FLR_AR(c.d === 'U'))}</span>`).join('')}</span>`;
   }
   return `<div class="cal" id="cal-w" data-k="${snd ? 'snd' : 'arw'}">
     <div class="cal-hd">${mediSVG('contente', {size: 34, anim: 'blink'})}<p>${snd ? 'Glisse un accord sur ta prise : tu entends l’endroit où est ton doigt.' : 'Glisse un accord sur une flèche : il se pose dessus.'}</p></div>
@@ -24306,10 +24313,18 @@ function rfTabSVG(c, o = {}) {
   let s = `<svg class="rft${o.cls ? ' ' + o.cls : ''}" viewBox="0 0 ${W} ${H}" width="${o.w || W}" aria-hidden="true"><g class="l">`;
   for (let r = 0; r < 6; r++) s += `<path d="M${ox} ${oy + r * gy}H${W - ox}"/>`;
   s += '</g>';
+  // 14/12 : cases serrées (deux notes dans une case), liens h / p / glissé, tenues en zigzag, notes étouffées (×)
+  const sp = k => !!(c && c.sp && c.sp.includes(k)), X = (k, h) => ox + (k + (sp(k) ? (h ? .75 : .25) : .5)) * gx, Y = si => oy + (5 - si) * gy;
+  if (typeof ap2Seq === 'function') for (let si = 0; si < 6; si++) { const q = ap2Seq(c, si); q.forEach((a, i) => {
+    const b = q[i + 1], x1 = X(a.k, a.x.h), y = Y(si);
+    if (a.x.t) s += `<path class="tn" d="${ap2Zig(x1 + gy * .7, b ? X(b.k, b.x.h) - gy * .7 : W - ox, y)}"/>`;
+    if (a.x.l && b) { const x2 = X(b.k, b.x.h), mx = (x1 + x2) / 2;
+      s += a.x.l === 'g' ? `<path class="lk" d="M${x1 + gy * .65} ${y + gy * .35}L${x2 - gy * .65} ${y - gy * .35}"/>` : `<path class="lk" d="M${x1 + 1} ${y - gy * .65}Q${mx} ${y - gy * 1.4} ${x2 - 1} ${y - gy * .65}"/><text class="lt" x="${mx}" y="${y - gy * 1.05}" font-size="${gy * .8}">${a.x.l}</text>`; }
+  }); }
   N.forEach((st, k) => (st || []).forEach(x => {
-    const cx = ox + (k + .5) * gx, cy = oy + (5 - x.s) * gy;
-    s += o.num ? `<rect class="n" x="${cx - gy * .62}" y="${cy - gy * .62}" width="${gy * 1.24}" height="${gy * 1.24}" rx="${gy * .3}"/><text class="t" x="${cx}" y="${cy + gy * .36}" font-size="${gy}">${x.f}</text>`
-      : `<circle class="n" cx="${cx}" cy="${cy}" r="${Math.min(gx, gy) * .36}"/>`;
+    const cx = X(k, x.h), cy = Y(x.s), z = sp(k) ? .85 : 1, f = x.f === 'x' ? '×' : x.f;
+    s += o.num ? `<rect class="n${x.f === 'x' ? ' mx' : ''}" x="${cx - gy * .62 * z}" y="${cy - gy * .62 * z}" width="${gy * 1.24 * z}" height="${gy * 1.24 * z}" rx="${gy * .3}"/><text class="t" x="${cx}" y="${cy + gy * .36 * z}" font-size="${gy * z}">${f}</text>`
+      : `<circle class="n" cx="${cx}" cy="${cy}" r="${Math.min(gx, gy) * .36 * z}"/>`;
   }));
   return s + '</svg>';
 }
@@ -25189,6 +25204,11 @@ function shRhDraw(x, r, ox, oy, inner) {
           x.strokeStyle = col; x.fillStyle = col; x.lineWidth = w; x.lineCap = 'round'; x.lineJoin = 'round';
           x.beginPath(); x.moveTo(cx, y1); x.lineTo(cx, y2 + hd * 6); x.stroke();
           x.beginPath(); x.moveTo(cx - 13, y2 + hd * 15); x.lineTo(cx, y2); x.lineTo(cx + 13, y2 + hd * 15); x.stroke();
+        } else if (c && c.d === 'B') {   // 14/12 : la basse seule (un point, une petite flèche)
+          const col = c.a === 2 ? SH_C.or : SH_C.cream; x.strokeStyle = col; x.fillStyle = col; x.lineWidth = 6; x.lineCap = 'round'; x.lineJoin = 'round';
+          x.beginPath(); x.arc(cx, mid - 18, 7, 0, 7); x.fill();
+          x.beginPath(); x.moveTo(cx, mid - 4); x.lineTo(cx, mid + 24); x.stroke();
+          x.beginPath(); x.moveTo(cx - 10, mid + 14); x.lineTo(cx, mid + 24); x.lineTo(cx + 10, mid + 14); x.stroke();
         } else if (c && c.d === 'X') {
           x.strokeStyle = c.a === 2 ? SH_C.or : SH_C.cream; x.lineWidth = c.a === 2 ? 8 : 5; x.lineCap = 'round';
           x.beginPath(); x.moveTo(cx - 13, mid - 15); x.lineTo(cx + 13, mid + 15); x.moveTo(cx + 13, mid - 15); x.lineTo(cx - 13, mid + 15); x.stroke();
@@ -27805,7 +27825,7 @@ function rmMini(r) {   // la 1re mesure en petites flèches
   if (!r) return '';
   r = rhNorm(JSON.parse(JSON.stringify(r))); if (!r) return '';
   const per = rhPerBar(r.mes, r.res), cells = r.cells.slice(0, Math.min(per, 8));
-  return `<span class="rm-mini">${cells.map(x => !x ? '<i class="z"></i>' : `<i>${x.d === 'X' ? R1_AR.X : R1_AR[x.d]}</i>`).join('')}</span>`;
+  return `<span class="rm-mini">${cells.map(x => !x ? '<i class="z"></i>' : `<i>${x.d === 'X' ? R1_AR.X : (R1_AR[x.d] || R1_AR.D)}</i>`).join('')}</span>`;
 }
 
 /* ── dans l'éditeur : le rythme ouvert est toujours p.rhythm ; le rythme 1 attend dans we.r0 ── */
@@ -31175,6 +31195,22 @@ function tbGo() {
   const sg = document.querySelector('#rf-sh .rf-sig');
   if (sg && !sg.querySelector('.tb-go')) sg.insertAdjacentHTML('beforeend', `<button type="button" class="tb-go" onclick="tbOpen()" aria-label="Coller une tab">${TB_IC}<span>Coller une tab</span></button>`);
   return r;
+}; }
+/* ═══ 14/12 (maquette du créateur, « Basse dans le rythme : oui ») : dans le rythme à la main, Médi porte un outil de plus,
+   « Basse » = seulement la corde grave de l'accord (Sweet Home Alabama, Ai Se Eu Te Pego, Riptide…). Une case {d:'B'} :
+   un point (la basse) et une petite flèche, partout où le rythme se dessine (Créer, fiche, calage, PDF, image partagée). ═══ */
+R1_AR.B = '<svg viewBox="0 0 22 34" aria-hidden="true"><circle cx="11" cy="9" r="3.6" fill="currentColor" stroke="none"/><path d="M11 16V30M5.5 24.5l5.5 5.5 5.5-5.5"/></svg>';
+const FLR_B = '<svg class="ar" width="14" height="24" viewBox="0 0 14 24" aria-hidden="true"><circle cx="7" cy="6" r="2.6" fill="currentColor" stroke="none"/><path d="M7 11V20M3.5 16.5L7 20.5l3.5-4"/></svg>';
+R1_TOOLS.splice(2, 0, ['basse', 'Basse', 'seulement la corde grave', '<svg viewBox="0 0 16 20"><circle cx="8" cy="5" r="2.6" fill="currentColor" stroke="none"/><path d="M8 9.5V17M4.5 13.5L8 17l3.5-3.5"/></svg>']);
+{ const _b = weBrush; weBrush = function (r, k) { if (we && we.tool === 'basse') return {d: 'B', a: 1}; return _b.apply(this, arguments); }; }
+// le son (métronome / lecteur de rythme) : seulement la corde la plus grave jouée de l'accord
+{ const _p = rhPlayCell; rhPlayCell = function (c, t, chord, capo, pm, mm) {
+  if (c && c.d === 'B' && chord && chord.frets) {
+    const i = chord.frets.findIndex(f => f >= 0); if (i < 0) return;
+    const one = Object.assign({}, chord, {frets: chord.frets.map((f, k) => k === i ? f : -1)});
+    return _p.call(this, {d: 'D', a: c.a}, t, one, capo, pm, mm);
+  }
+  return _p.apply(this, arguments);
 }; }
 /* ═══ 14/12 (Lucas : « super important ») : importer un audio ou une vidéo déjà sur le téléphone.
    Dans la fenêtre des prises (fiche, Créer, Modifier, coffre) : une ligne « Importer de mon téléphone » (Lucas : « l'ancien, c'est très bien »).

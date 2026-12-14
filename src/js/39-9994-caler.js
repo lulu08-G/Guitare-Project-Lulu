@@ -54,7 +54,7 @@ function calHTML(p) {
   if (snd) inner = `<span class="cal-wv">${Array.from({length: CAL_N}, () => '<i style="--h:10"></i>').join('')}</span>`;
   else if (rh) {
     const per = rhPerBar(rh.mes, rh.res);
-    inner = `<span class="cal-ar">${rh.cells.map((c, k) => (k && k % per === 0 ? '<i class="sep"></i>' : '') + `<span class="cell" data-a="${k}">${!c ? '<span class="rest"></span>' : c.d === 'X' ? '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>' : FLR_AR(c.d === 'U')}</span>`).join('')}</span>`;
+    inner = `<span class="cal-ar">${rh.cells.map((c, k) => (k && k % per === 0 ? '<i class="sep"></i>' : '') + `<span class="cell" data-a="${k}">${!c ? '<span class="rest"></span>' : c.d === 'X' ? '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>' : (c.d === 'B' ? FLR_B : FLR_AR(c.d === 'U'))}</span>`).join('')}</span>`;
   }
   return `<div class="cal" id="cal-w" data-k="${snd ? 'snd' : 'arw'}">
     <div class="cal-hd">${mediSVG('contente', {size: 34, anim: 'blink'})}<p>${snd ? 'Glisse un accord sur ta prise : tu entends l’endroit où est ton doigt.' : 'Glisse un accord sur une flèche : il se pose dessus.'}</p></div>
