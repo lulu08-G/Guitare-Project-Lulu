@@ -40,6 +40,17 @@ C'est l'objet que produit Créer, sans aucune transformation. Résumé (la réf�
 ```
 Pas de `media` ni de `rec` (prises audio) : ce sont des données locales de l'utilisateur.
 
+## Ajouts du 14/12 (à utiliser par l'agent du ZBook)
+- **Arpège (`arpN`)**, chaque note `{s, f}` peut avoir :
+  - `f:"x"` : note étouffée ;
+  - `t:1` : note tenue (dessinée en zigzag) ;
+  - `l:"h"|"p"|"g"` : liée à la note suivante sur la même corde (hammer, pull, glissé) ;
+  - `h:1` : note dans la 2e moitié d'une case serrée (doubles croches).
+- Sur l'accord `rf` : `sp:[indices]` = cases serrées (deux notes dans une case : la 1re sans `h`, la 2e avec `h:1`).
+- **Basse seule dans un rythme** : pas d'outil « Basse » (refusé par Lucas). Écrire un coup **Fort** (`{d:"D", a:2}`) sur le temps de la basse, des coups légers (`a:1` ou `0`) ensuite. Une vraie basse séparée (basse puis accord) = partie en arpège, ou `ea` sur l'accord (motif « Basse et accord » / « Basse alternée »).
+- **Deux accords dans une mesure** : les accords à la suite dans `chords`, puis `cal:{k:"arw", pts:[{c: index de l'accord, a: index de la case, x: (a + 0,5) / nombre de cases}]}` sur la partie (l'accord commence à cette case).
+- **Coller une tab** existe dans l'écran des notes, mais pour les dépôts écrire directement `arpN`.
+
 ## Côté appli (à faire par l'agent GitHub)
 - Lire : `GET /rest/v1/fiches_medi?select=fiche,statut,a_verifier,tuto_url&order=titre` avec la clé publique.
 - Afficher `fiche` comme une fiche du carnet ; « Ajouter à mon carnet » = copier `fiche` (nouvel `id` local, nouveaux `createdAt/updatedAt`).
