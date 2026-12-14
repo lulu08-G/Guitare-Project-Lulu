@@ -7898,6 +7898,27 @@ button.prc-cd{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer
 /* 14/12 (Lucas : la Gomme était coupée au bord) : les six outils sur deux lignes, tous visibles */
 .rx-row{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}
 .rx-row button{justify-content:center;padding:0 8px}
+/* tenue : zigzag fin, bien visible mais léger */
+.ap2-s .tn,.rx-g .tn{stroke:var(--cream);stroke-width:1.4;stroke-linejoin:round;fill:none;opacity:.8}
+/* 14/12 : Coller une tab (39-99999999-zarp-tab) */
+.rf-sig{align-items:center}
+.rf-sig .tb-go{margin-left:auto;flex:none;display:flex;align-items:center;gap:5px;min-width:0;min-height:44px;padding:0 10px;border:1.5px solid var(--card3);border-radius:22px;background:none;color:var(--cream2);font:700 12.5px var(--sans);cursor:pointer;white-space:nowrap}
+.rf-sig .tb-go svg{color:var(--gold);flex:none}
+@media (max-width:370px){.rf-sig .tb-go span{display:none}}
+#tb-ov{position:fixed;inset:0;z-index:995;background:rgba(10,8,12,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}
+#tb-ov.on{opacity:1}
+.tb-box{width:100%;max-width:520px;background:var(--card);border-radius:24px 24px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;transform:translateY(30px);transition:transform .25s cubic-bezier(.2,.9,.3,1)}
+#tb-ov.on .tb-box{transform:none}
+.tb-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.tb-hd p{margin:0;background:var(--bulle);color:var(--bulle-ink);border-radius:16px;padding:10px 12px;font:500 14px var(--sans)}
+.tb-ta{width:100%;box-sizing:border-box;height:170px;resize:none;border:0;border-radius:14px;background:var(--card2);color:var(--cream);font:500 13px ui-monospace,Menlo,Consolas,monospace;padding:12px;white-space:pre;overflow:auto}
+.tb-ta::placeholder{color:var(--cream4)}
+.tb-st{min-height:18px;margin:8px 2px;font:500 13px var(--sans);color:var(--cream3)}
+.tb-ft{display:flex;justify-content:flex-end;gap:8px}
+.tb-b,.tb-ok{min-height:44px;padding:0 18px;border:0;border-radius:22px;font:700 14px var(--sans);cursor:pointer}
+.tb-b{background:var(--card2);color:var(--cream)}
+.tb-ok{background:var(--gold);color:var(--bg)}
+.tb-ok:disabled{opacity:.4}
 /* 14/12 : importer de mon téléphone */
 .imp-row{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:10px;padding:6px 12px;border:0;border-top:1px solid var(--card3);border-radius:0 0 14px 14px;background:none;color:var(--cream);text-align:left;cursor:pointer}
 .imp-row:active{transform:scale(.97)}
@@ -23529,7 +23550,7 @@ function lb3Decorate() {
     // le bandeau B1 : dès qu'il y a un rythme (prise ou à la main) et des accords
     const named = (p.chords || []).filter(c => c.name);
     if (named.length && (p.rec || rhHas(p.rhythm)) && !card.querySelector('.lb3-cale')) {
-      const rh = card.querySelector('.cr-rh'), ns = named.map(c => c.name);
+      const rh = card.querySelector('.cr-rh'), ns = (typeof calMeas === 'function' && calMeas(p) || named.map(c => ({c}))).map(o => o.c.name);
       if (rh) rh.insertAdjacentHTML('beforeend', `<button type="button" class="lb3-cale" onclick="lb3Cale()"><span class="st">${ns.slice(0, 3).map(n => `<i>${esc(n)}</i>`).join('')}${ns.length > 3 ? `<i class="n">+${ns.length - 3}</i>` : ''}</span><span class="tx"><b>Cale tes ${ns.length > 1 ? ns.length + ' accords' : 'accords'} sur le rythme</b><small>pour les voir passer en jouant</small></span><span class="ch" aria-hidden="true">›</span></button>`);
     }
   });
@@ -23836,11 +23857,28 @@ function l1cPaint() {
 const CAL = {i: null, buf: null, play: null, snipT: 0, raf: 0};
 const CAL_N = 44;
 const calP = () => CAL.i != null && draft && draft.parts[CAL.i];
-const calChs = p => (p.chords || []).map((c, k) => ({c, k})).filter(o => o.c && o.c.name);
+const calChs0 = p => (p.chords || []).map((c, k) => ({c, k})).filter(o => o.c && o.c.name);
+// 14/12 (Lucas) : une partie en arpège = les accords que Médi reconnaît, mesure par mesure (sinon « 1re mesure », « 4e mesure »…)
+const calMN = m => (m + 1) + (m ? 'e' : 're') + ' mesure';
+function calMeas(p) {
+  const a = p && p.arpm && typeof ap2C === 'function' && ap2C(p); if (!a || !rfHas(a)) return null;
+  const k = p.chords.findIndex(rfIs), out = [], seen = {};
+  rfaMeasures(a).forEach((M, m) => { if (!M.has) return; const n = M.n || calMN(m); if (seen[n]) return; seen[n] = 1; out.push({c: calVirt(p, k, m), k, m}); });
+  return out;
+}
+function calVirt(p, k, m) {
+  const a = ap2C(p) || p.chords[k], M = rfaMeasures(a)[m] || {}, n = M.n || calMN(m);
+  let ch = null; try { ch = M.n ? newChord(M.n) : null; } catch (e) {}
+  if (!ch || !(ch.frets || []).some(f => f >= 0)) { ch = newChord(''); ch.frets = ap2MFr(a, m); }
+  ch.name = n; return ch;
+}
+const calChs = p => calMeas(p) || calChs0(p);
+// un accord posé : le vrai accord, ou l'accord d'une mesure de l'arpège (o.m)
+function calCh(p, o) { const c = p && p.chords[o.c]; if (!c) return null; return o.m != null && rfIs(c) ? calVirt(p, o.c, o.m) : c; }
 function calPts(p) {
   const k = p.rec ? 'snd' : 'arw';
   if (!p.cal || p.cal.k !== k) p.cal = {k, pts: []};
-  p.cal.pts = p.cal.pts.filter(o => p.chords[o.c] && p.chords[o.c].name);
+  p.cal.pts = p.cal.pts.filter(o => calCh(p, o) && calCh(p, o).name);
   return p.cal.pts;
 }
 function calRh(p) { const r = rhNorm(JSON.parse(JSON.stringify(p.rhythm || null))); return r && r.cells.length ? r : null; }
@@ -23858,7 +23896,7 @@ function calClear() { const p = calP(); if (!p) return; calStop(); calPts(p).len
 
 function calHTML(p) {
   const snd = !!p.rec, rh = snd ? null : calRh(p);
-  const chips = calChs(p).map(({c, k}) => `<button type="button" class="cal-ch" data-c="${k}" aria-label="Glisser ${esc(c.name)} sur le rythme"><b>${esc(c.name)}</b>${chordSVG(c, {size: .42})}</button>`).join('');
+  const chips = calChs(p).map(({c, k, m}) => `<button type="button" class="cal-ch" data-c="${k}"${m != null ? ` data-m="${m}"` : ''} aria-label="Glisser ${esc(c.name)} sur le rythme"><b>${esc(c.name)}</b>${chordSVG(c, {size: .42})}</button>`).join('');
   let inner = '';
   if (snd) inner = `<span class="cal-wv">${Array.from({length: CAL_N}, () => '<i style="--h:10"></i>').join('')}</span>`;
   else if (rh) {
@@ -23881,7 +23919,7 @@ function calMount() {
   if (!rh) return;
   card.classList.add('cal-on'); rh.insertAdjacentHTML('beforeend', calHTML(p));
   const w = $('cal-w');
-  w.querySelectorAll('.cal-ch').forEach(b => calDrag(b, +b.dataset.c));
+  w.querySelectorAll('.cal-ch').forEach(b => calDrag(b, +b.dataset.c, b.dataset.m != null ? +b.dataset.m : null));
   calPins();
   if (p.rec) recBuffer(p.rec.mediaId).then(buf => {
     if (!buf || !w.isConnected) return; CAL.buf = buf;
@@ -23893,7 +23931,7 @@ function calMount() {
 function calPins() {
   const p = calP(), w = $('cal-w'); if (!p || !w) return;
   const pts = calPts(p).sort((a, b) => a.x - b.x);
-  w.querySelector('.cal-pins').innerHTML = pts.map((o, j) => `<button type="button" class="cal-pin" style="left:${(o.x * 100).toFixed(2)}%" data-j="${j}" aria-label="Retirer ${esc(p.chords[o.c].name)}">${esc(p.chords[o.c].name)}</button>`).join('');
+  w.querySelector('.cal-pins').innerHTML = pts.map((o, j) => `<button type="button" class="cal-pin" style="left:${(o.x * 100).toFixed(2)}%" data-j="${j}" aria-label="Retirer ${esc(calCh(p, o).name)}">${esc(calCh(p, o).name)}</button>`).join('');
   w.querySelectorAll('.cal-pin').forEach(b => b.onclick = () => { calPts(p).splice(+b.dataset.j, 1); calPins(); });
   const bd = w.querySelector('.cal-cl'); if (bd) bd.disabled = !pts.length;
 }
@@ -23926,12 +23964,12 @@ function calStrum(ch, cell) {
   if (cell.d === 'X') { try { muteHit(ac.currentTime + .01, ch, draft.capo, 'D', 1); } catch (e) {} return; }
   strumChord(ch, draft.capo, cell.d === 'U' ? 'U' : 'D', ac.currentTime + .01, 1);
 }
-function calDrag(btn, ci) {
+function calDrag(btn, ci, mi) {
   btn.addEventListener('dragstart', e => e.preventDefault());
   btn.addEventListener('contextmenu', e => e.preventDefault());
   btn.addEventListener('pointerdown', e => {
     if (e.button) return; e.preventDefault(); calStop();
-    const p = calP(), ch = p && p.chords[ci], w = $('cal-w'); if (!ch || !w) return;
+    const p = calP(), ch = p && (mi != null ? calVirt(p, ci, mi) : p.chords[ci]), w = $('cal-w'); if (!ch || !w) return;
     try { btn.setPointerCapture(e.pointerId); } catch (_) {}
     const rh = w.dataset.k === 'arw' ? calRh(p) : null, fr = w.querySelector('.cal-fr'), cur = w.querySelector('.cal-cur');
     const gh = document.createElement('div'); gh.className = 'cal-gh'; gh.textContent = ch.name; document.body.appendChild(gh);
@@ -23953,7 +23991,7 @@ function calDrag(btn, ci) {
       fr.querySelectorAll('.cell.hit').forEach(c => c.classList.remove('hit'));
       if (ev.type === 'pointerup' && at) {
         const pts = calPts(p), near = rh ? pts.findIndex(o => o.a === at.a) : pts.findIndex(o => Math.abs(o.x - at.x) < .025);
-        const o = {c: ci, x: +at.x.toFixed(4)}; if (rh) o.a = at.a;
+        const o = {c: ci, x: +at.x.toFixed(4)}; if (rh) o.a = at.a; if (mi != null) o.m = mi;
         if (near >= 0) pts.splice(near, 1, o); else pts.push(o);
         calPins();
         const pin = [...w.querySelectorAll('.cal-pin')].find(b => Math.abs(parseFloat(b.style.left) - o.x * 100) < .01); if (pin) pin.classList.add('new');
@@ -24016,7 +24054,7 @@ function calStop() {
       document.querySelectorAll('#parts-ed .part-card').forEach(card => {
         const i = +card.dataset.i, p = draft.parts[i], b = card.querySelector('.lb3-cale'); if (!b || !p) return;
         b.onclick = () => calOpen(i);
-        const n = p.cal && p.cal.k === (p.rec ? 'snd' : 'arw') ? p.cal.pts.filter(o => p.chords[o.c] && p.chords[o.c].name).length : 0;
+        const n = p.cal && p.cal.k === (p.rec ? 'snd' : 'arw') ? p.cal.pts.filter(o => calCh(p, o) && calCh(p, o).name).length : 0;
         const sm = b.querySelector('.tx small'); if (sm && n) sm.textContent = n > 1 ? `${n} accords calés · touche pour changer` : '1 accord calé · touche pour changer';
       });
       if (CAL.i != null && draft.parts[CAL.i] && !draft.parts[CAL.i].collapsed) calMount(); else if (CAL.i != null) { calStop(); CAL.i = null; }
@@ -24392,7 +24430,7 @@ function rfDel() {
 /* ── 4. caler : sur la prise comme un accord ; sur les flèches, il devient une mesure en pause ── */
 { const _cp = calPins; calPins = function () {
   const r = _cp.apply(this, arguments);
-  try { const p = calP(), w = $('cal-w'); if (p && w) w.querySelectorAll('.cal-pin').forEach((b, j) => { const o = calPts(p)[j]; if (o && rfIs(p.chords[o.c])) b.classList.add('rf'); }); } catch (e) {}
+  try { const p = calP(), w = $('cal-w'); if (p && w) w.querySelectorAll('.cal-pin').forEach((b, j) => { const o = calPts(p)[j]; if (o && o.m == null && rfIs(p.chords[o.c])) b.classList.add('rf'); }); } catch (e) {}
   return r;
 }; }
 function rfCalDress() {
@@ -24757,7 +24795,7 @@ function r1Bar(r) {
   const p = wePart(), {rows, spb} = r1Rows(r), ch = p.chords.filter(c => c && c.name);
   // 03/12 (Lucas) : pas calés = une simple ligne « G · C · D · Em » ; calés sur les flèches = chacun sur sa case
   const n = r.cells.length, pts = !p.rec ? pbCal(p, 'arw') : null;
-  const at = pts ? pts.map(o => ({c: p.chords[o.c], a: o.a != null ? o.a : Math.min(n - 1, Math.round(o.x * n))})) : null;
+  const at = pts ? pts.map(o => ({c: calCh(p, o), a: o.a != null ? o.a : Math.min(n - 1, Math.round(o.x * n))})) : null;
   const line = !at && ch.length ? `<div class="r1-chs">${ch.map(c => esc(c.name)).join(' · ')}</div>` : '';
   const hint = !at && ch.length > 1 ? `<p class="r1-calh">Cale tes accords pour les poser sur les bons temps.</p>` : '';
   return line + rows.map((row, ri) => {
@@ -24853,13 +24891,13 @@ const pbNm = c => esc(((typeof FB !== 'undefined' && FB.simp) ? fsSimp(c) : c).n
 /* ── 1. les accords calés, dans la fiche ── */
 function pbCal(p, k) {   // les accords posés (k = 'snd' sur la prise, 'arw' sur les flèches), triés
   if (!p || !p.cal || p.cal.k !== k || !p.cal.pts) return null;
-  const pts = p.cal.pts.filter(o => p.chords[o.c] && p.chords[o.c].name).slice().sort((a, b) => a.x - b.x);
+  const pts = p.cal.pts.filter(o => calCh(p, o) && calCh(p, o).name).slice().sort((a, b) => a.x - b.x);
   return pts.length ? pts : null;
 }
 function pbSplitArrows(p, rh, pts) {   // le rythme coupé en blocs : chaque accord calé commence un bloc
   const t = document.createElement('template'); t.innerHTML = flrCells(rh);
   const nodes = [...t.content.childNodes], n = nodes.filter(x => x.classList && x.classList.contains('cell')).length; if (!n) return '';
-  const at = pts.map(o => ({c: p.chords[o.c], a: o.a != null ? o.a : Math.min(n - 1, Math.round(o.x * n))})).filter((o, j, l) => !l.slice(0, j).some(q => q.a === o.a));
+  const at = pts.map(o => ({c: calCh(p, o), a: o.a != null ? o.a : Math.min(n - 1, Math.round(o.x * n))})).filter((o, j, l) => !l.slice(0, j).some(q => q.a === o.a));
   const seg = []; let cur = {c: null, h: '', n: 0}, k = 0;
   if (!at.length || at[0].a > 0) seg.push(cur); else cur = null;
   nodes.forEach(x => {
@@ -24886,7 +24924,7 @@ function pbInit1() {
     const h = _w.apply(this, arguments);
     try {
       const pts = p && p.rec ? pbCal(p, 'snd') : null; if (!pts || !h) return h;
-      const pins = `<span class="pb-pins" aria-hidden="true">${pts.map(o => `<b class="${p.chords[o.c].rf ? 'rf' : ''}" style="left:${(o.x * 100).toFixed(2)}%">${pbNm(p.chords[o.c])}</b>`).join('')}</span>`;
+      const pins = `<span class="pb-pins" aria-hidden="true">${pts.map(o => `<b class="${calCh(p, o).rf ? 'rf' : ''}" style="left:${(o.x * 100).toFixed(2)}%">${pbNm(calCh(p, o))}</b>`).join('')}</span>`;
       const h2 = h.replace(/<span class="flr-cl">[\s\S]*?<\/span>/, pins);
       return h2.includes('pb-pins') ? h2 : h2.replace('<span class="flr-band"></span>', pins + '<span class="flr-band"></span>');
     } catch (e) { return h; }
@@ -26489,7 +26527,7 @@ function ex2Prep(s, opt, A) {
   let cal = null;
   if (part && part.rec && part.rec.mediaId === opt.id && typeof pbCal === 'function') cal = pbCal(part, 'snd');
   let ev = [], total = 0;
-  if (cal) { ev = cal.map(o => ({n: part.chords[o.c].name, t: Math.min(len, o.x * len), part: opt.part, ci: o.c})); total = len; }
+  if (cal) { ev = cal.map(o => ({n: calCh(part, o).name, t: Math.min(len, o.x * len), part: opt.part, ci: o.c})); total = len; }
   else {
     const cnt = {}; A.chords.forEach(c => { const k = cnt[c.part] = (cnt[c.part] || 0); cnt[c.part]++; ev.push({n: c.name, t: total, part: c.part, ci: k}); total += c.bar; });
   }
@@ -26916,13 +26954,15 @@ const AP2_LT = ['e', 'B', 'G', 'D', 'A', 'E'], AP2_G = 16;   // 14/12 : les rep�
 // 14/12 (créateur) : case serrée (deux notes rapides), liens h / p / glissé, notes tenues, notes étouffées
 const ap2Sp = (c, k) => !!(c && c.sp && c.sp.includes(k));
 function ap2Seq(c, si) { const out = []; (c.arpN || []).forEach((st, k) => (st || []).forEach(x => { if (x.s === si) out.push({k, x, t: k + (x.h ? .5 : 0)}); })); return out.sort((a, b) => a.t - b.t); }
+// 14/12 (Lucas) : une note tenue = de petits zigzags légers jusqu'à la suivante
+function ap2Zig(xa, xb, y) { let d = `M${xa.toFixed(1)} ${y}`, k = 0; for (let x = xa + 3; x < xb; x += 3, k++) d += `L${x.toFixed(1)} ${y + (k % 2 ? 2.2 : -2.2)}`; return d + `L${Math.max(xa, xb).toFixed(1)} ${y}`; }
 function ap2Deco(c, X, Y, W) {
   let s = '';
   for (let si = 0; si < 6; si++) {
     const q = ap2Seq(c, si);
     q.forEach((a, i) => {
       const b = q[i + 1], x1 = X(a.k, a.x.h), y = Y(si);
-      if (a.x.t) s += `<path class="tn" d="M${x1.toFixed(1)} ${y}H${(b ? X(b.k, b.x.h) : W - 2).toFixed(1)}"/>`;
+      if (a.x.t) s += `<path class="tn" d="${ap2Zig(x1 + 7, (b ? X(b.k, b.x.h) - 7 : W - 2), y)}"/>`;
       if (a.x.l && b) { const x2 = X(b.k, b.x.h), mx = (x1 + x2) / 2;
         s += a.x.l === 'g' ? `<path class="lk" d="M${(x1 + 5).toFixed(1)} ${y + 3}L${(x2 - 5).toFixed(1)} ${y - 3}"/>`
           : `<path class="lk" d="M${(x1 + 3).toFixed(1)} ${y - 7}Q${mx.toFixed(1)} ${y - 17} ${(x2 - 3).toFixed(1)} ${y - 7}"/><text class="lkt" x="${mx.toFixed(1)}" y="${y - 15}">${a.x.l}</text>`; }
@@ -26940,7 +26980,7 @@ function ap2SVG(c, MW, o = {}) {
     const x0 = L + m * MW;
     if (m) s += `<path class="bar" d="M${x0} ${top - 2}V${top + 5 * gy + 2}"/>`;
     if (o.tap) s += `<rect class="hit" data-m="${m}" x="${x0}" y="0" width="${MW}" height="${H}"/>`;
-    if (o.names !== false) { const n = M[m] && M[m].n; if (n) s += `<text class="cn" data-cn="${esc(n)}" x="${x0 + 6}" y="20">${esc(n)}</text>`; }
+    if (o.names !== false) { const n = M[m] && M[m].n; if (n) s += `<text class="cn" data-cn="${esc(n)}" data-fr="${ap2MFr(c, m)}" x="${x0 + 6}" y="20">${esc(n)}</text>`; }
   }
   if (o.ct) for (let k = 0; k < nM * spm; k++) s += `<text class="ct${rfWeak(c, k) ? ' et' : ''}" x="${(L + (k + .5) * gx).toFixed(1)}" y="${H - 5}">${rfLab(c, k)}</text>`;
   const X = (k, h) => L + (k + (ap2Sp(c, k) ? (h ? .75 : .25) : .5)) * gx, Y = si => top + (5 - si) * gy;
@@ -27035,8 +27075,15 @@ function ap2Rows(c, W, tap) {
 }
 
 /* ── 14/12 : toucher (ou survoler sur PC) le nom d'un accord = son petit schéma ── */
+// les cases jouées dans une mesure, corde par corde (0 = Mi grave), pour dessiner l'accord quand la bibliothèque ne le connaît pas
+function ap2MFr(c, m) {
+  const spm = rfSpm(c), fr = [-1, -1, -1, -1, -1, -1];
+  (c.arpN || []).slice(m * spm, (m + 1) * spm).forEach(st => (st || []).forEach(x => { if (typeof x.f === 'number' && fr[x.s] < 0) fr[x.s] = x.f; }));
+  return fr;
+}
 function ap2Pop(el) {
   ap2PopX(); const n = el.dataset.cn; let ch = null; try { ch = newChord(n); } catch (e) {}
+  if ((!ch || !(ch.frets || []).some(f => f >= 0)) && el.dataset.fr) { ch = newChord(''); ch.frets = el.dataset.fr.split(',').map(Number); }
   if (!ch || !(ch.frets || []).some(f => f >= 0)) return;
   const r = el.getBoundingClientRect(), d = document.createElement('div');
   d.className = 'ap2-pop'; d.innerHTML = `<b>${esc(n)}</b>${chordSVG(ch, {size: 1})}`;
@@ -27639,13 +27686,13 @@ const XC = {on: false};
 const xcPart = A => A && A.opt.part != null && cur.parts[A.opt.part];
 function xcNames(A) {
   const ps = A.opt.part != null ? [cur.parts[A.opt.part]] : (cur.parts || []), L = [];
-  ps.forEach(p => ((p && p.chords) || []).forEach(c => { if (c && c.name && !c.rf && !L.includes(c.name)) L.push(c.name); }));
+  ps.forEach(p => { const M = calMeas(p); if (M) { M.forEach(o => { if (!L.includes(o.c.name)) L.push(o.c.name); }); return; } ((p && p.chords) || []).forEach(c => { if (c && c.name && !c.rf && !L.includes(c.name)) L.push(c.name); }); });
   return L;
 }
 function xcPts(A) {
   const id = A.opt.id, X = cur.xcal && cur.xcal[id]; if (X) return X;
   const p = xcPart(A), cal = p && p.rec && p.rec.mediaId === id && typeof pbCal === 'function' ? pbCal(p, 'snd') : null;
-  return cal ? cal.filter(o => p.chords[o.c]).map(o => ({n: p.chords[o.c].name, t: A.a0 + o.x * A.len0})) : [];
+  return cal ? cal.filter(o => calCh(p, o)).map(o => ({n: calCh(p, o).name, t: A.a0 + o.x * A.len0})) : [];
 }
 function xcSave(A, pts) {
   cur.xcal = Object.assign({}, cur.xcal, {[A.opt.id]: pts.slice().sort((a, b) => a.t - b.t)});
@@ -31069,6 +31116,66 @@ function rxTool(t) {
   return r;
 }; }
 { const _o = rfOpen; rfOpen = function () { RF.tool = 'note'; return _o.apply(this, arguments); }; }
+/* ═══ 14/12 (Lucas : « Coller une tab, dans un bouton sur l'écran actuel, sans le rallonger ») :
+   dans l'écran des notes de l'arpège, un bouton « Coller une tab » au bout de la ligne des mesures (2/4 … 6/8).
+   Il ouvre une fenêtre par-dessus : on colle une tablature trouvée sur internet, Médi la pose sur les cordes,
+   une note par case (h / p / / deviennent des liens, x une note étouffée), à la suite de ce qui est déjà écrit. ═══ */
+const TB_IC = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="3" width="11" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 3V1.8h5V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 8h5M7.5 11h5M7.5 14h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+
+// lit une tab texte : des groupes de 6 lignes (Mi aigu en haut), chaque colonne qui commence une case = une note
+function tbParse(txt) {
+  const L = String(txt || '').split(/\r?\n/).map(l => l.replace(/\t/g, '  '));
+  const isS = l => /^\s*[eEbBgGdDaA][#b]?\s*[|:]?[-0-9hpbrx\/\\~|.()\s]*-[-0-9hpbrx\/\\~|.()\s]*$/i.test(l) && /-{2,}/.test(l);
+  const blocks = []; let cur = [];
+  L.forEach(l => { if (isS(l)) { cur.push(l); if (cur.length === 6) { blocks.push(cur); cur = []; } } else cur = []; });
+  const steps = [];
+  blocks.forEach(B => {
+    const body = B.map(l => l.replace(/^\s*[a-gA-G][#b]?\s*[|:]?/, '')), W = Math.max(...body.map(l => l.length));
+    for (let x = 0; x < W; x++) {
+      const st = [];
+      body.forEach((l, r) => {
+        const ch = l[x], prev = l[x - 1];
+        if (/[0-9]/.test(ch) && !/[0-9]/.test(prev || '')) { let f = ch; if (/[0-9]/.test(l[x + 1] || '') && +(ch + l[x + 1]) <= 24) f += l[x + 1]; st.push({s: 5 - r, f: +f, _r: r, _x: x}); }
+        else if (/[xX]/.test(ch)) st.push({s: 5 - r, f: 'x'});
+      });
+      if (st.length) steps.push({st, body, x});
+    }
+  });
+  // liens : h / p / glissé entre une note et la suivante sur sa corde
+  steps.forEach((S, i) => S.st.forEach(n => {
+    if (n._x == null) return;
+    const l = S.body[n._r], after = l.slice(n._x + String(n.f).length, n._x + String(n.f).length + 2), m = (after.match(/^[-]*([hpHP\/\\])/) || [])[1];
+    if (m) n.l = /[hH]/.test(m) ? 'h' : /[pP]/.test(m) ? 'p' : 'g';
+  }));
+  return steps.map(S => S.st.map(n => { const o = {s: n.s, f: n.f}; if (n.l) o.l = n.l; return o; }));
+}
+function tbOpen() {
+  let m = $('tb-ov');
+  if (!m) { m = document.createElement('div'); m.id = 'tb-ov'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Coller une tab'); m.addEventListener('click', e => { if (e.target === m) tbClose(); }); document.body.appendChild(m); }
+  m.innerHTML = `<div class="tb-box"><div class="tb-hd">${mediSVG('curieuse', {size: 40, anim: 'blink'})}<p>Colle une tab trouvée sur internet : je la pose sur les cordes, une note par case.</p></div>
+    <textarea class="tb-ta" spellcheck="false" autocapitalize="off" aria-label="La tab" placeholder="e|-----0-----|\nB|---1---1---|\nG|-2-------2-|\nD|-----------|\nA|0----------|\nE|-----------|"></textarea>
+    <p class="tb-st" aria-live="polite"></p>
+    <div class="tb-ft"><button type="button" class="tb-b" onclick="tbClose()">Annuler</button><button type="button" class="tb-ok" onclick="tbGo()" disabled>Médi la pose</button></div></div>`;
+  const ta = m.querySelector('.tb-ta'), sv = m.querySelector('.tb-st'), ok = m.querySelector('.tb-ok');
+  ta.addEventListener('input', () => { const n = tbParse(ta.value).length; ok.disabled = !n; sv.textContent = ta.value.trim() ? (n ? `J’y vois ${n} note${n > 1 ? 's' : ''}.` : 'Je ne trouve pas les six cordes (e B G D A E).') : ''; });
+  requestAnimationFrame(() => { m.classList.add('on'); });
+}
+function tbClose() { const m = $('tb-ov'); if (m) { m.classList.remove('on'); setTimeout(() => m.remove(), 200); } }
+function tbGo() {
+  const m = $('tb-ov'), c = rfC(); if (!m || !c) return;
+  const S = tbParse(m.querySelector('.tb-ta').value); if (!S.length) return;
+  let N = c.arpN || []; while (N.length && !(N[N.length - 1] || []).length) N.pop();
+  N = N.concat(S); const spm = rfSpm(c); while (N.length % spm || !N.length) N.push([]);
+  c.arpN = N; RF.sel = null; tbClose(); rfRender();
+  if (typeof rxSay === 'function') { rxSay(`${S.length} note${S.length > 1 ? 's' : ''} posée${S.length > 1 ? 's' : ''}. Vérifie, et retouche si besoin.`); rfRender(); }
+}
+// le bouton, au bout de la ligne des mesures
+{ const _r = rfRender; rfRender = function () {
+  const r = _r.apply(this, arguments);
+  const sg = document.querySelector('#rf-sh .rf-sig');
+  if (sg && !sg.querySelector('.tb-go')) sg.insertAdjacentHTML('beforeend', `<button type="button" class="tb-go" onclick="tbOpen()" aria-label="Coller une tab">${TB_IC}<span>Coller une tab</span></button>`);
+  return r;
+}; }
 /* ═══ 14/12 (Lucas : « super important ») : importer un audio ou une vidéo déjà sur le téléphone.
    Dans la fenêtre des prises (fiche, Créer, Modifier, coffre) : une ligne « Importer de mon téléphone » (Lucas : « l'ancien, c'est très bien »).
    Le fichier va directement dans Mes prises (ou le coffre). Coffre : toucher n'importe où sur « M'enregistrer / Importer » ouvre ce même choix. ═══ */

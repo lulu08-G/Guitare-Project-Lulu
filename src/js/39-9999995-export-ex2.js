@@ -24,7 +24,7 @@ function ex2Prep(s, opt, A) {
   let cal = null;
   if (part && part.rec && part.rec.mediaId === opt.id && typeof pbCal === 'function') cal = pbCal(part, 'snd');
   let ev = [], total = 0;
-  if (cal) { ev = cal.map(o => ({n: part.chords[o.c].name, t: Math.min(len, o.x * len), part: opt.part, ci: o.c})); total = len; }
+  if (cal) { ev = cal.map(o => ({n: calCh(part, o).name, t: Math.min(len, o.x * len), part: opt.part, ci: o.c})); total = len; }
   else {
     const cnt = {}; A.chords.forEach(c => { const k = cnt[c.part] = (cnt[c.part] || 0); cnt[c.part]++; ev.push({n: c.name, t: total, part: c.part, ci: k}); total += c.bar; });
   }

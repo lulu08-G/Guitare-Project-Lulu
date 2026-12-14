@@ -9,13 +9,13 @@ const XC = {on: false};
 const xcPart = A => A && A.opt.part != null && cur.parts[A.opt.part];
 function xcNames(A) {
   const ps = A.opt.part != null ? [cur.parts[A.opt.part]] : (cur.parts || []), L = [];
-  ps.forEach(p => ((p && p.chords) || []).forEach(c => { if (c && c.name && !c.rf && !L.includes(c.name)) L.push(c.name); }));
+  ps.forEach(p => { const M = calMeas(p); if (M) { M.forEach(o => { if (!L.includes(o.c.name)) L.push(o.c.name); }); return; } ((p && p.chords) || []).forEach(c => { if (c && c.name && !c.rf && !L.includes(c.name)) L.push(c.name); }); });
   return L;
 }
 function xcPts(A) {
   const id = A.opt.id, X = cur.xcal && cur.xcal[id]; if (X) return X;
   const p = xcPart(A), cal = p && p.rec && p.rec.mediaId === id && typeof pbCal === 'function' ? pbCal(p, 'snd') : null;
-  return cal ? cal.filter(o => p.chords[o.c]).map(o => ({n: p.chords[o.c].name, t: A.a0 + o.x * A.len0})) : [];
+  return cal ? cal.filter(o => calCh(p, o)).map(o => ({n: calCh(p, o).name, t: A.a0 + o.x * A.len0})) : [];
 }
 function xcSave(A, pts) {
   cur.xcal = Object.assign({}, cur.xcal, {[A.opt.id]: pts.slice().sort((a, b) => a.t - b.t)});

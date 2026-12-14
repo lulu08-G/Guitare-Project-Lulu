@@ -23,13 +23,15 @@ const AP2_LT = ['e', 'B', 'G', 'D', 'A', 'E'], AP2_G = 16;   // 14/12 : les rep�
 // 14/12 (créateur) : case serrée (deux notes rapides), liens h / p / glissé, notes tenues, notes étouffées
 const ap2Sp = (c, k) => !!(c && c.sp && c.sp.includes(k));
 function ap2Seq(c, si) { const out = []; (c.arpN || []).forEach((st, k) => (st || []).forEach(x => { if (x.s === si) out.push({k, x, t: k + (x.h ? .5 : 0)}); })); return out.sort((a, b) => a.t - b.t); }
+// 14/12 (Lucas) : une note tenue = de petits zigzags légers jusqu'à la suivante
+function ap2Zig(xa, xb, y) { let d = `M${xa.toFixed(1)} ${y}`, k = 0; for (let x = xa + 3; x < xb; x += 3, k++) d += `L${x.toFixed(1)} ${y + (k % 2 ? 2.2 : -2.2)}`; return d + `L${Math.max(xa, xb).toFixed(1)} ${y}`; }
 function ap2Deco(c, X, Y, W) {
   let s = '';
   for (let si = 0; si < 6; si++) {
     const q = ap2Seq(c, si);
     q.forEach((a, i) => {
       const b = q[i + 1], x1 = X(a.k, a.x.h), y = Y(si);
-      if (a.x.t) s += `<path class="tn" d="M${x1.toFixed(1)} ${y}H${(b ? X(b.k, b.x.h) : W - 2).toFixed(1)}"/>`;
+      if (a.x.t) s += `<path class="tn" d="${ap2Zig(x1 + 7, (b ? X(b.k, b.x.h) - 7 : W - 2), y)}"/>`;
       if (a.x.l && b) { const x2 = X(b.k, b.x.h), mx = (x1 + x2) / 2;
         s += a.x.l === 'g' ? `<path class="lk" d="M${(x1 + 5).toFixed(1)} ${y + 3}L${(x2 - 5).toFixed(1)} ${y - 3}"/>`
           : `<path class="lk" d="M${(x1 + 3).toFixed(1)} ${y - 7}Q${mx.toFixed(1)} ${y - 17} ${(x2 - 3).toFixed(1)} ${y - 7}"/><text class="lkt" x="${mx.toFixed(1)}" y="${y - 15}">${a.x.l}</text>`; }
@@ -47,7 +49,7 @@ function ap2SVG(c, MW, o = {}) {
     const x0 = L + m * MW;
     if (m) s += `<path class="bar" d="M${x0} ${top - 2}V${top + 5 * gy + 2}"/>`;
     if (o.tap) s += `<rect class="hit" data-m="${m}" x="${x0}" y="0" width="${MW}" height="${H}"/>`;
-    if (o.names !== false) { const n = M[m] && M[m].n; if (n) s += `<text class="cn" data-cn="${esc(n)}" x="${x0 + 6}" y="20">${esc(n)}</text>`; }
+    if (o.names !== false) { const n = M[m] && M[m].n; if (n) s += `<text class="cn" data-cn="${esc(n)}" data-fr="${ap2MFr(c, m)}" x="${x0 + 6}" y="20">${esc(n)}</text>`; }
   }
   if (o.ct) for (let k = 0; k < nM * spm; k++) s += `<text class="ct${rfWeak(c, k) ? ' et' : ''}" x="${(L + (k + .5) * gx).toFixed(1)}" y="${H - 5}">${rfLab(c, k)}</text>`;
   const X = (k, h) => L + (k + (ap2Sp(c, k) ? (h ? .75 : .25) : .5)) * gx, Y = si => top + (5 - si) * gy;
@@ -142,8 +144,15 @@ function ap2Rows(c, W, tap) {
 }
 
 /* ── 14/12 : toucher (ou survoler sur PC) le nom d'un accord = son petit schéma ── */
+// les cases jouées dans une mesure, corde par corde (0 = Mi grave), pour dessiner l'accord quand la bibliothèque ne le connaît pas
+function ap2MFr(c, m) {
+  const spm = rfSpm(c), fr = [-1, -1, -1, -1, -1, -1];
+  (c.arpN || []).slice(m * spm, (m + 1) * spm).forEach(st => (st || []).forEach(x => { if (typeof x.f === 'number' && fr[x.s] < 0) fr[x.s] = x.f; }));
+  return fr;
+}
 function ap2Pop(el) {
   ap2PopX(); const n = el.dataset.cn; let ch = null; try { ch = newChord(n); } catch (e) {}
+  if ((!ch || !(ch.frets || []).some(f => f >= 0)) && el.dataset.fr) { ch = newChord(''); ch.frets = el.dataset.fr.split(',').map(Number); }
   if (!ch || !(ch.frets || []).some(f => f >= 0)) return;
   const r = el.getBoundingClientRect(), d = document.createElement('div');
   d.className = 'ap2-pop'; d.innerHTML = `<b>${esc(n)}</b>${chordSVG(ch, {size: 1})}`;

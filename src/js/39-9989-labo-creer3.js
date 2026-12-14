@@ -43,7 +43,7 @@ function lb3Decorate() {
     // le bandeau B1 : dès qu'il y a un rythme (prise ou à la main) et des accords
     const named = (p.chords || []).filter(c => c.name);
     if (named.length && (p.rec || rhHas(p.rhythm)) && !card.querySelector('.lb3-cale')) {
-      const rh = card.querySelector('.cr-rh'), ns = named.map(c => c.name);
+      const rh = card.querySelector('.cr-rh'), ns = (typeof calMeas === 'function' && calMeas(p) || named.map(c => ({c}))).map(o => o.c.name);
       if (rh) rh.insertAdjacentHTML('beforeend', `<button type="button" class="lb3-cale" onclick="lb3Cale()"><span class="st">${ns.slice(0, 3).map(n => `<i>${esc(n)}</i>`).join('')}${ns.length > 3 ? `<i class="n">+${ns.length - 3}</i>` : ''}</span><span class="tx"><b>Cale tes ${ns.length > 1 ? ns.length + ' accords' : 'accords'} sur le rythme</b><small>pour les voir passer en jouant</small></span><span class="ch" aria-hidden="true">›</span></button>`);
     }
   });

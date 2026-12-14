@@ -10,11 +10,28 @@
 const CAL = {i: null, buf: null, play: null, snipT: 0, raf: 0};
 const CAL_N = 44;
 const calP = () => CAL.i != null && draft && draft.parts[CAL.i];
-const calChs = p => (p.chords || []).map((c, k) => ({c, k})).filter(o => o.c && o.c.name);
+const calChs0 = p => (p.chords || []).map((c, k) => ({c, k})).filter(o => o.c && o.c.name);
+// 14/12 (Lucas) : une partie en arpège = les accords que Médi reconnaît, mesure par mesure (sinon « 1re mesure », « 4e mesure »…)
+const calMN = m => (m + 1) + (m ? 'e' : 're') + ' mesure';
+function calMeas(p) {
+  const a = p && p.arpm && typeof ap2C === 'function' && ap2C(p); if (!a || !rfHas(a)) return null;
+  const k = p.chords.findIndex(rfIs), out = [], seen = {};
+  rfaMeasures(a).forEach((M, m) => { if (!M.has) return; const n = M.n || calMN(m); if (seen[n]) return; seen[n] = 1; out.push({c: calVirt(p, k, m), k, m}); });
+  return out;
+}
+function calVirt(p, k, m) {
+  const a = ap2C(p) || p.chords[k], M = rfaMeasures(a)[m] || {}, n = M.n || calMN(m);
+  let ch = null; try { ch = M.n ? newChord(M.n) : null; } catch (e) {}
+  if (!ch || !(ch.frets || []).some(f => f >= 0)) { ch = newChord(''); ch.frets = ap2MFr(a, m); }
+  ch.name = n; return ch;
+}
+const calChs = p => calMeas(p) || calChs0(p);
+// un accord posé : le vrai accord, ou l'accord d'une mesure de l'arpège (o.m)
+function calCh(p, o) { const c = p && p.chords[o.c]; if (!c) return null; return o.m != null && rfIs(c) ? calVirt(p, o.c, o.m) : c; }
 function calPts(p) {
   const k = p.rec ? 'snd' : 'arw';
   if (!p.cal || p.cal.k !== k) p.cal = {k, pts: []};
-  p.cal.pts = p.cal.pts.filter(o => p.chords[o.c] && p.chords[o.c].name);
+  p.cal.pts = p.cal.pts.filter(o => calCh(p, o) && calCh(p, o).name);
   return p.cal.pts;
 }
 function calRh(p) { const r = rhNorm(JSON.parse(JSON.stringify(p.rhythm || null))); return r && r.cells.length ? r : null; }
@@ -32,7 +49,7 @@ function calClear() { const p = calP(); if (!p) return; calStop(); calPts(p).len
 
 function calHTML(p) {
   const snd = !!p.rec, rh = snd ? null : calRh(p);
-  const chips = calChs(p).map(({c, k}) => `<button type="button" class="cal-ch" data-c="${k}" aria-label="Glisser ${esc(c.name)} sur le rythme"><b>${esc(c.name)}</b>${chordSVG(c, {size: .42})}</button>`).join('');
+  const chips = calChs(p).map(({c, k, m}) => `<button type="button" class="cal-ch" data-c="${k}"${m != null ? ` data-m="${m}"` : ''} aria-label="Glisser ${esc(c.name)} sur le rythme"><b>${esc(c.name)}</b>${chordSVG(c, {size: .42})}</button>`).join('');
   let inner = '';
   if (snd) inner = `<span class="cal-wv">${Array.from({length: CAL_N}, () => '<i style="--h:10"></i>').join('')}</span>`;
   else if (rh) {
@@ -55,7 +72,7 @@ function calMount() {
   if (!rh) return;
   card.classList.add('cal-on'); rh.insertAdjacentHTML('beforeend', calHTML(p));
   const w = $('cal-w');
-  w.querySelectorAll('.cal-ch').forEach(b => calDrag(b, +b.dataset.c));
+  w.querySelectorAll('.cal-ch').forEach(b => calDrag(b, +b.dataset.c, b.dataset.m != null ? +b.dataset.m : null));
   calPins();
   if (p.rec) recBuffer(p.rec.mediaId).then(buf => {
     if (!buf || !w.isConnected) return; CAL.buf = buf;
@@ -67,7 +84,7 @@ function calMount() {
 function calPins() {
   const p = calP(), w = $('cal-w'); if (!p || !w) return;
   const pts = calPts(p).sort((a, b) => a.x - b.x);
-  w.querySelector('.cal-pins').innerHTML = pts.map((o, j) => `<button type="button" class="cal-pin" style="left:${(o.x * 100).toFixed(2)}%" data-j="${j}" aria-label="Retirer ${esc(p.chords[o.c].name)}">${esc(p.chords[o.c].name)}</button>`).join('');
+  w.querySelector('.cal-pins').innerHTML = pts.map((o, j) => `<button type="button" class="cal-pin" style="left:${(o.x * 100).toFixed(2)}%" data-j="${j}" aria-label="Retirer ${esc(calCh(p, o).name)}">${esc(calCh(p, o).name)}</button>`).join('');
   w.querySelectorAll('.cal-pin').forEach(b => b.onclick = () => { calPts(p).splice(+b.dataset.j, 1); calPins(); });
   const bd = w.querySelector('.cal-cl'); if (bd) bd.disabled = !pts.length;
 }
@@ -100,12 +117,12 @@ function calStrum(ch, cell) {
   if (cell.d === 'X') { try { muteHit(ac.currentTime + .01, ch, draft.capo, 'D', 1); } catch (e) {} return; }
   strumChord(ch, draft.capo, cell.d === 'U' ? 'U' : 'D', ac.currentTime + .01, 1);
 }
-function calDrag(btn, ci) {
+function calDrag(btn, ci, mi) {
   btn.addEventListener('dragstart', e => e.preventDefault());
   btn.addEventListener('contextmenu', e => e.preventDefault());
   btn.addEventListener('pointerdown', e => {
     if (e.button) return; e.preventDefault(); calStop();
-    const p = calP(), ch = p && p.chords[ci], w = $('cal-w'); if (!ch || !w) return;
+    const p = calP(), ch = p && (mi != null ? calVirt(p, ci, mi) : p.chords[ci]), w = $('cal-w'); if (!ch || !w) return;
     try { btn.setPointerCapture(e.pointerId); } catch (_) {}
     const rh = w.dataset.k === 'arw' ? calRh(p) : null, fr = w.querySelector('.cal-fr'), cur = w.querySelector('.cal-cur');
     const gh = document.createElement('div'); gh.className = 'cal-gh'; gh.textContent = ch.name; document.body.appendChild(gh);
@@ -127,7 +144,7 @@ function calDrag(btn, ci) {
       fr.querySelectorAll('.cell.hit').forEach(c => c.classList.remove('hit'));
       if (ev.type === 'pointerup' && at) {
         const pts = calPts(p), near = rh ? pts.findIndex(o => o.a === at.a) : pts.findIndex(o => Math.abs(o.x - at.x) < .025);
-        const o = {c: ci, x: +at.x.toFixed(4)}; if (rh) o.a = at.a;
+        const o = {c: ci, x: +at.x.toFixed(4)}; if (rh) o.a = at.a; if (mi != null) o.m = mi;
         if (near >= 0) pts.splice(near, 1, o); else pts.push(o);
         calPins();
         const pin = [...w.querySelectorAll('.cal-pin')].find(b => Math.abs(parseFloat(b.style.left) - o.x * 100) < .01); if (pin) pin.classList.add('new');
@@ -190,7 +207,7 @@ function calStop() {
       document.querySelectorAll('#parts-ed .part-card').forEach(card => {
         const i = +card.dataset.i, p = draft.parts[i], b = card.querySelector('.lb3-cale'); if (!b || !p) return;
         b.onclick = () => calOpen(i);
-        const n = p.cal && p.cal.k === (p.rec ? 'snd' : 'arw') ? p.cal.pts.filter(o => p.chords[o.c] && p.chords[o.c].name).length : 0;
+        const n = p.cal && p.cal.k === (p.rec ? 'snd' : 'arw') ? p.cal.pts.filter(o => calCh(p, o) && calCh(p, o).name).length : 0;
         const sm = b.querySelector('.tx small'); if (sm && n) sm.textContent = n > 1 ? `${n} accords calés · touche pour changer` : '1 accord calé · touche pour changer';
       });
       if (CAL.i != null && draft.parts[CAL.i] && !draft.parts[CAL.i].collapsed) calMount(); else if (CAL.i != null) { calStop(); CAL.i = null; }

@@ -161,7 +161,7 @@ function rfDel() {
 /* ── 4. caler : sur la prise comme un accord ; sur les flèches, il devient une mesure en pause ── */
 { const _cp = calPins; calPins = function () {
   const r = _cp.apply(this, arguments);
-  try { const p = calP(), w = $('cal-w'); if (p && w) w.querySelectorAll('.cal-pin').forEach((b, j) => { const o = calPts(p)[j]; if (o && rfIs(p.chords[o.c])) b.classList.add('rf'); }); } catch (e) {}
+  try { const p = calP(), w = $('cal-w'); if (p && w) w.querySelectorAll('.cal-pin').forEach((b, j) => { const o = calPts(p)[j]; if (o && o.m == null && rfIs(p.chords[o.c])) b.classList.add('rf'); }); } catch (e) {}
   return r;
 }; }
 function rfCalDress() {

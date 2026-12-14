@@ -11,13 +11,13 @@ const pbNm = c => esc(((typeof FB !== 'undefined' && FB.simp) ? fsSimp(c) : c).n
 /* ── 1. les accords calés, dans la fiche ── */
 function pbCal(p, k) {   // les accords posés (k = 'snd' sur la prise, 'arw' sur les flèches), triés
   if (!p || !p.cal || p.cal.k !== k || !p.cal.pts) return null;
-  const pts = p.cal.pts.filter(o => p.chords[o.c] && p.chords[o.c].name).slice().sort((a, b) => a.x - b.x);
+  const pts = p.cal.pts.filter(o => calCh(p, o) && calCh(p, o).name).slice().sort((a, b) => a.x - b.x);
   return pts.length ? pts : null;
 }
 function pbSplitArrows(p, rh, pts) {   // le rythme coupé en blocs : chaque accord calé commence un bloc
   const t = document.createElement('template'); t.innerHTML = flrCells(rh);
   const nodes = [...t.content.childNodes], n = nodes.filter(x => x.classList && x.classList.contains('cell')).length; if (!n) return '';
-  const at = pts.map(o => ({c: p.chords[o.c], a: o.a != null ? o.a : Math.min(n - 1, Math.round(o.x * n))})).filter((o, j, l) => !l.slice(0, j).some(q => q.a === o.a));
+  const at = pts.map(o => ({c: calCh(p, o), a: o.a != null ? o.a : Math.min(n - 1, Math.round(o.x * n))})).filter((o, j, l) => !l.slice(0, j).some(q => q.a === o.a));
   const seg = []; let cur = {c: null, h: '', n: 0}, k = 0;
   if (!at.length || at[0].a > 0) seg.push(cur); else cur = null;
   nodes.forEach(x => {
@@ -44,7 +44,7 @@ function pbInit1() {
     const h = _w.apply(this, arguments);
     try {
       const pts = p && p.rec ? pbCal(p, 'snd') : null; if (!pts || !h) return h;
-      const pins = `<span class="pb-pins" aria-hidden="true">${pts.map(o => `<b class="${p.chords[o.c].rf ? 'rf' : ''}" style="left:${(o.x * 100).toFixed(2)}%">${pbNm(p.chords[o.c])}</b>`).join('')}</span>`;
+      const pins = `<span class="pb-pins" aria-hidden="true">${pts.map(o => `<b class="${calCh(p, o).rf ? 'rf' : ''}" style="left:${(o.x * 100).toFixed(2)}%">${pbNm(calCh(p, o))}</b>`).join('')}</span>`;
       const h2 = h.replace(/<span class="flr-cl">[\s\S]*?<\/span>/, pins);
       return h2.includes('pb-pins') ? h2 : h2.replace('<span class="flr-band"></span>', pins + '<span class="flr-band"></span>');
     } catch (e) { return h; }
