@@ -10,8 +10,8 @@ const shot = n => { fs.writeFileSync(`ecran-${n}.png`, execSync('adb exec-out sc
   b.writeUInt32LE(sr, 24); b.writeUInt32LE(sr * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40);
   for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(8000 * Math.sin(2 * Math.PI * 196 * i / sr) * Math.exp(-i / sr)), 44 + i * 2);
   fs.writeFileSync('Mon-riff.wav', b);
-  sh('adb push Mon-riff.wav /sdcard/Music/Mon-riff.wav');
-  try { sh('adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Music/Mon-riff.wav'); } catch (e) {}
+  // le stockage de l'émulateur n'est pas prêt tout de suite après le démarrage : on réessaie, sans bloquer les captures
+  for (let k = 0; k < 6; k++) { try { sh('adb push Mon-riff.wav /sdcard/Download/Mon-riff.wav'); sh('adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/Mon-riff.wav'); break; } catch (e) { await wait(10000); } }
   sh('adb install -r medi-test.apk');
   for (const p of ['RECORD_AUDIO', 'CAMERA']) try { sh(`adb shell pm grant ${APP} android.permission.${p}`); } catch (e) {}
   sh(`adb shell monkey -p ${APP} -c android.intent.category.LAUNCHER 1`);
