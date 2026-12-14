@@ -7861,6 +7861,14 @@ button.prc-cd{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer
 @media(prefers-reduced-motion:reduce){.vbr.on .vbr-m .gm,.vbr-m.hop .gm,.vbr-say{animation:none}}
 /* 11/12 : la vidéo pleine largeur ne fait plus défiler la bulle des tutos de côté */
 #ft-body{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px;overflow-x:hidden}
+/* 14/12 : importer de mon téléphone */
+.imp-row{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:10px;padding:6px 12px;border:0;border-top:1px solid var(--card3);border-radius:0 0 14px 14px;background:none;color:var(--cream);text-align:left;cursor:pointer}
+.imp-row:active{transform:scale(.97)}
+.imp-row .ic{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:var(--card2)}
+.imp-row svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.imp-row b{display:block;font:800 14px var(--display)}.imp-row small{display:block;font:500 12px var(--sans);color:var(--cream3)}
+.imp-sl{color:var(--cream4);font-weight:500}
+.imp-cof{display:inline-block;padding:10px 2px;margin:-10px 0;color:var(--gold);cursor:pointer}
 </style>
 </head>
 <body>
@@ -30844,6 +30852,45 @@ function vSocialPanel(k, q, pasteFn, pasteId) {
     <a class="vx-btn" href="${esc(su)}" target="_blank" rel="noopener">Chercher dans ${n}</a>
     <p class="ft-or">Tu as déjà son lien ?</p><div class="ft-key"><input id="${pasteId}" type="url" inputmode="url" placeholder="Colle un lien ${n}" autocomplete="off" onkeydown="if(event.key==='Enter')${pasteFn}()"><button type="button" onclick="${pasteFn}()">Voir</button></div>`;
 }
+/* ═══ 14/12 (Lucas : « super important ») : importer un audio ou une vidéo déjà sur le téléphone.
+   Dans la fenêtre Audio / Vidéo des prises (fiche, Créer, Modifier) : une ligne « Importer de mon téléphone ».
+   Dans le coffre : « M'enregistrer / Importer ». Le fichier va dans Mes prises (ou le coffre), comme une prise faite dans l'appli. ═══ */
+const IMP_IC = '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="1.8" width="10" height="16.4" rx="2.4"/><path d="M10 5.6v6.6M7.2 9.6l2.8 2.8 2.8-2.8M8.6 15.6h2.8"/></svg>';
+const impRowHTML = () => `<button type="button" class="imp-row" onclick="impPick()"><span class="ic">${IMP_IC}</span><span><b>Importer de mon téléphone</b><small>un audio ou une vidéo que tu as déjà</small></span></button>`;
+{ const _o = fpPopOpen; fpPopOpen = function (el, html) {
+  if (typeof html === 'string' && html.includes("fpRecGo('video')") && !html.includes('imp-row')) arguments[1] = html + impRowHTML();
+  return _o.apply(this, arguments);
+}; }
+function impPick(where) {
+  let inp = $('imp-in');
+  if (!inp) { inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'audio/*,video/*'; inp.id = 'imp-in'; inp.hidden = true; document.body.appendChild(inp); }
+  inp.onchange = () => { const f = inp.files && inp.files[0]; inp.value = ''; if (f) impFile(f, where).catch(e => { console.error(e); toast('Ce fichier ne passe pas', true); }); };
+  inp.click();
+}
+function impDur(f) {
+  return new Promise(res => {
+    const m = document.createElement(f.type.startsWith('video') ? 'video' : 'audio'), u = URL.createObjectURL(f), end = d => { URL.revokeObjectURL(u); res(isFinite(d) ? d : 0); };
+    m.preload = 'metadata'; m.onloadedmetadata = () => end(m.duration); m.onerror = () => end(0); setTimeout(() => end(0), 4000); m.src = u;
+  });
+}
+async function impFile(f, where) {
+  const kind = (f.type || '').startsWith('video') ? 'video' : (f.type || '').startsWith('audio') ? 'audio' : /\.(mp4|mov|webm|m4v|3gp)$/i.test(f.name) ? 'video' : 'audio';
+  if (where === 'cof') { stopPlay(); if (!cofIsBox(cur)) COF.cur0 = cur; cur = COF_BOX; COF.rec = true; }
+  if (!cur) return;
+  const dur = await impDur(f), mediaId = uid();
+  await DB.put('media', {id: mediaId, blob: f, type: f.type || (kind === 'video' ? 'video/mp4' : 'audio/mp4')});
+  cur.media = cur.media || [];
+  cur.media.push({id: uid(), mediaId, name: (f.name || '').replace(/\.[^.]+$/, '').slice(0, 40) || (kind === 'video' ? 'Ma vidéo' : 'Mon audio'), kind, at: Date.now(), dur: +dur.toFixed(1)});
+  if (typeof FP !== 'undefined') FP.all = false;
+  if ($('fp-pop')) fpPopClose();
+  await fpSave(); toast(kind === 'video' ? 'Ta vidéo est dans tes prises' : 'Ton audio est dans tes prises');
+  viewSheet(cur.id, typeof svAll !== 'undefined' && svAll ? null : svPart);
+}
+function cofImp() { impPick('cof'); }
+// le coffre : « M'enregistrer / Importer »
+{ const _h = cofHTML; cofHTML = function () {
+  return _h.apply(this, arguments).replace('<b>M’enregistrer</b>', '<b>M’enregistrer <span class="imp-sl">/</span> <span class="imp-cof" role="button" tabindex="0" onclick="event.stopPropagation();cofImp()" onkeydown="if(event.key===\'Enter\'){event.stopPropagation();cofImp()}">Importer</span></b>');
+}; }
 /* ═══════ LIENS COURTS D'INSTAGRAM + VRAIES VIGNETTES DES TUTOS (11/12, retours de Lucas) ═══════
    « Avant ça marchait » : Instagram partage maintenant des liens courts (instagram.com/share/_qSyb0JPe) qui ne disent pas
    quelle vidéo c'est. Le téléphone ne peut pas suivre ce lien lui-même (Instagram l'interdit depuis une autre page) :
