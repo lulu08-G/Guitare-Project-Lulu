@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Médi</string>
+    <string name="title_activity_main">Médi</string>
+    <string name="package_name">com.mediguitare.app</string>
+    <string name="custom_url_scheme">com.mediguitare.app</string>
+</resources>
