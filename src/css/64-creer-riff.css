@@ -68,3 +68,8 @@
 .pg .rft .l path{stroke:var(--p-mist)}
 .pg .rft .n{fill:var(--p-bg)}
 .pg .rft .t{fill:var(--p-ink)}
+
+/* 14/12 : la tab d'un arpège dans le PDF passe à la ligne, mesure par mesure */
+.pf2-rf{min-width:0;max-width:100%}.pf2-rfs{min-width:0}
+.pf2-rft{display:flex;flex-wrap:wrap;row-gap:8px}
+.pf2-rfm{display:block;border-left:1.2px solid var(--p-mist);margin-left:-1.2px}.pf2-rfm svg{display:block}

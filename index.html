@@ -5777,6 +5777,11 @@ body.no-prof .prn .flr-lun{display:none}
 .pg .rft .l path{stroke:var(--p-mist)}
 .pg .rft .n{fill:var(--p-bg)}
 .pg .rft .t{fill:var(--p-ink)}
+
+/* 14/12 : la tab d'un arpège dans le PDF passe à la ligne, mesure par mesure */
+.pf2-rf{min-width:0;max-width:100%}.pf2-rfs{min-width:0}
+.pf2-rft{display:flex;flex-wrap:wrap;row-gap:8px}
+.pf2-rfm{display:block;border-left:1.2px solid var(--p-mist);margin-left:-1.2px}.pf2-rfm svg{display:block}
 /* ═══════ MON COFFRE (bêta, 03/12) : haut de C1 (outils + M'enregistrer), bas de C2 (prises par jour) ═══════ */
 .cof{padding-top:14px;padding-bottom:110px}
 
@@ -16394,7 +16399,7 @@ function pSongHTML(s, no) {
     <div class="pf2-c">${parts.map((p, i) => {
       const rfs = pRfAll(parts), rep = +(p.repeat || p.reps || 0);
       return `<div class="pf2-row">${one ? '' : `<div class="pf2-pn"><b>${esc(p.name || 'Partie ' + (i + 1))}</b>${rep > 1 ? `<span>×${rep}</span>` : ''}</div>`}
-        <div class="pf2-b"><div class="pf2-line"><div class="pf2-chs">${p.chords.map(c => c.rf ? `<div class="pf2-ch rf"><b>${esc(c.name || 'Arpège')}<sup>*${rfs.indexOf(c) + 1}</sup></b></div>` : `<div class="pf2-ch"><b>${esc(c.name)}</b>${chordSVG(c, {size: big ? .9 : .75, light: pLight()})}${pFx(c)}</div>`).join('') || '<span class="pf2-no">—</span>'}</div>
+        <div class="pf2-b"><div class="pf2-line">${pRfSolo(p) ? '' : `<div class="pf2-chs">${p.chords.map(c => c.rf ? `<div class="pf2-ch rf"><b>${esc(c.name || 'Arpège')}<sup>*${rfs.indexOf(c) + 1}</sup></b></div>` : `<div class="pf2-ch"><b>${esc(c.name)}</b>${chordSVG(c, {size: big ? .9 : .75, light: pLight()})}${pFx(c)}</div>`).join('') || '<span class="pf2-no">—</span>'}</div>`}
         ${pHas(p) && !(printOpts.rh === false && pWay(p) === 'rh') ? `<div class="pf2-way">${pPrintWay(p, 0, true)}</div>` : ''}</div>
         ${pRiffs(p, rfs)}
         ${p.note && printOpts.notes !== false ? `<div class="pf2-note">${esc(p.note)}</div>` : ''}</div></div>`;
@@ -16487,9 +16492,17 @@ function pArpLines(p, mini) {
 // les accords du morceau, une seule fois (dans l'ordre d'apparition)
 // 03/12 : un arpège glissé parmi les accords (39-9998) : un astérisque à sa place, ses notes sous la partie
 const pRfAll = parts => (parts || []).flatMap(p => (p.chords || []).filter(c => c.rf));
+// 14/12 : une partie qui n'est qu'un arpège : pas de nom « Arpège*1 » en gros ni d'étiquette, juste la tab
+const pRfSolo = p => (p.chords || []).length > 0 && p.chords.every(c => c.rf);
+// la tab d'un arpège coupée mesure par mesure : elle passe à la ligne au lieu de sortir de la page (même taille partout)
+function pRfTab(c) {
+  const N = c.arpN || [], spm = rfSpm(c), nM = Math.max(1, Math.ceil(N.length / spm));
+  return `<div class="pf2-rft">${Array.from({length: nM}, (_, m) => `<span class="pf2-rfm">${rfTabSVG(Object.assign({}, c, {arpN: N.slice(m * spm, (m + 1) * spm).concat(Array(Math.max(0, (m + 1) * spm - N.length)).fill([]))}), {num: 1, gx: 18, gy: 10})}</span>`).join('')}</div>`;
+}
 function pRiffs(p, rfs) {
   const l = (p.chords || []).filter(c => c.rf && Array.isArray(c.arpN) && c.arpN.some(a => a && a.length)); if (!l.length) return '';
-  return `<div class="pf2-rfs">${l.map(c => `<div class="pf2-rf"><b>*${rfs.indexOf(c) + 1} ${esc(c.name || 'Arpège')}</b>${rfTabSVG(c, {num: 1, gx: 18, gy: 10})}</div>`).join('')}</div>`;
+  const solo = pRfSolo(p) && l.length === 1;
+  return `<div class="pf2-rfs">${l.map(c => `<div class="pf2-rf">${solo ? '' : `<b>*${rfs.indexOf(c) + 1} ${esc(c.name || 'Arpège')}</b>`}${pRfTab(c)}</div>`).join('')}</div>`;
 }
 // le cahier : une ligne par partie (accords en grand + rythme), les doigtés en petit une seule fois
 /* ═══════ JSON EXPORT / IMPORT ═══════ */
