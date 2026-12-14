@@ -20,6 +20,23 @@ function ap2Merge(p) {
 }
 // tout l'arpège, mesure par mesure : MW = largeur d'une mesure
 const AP2_LT = ['e', 'B', 'G', 'D', 'A', 'E'], AP2_G = 16;   // 14/12 : les repères (noms des cordes à gauche, compte dessous)
+// 14/12 (créateur) : case serrée (deux notes rapides), liens h / p / glissé, notes tenues, notes étouffées
+const ap2Sp = (c, k) => !!(c && c.sp && c.sp.includes(k));
+function ap2Seq(c, si) { const out = []; (c.arpN || []).forEach((st, k) => (st || []).forEach(x => { if (x.s === si) out.push({k, x, t: k + (x.h ? .5 : 0)}); })); return out.sort((a, b) => a.t - b.t); }
+function ap2Deco(c, X, Y, W) {
+  let s = '';
+  for (let si = 0; si < 6; si++) {
+    const q = ap2Seq(c, si);
+    q.forEach((a, i) => {
+      const b = q[i + 1], x1 = X(a.k, a.x.h), y = Y(si);
+      if (a.x.t) s += `<path class="tn" d="M${x1.toFixed(1)} ${y}H${(b ? X(b.k, b.x.h) : W - 2).toFixed(1)}"/>`;
+      if (a.x.l && b) { const x2 = X(b.k, b.x.h), mx = (x1 + x2) / 2;
+        s += a.x.l === 'g' ? `<path class="lk" d="M${(x1 + 5).toFixed(1)} ${y + 3}L${(x2 - 5).toFixed(1)} ${y - 3}"/>`
+          : `<path class="lk" d="M${(x1 + 3).toFixed(1)} ${y - 7}Q${mx.toFixed(1)} ${y - 17} ${(x2 - 3).toFixed(1)} ${y - 7}"/><text class="lkt" x="${mx.toFixed(1)}" y="${y - 15}">${a.x.l}</text>`; }
+    });
+  }
+  return s;
+}
 function ap2SVG(c, MW, o = {}) {
   const N = c.arpN || [], spm = rfSpm(c), nM = Math.max(1, Math.ceil(N.length / spm)), gx = MW / spm, gy = o.gy || 14, top = o.names === false ? 10 : 34;
   const L = o.lt ? AP2_G : 0, W = L + nM * MW, H = top + 5 * gy + (o.ct ? 24 : 12), M = rfaMeasures(c);
@@ -33,9 +50,11 @@ function ap2SVG(c, MW, o = {}) {
     if (o.names !== false) { const n = M[m] && M[m].n; if (n) s += `<text class="cn" data-cn="${esc(n)}" x="${x0 + 6}" y="20">${esc(n)}</text>`; }
   }
   if (o.ct) for (let k = 0; k < nM * spm; k++) s += `<text class="ct${rfWeak(c, k) ? ' et' : ''}" x="${(L + (k + .5) * gx).toFixed(1)}" y="${H - 5}">${rfLab(c, k)}</text>`;
+  const X = (k, h) => L + (k + (ap2Sp(c, k) ? (h ? .75 : .25) : .5)) * gx, Y = si => top + (5 - si) * gy;
+  s += ap2Deco(c, X, Y, W);
   N.forEach((st, k) => (st || []).forEach(x => {
-    const cx = L + (k + .5) * gx, cy = top + (5 - x.s) * gy, sc = (o.pk || 1);
-    s += `<g class="pk" transform="translate(${cx.toFixed(1)} ${cy}) scale(${sc})"><path d="${AP2_PK}" transform="rotate(-14)"/><text y="3.6">${x.f}</text></g>`;
+    const cx = X(k, x.h), cy = Y(x.s), sc = (o.pk || 1) * (ap2Sp(c, k) ? .86 : 1);
+    s += `<g class="pk${x.f === 'x' ? ' mx' : ''}" transform="translate(${cx.toFixed(1)} ${cy}) scale(${sc})"><path d="${AP2_PK}" transform="rotate(-14)"/><text y="3.6">${x.f === 'x' ? '×' : x.f}</text></g>`;
   }));
   return s + '</svg>';
 }
@@ -114,7 +133,7 @@ function ap2Tg(i) {
 function ap2Rows(c, W, tap) {
   const spm = rfSpm(c), nM = Math.max(1, Math.ceil(c.arpN.length / spm)), MW = (W - AP2_G) / 2; let rows = '';
   for (let m = 0; m < nM; m += 2) {
-    const part = Object.assign({}, c, {arpN: c.arpN.slice(m * spm, (m + 2) * spm)}), one = m + 1 >= nM;
+    const part = Object.assign({}, c, {arpN: c.arpN.slice(m * spm, (m + 2) * spm), sp: (c.sp || []).filter(k => k >= m * spm && k < (m + 2) * spm).map(k => k - m * spm)}), one = m + 1 >= nM;
     // 14/12 (Lucas) : la dernière mesure seule prend la moitié de la ligne (même taille que les autres, calée à gauche)
     const sv = ap2SVG(part, MW, {gy: 12, pk: .86, lt: true, ct: true}).replace('<svg ', `<svg style="width:${one ? ((AP2_G + MW) / W * 100).toFixed(2) : 100}%" `);
     rows += tap ? `<button type="button" class="ap2-row" data-m="${m}" aria-label="Mesures ${m + 1}${m + 1 < nM ? ' et ' + (m + 2) : ''} : changer les notes">${sv}</button>` : `<div class="ap2-row">${sv}</div>`;

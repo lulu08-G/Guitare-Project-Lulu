@@ -1,0 +1,24 @@
+/* 14/12 : outils du créateur d'arpège (39-99999999-zarp-outils) */
+.rx-bar{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.rx-mi{position:relative;flex:none;width:52px;height:60px;border:0;background:none;padding:14px 0 0;cursor:pointer;color:var(--cream)}
+.rx-mi .rx-hat{position:absolute;top:0;left:50%;transform:translateX(-46%) rotate(-10deg);color:var(--gold);display:block;line-height:0}
+.rx-mi.hop{animation:rxHop .45s cubic-bezier(.3,1.3,.5,1)}
+@keyframes rxHop{0%{transform:none}40%{transform:translateY(-6px) rotate(-8deg)}100%{transform:none}}
+.rx-lb{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rx-lb b{font:800 17px var(--display);color:var(--cream)}
+.rx-lb span{font:500 13px var(--sans);color:var(--cream3)}
+.rx-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding-bottom:2px}
+.rx-row::-webkit-scrollbar{display:none}
+.rx-row button{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;border-radius:22px;background:var(--card3);color:var(--cream2);font:700 13px var(--sans);cursor:pointer}
+.rx-row button.on{background:var(--cream);color:var(--bg)}
+.rx-g .rx-sp{fill:var(--card2)}
+.rx-g .rx-spl{stroke:var(--cream4);stroke-width:1.2;stroke-dasharray:3 3}
+.ap2-s .tn,.rx-g .tn{stroke:var(--cream);stroke-width:3;stroke-linecap:round;opacity:.45}
+.ap2-s .lk,.rx-g .lk{fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round}
+.ap2-s .lkt,.rx-g .lkt{font:800 10px var(--sans);fill:var(--gold);text-anchor:middle}
+.ap2-s .pk.mx path,.rx-g .nt-pk.mx path{fill:var(--card3)}
+.ap2-s .pk.mx text,.rx-g .nt-pk.mx text{fill:var(--cream)}
+@media (prefers-reduced-motion:reduce){.rx-mi.hop{animation:none}}
+/* un seul Médi : celui qui porte l'outil (la bulle du haut disparaît) */
+#rf-sh .rf-say{display:none}
+.rx-lb span.say{color:var(--cream)}
