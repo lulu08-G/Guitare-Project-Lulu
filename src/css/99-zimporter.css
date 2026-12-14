@@ -1,6 +1,9 @@
 /* 14/12 : importer de mon téléphone */
-.fp-impm .ar{fill:none;stroke:var(--gold);stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
-.imp-col b{font:800 14px var(--display)}
+.imp-row{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:10px;padding:6px 12px;border:0;border-top:1px solid var(--card3);border-radius:0 0 14px 14px;background:none;color:var(--cream);text-align:left;cursor:pointer}
+.imp-row:active{transform:scale(.97)}
+.imp-row .ic{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:var(--card2)}
+.imp-row svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.imp-row b{display:block;font:800 14px var(--display)}.imp-row small{display:block;font:500 12px var(--sans);color:var(--cream3)}
 .imp-sl{color:var(--cream4);font-weight:500}
-/* coffre : Médi au chapeau ne fait plus que décorer, toute la ligne ouvre le choix */
+/* coffre : toute la ligne ouvre le choix */
 #cc1-sw{cursor:pointer}

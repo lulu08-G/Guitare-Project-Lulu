@@ -1,52 +1,38 @@
 /* ═══ 14/12 (Lucas : « super important ») : importer un audio ou une vidéo déjà sur le téléphone.
-   Dans la fenêtre des prises (fiche, Créer, Modifier, coffre) : un 3e choix « Importer » à côté d'Audio et Vidéo
-   (Médi tient une flèche à la place du rond rouge). Le fichier choisi passe par le même écran qu'une prise
-   qu'on vient de faire (Médi joue, rogner, nom, Recommencer = un autre fichier, Garder).
-   Coffre : toucher n'importe où sur « M'enregistrer / Importer » ouvre ce même choix. ═══ */
-const FP_IMPM = `<svg class="fp-recm fp-impm" viewBox="-20 -10 240 250" aria-hidden="true"><g class="pk"><path class="mb" d="${MEDI_BODY}"/><path class="ar" d="M134 92H70M94 68L70 92l24 24"/></g></svg>`;
-const impColHTML = () => `<i class="sep" aria-hidden="true"></i><button type="button" class="imp-col" onclick="impPick()">${FP_IMPM}<b>Importer</b><small>de mon tel</small></button>`;
+   Dans la fenêtre des prises (fiche, Créer, Modifier, coffre) : une ligne « Importer de mon téléphone » (Lucas : « l'ancien, c'est très bien »).
+   Le fichier va directement dans Mes prises (ou le coffre). Coffre : toucher n'importe où sur « M'enregistrer / Importer » ouvre ce même choix. ═══ */
+const IMP_IC = '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="1.8" width="10" height="16.4" rx="2.4"/><path d="M10 5.6v6.6M7.2 9.6l2.8 2.8 2.8-2.8M8.6 15.6h2.8"/></svg>';
+const impRowHTML = () => `<button type="button" class="imp-row" onclick="impPick()"><span class="ic">${IMP_IC}</span><span><b>Importer de mon téléphone</b><small>un audio ou une vidéo que tu as déjà</small></span></button>`;
 { const _o = fpPopOpen; fpPopOpen = function (el, html) {
-  if (typeof html === 'string' && html.includes("fpRecGo('video')") && !html.includes('imp-col'))
-    arguments[1] = html.replace(/(fpRecGo\('video'\)[\s\S]*?<\/button>)(\s*<\/div>)/, (m, a, b) => a + impColHTML() + b);
+  if (typeof html === 'string' && html.includes("fpRecGo('video')") && !html.includes('imp-row')) arguments[1] = html + impRowHTML();
   return _o.apply(this, arguments);
 }; }
 function impPick(where) {
   if (where !== 'cof' && curView === 'cof') where = 'cof';
   let inp = $('imp-in');
   if (!inp) { inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'audio/*,video/*'; inp.id = 'imp-in'; inp.hidden = true; document.body.appendChild(inp); }
-  const a = FP.anchor;
-  inp.onchange = () => { const f = inp.files && inp.files[0]; inp.value = ''; if (f) impFile(f, where, a).catch(e => { console.error(e); toast('Ce fichier ne passe pas', true); }); };
+  inp.onchange = () => { const f = inp.files && inp.files[0]; inp.value = ''; if (f) impFile(f, where).catch(e => { console.error(e); toast('Ce fichier ne passe pas', true); }); };
   inp.click();
-}
-// le fichier passe par l'écran « après une prise » (fpAfter) : on l'écoute, on le rogne, on le nomme, puis Garder
-async function impFile(f, where, anchor) {
-  const t = f.type || '', kind = t.startsWith('video') ? 'video' : t.startsWith('audio') ? 'audio' : /\.(mp4|mov|webm|m4v|3gp)$/i.test(f.name) ? 'video' : 'audio';
-  if (where === 'cof') { stopPlay(); if (!cofIsBox(cur)) COF.cur0 = cur; cur = COF_BOX; COF.rec = true; }
-  if (!cur) return;
-  fpPopClose(true);
-  toast(kind === 'video' ? 'J’ouvre ta vidéo' : 'J’ouvre ton audio');
-  const R = FP.R = {kind, stage: 'after', blob: f, imp: true};
-  if (anchor && anchor.isConnected) FP.anchor = anchor; else if (where === 'cof') FP.anchor = $('cof-rb');
-  if (kind === 'audio') { try { R.buf = await recDecode(f); R.dur = R.buf.duration; } catch (e) { R.dur = await impDur(f); } }
-  else R.dur = await impDur(f);
-  if (FP.R !== R) return;
-  await fpAfter(R);
 }
 function impDur(f) {
   return new Promise(res => {
-    const m = document.createElement(f.type.startsWith('video') ? 'video' : 'audio'), u = URL.createObjectURL(f); let done = false;
-    const end = d => { if (done) return; done = true; URL.revokeObjectURL(u); res(isFinite(d) ? d : 0); };
+    const m = document.createElement(f.type.startsWith('video') ? 'video' : 'audio'), u = URL.createObjectURL(f), end = d => { URL.revokeObjectURL(u); res(isFinite(d) ? d : 0); };
     m.preload = 'metadata'; m.onloadedmetadata = () => end(m.duration); m.onerror = () => end(0); setTimeout(() => end(0), 4000); m.src = u;
   });
 }
-// « Recommencer » sur un fichier importé : en choisir un autre
-{ const _a = fpAgain; fpAgain = function () { const R = FP.R; if (R && R.imp) { const w = curView === 'cof' ? 'cof' : ''; fpPopClose(true); FP.R = null; impPick(w); return; } return _a.apply(this, arguments); }; }
-{ const _f = fpAfter; fpAfter = async function (R) {
-  const r = await _f.apply(this, arguments);
-  if (R && R.imp) { const b = document.querySelector('#fp-pop .fp-btns .ghost'); if (b) b.textContent = 'Un autre fichier'; }
-  return r;
-}; }
-
+async function impFile(f, where) {
+  const kind = (f.type || '').startsWith('video') ? 'video' : (f.type || '').startsWith('audio') ? 'audio' : /\.(mp4|mov|webm|m4v|3gp)$/i.test(f.name) ? 'video' : 'audio';
+  if (where === 'cof') { stopPlay(); if (!cofIsBox(cur)) COF.cur0 = cur; cur = COF_BOX; COF.rec = true; }
+  if (!cur) return;
+  const dur = await impDur(f), mediaId = uid();
+  await DB.put('media', {id: mediaId, blob: f, type: f.type || (kind === 'video' ? 'video/mp4' : 'audio/mp4')});
+  cur.media = cur.media || [];
+  cur.media.push({id: uid(), mediaId, name: (f.name || '').replace(/\.[^.]+$/, '').slice(0, 40) || (kind === 'video' ? 'Ma vidéo' : 'Mon audio'), kind, at: Date.now(), dur: +dur.toFixed(1)});
+  if (typeof FP !== 'undefined') FP.all = false;
+  if ($('fp-pop')) fpPopClose();
+  await fpSave(); toast(kind === 'video' ? 'Ta vidéo est dans tes prises' : 'Ton audio est dans tes prises');
+  viewSheet(cur.id, typeof svAll !== 'undefined' && svAll ? null : svPart);
+}
 /* ── le coffre : toucher n'importe où sur la ligne = le même choix que dans une fiche (Audio, Vidéo, Importer) ── */
 function cofPick(el) {
   stopPlay();
