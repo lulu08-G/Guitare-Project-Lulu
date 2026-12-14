@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Créateur : ce qui manque</title>
+<meta name="claude:search" content="Maquette jouable du créateur de fiches de Médi : carnet de guitare. Un bilan de ce qui manque d'après 127 fiches, puis un arpège sur six cordes où l'on pose des notes, les serre, les lie, les tient ou les étouffe, colle une tablature, et un rythme à la main avec un coup de basse. Interface sombre à l'accent orange, mascotte en forme de médiator.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121014;--c1:#1d1b21;--c2:#28252c;--c3:#36323b;--cr:#f6f1ea;--br:#a19ca8;--br2:#b8b3bf;--or:#ff8a2a;--bb:#2e1f12;--bt:#ffe2c6;--d:'Bricolage Grotesque',system-ui,sans-serif;--ease:cubic-bezier(.3,1.3,.5,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--cr);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.08}
+h1{font-size:clamp(30px,7vw,44px);font-weight:800}
+h2{font-size:24px;font-weight:800;margin-bottom:6px}
+h3{font-size:17px;font-weight:700}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+.sub{color:var(--br2);font-size:14px;margin:6px 0 0}
+.top{display:flex;gap:14px;align-items:center;margin-bottom:24px}
+.top svg{flex:none}
+section{margin-top:36px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--c1);border-radius:22px;padding:16px}
+.bars{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:14px}
+.bar .t{position:relative;padding:7px 10px;border-radius:10px;background:var(--c2);overflow:hidden}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:rgba(255,138,42,.22);border-radius:10px}
+.bar .t span{position:relative}
+.bar b{font-family:var(--d);font-size:17px;text-align:right}
+.bar.ok .t i{background:rgba(161,156,168,.2)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:9px;background:var(--or);color:#121014;margin-left:6px;vertical-align:2px}
+.tag.g{background:var(--c3);color:var(--br2)}
+.who{color:var(--br);font-size:12.5px;margin-top:3px}
+/* téléphone */
+.phone{width:min(390px,100%);margin:0 auto;background:var(--bg);border:1px solid var(--c3);border-radius:34px;padding:14px 12px 18px;position:relative}
+.ph-h{display:flex;align-items:center;gap:10px;padding:2px 4px 12px}
+.ph-h .x{width:36px;height:36px;border-radius:50%;background:var(--c2);display:grid;place-items:center;color:var(--br)}
+.ph-h h3{flex:1}
+.part{background:var(--c1);border-radius:20px;padding:12px 10px 10px}
+.pn{display:flex;align-items:center;gap:8px;margin:0 4px 8px}
+.pn h3{flex:1}
+.pill{font:600 12.5px Inter;color:var(--br2);background:var(--c2);border-radius:14px;padding:4px 10px}
+.acc{display:flex;gap:6px;margin:0 4px 6px;flex-wrap:wrap}
+.acc span{font:700 14px var(--d);background:var(--c2);border-radius:9px;padding:2px 9px}
+svg.tab{display:block;width:100%;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none}
+.frets{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}
+.frets::-webkit-scrollbar{display:none}
+.frets button{flex:none;width:44px;height:44px;border-radius:14px;border:0;background:var(--c2);color:var(--cr);font:700 17px var(--d);cursor:pointer}
+.frets button.on{background:var(--or);color:#121014}
+.frets.hid{display:none}
+/* Médi + outil en chapeau */
+.tools{display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 6px 4px}
+.hat{flex:none;position:relative;width:62px;height:70px;border:0;background:none;padding:0;cursor:pointer;color:var(--cr)}
+.hat .hc{position:absolute;left:50%;top:0;transform:translateX(-50%);width:30px;height:30px;border-radius:10px;background:var(--c3);display:grid;place-items:center}
+.hat .hc svg{width:20px;height:20px}
+.hat .mm{position:absolute;left:8px;bottom:0}
+.hat.spin .hc{animation:spin .45s var(--ease)}
+@keyframes spin{0%{transform:translateX(-50%) rotateY(0) scale(1)}50%{transform:translateX(-50%) rotateY(90deg) scale(.7)}100%{transform:translateX(-50%) rotateY(0) scale(1)}}
+.hat.spin .mm{animation:hop .45s var(--ease)}
+@keyframes hop{40%{transform:translateY(-7px) rotate(-6deg)}}
+.tl{flex:1}
+.tl .nm{font:800 17px var(--d)}
+.tl .ds{font-size:13px;color:var(--br2)}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.chips button{border:0;background:none;color:var(--br);font:600 12.5px Inter;padding:6px 7px;border-radius:9px;cursor:pointer;min-height:32px}
+.chips button.on{background:var(--c2);color:var(--cr)}
+.chips button.new::after{content:'';display:inline-block;width:6px;height:6px;border-radius:3px;background:var(--or);margin-left:4px;vertical-align:2px}
+.row2{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;min-height:44px;border-radius:22px;border:0;background:var(--cr);color:#121014;font:700 14.5px Inter;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.btn.g{background:var(--c2);color:var(--cr)}
+.bulle{display:flex;gap:8px;align-items:flex-end;margin-top:12px}
+.bulle p{margin:0;background:var(--bb);color:var(--bt);border-radius:16px 16px 16px 4px;padding:9px 12px;font-size:13.5px}
+/* feuille Coller une tab */
+.sheet{position:absolute;inset:auto 0 0 0;background:var(--c2);border-radius:26px 26px 30px 30px;padding:14px 14px 16px;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.9,.3,1);z-index:3}
+.sheet.on{transform:none}
+.sheet textarea{width:100%;height:150px;border-radius:14px;border:0;background:var(--bg);color:var(--cr);font:14px/1.35 ui-monospace,Menlo,monospace;padding:10px;resize:none}
+.dim{position:absolute;inset:0;border-radius:34px;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:2}
+.dim.on{opacity:1;pointer-events:auto}
+/* rythme */
+.rg{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:4px}
+.rg button{height:64px;border:0;border-radius:12px;background:var(--c2);color:var(--cr);cursor:pointer;display:grid;place-items:center;padding:0}
+.rg button:nth-child(odd){background:var(--c3)}
+.rg button svg{width:16px;height:30px}
+.beats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:2px 4px 0;text-align:center;color:var(--br);font:600 12px Inter}
+ol.q{padding-left:22px;margin:10px 0 0;display:flex;flex-direction:column;gap:10px}
+ol.q li b{font-family:var(--d)}
+.reco{color:var(--or);font-weight:600}
+.note{color:var(--br);font-size:12.5px;margin-top:10px}
+.lst{margin:8px 0 0;padding-left:18px;color:var(--br2);font-size:14px}
+.lst li{margin:4px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main>
+<div class="top"><span id="m0"></span><div><h1>Le créateur : ce qui manque</h1>
+<p class="sub">D'après les 127 fiches de ton agent (20 du pilote + 107 dépôts) : 50 ont buté sur une limite. Presque tout est dans l'arpège.</p></div></div>
+
+<div class="grid">
+<div class="card"><h2>Ce qui bloque vraiment</h2><p class="sub">Nombre de fiches touchées. Orange = à ajouter au créateur.</p>
+<div class="bars" id="b1"></div></div>
+<div class="card"><h2>Déjà possible ou pas pour nous</h2><p class="sub">Rien à dessiner : l'agent doit apprendre l'outil, ou on laisse de côté.</p>
+<div class="bars" id="b2"></div>
+<p class="note">Les croches, doubles et triolets : pas de choix « croches / doubles » à montrer (trop spécifique, ton avis). On garde la grille telle qu'elle est et plusieurs rythmes ; dans l'arpège, une case qu'on « serre » suffit.</p></div>
+</div>
+
+<section class="grid">
+<div><h2>A. L'arpège, ce qu'on ajoute</h2>
+<p class="sub">Comme l'arpège A2 d'aujourd'hui (six cordes, un médiator par note). Médi porte l'outil en chapeau : touche-le pour passer au suivant, puis touche les cordes.</p>
+<ul class="lst">
+<li><b>Note</b> : poser une note, choisir la case en bas (comme aujourd'hui).</li>
+<li><b>Serrer</b> : la case se coupe en deux, pour deux notes rapides. Toucher encore la remet entière.</li>
+<li><b>Lier</b> : toucher une note puis la suivante sur la même corde. Case plus haute = h (hammer), plus basse = p (pull). Toucher le lien le passe en glissé.</li>
+<li><b>Tenir</b> : la note sonne jusqu'à la suivante sur sa corde (un trait).</li>
+<li><b>Étouffer</b> : un × sur la corde (note étouffée ou frappe).</li>
+<li><b>Coller une tab</b> : tu colles une tablature trouvée sur internet, Médi la pose sur les cordes, une note par case. Tu retouches ensuite.</li>
+</ul></div>
+<div class="phone" id="ph">
+<div class="ph-h"><span class="x">‹</span><h3>Modifier</h3></div>
+<div class="part">
+<div class="pn"><h3>Partie 1</h3><span class="pill">Arpège</span></div>
+<div class="acc" id="acc"></div>
+<svg class="tab" id="tab" aria-label="Arpège sur six cordes, touche pour poser des notes"></svg>
+<div class="frets hid" id="fr"></div>
+<div class="tools"><button class="hat" id="hat" aria-label="Changer d'outil"><span class="hc" id="hc"></span><span class="mm" id="m1"></span></button>
+<div class="tl"><div class="nm" id="tn"></div><div class="ds" id="td"></div><div class="chips" id="ch"></div></div></div>
+</div>
+<div class="row2"><button class="btn g" id="paste">Coller une tab</button><button class="btn g" id="plus">+ une mesure</button></div>
+<div class="bulle" id="say"></div>
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sh"><h3 style="margin:2px 4px 10px">Coller une tab</h3>
+<textarea id="ta" spellcheck="false" aria-label="Tablature à coller"></textarea>
+<div class="row2"><button class="btn g" id="shx">Annuler</button><button class="btn" id="sho">Médi la pose</button></div></div>
+</div>
+</section>
+
+<section class="grid">
+<div><h2>B. Le rythme, un seul ajout</h2>
+<p class="sub">Le rythme à la main R1 ne change pas. Médi porte un outil de plus : <b>Basse</b> = seulement la corde grave de l'accord (6 fiches : Sweet Home Alabama, Ai Se Eu Te Pego, Riptide…). « Stop » se note déjà avec Claqué.</p>
+<p class="sub">Deux accords dans une mesure (Wonderwall, Free Fallin', Les copains d'abord…) : c'est déjà « Caler les accords » sur les flèches. Je l'apprends à l'agent, rien à ajouter.</p></div>
+<div class="phone">
+<div class="part">
+<div class="pn"><h3>Rythme</h3><span class="pill">G · C</span></div>
+<div class="rg" id="rg"></div>
+<div class="beats"><span>1</span><span>et</span><span>2</span><span>et</span><span>3</span><span>et</span><span>4</span><span>et</span></div>
+<div class="tools"><button class="hat" id="hat2" aria-label="Changer d'outil"><span class="hc" id="hc2"></span><span class="mm" id="m2"></span></button>
+<div class="tl"><div class="nm" id="tn2"></div><div class="ds" id="td2"></div><div class="chips" id="ch2"></div></div></div>
+</div></div>
+</section>
+
+<section class="card"><h2>À trancher</h2>
+<ol class="q">
+<li><b>Serrer</b> une case pour deux notes rapides (sans parler de croches) : oui ? <span class="reco">Ma reco : oui, c'est la limite n° 1 (12 fiches).</span></li>
+<li><b>Lier</b> : h / p choisi tout seul selon la case, toucher le lien pour un glissé : oui ? <span class="reco">Oui.</span></li>
+<li><b>Tenir</b> une note : oui, ou on laisse « une note tient jusqu'à la suivante » ? <span class="reco">Oui, c'est petit.</span></li>
+<li><b>Étouffer</b> (×) dans l'arpège : oui ? <span class="reco">Oui.</span></li>
+<li><b>Coller une tab</b> : oui ? <span class="reco">Oui, utile à tout le monde, pas seulement à l'agent.</span></li>
+<li><b>Basse</b> dans le rythme : oui ? <span class="reco">Oui.</span></li>
+<li>Un <b>tempo par partie</b> (intro lente puis morceau : 4 fiches) : maintenant ou plus tard ? <span class="reco">Plus tard.</span></li>
+<li>Laissés de côté : ukulélé, deux guitares en même temps, « répéter ×4 » (refusé le 03/12). D'accord ?</li>
+</ol>
+<p class="note">Maquette : rien n'est codé. Ce qu'on pose ici ne s'enregistre pas.</p></section>
+</main>
+<script>
+{
+const BODY='M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z';
+const medi=(s,c='#ff8a2a')=>`<svg width="${s}" height="${Math.round(s*250/240)}" viewBox="-20 -10 240 250" aria-hidden="true"><g transform="rotate(-14 100 110)"><path d="${BODY}" fill="${c}"/><rect x="72" y="64" width="20" height="42" rx="10" fill="#121014"/><rect x="124" y="64" width="20" height="42" rx="10" fill="#121014"/></g></svg>`;
+const $=id=>document.getElementById(id);
+$('m0').innerHTML=medi(64);$('m1').innerHTML=medi(44);$('m2').innerHTML=medi(44);
+const bar=(n,t,w,ok,max)=>`<div class="bar${ok?' ok':''}"><div class="t"><i style="width:${n/max*100}%"></i><span>${t}${w?`<div class="who">${w}</div>`:''}</span></div><b>${n}</b></div>`;
+$('b1').innerHTML=[[12,'Arpège : notes plus rapides que la case','Seven Nation Army, Good Riddance, Running Up That Hill, Lost Woods…'],[5,'Arpège : notes tenues','Bella Ciao, Can’t Help Falling In Love, Song of Storms…'],[4,'Arpège : hammer, pull, glissé','Chubina, Song of Storms, Petit Génie, Last Night'],[6,'Rythme : la basse seule, puis on gratte','Sweet Home Alabama, Ai Se Eu Te Pego, Riptide…'],[3,'Tab sans rythme (seulement en texte)','Let Her Go, Tired of Being Sorry, Goo Goo Muck'],[2,'Arpège : notes étouffées, frappes','Blue Bird, Chubina']].map(x=>bar(x[0],x[1],x[2],0,12)).join('');
+$('b2').innerHTML=[[9,'2 accords dans une mesure → déjà : caler sur les flèches','Wonderwall, Free Fallin’, Let Her Go…'],[4,'Le tempo change en cours de morceau','Hakuna Matata, All I Want For Christmas…'],[3,'Ukulélé'],[2,'« Stop » → déjà : Claqué'],[2,'Deux guitares, deux capos'],[1,'Répéter ×4 (refusé le 03/12)']].map(x=>bar(x[0],x[1],x[2],1,12)).join('');
+
+/* ── l'arpège ── */
+const ST=['e','B','G','D','A','E'],TH=[1,1.3,1.6,2.1,2.6,3.1],SPM=8;
+// une case = {sub:1|2, sl:[{s:{f,x,h}}]} ; liens [{a:[c,k,s],b:[c,k,s],t}]
+const mk=()=>({sub:1,sl:[{}]});
+let C=Array.from({length:16},mk),L=[],tool='note',sel=null,pend=null,lastF=0;
+const put=(c,k,s,f)=>{C[c].sl[k][s]={f}};
+[[0,5,0],[1,3,2],[2,2,0],[3,1,0],[4,0,0],[5,1,0],[6,2,0],[7,3,2],[8,4,0],[9,3,2],[10,2,0],[11,2,2],[13,1,0],[14,3,2]].forEach(([c,s,f])=>put(c,0,s,f));
+C[12]={sub:2,sl:[{1:{f:0}},{1:{f:1}}]};C[14].sl[0][3].h=1;
+L.push({a:[10,0,2],b:[11,0,2],t:'h'});
+const TOOLS=[['note','Note','poser une note, puis sa case en bas','<circle cx="10" cy="10" r="5.5" fill="currentColor"/>'],
+['vite','Serrer','deux notes rapides dans une case','<path d="M4 4v12M10 4v12M16 4v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],
+['lier','Lier','une note, puis la suivante','<path d="M3 13Q10 3 17 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'],
+['tenir','Tenir','la note sonne jusqu’à la suivante','<circle cx="5" cy="10" r="3.5" fill="currentColor"/><path d="M8 10h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'],
+['x','Étouffer','un × sur la corde','<path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'],
+['gomme','Gomme','retirer','<path d="M3 14l6-9 5 3.4-6 9H4.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>']];
+const NEW={vite:1,lier:1,tenir:1,x:1};
+function setTool(t,box,hat){const T=TOOLS.find(x=>x[0]===t);tool=t;$('hc').innerHTML=`<svg viewBox="0 0 20 20">${T[3]}</svg>`;$('tn').textContent=T[1];$('td').textContent=T[2];
+$('ch').innerHTML=TOOLS.map(x=>`<button class="${x[0]===t?'on':''}${NEW[x[0]]?' new':''}" data-t="${x[0]}">${x[1]}</button>`).join('');pend=null;if(t!=='note'){sel=null;$('fr').classList.add('hid')}draw();}
+$('hat').onclick=()=>{const i=TOOLS.findIndex(x=>x[0]===tool),h=$('hat');h.classList.remove('spin');void h.offsetWidth;h.classList.add('spin');setTool(TOOLS[(i+1)%TOOLS.length][0])};
+$('ch').onclick=e=>{const b=e.target.closest('button');if(b)setTool(b.dataset.t)};
+$('fr').innerHTML=Array.from({length:13},(_,i)=>`<button data-f="${i}">${i}</button>`).join('');
+$('fr').onclick=e=>{const b=e.target.closest('button');if(!b||!sel)return;const n=C[sel[0]].sl[sel[1]][sel[2]];if(n){n.f=+b.dataset.f;delete n.x;lastF=n.f}draw()};
+const say=(t)=>{$('say').innerHTML=`${medi(34)}<p>${t}</p>`};
+say('Touche les cordes pour poser des notes. Médi porte l’outil : touche-le pour en changer.');
+// géométrie
+let G={};
+const pick=(x,y,f,on,small)=>{const s=small?.072:.088;return `<g transform="translate(${x} ${y})"><g transform="scale(${s}) translate(-100 -112) rotate(-14 100 110)"><path d="${BODY}" fill="${on?'#ff8a2a':'#f6f1ea'}"/></g><text x="0" y="${small?3.6:4.2}" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="${small?10.5:12.5}" fill="#121014">${f}</text></g>`};
+function slotX(c,k){const m=Math.floor(c/SPM),i=c%SPM,x0=G.l+i*G.cw;const cc=C[c];return {x:cc.sub===2?x0+G.cw*(k?.72:.28):x0+G.cw/2,y0:G.t+m*G.mh,m}}
+function chords(){const cs=[];for(let m=0;m*SPM<C.length;m++){const fr={};for(let c=m*SPM;c<(m+1)*SPM;c++)C[c].sl.forEach(o=>{for(const s in o)if(!o[s].x&&!(s in fr))fr[s]=o[s].f});
+ cs.push(fr[1]===1?'Am':fr[1]===3&&fr[5]===3?'G':fr[3]===2&&fr[4]===2||fr[5]===0?'Em':Object.keys(fr).length?'Em':'·')}return cs}
+function draw(){const sv=$('tab'),W=sv.clientWidth||350,M=Math.ceil(C.length/SPM);
+G={l:16,t:14,gap:22,cw:(W-24)/SPM,mh:6*22+22};const H=G.t+M*G.mh-10;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.setAttribute('height',H);
+let h='';
+for(let m=0;m<M;m++){const y0=G.t+m*G.mh;
+ for(let c=m*SPM;c<(m+1)*SPM;c++){const x0=G.l+(c%SPM)*G.cw;if(C[c].sub===2)h+=`<rect x="${x0+2}" y="${y0-9}" width="${G.cw-4}" height="${5*G.gap+18}" rx="9" fill="rgba(255,138,42,.10)"/>`;if((c%SPM)%2===0)h+=`<text x="${x0+G.cw/2}" y="${y0+5*G.gap+21}" text-anchor="middle" fill="#a19ca8" font-size="10.5" font-family="Inter">${(c%SPM)/2+1}</text>`}
+ ST.forEach((n,s)=>{const y=y0+s*G.gap;h+=`<text x="4" y="${y+3.5}" fill="#a19ca8" font-size="10" font-family="Inter" text-anchor="start">${n}</text><line x1="${G.l}" x2="${W-8}" y1="${y}" y2="${y}" stroke="#6d6873" stroke-width="${TH[s]}"/>`});
+ h+=`<line x1="${W-8}" x2="${W-8}" y1="${y0}" y2="${y0+5*G.gap}" stroke="#6d6873" stroke-width="2"/>`;}
+// tenues
+C.forEach((cc,c)=>cc.sl.forEach((o,k)=>{for(const s in o)if(o[s].h){const p=slotX(c,k),y=p.y0+s*G.gap;let end=null;
+ for(let d=c;d<(p.m+1)*SPM&&end===null;d++)C[d].sl.forEach((oo,kk)=>{if(end===null&&(d>c||kk>k)&&oo[s])end=slotX(d,kk).x-11});
+ h+=`<line x1="${p.x}" x2="${end??G.l+SPM*G.cw-4}" y1="${y}" y2="${y}" stroke="#ff8a2a" stroke-width="4" stroke-linecap="round" opacity=".75"/>`}}));
+// liens
+L.forEach(l=>{const a=slotX(l.a[0],l.a[1]),b=slotX(l.b[0],l.b[1]),y=a.y0+l.a[2]*G.gap;if(l.t==='s'){h+=`<line x1="${a.x+7}" y1="${y+6}" x2="${b.x-7}" y2="${y-6}" stroke="#ff8a2a" stroke-width="2.4" stroke-linecap="round"/>`}else{h+=`<path d="M${a.x+4} ${y-9}Q${(a.x+b.x)/2} ${y-22} ${b.x-4} ${y-9}" fill="none" stroke="#ff8a2a" stroke-width="2.2" stroke-linecap="round"/><text x="${(a.x+b.x)/2}" y="${y-19}" text-anchor="middle" font-size="11" font-weight="700" fill="#ff8a2a" font-family="Inter">${l.t}</text>`}});
+// notes
+C.forEach((cc,c)=>cc.sl.forEach((o,k)=>{for(const s in o){const p=slotX(c,k),y=p.y0+s*G.gap,n=o[s];const on=sel&&sel[0]===c&&sel[1]===k&&sel[2]==s||pend&&pend[0]===c&&pend[1]===k&&pend[2]==s;
+ h+=n.x?`<g transform="translate(${p.x} ${y})"><circle r="9" fill="${on?'#ff8a2a':'#28252c'}"/><path d="M-4 -4l8 8M4 -4l-8 8" stroke="#f6f1ea" stroke-width="2.2" stroke-linecap="round"/></g>`:pick(p.x,y,n.f,on,cc.sub===2)}}));
+sv.innerHTML=h;$('acc').innerHTML=chords().map(c=>`<span>${c}</span>`).join('');}
+$('tab').addEventListener('pointerdown',e=>{const r=$('tab').getBoundingClientRect(),vb=$('tab').viewBox.baseVal,x=(e.clientX-r.left)*vb.width/r.width,y=(e.clientY-r.top)*vb.height/r.height;
+ const m=Math.floor((y-G.t+G.gap)/G.mh),i=Math.floor((x-G.l)/G.cw);if(i<0||i>=SPM||m<0)return;const c=m*SPM+i;if(c>=C.length)return;
+ const s=Math.max(0,Math.min(5,Math.round((y-(G.t+m*G.mh))/G.gap))),cc=C[c],k=cc.sub===2&&(x-G.l-i*G.cw)>G.cw/2?1:0,o=cc.sl[k],n=o[s];
+ if(tool==='note'){if(!n)o[s]={f:lastF};else delete o[s].x;sel=[c,k,s];$('fr').classList.remove('hid');[...$('fr').children].forEach(b=>b.classList.toggle('on',+b.dataset.f===o[s].f));}
+ else if(tool==='vite'){if(cc.sub===1){cc.sub=2;cc.sl=[cc.sl[0],{}];say('La case est coupée en deux : deux notes rapides. Touche-la encore pour la remettre entière.')}else{cc.sub=1;cc.sl=[Object.assign({},cc.sl[1],cc.sl[0])];L=L.filter(l=>l.a[0]!==c&&l.b[0]!==c)}}
+ else if(tool==='lier'){const hit=L.findIndex(l=>(l.a[0]===c&&l.a[1]===k||l.b[0]===c&&l.b[1]===k)&&l.a[2]===s);
+  if(!n){pend=null}else if(!pend){if(hit>=0&&L[hit].b[0]===c&&L[hit].b[1]===k){L[hit].t=L[hit].t==='s'?(o[s].f>C[L[hit].a[0]].sl[L[hit].a[1]][s].f?'h':'p'):'s';say(L[hit].t==='s'?'Glissé.':'De nouveau un '+(L[hit].t==='h'?'hammer.':'pull.'))}else{pend=[c,k,s];say('Maintenant la note suivante, sur la même corde.')}}
+  else{const a=C[pend[0]].sl[pend[1]][s];if(pend[2]===s&&a&&c*2+k>pend[0]*2+pend[1]){const t=n.f>a.f?'h':n.f<a.f?'p':'s';L=L.filter(l=>!(l.a[0]===pend[0]&&l.a[1]===pend[1]&&l.a[2]===s));L.push({a:pend,b:[c,k,s],t});say(t==='h'?'Hammer : la case monte. Touche la 2e note pour un glissé.':t==='p'?'Pull : la case descend. Touche la 2e note pour un glissé.':'Glissé.')}else say('Il faut une note plus loin, sur la même corde.');pend=null}}
+ else if(tool==='tenir'){if(n){n.h=!n.h;if(n.h)say('Elle sonne jusqu’à la note suivante sur sa corde.')}}
+ else if(tool==='x'){if(n&&n.x)delete o[s];else o[s]={f:'',x:1}}
+ else if(tool==='gomme'){if(n){delete o[s];L=L.filter(l=>!((l.a[0]===c&&l.a[1]===k||l.b[0]===c&&l.b[1]===k)&&l.a[2]===s))}}
+ draw();});
+$('plus').onclick=()=>{for(let i=0;i<SPM;i++)C.push(mk());draw()};
+const SAMPLE=`e|-------0-------0-------0-------0-|
+B|-----1---1-----1---1-----3h5---3-|
+G|---2-------2-------2-------------|
+D|-2-------------2-------0---------|
+A|---------------------------------|
+E|-----------------------3---------|`;
+const open=v=>{$('sh').classList.toggle('on',v);$('dim').classList.toggle('on',v)};
+$('paste').onclick=()=>{$('ta').value=SAMPLE;open(true)};$('shx').onclick=$('dim').onclick=()=>open(false);
+$('sho').onclick=()=>{const rows={};$('ta').value.split('\n').forEach(l=>{const m=/^\s*([eBGDAE])\s*\|?(.*)$/.exec(l);if(m)rows[m[1]]=m[2]});
+ const map={e:0,B:1,G:2,D:3,A:4,E:5},ev={},lk=[];
+ for(const k in map){const t=rows[k];if(t==null)continue;for(let i=0;i<t.length;i++){if(/\d/.test(t[i])){let j=i;while(j+1<t.length&&/\d/.test(t[j+1])&&j-i<1)j++;(ev[i]=ev[i]||{})[map[k]]=+t.slice(i,j+1);if(/[hp\/]/.test(t[i-1]||'')&&i>1)lk.push({col:i,s:map[k],t:t[i-1]==='/'?'s':t[i-1]});i=j}}}
+ const cols=Object.keys(ev).map(Number).sort((a,b)=>a-b);if(!cols.length){say('Je ne trouve pas de tablature là-dedans.');return}
+ C=[];L=[];const idx={};cols.forEach((col,n)=>{idx[col]=n;const cc=mk();for(const s in ev[col])cc.sl[0][s]={f:ev[col][s]};C.push(cc)});
+ while(C.length%SPM)C.push(mk());
+ lk.forEach(l=>{const b=idx[l.col];let a=-1;for(let n=b-1;n>=0;n--)if(C[n].sl[0][l.s]){a=n;break}if(a>=0)L.push({a:[a,0,l.s],b:[b,0,l.s],t:l.t})});
+ open(false);sel=null;$('fr').classList.add('hid');draw();say(`J’ai posé ${cols.length} notes, une par case. Serre ou tiens celles qui vont plus vite ou plus longtemps.`)};
+setTool('note');addEventListener('resize',draw);
+
+/* ── le rythme ── */
+const R=['d','','d','u','','u','d','u'],RT=[['coup','Coup','bas sur un temps, haut entre deux','<path d="M10 3v13M5 11l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'],
+['fort','Fort','le coup accentué','<path d="M10 3v13M5 11l5 5 5-5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'],
+['b','Basse','seulement la corde grave','<path d="M10 9v7M6.5 12.5L10 16l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="5" r="2.6" fill="currentColor"/>'],
+['x','Claqué','cordes étouffées, ou « stop »','<path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'],
+['gomme','Gomme','retirer un coup','<path d="M3 14l6-9 5 3.4-6 9H4.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>']];
+let rt='b';R[0]='b';
+const AR={d:'<svg viewBox="0 0 16 30"><path d="M8 3v22M3 20l5 5.5 5-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+u:'<svg viewBox="0 0 16 30"><path d="M8 27V5M3 10l5-5.5 5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+D:'<svg viewBox="0 0 16 30"><path d="M8 3v22M3 20l5 5.5 5-5.5" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+b:'<svg viewBox="0 0 16 30" style="color:#ff8a2a"><circle cx="8" cy="8" r="3.4" fill="currentColor"/><path d="M8 13v12M3.5 21l4.5 4.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+x:'<svg viewBox="0 0 16 30"><path d="M3 10l10 10M13 10L3 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'};
+function rDraw(){$('rg').innerHTML=R.map((v,i)=>`<button data-i="${i}" aria-label="Case ${i+1}">${AR[v]||''}</button>`).join('');const T=RT.find(x=>x[0]===rt);$('hc2').innerHTML=`<svg viewBox="0 0 20 20">${T[3]}</svg>`;$('tn2').textContent=T[1];$('td2').textContent=T[2];$('ch2').innerHTML=RT.map(x=>`<button class="${x[0]===rt?'on':''}${x[0]==='b'?' new':''}" data-t="${x[0]}">${x[1]}</button>`).join('')}
+$('rg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;R[i]=rt==='coup'?(i%2?'u':'d'):rt==='fort'?'D':rt==='b'?'b':rt==='x'?'x':'';rDraw()};
+$('hat2').onclick=()=>{const i=RT.findIndex(x=>x[0]===rt),h=$('hat2');h.classList.remove('spin');void h.offsetWidth;h.classList.add('spin');rt=RT[(i+1)%RT.length][0];rDraw()};
+$('ch2').onclick=e=>{const b=e.target.closest('button');if(b){rt=b.dataset.t;rDraw()}};
+rDraw();
+}
+</script>
+</body></html>
