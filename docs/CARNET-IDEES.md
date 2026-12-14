@@ -48,7 +48,13 @@ Idées sorties des discussions avec Lucas (03-04/12/2026). Rien n'est décidé i
 ## Ce qui pourrait être payant (idées, monétisation à la toute fin)
 - Fiches payantes, seulement sur ce qui n'appartient à personne (voir plus haut).
 - Habits de Médi (maquettes M1-M3 du 08/12, prix d'exemple seulement).
+- Export vidéo amélioré : voir aussi « Partenariats avec les créateurs de tutos » plus bas (même chantier).
 - Export vidéo (ajouté par Lucas le 08/12) : retirer le filigrane Médi (« Médi en signature ») de la vidéo exportée ; plusieurs options d'exportation en plus (formats, qualité, encadrés d'accords…). La version gratuite garde Médi en signature et les réglages de base.
+
+## Partenariats avec les créateurs de tutos (idée de Lucas, 14/12, à retrouver avec l'export V1.5)
+- L'idée : contacter des créateurs de tutos guitare, leur demander de reprendre leur vidéo avec un habillage Médi (accords qui défilent, Médi en signature) et la publier sur nos comptes ; en échange, leur tuto est mis en avant dans l'appli (Tutos, page du morceau), donc plus vu.
+- Dépend de l'export vidéo refait (V1.5, `docs/AVANT-SORTIE.md`) : Médi bien intégré, accords lisibles, sinon ça ne vend rien.
+- Avis de Claude : bonne idée si on la fait petit et proprement. Accord écrit du créateur pour chaque vidéo (jamais sans), viser les petits et moyens créateurs (5 000 à 100 000 abonnés, qui répondent), tester avec 5 à 10 avant d'y passer du temps. Variante plus forte : la publication en collaboration Instagram (la vidéo apparaît sur leur compte ET le nôtre), leur public voit Médi. À mesurer : vues et téléchargements par vidéo ; si rien après 5 vidéos, on arrête.
 
 ## Chantiers de finalisation (ordre proposé)
 1. Corriger les points bloquants de l'appli : onglets TikTok / Instagram simulés, clé YouTube à saisir, mentions « bientôt », badge et lien Apple près des pochettes, pages légales.
