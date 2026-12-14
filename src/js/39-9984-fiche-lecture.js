@@ -49,7 +49,7 @@ const FLR_AR = up => `<svg class="ar" width="14" height="24" viewBox="0 0 14 24"
 function flrCells(rh) {
   rh = rhNorm(JSON.parse(JSON.stringify(rh))); if (!rh || !rh.cells.length) return '';
   const per = rhPerBar(rh.mes, rh.res);
-  return rh.cells.map((c, k) => (k && k % per === 0 ? '<i class="sep"></i>' : '') + `<span class="cell">${!c ? '<span class="rest"></span>' : c.d === 'X' ? '<svg class="ar" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>' : (c.d === 'B' ? FLR_B : FLR_AR(c.d === 'U'))}</span>`).join('');
+  return rh.cells.map((c, k) => (k && k % per === 0 ? '<i class="sep"></i>' : '') + `<span class="cell">${!c ? '<span class="rest"></span>' : c.d === 'X' ? '<svg class="ar" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>' : FLR_AR(c.d === 'U')}</span>`).join('');
 }
 // … ou l'arpège (maquette 3 « les vraies cordes », choix de Lucas du 02/12) : six cordes à leur épaisseur, une note = un petit médiator
 function flrArpHTML(p) {

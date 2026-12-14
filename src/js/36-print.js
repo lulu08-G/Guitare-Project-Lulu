@@ -227,7 +227,6 @@ function pRhBlocks(rh, mini, arrows) {   // arrows : des flèches ↓ ↑ à la 
     s += `<rect class="${lk ? 'pfr-lk' : 'pfr-b'}" x="${pF(x0)}" y="0" width="${pF(x1 - x0)}" height="${H}" rx="${mini ? 7 : 10}"/>`;
     for (let c = k.s; c <= k.e; c++) {
       const cell = rh.cells[c], x = X(c), my = H / 2;
-      if (cell.d === 'B') { const k2 = mini ? .7 : 1, h = 4 * k2; s += `<circle class="pfr-bd" cx="${pF(x)}" cy="${pF(my - 7 * k2)}" r="${pF(2.6 * k2)}"/><path class="pfr-ar" d="M${pF(x)} ${pF(my - 2 * k2)}V${pF(my + 9 * k2)}M${pF(x - h)} ${pF(my + 9 * k2 - h)}L${pF(x)} ${pF(my + 9 * k2)}L${pF(x + h)} ${pF(my + 9 * k2 - h)}"/>`; continue; }
       if (cell.d === 'X') { const r = mini ? 3.5 : 5; s += `<path class="pfr-x" d="M${pF(x - r)} ${pF(my - r)}L${pF(x + r)} ${pF(my + r)}M${pF(x + r)} ${pF(my - r)}L${pF(x - r)} ${pF(my + r)}"/>`; continue; }
       const a = amp(cell.a), bw = (3.6 + 2.4 * a) * (mini ? .8 : 1), bh = (10 + 22 * a) * (mini ? .7 : 1);
       if (arrows) { const up = cell.d === 'U', y0 = my - bh / 2, y1 = my + bh / 2, tip = up ? y0 : y1, h = (mini ? 3.4 : 4.6), sg = up ? 1 : -1;
