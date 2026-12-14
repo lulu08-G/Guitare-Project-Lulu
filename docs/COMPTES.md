@@ -13,7 +13,7 @@ Le mot de passe de la base, la clé secrète (`service_role` / `sb_secret_…`),
 | Adresses de retour (Site URL, Redirect URLs) | Fait |
 | Envoi des e-mails par le Gmail de l'appli (SMTP) | Fait (14/12) |
 | Modèles d'e-mail « Ton code Médi » | Fait (14/12) |
-| Connexion Google | **À faire par toi** : étape B |
+| Connexion Google | Fait (14/12), à essayer |
 | Page Confidentialité, retour de Google dans l'appli Android | Plus tard, avant les stores |
 
 **Ce que je peux faire seul** : un jeton d'accès Supabase est rangé dans les secrets de cet environnement, je peux donc changer les réglages du projet moi-même (modèles d'e-mail, adresses, durées, tables). Tu n'as plus d'allers-retours à faire pour ça. Je ne fais à ta place que ce qui ne demande **aucun mot de passe** : le mot de passe du Gmail et le secret Google, c'est toi qui les tapes dans Supabase.
