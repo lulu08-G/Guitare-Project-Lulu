@@ -21,7 +21,8 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- 16/12 : Partager › Médi (liens de TikTok, Instagram, YouTube ; vidéos et audios de la galerie) -->
+
+            <!-- 15/12 : Partager › Médi (un lien de YouTube, TikTok, Instagram, ou une vidéo / un son du téléphone) : MediPlugin.partage() -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />

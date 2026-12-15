@@ -8690,7 +8690,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '7c358f1f';
+const GM_VER = '6e304f81';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 function erApp() {
@@ -8759,6 +8759,30 @@ document.addEventListener('pointerdown', e => {
    dans le navigateur, tout reste comme avant. Les fonctions du téléphone (rappels, note, place…) passeront par ici. ═══ */
 const natif = () => { try { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch (e) { return false; } };
 if (natif()) document.documentElement.classList.add('natif');
+
+/* 15/12 : le navigateur de l'appli Android n'a ni menu Partager, ni téléchargement, ni impression. Tout fichier qui sort
+   de l'appli (image ou vidéo d'une fiche, sauvegarde) passe par le menu Partager du téléphone (MediPlugin fichier / envoyer). */
+async function natEnvoi(blob, name, title) {
+  try {
+    const P = (m, o) => window.Capacitor.nativePromise('Medi', m, o), N = 524286;   // multiple de 3 : les morceaux de base64 se recollent
+    for (let i = 0; i === 0 || i < blob.size; i += N) {
+      const u = new Uint8Array(await blob.slice(i, i + N).arrayBuffer()); let b = '';
+      for (let j = 0; j < u.length; j += 32768) b += String.fromCharCode.apply(null, u.subarray(j, j + 32768));
+      await P('fichier', {nom: name, b64: btoa(b), debut: i === 0});
+    }
+    await P('envoyer', {nom: name, type: blob.type || 'application/octet-stream', titre: title || ''});
+    return true;
+  } catch (e) { return false; }
+}
+// enregistrer un fichier : un téléchargement dans le navigateur, le menu Partager dans l'appli
+function gmSave(blob, name) {
+  if (natif()) return natEnvoi(blob, name);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  return Promise.resolve(true);
+}
+// imprimer (PDF) : la fenêtre du navigateur, ou celle du téléphone dans l'appli
+function gmPrint() { if (natif()) return window.Capacitor.nativePromise('Medi', 'imprimer', {nom: document.title}).catch(() => {}); window.print(); }
 /* ═══════ SVG: CHORD DIAGRAM ═══════ */
 function chordSVG(ch, opt) {
   opt = opt || {};
@@ -16600,7 +16624,7 @@ function doPrint() {
   const t0 = document.title, one = selIds.size === 1 && sheets.find(x => selIds.has(x.id));
   document.title = printOpts.fmt === 'liv' ? 'Mon livret de guitare' : one ? one.title + (one.artist && one.artist !== '—' ? ' - ' + one.artist : '') : 'Mes fiches de guitare';
   window.addEventListener('afterprint', () => { document.title = t0; }, {once: true});
-  setTimeout(() => { window.print(); if (!selMode && selIds.size) { selIds.clear(); renderHome(); } }, 150);
+  setTimeout(() => { gmPrint(); if (!selMode && selIds.size) { selIds.clear(); renderHome(); } }, 150);
 }
 /* Façon de jouer imprimée (26/11, choix de Lucas après 4 planches de croquis) :
    le rythme = des blocs là où ça gratte (les pauses les séparent), une flèche par coup, plus haute si le coup
@@ -16691,10 +16715,7 @@ function exportSel() {
     const c = clone(s); delete c.media; delete c.tabImage; (c.parts||[]).forEach(p => { delete p.rec; delete p.recAlt; }); return c; // media blobs stay local
   });
   const blob = new Blob([JSON.stringify({app:'gms', v:2, sheets:list}, null, 2)], {type:'application/json'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `cahier-guitare-${list.length}-fiches.json`;
-  a.click(); URL.revokeObjectURL(a.href);
+  gmSave(blob, `cahier-guitare-${list.length}-fiches.json`);
   toast(`${list.length} fiche${list.length > 1 ? 's' : ''} exportée${list.length > 1 ? 's' : ''}, sans les médias`);
 }
 // un fichier importé peut venir de n'importe où : on n'en garde qu'une fiche bien formée (textes en texte, listes en listes, liens en http(s))
@@ -16742,10 +16763,8 @@ async function backupAll() {
     for (const m of await DB.all('media')) media.push({id: m.id, type: m.type || (m.blob && m.blob.type) || '', data: m.blob ? await blobToData(m.blob) : null});
     const data = {app: 'gms', v: 3, kind: 'backup', at: new Date().toISOString(), sheets: sheets.map(clone), media};
     if (TM_PRET && TME) data.perso = TME;   // « Ton Médi » (mode test) : les pièces gagnées suivent la sauvegarde
-    const a = document.createElement('a'), d = new Date();
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type: 'application/json'}));
-    a.download = `guitare-sauvegarde-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    const d = new Date();
+    await gmSave(new Blob([JSON.stringify(data)], {type: 'application/json'}), `guitare-sauvegarde-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`);
     LS.set('gms_backup_at', Date.now()); LS.set('gms_backup_n', sheets.length);
     toast(`Sauvegarde prête : ${sheets.length} fiche${sheets.length > 1 ? 's' : ''}`); renderHome();
   } catch (e) { toast('La sauvegarde a échoué', true); }
@@ -22448,6 +22467,7 @@ function shClose() { const m = $('sh-pop'); if (m) m.classList.remove('on'); }
 
 /* ── Envoyer un fichier : le menu Partager du téléphone, sinon un téléchargement ── */
 async function shSend(blob, name, title) {
+  if (natif()) { if (!await natEnvoi(blob, name, title)) toast('Je n’ai pas pu ouvrir le menu Partager.', true); return true; }   // 15/12 : l'appli Android
   const f = new File([blob], name, {type: blob.type});
   try {
     if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f], title}); return true; }
@@ -31582,6 +31602,23 @@ function vqSet(k, b) {
       + (natif() ? `<button type="button" class="shv-sw sn-sw nt-store" onclick="natCall('store')"><span><b>Noter l’appli</b><small>Ouvre la page de Médi sur le Play Store</small></span></button>` : '');
   };
 }
+
+/* ═══ 15/12 : Partager › Médi dans l'appli Android. Le navigateur passe par le manifeste et sw.js ; l'appli n'a ni l'un
+   ni l'autre : Android lui remet le lien ou le fichier (AndroidManifest.xml, MediPlugin.partage), et la suite est la même
+   (prcOpen, 39-99999999-partage-recu.js). ═══ */
+async function prcNat() {
+  const r = await natCall('partage');
+  if (!r || !(r.text || r.title || r.path)) { if (r && r.err) toast('Je n’ai pas réussi à lire ce fichier.', true); return; }
+  const sh = {url: '', text: r.text || '', title: r.title || ''};
+  if (r.path) try {
+    const b = await (await fetch(window.Capacitor.convertFileSrc(r.path))).blob();
+    sh.file = r.type && !/^(video|audio)\//.test(b.type || '') ? new Blob([b], {type: r.type}) : b; sh.type = r.type;
+    sh.text = ''; sh.title = '';
+  } catch (e) { toast('Je n’ai pas réussi à lire ce fichier.', true); return; }
+  prcOpen(sh);
+}
+natOn('partage', prcNat);
+{ const _si = gmsShareIn; gmsShareIn = async function () { await _si.apply(this, arguments); if (natif()) prcNat(); }; }
 /* ═══════ Le carnet synchronisé (11/12, point 2 de docs/SUPABASE-SUITE.md) ═══════
    Connecté, tout le carnet est sauvegardé sur le compte à chaque changement et arrive en temps réel sur les autres téléphones.
    Mode test seulement tant que Lucas n'a pas essayé (sbOn exige IS_TEST).
@@ -31991,8 +32028,8 @@ addEventListener('resize', () => { if (document.querySelector('.tum-s')) tumFit(
 /* ═══ 16/12, PARTAGER › MÉDI DANS L'APPLI ANDROID + LE VRAI TITRE D'UNE VIDÉO INSTAGRAM (retour de Lucas) ═══
    « J'ai juste une nouvelle fiche, pas le tuto comme avant, et le titre s'appelle Découvrez cette vidéo. »
    1. Instagram partage « Découvrez cette vidéo » + un lien court (instagram.com/share/…) : cette phrase n'est jamais un titre.
-   2. Dans l'appli Android, le partage arrive par MediPlugin (partage(), événement « partage ») et le lien court est suivi
-      depuis le téléphone (lien({u})) : Instagram refuse nos serveurs, pas un téléphone. On récupère aussi la légende
+   2. Dans l'appli Android (le partage arrive par prcNat, 39-99999999-zstores.js), le lien court est suivi
+      depuis le téléphone (MediPlugin.lien({u})) : Instagram refuse nos serveurs, pas un téléphone. On récupère aussi la légende
       de la vidéo, d'où Médi devine le morceau. Sur le web, rien ne change (fonction Supabase « lien »). ═══ */
 const PRC_BLA = /d[ée]couvre[zs]? cette (vid[ée]o|publication|reel)|regarde[zs]? cette|voici une vid[ée]o|check out this|see this (video|reel|post)|watch this|shared a (post|reel|video)|a partag[ée]|sur instagram$|on instagram$/i;
 const _prcGuess0 = prcGuess;
@@ -32037,25 +32074,6 @@ prcOpen = async function (sh) {
   if (g && i && !i.dataset.touched) { sh.guess = g; delete i.dataset.auto; i.value = g; prcHint(); }
   const c = document.querySelector('#prc .prc-cd .t'); if (c) c.textContent = sh.vt;
 };
-
-/* ce qui arrive par Partager › Médi dans l'appli Android */
-async function prcNatIn(o) {
-  if (!o || !(o.text || o.title || o.url || o.file)) return;
-  const sh = {url: o.url || '', text: o.text || '', title: o.title || ''};
-  if (o.file) {
-    try {
-      const b = await (await fetch(window.Capacitor.convertFileSrc(o.file))).blob();
-      sh.file = o.type && b.type !== o.type ? new Blob([b], {type: o.type}) : b;
-      sh.type = o.type || b.type;
-    } catch (e) { toast('Je n’ai pas pu lire ce fichier.', true); return; }
-  }
-  prcOpen(sh);
-}
-if (natif()) {
-  natOn('partage', prcNatIn);
-  const _gmsShareIn0 = gmsShareIn;
-  gmsShareIn = async function () { await _gmsShareIn0(); prcNatIn(await natCall('partage')); };
-}
 /* ═══ 15/12 : les rappels (maquette « Ce qui manquait », RP1-RP7, https://claude.ai/artifact/89eAtxwjVidPnxn7PtEkVU ;
    Lucas : « code la maquette », conseils pris par défaut). Appli Android seulement (notifications locales, sans serveur) :
    - RP1 : Médi propose une fois, à la fin du 2e jour joué (après une fiche ou une prise gardée). « Non merci » = plus jamais.

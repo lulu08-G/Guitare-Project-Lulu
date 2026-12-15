@@ -1,6 +1,16 @@
 package com.mediguitare.app;
 
 import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.print.PrintAttributes;
+import android.print.PrintManager;
+import android.util.Base64;
+import android.webkit.MimeTypeMap;
+import androidx.core.content.FileProvider;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -28,16 +38,6 @@ import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 import com.getcapacitor.PermissionState;
 import android.content.SharedPreferences;
-import android.database.Cursor;
-import android.provider.OpenableColumns;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.InputStream;
-import java.io.ByteArrayOutputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 import androidx.credentials.Credential;
@@ -53,6 +53,11 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import com.google.android.play.core.review.ReviewInfo;
 import com.google.android.play.core.review.ReviewManager;
 import com.google.android.play.core.review.ReviewManagerFactory;
+import java.io.ByteArrayOutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * 14/12 : ce que le navigateur ne sait pas faire, pour Médi (docs/AVANT-AAB.md, points 2, 4, 5, 6).
@@ -69,10 +74,11 @@ import com.google.android.play.core.review.ReviewManagerFactory;
  *                   rappels({on, jours, min, titre, texte, fiche}) pose le prochain ; rappelVu() = l'appli est ouverte
  *                   aujourd'hui (rend {tais, fiche} : Médi s'était tu ? ouverte depuis une notification ?) ;
  *                   événement « rappel » {fiche} quand on touche une notification, l'appli déjà ouverte.
- *  - 16/12, partager vers Médi : partage() rend ce qui a été partagé à l'ouverture {url, text, title, file, type} ;
- *                   événement « partage » quand ça arrive l'appli déjà ouverte. Un fichier est copié dans le cache.
- *  - 16/12, lien({u}) : suit un lien court (instagram.com/share/…) depuis le téléphone (Instagram refuse nos serveurs)
- *                   et rend {url, titre} : le vrai lien et la légende de la vidéo, si Instagram la donne.
+ *  - 15/12, ce que le navigateur de l'appli ne sait pas faire (pas de menu Partager, pas d'impression, pas de téléchargement) :
+ *                   partage() rend ce qu'une autre appli vient d'envoyer par Partager › Médi : {text, title, path, type}
+ *                   (path = la vidéo ou le son, copié dans le cache) ; événement « partage » si l'appli était déjà ouverte ;
+ *                   fichier({nom, b64, debut}) écrit un fichier à envoyer, morceau par morceau, puis envoyer({nom, type, titre})
+ *                   ouvre le menu Partager du téléphone ; imprimer({nom}) ouvre l'impression (PDF) de la page.
  */
 @CapacitorPlugin(name = "Medi", permissions = { @Permission(alias = "notif", strings = { "android.permission.POST_NOTIFICATIONS" }) })
 public class MediPlugin extends Plugin {
@@ -276,47 +282,126 @@ public class MediPlugin extends Plugin {
 
     private String tape = null;   // la fiche d'une notification touchée, pas encore lue par l'appli
 
-    private JSObject recu = null;   // un partage pas encore lu par l'appli
+    private void lireIntent(Intent i) {
+        if (i == null || !i.hasExtra("rappel")) return;
+        tape = i.getStringExtra("rappel");
+        i.removeExtra("rappel");
+    }
+
+    @Override
+    protected void handleOnNewIntent(Intent i) {
+        super.handleOnNewIntent(i);
+        lireIntent(i);
+        lirePartage(i);
+        if (recu != null) notifyListeners("partage", new JSObject());
+        if (tape != null) { JSObject o = new JSObject(); o.put("fiche", tape); tape = null; notifyListeners("rappel", o); }
+    }
+
+    @PluginMethod
+    public void rappelVu(PluginCall call) {
+        if (getActivity() != null) lireIntent(getActivity().getIntent());
+        SharedPreferences s = Rappels.p(getContext());
+        JSObject o = new JSObject();
+        o.put("tais", s.getBoolean("tais", false));
+        o.put("on", s.getBoolean("on", false));
+        if (tape != null) { o.put("fiche", tape); tape = null; }
+        s.edit().putString("vu", Rappels.jour()).putInt("ign", 0).putBoolean("tais", false).apply();
+        call.resolve(o);
+    }
+
+    /* ── 15/12 : Partager › Médi, le menu Partager du téléphone, l'impression ── */
+    private Intent recu = null;   // ce qu'une autre appli vient d'envoyer, pas encore lu par l'appli
 
     private void lirePartage(Intent i) {
-        if (i == null || !Intent.ACTION_SEND.equals(i.getAction()) || i.getBooleanExtra("medi_lu", false)) return;
-        i.putExtra("medi_lu", true);
-        JSObject o = new JSObject();
-        String t = i.getStringExtra(Intent.EXTRA_TEXT), ti = i.getStringExtra(Intent.EXTRA_SUBJECT);
-        o.put("text", t == null ? "" : t);
-        o.put("title", ti == null ? "" : ti);
-        o.put("url", "");
-        try {
-            Uri u = i.getParcelableExtra(Intent.EXTRA_STREAM);
-            String ty = i.getType();
-            if (u != null && ty != null && (ty.startsWith("video/") || ty.startsWith("audio/"))) {
-                String nom = "partage";
-                try (Cursor c = getContext().getContentResolver().query(u, null, null, null, null)) {
-                    if (c != null && c.moveToFirst()) { int k = c.getColumnIndex(OpenableColumns.DISPLAY_NAME); if (k >= 0) nom = c.getString(k); }
-                } catch (Exception e) {}
-                File d = new File(getContext().getCacheDir(), "partage"); d.mkdirs();
-                File[] vieux = d.listFiles(); if (vieux != null) for (File v : vieux) v.delete();
-                File out = new File(d, System.currentTimeMillis() + "-" + nom.replaceAll("[^\\w.-]", "_"));
-                try (InputStream in = getContext().getContentResolver().openInputStream(u); FileOutputStream fo = new FileOutputStream(out)) {
-                    byte[] b = new byte[65536]; int n; while ((n = in.read(b)) > 0) fo.write(b, 0, n);
-                }
-                o.put("file", "file://" + out.getAbsolutePath());
-                o.put("type", ty);
-                o.put("name", nom);
-            }
-        } catch (Exception e) {}
-        recu = o;
+        if (i == null || !Intent.ACTION_SEND.equals(i.getAction())) return;
+        recu = new Intent(i);
+        i.setAction(Intent.ACTION_MAIN);   // lu une seule fois
+    }
+
+    private static void vider(File d) {
+        File[] l = d.listFiles();
+        if (l != null) for (File f : l) f.delete();
     }
 
     @PluginMethod
     public void partage(PluginCall call) {
         if (getActivity() != null) lirePartage(getActivity().getIntent());
-        JSObject o = recu == null ? new JSObject() : recu;
+        JSObject o = new JSObject();
+        Intent i = recu;
         recu = null;
+        if (i == null) { call.resolve(o); return; }
+        CharSequence t = i.getCharSequenceExtra(Intent.EXTRA_TEXT);
+        String s = i.getStringExtra(Intent.EXTRA_SUBJECT);
+        if (t != null) o.put("text", t.toString());
+        if (s != null) o.put("title", s);
+        Uri u = null;
+        try { u = (Uri) i.getParcelableExtra(Intent.EXTRA_STREAM); } catch (Exception e) {}
+        if (u != null) {
+            try {
+                String type = i.getType();
+                if (type == null || type.endsWith("/*")) { String t2 = getContext().getContentResolver().getType(u); if (t2 != null) type = t2; }
+                String ext = type == null ? null : MimeTypeMap.getSingleton().getExtensionFromMimeType(type);
+                File d = new File(getContext().getCacheDir(), "partage");
+                vider(d);
+                d.mkdirs();
+                File f = new File(d, "recu-" + System.currentTimeMillis() + (ext != null ? "." + ext : ""));
+                try (InputStream in = getContext().getContentResolver().openInputStream(u); OutputStream out = new FileOutputStream(f)) {
+                    byte[] b = new byte[65536];
+                    int n;
+                    while ((n = in.read(b)) > 0) out.write(b, 0, n);
+                }
+                o.put("path", f.getAbsolutePath());
+                o.put("type", type == null ? "" : type);
+            } catch (Exception e) { o.put("err", "fichier"); }
+        }
         call.resolve(o);
     }
 
-    private static String lire(HttpURLConnection c) throws Exception {
+    private static String nomSur(String n) { return (n == null || n.isEmpty() ? "medi" : n).replaceAll("[^A-Za-z0-9._-]", "_"); }
+
+    @PluginMethod
+    public void fichier(PluginCall call) {
+        try {
+            File d = new File(getContext().getCacheDir(), "envoi");
+            if (Boolean.TRUE.equals(call.getBoolean("debut", false))) { vider(d); d.mkdirs(); }
+            File f = new File(d, nomSur(call.getString("nom", "")));
+            try (OutputStream out = new FileOutputStream(f, true)) { out.write(Base64.decode(call.getString("b64", ""), Base64.DEFAULT)); }
+            call.resolve();
+        } catch (Exception e) { call.reject("fichier"); }
+    }
+
+    @PluginMethod
+    public void envoyer(PluginCall call) {
+        try {
+            File f = new File(new File(getContext().getCacheDir(), "envoi"), nomSur(call.getString("nom", "")));
+            Uri u = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", f);
+            Intent s = new Intent(Intent.ACTION_SEND);
+            s.setType(call.getString("type", "application/octet-stream"));
+            s.putExtra(Intent.EXTRA_STREAM, u);
+            String titre = call.getString("titre", "");
+            if (titre != null && !titre.isEmpty()) s.putExtra(Intent.EXTRA_SUBJECT, titre);
+            s.setClipData(ClipData.newRawUri("", u));
+            s.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            getActivity().startActivity(Intent.createChooser(s, null));
+            call.resolve();
+        } catch (Exception e) { call.reject("envoyer"); }
+    }
+
+    @PluginMethod
+    public void imprimer(PluginCall call) {
+        final String nom = call.getString("nom", "Médi");
+        getActivity().runOnUiThread(() -> {
+            try {
+                PrintManager pm = (PrintManager) getActivity().getSystemService(Context.PRINT_SERVICE);
+                pm.print(nom, getBridge().getWebView().createPrintDocumentAdapter(nom), new PrintAttributes.Builder().build());
+                call.resolve();
+            } catch (Exception e) { call.reject("imprimer"); }
+        });
+    }
+
+    /* 16/12 : lien({u}) suit un lien court (instagram.com/share/…) depuis le téléphone (Instagram refuse nos serveurs)
+       et rend {url, titre} : le vrai lien et la légende de la vidéo, si Instagram la donne. */
+    private static String lireTexte(HttpURLConnection c) throws Exception {
         try (InputStream in = c.getInputStream()) {
             ByteArrayOutputStream b = new ByteArrayOutputStream(); byte[] t = new byte[16384]; int n;
             while ((n = in.read(t)) > 0 && b.size() < 600000) b.write(t, 0, n);
@@ -340,8 +425,9 @@ public class MediPlugin extends Plugin {
 
     private static String meta(String html, String p) {
         Matcher m = Pattern.compile("<meta[^>]+property=\"" + p + "\"[^>]+content=\"([^\"]*)\"", Pattern.CASE_INSENSITIVE).matcher(html);
-        if (!m.find()) m = Pattern.compile("<meta[^>]+content=\"([^\"]*)\"[^>]+property=\"" + p + "\"", Pattern.CASE_INSENSITIVE).matcher(html);
-        return m.find(0) ? m.group(1) : "";
+        if (m.find()) return m.group(1);
+        m = Pattern.compile("<meta[^>]+content=\"([^\"]*)\"[^>]+property=\"" + p + "\"", Pattern.CASE_INSENSITIVE).matcher(html);
+        return m.find() ? m.group(1) : "";
     }
 
     @PluginMethod
@@ -353,43 +439,15 @@ public class MediPlugin extends Plugin {
             try {
                 String u = suivre(u0, "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36");
                 o.put("url", u);
-                // la légende : Instagram la donne aux robots des aperçus de liens (balises og:)
-                HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
+                HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();   // la légende : donnée aux robots des aperçus de liens
                 c.setConnectTimeout(8000); c.setReadTimeout(8000);
                 c.setRequestProperty("User-Agent", "facebookexternalhit/1.1");
-                String h = lire(c); c.disconnect();
-                String t = meta(h, "og:title"), d = meta(h, "og:description");
+                String h = lireTexte(c); c.disconnect();
                 if (u.contains("/share/")) { String cu = meta(h, "og:url"); if (cu.contains("instagram.com/")) o.put("url", cu); }
+                String t = meta(h, "og:title"), d = meta(h, "og:description");
                 o.put("titre", android.text.Html.fromHtml(!d.isEmpty() ? d : t, android.text.Html.FROM_HTML_MODE_LEGACY).toString());
             } catch (Exception e) {}
             call.resolve(o);
         }).start();
-    }
-
-    private void lireIntent(Intent i) {
-        if (i == null || !i.hasExtra("rappel")) return;
-        tape = i.getStringExtra("rappel");
-        i.removeExtra("rappel");
-    }
-
-    @Override
-    protected void handleOnNewIntent(Intent i) {
-        super.handleOnNewIntent(i);
-        lireIntent(i);
-        lirePartage(i);
-        if (recu != null) { JSObject o = recu; recu = null; notifyListeners("partage", o); }
-        if (tape != null) { JSObject o = new JSObject(); o.put("fiche", tape); tape = null; notifyListeners("rappel", o); }
-    }
-
-    @PluginMethod
-    public void rappelVu(PluginCall call) {
-        if (getActivity() != null) lireIntent(getActivity().getIntent());
-        SharedPreferences s = Rappels.p(getContext());
-        JSObject o = new JSObject();
-        o.put("tais", s.getBoolean("tais", false));
-        o.put("on", s.getBoolean("on", false));
-        if (tape != null) { o.put("fiche", tape); tape = null; }
-        s.edit().putString("vu", Rappels.jour()).putInt("ign", 0).putBoolean("tais", false).apply();
-        call.resolve(o);
     }
 }

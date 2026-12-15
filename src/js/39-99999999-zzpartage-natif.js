@@ -1,8 +1,8 @@
 /* ═══ 16/12, PARTAGER › MÉDI DANS L'APPLI ANDROID + LE VRAI TITRE D'UNE VIDÉO INSTAGRAM (retour de Lucas) ═══
    « J'ai juste une nouvelle fiche, pas le tuto comme avant, et le titre s'appelle Découvrez cette vidéo. »
    1. Instagram partage « Découvrez cette vidéo » + un lien court (instagram.com/share/…) : cette phrase n'est jamais un titre.
-   2. Dans l'appli Android, le partage arrive par MediPlugin (partage(), événement « partage ») et le lien court est suivi
-      depuis le téléphone (lien({u})) : Instagram refuse nos serveurs, pas un téléphone. On récupère aussi la légende
+   2. Dans l'appli Android (le partage arrive par prcNat, 39-99999999-zstores.js), le lien court est suivi
+      depuis le téléphone (MediPlugin.lien({u})) : Instagram refuse nos serveurs, pas un téléphone. On récupère aussi la légende
       de la vidéo, d'où Médi devine le morceau. Sur le web, rien ne change (fonction Supabase « lien »). ═══ */
 const PRC_BLA = /d[ée]couvre[zs]? cette (vid[ée]o|publication|reel)|regarde[zs]? cette|voici une vid[ée]o|check out this|see this (video|reel|post)|watch this|shared a (post|reel|video)|a partag[ée]|sur instagram$|on instagram$/i;
 const _prcGuess0 = prcGuess;
@@ -47,22 +47,3 @@ prcOpen = async function (sh) {
   if (g && i && !i.dataset.touched) { sh.guess = g; delete i.dataset.auto; i.value = g; prcHint(); }
   const c = document.querySelector('#prc .prc-cd .t'); if (c) c.textContent = sh.vt;
 };
-
-/* ce qui arrive par Partager › Médi dans l'appli Android */
-async function prcNatIn(o) {
-  if (!o || !(o.text || o.title || o.url || o.file)) return;
-  const sh = {url: o.url || '', text: o.text || '', title: o.title || ''};
-  if (o.file) {
-    try {
-      const b = await (await fetch(window.Capacitor.convertFileSrc(o.file))).blob();
-      sh.file = o.type && b.type !== o.type ? new Blob([b], {type: o.type}) : b;
-      sh.type = o.type || b.type;
-    } catch (e) { toast('Je n’ai pas pu lire ce fichier.', true); return; }
-  }
-  prcOpen(sh);
-}
-if (natif()) {
-  natOn('partage', prcNatIn);
-  const _gmsShareIn0 = gmsShareIn;
-  gmsShareIn = async function () { await _gmsShareIn0(); prcNatIn(await natCall('partage')); };
-}

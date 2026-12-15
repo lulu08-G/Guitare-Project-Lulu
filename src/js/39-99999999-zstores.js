@@ -128,3 +128,20 @@ function vqSet(k, b) {
       + (natif() ? `<button type="button" class="shv-sw sn-sw nt-store" onclick="natCall('store')"><span><b>Noter l’appli</b><small>Ouvre la page de Médi sur le Play Store</small></span></button>` : '');
   };
 }
+
+/* ═══ 15/12 : Partager › Médi dans l'appli Android. Le navigateur passe par le manifeste et sw.js ; l'appli n'a ni l'un
+   ni l'autre : Android lui remet le lien ou le fichier (AndroidManifest.xml, MediPlugin.partage), et la suite est la même
+   (prcOpen, 39-99999999-partage-recu.js). ═══ */
+async function prcNat() {
+  const r = await natCall('partage');
+  if (!r || !(r.text || r.title || r.path)) { if (r && r.err) toast('Je n’ai pas réussi à lire ce fichier.', true); return; }
+  const sh = {url: '', text: r.text || '', title: r.title || ''};
+  if (r.path) try {
+    const b = await (await fetch(window.Capacitor.convertFileSrc(r.path))).blob();
+    sh.file = r.type && !/^(video|audio)\//.test(b.type || '') ? new Blob([b], {type: r.type}) : b; sh.type = r.type;
+    sh.text = ''; sh.title = '';
+  } catch (e) { toast('Je n’ai pas réussi à lire ce fichier.', true); return; }
+  prcOpen(sh);
+}
+natOn('partage', prcNat);
+{ const _si = gmsShareIn; gmsShareIn = async function () { await _si.apply(this, arguments); if (natif()) prcNat(); }; }
