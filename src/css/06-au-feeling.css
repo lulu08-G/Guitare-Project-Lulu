@@ -323,7 +323,7 @@ input.ed-in-a{color:var(--cream2)}
 .ed-row svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ed-row summary small{margin-left:auto;color:var(--cream3);font-weight:500;font-size:12px}
 
-.ed-more{margin-top:14px}
+.ed-more{display:none!important} /* 16/12 : « Plus d’options » retiré (Lucas) ; les valeurs déjà saisies restent dans la fiche */
 .ed-more>summary{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-weight:700;font-size:14px;color:var(--cream2);text-align:center}
 .ed-more>summary span{font-size:12px;font-weight:500;color:var(--cream3)}
 .ed-more-b{padding:8px 0 10px;border-top:1px dashed var(--border2);margin-top:6px}
