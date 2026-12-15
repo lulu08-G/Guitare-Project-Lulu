@@ -54,7 +54,11 @@ prcOpen = async function (sh) {
     const m = [sh.url, sh.text, sh.title].filter(Boolean).join(' ').match(/https?:\/\/[^\s"'<>]+/);
     if (m) {
       let u = prcUnwrap(m[0]);
-      if (prcGoogle(u) && natif()) { const o = await natCall('lien', {u}); if (o && o.url) u = prcUnwrap(o.url); }
+      if (prcGoogle(u)) {   // lien court de Google : suivi par le téléphone (appli), sinon par notre fonction Supabase « lien »
+        const o = natif() ? await natCall('lien', {u})
+          : await Promise.race([fetch(SB_URL + '/functions/v1/lien?u=' + encodeURIComponent(u), {headers: {apikey: SB_KEY}}).then(r => r.json()).catch(() => null), new Promise(ok => setTimeout(() => ok(null), 6000))]);
+        if (o && o.url && safeUrl(o.url)) u = prcUnwrap(o.url);
+      }
       if (u !== m[0]) sh.url = u;
     }
   }

@@ -1,6 +1,8 @@
 // Fonction « lien » (11/12) : suit un lien court d'Instagram (instagram.com/share/…) et rend le vrai lien de la vidéo
 // (https://www.instagram.com/reel/<code>/). Le téléphone ne peut pas le faire lui-même (Instagram l'interdit depuis une page).
 // Ne rend qu'une adresse, jamais le contenu de la page ; n'accepte que instagram.com.
+// 16/12 : accepte aussi les liens courts de Google (share.google/…, goo.gl/…, partage depuis Google Vidéos) : rend la
+// première adresse hors de Google (souvent la vidéo YouTube).
 // Publier sans vérification de jeton (l'appli l'appelle avec la clé publique) :
 //   supabase functions deploy lien --no-verify-jwt
 const CORS = {
@@ -19,9 +21,41 @@ function media(u: string): string {
   const m = d.match(/\/(reels?|p|tv)\/([\w-]{5,})/i);
   return m ? `https://www.instagram.com/${/^reels?$/i.test(m[1]) ? 'reel' : m[1].toLowerCase()}/${m[2]}/` : '';
 }
+const GOOG = /^https:\/\/(share\.google|goo\.gl|g\.co)\/[\w\/-]{3,80}(\?.*)?$/i;
+const GHOST = /^https:\/\/([\w-]+\.)*(google\.[a-z.]+|share\.google|goo\.gl|g\.co)\//i;
+function horsGoogle(u: string): string {
+  try {
+    const x = new URL(u);
+    if (!GHOST.test(u)) return u;
+    for (const k of ['q', 'url', 'u', 'link']) { const v = x.searchParams.get(k); if (v && /^https:\/\//.test(v) && !GHOST.test(v)) return v; }
+  } catch (_) { /* rien */ }
+  return '';
+}
+async function google(u: string): Promise<{url?: string, error?: string}> {
+  let cur = u;
+  try {
+    for (let i = 0; i < 6; i++) {
+      const r = await fetch(cur, {redirect: 'manual', headers: {'User-Agent': 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36'}});
+      const loc = r.headers.get('location');
+      if (r.status >= 300 && r.status < 400 && loc) {
+        cur = new URL(loc, cur).href;
+        const h = horsGoogle(cur); if (h) return {url: h};
+        continue;
+      }
+      if (r.ok) {   // une page de Google : la vidéo est dans son lien
+        const t = (await r.text()).slice(0, 400000);
+        const m = t.match(/https:\/\/(www\.|m\.)?(youtube\.com\/(shorts\/|watch\?v=)|youtu\.be\/)[\w-]{11}/);
+        if (m) return {url: m[0]};
+      }
+      break;
+    }
+  } catch (_) { /* réseau */ }
+  return {error: 'introuvable'};
+}
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, {headers: CORS});
   const u = new URL(req.url).searchParams.get('u') || '';
+  if (GOOG.test(u)) return ok(await google(u));
   if (!SHARE.test(u)) return ok({error: 'lien'}, 400);
   let cur = u;
   try {
