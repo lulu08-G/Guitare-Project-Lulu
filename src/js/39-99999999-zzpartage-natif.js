@@ -35,8 +35,29 @@ vIgFind = function (x, done) {
   return true;
 };
 // l'écran du partage : la légende de la vidéo donne le titre (si on n'a pas déjà écrit soi-même)
+// 16/12 (Lucas : un Short trouvé dans Google Vidéos) : Google partage son propre lien (google.com/url?q=…, share.google/…)
+// qui cache celui de YouTube : on le sort, et dans l'appli Android le lien court de Google est suivi depuis le téléphone.
+function prcUnwrap(u) {
+  try {
+    const x = new URL(u);
+    if (/(^|\.)google\.[a-z.]+$|^share\.google$|^goo\.gl$/i.test(x.hostname)) {
+      for (const k of ['q', 'url', 'u', 'imgrefurl', 'link']) { const v = x.searchParams.get(k); if (v && /^https?:\/\//.test(v)) return v; }
+      const d = decodeURIComponent(u), id = ytId(d); if (id) return 'https://www.youtube.com/shorts/' + id;
+    }
+  } catch (e) {}
+  return u;
+}
+const prcGoogle = u => { try { return /(^|\.)google\.[a-z.]+$|^share\.google$|^goo\.gl$/i.test(new URL(u).hostname); } catch (e) { return false; } };
 const _prcOpenN0 = prcOpen;
 prcOpen = async function (sh) {
+  if (sh && !sh.file) {
+    const m = [sh.url, sh.text, sh.title].filter(Boolean).join(' ').match(/https?:\/\/[^\s"'<>]+/);
+    if (m) {
+      let u = prcUnwrap(m[0]);
+      if (prcGoogle(u) && natif()) { const o = await natCall('lien', {u}); if (o && o.url) u = prcUnwrap(o.url); }
+      if (u !== m[0]) sh.url = u;
+    }
+  }
   await _prcOpenN0(sh);
   if (sh && sh.vt && PRC_BLA.test(sh.vt) && !prcGuess(sh.vt)) sh.vt = '';   // « Découvrez cette vidéo » n'est pas le nom du tuto
   const u = sh && sh.link; if (!u || !natif() || !/instagram\./i.test(u)) return;
