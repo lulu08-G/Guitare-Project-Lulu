@@ -72,3 +72,25 @@ prcOpen = async function (sh) {
   if (g && i && !i.dataset.touched) { sh.guess = g; delete i.dataset.auto; i.value = g; prcHint(); }
   const c = document.querySelector('#prc .prc-cd .t'); if (c) c.textContent = sh.vt;
 };
+
+/* 16/12 (Lucas : « il a bien capté Thank You, mais pas Dido : dans la liste il n'y avait pas Thank You de Dido ») :
+   le titre d'une vidéo donne souvent « Titre - Artiste » (ou « Artiste - Titre »). Médi cherche les deux ensemble chez
+   Apple et, si un morceau a ce titre ET cet artiste, il le prend tout de suite (l'artiste s'affiche dessous). */
+function prcParts(t) {
+  t = String(t || '').replace(/https?:\/\/\S+/g, ' ').replace(/[#@][\p{L}\p{N}_.]+/gu, ' ');
+  const q = t.match(/[«"“]([^»"”]{2,})[»"”]/); if (PRC_BLA.test(t) && q) t = q[1];
+  return t.split(/\s[-–—|:]\s|[|(\[]/).map(x => _prcGuess0(x) || '').filter(Boolean).slice(0, 3);
+}
+const PRC_TRY = new Set();
+async function prcFindSong(sh) {
+  const ps = prcParts(sh.vt || sh.title || sh.text); if (ps.length < 2) return;
+  const k = ps.join('|'); if (PRC_TRY.has(k)) return; PRC_TRY.add(k);
+  let R; try { R = await moOnline(ps.slice(0, 2).join(' ')); } catch (e) { return; }
+  const n = hmN, has = (a, b) => n(a) && n(b) && (n(a) === n(b) || n(a).includes(n(b)) || n(b).includes(n(a)));
+  const s = (R.songs || []).find(r => ps.some(x => has(r.t, x)) && ps.some(x => has(r.a, x) && !has(r.t, x)));
+  const i = $('prc-t');
+  if (!s || PRC.sh !== sh || !i || i.dataset.touched || PRC.song) return;
+  PRC.song = s; i.value = s.t; sh.guess = s.t; delete i.dataset.auto; prcHint();
+}
+const _prcHintN0 = prcHint;
+prcHint = function () { _prcHintN0(); if (PRC.sh && !PRC.song) prcFindSong(PRC.sh); };
