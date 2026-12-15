@@ -55,3 +55,12 @@ Pas de `media` ni de `rec` (prises audio) : ce sont des données locales de l'ut
 - Lire : `GET /rest/v1/fiches_medi?select=fiche,statut,a_verifier,tuto_url&order=titre` avec la clé publique.
 - Afficher `fiche` comme une fiche du carnet ; « Ajouter à mon carnet » = copier `fiche` (nouvel `id` local, nouveaux `createdAt/updatedAt`).
 - À décider par Lucas : montrer seulement les `verte`, ou aussi les `a_verifier` avec un badge.
+
+## Règles du 15/12 (Lucas : « je n'arriverai pas à tout regarder, surtout avec les pubs YouTube »)
+Pour l'agent du ZBook, à chaque nouveau dépôt :
+- **Sans rythme plutôt que faux.** Un rythme seulement s'il est vu à l'écran ou entendu sans doute (`confiance.rythme >= 0.8`, cases remplies). Sinon `rhythm: null` partout : une fiche « accords seulement » est très bien.
+- **Privilégier les tutos qui montrent le rythme** (cases, flèches, gros plan sur la main) quand on choisit les vidéos.
+- **Des motifs, pas une longue suite d'accords** : une partie par section (Intro, Couplet, Refrain, Pont…), la boucle écrite une fois avec « 4 fois » dans la note de la partie ; deux sections identiques = une seule partie, l'ordre dans `memo`.
+- Utiliser ce que l'appli sait noter (plusieurs rythmes `rhs`, deux accords dans une mesure `cal`, marques de l'arpège, `ea`, `emb`) au lieu de le laisser dans `limites_appli`.
+- Dans le résultat déposé : `"rythme": "garde" | "retire"` et `"maj"` (ce qui a été fait, en phrases courtes) si la fiche est une reprise.
+- Lucas juge dans le Labo › Fiches de Médi : les fiches avec rythme d'abord (« Bonne », « Bonne sans le rythme », « À corriger », « À jeter »), les autres se lisent sans la vidéo (elle ne se charge qu'à la demande). Jugement `sans_rythme` = publier la fiche sans son rythme.
