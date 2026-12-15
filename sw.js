@@ -26,6 +26,8 @@ self.addEventListener('fetch', e => {
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url);
+  // 15/12 : une autre page du site (ex. supprimer-compte.html) passe telle quelle, elle ne doit pas remplacer l'appli dans le cache
+  if (r.mode === 'navigate' && u.origin === location.origin && !/\/(index\.html)?$/.test(u.pathname)) return;
   if (r.mode === 'navigate' || (u.origin === location.origin && u.pathname.endsWith('/index.html'))) {
     const net = fetch(r, {cache: 'no-cache'}).then(res => { if (res.ok) { const c = res.clone(); e.waitUntil(caches.open(CACHE).then(k => k.put('./index.html', c))); } return res; });
     e.respondWith(new Promise(ok => {

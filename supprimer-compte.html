@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://vbdubsywwosarrudbsgp.supabase.co">
+<title>Supprimer mon compte · Médi : carnet de guitare</title>
+<link rel="icon" href="icons/favicon-32.png">
+<!-- 15/12 : page web demandée par le Play Store (suppression du compte sans installer l'appli). Même connexion que l'appli : e-mail + code à 6 chiffres. -->
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-weight:600 800;font-display:swap;src:url(fonts/bricolage-latin.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:400 800;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2')}
+:root{--nuit:#121014;--card:#1d1b21;--card3:#28252c;--craie:#f6f1ea;--brume:#a19ca8;--orange:#ff8a2a;--bulle:#2e1f12;--bulletxt:#ffe2c6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--nuit);color:var(--craie);font:16px/1.5 Inter,system-ui,sans-serif;display:flex;justify-content:center;padding:32px 16px 60px}
+main{width:100%;max-width:440px}
+h1{font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:28px;line-height:1.15;margin:16px 0 8px}
+p{color:var(--brume);margin:0 0 16px}
+.medi{display:flex;gap:12px;align-items:flex-start;margin:8px 0 24px}
+.medi svg{flex:none}
+.bulle{background:var(--bulle);color:var(--bulletxt);border-radius:16px;padding:10px 14px;font-size:15px}
+.carte{background:var(--card);border-radius:20px;padding:20px}
+label{display:block;font-size:14px;color:var(--brume);margin-bottom:6px}
+input{width:100%;height:48px;border-radius:12px;border:1.5px solid var(--card3);background:var(--nuit);color:var(--craie);font:inherit;padding:0 14px;margin-bottom:14px}
+input:focus{outline:none;border-color:var(--orange)}
+#code{letter-spacing:.4em;font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:22px;text-align:center}
+button{width:100%;min-height:48px;border:0;border-radius:24px;font:600 16px Inter,sans-serif;cursor:pointer;background:var(--craie);color:var(--nuit)}
+button.danger{background:var(--orange);color:var(--nuit)}
+button.lien{background:none;color:var(--brume);text-decoration:underline;min-height:44px;margin-top:6px}
+button:disabled{opacity:.5;cursor:default}
+ul{color:var(--brume);padding-left:20px;margin:0 0 16px}
+.err{color:var(--orange);font-size:14px;min-height:20px;margin:-4px 0 10px}
+.cache{display:none}
+small{display:block;color:var(--brume);font-size:13px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <svg width="40" height="40" viewBox="0 0 100 100" aria-label="Médi"><g transform="rotate(14 50 50)"><path d="M50 8C27 8 12 20 12 38c0 24 22 46 38 56 16-10 38-32 38-56C88 20 73 8 50 8z" fill="#ff8a2a"/><ellipse cx="38" cy="40" rx="6" ry="9" fill="#121014"/><ellipse cx="62" cy="40" rx="6" ry="9" fill="#121014"/></g></svg>
+  <h1>Supprimer mon compte Médi</h1>
+  <div class="medi"><div class="bulle">Tu peux effacer ton compte ici, sans installer l’appli. Je t’envoie un code pour vérifier que c’est bien toi.</div></div>
+
+  <section class="carte" id="e1">
+    <label for="mail">L’adresse e-mail de ton compte</label>
+    <input id="mail" type="email" autocomplete="email" inputmode="email" placeholder="toi@exemple.fr">
+    <div class="err" id="err1" role="alert"></div>
+    <button id="b1">Recevoir mon code</button>
+    <p style="margin:14px 0 0;font-size:14px">Tu t’es connecté avec Google ? Mets l’adresse de ton compte Google : le code y arrive aussi.</p>
+  </section>
+
+  <section class="carte cache" id="e2">
+    <label for="code">Le code à 6 chiffres reçu par e-mail</label>
+    <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······">
+    <div class="err" id="err2" role="alert"></div>
+    <button id="b2">Vérifier</button>
+    <button class="lien" id="b2r">Changer d’adresse</button>
+  </section>
+
+  <section class="carte cache" id="e3">
+    <p style="color:var(--craie)">Voilà ce qui sera effacé, sans retour possible :</p>
+    <ul>
+      <li>ton compte (adresse e-mail, connexion Google) ;</li>
+      <li>la copie de tes fiches et de tes réglages sur notre serveur.</li>
+    </ul>
+    <p>Tes prises audio et vidéo n’ont jamais quitté ton téléphone. Les fiches gardées dans l’appli restent sur ton téléphone tant que tu ne la désinstalles pas.</p>
+    <div class="err" id="err3" role="alert"></div>
+    <button class="danger" id="b3">Supprimer mon compte</button>
+  </section>
+
+  <section class="carte cache" id="e4">
+    <p style="color:var(--craie);margin:0">C’est fait. Ton compte et la copie de ton carnet sont effacés. Merci d’avoir joué avec moi.</p>
+  </section>
+
+  <small>Médi : carnet de guitare.</small>
+</main>
+<script>
+const SB = 'https://vbdubsywwosarrudbsgp.supabase.co', KEY = 'sb_publishable_lY0Z9claSTV5dtktKVXnVA__euSTI78';   // clé publique du projet (la même que l'appli)
+const $ = id => document.getElementById(id);
+let mail = '', jeton = '';
+async function api(path, body, tok) {
+  const h = {apikey: KEY, 'Content-Type': 'application/json'};
+  if (tok) h.Authorization = 'Bearer ' + tok;
+  const r = await fetch(SB + path, {method: 'POST', headers: h, body: JSON.stringify(body || {})});
+  const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+  if (!r.ok) throw Object.assign(new Error((j && (j.msg || j.message || j.error_description)) || 'erreur'), {code: r.status});
+  return j;
+}
+function voir(n) { ['e1','e2','e3','e4'].forEach(e => $(e).classList.toggle('cache', e !== n)); const i = $(n).querySelector('input'); if (i) i.focus(); }
+function occupe(b, on, txt) { b.disabled = on; if (txt) b.textContent = txt; }
+$('b1').onclick = async () => {
+  mail = $('mail').value.trim(); $('err1').textContent = '';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { $('err1').textContent = 'Cette adresse ne semble pas complète.'; return; }
+  occupe($('b1'), true, 'J’envoie…');
+  try { await api('/auth/v1/otp', {email: mail, create_user: false}); voir('e2'); }
+  catch (e) { $('err1').textContent = e.code === 429 ? 'Trop d’essais : attends une minute.' : 'Aucun compte Médi avec cette adresse, ou le serveur ne répond pas.'; }
+  occupe($('b1'), false, 'Recevoir mon code');
+};
+$('b2').onclick = async () => {
+  const c = $('code').value.replace(/\D/g, ''); $('err2').textContent = '';
+  if (c.length !== 6) { $('err2').textContent = 'Le code a 6 chiffres.'; return; }
+  occupe($('b2'), true, 'Je vérifie…');
+  try { const r = await api('/auth/v1/verify', {type: 'email', email: mail, token: c}); jeton = r.access_token; voir('e3'); }
+  catch (e) { $('err2').textContent = 'Ce code ne marche pas (ou il a expiré).'; }
+  occupe($('b2'), false, 'Vérifier');
+};
+$('b2r').onclick = () => voir('e1');
+$('b3').onclick = async () => {
+  occupe($('b3'), true, 'J’efface…'); $('err3').textContent = '';
+  try { await api('/rest/v1/rpc/supprimer_mon_compte', {}, jeton); voir('e4'); }
+  catch (e) { $('err3').textContent = 'Ça n’a pas marché. Réessaie dans un moment.'; occupe($('b3'), false, 'Supprimer mon compte'); }
+};
+$('mail').onkeydown = e => { if (e.key === 'Enter') $('b1').click(); };
+$('code').onkeydown = e => { if (e.key === 'Enter') $('b2').click(); };
+</script>
+</body>
+</html>
