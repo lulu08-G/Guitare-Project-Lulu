@@ -193,7 +193,7 @@ function doPrint() {
   const t0 = document.title, one = selIds.size === 1 && sheets.find(x => selIds.has(x.id));
   document.title = printOpts.fmt === 'liv' ? 'Mon livret de guitare' : one ? one.title + (one.artist && one.artist !== '—' ? ' - ' + one.artist : '') : 'Mes fiches de guitare';
   window.addEventListener('afterprint', () => { document.title = t0; }, {once: true});
-  setTimeout(() => { window.print(); if (!selMode && selIds.size) { selIds.clear(); renderHome(); } }, 150);
+  setTimeout(() => { gmPrint(); if (!selMode && selIds.size) { selIds.clear(); renderHome(); } }, 150);
 }
 /* Façon de jouer imprimée (26/11, choix de Lucas après 4 planches de croquis) :
    le rythme = des blocs là où ça gratte (les pauses les séparent), une flèche par coup, plus haute si le coup

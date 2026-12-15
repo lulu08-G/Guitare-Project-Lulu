@@ -42,6 +42,7 @@ function shClose() { const m = $('sh-pop'); if (m) m.classList.remove('on'); }
 
 /* ── Envoyer un fichier : le menu Partager du téléphone, sinon un téléchargement ── */
 async function shSend(blob, name, title) {
+  if (natif()) { if (!await natEnvoi(blob, name, title)) toast('Je n’ai pas pu ouvrir le menu Partager.', true); return true; }   // 15/12 : l'appli Android
   const f = new File([blob], name, {type: blob.type});
   try {
     if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f], title}); return true; }

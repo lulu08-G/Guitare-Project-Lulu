@@ -1,6 +1,16 @@
 package com.mediguitare.app;
 
 import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.print.PrintAttributes;
+import android.print.PrintManager;
+import android.util.Base64;
+import android.webkit.MimeTypeMap;
+import androidx.core.content.FileProvider;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -59,6 +69,11 @@ import com.google.android.play.core.review.ReviewManagerFactory;
  *                   rappels({on, jours, min, titre, texte, fiche}) pose le prochain ; rappelVu() = l'appli est ouverte
  *                   aujourd'hui (rend {tais, fiche} : Médi s'était tu ? ouverte depuis une notification ?) ;
  *                   événement « rappel » {fiche} quand on touche une notification, l'appli déjà ouverte.
+ *  - 15/12, ce que le navigateur de l'appli ne sait pas faire (pas de menu Partager, pas d'impression, pas de téléchargement) :
+ *                   partage() rend ce qu'une autre appli vient d'envoyer par Partager › Médi : {text, title, path, type}
+ *                   (path = la vidéo ou le son, copié dans le cache) ; événement « partage » si l'appli était déjà ouverte ;
+ *                   fichier({nom, b64, debut}) écrit un fichier à envoyer, morceau par morceau, puis envoyer({nom, type, titre})
+ *                   ouvre le menu Partager du téléphone ; imprimer({nom}) ouvre l'impression (PDF) de la page.
  */
 @CapacitorPlugin(name = "Medi", permissions = { @Permission(alias = "notif", strings = { "android.permission.POST_NOTIFICATIONS" }) })
 public class MediPlugin extends Plugin {
@@ -272,6 +287,8 @@ public class MediPlugin extends Plugin {
     protected void handleOnNewIntent(Intent i) {
         super.handleOnNewIntent(i);
         lireIntent(i);
+        lirePartage(i);
+        if (recu != null) notifyListeners("partage", new JSObject());
         if (tape != null) { JSObject o = new JSObject(); o.put("fiche", tape); tape = null; notifyListeners("rappel", o); }
     }
 
@@ -285,5 +302,95 @@ public class MediPlugin extends Plugin {
         if (tape != null) { o.put("fiche", tape); tape = null; }
         s.edit().putString("vu", Rappels.jour()).putInt("ign", 0).putBoolean("tais", false).apply();
         call.resolve(o);
+    }
+
+    /* ── 15/12 : Partager › Médi, le menu Partager du téléphone, l'impression ── */
+    private Intent recu = null;   // ce qu'une autre appli vient d'envoyer, pas encore lu par l'appli
+
+    private void lirePartage(Intent i) {
+        if (i == null || !Intent.ACTION_SEND.equals(i.getAction())) return;
+        recu = new Intent(i);
+        i.setAction(Intent.ACTION_MAIN);   // lu une seule fois
+    }
+
+    private static void vider(File d) {
+        File[] l = d.listFiles();
+        if (l != null) for (File f : l) f.delete();
+    }
+
+    @PluginMethod
+    public void partage(PluginCall call) {
+        if (getActivity() != null) lirePartage(getActivity().getIntent());
+        JSObject o = new JSObject();
+        Intent i = recu;
+        recu = null;
+        if (i == null) { call.resolve(o); return; }
+        CharSequence t = i.getCharSequenceExtra(Intent.EXTRA_TEXT);
+        String s = i.getStringExtra(Intent.EXTRA_SUBJECT);
+        if (t != null) o.put("text", t.toString());
+        if (s != null) o.put("title", s);
+        Uri u = null;
+        try { u = (Uri) i.getParcelableExtra(Intent.EXTRA_STREAM); } catch (Exception e) {}
+        if (u != null) {
+            try {
+                String type = i.getType();
+                if (type == null || type.endsWith("/*")) { String t2 = getContext().getContentResolver().getType(u); if (t2 != null) type = t2; }
+                String ext = type == null ? null : MimeTypeMap.getSingleton().getExtensionFromMimeType(type);
+                File d = new File(getContext().getCacheDir(), "partage");
+                vider(d);
+                d.mkdirs();
+                File f = new File(d, "recu-" + System.currentTimeMillis() + (ext != null ? "." + ext : ""));
+                try (InputStream in = getContext().getContentResolver().openInputStream(u); OutputStream out = new FileOutputStream(f)) {
+                    byte[] b = new byte[65536];
+                    int n;
+                    while ((n = in.read(b)) > 0) out.write(b, 0, n);
+                }
+                o.put("path", f.getAbsolutePath());
+                o.put("type", type == null ? "" : type);
+            } catch (Exception e) { o.put("err", "fichier"); }
+        }
+        call.resolve(o);
+    }
+
+    private static String nomSur(String n) { return (n == null || n.isEmpty() ? "medi" : n).replaceAll("[^A-Za-z0-9._-]", "_"); }
+
+    @PluginMethod
+    public void fichier(PluginCall call) {
+        try {
+            File d = new File(getContext().getCacheDir(), "envoi");
+            if (Boolean.TRUE.equals(call.getBoolean("debut", false))) { vider(d); d.mkdirs(); }
+            File f = new File(d, nomSur(call.getString("nom", "")));
+            try (OutputStream out = new FileOutputStream(f, true)) { out.write(Base64.decode(call.getString("b64", ""), Base64.DEFAULT)); }
+            call.resolve();
+        } catch (Exception e) { call.reject("fichier"); }
+    }
+
+    @PluginMethod
+    public void envoyer(PluginCall call) {
+        try {
+            File f = new File(new File(getContext().getCacheDir(), "envoi"), nomSur(call.getString("nom", "")));
+            Uri u = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", f);
+            Intent s = new Intent(Intent.ACTION_SEND);
+            s.setType(call.getString("type", "application/octet-stream"));
+            s.putExtra(Intent.EXTRA_STREAM, u);
+            String titre = call.getString("titre", "");
+            if (titre != null && !titre.isEmpty()) s.putExtra(Intent.EXTRA_SUBJECT, titre);
+            s.setClipData(ClipData.newRawUri("", u));
+            s.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            getActivity().startActivity(Intent.createChooser(s, null));
+            call.resolve();
+        } catch (Exception e) { call.reject("envoyer"); }
+    }
+
+    @PluginMethod
+    public void imprimer(PluginCall call) {
+        final String nom = call.getString("nom", "Médi");
+        getActivity().runOnUiThread(() -> {
+            try {
+                PrintManager pm = (PrintManager) getActivity().getSystemService(Context.PRINT_SERVICE);
+                pm.print(nom, getBridge().getWebView().createPrintDocumentAdapter(nom), new PrintAttributes.Builder().build());
+                call.resolve();
+            } catch (Exception e) { call.reject("imprimer"); }
+        });
     }
 }

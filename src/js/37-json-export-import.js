@@ -4,10 +4,7 @@ function exportSel() {
     const c = clone(s); delete c.media; delete c.tabImage; (c.parts||[]).forEach(p => { delete p.rec; delete p.recAlt; }); return c; // media blobs stay local
   });
   const blob = new Blob([JSON.stringify({app:'gms', v:2, sheets:list}, null, 2)], {type:'application/json'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `cahier-guitare-${list.length}-fiches.json`;
-  a.click(); URL.revokeObjectURL(a.href);
+  gmSave(blob, `cahier-guitare-${list.length}-fiches.json`);
   toast(`${list.length} fiche${list.length > 1 ? 's' : ''} exportée${list.length > 1 ? 's' : ''}, sans les médias`);
 }
 // un fichier importé peut venir de n'importe où : on n'en garde qu'une fiche bien formée (textes en texte, listes en listes, liens en http(s))
@@ -55,10 +52,8 @@ async function backupAll() {
     for (const m of await DB.all('media')) media.push({id: m.id, type: m.type || (m.blob && m.blob.type) || '', data: m.blob ? await blobToData(m.blob) : null});
     const data = {app: 'gms', v: 3, kind: 'backup', at: new Date().toISOString(), sheets: sheets.map(clone), media};
     if (TM_PRET && TME) data.perso = TME;   // « Ton Médi » (mode test) : les pièces gagnées suivent la sauvegarde
-    const a = document.createElement('a'), d = new Date();
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type: 'application/json'}));
-    a.download = `guitare-sauvegarde-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    const d = new Date();
+    await gmSave(new Blob([JSON.stringify(data)], {type: 'application/json'}), `guitare-sauvegarde-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`);
     LS.set('gms_backup_at', Date.now()); LS.set('gms_backup_n', sheets.length);
     toast(`Sauvegarde prête : ${sheets.length} fiche${sheets.length > 1 ? 's' : ''}`); renderHome();
   } catch (e) { toast('La sauvegarde a échoué', true); }
