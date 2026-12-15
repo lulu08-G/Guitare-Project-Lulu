@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Médi+ : l'abonnement, toutes les maquettes</title>
+<meta name="claude:search" content="Maquettes de téléphone pour l'abonnement Médi+ d'une appli de carnet de guitare : icône, accès, carnet gratuit rempli, prises, courte vidéo pour une place de plus, page de l'abonnement, essai, bienvenue, rappels doux, réglages et fin d'abonnement. Écrans sombres avec une mascotte orange en forme de médiator, variantes numérotées et règles de la stratégie.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#121014;--c1:#1d1b21;--c2:#28252c;--c3:#36323b;--craie:#f6f1ea;--brume:#a19ca8;--or:#ff8a2a;--bul:#2e1f12;--bult:#ffe2c6;--rose:#ff7aa8;--d:'Bricolage Grotesque',Inter,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nuit);color:var(--craie);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--d);margin:0}
+.top{padding:40px 20px 16px;max-width:1240px;margin:0 auto}
+.top h1{font-size:clamp(32px,6vw,52px);line-height:1.05}
+.top p{color:var(--brume);max-width:62ch}
+nav.sc{position:sticky;top:0;z-index:20;background:rgba(18,16,20,.94);backdrop-filter:blur(8px);display:flex;gap:8px;overflow-x:auto;padding:10px 20px;border-bottom:1px solid var(--c2)}
+nav.sc a{flex:none;color:var(--craie);text-decoration:none;font:600 14px Inter;padding:10px 14px;border-radius:99px;background:var(--c1);min-height:44px;display:flex;align-items:center}
+nav.sc a:hover{background:var(--c2)}
+section{max-width:1240px;margin:0 auto;padding:40px 20px 8px;scroll-margin-top:70px}
+section>h2{font-size:30px;line-height:1.1}
+section>p.in{color:var(--brume);max-width:70ch;margin:8px 0 20px}
+.row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.it{width:390px;max-width:100%}
+.it h3{font-size:18px;display:flex;gap:8px;align-items:baseline;margin-bottom:4px}
+.it h3 b{color:var(--or)}
+.it .nt{color:var(--brume);font-size:14px;margin:0 0 10px;min-height:42px}
+.reco{display:inline-block;font:700 12px Inter;color:var(--nuit);background:var(--or);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.rg{background:var(--c1);border-radius:20px;padding:16px 20px;margin-top:22px;max-width:900px}
+.rg h3{font-size:16px;margin-bottom:6px}
+.rg ul{margin:0;padding-left:20px;color:var(--brume)}.rg li{margin:4px 0}.rg b{color:var(--craie)}
+/* téléphone */
+.ph{position:relative;width:100%;max-width:390px;height:780px;border-radius:40px;background:var(--nuit);border:8px solid #2b2830;overflow:hidden;display:flex;flex-direction:column}
+.sb{height:34px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font:600 13px Inter;color:var(--craie)}
+.bd{flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:16px;padding:4px 16px 0;position:relative}
+.tt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 14px}
+.tt h1{font-size:30px}
+.tb{height:66px;flex:none;display:flex;justify-content:space-around;align-items:center;border-top:1px solid var(--c2);background:var(--c1);font:600 11px Inter;color:var(--brume)}
+.tb span{display:flex;flex-direction:column;align-items:center;gap:3px}.tb span.on{color:var(--or)}
+.tb i{width:22px;height:22px;border-radius:7px;border:2px solid currentColor;display:block}
+.tb .cr{width:46px;height:46px;border-radius:14px;background:var(--or);margin-top:-22px;display:flex;align-items:center;justify-content:center}
+.dim{position:absolute;inset:0;background:rgba(5,4,6,.72);z-index:5}
+.sh{position:absolute;left:0;right:0;bottom:0;z-index:6;background:var(--c1);border-radius:30px 30px 0 0;padding:10px 18px 22px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.sh::before{content:"";width:40px;height:5px;border-radius:9px;background:var(--c3)}
+.bul{background:var(--bul);color:var(--bult);border-radius:18px;padding:12px 14px;font-size:15px;line-height:1.4;width:100%}
+.bul b{color:#fff}
+.btn{width:100%;min-height:48px;border:0;border-radius:99px;font:700 15px Inter;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px}
+.b1{background:var(--or);color:var(--nuit)}.b2{background:var(--craie);color:var(--nuit)}.b3{background:var(--c2);color:var(--craie)}.b4{background:none;color:var(--brume);min-height:44px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;background:var(--c2);padding:0 12px;min-height:44px;font:700 13px Inter;color:var(--craie);border:0}
+.fl{display:flex;gap:12px;align-items:center;background:var(--c1);border-radius:16px;padding:10px;margin-bottom:8px}
+.cv{width:48px;height:48px;border-radius:10px;flex:none;background:var(--c3)}
+.fl b{display:block;font-size:15px}.fl small{color:var(--brume);font-size:13px}
+.sm{font-size:13px;color:var(--brume)}
+.medi .mb{fill:var(--or)}.medi .me{fill:var(--nuit)}.medi .ms{fill:none;stroke:var(--nuit);stroke-width:12;stroke-linecap:round}
+.medi.cr .mb{fill:var(--craie)}
+.medi.rs .mb{fill:var(--rose)}
+@keyframes hop{0%,100%{transform:translateY(0)}30%{transform:translateY(-10px) rotate(-4deg)}55%{transform:translateY(0) scaleY(.92)}}
+.hop{animation:hop 1.1s cubic-bezier(.3,1.3,.5,1) infinite;transform-origin:50% 100%}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.medi .mc{transform-origin:110px 85px;animation:blink 4s infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* badge Médi+ */
+.mp{display:inline-flex;align-items:center;gap:6px;font:800 15px var(--d)}
+.mp .p{color:var(--or)}
+.gauge{height:8px;border-radius:9px;background:var(--c2);overflow:hidden}.gauge i{display:block;height:100%;background:var(--or);border-radius:9px}
+.plan{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--c1);border:2px solid var(--c2);border-radius:18px;padding:12px 14px;color:var(--craie);cursor:pointer;font:inherit;min-height:64px}
+.plan.on{border-color:var(--or)}
+.plan .r{width:22px;height:22px;border-radius:50%;border:2px solid var(--brume);flex:none}
+.plan.on .r{border:7px solid var(--or)}
+.plan b{display:block;font-size:15px}.plan small{color:var(--brume);font-size:13px}
+.plan .px{margin-left:auto;white-space:nowrap;text-align:right;font:800 17px var(--d)}
+.tag{font:700 11px Inter;color:var(--nuit);background:var(--or);border-radius:99px;padding:2px 8px}
+.li{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:15px;margin:7px 0}
+.li .k{width:24px;height:24px;flex:none;border-radius:50%;background:var(--c2);display:flex;align-items:center;justify-content:center;color:var(--or);font:800 14px var(--d)}
+.store{position:absolute;left:0;right:0;bottom:0;z-index:9;background:#f3f1f4;color:#1b1b1f;border-radius:24px 24px 0 0;padding:18px 20px 24px;font:14px/1.45 Roboto,Inter,sans-serif}
+.store .btn{border-radius:8px;background:#0b57d0;color:#fff;margin-top:12px}
+.sim{position:absolute;top:8px;right:10px;font:700 10px Inter;color:#666;background:#e3e0e6;border-radius:6px;padding:2px 6px}
+.ad{position:absolute;inset:0;z-index:8;background:#0b0b0d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#ccc;text-align:center;padding:30px}
+.ad .box{width:100%;aspect-ratio:9/12;border:2px dashed #444;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#777;font-size:14px}
+.rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 38%,rgba(255,138,42,.10) 0 10deg,transparent 10deg 20deg)}
+.tl{display:flex;flex-direction:column;gap:0;text-align:left;width:100%}
+.tl div{display:flex;gap:12px;padding:6px 0;position:relative}
+.tl div i{width:14px;height:14px;border-radius:50%;background:var(--or);flex:none;margin-top:4px}
+.tl div:nth-child(n+2) i{background:var(--c3);border:2px solid var(--or)}
+.tl b{display:block;font-size:14px}.tl small{color:var(--brume);font-size:13px}
+.lock{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--or);color:var(--nuit);font:800 15px var(--d);flex:none}
+.sw{width:46px;height:28px;border-radius:99px;background:var(--c3);position:relative;flex:none}.sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--brume)}
+.sw.on{background:var(--or)}.sw.on::after{left:21px;background:var(--nuit)}
+.card{background:var(--c1);border-radius:18px;padding:14px;margin-bottom:10px}
+.notif{background:#2a2830;border-radius:18px;padding:12px;display:flex;gap:10px;align-items:flex-start;text-align:left}
+.notif b{font-size:14px}.notif p{margin:2px 0 0;font-size:13px;color:#ccc}
+table.st{width:100%;border-collapse:collapse;font-size:14px}table.st td,table.st th{border-bottom:1px solid var(--c2);padding:8px 6px;text-align:left;vertical-align:top}table.st th{color:var(--brume);font-weight:600}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Médi+ : l'abonnement, toutes les maquettes</h1>
+  <p>Gratuit : 10 fiches et 5 prises par fiche. Ensuite, une courte vidéo pour une place de plus, ou Médi+. Jamais le mot « limite » : Médi fête ce que tu as fait, puis propose. Prix d'exemple (3,99 € / mois, 29,99 € / an, 59,99 € à vie) ; les chiffres d'un carnet sont des exemples. Touche les boutons : la page de l'abonnement, la vidéo et l'achat (simulé) marchent.</p>
+</div>
+<nav class="sc" id="nav"></nav>
+<main id="main"></main>
+<script>
+{
+const BODY='M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z';
+const EY={neutre:'<rect class="me" x="72" y="64" width="20" height="42" rx="10"/><rect class="me" x="124" y="64" width="20" height="42" rx="10"/>',
+contente:'<path class="ms" d="M70 92 Q82 74 94 92"/><path class="ms" d="M122 92 Q134 74 146 92"/>',
+curieuse:'<rect class="me" x="76" y="52" width="20" height="42" rx="10"/><rect class="me" x="128" y="52" width="20" height="42" rx="10"/>',
+clin:'<rect class="me" x="72" y="64" width="20" height="42" rx="10"/><path class="ms" d="M122 90 Q134 72 146 90"/>'};
+// Médi ; o.plus = sa pastille « + » (l'icône de Médi+), o.chap = petit + en chapeau, o.duo = un 2e médiator derrière
+const M=(e='neutre',s=48,o={})=>{
+  const h=Math.round(s*250/240);
+  let x='';
+  if(o.plus)x=`<circle cx="182" cy="40" r="34" fill="var(--nuit)"/><circle cx="182" cy="40" r="27" fill="var(--craie)"/><path d="M182 26v28M168 40h28" stroke="var(--or)" stroke-width="9" stroke-linecap="round"/>`;
+  if(o.chap)x=`<g transform="translate(112 -10) rotate(-14)"><circle r="30" fill="var(--craie)"/><path d="M0 -16v32M-16 0h32" stroke="var(--or)" stroke-width="9" stroke-linecap="round"/></g>`;
+  const duo=o.duo?`<g transform="translate(34 -14) rotate(10 100 110) scale(.92)" opacity=".55"><path d="${BODY}" fill="var(--craie)"/></g>`:'';
+  return `<svg class="medi ${o.c||''} ${o.a||''}" width="${s}" height="${h}" viewBox="-20 -10 240 250" role="img" aria-label="Médi">${duo}<g transform="rotate(-14 100 110)"><path class="mb" d="${BODY}"/><g class="mc">${EY[e]||EY.neutre}</g></g>${x}</svg>`;
+};
+const MP=(s=26,v='plus')=>`<span class="mp">${M('neutre',s,{[v]:1})}<span>Médi<span class="p">+</span></span></span>`;
+const NAV=['Découvrir','Fiches','','Coffre','Profil'];
+const phone=(body,o={})=>`<div class="ph">${o.nosb?'':'<div class="sb"><span>19:07</span><span>5G ▮</span></div>'}<div class="bd">${body}</div>${o.over||''}${o.tab===false?'':`<div class="tb">${NAV.map((n,i)=>i===2?'<span><b class="cr">'+M('neutre',26,{c:'cr'})+'</b></span>':`<span class="${n===(o.tab||'Fiches')?'on':''}"><i></i>${n}</span>`).join('')}</div>`}</div>`;
+const FIC=[['Wonderwall','Oasis'],['Hallelujah','Leonard Cohen'],['Knockin’ on Heaven’s Door','Bob Dylan'],['Zombie','The Cranberries'],['La Bohème','Charles Aznavour'],['Riptide','Vance Joy'],['Let It Be','The Beatles'],['Morgane de toi','Renaud']];
+const fiches=(n=5)=>FIC.slice(0,n).map(([t,a])=>`<div class="fl"><span class="cv"></span><span><b>${t}</b><small>${a}</small></span></div>`).join('');
+const titre=(t,droite='')=>`<div class="tt"><h1>${t}</h1>${droite}</div>`;
+const sheet=(html)=>`<div class="dim"></div><div class="sh">${html}</div>`;
+const bulle=(e,t)=>`${M(e,64,{a:'hop'})}<div class="bul">${t}</div>`;
+const OPTS=(quoi)=>`<button class="btn b1" data-act="pub">${M('contente',26,{c:'cr'})} Une courte vidéo, ${quoi}</button><button class="btn b2" data-act="pw">${MP(24)} sans fin</button><button class="btn b4">Plus tard</button>`;
+
+/* la page de l'abonnement (P) */
+const PLANS=[['an','À l’année','2,50 € par mois · 7 jours offerts','29,99 €','le plus choisi ?'],['mois','Au mois','Sans engagement','3,99 €',''],['vie','À vie','Une fois, pour toujours','59,99 €','']];
+const plans=(sel='an')=>PLANS.map(([k,n,s,p,t])=>`<button class="plan ${k===sel?'on':''}" data-plan="${k}"><span class="r"></span><span><b>${n} ${k==='an'?'<span class="tag">7 jours offerts</span>':''}</b><small>${s}</small></span><span class="px">${p}</span></button>`).join('');
+const AVANT=[['Ton carnet sans fin','Toutes les fiches, toutes les prises.'],['Tes vidéos à toi','Sans ma signature, avec le son amélioré.'],['Toute la loge de Médi','Chaque pièce, sans attendre.'],['Tu soutiens l’appli','Faite par une toute petite équipe.']];
+const avantages=()=>AVANT.map(([a,b])=>`<div class="li"><span class="k">+</span><span><b>${a}</b><br><span class="sm">${b}</span></span></div>`).join('');
+const legal=`<p class="sm" style="margin:2px 0 0">Rien à payer pendant l’essai. Je te préviens 2 jours avant la fin. Annulable à tout moment dans Google Play.</p><button class="btn b4" style="min-height:44px">Restaurer mes achats · Conditions</button>`;
+function paywall(v){
+  if(v==='P1')return `<div style="display:flex;justify-content:space-between;align-items:center"><button class="pill">×</button><span></span></div>
+   <div style="text-align:center;margin:4px 0 8px">${M('contente',84,{plus:1,a:'hop'})}<h2 style="font-size:28px;margin-top:6px">Ton carnet, sans fin</h2></div>
+   ${avantages()}<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${plans()}</div>
+   <button class="btn b1" style="margin-top:12px" data-act="buy">Essayer 7 jours gratuits</button>${legal}`;
+  if(v==='P2')return `<div style="display:flex;justify-content:space-between;align-items:center"><button class="pill">×</button></div>
+   <h2 style="font-size:26px;margin:4px 0 12px;text-align:center">Ce qui change avec ${MP(30)}</h2>
+   <table class="st"><tr><th></th><th>Gratuit</th><th style="color:var(--or)">Médi+</th></tr>
+   <tr><td>Fiches</td><td>10</td><td><b>Sans fin</b></td></tr><tr><td>Prises par fiche</td><td>5</td><td><b>Sans fin</b></td></tr>
+   <tr><td>Vidéos</td><td>Avec ma signature</td><td><b>À toi</b></td></tr><tr><td>Son amélioré</td><td>—</td><td><b>Oui</b></td></tr><tr><td>La loge de Médi</td><td>Pièces libres</td><td><b>Toutes</b></td></tr></table>
+   <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">${plans()}</div>
+   <button class="btn b1" style="margin-top:12px" data-act="buy">Essayer 7 jours gratuits</button>${legal}`;
+  return `<div style="display:flex;justify-content:space-between;align-items:center"><button class="pill">×</button></div>
+   <div style="display:flex;gap:12px;align-items:flex-start;margin:6px 0 12px">${M('curieuse',60,{plus:1})}<div class="bul" style="text-align:left">Tu as <b>10 fiches</b> et <b>23 prises</b>. Avec Médi+, ton carnet n’a plus de dernière page.</div></div>
+   <div class="tl"><div><i></i><span><b>Aujourd’hui</b><small>Tout est ouvert, rien à payer.</small></span></div><div><i></i><span><b>Jour 5</b><small>Je te préviens.</small></span></div><div><i></i><span><b>Jour 7</b><small>L’abonnement commence. Tu peux arrêter avant.</small></span></div></div>
+   <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${plans()}</div>
+   <button class="btn b1" style="margin-top:12px" data-act="buy">Essayer 7 jours gratuits</button>${legal}<p class="sm" style="margin:0">10 fiches, 23 prises : chiffres d’exemple (les tiens, comptés sur ton téléphone).</p>`;
+}
+
+const S=[
+{id:'icone',t:'1. L’icône de Médi+',in:'Médi + une seule chose, comme tous les boutons de l’appli. Elle sert partout : page de l’abonnement, réglages, fonctions réservées, ton Profil quand tu es abonné.',
+ items:[
+  ['I1','Médi et sa pastille « + »','La même pastille que le cœur des versions aimées : on la reconnaît déjà.',phone(`<div style="display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:70px">${M('contente',150,{plus:1,a:'hop'})}<span style="font:800 44px var(--d)">Médi<span style="color:var(--or)">+</span></span><div style="display:flex;gap:18px;align-items:end">${M('neutre',64,{plus:1})}${M('neutre',40,{plus:1})}${M('neutre',26,{plus:1})}</div><p class="sm">En grand, en moyen, en petit (26 px).</p></div>`,{tab:false}),1],
+  ['I2','Médi porte le « + » en chapeau','Comme les outils que Médi porte déjà en chapeau (lecteur, coffre).',phone(`<div style="display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:70px">${M('contente',150,{chap:1,a:'hop'})}<span style="font:800 44px var(--d)">Médi<span style="color:var(--or)">+</span></span><div style="display:flex;gap:18px;align-items:end">${M('neutre',64,{chap:1})}${M('neutre',40,{chap:1})}${M('neutre',26,{chap:1})}</div><p class="sm">Le chapeau se perd un peu en petit.</p></div>`,{tab:false})],
+  ['I3','Deux Médi : « plus de Médi »','Un 2e médiator craie derrière. Plus original, moins clair au premier coup d’œil.',phone(`<div style="display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:70px">${M('contente',150,{duo:1,a:'hop'})}<span style="font:800 44px var(--d)">Médi<span style="color:var(--or)">+</span></span><div style="display:flex;gap:18px;align-items:end">${M('neutre',64,{duo:1})}${M('neutre',40,{duo:1})}${M('neutre',26,{duo:1})}</div></div>`,{tab:false})]
+ ]},
+{id:'acces',t:'2. S’abonner quand on veut',in:'Médi+ se trouve sans chercher, mais ne s’impose pas. Toujours au même endroit, plus un rappel discret quand le carnet se remplit.',
+ items:[
+  ['A1','Dans le Profil, à côté de la molette','Une pastille Médi+ en haut du Profil, toujours là.',phone(`${titre('Profil',`<span style="display:flex;gap:8px"><button class="pill" data-act="pw">${MP(22)}</button><button class="pill" style="width:44px;justify-content:center">⚙</button></span>`)}<div style="text-align:center">${M('neutre',96)}<h2 style="font-size:22px;margin-top:8px">Lucas</h2><p class="sm">Je joue au feu de camp</p></div><div class="card" style="display:flex;justify-content:space-around;text-align:center"><span><b style="font:800 22px var(--d)">8</b><br><span class="sm">fiches</span></span><span><b style="font:800 22px var(--d)">23</b><br><span class="sm">prises</span></span><span><b style="font:800 22px var(--d)">12</b><br><span class="sm">jours joués</span></span></div>`,{tab:'Profil'}),1],
+  ['A2','En tête des réglages','Une carte : ce que tu as, et « Découvrir Médi+ ». Abonné : l’état de l’abonnement à la place.',phone(`${titre('Réglages')}<div class="card" style="display:flex;gap:12px;align-items:center">${M('contente',52,{plus:1})}<span style="flex:1"><b>${'Médi<span style="color:var(--or)">+</span>'}</b><br><span class="sm">Gratuit : 8 fiches sur 10 · 5 prises par fiche</span></span></div><button class="btn b1" data-act="pw" style="margin-bottom:16px">Découvrir Médi+</button><div class="card"><b>Mon compte</b><br><span class="sm">Synchronisé</span></div><div class="card"><b>Médi</b><br><span class="sm">Conseils, mini-cours</span></div><div class="card"><b>L’appli</b><br><span class="sm">Rappels, sons, vibrations</span></div>`,{tab:'Profil'}),1],
+  ['A3','Dans Mes fiches, à partir de 8','Une ligne douce sous les fiches, seulement à 8 et 9 fiches. Avant : rien.',phone(`${titre('Mes fiches')}${fiches(5)}<div class="card" style="display:flex;gap:10px;align-items:center;margin-top:6px">${M('curieuse',40)}<span style="flex:1;font-size:14px">Encore <b>2 places</b> dans ton carnet gratuit.</span><button class="pill" data-act="pw">${MP(20)}</button></div><div class="gauge" style="margin:4px 4px 0"><i style="width:80%"></i></div>`),1]
+ ],
+ regles:['<b>Ma reco : A1 + A2 tout le temps, A3 seulement à 8 et 9 fiches.</b>','Jamais de bannière Médi+ à l’ouverture de l’appli ni sur Découvrir.','Abonné : la pastille du Profil devient ton badge Médi+ (sans bouton).']},
+{id:'fiche11',t:'3. Le carnet gratuit est rempli (11e fiche)',in:'On ne dit jamais « limite » ni « bloqué ». Médi fête les 10 morceaux, puis propose. La fiche commencée n’est jamais perdue.',
+ items:[
+  ['L1','Médi fête, puis propose','Au toucher de « Créer » ou « Ajouter à mon carnet ».',phone(`${titre('Mes fiches')}${fiches(6)}`,{over:sheet(`${bulle('contente','<b>10 morceaux dans ton carnet, chapeau !</b> Pour en garder un de plus, choisis ce qui te va.')}${OPTS('une place de plus')}`)}),1],
+  ['L2','Le carnet qui déborde','Médi pousse une page de plus dans un carnet plein. Plus imagé, un peu plus long.',phone(`${titre('Mes fiches')}${fiches(6)}`,{over:sheet(`<svg width="170" height="96" viewBox="0 0 170 96"><rect x="20" y="20" width="110" height="70" rx="10" fill="var(--c3)"/><rect x="28" y="12" width="110" height="70" rx="10" fill="var(--c2)"/><rect x="36" y="4" width="110" height="70" rx="10" fill="var(--craie)"/><rect x="120" y="30" width="44" height="56" rx="8" fill="none" stroke="var(--or)" stroke-width="3" stroke-dasharray="6 5"/><text x="142" y="66" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="26" fill="var(--or)">+</text></svg><div class="bul">Ton carnet est bien rempli. <b>Je te fais une place pour celle-ci ?</b></div>${OPTS('une place de plus')}`)})],
+  ['L3','Sans pub (si pas de vidéo en V1)','Seulement Médi+ ou « Plus tard ». Plus simple, mais les non-payeurs restent coincés.',phone(`${titre('Mes fiches')}${fiches(6)}`,{over:sheet(`${bulle('contente','<b>10 morceaux, chapeau !</b> Avec Médi+, ton carnet n’a plus de dernière page.')}<button class="btn b1" data-act="pw">Essayer Médi+ 7 jours</button><button class="btn b4">Plus tard</button>`)})]
+ ],
+ regles:['Médi le dit <b>avant</b> de commencer la 11e fiche, jamais après l’avoir écrite. Si elle est déjà écrite (partage reçu, version de Découvrir) : elle est gardée en « À finir » et rien n’est perdu.','« Plus tard » : la bulle ne revient qu’au prochain essai de créer (jamais toute seule).','Les 10 fiches restent lisibles, modifiables, imprimables. Supprimer une fiche rend une place.']},
+{id:'prise6',t:'4. La 6e prise d’une fiche',in:'5 prises sur une même fiche, c’est beaucoup travailler : Médi le salue. Jamais pendant un enregistrement : au toucher de « Enregistrer ».',
+ items:[
+  ['Q1','Médi salue, trois choix','Une courte vidéo = une prise de plus, Médi+, ou plus tard.',phone(`${titre('Wonderwall')}<div class="card"><b>Mes prises</b><br><span class="sm">5 prises · la dernière hier</span></div>`,{over:sheet(`${bulle('contente','<b>5 prises de Wonderwall : tu ne lâches rien !</b> Pour la 6e, choisis ce qui te va.')}${OPTS('une prise de plus')}`)}),1],
+  ['Q2','+ « Remplacer une ancienne »','Gratuit et sans pub : la nouvelle prend la place d’une ancienne que tu choisis. Très gentil, mais on paie moins.',phone(`${titre('Wonderwall')}<div class="card"><b>Mes prises</b><br><span class="sm">5 prises · la dernière hier</span></div>`,{over:sheet(`${bulle('contente','<b>5 prises de Wonderwall : tu ne lâches rien !</b> Pour la 6e, choisis ce qui te va.')}${OPTS('une prise de plus')}<button class="btn b3" style="margin-top:-6px">Remplacer une ancienne prise</button>`)})]
+ ],
+ regles:['Les prises du <b>coffre</b> (sans fiche) ne comptent pas : on ne bloque jamais l’envie de jouer.','Une prise importée compte comme une prise.','Jamais de compteur de prises affiché avant la 5e.']},
+{id:'pub',t:'5. La courte vidéo (une place de plus)',in:'Une pub choisie, jamais imposée. Médi attend avec toi, puis ta place est prête. Si aucune vidéo n’est disponible, Médi offre la place quand même.',
+ items:[
+  ['V1','Avant, pendant, après','Touche « Lancer » : la pub est simulée ici (5 s).',phone(`<div class="pubz" style="display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:80px;text-align:center">${M('curieuse',96,{a:'hop'})}<div class="bul">Une courte vidéo (30 s environ), <b>et ta place est à toi.</b></div><button class="btn b1" data-act="ad">Lancer la vidéo</button><button class="btn b4">Plus tard</button></div>`,{tab:false}),1],
+  ['V2','Aucune vidéo disponible','Hors ligne ou pas de pub : on n’en fait pas payer l’utilisateur.',phone(`<div style="display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:110px;text-align:center">${M('clin',96)}<div class="bul">Pas de vidéo pour l’instant. <b>Je te fais la place quand même.</b></div><button class="btn b2">Merci Médi</button></div>`,{tab:false}),1],
+  ['V3','Abonné : jamais de pub','Le Médi+ voit ses places sans fin, rien d’autre.',phone(`${titre('Mes fiches',`<span class="pill">${MP(22)}</span>`)}${fiches(8)}`)]
+ ],
+ regles:['Au plus <b>3 vidéos par jour</b> (la 4e fois : seulement Médi+ ou plus tard).','Jamais de pub qui s’impose, jamais pendant qu’on joue, jamais dans la fiche ni l’accordeur.','Avant la 1re vidéo : la fenêtre d’accord RGPD de Google (une seule fois).','Pub d’un service de Google (AdMob) : la Confidentialité et la fiche du Play Store le disent.']},
+{id:'paywall',t:'6. La page de Médi+',in:'Ce qu’on gagne, les trois formules, l’essai de 7 jours. L’année est choisie d’entrée. Touche une formule, puis « Essayer ».',
+ items:[
+  ['P1','Ton carnet, sans fin','Médi+, quatre avantages, les formules.',phone(paywall('P1'),{tab:false}),1],
+  ['P2','Gratuit / Médi+ côte à côte','Le tableau dit tout ; plus sec.',phone(paywall('P2'),{tab:false})],
+  ['P3','Médi raconte ton carnet + l’essai','Tes vrais chiffres, puis le calendrier de l’essai (ce qui rassure le plus).',phone(paywall('P3'),{tab:false}),1]
+ ],
+ regles:['<b>Ma reco : P1 avec le calendrier de l’essai de P3</b> (Aujourd’hui / Jour 5 / Jour 7).','Prix toujours en entier (TTC), jamais de faux « −50 % » ni de compte à rebours.','« Le plus choisi ? » : seulement une fois que c’est vrai (sinon on l’enlève).','Exigé par Google : prix, durée, renouvellement automatique, comment annuler, « Restaurer mes achats ».']},
+{id:'achat',t:'7. L’achat et la bienvenue',in:'La fenêtre de paiement est celle de Google (on ne la dessine pas). Après : Médi fête, sans en faire trop.',
+ items:[
+  ['B1','La fenêtre de Google Play','Simulée ici : c’est Google qui l’affiche.',phone(`${titre('Médi+')}`,{tab:false,over:`<div class="dim"></div><div class="store"><span class="sim">simulé</span><b style="font-size:16px">Médi : carnet de guitare</b><p style="margin:6px 0">Médi+ à l’année<br>7 jours d’essai gratuit, puis 29,99 €/an</p><p style="margin:6px 0;color:#555">Renouvellement automatique. Annulable dans Google Play.</p><button class="btn" data-act="welcome">S’abonner</button></div>`})],
+  ['B2','Bienvenue dans Médi+','Médi met sa pastille « + », un seul écran, puis retour où tu étais.',phone(`<div class="rays"></div><div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:90px;text-align:center">${M('contente',140,{plus:1,a:'hop'})}<h2 style="font-size:30px">Bienvenue dans Médi<span style="color:var(--or)">+</span></h2><div class="bul">Ton carnet n’a plus de dernière page. <b>Ta 11e fiche t’attend.</b></div><button class="btn b1">On y va</button><p class="sm">Essai jusqu’au 22 décembre. Je te préviens 2 jours avant.</p></div>`,{tab:false}),1]
+ ]},
+{id:'rappels',t:'8. Les rappels de Médi+ (la stratégie)',in:'Proposer au bon moment, rarement, après un moment heureux. Jamais à l’ouverture, jamais pendant qu’on joue.',
+ items:[
+  ['R1','Une semaine avec toi (7e jour joué)','Une carte dans Mes fiches, une seule fois, refermable.',phone(`${titre('Mes fiches')}<div class="card" style="display:flex;gap:12px;align-items:center;border:1.5px solid var(--c3)">${M('contente',48,{plus:1})}<span style="flex:1;font-size:14px"><b>7 jours joués !</b> Si l’appli te plaît, Médi+ la fait vivre.</span><button class="pill" data-act="pw">Voir</button><button class="pill" style="width:44px;justify-content:center">×</button></div>${fiches(5)}`),1],
+  ['R2','Ta vidéo est prête','Dans l’export : la signature Médi, et une ligne pour la retirer avec Médi+.',phone(`${titre('Ta vidéo')}<div style="aspect-ratio:9/12;background:var(--c2);border-radius:18px;position:relative;margin-bottom:12px"><span style="position:absolute;right:10px;bottom:10px;display:flex;gap:6px;align-items:center;font:700 12px Inter">${M('neutre',22)} Médi</span></div><div class="card" style="display:flex;gap:10px;align-items:center"><span style="flex:1;font-size:14px">Ma signature en bas à droite</span><span class="lock">+</span><span class="sw on"></span></div><p class="sm">Toucher l’interrupteur : « La vidéo sans signature, c’est dans Médi+ » · Essayer 7 jours.</p>`,{tab:false}),1],
+  ['R3','Une fonction réservée','Pastille « + » sur ce qui est réservé ; le toucher ouvre une petite bulle, pas la grande page.',phone(`${titre('Le son')}<div class="card" style="display:flex;gap:10px;align-items:center"><span style="flex:1"><b>Naturel</b><br><span class="sm">Ta prise telle quelle</span></span><span class="sw on"></span></div><div class="card" style="display:flex;gap:10px;align-items:center"><span style="flex:1"><b>Amélioré</b><br><span class="sm">Plus clair, plus fort</span></span><span class="lock">+</span></div>`,{tab:false,over:sheet(`${bulle('curieuse','Le son amélioré, <b>c’est dans Médi+.</b> Tu veux l’entendre sur ta prise d’abord ?')}<button class="btn b2">Écouter 10 secondes</button><button class="btn b1" data-act="pw">Essayer Médi+ 7 jours</button><button class="btn b4">Plus tard</button>`)}),1],
+  ['R4','La fin de l’essai (jour 5)','Notification + bulle dans l’appli. Obligatoire pour la confiance (et les stores aiment).',phone(`<div style="padding-top:60px;display:flex;flex-direction:column;gap:12px"><div class="notif">${M('neutre',30,{plus:1})}<span><b>Ton essai Médi+ finit dans 2 jours</b><p>Rien à faire pour continuer. Pour arrêter : Réglages › Médi+.</p></span></div></div>`,{tab:false}),1],
+  ['R5','Ton 1er mois (30 jours joués)','Une vraie offre, une fois : la 1re année moins chère. Seulement si on la fait vraiment.',phone(`${titre('Profil',`<button class="pill">${MP(22)}</button>`)}<div class="card" style="text-align:center">${M('contente',70,{plus:1,a:'hop'})}<p style="margin:8px 0"><b>30 jours joués, bravo.</b><br><span class="sm">Pour fêter ça : la 1re année de Médi+ à 19,99 € au lieu de 29,99 €.</span></p><button class="btn b1">Voir l’offre</button><button class="btn b4">Plus tard</button></div>`,{tab:'Profil'})]
+ ],
+ regles:['<b>Au plus une proposition tous les 7 jours</b>, et aucune les 3 premiers jours.','Après 3 « Plus tard » : plus rien pendant 30 jours (sauf quand on touche soi-même une fonction réservée).','Toujours après un moment heureux (fiche gardée, vidéo prête, jours joués), jamais après une erreur ni à l’ouverture.','Jamais pendant un enregistrement, l’accordeur ou le métronome.','Abonné : plus aucun rappel, jamais.']},
+{id:'regl',t:'9. Mon abonnement (dans les réglages)',in:'L’état clair, la date, et comment arrêter : sans détour.',
+ items:[
+  ['G1','Gratuit','Ce que tu as, et Médi+.',phone(`${titre('Médi+')}<div class="card"><b>Gratuit</b><p class="sm" style="margin:4px 0 8px">Fiches : 8 sur 10</p><div class="gauge"><i style="width:80%"></i></div><p class="sm" style="margin:10px 0 0">Prises : 5 par fiche · vidéos avec ma signature</p></div><button class="btn b1" data-act="pw">Découvrir Médi+</button><button class="btn b4">Restaurer mes achats</button>`,{tab:false})],
+  ['G2','Essai en cours','Les jours qui restent, la date, arrêter.',phone(`${titre('Médi+')}<div class="card" style="display:flex;gap:12px;align-items:center">${M('contente',52,{plus:1})}<span><b>Essai gratuit</b><br><span class="sm">Encore 4 jours · jusqu’au 22 décembre</span></span></div><div class="card"><b>Ensuite</b><br><span class="sm">29,99 € par an, renouvelé le 22 décembre</span></div><button class="btn b3">Gérer dans Google Play</button>`,{tab:false}),1],
+  ['G3','Abonné','Date du prochain paiement, changer de formule, arrêter.',phone(`${titre('Médi+')}<div class="card" style="display:flex;gap:12px;align-items:center">${M('contente',52,{plus:1})}<span><b>Médi+ à l’année</b><br><span class="sm">Prochain paiement le 22 décembre 2027</span></span></div><button class="btn b3">Passer à vie</button><button class="btn b3" style="margin-top:8px">Gérer ou arrêter dans Google Play</button><p class="sm">Merci de faire vivre l’appli.</p>`,{tab:false})]
+ ]},
+{id:'fin',t:'10. Si on arrête Médi+',in:'Tout reste à toi. Seul ajouter au-delà de 10 fiches ou 5 prises redemande une place.',
+ items:[
+  ['F1','Tout reste là','Une bulle au retour, une seule fois.',phone(`${titre('Mes fiches')}${fiches(6)}`,{over:sheet(`${bulle('neutre','Ton Médi+ s’est arrêté. <b>Tes 14 fiches et toutes tes prises restent à toi</b>, rien n’est effacé.')}<button class="btn b2">D’accord</button><button class="btn b4" data-act="pw">Revenir à Médi+</button>`)}),1],
+  ['F2','Pièces de la loge','Les pièces portées restent sur ton Médi ; les autres repassent « avec Médi+ ».',phone(`${titre('La loge')}<div class="card" style="display:flex;gap:12px;align-items:center">${M('contente',60)}<span class="sm">Ton Médi garde ce qu’il porte. Les autres pièces Médi+ reviennent avec l’abonnement.</span></div>`,{tab:'Profil'})]
+ ],
+ regles:['Jamais de fiche cachée, verrouillée ou effacée : au-delà de 10, elles restent lisibles, modifiables, imprimables.','Pas de « reviens » insistant : une seule bulle au retour, puis rien.']}
+];
+const STRAT=`<section id="strategie"><h2>11. La stratégie en une page</h2><p class="in">Ce qui fait payer sans faire fuir. Rien de ceci n’est codé.</p>
+<div class="rg"><h3>Ce qui est gratuit, ce qui est Médi+</h3><table class="st"><tr><th>Gratuit</th><th>Médi+</th></tr>
+<tr><td>10 fiches, 5 prises par fiche, puis une courte vidéo = une place (3 par jour)</td><td>Fiches et prises sans fin, jamais de pub</td></tr>
+<tr><td>Tout le reste : accordeur, métronome, Découvrir, PDF, partage, coffre</td><td>Vidéos sans signature, son amélioré, toute la loge de Médi</td></tr></table></div>
+<div class="rg"><h3>Les moments où Médi propose</h3><ul><li>Toi qui demandes : Profil, Réglages, une pastille « + » touchée.</li><li>Le carnet rempli (10 fiches) ou la 6e prise : au moment d’ajouter.</li><li>Une fois : 7 jours joués, 1re vidéo prête, 30 jours joués (offre).</li><li>Essai : jour 5, notification + bulle.</li></ul></div>
+<div class="rg"><h3>Les interdits</h3><ul><li>Les mots « limite », « bloqué », « premium », « débloquer ».</li><li>Faux rabais, faux compte à rebours, faux « plus choisi », faux avis.</li><li>Proposer à l’ouverture, pendant qu’on joue, ou plus d’une fois par semaine.</li><li>Cacher ou effacer quoi que ce soit à la fin d’un abonnement.</li></ul></div>
+<div class="rg"><h3>À trancher (le « ? »)</h3><ul><li>Icône : I1, I2 ou I3 (reco I1).</li><li>Le choix « Remplacer une ancienne prise » (Q2) : oui ou non.</li><li>Page : P1, P2, P3 (reco P1 + le calendrier de P3).</li><li>L’offre des 30 jours joués (R5) : oui ou non, et son prix.</li><li>3 vidéos par jour : bon chiffre ?</li></ul></div></section>`;
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+nav.innerHTML=S.map(s=>`<a href="#${s.id}">${s.t.replace(/^\d+\. /,'')}</a>`).join('')+'<a href="#strategie">La stratégie</a>';
+main.innerHTML=S.map(s=>`<section id="${s.id}"><h2>${s.t}</h2><p class="in">${s.in}</p><div class="row">${s.items.map(([c,n,d,p,r])=>`<div class="it"><h3><b>${c}</b> ${n}${r?'<span class="reco">ma reco</span>':''}</h3><p class="nt">${d}</p>${p}${/P\d/.test(c)?'<p class="sm">Fais défiler dans le téléphone.</p>':''}</div>`).join('')}</div>${s.regles?`<div class="rg"><h3>Les règles</h3><ul>${s.regles.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}</section>`).join('')+STRAT;
+/* interactions */
+const pwOver=ph=>{const o=document.createElement('div');o.className='pwo';o.style.cssText='position:absolute;inset:0;z-index:7;background:var(--nuit);overflow:auto;padding:40px 16px 20px';o.innerHTML=paywall('P1');ph.appendChild(o);o.querySelector('.pill').onclick=()=>o.remove();};
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-plan],[data-act]');if(!t)return;
+  const ph=t.closest('.ph');
+  if(t.dataset.plan){t.parentNode.querySelectorAll('.plan').forEach(b=>b.classList.toggle('on',b===t));const btn=ph&&ph.querySelector('[data-act="buy"]');if(btn)btn.textContent=t.dataset.plan==='an'?'Essayer 7 jours gratuits':t.dataset.plan==='mois'?'Passer à Médi+ · 3,99 € par mois':'Médi+ à vie · 59,99 €';return;}
+  const a=t.dataset.act;if(!ph)return;
+  if(a==='pw')pwOver(ph);
+  if(a==='buy'){const s=document.createElement('div');s.innerHTML=`<div class="dim" style="z-index:8"></div><div class="store"><span class="sim">simulé</span><b style="font-size:16px">Médi : carnet de guitare</b><p style="margin:6px 0">Médi+ · formule choisie</p><p style="margin:6px 0;color:#555">Renouvellement automatique. Annulable dans Google Play.</p><button class="btn" data-act="welcome">S’abonner</button></div>`;ph.appendChild(s);}
+  if(a==='welcome'){ph.querySelectorAll('.store,.dim,.pwo').forEach(x=>x.remove());const w=document.createElement('div');w.style.cssText='position:absolute;inset:0;z-index:9;background:var(--nuit)';w.innerHTML=`<div class="rays"></div><div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:110px 20px 0;text-align:center">${M('contente',130,{plus:1,a:'hop'})}<h2 style="font-size:30px">Bienvenue dans Médi<span style="color:var(--or)">+</span></h2><div class="bul">Ton carnet n’a plus de dernière page.</div><button class="btn b1">On y va</button></div>`;ph.appendChild(w);w.querySelector('.btn').onclick=()=>w.remove();}
+  if(a==='ad'){const d=document.createElement('div');d.className='ad';let n=5;d.innerHTML=`<span style="font-size:12px;color:#888">Publicité (simulée)</span><div class="box">La vidéo de la pub</div><span class="cd">${n} s</span>`;ph.appendChild(d);const it=setInterval(()=>{n--;d.querySelector('.cd').textContent=n+' s';if(n<=0){clearInterval(it);d.style.background='var(--nuit)';d.innerHTML=`${M('contente',110,{a:'hop'})}<div class="bul">Merci d’avoir attendu. <b>Ta place est prête.</b></div><button class="btn b1">Créer ma fiche</button>`;d.querySelector('.btn').onclick=()=>d.remove();}},1000);}
+});
+}
+</script>
+</body>
+</html>

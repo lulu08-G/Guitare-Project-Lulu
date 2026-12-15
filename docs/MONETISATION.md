@@ -73,3 +73,6 @@ Sources : [Ultimate Guitar (App Store)](https://apps.apple.com/app/apple-store/i
 3. **Code** : achats (RevenueCat), limites, « Restaurer », abonnement lié au compte ; puis pubs récompensées + consentement.
 4. **Test fermé** du Play Store (obligatoire : 12 testeurs pendant 14 jours pour un nouveau compte développeur personnel) avec les achats en mode test.
 5. **Sortie**. Merch et IA ensuite.
+
+## Maquette (15/12)
+Toutes les maquettes de Médi+ : https://claude.ai/artifact/KDegeHKq5vW2HhWnTG32JN (copie `maquettes/2026-12-15-medi-plus.html`).
