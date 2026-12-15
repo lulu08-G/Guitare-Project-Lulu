@@ -75,3 +75,4 @@ Une bonne fiche vient d'un bon tuto. Avant d'en tirer une fiche, l'agent garde u
 À écarter : les tutos « 5 morceaux en 1 », les covers sans explication, les versions simplifiées sans le dire, les tutos où le prof joue d'abord 3 minutes sans rien montrer.
 Préférer les chaînes qui affichent accords + rythme de façon régulière (ex. grilles qui défilent) : une chaîne fiable donne des fiches fiables.
 Noter dans le résultat déposé `"tri": [1,2,3,…]` = les points cochés.
+- Jugement `tuto_nul` de Lucas = ce tuto (et souvent sa chaîne) ne vaut pas une fiche : ne plus en prendre de cette chaîne sans 4 points sur 5.
