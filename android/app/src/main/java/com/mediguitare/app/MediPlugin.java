@@ -28,6 +28,16 @@ import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 import com.getcapacitor.PermissionState;
 import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.provider.OpenableColumns;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.ByteArrayOutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 import androidx.credentials.Credential;
@@ -59,6 +69,10 @@ import com.google.android.play.core.review.ReviewManagerFactory;
  *                   rappels({on, jours, min, titre, texte, fiche}) pose le prochain ; rappelVu() = l'appli est ouverte
  *                   aujourd'hui (rend {tais, fiche} : Médi s'était tu ? ouverte depuis une notification ?) ;
  *                   événement « rappel » {fiche} quand on touche une notification, l'appli déjà ouverte.
+ *  - 16/12, partager vers Médi : partage() rend ce qui a été partagé à l'ouverture {url, text, title, file, type} ;
+ *                   événement « partage » quand ça arrive l'appli déjà ouverte. Un fichier est copié dans le cache.
+ *  - 16/12, lien({u}) : suit un lien court (instagram.com/share/…) depuis le téléphone (Instagram refuse nos serveurs)
+ *                   et rend {url, titre} : le vrai lien et la légende de la vidéo, si Instagram la donne.
  */
 @CapacitorPlugin(name = "Medi", permissions = { @Permission(alias = "notif", strings = { "android.permission.POST_NOTIFICATIONS" }) })
 public class MediPlugin extends Plugin {
@@ -262,6 +276,96 @@ public class MediPlugin extends Plugin {
 
     private String tape = null;   // la fiche d'une notification touchée, pas encore lue par l'appli
 
+    private JSObject recu = null;   // un partage pas encore lu par l'appli
+
+    private void lirePartage(Intent i) {
+        if (i == null || !Intent.ACTION_SEND.equals(i.getAction()) || i.getBooleanExtra("medi_lu", false)) return;
+        i.putExtra("medi_lu", true);
+        JSObject o = new JSObject();
+        String t = i.getStringExtra(Intent.EXTRA_TEXT), ti = i.getStringExtra(Intent.EXTRA_SUBJECT);
+        o.put("text", t == null ? "" : t);
+        o.put("title", ti == null ? "" : ti);
+        o.put("url", "");
+        try {
+            Uri u = i.getParcelableExtra(Intent.EXTRA_STREAM);
+            String ty = i.getType();
+            if (u != null && ty != null && (ty.startsWith("video/") || ty.startsWith("audio/"))) {
+                String nom = "partage";
+                try (Cursor c = getContext().getContentResolver().query(u, null, null, null, null)) {
+                    if (c != null && c.moveToFirst()) { int k = c.getColumnIndex(OpenableColumns.DISPLAY_NAME); if (k >= 0) nom = c.getString(k); }
+                } catch (Exception e) {}
+                File d = new File(getContext().getCacheDir(), "partage"); d.mkdirs();
+                File[] vieux = d.listFiles(); if (vieux != null) for (File v : vieux) v.delete();
+                File out = new File(d, System.currentTimeMillis() + "-" + nom.replaceAll("[^\\w.-]", "_"));
+                try (InputStream in = getContext().getContentResolver().openInputStream(u); FileOutputStream fo = new FileOutputStream(out)) {
+                    byte[] b = new byte[65536]; int n; while ((n = in.read(b)) > 0) fo.write(b, 0, n);
+                }
+                o.put("file", "file://" + out.getAbsolutePath());
+                o.put("type", ty);
+                o.put("name", nom);
+            }
+        } catch (Exception e) {}
+        recu = o;
+    }
+
+    @PluginMethod
+    public void partage(PluginCall call) {
+        if (getActivity() != null) lirePartage(getActivity().getIntent());
+        JSObject o = recu == null ? new JSObject() : recu;
+        recu = null;
+        call.resolve(o);
+    }
+
+    private static String lire(HttpURLConnection c) throws Exception {
+        try (InputStream in = c.getInputStream()) {
+            ByteArrayOutputStream b = new ByteArrayOutputStream(); byte[] t = new byte[16384]; int n;
+            while ((n = in.read(t)) > 0 && b.size() < 600000) b.write(t, 0, n);
+            return b.toString("UTF-8");
+        }
+    }
+
+    private static String suivre(String u, String ua) throws Exception {
+        for (int k = 0; k < 6; k++) {
+            HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
+            c.setInstanceFollowRedirects(false); c.setConnectTimeout(8000); c.setReadTimeout(8000);
+            c.setRequestProperty("User-Agent", ua);
+            int r = c.getResponseCode();
+            String loc = c.getHeaderField("Location");
+            c.disconnect();
+            if (r >= 300 && r < 400 && loc != null) { u = new URL(new URL(u), loc).toString(); continue; }
+            return u;
+        }
+        return u;
+    }
+
+    private static String meta(String html, String p) {
+        Matcher m = Pattern.compile("<meta[^>]+property=\"" + p + "\"[^>]+content=\"([^\"]*)\"", Pattern.CASE_INSENSITIVE).matcher(html);
+        if (!m.find()) m = Pattern.compile("<meta[^>]+content=\"([^\"]*)\"[^>]+property=\"" + p + "\"", Pattern.CASE_INSENSITIVE).matcher(html);
+        return m.find(0) ? m.group(1) : "";
+    }
+
+    @PluginMethod
+    public void lien(PluginCall call) {
+        String u0 = call.getString("u", "");
+        if (!u0.startsWith("https://")) { call.resolve(new JSObject()); return; }
+        new Thread(() -> {
+            JSObject o = new JSObject();
+            try {
+                String u = suivre(u0, "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36");
+                o.put("url", u);
+                // la légende : Instagram la donne aux robots des aperçus de liens (balises og:)
+                HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
+                c.setConnectTimeout(8000); c.setReadTimeout(8000);
+                c.setRequestProperty("User-Agent", "facebookexternalhit/1.1");
+                String h = lire(c); c.disconnect();
+                String t = meta(h, "og:title"), d = meta(h, "og:description");
+                if (u.contains("/share/")) { String cu = meta(h, "og:url"); if (cu.contains("instagram.com/")) o.put("url", cu); }
+                o.put("titre", android.text.Html.fromHtml(!d.isEmpty() ? d : t, android.text.Html.FROM_HTML_MODE_LEGACY).toString());
+            } catch (Exception e) {}
+            call.resolve(o);
+        }).start();
+    }
+
     private void lireIntent(Intent i) {
         if (i == null || !i.hasExtra("rappel")) return;
         tape = i.getStringExtra("rappel");
@@ -272,6 +376,8 @@ public class MediPlugin extends Plugin {
     protected void handleOnNewIntent(Intent i) {
         super.handleOnNewIntent(i);
         lireIntent(i);
+        lirePartage(i);
+        if (recu != null) { JSObject o = recu; recu = null; notifyListeners("partage", o); }
         if (tape != null) { JSObject o = new JSObject(); o.put("fiche", tape); tape = null; notifyListeners("rappel", o); }
     }
 

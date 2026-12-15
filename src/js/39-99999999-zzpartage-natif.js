@@ -1,0 +1,68 @@
+/* ═══ 16/12, PARTAGER › MÉDI DANS L'APPLI ANDROID + LE VRAI TITRE D'UNE VIDÉO INSTAGRAM (retour de Lucas) ═══
+   « J'ai juste une nouvelle fiche, pas le tuto comme avant, et le titre s'appelle Découvrez cette vidéo. »
+   1. Instagram partage « Découvrez cette vidéo » + un lien court (instagram.com/share/…) : cette phrase n'est jamais un titre.
+   2. Dans l'appli Android, le partage arrive par MediPlugin (partage(), événement « partage ») et le lien court est suivi
+      depuis le téléphone (lien({u})) : Instagram refuse nos serveurs, pas un téléphone. On récupère aussi la légende
+      de la vidéo, d'où Médi devine le morceau. Sur le web, rien ne change (fonction Supabase « lien »). ═══ */
+const PRC_BLA = /d[ée]couvre[zs]? cette (vid[ée]o|publication|reel)|regarde[zs]? cette|voici une vid[ée]o|check out this|see this (video|reel|post)|watch this|shared a (post|reel|video)|a partag[ée]|sur instagram$|on instagram$/i;
+const _prcGuess0 = prcGuess;
+prcGuess = function (t) {
+  const s = String(t || '').replace(/https?:\/\/\S+/g, ' ').trim();
+  if (PRC_BLA.test(s)) {
+    // « pseudo sur Instagram : "Wonderwall - Oasis tuto" » : garder seulement la légende entre guillemets
+    const q = s.match(/[«"“]([^»"”]{2,})[»"”]/);
+    return q ? _prcGuess0(q[1]) : '';
+  }
+  // légende d'Instagram vue par le téléphone : « 1 234 J'aime, 12 commentaires - pseudo le 3 décembre 2026: "…" »
+  const q = s.match(/^[^"“]*?:\s*[«"“]([\s\S]{2,})[»"”]\s*\.?$/);
+  return _prcGuess0(q ? q[1] : s);
+};
+
+/* le lien court suivi depuis le téléphone (une seule fois par lien) */
+const PRC_NAT = {};
+const igNat = u => PRC_NAT[u] || (PRC_NAT[u] = natCall('lien', {u}).then(o => o || {}).catch(() => ({})));
+const _vIgFind0 = vIgFind;
+vIgFind = function (x, done) {
+  if (!natif()) return _vIgFind0(x, done);
+  const u = vUrl(x); if (!vIgShort(u) || igR(u)) return false;
+  if (V_IGW8[u] === false) return false;
+  if (V_IGW8[u]) { V_IGW8[u].push(done); return true; }
+  V_IGW8[u] = [done];
+  igNat(u).then(o => {
+    const r = o && safeUrl(o.url || '');
+    if (r && vIg(r) && !vIgShort(r)) { V_IGR[u] = r; try { localStorage.setItem('gms_igr', JSON.stringify(V_IGR)); } catch (e) {} vIgKeep(u, r); }
+  }).finally(() => { const fs = V_IGW8[u] || []; V_IGW8[u] = igR(u) ? null : false; fs.forEach(f => { try { f(); } catch (e) {} }); });
+  return true;
+};
+// l'écran du partage : la légende de la vidéo donne le titre (si on n'a pas déjà écrit soi-même)
+const _prcOpenN0 = prcOpen;
+prcOpen = async function (sh) {
+  await _prcOpenN0(sh);
+  if (sh && sh.vt && PRC_BLA.test(sh.vt) && !prcGuess(sh.vt)) sh.vt = '';   // « Découvrez cette vidéo » n'est pas le nom du tuto
+  const u = sh && sh.link; if (!u || !natif() || !/instagram\./i.test(u)) return;
+  const o = await igNat(u); const t = String((o && o.titre) || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  if (!t || PRC.sh !== sh) return;
+  sh.vt = t.slice(0, 140);
+  const g = prcGuess(t), i = $('prc-t');
+  if (g && i && !i.dataset.touched) { sh.guess = g; delete i.dataset.auto; i.value = g; prcHint(); }
+  const c = document.querySelector('#prc .prc-cd .t'); if (c) c.textContent = sh.vt;
+};
+
+/* ce qui arrive par Partager › Médi dans l'appli Android */
+async function prcNatIn(o) {
+  if (!o || !(o.text || o.title || o.url || o.file)) return;
+  const sh = {url: o.url || '', text: o.text || '', title: o.title || ''};
+  if (o.file) {
+    try {
+      const b = await (await fetch(window.Capacitor.convertFileSrc(o.file))).blob();
+      sh.file = o.type && b.type !== o.type ? new Blob([b], {type: o.type}) : b;
+      sh.type = o.type || b.type;
+    } catch (e) { toast('Je n’ai pas pu lire ce fichier.', true); return; }
+  }
+  prcOpen(sh);
+}
+if (natif()) {
+  natOn('partage', prcNatIn);
+  const _gmsShareIn0 = gmsShareIn;
+  gmsShareIn = async function () { await _gmsShareIn0(); prcNatIn(await natCall('partage')); };
+}
