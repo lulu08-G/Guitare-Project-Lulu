@@ -64,3 +64,14 @@ Pour l'agent du ZBook, à chaque nouveau dépôt :
 - Utiliser ce que l'appli sait noter (plusieurs rythmes `rhs`, deux accords dans une mesure `cal`, marques de l'arpège, `ea`, `emb`) au lieu de le laisser dans `limites_appli`.
 - Dans le résultat déposé : `"rythme": "garde" | "retire"` et `"maj"` (ce qui a été fait, en phrases courtes) si la fiche est une reprise.
 - Lucas juge dans le Labo › Fiches de Médi : les fiches avec rythme d'abord (« Bonne », « Bonne sans le rythme », « À corriger », « À jeter »), les autres se lisent sans la vidéo (elle ne se charge qu'à la demande). Jugement `sans_rythme` = publier la fiche sans son rythme.
+
+## Trier les tutos avant de faire les fiches (Lucas, 15/12 : « mieux trier les tutos plutôt que de les noter »)
+Une bonne fiche vient d'un bon tuto. Avant d'en tirer une fiche, l'agent garde un tuto seulement s'il coche **au moins 3 points sur 5** :
+1. **Les accords sont écrits à l'écran** (diagrammes ou grille qui défile), pas seulement dits ou joués.
+2. **Le rythme est montré** (flèches, cases, « D D U U D U » écrit, ou gros plan sur la main droite au ralenti).
+3. **Un seul morceau, joué en entier ou par sections nommées** (intro, couplet, refrain).
+4. **Accordage standard**, capo dit ou visible.
+5. **Image nette et caméra fixe** sur le manche (720p ou mieux).
+À écarter : les tutos « 5 morceaux en 1 », les covers sans explication, les versions simplifiées sans le dire, les tutos où le prof joue d'abord 3 minutes sans rien montrer.
+Préférer les chaînes qui affichent accords + rythme de façon régulière (ex. grilles qui défilent) : une chaîne fiable donne des fiches fiables.
+Noter dans le résultat déposé `"tri": [1,2,3,…]` = les points cochés.
