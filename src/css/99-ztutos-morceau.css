@@ -1,0 +1,15 @@
+/* ═══════ La page d'un morceau : « Apprendre avec des tutos » (15/12, T1) : 39-99999999-ztutos-morceau.js ═══════ */
+.dvs-row.tum-row{overflow:visible;margin:0;padding:0;gap:8px}
+.tum-row .dvs-t{width:112px;height:200px}
+.tum-s{flex:1;min-width:0;height:200px;box-sizing:border-box;border:1.5px dashed var(--card3);border-radius:16px;padding:8px 6px;display:flex;flex-direction:column;gap:6px}
+.tum-h{display:flex;align-items:center;gap:6px;min-height:34px}
+.tum-h .medi{flex:none;width:26px}
+.tum-h b{font:700 12.5px/1.15 var(--sans);color:var(--cream)}
+.tum-l{margin-top:auto;display:flex;flex-direction:column;gap:5px}
+.tum-l button{height:44px;border:0;border-radius:12px;background:var(--card3);color:var(--cream);display:flex;align-items:center;gap:6px;padding:0 6px;font:600 12px var(--sans);cursor:pointer;min-width:0}
+.tum-l button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tum-l svg{width:18px;height:18px;flex:none}
+.tum-l button:active{transform:scale(.96)}
+.tum-row.tum-0 .tum-s{height:auto}
+.tum-row.tum-0 .tum-l{flex-direction:row}.tum-row.tum-0 .tum-l button{flex:1;justify-content:center}
+.tum-lk{border:0;background:none;color:var(--cream3);font:600 13px var(--sans);min-height:44px;padding:0 0 0 12px;margin:-12px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
