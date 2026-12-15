@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Médi : carnet de guitare · en une minute</title>
+<meta name="description" content="Médi, le carnet de guitare des autodidactes : en une minute, pour les testeurs.">
+<style>
+@font-face{font-family:Bricolage;src:url(fonts/bricolage-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--nuit:#121014;--s1:#1d1b21;--s2:#28252c;--s3:#36323b;--craie:#f6f1ea;--brume:#a19ca8;--or:#ff8a2a;--bul:#2e1f12;--bult:#ffe2c6;--display:Bricolage,"Bricolage Grotesque",system-ui,sans-serif;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{background:var(--nuit);color:var(--craie);font:16px/1.45 var(--sans);-webkit-text-size-adjust:100%}
+body{max-width:520px;margin:0 auto;padding:0 20px 64px;overflow-x:hidden}
+h1,h2,.d{font-family:var(--display)}
+.hd{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px}
+.hd h1{font-size:40px;line-height:1.05;letter-spacing:-.02em}
+.hd h1 small{display:block;font-size:18px;font-weight:500;color:var(--brume);letter-spacing:0;margin-top:6px}
+.hd p{color:var(--brume);font-size:15px}
+.hd .down{margin-top:26px;width:44px;height:44px;border-radius:50%;border:2px solid var(--s3);display:grid;place-items:center;animation:dn 1.8s ease-in-out infinite}
+@keyframes dn{50%{transform:translateY(8px)}}
+.sc{padding:56px 0 8px}
+.n{font-family:var(--display);color:var(--or);font-weight:700;font-size:14px;letter-spacing:.06em}
+.sc h2{font-size:28px;line-height:1.1;margin:4px 0 8px;letter-spacing:-.01em}
+.sc p{color:#d9d3dd;font-size:16px}
+.sc p b{color:var(--craie)}
+.st{position:relative;height:240px;margin:18px 0 6px;border-radius:24px;background:var(--s1);overflow:hidden}
+.st svg{position:absolute;inset:0;width:100%;height:100%}
+.rep{display:block;margin:0 auto;background:none;border:0;color:var(--brume);font:500 13px var(--sans);min-height:44px;cursor:pointer}
+/* Médi */
+.mb{fill:var(--or)}.me{fill:var(--nuit)}.ms{fill:none;stroke:var(--nuit);stroke-width:10;stroke-linecap:round}
+.breathe{animation:br 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes br{50%{transform:scale(1.03,.97)}}
+.blink .me{animation:bl 4.6s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bl{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+/* chaque scène ne joue qu'une fois visible */
+.sc:not(.on) .st *{animation-play-state:paused!important}
+.t{font:700 22px var(--display);fill:var(--craie)}
+.ts{font:600 13px var(--sans);fill:var(--brume)}
+.tb{font:700 15px var(--display);fill:var(--nuit)}
+/* 1 : pour qui */
+.s1 .play{animation:pl 6s infinite}
+@keyframes pl{0%,12%{opacity:1}18%,100%{opacity:0}}
+.s1 .bar{transform-box:fill-box;transform-origin:0 50%;animation:barw 6s linear infinite}
+@keyframes barw{0%,15%{transform:scaleX(0)}90%,100%{transform:scaleX(1)}}
+.s1 .ch{opacity:0;animation:chf 6s infinite;transform-box:fill-box;transform-origin:center}
+.s1 .ch:nth-of-type(2){animation-delay:.5s}.s1 .ch:nth-of-type(3){animation-delay:1s}.s1 .ch:nth-of-type(4){animation-delay:1.5s}
+@keyframes chf{0%,22%{opacity:0;transform:translate(0,30px) scale(.6)}32%{opacity:1;transform:translate(0,0) scale(1)}80%{opacity:1}92%,100%{opacity:0}}
+.s1 .med{animation:hop 1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hop{50%{transform:translateY(-6px)}}
+/* 2 : le souci */
+.s2 .note{animation:nt 8s infinite}
+@keyframes nt{0%{opacity:0;transform:translate(-40px,30px)}10%{opacity:1}25%{opacity:1;transform:translate(40px,-10px)}32%,100%{opacity:0;transform:translate(60px,-20px)}}
+.s2 .pg{transform-box:fill-box;transform-origin:50% 0;animation:pgf 8s infinite}
+.s2 .pg2{animation-delay:.35s}.s2 .pg3{animation-delay:.7s}
+@keyframes pgf{0%,30%{transform:rotateX(0);opacity:1}40%,100%{transform:translateY(40px) rotate(18deg);opacity:0}}
+.s2 .cal{animation:calo 8s infinite}
+@keyframes calo{0%,26%{opacity:0}30%,50%{opacity:1}56%,100%{opacity:0}}
+.s2 .q{opacity:0;animation:qq 8s infinite;transform-box:fill-box;transform-origin:center}
+.s2 .q2{animation-delay:.3s}.s2 .q3{animation-delay:.6s}
+@keyframes qq{0%,55%{opacity:0;transform:scale(.3)}62%{opacity:1;transform:scale(1.15)}66%,92%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.s2 .fog{opacity:0;animation:fg 8s infinite}
+@keyframes fg{0%,55%{opacity:0}65%,92%{opacity:1}100%{opacity:0}}
+.s2 .med{animation:md2 8s infinite}
+@keyframes md2{0%,52%{opacity:0}58%,95%{opacity:1}100%{opacity:0}}
+/* 3 : la fiche */
+.s3 .cd{opacity:0;animation:pop 7s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%,6%{opacity:0;transform:scale(.4)}14%{opacity:1;transform:scale(1.08)}18%,92%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.s3 .ar{opacity:0;animation:arw 7s infinite}
+@keyframes arw{0%,24%{opacity:0;transform:translateY(-6px)}32%,92%{opacity:1;transform:none}100%{opacity:0}}
+.s3 .wv{transform-box:fill-box;transform-origin:50% 100%;animation:wvg 7s infinite}
+@keyframes wvg{0%,40%{transform:scaleY(0)}52%,92%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.s3 .wv.hot{animation:wvg 7s infinite,hot 7s infinite}
+.s3 .ball{opacity:0;animation:ball 7s infinite}
+@keyframes ball{0%,52%{opacity:0;transform:translate(0,0)}55%{opacity:1}60%{transform:translate(28px,-14px)}65%{transform:translate(56px,0)}70%{transform:translate(84px,-14px)}75%{transform:translate(112px,0)}80%{transform:translate(140px,-14px)}85%{transform:translate(168px,0)}90%{opacity:1}95%,100%{opacity:0;transform:translate(168px,0)}}
+.s3 .rec{animation:rc 7s infinite}
+@keyframes rc{0%,40%{opacity:0}48%,92%{opacity:1}100%{opacity:0}}
+/* 4 : bibliothèque */
+.s4 .th{animation:fly 7s infinite cubic-bezier(.5,0,.3,1)}
+.s4 .th2{animation-name:fly2}.s4 .th3{animation-name:fly3}
+@keyframes fly{0%,30%{transform:translate(0,0) rotate(-8deg);opacity:1}55%{transform:translate(150px,40px) rotate(0) scale(.45);opacity:1}60%,100%{transform:translate(150px,40px) scale(.45);opacity:0}}
+@keyframes fly2{0%,34%{transform:translate(0,0) rotate(6deg);opacity:1}59%{transform:translate(80px,-30px) rotate(0) scale(.45);opacity:1}64%,100%{transform:translate(80px,-30px) scale(.45);opacity:0}}
+@keyframes fly3{0%,38%{transform:translate(0,0) rotate(-4deg);opacity:1}63%{transform:translate(150px,-90px) rotate(0) scale(.45);opacity:1}68%,100%{transform:translate(150px,-90px) scale(.45);opacity:0}}
+.s4 .th>*{transform-box:fill-box}
+.s4 .fiche{animation:fch 7s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes fch{0%,55%{transform:scale(1)}60%{transform:scale(1.06)}66%,100%{transform:scale(1)}}
+.s4 .pr{opacity:0;animation:prs 7s infinite}
+.s4 .pr2{animation-delay:.15s}.s4 .pr3{animation-delay:.3s}
+@keyframes prs{0%,58%{opacity:0;transform:translateX(-8px)}66%,95%{opacity:1;transform:none}100%{opacity:0}}
+/* 5 : réseaux */
+.s5 .feed{animation:fd 9s infinite}
+@keyframes fd{0%{transform:translateY(0)}25%{transform:translateY(-120px)}30%,100%{transform:translateY(-120px)}}
+.s5 .sheet{transform:translateY(240px);animation:sh 9s infinite cubic-bezier(.2,.9,.3,1)}
+@keyframes sh{0%,32%{transform:translateY(240px)}40%,62%{transform:translateY(0)}68%,100%{transform:translateY(240px)}}
+.s5 .tap{opacity:0;animation:tp 9s infinite}
+@keyframes tp{0%,46%{opacity:0;r:4}50%{opacity:.9;r:14}56%,100%{opacity:0;r:22}}
+.s5 .catch{opacity:0;animation:ct 9s infinite}
+@keyframes ct{0%,64%{opacity:0}70%,96%{opacity:1}100%{opacity:0}}
+.s5 .opt{opacity:0;animation:op 9s infinite}
+.s5 .opt2{animation-delay:.25s}.s5 .opt3{animation-delay:.5s}
+@keyframes op{0%,70%{opacity:0;transform:translateX(16px)}76%,96%{opacity:1;transform:none}100%{opacity:0}}
+/* 6 : à ta façon */
+.s6 .tu{animation:tu1 8s infinite cubic-bezier(.5,0,.3,1)}
+.s6 .lab{animation:lb 8s infinite}
+.s6 .lab2{animation:lb2 8s infinite}
+@keyframes lb{0%,42%{opacity:1}48%,94%{opacity:0}100%{opacity:1}}
+@keyframes lb2{0%,46%{opacity:0}52%,92%{opacity:1}98%,100%{opacity:0}}
+.s6 .one{animation:lb2 8s infinite;transform-box:fill-box;transform-origin:center}
+/* 7 : à toi */
+.s7 .chk{stroke-dasharray:30;stroke-dashoffset:30;animation:ck 6s infinite}
+.s7 .chk2{animation-delay:.6s}.s7 .chk3{animation-delay:1.2s}
+@keyframes ck{0%,10%{stroke-dashoffset:30}20%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:30}}
+.s7 .wave{animation:wa 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}
+@keyframes wa{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.ft{text-align:center;color:var(--brume);font-size:14px;padding-top:40px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.s1 .ch,.s2 .q,.s3 .cd,.s3 .ar,.s4 .pr,.s5 .opt,.s5 .catch{opacity:1}.s5 .sheet{transform:none}.s7 .chk{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="medi"><g transform="rotate(-14 100 110)"><path class="mb" d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z"/><g class="blink"><rect class="me" x="72" y="64" width="20" height="42" rx="10"/><rect class="me" x="124" y="64" width="20" height="42" rx="10"/></g></g></g>
+    <g id="medij"><g transform="rotate(-14 100 110)"><path class="mb" d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z"/><path class="ms" d="M70 92 Q82 74 94 92"/><path class="ms" d="M122 92 Q134 74 146 92"/></g></g>
+    <g id="mediq"><g transform="rotate(-14 100 110)"><path class="mb" d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z"/><rect class="me" x="76" y="52" width="20" height="42" rx="10"/><rect class="me" x="128" y="52" width="20" height="42" rx="10"/></g></g>
+    <!-- un petit doigté : 6 cordes, 4 cases -->
+    <g id="grid" fill="none" stroke="#a19ca8" stroke-width="1.4"><rect x="0" y="0" width="30" height="36" rx="2"/><path d="M6 0v36M12 0v36M18 0v36M24 0v36M0 9h30M0 18h30M0 27h30"/></g>
+  </defs>
+</svg>
+
+<header class="hd">
+  <svg width="104" height="108" viewBox="-20 -10 240 250" aria-label="Médi"><g class="breathe"><use href="#medi"/></g></svg>
+  <h1>Médi<small>carnet de guitare</small></h1>
+  <p>Ce que c'est, en une minute.<br>Merci de tester.</p>
+  <div class="down" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#a19ca8" stroke-width="2" stroke-linecap="round"><path d="M5 8l5 5 5-5"/></svg></div>
+</header>
+
+<!-- 1 -->
+<section class="sc s1">
+  <div class="n">1 · POUR QUI</div>
+  <h2>Tu apprends seul, avec des tutos</h2>
+  <p>Guitare dans les mains, <b>YouTube</b> sur la télé ou le téléphone. Pas de prof, pas de solfège.</p>
+  <div class="st"><svg viewBox="0 0 340 240" role="img" aria-label="Un tuto joue, les accords en sortent">
+    <rect x="70" y="26" width="200" height="120" rx="14" fill="#28252c"/>
+    <rect x="160" y="146" width="20" height="14" fill="#28252c"/><rect x="130" y="158" width="80" height="6" rx="3" fill="#28252c"/>
+    <g class="play"><circle cx="170" cy="86" r="22" fill="#36323b"/><path d="M164 75l17 11-17 11z" fill="#f6f1ea"/></g>
+    <rect x="84" y="130" width="172" height="4" rx="2" fill="#36323b"/><rect class="bar" x="84" y="130" width="172" height="4" rx="2" fill="#ff8a2a"/>
+    <g><text class="t ch" x="96" y="70">G</text><text class="t ch" x="140" y="96">C</text><text class="t ch" x="190" y="70">D</text><text class="t ch" x="226" y="104">Em</text></g>
+    <g transform="translate(250 150) scale(.36)"><g class="med"><use href="#medi"/></g></g>
+  </svg></div>
+</section>
+
+<!-- 2 -->
+<section class="sc s2">
+  <div class="n">2 · LE SOUCI</div>
+  <h2>Trois mois plus tard…</h2>
+  <p>Un pote en parle, tu ressors la guitare : <b>c'était quoi les accords ? Et ce rythme ?</b> Le morceau original est trop produit pour l'entendre.</p>
+  <div class="st"><svg viewBox="0 0 340 240" role="img" aria-label="Le temps passe, les accords s'oublient">
+    <g class="note"><path d="M60 150v-46l30-8v46" fill="none" stroke="#f6f1ea" stroke-width="5" stroke-linecap="round"/><circle cx="54" cy="152" r="9" fill="#f6f1ea"/><circle cx="84" cy="144" r="9" fill="#f6f1ea"/></g>
+    <g class="cal">
+      <rect x="120" y="40" width="100" height="110" rx="12" fill="#36323b"/>
+      <g class="pg pg3"><rect x="126" y="56" width="88" height="88" rx="8" fill="#f6f1ea"/><text x="170" y="112" text-anchor="middle" class="t" style="fill:#121014;font-size:34px">3</text></g>
+      <g class="pg pg2"><rect x="126" y="56" width="88" height="88" rx="8" fill="#f6f1ea"/><text x="170" y="112" text-anchor="middle" class="t" style="fill:#121014;font-size:34px">2</text></g>
+      <g class="pg"><rect x="126" y="56" width="88" height="88" rx="8" fill="#f6f1ea"/><text x="170" y="112" text-anchor="middle" class="t" style="fill:#121014;font-size:34px">1</text></g>
+      <text x="170" y="178" text-anchor="middle" class="ts">mois plus tard</text>
+    </g>
+    <g class="fog"><text class="t" x="70" y="70" style="opacity:.25;filter:blur(2px)">G</text><text class="t" x="240" y="60" style="opacity:.25;filter:blur(2px)">C ?</text><text class="t" x="230" y="190" style="opacity:.25;filter:blur(2px)">↓↓↑</text></g>
+    <g class="med" transform="translate(132 80) scale(.42)"><use href="#mediq"/></g>
+    <g fill="#ff8a2a" font-family="Bricolage,system-ui" font-weight="800" font-size="30"><text class="q" x="110" y="78">?</text><text class="q q2" x="222" y="70">?</text><text class="q q3" x="246" y="118">?</text></g>
+  </svg></div>
+</section>
+
+<!-- 3 -->
+<section class="sc s3">
+  <div class="n">3 · LA FICHE</div>
+  <h2>Tout tient sur une fiche</h2>
+  <p>Tes accords, ton rythme, et <b>ta prise à toi</b> : un enregistrement brut, que tu comprends tout de suite.</p>
+  <div class="st"><svg viewBox="0 0 340 240" role="img" aria-label="Une fiche : accords, rythme, ta prise">
+    <rect x="30" y="18" width="280" height="206" rx="16" fill="#28252c"/>
+    <text class="t" x="48" y="48" style="font-size:18px">Wonderwall</text><text class="ts" x="48" y="66">Oasis · capo 2</text>
+    <g><g transform="translate(52 80)"><g class="cd"><use href="#grid"/><text class="t" x="15" y="52" text-anchor="middle" style="font-size:14px">Em7</text></g></g>
+       <g transform="translate(116 80)"><g class="cd" style="animation-delay:0.25s"><use href="#grid"/><text class="t" x="15" y="52" text-anchor="middle" style="font-size:14px">G</text></g></g>
+       <g transform="translate(180 80)"><g class="cd" style="animation-delay:0.50s"><use href="#grid"/><text class="t" x="15" y="52" text-anchor="middle" style="font-size:14px">Dsus4</text></g></g>
+       <g transform="translate(244 80)"><g class="cd" style="animation-delay:0.75s"><use href="#grid"/><text class="t" x="15" y="52" text-anchor="middle" style="font-size:14px">A7sus4</text></g></g></g>
+    <g class="ar" fill="#f6f1ea" font-family="Bricolage,system-ui" font-weight="700" font-size="18"><text x="62" y="160" letter-spacing="10">↓ ↓ ↑ ↑ ↓ ↑</text></g>
+    <g class="rec"><circle cx="58" cy="196" r="7" fill="#ff8a2a"/><text class="ts" x="72" y="201">Ma prise</text></g>
+    <g transform="translate(140 206)">
+      <rect class="wv" x="0" y="-14" width="8" height="14" rx="3" fill="#36323b"/><rect class="wv" x="14" y="-22" width="8" height="22" rx="3" fill="#36323b"/><rect class="wv" x="28" y="-10" width="8" height="10" rx="3" fill="#36323b"/><rect class="wv" x="42" y="-26" width="8" height="26" rx="3" fill="#36323b"/><rect class="wv" x="56" y="-16" width="8" height="16" rx="3" fill="#36323b"/><rect class="wv" x="70" y="-24" width="8" height="24" rx="3" fill="#36323b"/><rect class="wv" x="84" y="-12" width="8" height="12" rx="3" fill="#36323b"/><rect class="wv" x="98" y="-20" width="8" height="20" rx="3" fill="#36323b"/><rect class="wv" x="112" y="-14" width="8" height="14" rx="3" fill="#36323b"/><rect class="wv" x="126" y="-22" width="8" height="22" rx="3" fill="#36323b"/><rect class="wv" x="140" y="-10" width="8" height="10" rx="3" fill="#36323b"/><rect class="wv" x="154" y="-18" width="8" height="18" rx="3" fill="#36323b"/>
+      <path class="ball" d="M4 -36 l7 -4 l7 4 l-7 9z" fill="#ff8a2a"/>
+    </g>
+  </svg></div>
+</section>
+
+<!-- 4 -->
+<section class="sc s4">
+  <div class="n">4 · TA BIBLIOTHÈQUE</div>
+  <h2>Tes vidéos, enfin rangées</h2>
+  <p>Tes vidéos de guitare traînent dans la galerie, sur Snap, dans un cloud… <b>Ici, chacune va dans la fiche de son morceau.</b></p>
+  <div class="st"><svg viewBox="0 0 340 240" role="img" aria-label="Les vidéos éparpillées rejoignent la fiche">
+    <g class="th"><g transform="translate(30 150)"><rect width="78" height="56" rx="10" fill="#36323b"/><path d="M33 20l14 8-14 8z" fill="#f6f1ea"/><text class="ts" x="39" y="72" text-anchor="middle">Galerie</text></g></g>
+    <g class="th th2"><g transform="translate(110 30)"><rect width="78" height="56" rx="10" fill="#36323b"/><path d="M33 20l14 8-14 8z" fill="#f6f1ea"/><text class="ts" x="39" y="-8" text-anchor="middle">Snap</text></g></g>
+    <g class="th th3"><g transform="translate(30 30)"><rect width="78" height="56" rx="10" fill="#36323b"/><path d="M33 20l14 8-14 8z" fill="#f6f1ea"/><text class="ts" x="39" y="-8" text-anchor="middle">Cloud</text></g></g>
+    <g class="fiche"><rect x="196" y="50" width="120" height="150" rx="14" fill="#28252c" stroke="#ff8a2a" stroke-width="2"/>
+      <text class="t" x="210" y="78" style="font-size:15px">Wonderwall</text><text class="ts" x="210" y="98">Mes prises</text>
+      <g class="pr"><rect x="210" y="110" width="92" height="20" rx="6" fill="#36323b"/><circle cx="220" cy="120" r="4" fill="#ff8a2a"/></g>
+      <g class="pr pr2"><rect x="210" y="136" width="92" height="20" rx="6" fill="#36323b"/><circle cx="220" cy="146" r="4" fill="#ff8a2a"/></g>
+      <g class="pr pr3"><rect x="210" y="162" width="92" height="20" rx="6" fill="#36323b"/><circle cx="220" cy="172" r="4" fill="#ff8a2a"/></g></g>
+  </svg></div>
+</section>
+
+<!-- 5 -->
+<section class="sc s5">
+  <div class="n">5 · DEPUIS LES RÉSEAUX</div>
+  <h2>Un tuto passe dans ton fil&nbsp;?</h2>
+  <p><b>Partager › Médi.</b> Il l'attrape, et tu choisis où il va.</p>
+  <div class="st"><svg viewBox="0 0 340 240" role="img" aria-label="Partager un tuto vers Médi">
+    <defs><clipPath id="ph"><rect x="40" y="14" width="130" height="212" rx="18"/></clipPath></defs>
+    <rect x="36" y="10" width="138" height="220" rx="22" fill="#36323b"/>
+    <g clip-path="url(#ph)"><rect x="40" y="14" width="130" height="212" fill="#121014"/>
+      <g class="feed"><rect x="48" y="22" width="114" height="100" rx="10" fill="#28252c"/><rect x="48" y="130" width="114" height="100" rx="10" fill="#28252c"/><path d="M98 166l16 10-16 10z" fill="#f6f1ea"/><text class="ts" x="56" y="220">tuto · guitare</text><rect x="48" y="238" width="114" height="100" rx="10" fill="#28252c"/><path d="M98 274l16 10-16 10z" fill="#f6f1ea"/><text class="ts" x="56" y="326">tuto · Wonderwall</text></g>
+      <g class="sheet"><rect x="40" y="140" width="130" height="90" rx="14" fill="#f6f1ea"/><text x="54" y="160" font-family="Inter,system-ui" font-size="11" font-weight="600" fill="#121014">Partager</text>
+        <circle cx="62" cy="190" r="12" fill="#a19ca8"/><circle cx="94" cy="190" r="12" fill="#a19ca8"/><g transform="translate(114 176) scale(.13)"><use href="#medi"/></g><circle cx="158" cy="190" r="12" fill="#a19ca8"/>
+        <circle class="tap" cx="126" cy="190" r="4" fill="none" stroke="#ff8a2a" stroke-width="3"/><text x="126" y="216" text-anchor="middle" font-family="Inter,system-ui" font-size="10" fill="#121014">Médi</text></g>
+    </g>
+    <g class="catch"><g transform="translate(186 20) scale(.3)"><use href="#medij"/></g></g>
+    <g font-family="Inter,system-ui" font-size="12.5" font-weight="600">
+      <g class="opt"><rect x="186" y="98" width="140" height="34" rx="17" fill="#28252c"/><text x="200" y="120" fill="#f6f1ea">Dans une fiche</text></g>
+      <g class="opt opt2"><rect x="186" y="140" width="140" height="34" rx="17" fill="#28252c"/><text x="200" y="162" fill="#f6f1ea">Nouvelle fiche avec</text></g>
+      <g class="opt opt3"><rect x="186" y="182" width="140" height="34" rx="17" fill="#28252c"/><text x="200" y="204" fill="#f6f1ea">Fiche vide, à finir</text></g>
+    </g>
+  </svg></div>
+</section>
+
+<!-- 6 -->
+<section class="sc s6">
+  <div class="n">6 · À TA FAÇON</div>
+  <h2>Pas de bonne méthode</h2>
+  <p>Six tutos de Wonderwall ? <b>Six fiches, ou une seule</b> qui garde le meilleur de chacun. Trois accords en boucle, ou écrits autant de fois qu'ils se jouent.</p>
+  <div class="st"><svg viewBox="0 0 340 240" role="img" aria-label="Six fiches ou une seule">
+    <g class="lab"><text class="ts" x="170" y="34" text-anchor="middle">une fiche par tuto</text>
+      <g fill="#28252c" stroke="#36323b"><rect x="40" y="60" width="74" height="64" rx="10"/><rect x="133" y="60" width="74" height="64" rx="10"/><rect x="226" y="60" width="74" height="64" rx="10"/><rect x="40" y="140" width="74" height="64" rx="10"/><rect x="133" y="140" width="74" height="64" rx="10"/><rect x="226" y="140" width="74" height="64" rx="10"/></g>
+      <g class="ts" style="font-size:11px"><text x="50" y="82">1re fiche</text><text x="143" y="82">2e fiche</text><text x="236" y="82">3e fiche</text><text x="50" y="162">4e fiche</text><text x="143" y="162">5e fiche</text><text x="236" y="162">6e fiche</text></g></g>
+    <g class="lab2"><text class="ts" x="170" y="34" text-anchor="middle">ou tout dans une seule</text></g>
+    <g class="one"><rect x="90" y="54" width="160" height="160" rx="16" fill="#28252c" stroke="#ff8a2a" stroke-width="2"/>
+      <text class="t" x="106" y="84" style="font-size:16px">Wonderwall</text><text class="ts" x="106" y="102">ma version</text>
+      <text class="t" x="106" y="140" style="font-size:16px">Em7 · G · D</text><text class="ts" x="106" y="160">× 4</text>
+      <g transform="translate(196 160) scale(.2)"><use href="#medij"/></g></g>
+  </svg></div>
+</section>
+
+<!-- 7 -->
+<section class="sc s7">
+  <div class="n">7 · TON AIDE</div>
+  <h2>Ce que j'aimerais de toi</h2>
+  <div class="st" style="height:200px"><svg viewBox="0 0 340 200" role="img" aria-label="Trois choses à faire">
+    <g font-family="Inter,system-ui" font-size="15" fill="#f6f1ea">
+      <rect x="24" y="22" width="26" height="26" rx="8" fill="#28252c"/><path class="chk" d="M30 35l6 6 10-12" fill="none" stroke="#ff8a2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="40">Fais la fiche d'un morceau</text><text x="62" y="58" class="ts" style="font-weight:500">que tu sais déjà jouer</text>
+      <rect x="24" y="82" width="26" height="26" rx="8" fill="#28252c"/><path class="chk chk2" d="M30 95l6 6 10-12" fill="none" stroke="#ff8a2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="100">Enregistre-toi une fois</text><text x="62" y="118" class="ts" style="font-weight:500">même à l'arrache</text>
+      <rect x="24" y="142" width="26" height="26" rx="8" fill="#28252c"/><path class="chk chk3" d="M30 155l6 6 10-12" fill="none" stroke="#ff8a2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="160">Dis-moi : tu t'en servirais ?</text><text x="62" y="178" class="ts" style="font-weight:500">et si tu joues en électrique ou en tab</text>
+    </g>
+    <g transform="translate(268 84) scale(.3)"><g class="wave"><use href="#medij"/></g></g>
+  </svg></div>
+  <p style="text-align:center;margin-top:10px">Rien à remplir, aucune note à rendre : <b>un message suffit.</b></p>
+</section>
+
+<p class="ft">Merci, vraiment.<br>Lucas & Médi</p>
+
+<script>
+// une scène joue quand elle arrive à l'écran ; la toucher la relance
+const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), {threshold: .35});
+document.querySelectorAll('.sc').forEach(s => {
+  io.observe(s);
+  s.querySelector('.st').addEventListener('click', () => { const st = s.querySelector('.st'); const c = st.innerHTML; st.innerHTML = c; });
+});
+</script>
+</body>
+</html>
