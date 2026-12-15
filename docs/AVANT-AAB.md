@@ -36,3 +36,4 @@
 - `IS_TEST` (`src/js/39-8-labo.js`) vaut vrai d'entrée dans l'appli Android (`natif()`) pour l'APK de test : le remettre à faux, et ouvrir la connexion à tous (`sbOn` sans `IS_TEST`, `src/js/39-999998-compte.js`).
 - Ajouter chez Google un client Android avec l'empreinte SHA-1 de la clé du Play Store (Play Console › Intégrité de l'appli).
 - Écran de consentement Google : passer « En production ».
+- **À tester par Lucas (noté le 15/12)** : dans l'APK de test, Profil › réglages › Mon compte : « Continuer avec Google » (fenêtre du téléphone) et l'e-mail (code à 6 chiffres reçu). On part du principe que ça marche.
