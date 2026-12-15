@@ -13,7 +13,8 @@ Le mot de passe de la base, la clé secrète (`service_role` / `sb_secret_…`),
 | Adresses de retour (Site URL, Redirect URLs) | Fait |
 | Envoi des e-mails par le Gmail de l'appli (SMTP) | Fait (14/12) |
 | Modèles d'e-mail « Ton code Médi » | Fait (14/12) |
-| Connexion Google | Fait (14/12), à essayer |
+| Connexion Google (site) | Fait (14/12), à essayer |
+| Connexion Google dans l'appli Android (fenêtre du téléphone) | Codée (15/12) ; **à faire par toi** : étape C |
 | Page Confidentialité, retour de Google dans l'appli Android | Plus tard, avant les stores |
 
 **Ce que je peux faire seul** : un jeton d'accès Supabase est rangé dans les secrets de cet environnement, je peux donc changer les réglages du projet moi-même (modèles d'e-mail, adresses, durées, tables). Tu n'as plus d'allers-retours à faire pour ça. Je ne fais à ta place que ce qui ne demande **aucun mot de passe** : le mot de passe du Gmail et le secret Google, c'est toi qui les tapes dans Supabase.
@@ -64,6 +65,19 @@ Pourquoi : l'envoi gratuit de Supabase n'écrit qu'à toi, quelques fois par heu
 1. **Authentication** › **Sign In / Providers** › **Google** › activé.
 2. Colle l'ID client et le Code secret du client › Save.
 3. Écris-moi « Google fait » : je vérifie que c'est bien branché (sans voir le secret).
+
+## 3 bis. Étape C : Google dans l'appli Android (3 min)
+
+Dans l'appli Android, la connexion passe par la fenêtre de Google du téléphone : un toucher, « Médi » à l'écran, pas de page web. Google doit seulement savoir que l'APK vient de nous.
+
+1. console.cloud.google.com (Gmail de l'appli), projet `Médi` › **Clients** › « Créer un client ».
+2. Type : **Android**. Nom : `Médi Android (test)`.
+3. Nom du package : `com.mediguitare.app`
+4. Empreinte du certificat SHA-1 : `6C:EF:A0:78:21:AA:37:3C:E8:1C:96:E0:7C:2C:A7:B1:00:25:AB:7B`
+   (la clé de **test** des APK fabriqués par GitHub ; rien de secret).
+5. Créer. Rien à copier ni à coller dans Supabase.
+
+Avant le Play Store, on refera la même chose avec l'empreinte de la Play Console (Intégrité de l'appli › Signature d'application).
 
 ## 4. Essayer (2 min)
 1. Ouvre l'appli avec `?beta` › Profil › roue des réglages › **Mon compte**.

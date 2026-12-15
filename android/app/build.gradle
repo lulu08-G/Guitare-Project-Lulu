@@ -22,6 +22,16 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // 15/12 : clé de TEST seulement (comme la clé « debug » d'Android, mots de passe publics), toujours la même pour que
+    // Google reconnaisse l'APK de test. Jamais pour le Play Store : la vraie clé ira dans les secrets GitHub.
+    signingConfigs {
+        debug {
+            storeFile file('medi-test.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
     buildTypes {
         release {
             minifyEnabled true
@@ -36,10 +46,10 @@ dependencies {
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
-    implementation 'com.google.android.play:review:2.0.2'
+    implementation 'com.google.android.play:review:2.0.2'   // 14/12 : la fenêtre de note du Play Store (MediPlugin)
     implementation 'androidx.credentials:credentials:1.5.0'                         // 15/12 : connexion Google du téléphone
     implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'
-    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'   // 14/12 : la fenêtre de note du Play Store (MediPlugin)
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
