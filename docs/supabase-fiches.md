@@ -65,6 +65,9 @@ Pour l'agent du ZBook, à chaque nouveau dépôt :
 - Dans le résultat déposé : `"rythme": "garde" | "retire"` et `"maj"` (ce qui a été fait, en phrases courtes) si la fiche est une reprise.
 - Lucas juge dans le Labo › Fiches de Médi : les fiches avec rythme d'abord (« Bonne », « Bonne sans le rythme », « À corriger », « À jeter »), les autres se lisent sans la vidéo (elle ne se charge qu'à la demande). Jugement `sans_rythme` = publier la fiche sans son rythme.
 
+## Les leçons de Lucas
+Avant chaque vague, lire et tenir à jour **`docs/LECONS-TUTOS.md`** : chaque note de Lucas doit devenir une règle.
+
 ## Trier les tutos avant de faire les fiches (Lucas, 15/12 : « mieux trier les tutos plutôt que de les noter »)
 Une bonne fiche vient d'un bon tuto. Avant d'en tirer une fiche, l'agent garde un tuto seulement s'il coche **au moins 3 points sur 5** :
 1. **Les accords sont écrits à l'écran** (diagrammes ou grille qui défile), pas seulement dits ou joués.
