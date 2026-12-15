@@ -7973,6 +7973,16 @@ button.prc-cd{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer
 .tum-l button:active{transform:scale(.96)}
 .tum-row.tum-0 .tum-s{height:auto}
 .tum-row.tum-0 .tum-l{flex-direction:row}.tum-row.tum-0 .tum-l button{flex:1;justify-content:center}
+/* 15/12 (capture de Lucas, écran plus étroit ou texte agrandi) : jamais de texte qui déborde.
+   Dès qu'un nom ne tient pas (tumFit), la carte passe en .tum-ic : la phrase seule, puis trois ronds à logo. */
+.tum-s{overflow:hidden}
+.tum-h b{min-width:0}
+.tum-ic .tum-h{justify-content:center;text-align:center;min-height:0}
+.tum-ic .tum-h .medi{display:none}
+.tum-ic .tum-l{align-items:center;justify-content:space-evenly;flex:1;margin-top:4px;gap:0}
+.tum-ic .tum-l button{width:44px;height:44px;padding:0;border-radius:22px;justify-content:center;flex:none}
+.tum-ic .tum-l button span{display:none}
+.tum-ic .tum-l svg{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -31864,6 +31874,7 @@ dvsRow = function () {
   r.classList.toggle('tum-0', !l.length);
   r.innerHTML = l.map(dvsTile).join('') + `<div class="tum-s"><div class="tum-h">${mediSVG('curieuse', {size: 26, anim: 'still'})}<b>Un tuto sur<br>les réseaux</b></div>
     <div class="tum-l">${Object.keys(TUM_NET).map(n => `<button type="button" onclick="tumGo('${n}')" aria-label="Chercher sur ${TUM_NET[n][0]}">${TUM_NET[n][2]}<span>${TUM_NET[n][0]}</span></button>`).join('')}</div></div>`;
+  tumFit(); if (document.fonts) document.fonts.ready.then(tumFit);
   if (key && !(dvsCache()[DVS.sk] && Date.now() - dvsCache()[DVS.sk].at < 7 * 864e5)) dvsFetch(DVS.sk, DVS.s, key);
 };
 (function tumInit() {
@@ -31878,6 +31889,15 @@ dvsRow = function () {
     return r;
   };
 })();
+// 15/12 : si un nom de réseau ou la phrase ne tient pas (écran étroit, texte agrandi), trois ronds à logo.
+function tumFit() {
+  const c = document.querySelector('.tum-s'); if (!c) return;
+  c.classList.remove('tum-ic');
+  const over = e => e.scrollWidth > e.clientWidth + 1;
+  const h = c.querySelector('.tum-h'), tooTall = h && c.querySelector('.tum-l') && c.scrollHeight > c.clientHeight + 1;
+  if ([...c.querySelectorAll('.tum-l span, .tum-h b')].some(over) || tooTall) c.classList.add('tum-ic');
+}
+addEventListener('resize', () => { if (document.querySelector('.tum-s')) tumFit(); });
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });

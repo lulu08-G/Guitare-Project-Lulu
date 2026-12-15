@@ -23,6 +23,7 @@ dvsRow = function () {
   r.classList.toggle('tum-0', !l.length);
   r.innerHTML = l.map(dvsTile).join('') + `<div class="tum-s"><div class="tum-h">${mediSVG('curieuse', {size: 26, anim: 'still'})}<b>Un tuto sur<br>les réseaux</b></div>
     <div class="tum-l">${Object.keys(TUM_NET).map(n => `<button type="button" onclick="tumGo('${n}')" aria-label="Chercher sur ${TUM_NET[n][0]}">${TUM_NET[n][2]}<span>${TUM_NET[n][0]}</span></button>`).join('')}</div></div>`;
+  tumFit(); if (document.fonts) document.fonts.ready.then(tumFit);
   if (key && !(dvsCache()[DVS.sk] && Date.now() - dvsCache()[DVS.sk].at < 7 * 864e5)) dvsFetch(DVS.sk, DVS.s, key);
 };
 (function tumInit() {
@@ -37,3 +38,12 @@ dvsRow = function () {
     return r;
   };
 })();
+// 15/12 : si un nom de réseau ou la phrase ne tient pas (écran étroit, texte agrandi), trois ronds à logo.
+function tumFit() {
+  const c = document.querySelector('.tum-s'); if (!c) return;
+  c.classList.remove('tum-ic');
+  const over = e => e.scrollWidth > e.clientWidth + 1;
+  const h = c.querySelector('.tum-h'), tooTall = h && c.querySelector('.tum-l') && c.scrollHeight > c.clientHeight + 1;
+  if ([...c.querySelectorAll('.tum-l span, .tum-h b')].some(over) || tooTall) c.classList.add('tum-ic');
+}
+addEventListener('resize', () => { if (document.querySelector('.tum-s')) tumFit(); });

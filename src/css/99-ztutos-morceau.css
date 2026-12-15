@@ -12,3 +12,13 @@
 .tum-l button:active{transform:scale(.96)}
 .tum-row.tum-0 .tum-s{height:auto}
 .tum-row.tum-0 .tum-l{flex-direction:row}.tum-row.tum-0 .tum-l button{flex:1;justify-content:center}
+/* 15/12 (capture de Lucas, écran plus étroit ou texte agrandi) : jamais de texte qui déborde.
+   Dès qu'un nom ne tient pas (tumFit), la carte passe en .tum-ic : la phrase seule, puis trois ronds à logo. */
+.tum-s{overflow:hidden}
+.tum-h b{min-width:0}
+.tum-ic .tum-h{justify-content:center;text-align:center;min-height:0}
+.tum-ic .tum-h .medi{display:none}
+.tum-ic .tum-l{align-items:center;justify-content:space-evenly;flex:1;margin-top:4px;gap:0}
+.tum-ic .tum-l button{width:44px;height:44px;padding:0;border-radius:22px;justify-content:center;flex:none}
+.tum-ic .tum-l button span{display:none}
+.tum-ic .tum-l svg{width:20px;height:20px}
