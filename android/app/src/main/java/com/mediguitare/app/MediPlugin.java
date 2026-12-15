@@ -24,6 +24,17 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import androidx.core.content.ContextCompat;
+import androidx.credentials.Credential;
+import androidx.credentials.CredentialManager;
+import androidx.credentials.CredentialManagerCallback;
+import androidx.credentials.CustomCredential;
+import androidx.credentials.GetCredentialRequest;
+import androidx.credentials.GetCredentialResponse;
+import androidx.credentials.exceptions.GetCredentialCancellationException;
+import androidx.credentials.exceptions.GetCredentialException;
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import com.google.android.play.core.review.ReviewInfo;
 import com.google.android.play.core.review.ReviewManager;
 import com.google.android.play.core.review.ReviewManagerFactory;
@@ -37,6 +48,8 @@ import com.google.android.play.core.review.ReviewManagerFactory;
  *  - événement « ecouteurs » : les écouteurs viennent de se débrancher (le son allait partir dans le haut-parleur).
  *  - sortie()     : le son part-il dans des écouteurs sans fil ? ; événement « sortie » quand ça change (Tape avec moi).
  *  - vibre({m})   : la vibration du téléphone (petits tocs nets pour les motifs courts, sinon le motif tel quel).
+ *  - google({client, nonce}) : 15/12, la fenêtre de connexion Google du téléphone ; rend {idToken} pour Supabase.
+ *                   client = l'identifiant client « web » de Google (lu dans la table Supabase reglages_publics).
  */
 @CapacitorPlugin(name = "Medi")
 public class MediPlugin extends Plugin {
@@ -170,5 +183,32 @@ public class MediPlugin extends Plugin {
             getContext().startActivity(i);
         }
         call.resolve();
+    }
+
+    @PluginMethod
+    public void google(PluginCall call) {
+        String cid = call.getString("client", "");
+        if (cid == null || cid.isEmpty() || getActivity() == null) { call.reject("pas_pret", "pas_pret"); return; }
+        GetSignInWithGoogleOption opt = new GetSignInWithGoogleOption.Builder(cid).setNonce(call.getString("nonce", "")).build();
+        GetCredentialRequest req = new GetCredentialRequest.Builder().addCredentialOption(opt).build();
+        CredentialManager.create(getContext()).getCredentialAsync(getActivity(), req, null, ContextCompat.getMainExecutor(getContext()),
+            new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
+                @Override
+                public void onResult(GetCredentialResponse r) {
+                    Credential c = r.getCredential();
+                    if (c instanceof CustomCredential && GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL.equals(c.getType())) {
+                        try {
+                            JSObject o = new JSObject();
+                            o.put("idToken", GoogleIdTokenCredential.createFrom(c.getData()).getIdToken());
+                            call.resolve(o);
+                        } catch (Exception e) { call.reject("erreur", "erreur"); }
+                    } else call.reject("erreur", "type");
+                }
+                @Override
+                public void onError(GetCredentialException e) {
+                    if (e instanceof GetCredentialCancellationException) call.reject("annule", "annule");
+                    else call.reject("erreur", e.getClass().getSimpleName());
+                }
+            });
     }
 }
