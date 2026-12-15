@@ -24,6 +24,11 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
+import com.getcapacitor.PermissionState;
+import android.content.SharedPreferences;
+import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 import androidx.credentials.Credential;
 import androidx.credentials.CredentialManager;
@@ -50,8 +55,12 @@ import com.google.android.play.core.review.ReviewManagerFactory;
  *  - vibre({m})   : la vibration du téléphone (petits tocs nets pour les motifs courts, sinon le motif tel quel).
  *  - google({client, nonce}) : 15/12, la fenêtre de connexion Google du téléphone ; rend {idToken} pour Supabase.
  *                   client = l'identifiant client « web » de Google (lu dans la table Supabase reglages_publics).
+ *  - 15/12, les rappels (Rappels.java) : notifEtat() / notifDemander() → {etat: oui | non1 | non2 | demander} ;
+ *                   rappels({on, jours, min, titre, texte, fiche}) pose le prochain ; rappelVu() = l'appli est ouverte
+ *                   aujourd'hui (rend {tais, fiche} : Médi s'était tu ? ouverte depuis une notification ?) ;
+ *                   événement « rappel » {fiche} quand on touche une notification, l'appli déjà ouverte.
  */
-@CapacitorPlugin(name = "Medi")
+@CapacitorPlugin(name = "Medi", permissions = { @Permission(alias = "notif", strings = { "android.permission.POST_NOTIFICATIONS" }) })
 public class MediPlugin extends Plugin {
 
     private AudioManager am;
@@ -210,5 +219,71 @@ public class MediPlugin extends Plugin {
                     else call.reject("erreur", e.getClass().getSimpleName());
                 }
             });
+    }
+
+    /* ── 15/12 : les rappels ── */
+    private String etatNotif() {
+        if (!NotificationManagerCompat.from(getContext()).areNotificationsEnabled() && Build.VERSION.SDK_INT < 33) return "non2";
+        if (Build.VERSION.SDK_INT < 33) return "oui";
+        PermissionState e = getPermissionState("notif");
+        if (e == PermissionState.GRANTED) return "oui";
+        if (e == PermissionState.PROMPT_WITH_RATIONALE) return "non1";
+        if (e == PermissionState.DENIED) return "non2";
+        return "demander";
+    }
+    private JSObject etatObj() { JSObject o = new JSObject(); o.put("etat", etatNotif()); return o; }
+
+    @PluginMethod
+    public void notifEtat(PluginCall call) { call.resolve(etatObj()); }
+
+    @PluginMethod
+    public void notifDemander(PluginCall call) {
+        if (Build.VERSION.SDK_INT < 33 || getPermissionState("notif") == PermissionState.GRANTED) { call.resolve(etatObj()); return; }
+        requestPermissionForAlias("notif", call, "notifRendu");
+    }
+
+    @PermissionCallback
+    private void notifRendu(PluginCall call) { call.resolve(etatObj()); }
+
+    @PluginMethod
+    public void rappels(PluginCall call) {
+        SharedPreferences.Editor e = Rappels.p(getContext()).edit();
+        e.putBoolean("on", Boolean.TRUE.equals(call.getBoolean("on", false)));
+        e.putInt("jours", call.getInt("jours", 0));
+        e.putInt("min", call.getInt("min", 19 * 60));
+        e.putString("titre", call.getString("titre", ""));
+        e.putString("texte", call.getString("texte", ""));
+        e.putString("fiche", call.getString("fiche", ""));
+        if (!Boolean.TRUE.equals(call.getBoolean("on", false))) e.putInt("ign", 0).putBoolean("tais", false);
+        e.apply();
+        Rappels.prochain(getContext());
+        call.resolve();
+    }
+
+    private String tape = null;   // la fiche d'une notification touchée, pas encore lue par l'appli
+
+    private void lireIntent(Intent i) {
+        if (i == null || !i.hasExtra("rappel")) return;
+        tape = i.getStringExtra("rappel");
+        i.removeExtra("rappel");
+    }
+
+    @Override
+    protected void handleOnNewIntent(Intent i) {
+        super.handleOnNewIntent(i);
+        lireIntent(i);
+        if (tape != null) { JSObject o = new JSObject(); o.put("fiche", tape); tape = null; notifyListeners("rappel", o); }
+    }
+
+    @PluginMethod
+    public void rappelVu(PluginCall call) {
+        if (getActivity() != null) lireIntent(getActivity().getIntent());
+        SharedPreferences s = Rappels.p(getContext());
+        JSObject o = new JSObject();
+        o.put("tais", s.getBoolean("tais", false));
+        o.put("on", s.getBoolean("on", false));
+        if (tape != null) { o.put("fiche", tape); tape = null; }
+        s.edit().putString("vu", Rappels.jour()).putInt("ign", 0).putBoolean("tais", false).apply();
+        call.resolve(o);
     }
 }

@@ -1,0 +1,16 @@
+/* 15/12 : les rappels (39-99999999-zzrappels.js) */
+#rap-ask{position:fixed;inset:0;z-index:990;display:none;align-items:flex-end;justify-content:center;background:rgba(5,4,6,.78)}
+#rap-ask.on{display:flex}
+@media(min-width:900px){#rap-ask{align-items:center}}
+.rap-jours{display:flex;gap:6px;justify-content:center;width:100%}
+.rap-j{flex:1;max-width:44px;height:44px;border-radius:50%;border:1.5px solid var(--card3);background:none;color:var(--cream3);font:700 15px var(--display);cursor:pointer}
+.rap-j.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.rap-jt{margin:0;font:500 13px var(--sans);color:var(--cream3);min-height:18px}
+.rap-heure{display:flex;align-items:center;justify-content:center;gap:18px}
+.rap-pm{width:44px;height:44px;border-radius:50%;border:0;background:var(--card2);color:var(--cream);font:600 22px var(--sans);cursor:pointer}
+.rap-pm:disabled{opacity:.35;cursor:default}
+.rap-hv{display:flex;flex-direction:column;align-items:center;min-width:104px}
+.rap-hv small{font:500 12px var(--sans);color:var(--cream3)}
+.rap-hv b{font:700 28px var(--display);color:var(--cream)}
+.rap-quand{text-align:left}
+.rap-box .fh-btns .fh-go{background:var(--gold)}

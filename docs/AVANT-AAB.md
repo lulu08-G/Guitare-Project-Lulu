@@ -8,7 +8,7 @@
 - Règles des stores relevées : `docs/REGLES-STORES.md` (« lu » / « pas pu lire » : relire les pages non lues avant de coder, surtout Capacitor).
 - Déjà codé pour le web (`src/js/39-99999996-vraie-vie.js`) : décompte dans la main, « Sentir le temps », prise gardée quand on quitte l'appli. Sons et vibrations : `39-99999995-sons-appli.js` (`son`, `vibre`, `sonMuet`).
 
-**14/12 : faits** : 1 (enveloppe), 2 (note), 4 (place), 5 (silencieux), 6 (écouteurs), 7 (« Tape avec moi » + « Calibrer les écouteurs » dans Réglages › L'appli), 8 (vibrations natives). Reste : 3 (rappels), 9 (avec Google), 10 (AAB).
+**14/12 : faits** : 1 (enveloppe), 2 (note), 4 (place), 5 (silencieux), 6 (écouteurs), 7 (« Tape avec moi » + « Calibrer les écouteurs » dans Réglages › L'appli), 8 (vibrations natives). **15/12 : 3 (rappels) fait** (`39-99999999-zzrappels.js`, `Rappels.java`, `RappelsDemarrage.java` ; pas de défi ni de cadeau dans le texte, seulement « Deux minutes sur <ta dernière fiche> ? » ; Réglages › L’appli › Rappels). Reste : 9 (avec Google), 10 (AAB).
 
 ## Les points, dans l'ordre
 1. **Enveloppe Android (Capacitor)** autour de l'appli, sans changer `src/` : `webDir` = un dossier fabriqué par le build (index.html, sw.js, manifest, icons, fonts). Garder `node build.mjs` et la version web intactes. Permissions : micro, caméra, notifications, vibration. Vérifier dans la vue web : micro / caméra, MediaRecorder, IndexedDB, bouton retour (`23-6`, `39-999996-retour.js`), écran allumé (`wakeOn`), menu Partager (`shSend`), CSP (`00-head.html`), service worker.

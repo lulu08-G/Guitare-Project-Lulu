@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 15/12 : petite icône des rappels (Médi, le médiator penché à deux yeux, en blanc : Android la colore) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="100" android:viewportHeight="100">
+    <group android:rotation="14" android:pivotX="50" android:pivotY="50">
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+            android:pathData="M50,8C27,8 12,20 12,38c0,24 22,46 38,56 16,-10 38,-32 38,-56C88,20 73,8 50,8z M38,31a6,9 0 1,0 0.01,0z M62,31a6,9 0 1,0 0.01,0z"/>
+    </group>
+</vector>

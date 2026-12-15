@@ -113,3 +113,7 @@ https://claude.ai/artifact/Bu4buVWn9QSmjSSfQnfvsn (copie `maquettes/9-tous-tes-c
 
 ## Supabase (11/12)
 - Refermer fiches_medi_a_juger (lecture et juger_fiche_medi réservés aux admins) avant les stores. Ouvert à tous pendant la période de test (migration `20261211140000_a_juger_ouvert.sql`) : retirer la règle `a_juger_lecture_test` et remettre le test `est_admin()` dans `juger_fiche_medi` (révoquer anon).
+
+## M. 15/12 : fait et à faire
+- Fait : remontée des bugs (table `erreurs`, `src/js/01-erreurs.js`), page web `supprimer-compte.html` (à donner au Play Store : « URL de suppression du compte »), rappels dans l'appli Android (`39-99999999-zzrappels.js`, `Rappels.java`), page Confidentialité mise à jour.
+- Monétisation, merch, IA : `docs/MONETISATION.md` (rien de codé, « ? » à trancher par Lucas).
