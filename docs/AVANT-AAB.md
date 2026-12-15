@@ -31,3 +31,8 @@
 ## Hors de cette note
 - « Ton Médi » (validé, plan `docs/ton-medi/PLAN-CODE.md`, attend le « go » de Lucas ; ses numéros de fichiers sont à décaler, `39-99999996` est pris). À demander à Lucas : avant ou après l'AAB.
 - Le reste de la liste : `docs/AVANT-SORTIE.md` (badge officiel Apple Music, page Confidentialité, tests sur vrais téléphones…).
+
+## À retirer avant l'AAB (15/12)
+- `IS_TEST` (`src/js/39-8-labo.js`) vaut vrai d'entrée dans l'appli Android (`natif()`) pour l'APK de test : le remettre à faux, et ouvrir la connexion à tous (`sbOn` sans `IS_TEST`, `src/js/39-999998-compte.js`).
+- Ajouter chez Google un client Android avec l'empreinte SHA-1 de la clé du Play Store (Play Console › Intégrité de l'appli).
+- Écran de consentement Google : passer « En production ».
