@@ -7973,7 +7973,6 @@ button.prc-cd{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer
 .tum-l button:active{transform:scale(.96)}
 .tum-row.tum-0 .tum-s{height:auto}
 .tum-row.tum-0 .tum-l{flex-direction:row}.tum-row.tum-0 .tum-l button{flex:1;justify-content:center}
-.tum-lk{border:0;background:none;color:var(--cream3);font:600 13px var(--sans);min-height:44px;padding:0 0 0 12px;margin:-12px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -31843,9 +31842,9 @@ const tpSub = () => LS.get('gms_lat', null) ? 'Réglé · touche pour recommence
 /* ═══════ La page d'un morceau : « Apprendre avec des tutos » (15/12, choix T1 de Lucas) ═══════
    Maquette : https://claude.ai/artifact/UQC2MwtZJKt3391iGQ5oHX (T1, en plus petit : la carte de recherche à la hauteur des vidéos).
    Une ligne qui ne défile pas : 2 vidéos (Shorts YouTube d'abord, sinon TikTok / Instagram ; pas de nom de créateur mis en avant)
-   + « Cherche toi-même » : YouTube, TikTok, Instagram ouvrent leur propre recherche « <titre> tuto guitare »
+   + « Un tuto sur les réseaux » : YouTube, TikTok, Instagram ouvrent leur propre recherche « <titre> tuto guitare »
    (ces deux derniers ne laissent pas chercher depuis une autre appli : on ne peut pas afficher leurs résultats ici).
-   « Coller un lien » passe en petit lien à droite du titre. */
+   Plus de « Coller un lien » ici (15/12, Lucas : on ajoute ses tutos dans sa fiche). */
 const TUM_NET = {
   yt: ['YouTube', q => 'https://www.youtube.com/results?search_query=' + q,
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>'],
@@ -31863,7 +31862,7 @@ dvsRow = function () {
   const l = DVS.l = [...all.filter(v => v.id), ...all.filter(v => !v.id)].slice(0, 2)
     .map(v => ({...v, t: (v.t || '').replace(/\s+·\s+[^·]+$/, '')}));   // pas de nom de créateur mis en avant (pas de partenariat pour l'instant)
   r.classList.toggle('tum-0', !l.length);
-  r.innerHTML = l.map(dvsTile).join('') + `<div class="tum-s"><div class="tum-h">${mediSVG('curieuse', {size: 26, anim: 'still'})}<b>Cherche<br>toi-même</b></div>
+  r.innerHTML = l.map(dvsTile).join('') + `<div class="tum-s"><div class="tum-h">${mediSVG('curieuse', {size: 26, anim: 'still'})}<b>Un tuto sur<br>les réseaux</b></div>
     <div class="tum-l">${Object.keys(TUM_NET).map(n => `<button type="button" onclick="tumGo('${n}')" aria-label="Chercher sur ${TUM_NET[n][0]}">${TUM_NET[n][2]}<span>${TUM_NET[n][0]}</span></button>`).join('')}</div></div>`;
   if (key && !(dvsCache()[DVS.sk] && Date.now() - dvsCache()[DVS.sk].at < 7 * 864e5)) dvsFetch(DVS.sk, DVS.s, key);
 };
@@ -31873,7 +31872,7 @@ dvsRow = function () {
     const r = _ds.apply(this, arguments);
     try {
       const sh = document.querySelector('#ds-song .dvs-sec .ds-sh'); if (!sh) return r;
-      sh.innerHTML = `<h2>Apprendre avec des tutos</h2><button type="button" class="tum-lk" onclick="dvsPaste()">Coller un lien</button>`;
+      sh.innerHTML = `<h2>Apprendre avec des tutos</h2>`;
       $('dvs-row').classList.add('tum-row');
     } catch (e) { console.error(e); }
     return r;

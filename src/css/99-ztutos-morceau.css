@@ -12,4 +12,3 @@
 .tum-l button:active{transform:scale(.96)}
 .tum-row.tum-0 .tum-s{height:auto}
 .tum-row.tum-0 .tum-l{flex-direction:row}.tum-row.tum-0 .tum-l button{flex:1;justify-content:center}
-.tum-lk{border:0;background:none;color:var(--cream3);font:600 13px var(--sans);min-height:44px;padding:0 0 0 12px;margin:-12px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
