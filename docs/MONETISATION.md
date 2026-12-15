@@ -12,8 +12,8 @@ Les abonnements passés par les stores ont doublé sur un an (+105 %) ; les reve
 |---|---|---|
 | Abonnement 3,99 €/mois | **Garder** + ajouter l'année (29,99 €) et 7 jours d'essai | Bien moins cher que les autres : normal pour un carnet sans cours. L'argent vient surtout de l'année. |
 | Option à vie | **Garder**, prix haut (≈ 59,99 €) | Les « à vie » existent dans les modèles mixtes, mais un prix trop bas mange l'abonnement. |
-| Pub regardée pour ajouter une fiche | **Garder, mais après la V1** | Une pub qu'on choisit ne fait pas fuir (Adapty). Elle rapporte peu et demande AdMob + le consentement RGPD. |
-| Pub pour « Mes prises » après la 1re / 2e / 3e | **Retirer** | La prise est le cœur de l'appli et elle ne nous coûte rien (elle reste sur le téléphone). Bloquer le cœur fait partir les gens. Une seule limite claire suffit : les fiches. |
+| Pub regardée pour ajouter une fiche | **Garder** (V1 possible : AdMob + son plugin Capacitor, 1 à 2 jours de code ; Lucas crée le compte AdMob) | Une pub qu'on choisit ne fait pas fuir (Adapty). Elle rapporte peu et demande AdMob + le consentement RGPD. |
+| Pub pour « Mes prises » | **Garder à 5 prises par fiche** (choix de Lucas, 15/12) | Une limite haute ne gêne que ceux qui utilisent beaucoup l'appli, donc les plus prêts à payer. Jamais pendant une prise : Médi le dit avant la 6e ; rien n'est jamais supprimé ni bloqué en lecture. |
 | Personnalisation de Médi | **Garder** (packs + inclus dans Médi+) | Achats qui ne bloquent rien : bien acceptés. |
 | Cours de Médi | **Plus tard** | Il faut du contenu ; tu penchais pour retirer les mini-cours pour l'instant. |
 | Son des prises + export | **Garder** : export sans signature Médi, son amélioré, vidéo longue | Payer pour un plus, pas pour retrouver l'essentiel. |
@@ -32,14 +32,14 @@ Sources : [Ultimate Guitar (App Store)](https://apps.apple.com/app/apple-store/i
 | | Gratuit | Médi+ (abonnement) |
 |---|---|---|
 | Fiches | 10 ? (Lucas : 3, 5, 8 ou 10) puis **une pub regardée de soi-même = une fiche de plus** | illimitées |
-| Mes prises | illimitées (le cœur, retiré des limites le 15/12) | illimitées + vidéo longue |
+| Mes prises | 5 par fiche, puis pub = une de plus | illimitées + vidéo longue |
 | Personnalisation de Médi | les pièces libres + défis + cadeau du jour | toute la loge |
 | Mini-cours de Médi | le 1er de chaque mur ? | tous |
 | Son des prises (amélioré) + export vidéo sans signature ? | — | oui |
 | IA (fiche remplie toute seule, flèches du rythme) | — | oui (plus tard, voir §3) |
 
 - **Prix** : 3,99 €/mois (Lucas). Ajouter **l'année** (ex. 24,99 €, « 2 mois offerts » se calcule, pas de faux rabais) et **à vie** (achat unique, ex. 59,99 € ?). Essai gratuit 7 jours (Google le gère).
-- **Ma reco sur les seuils** : 10 fiches, prises sans limite. Le cœur de l'appli = « mes fiches avec MA prise » : bloquer à 3 fiches empêche de s'attacher. On bloque quand la personne tient à son carnet.
+- **Seuils** : 10 fiches ?, 5 prises par fiche (Lucas, 15/12). Le cœur de l'appli = « mes fiches avec MA prise » : bloquer à 3 fiches empêche de s'attacher. On bloque quand la personne tient à son carnet.
 - **Pubs** : seulement « récompensées » (on choisit de la regarder, bouton à côté de « Médi+ »), jamais de pub qui s'impose, jamais pendant qu'on joue. Elles rapportent peu (quelques centimes par vue) : leur vrai rôle est de laisser passer sans payer.
 - **Packs de Médi** (déjà dans « Ton Médi », 1,99 € / 4,99 €) : inclus dans Médi+ ; restent achetables seuls.
 
