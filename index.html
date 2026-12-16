@@ -8690,7 +8690,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = 'e5de2727';
+const GM_VER = '84bdc907';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 function erApp() {
@@ -17878,7 +17878,7 @@ function l26ArpTl(A) {
      sur 2 et 4 ou sur tes étouffés, la grosse caisse et Basile sur 1 et 3) ou ta prise (le charley sur les coups
      entendus, le tempo trouvé dans la prise) ;
    · les cases haut / bas restent dessous, repliées. Les dessins viennent du Labo (39-95-labo-26-11.js). */
-const FB = {i: -1, pos: {}, want: null, live: !!LS.get('gms_fb_live', false), simp: !!LS.get('gms_fb_simp', false), band: LS.get('gms_fb_band', true) !== false, draw: LS.get('gms_fb_draw', 'saute'), adraw: LS.get('gms_fb_adraw', 'accord'), D: {}, tls: {}, bandT: null};
+const FB = {i: -1, pos: {}, want: null, live: !!LS.get('gms_fb_live', false), simp: false /* 16/12 : « Simplifier » n'a plus de bouton, il ne reste plus allumé */, band: LS.get('gms_fb_band', true) !== false, draw: LS.get('gms_fb_draw', 'saute'), adraw: LS.get('gms_fb_adraw', 'accord'), D: {}, tls: {}, bandT: null};
 const fbKind = p => pWay(p) === 'arp' && !p.rec ? FB.adraw : FB.draw;   // le dessin choisi (rythme ou arpège)
 
 // la bande qui joue le rythme de la partie (une mesure, rejouée en boucle par le moteur)
@@ -18603,6 +18603,7 @@ function fsSimpName(name) {
   return m[1] + (/^m(?!aj)/.test(q) ? 'm' : '');
 }
 function fsSimp(c) {
+  if (!c || c.rf) return c;
   const t = fsSimpName(c.name); if (!t) return c;
   const own = findChord(c.name);   // déjà une forme ouverte sans barré (B7, Cadd9, Asus2…) : on la garde
   if (own && !own.barre && !String(c.name).includes('/')) return c;

@@ -29,6 +29,7 @@ function fsSimpName(name) {
   return m[1] + (/^m(?!aj)/.test(q) ? 'm' : '');
 }
 function fsSimp(c) {
+  if (!c || c.rf) return c;
   const t = fsSimpName(c.name); if (!t) return c;
   const own = findChord(c.name);   // déjà une forme ouverte sans barré (B7, Cadd9, Asus2…) : on la garde
   if (own && !own.barre && !String(c.name).includes('/')) return c;
