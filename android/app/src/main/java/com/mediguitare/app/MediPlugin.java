@@ -7,6 +7,10 @@ import android.print.PrintManager;
 import android.util.Base64;
 import android.webkit.MimeTypeMap;
 import androidx.core.content.FileProvider;
+import androidx.core.content.pm.ShortcutInfoCompat;
+import androidx.core.content.pm.ShortcutManagerCompat;
+import androidx.core.graphics.drawable.IconCompat;
+import java.util.Collections;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
@@ -90,6 +94,7 @@ public class MediPlugin extends Plugin {
     @Override
     public void load() {
         Context c = getContext();
+        raccourci();
         am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
         volObs = new ContentObserver(new Handler(Looper.getMainLooper())) {
             @Override
@@ -312,8 +317,25 @@ public class MediPlugin extends Plugin {
     /* ── 15/12 : Partager › Médi, le menu Partager du téléphone, l'impression ── */
     private Intent recu = null;   // ce qu'une autre appli vient d'envoyer, pas encore lu par l'appli
 
+    // 17/12 : le raccourci « Mes fiches », pour qu'Android propose Médi dans la première rangée du menu Partager.
+    // Rien à demander à la personne ; c'est Android qui choisit l'ordre (une appli dont on se sert remonte).
+    private void raccourci() {
+        try {
+            Context c = getContext();
+            ShortcutInfoCompat sc = new ShortcutInfoCompat.Builder(c, "fiches")
+                .setShortLabel("Mes fiches")
+                .setLongLived(true)
+                .setIcon(IconCompat.createWithResource(c, R.mipmap.ic_launcher))
+                .setIntent(new Intent(Intent.ACTION_MAIN).setClass(c, MainActivity.class))
+                .setCategories(Collections.singleton("com.mediguitare.app.category.PARTAGE"))
+                .build();
+            ShortcutManagerCompat.pushDynamicShortcut(c, sc);
+        } catch (Exception e) {}
+    }
+
     private void lirePartage(Intent i) {
         if (i == null || !Intent.ACTION_SEND.equals(i.getAction())) return;
+        raccourci();   // un partage reçu : le raccourci remonte dans le menu
         recu = new Intent(i);
         i.setAction(Intent.ACTION_MAIN);   // lu une seule fois
     }
