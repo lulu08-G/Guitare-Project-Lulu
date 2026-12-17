@@ -8734,7 +8734,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = 'a84737a6';
+const GM_VER = 'f2b53223';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 function erApp() {
@@ -23031,8 +23031,10 @@ function mcrJeu(k) {
 function mcrMur(k) { mcrClose(); go('ent'); ENT.mur = MCR_GO[k].mur; entGo('dc'); }
 
 /* ── Médi posé sur le coin de la première partie ── */
+// 17/12 (Lucas) : le petit Médi à pastille (mini-cours) seulement en mode test choisi (?beta) ; ni sur le web, ni dans l'APK par défaut
+const MCR_BETA = (() => { try { return LS.get('gms_beta', null) === true; } catch (e) { return false; } })();
 function mcrMount() {
-  if (!cur) return;
+  if (!cur || !MCR_BETA) return;
   // 03/12 (choix de Lucas, F1) : Médi est à droite du titre de la fiche (en lecture), plus sur la première partie
   const hd = $('flr-head'), host = hd && hd.offsetParent ? hd : document.querySelector('#sv-parts .pv-block'); if (!host) return;
   document.querySelectorAll('.mcr-fab').forEach(f => { if (!host.contains(f)) f.remove(); });
@@ -23903,7 +23905,7 @@ function lb4Rec() {
 { const _rp = renderParts; renderParts = function () { const r = _rp.apply(this, arguments); try { lb4Rec(); } catch (e) {} return r; }; }
 /* ═══════ Réglages : couper les conseils (Médi professeur) et les mini-cours (le petit Médi à pastille dans la fiche) — bêta, 03/12 (Lucas) ═══════
    Préférences localStorage : gms_noprof, gms_nocours. Coupés, les conseils (Médi à lunettes et sa note) ne s'affichent plus ; rien n'est effacé, ils reviennent si on rallume. */
-const RGM = [['gms_noprof', 'no-prof', 'Les conseils de Médi professeur', 'Médi à lunettes et ses conseils sous tes parties'], ['gms_nocours', 'no-cours', 'Les mini-cours de Médi', 'Le petit Médi à pastille dans tes fiches']];
+const RGM = [['gms_noprof', 'no-prof', 'Les conseils de Médi professeur', 'Médi à lunettes et ses conseils sous tes parties'], ['gms_nocours', 'no-cours', 'Les mini-cours de Médi', 'Le petit Médi à pastille dans tes fiches']].filter(r => r[0] !== 'gms_nocours' || MCR_BETA);
 function rgmApply() { RGM.forEach(([k, c]) => document.body.classList.toggle(c, !!LS.get(k, false))); }
 function rgmToggle(k, b) {
   const off = !LS.get(k, false); LS.set(k, off); rgmApply();

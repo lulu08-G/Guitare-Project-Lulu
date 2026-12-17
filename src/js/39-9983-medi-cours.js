@@ -163,8 +163,10 @@ function mcrJeu(k) {
 function mcrMur(k) { mcrClose(); go('ent'); ENT.mur = MCR_GO[k].mur; entGo('dc'); }
 
 /* ── Médi posé sur le coin de la première partie ── */
+// 17/12 (Lucas) : le petit Médi à pastille (mini-cours) seulement en mode test choisi (?beta) ; ni sur le web, ni dans l'APK par défaut
+const MCR_BETA = (() => { try { return LS.get('gms_beta', null) === true; } catch (e) { return false; } })();
 function mcrMount() {
-  if (!cur) return;
+  if (!cur || !MCR_BETA) return;
   // 03/12 (choix de Lucas, F1) : Médi est à droite du titre de la fiche (en lecture), plus sur la première partie
   const hd = $('flr-head'), host = hd && hd.offsetParent ? hd : document.querySelector('#sv-parts .pv-block'); if (!host) return;
   document.querySelectorAll('.mcr-fab').forEach(f => { if (!host.contains(f)) f.remove(); });
