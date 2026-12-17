@@ -1,0 +1,11 @@
+/* Réglages R1 (17/12) : un logo par ligne, interrupteurs comme avant */
+.r1-g .mo-box > .shv-sw.r1-row,.r1-g .mo-box > .vq-row.r1-row{display:flex;align-items:center;gap:12px}
+.r1-g .mo-box > .shv-sw.r1-row > span:not(.r1-i),.r1-g .mo-box > .vq-row.r1-row > span:not(.r1-i){flex:1}
+.r1-i{flex:none}
+.r1-i svg{width:22px;height:22px;color:var(--cream2,var(--cream))}
+.r1-me{width:100%;text-align:left}
+.r1-ver{margin:22px 0 8px;text-align:center;font-size:12px;color:var(--cream3)}
+.r1-lic p{margin:0 0 14px;font-size:14px;line-height:1.45;color:var(--cream2,var(--cream))}
+.r1-lic b{display:block;font-family:var(--display,var(--serif));font-size:16px;color:var(--cream);margin-bottom:2px}
+.r1-g .mo-box>.r1-row>.r1-i{flex:none;width:40px;display:flex;flex-direction:row}
+.r1-g .rgm-sw.r1-row{text-align:left}
