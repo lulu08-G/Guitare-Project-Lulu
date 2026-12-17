@@ -28,7 +28,7 @@ async function pfeHyd(root) {
 function pfeHTML() {
   const its = pfePins();
   const head = `<div class="ds-sh"><h2>Épinglées</h2><small>appui long pour épingler</small></div>`;
-  if (!its.length) return `<section class="ds-sec pfe">${head}<div class="pfe-band"><span class="pfe-slot" aria-hidden="true"><span class="pfe-gh">${dsPoch((sheets[0] || {}).title || 'Médi', 34, 9)}</span><span class="pfe-fin"></span></span>`
+  if (!its.length) return `<section class="ds-sec pfe">${head}<div class="pfe-band"><span class="pfe-slot" aria-hidden="true"><span class="pfe-gh">${moPochMedi((sheets[0] || {}).title || 'Médi', 34, 9)}</span><span class="pfe-fin"></span></span>`
     + `<p><b>Épingle tes fiches</b>Garde le doigt sur une fiche ou une prise, puis glisse-la ici : elle passe en premier.</p><span class="pfe-md">${mediSVG('contente', {size: 42, anim: 'still'})}</span></div></section>`;
   return `<section class="ds-sec pfe">${head}<div class="pfe-row">${its.map(it => `<button type="button" class="pfe-pt" data-pin="${esc(it.pin)}">${pfeThumb(it, 76)}<b>${esc(it.t)}</b></button>`).join('')}</div></section>`;
 }

@@ -241,12 +241,13 @@ function moImg(u, seed, s, rad, cls = '', ap) {   // l'image ; si elle ne charge
   return ap && ap !== 'big' ? `<span class="am-cw" style="width:${s}px;height:${s}px">${img}${amXs(ap.t || seed, ap.a, ap.u, s)}</span>` : img;
 }
 /* ── Apple Music : ses pochettes ne s'affichent qu'avec son badge (règle d'Apple). Deezer retiré le 10/12. ──
-   Le badge dessiné ici attend le fichier officiel d'Apple (avant les stores). */
+   17/12 : badge officiel d'Apple, posé à côté de la pochette (39-99999999-zzbadge-apple.js), jamais dessus. */
 const AM_NOTE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M14 3v9.5a2.5 2.5 0 1 1-1.6-2.3V6L8 7v7.5a2.5 2.5 0 1 1-1.6-2.3V4.5z"/></svg>';
 const amUrl = (t, a, u) => /^https:\/\/(music|itunes)\.apple\.com\//.test(u || '') ? u : 'https://music.apple.com/fr/search?term=' + encodeURIComponent((t || '') + (a && a !== '—' ? ' ' + a : ''));
 function amOpen(el) { try { window.open(amUrl(el.dataset.t, el.dataset.a, el.dataset.u), '_blank', 'noopener'); } catch (e) {} }
 const amXs = (t, a, u, s) => `<i class="am-b xs${s < 50 ? ' xxs' : ''}" role="link" tabindex="0" aria-label="Écouter sur Apple Music" data-t="${esc(t || '')}" data-a="${esc(a || '')}" data-u="${esc(u || '')}" onclick="event.stopPropagation();event.preventDefault();amOpen(this)" onpointerdown="event.stopPropagation()">${AM_NOTE}</i>`;
-const amBadge = (t, a, u, cls = '') => `<a class="am-b ${cls}" href="${esc(amUrl(t, a, u))}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${AM_NOTE}<span><small>Écouter sur</small><b>Apple Music</b></span></a>`;
+// 17/12 : le badge officiel d'Apple en entier (dessin dans 99-zzbadge-apple.css)
+const amBadge = (t, a, u, cls = '') => `<a class="am-b ${cls}" href="${esc(amUrl(t, a, u))}" target="_blank" rel="noopener noreferrer" aria-label="Écouter sur Apple Music" onclick="event.stopPropagation()"></a>`;
 const MO_AP = /^https:\/\/[a-z0-9-]+\.mzstatic\.com\//;
 // la pochette à montrer et d'où elle vient : {u, ap} (ap = c'est celle d'Apple) ; ta photo reste ta photo ; une pochette de Deezer ne s'affiche plus
 function moCvPick(r, px) {
@@ -285,7 +286,8 @@ function moCvLoad(el) {
   // le cadre : posée sur un fond de sa couleur, avec 7 % de marge (en px : en %, le padding suit la largeur du parent)
   if (f) { el.classList.add('mo-fr'); el.style.backgroundColor = f; el.style.padding = Math.max(2, Math.round((+el.getAttribute('width') || el.clientWidth || 44) * .07)) + 'px'; }
 }
-function moCvErr(el) { const w = el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('am-cw') ? el.parentNode : null; if (w) { const x = w.querySelector('.am-b'); if (x) x.remove(); }
+function moCvErr(el) { const w = el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('am-cw') ? el.parentNode : null; if (w) { const x = w.querySelector('.am-b'); if (x) { if (x._amq) x._amq.remove(); x.remove(); } }
+  else if (el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('amq-col')) { const b = el.parentNode.querySelector('.amq-b'); if (b) b.remove(); }
   const s = +el.getAttribute('width') || 44, r = parseFloat(el.style.borderRadius) || 10; el.outerHTML = moPochMedi(el.dataset.t || '', s, r); }
 function moCover(r, s = 44, rad = 10, big) {   // big : grande pochette, le badge entier est posé à côté (amBadge) au lieu du petit
   const P = moCvPick(r, moPx(s));
