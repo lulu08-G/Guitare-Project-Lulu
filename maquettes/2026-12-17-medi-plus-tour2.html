@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Médi+ : tour 2, les bandeaux, la pub et les choix qui marchent</title>
+<title>Médi+ : tour 2, validé (bulles de Médi, pub qu’on peut fermer)</title>
 <meta name="claude:search" content="Maquette de téléphone pour l'abonnement Médi+ d'une appli de carnet de guitare : bandeaux doux quand il reste deux places gratuites, carnet rempli avec trois choix (essai de 7 jours, courte vidéo, plus tard), sixième prise (remplacer une ancienne), page Médi+ sur une ligne, parcours cliquables jusqu'au bout.">
 <style>
 
@@ -206,7 +206,7 @@ const bienv=(retour)=>`<div class="pwl" style="display:flex;flex-direction:colum
 const ad=s=>`<div class="adx"><div class="adtop"><span class="adtag">Annonce</span><span data-sec>${s.sec>0?'Ta place arrive dans '+s.sec+' s':'Ta place est prête'}</span></div>
  <div class="adart"><svg viewBox="0 0 320 380" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle class="rg1" cx="160" cy="170" r="80" fill="none" stroke="#fff" stroke-width="4"/><circle class="rg2" cx="160" cy="170" r="80" fill="none" stroke="#fff" stroke-width="4"/><circle cx="160" cy="170" r="52" fill="#f6f1ea"/><path d="M142 150l46 20-46 20z" fill="#2a6f6a"/><text x="160" y="300" text-anchor="middle" fill="#fff" font-size="20" font-weight="800" font-family="system-ui">Ici, une courte annonce</text><text x="160" y="328" text-anchor="middle" fill="#cfe6e3" font-size="14" font-family="system-ui">pub dessinée pour la maquette</text></svg></div>
  <div class="adbar"><i class="${s.sec>0?'go':'full'}"></i></div>
- ${s.sec>0?'<p class="sm" style="margin:0;min-height:48px">Tu pourras fermer à la fin.</p>':'<button class="btn b1" data-act="adclose">Fermer ✕</button>'}</div>`;
+ ${s.sec>0?'<p class="sm" style="margin:0">Tu peux fermer quand tu veux : ta place est gardée.</p>':''}<button class="btn b1" data-act="adclose">Fermer ✕</button></div>`;
 
 /* montage d'un prototype */
 function mount(el,cfg){
@@ -284,7 +284,7 @@ function flow(kind){
   if(a==='trig'){if(s.abo||s.credit)return work(F?'Ta place est là, vas-y.':'Ta place est là, vas-y.');return go('sheet')}
   if(a==='later'){go('liste');api.toast({m:'Pas de souci, ton carnet est là quand tu veux.'});api.draw();return}
   if(a==='video'){s.sec=5;s.s='pub';api.draw();api.timer(()=>{if(s.s!=='pub'){api.stop();return}s.sec--;if(s.sec<=0){s.sec=0;api.stop();api.draw()}else{const e=api.host.querySelector('[data-sec]');if(e)e.textContent='Ta place arrive dans '+s.sec+' s'}},1000);return}
-  if(a==='adclose'&&s.sec===0){s.gain++;s.credit=true;return work(F?'Une place de plus, c’est fait. À toi de créer !':'Une prise de plus, c’est fait. Je compte pour toi.')}
+  if(a==='adclose'){api.stop();s.gain++;s.credit=true;return work(F?'Une place de plus, c’est fait. À toi de créer !':'Une prise de plus, c’est fait. Je compte pour toi.')}
   if(a==='trial'){s.from=s.s;return go('pw')}
   if(a==='pwx')return go('sheet');
   if(a==='plan'){s.plan=b.dataset.plan;return api.draw()}
@@ -314,11 +314,11 @@ function p2view(w){return {init:()=>({s:'p2',plan:'an'}),cap:()=>'Page Médi+ en
 const T=(h)=>`<div class="test"><b>À tester</b><ol>${h}</ol></div>`;
 const SECS=[
 {id:'a3',t:'A3 · Les bandeaux doux',in:'Deux bandeaux, jamais le mot « limite » : dans Mes fiches quand il reste 2 places (8 sur 10), et dans les prises d’une fiche dès la 3e (il en reste 2 sur 5). Chacun dit qu’on pourra continuer gratuitement en regardant une petite pub. Aucune pub ne démarre ici : toucher le bandeau ouvre seulement l’explication. Change le nombre sous le téléphone pour voir le texte à 9 fiches, 4 ou 5 prises.',
- items:[['f-a','A3-1 · Médi parle · Mes fiches','Bandeau de Médi en tête de liste, jauge dessous.',a3('fiche','A'),1],['f-b','A3-2 · Ligne fine · Mes fiches','Une seule ligne, presque rien à lire. Même explication au toucher.',a3('fiche','B')],['p-a','A3-1 · Médi parle · Mes prises','Bandeau de Médi au-dessus des prises, dès 3 prises.',a3('prise','A'),1],['p-b','A3-2 · Ligne fine · Mes prises','Une seule ligne, dès 3 prises.',a3('prise','B')]],
+ items:[['f-a','A3-1 · Médi parle · Mes fiches','Bandeau de Médi en tête de liste, jauge dessous.',a3('fiche','A'),1],['p-a','A3-1 · Médi parle · Mes prises','Bandeau de Médi au-dessus des prises, dès 3 prises.',a3('prise','A'),1]],
  test:'<li>Touche un bandeau : la feuille « Comment ça marche ? » s’ouvre, « Compris » la ferme.</li><li>Change 8 / 9 / 10 fiches, 3 / 4 / 5 prises : le texte et la jauge suivent.</li>'},
 {id:'l3',t:'L3 · Le carnet est rempli (11e fiche)',in:'Prototype complet. Mes fiches affiche 10 sur 10 ; touche le carré orange « Créer » de la barre du bas. Médi propose trois choix. Chaque bouton mène à ce qui se passe vraiment, puis on revient à la création de la fiche.',
  items:[['flow-f','L3 · Créer une 11e fiche','Trois choix : 7 jours offerts, courte vidéo, plus tard.',flow('fiche'),1]],
- test:'<li><b>Vidéo</b> : Créer, Regarder une courte vidéo. La vidéo se lance dans le même cadre (5 s ici, une vraie pub dure plus). Pas de bouton fermer avant la fin. Fermer : Médi dit « une place de plus », écran de création, Garder la fiche : 11 sur 11.</li><li><b>7 jours</b> : Essayer 7 jours offerts, page P2 (change de formule), bouton orange, fenêtre du store simulée, Commencer l’essai, bienvenue B2, Continuer : la création reprend, Médi+ remplace la jauge.</li><li><b>Plus tard</b> : Médi rassure, rien n’est perdu.</li><li>Dans P2, la croix revient aux trois choix. Dans le store, Annuler revient à P2. Après la vidéo, si tu fermes la création (×), la place offerte est gardée.</li>'},
+ test:'<li><b>Vidéo</b> : Créer, Regarder une courte vidéo. La vidéo se lance dans le même cadre (5 s ici, une vraie pub dure plus). « Fermer » est là dès le début : fermée avant la fin, la pub donne quand même la place (choix de Lucas du 17/12). Fermer : Médi dit « une place de plus », écran de création, Garder la fiche : 11 sur 11.</li><li><b>7 jours</b> : Essayer 7 jours offerts, page P2 (change de formule), bouton orange, fenêtre du store simulée, Commencer l’essai, bienvenue B2, Continuer : la création reprend, Médi+ remplace la jauge.</li><li><b>Plus tard</b> : Médi rassure, rien n’est perdu.</li><li>Dans P2, la croix revient aux trois choix. Dans le store, Annuler revient à P2. Après la vidéo, si tu fermes la création (×), la place offerte est gardée.</li>'},
 {id:'q2',t:'Q2 · La 6e prise d’une fiche',in:'Même logique, avec un 3e choix : remplacer une ancienne prise (gratuit, sans pub). Touche « Enregistrer une prise » : la fiche a ses 5 prises.',
  items:[['flow-p','Q2 · Enregistrer une 6e prise','7 jours, courte vidéo, ou remplacer une ancienne.',flow('prise'),1]],
  test:'<li><b>Vidéo</b> : comme L3, puis l’enregistrement (Médi compte), le rond pour garder : 6 sur 6.</li><li><b>7 jours</b> : P2, store simulé, B2, puis l’enregistrement.</li><li><b>Remplacer</b> : choisis une prise (le bouton reste grisé avant), « Remplacer celle-ci », la bulle de Médi dit laquelle partira avec « Annuler ». Garde : la nouvelle prend sa place, l’ancienne part, Médi le dit avec « Annuler » (9 s) qui remet l’ancienne.</li><li>Ensuite, Enregistrer encore : le choix revient (la place offerte est consommée).</li>'},

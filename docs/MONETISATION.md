@@ -76,3 +76,9 @@ Sources : [Ultimate Guitar (App Store)](https://apps.apple.com/app/apple-store/i
 
 ## Maquette (15/12)
 Toutes les maquettes de Médi+ : https://claude.ai/artifact/KDegeHKq5vW2HhWnTG32JN (copie `maquettes/2026-12-15-medi-plus.html`).
+
+## Choix de Lucas (17/12), maquette du 2e tour validée
+Même lien ; copie `maquettes/2026-12-17-medi-plus-tour2.html`. Validé : L1, A1, A2, P2 (« 7 jours offerts » sur la ligne du nom), B2, R1 à R5, G1 à G3, F1, F2.
+- **A3 = A3-1, la bulle de Médi** (pas la ligne fine) : dans Mes fiches quand il reste 2 places (8 sur 10), dans les prises d'une fiche dès la 3e (5 gratuites) ; elle dit qu'on pourra continuer gratuitement avec une petite pub.
+- **L3 (11e fiche) et Q2 (6e prise)** : « Essayer 7 jours » reste le bouton orange ; « Regarder une courte vidéo » lance la pub dans le même cadre ; Q2 a en plus « Remplacer une ancienne prise » (gratuit, « Annuler »).
+- **La pub se ferme quand on veut** : « Fermer » dès le début, et une pub fermée avant la fin donne quand même la place (fiche ou prise). À vérifier avec AdMob : une pub « récompensée » ne paie la récompense qu'à la fin ; on donne la place de notre côté quoi qu'il arrive.
