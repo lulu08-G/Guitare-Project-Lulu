@@ -5,7 +5,7 @@
 const SB_URL = 'https://vbdubsywwosarrudbsgp.supabase.co';   // projet créé par Lucas le 10/12/2026
 const SB_KEY = 'sb_publishable_lY0Z9claSTV5dtktKVXnVA__euSTI78';   // clé publique (« publishable ») du projet : jamais la clé secrète
 // 10/12 : branché seulement en mode test (?beta) tant que Lucas n'a pas essayé la connexion sur son téléphone
-const sbOn = () => !!(SB_URL && SB_KEY) && IS_TEST;
+const sbOn = () => !!(SB_URL && SB_KEY); // 17/12 : comptes ouverts à tout le monde (Lucas)
 const SB = {s: LS.get('gms_session', null)};
 const sbUser = () => SB.s && SB.s.user || null;
 async function sbFetch(path, o = {}) {
