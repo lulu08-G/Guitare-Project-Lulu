@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Médi+ : tour 2, les bandeaux, la pub et les choix qui marchent</title>
+<meta name="claude:search" content="Maquette de téléphone pour l'abonnement Médi+ d'une appli de carnet de guitare : bandeaux doux quand il reste deux places gratuites, carnet rempli avec trois choix (essai de 7 jours, courte vidéo, plus tard), sixième prise (remplacer une ancienne), page Médi+ sur une ligne, parcours cliquables jusqu'au bout.">
+<style>
+
+:root{--nuit:#121014;--c1:#1d1b21;--c2:#28252c;--c3:#36323b;--craie:#f6f1ea;--brume:#a19ca8;--or:#ff8a2a;--bul:#2e1f12;--bult:#ffe2c6;--rose:#ff7aa8;--d:ui-rounded,'Avenir Next','Trebuchet MS',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nuit);color:var(--craie);font:16px/1.5 system-ui,-apple-system,Roboto,'Segoe UI',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--d);margin:0}
+.top{padding:40px 20px 16px;max-width:1240px;margin:0 auto}
+.top h1{font-size:clamp(32px,6vw,52px);line-height:1.05}
+.top p{color:var(--brume);max-width:62ch}
+nav.sc{position:sticky;top:0;z-index:20;background:rgba(18,16,20,.94);backdrop-filter:blur(8px);display:flex;gap:8px;overflow-x:auto;padding:10px 20px;border-bottom:1px solid var(--c2)}
+nav.sc a{flex:none;color:var(--craie);text-decoration:none;font:600 14px system-ui;padding:10px 14px;border-radius:99px;background:var(--c1);min-height:44px;display:flex;align-items:center}
+nav.sc a:hover{background:var(--c2)}
+section{max-width:1240px;margin:0 auto;padding:40px 20px 8px;scroll-margin-top:70px}
+section>h2{font-size:30px;line-height:1.1}
+section>p.in{color:var(--brume);max-width:70ch;margin:8px 0 20px}
+.row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.it{width:390px;max-width:100%}
+.it h3{font-size:18px;display:flex;gap:8px;align-items:baseline;margin-bottom:4px}
+.it h3 b{color:var(--or)}
+.it .nt{color:var(--brume);font-size:14px;margin:0 0 10px;min-height:42px}
+.reco{display:inline-block;font:700 12px system-ui;color:var(--nuit);background:var(--or);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.rg{background:var(--c1);border-radius:20px;padding:16px 20px;margin-top:22px;max-width:900px}
+.rg h3{font-size:16px;margin-bottom:6px}
+.rg ul{margin:0;padding-left:20px;color:var(--brume)}.rg li{margin:4px 0}.rg b{color:var(--craie)}
+/* téléphone */
+.ph{position:relative;width:100%;max-width:390px;height:780px;border-radius:40px;background:var(--nuit);border:8px solid #2b2830;overflow:hidden;display:flex;flex-direction:column}
+.sb{height:34px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font:600 13px system-ui;color:var(--craie)}
+.bd{flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:16px;padding:4px 16px 0;position:relative}
+.tt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 14px}
+.tt h1{font-size:30px}
+.tb{height:66px;flex:none;display:flex;justify-content:space-around;align-items:center;border-top:1px solid var(--c2);background:var(--c1);font:600 11px system-ui;color:var(--brume)}
+.tb span{display:flex;flex-direction:column;align-items:center;gap:3px}.tb span.on{color:var(--or)}
+.tb i{width:22px;height:22px;border-radius:7px;border:2px solid currentColor;display:block}
+.tb .crb{width:46px;height:46px;border-radius:14px;background:var(--or);margin-top:-22px;display:flex;align-items:center;justify-content:center}
+.dim{position:absolute;inset:0;background:rgba(5,4,6,.72);z-index:5}
+.sh{position:absolute;left:0;right:0;bottom:0;z-index:6;background:var(--c1);border-radius:30px 30px 0 0;padding:10px 18px 22px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.sh::before{content:"";width:40px;height:5px;border-radius:9px;background:var(--c3)}
+.bul{background:var(--bul);color:var(--bult);border-radius:18px;padding:12px 14px;font-size:15px;line-height:1.4;width:100%}
+.bul b{color:#fff}
+.btn{width:100%;min-height:48px;border:0;border-radius:99px;font:700 15px system-ui;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px}
+.b1{background:var(--or);color:var(--nuit)}.b2{background:var(--craie);color:var(--nuit)}.b3{background:var(--c2);color:var(--craie)}.b4{background:none;color:var(--brume);min-height:44px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;background:var(--c2);padding:0 12px;min-height:44px;font:700 13px system-ui;color:var(--craie);border:0}
+.fl{display:flex;gap:12px;align-items:center;background:var(--c1);border-radius:16px;padding:10px;margin-bottom:8px}
+.cv{width:48px;height:48px;border-radius:10px;flex:none;background:var(--c3)}
+.fl b{display:block;font-size:15px}.fl small{color:var(--brume);font-size:13px}
+.sm{font-size:13px;color:var(--brume)}
+.medi .mb{fill:var(--or)}.medi .me{fill:var(--nuit)}.medi .ms{fill:none;stroke:var(--nuit);stroke-width:12;stroke-linecap:round}
+.medi.cr .mb{fill:var(--craie)}
+.medi.rs .mb{fill:var(--rose)}
+@keyframes hop{0%,100%{transform:translateY(0)}30%{transform:translateY(-10px) rotate(-4deg)}55%{transform:translateY(0) scaleY(.92)}}
+.hop{animation:hop 1.1s cubic-bezier(.3,1.3,.5,1) infinite;transform-origin:50% 100%}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.medi .mc{transform-origin:110px 85px;animation:blink 4s infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* badge Médi+ */
+.mp{display:inline-flex;align-items:center;gap:6px;font:800 15px var(--d)}
+.mp .p{color:var(--or)}
+.gauge{height:8px;border-radius:9px;background:var(--c2);overflow:hidden}.gauge i{display:block;height:100%;background:var(--or);border-radius:9px}
+.plan{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--c1);border:2px solid var(--c2);border-radius:18px;padding:12px 14px;color:var(--craie);cursor:pointer;font:inherit;min-height:64px}
+.plan.on{border-color:var(--or)}
+.plan .r{width:22px;height:22px;border-radius:50%;border:2px solid var(--brume);flex:none}
+.plan.on .r{border:7px solid var(--or)}
+.plan b{display:block;font-size:15px}.plan small{color:var(--brume);font-size:13px}
+.plan .px{margin-left:auto;white-space:nowrap;text-align:right;font:800 17px var(--d)}
+.tag{font:700 11px system-ui;color:var(--nuit);background:var(--or);border-radius:99px;padding:2px 8px}
+.li{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:15px;margin:7px 0}
+.li .k{width:24px;height:24px;flex:none;border-radius:50%;background:var(--c2);display:flex;align-items:center;justify-content:center;color:var(--or);font:800 14px var(--d)}
+.store{position:absolute;left:0;right:0;bottom:0;z-index:9;background:#f3f1f4;color:#1b1b1f;border-radius:24px 24px 0 0;padding:18px 20px 24px;font:14px/1.45 Roboto,system-ui,sans-serif}
+.store .btn{border-radius:8px;background:#0b57d0;color:#fff;margin-top:12px}
+.sim{position:absolute;top:8px;right:10px;font:700 10px system-ui;color:#666;background:#e3e0e6;border-radius:6px;padding:2px 6px}
+.ad{position:absolute;inset:0;z-index:8;background:#0b0b0d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#ccc;text-align:center;padding:30px}
+.ad .box{width:100%;aspect-ratio:9/12;border:2px dashed #444;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#777;font-size:14px}
+.rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 38%,rgba(255,138,42,.10) 0 10deg,transparent 10deg 20deg)}
+.tl{display:flex;flex-direction:column;gap:0;text-align:left;width:100%}
+.tl div{display:flex;gap:12px;padding:6px 0;position:relative}
+.tl div i{width:14px;height:14px;border-radius:50%;background:var(--or);flex:none;margin-top:4px}
+.tl div:nth-child(n+2) i{background:var(--c3);border:2px solid var(--or)}
+.tl b{display:block;font-size:14px}.tl small{color:var(--brume);font-size:13px}
+.lock{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--or);color:var(--nuit);font:800 15px var(--d);flex:none}
+.sw{width:46px;height:28px;border-radius:99px;background:var(--c3);position:relative;flex:none}.sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--brume)}
+.sw.on{background:var(--or)}.sw.on::after{left:21px;background:var(--nuit)}
+.card{background:var(--c1);border-radius:18px;padding:14px;margin-bottom:10px}
+.notif{background:#2a2830;border-radius:18px;padding:12px;display:flex;gap:10px;align-items:flex-start;text-align:left}
+.notif b{font-size:14px}.notif p{margin:2px 0 0;font-size:13px;color:#ccc}
+table.st{width:100%;border-collapse:collapse;font-size:14px}table.st td,table.st th{border-bottom:1px solid var(--c2);padding:8px 6px;text-align:left;vertical-align:top}table.st th{color:var(--brume);font-weight:600}
+
+button{font-family:inherit}
+section{padding-left:20px;padding-right:20px}
+@media (max-width:420px){section,.top{padding-left:8px;padding-right:8px}nav.sc{padding-left:8px;padding-right:8px}}
+.ph.w360{width:360px;max-width:none;border-width:0;border-radius:0;height:700px}
+.ph.w390{width:390px;max-width:none;border-width:0;border-radius:0;height:700px}
+.wrap{overflow-x:auto;max-width:100%}
+.pwh{width:100%}
+.ctl{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.cap{font-size:13px;color:var(--brume)}
+.rec{background:var(--c2);color:var(--craie);border:0;border-radius:99px;min-height:44px;padding:0 16px;font:700 14px system-ui;cursor:pointer}
+.seg{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.seg button{min-height:44px;min-width:44px;padding:0 14px;border-radius:99px;border:2px solid var(--c2);background:var(--c1);color:var(--craie);font:700 14px system-ui;cursor:pointer}
+.seg button.on{border-color:var(--or);color:var(--or)}
+.tb button.crb{border:0;cursor:pointer;padding:0}
+.tb button.crb.hint,.hint{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,138,42,.55)}60%{box-shadow:0 0 0 10px rgba(255,138,42,0)}}
+.btn.two{flex-direction:column;gap:1px;min-height:58px;padding:6px 16px}
+.btn.two b{font:700 15px system-ui}.btn.two small{font:500 12px system-ui;opacity:.8}
+.toast{position:absolute;left:10px;right:10px;bottom:78px;z-index:7;display:flex;gap:10px;align-items:center;background:var(--bul);color:var(--bult);border-radius:18px;padding:8px 10px 8px 8px;font-size:14px;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.45);text-align:left}
+.toast.low{bottom:14px}
+.toast b{color:#fff}
+.toast .tu{margin-left:auto;flex:none;min-height:44px;min-width:44px;border:0;border-radius:99px;background:var(--bult);color:var(--bul);font:700 14px system-ui;padding:0 14px;cursor:pointer}
+.pwl{position:absolute;inset:0;z-index:8;background:var(--nuit);overflow-y:auto;padding:40px 16px 16px;scrollbar-width:none}
+.adx{position:absolute;inset:0;z-index:8;background:#0b0b0d;display:flex;flex-direction:column;gap:14px;padding:44px 16px 20px;align-items:center;text-align:center}
+.adtop{display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;font-size:14px;color:#ddd}
+.adtag{font:700 11px system-ui;background:#2b2b30;color:#ccc;border-radius:6px;padding:3px 8px}
+.adart{flex:1;width:100%;min-height:0;border-radius:18px;overflow:hidden;background:#2a6f6a;display:flex;align-items:center;justify-content:center;position:relative}
+.adbar{width:100%;height:6px;border-radius:9px;background:#26262b;overflow:hidden}
+.adbar i{display:block;height:100%;width:100%;background:var(--or);transform-origin:left;transform:scaleX(0)}
+.adbar i.go{animation:adfill 5s linear forwards}.adbar i.full{transform:scaleX(1)}
+@keyframes adfill{to{transform:scaleX(1)}}
+@keyframes ring{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.adart .rg1{animation:ring 2.2s infinite;transform-origin:center}
+.adart .rg2{animation:ring 2.2s .7s infinite;transform-origin:center}
+.ban{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--bul);color:var(--bult);border:0;border-radius:18px;padding:10px 12px;margin:0 0 12px;cursor:pointer;font:inherit;min-height:72px}
+.ban p{margin:0 0 6px;font-size:14px;line-height:1.35}.ban b{color:#fff}.ban .gauge{background:#4a3320}
+.ban .more{font:700 12px system-ui;color:var(--or)}
+.slim{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--c1);color:var(--craie);border:0;border-radius:14px;padding:6px 12px;margin:0 0 12px;cursor:pointer;font:inherit;font-size:13px;min-height:48px}
+.slim .gauge{width:44px;flex:none}.slim b{color:var(--or)}
+.pr{display:flex;gap:12px;align-items:center;background:var(--c1);border-radius:16px;padding:6px 10px;margin-bottom:8px;min-height:56px;width:100%;color:var(--craie);border:2px solid transparent;font:inherit;text-align:left}
+.pr .pl{width:40px;height:40px;border-radius:50%;background:var(--c2);flex:none;display:flex;align-items:center;justify-content:center;color:var(--or)}
+.pr b{display:block;font-size:15px}.pr small{color:var(--brume);font-size:13px}
+button.pr{cursor:pointer}.pr.sel{border-color:var(--or)}
+.pr .r{width:22px;height:22px;border-radius:50%;border:2px solid var(--brume);flex:none;margin-left:auto}
+.pr.sel .r{border:7px solid var(--or)}
+.pr.nw{border-color:var(--or)}
+.tag.nw{margin-left:auto}
+.plan{display:grid;grid-template-columns:22px 1fr auto;column-gap:10px}
+.plan .pt{min-width:0}.pn{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.plan .pn b{display:inline;font-size:15px}
+.plan .tag{font-size:10.5px;padding:2px 7px;white-space:nowrap;flex:none}
+.plan .px{font-size:16px;margin-left:0}
+.fld{background:var(--c1);border-radius:14px;padding:10px 14px;margin-bottom:8px}.fld small{display:block;color:var(--brume);font-size:12px}.fld b{font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{min-width:44px;min-height:44px;border-radius:12px;background:var(--c2);display:flex;align-items:center;justify-content:center;font:800 17px var(--d)}
+.recbtn{width:76px;height:76px;border-radius:50%;border:5px solid var(--craie);background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.recbtn i{width:44px;height:44px;border-radius:50%;background:#ff4a4a;display:block}
+.rcp{display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center;padding-top:20px}
+.val{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.val .card{margin:0}.val b{color:var(--or)}
+.test{background:var(--c1);border-radius:16px;padding:12px 16px;margin:0 0 16px;max-width:900px}.test ol{margin:6px 0 0;padding-left:20px;color:var(--brume)}.test li{margin:3px 0}.test b{color:var(--craie)}
+.sim2{display:inline-block;font:700 10px system-ui;color:#666;background:#e3e0e6;border-radius:6px;padding:2px 6px}
+.store{z-index:9}.store .btn.cn{background:none;color:#444;margin-top:0}
+.store h4{margin:0 0 2px;font-size:17px}
+
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Médi+ : tour 2, les parcours qui marchent</h1>
+  <p>Touche les boutons : chaque choix mène à ce qui se passe vraiment (vidéo dans le même cadre, essai de 7 jours, page Médi+, fenêtre du store simulée, remplacer une prise). Une pub ne démarre que si tu touches « Regarder une courte vidéo ». Prix d’exemple (3,99 € / mois, 29,99 € / an, 59,99 € à vie). Les nombres de fiches et de prises sont des exemples.</p>
+</div>
+<nav class="sc" id="nav"></nav>
+<main id="main"></main>
+<script>
+{
+const BODY='M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z';
+const EY={neutre:'<rect class="me" x="72" y="64" width="20" height="42" rx="10"/><rect class="me" x="124" y="64" width="20" height="42" rx="10"/>',
+contente:'<path class="ms" d="M70 92 Q82 74 94 92"/><path class="ms" d="M122 92 Q134 74 146 92"/>',
+curieuse:'<rect class="me" x="76" y="52" width="20" height="42" rx="10"/><rect class="me" x="128" y="52" width="20" height="42" rx="10"/>',
+clin:'<rect class="me" x="72" y="64" width="20" height="42" rx="10"/><path class="ms" d="M122 90 Q134 72 146 90"/>'};
+const M=(e='neutre',s=48,o={})=>{
+  const h=Math.round(s*250/240);let x='';
+  if(o.plus)x=`<circle cx="182" cy="40" r="34" fill="var(--nuit)"/><circle cx="182" cy="40" r="27" fill="var(--craie)"/><path d="M182 26v28M168 40h28" stroke="var(--or)" stroke-width="9" stroke-linecap="round"/>`;
+  return `<svg class="medi ${o.c||''} ${o.a||''}" width="${s}" height="${h}" viewBox="-20 -10 240 250" role="img" aria-label="Médi"><g transform="rotate(-14 100 110)"><path class="mb" d="${BODY}"/><g class="mc">${EY[e]||EY.neutre}</g></g>${x}</svg>`;
+};
+const MP=(s=26)=>`<span class="mp">${M('neutre',s,{plus:1})}<span>Médi<span class="p">+</span></span></span>`;
+const NAV=['Découvrir','Fiches','','Coffre','Profil'];
+const phone=(body,o={})=>`<div class="ph ${o.w||''}">${o.nosb?'':'<div class="sb"><span>19:07</span><span>5G ▮</span></div>'}<div class="bd">${body}</div>${o.over||''}${o.tab===false?'':`<div class="tb">${NAV.map((n,i)=>i===2?`<span><button class="crb ${o.hint?'hint':''}" data-act="${o.cr||''}" aria-label="Créer">${M('neutre',26,{c:'cr'})}</button></span>`:`<span class="${n===(o.tab||'Fiches')?'on':''}"><i></i>${n}</span>`).join('')}</div>`}</div>`;
+const titre=(t,d='')=>`<div class="tt"><h1>${t}</h1>${d}</div>`;
+const sheet=h=>`<div class="dim"></div><div class="sh">${h}</div>`;
+const bulle=(e,t)=>`${M(e,64,{a:'hop'})}<div class="bul">${t}</div>`;
+const FIC=[['Wonderwall','Oasis'],['Hallelujah','Leonard Cohen'],['Knockin’ on Heaven’s Door','Bob Dylan'],['Zombie','The Cranberries'],['La Bohème','Charles Aznavour'],['Riptide','Vance Joy'],['Let It Be','The Beatles'],['Morgane de toi','Renaud'],['Wish You Were Here','Pink Floyd'],['Hotel California','Eagles'],['Tennessee Whiskey','Chris Stapleton']];
+const fiches=(n,nw)=>FIC.slice(0,n).map(([t,a],i)=>`<div class="fl" style="${i===nw?'outline:2px solid var(--or)':''}"><span class="cv"></span><span><b>${t}</b><small>${a}</small></span>${i===nw?'<span class="tag" style="margin-left:auto">Nouvelle</span>':''}</div>`).join('');
+const PR0=[['Prise du 3 déc','audio','0:48'],['Prise du 8 déc','vidéo','1:12'],['Prise du 11 déc','audio','0:52'],['Prise du 14 déc','audio','1:05'],['Prise du 16 déc','vidéo','0:40']];
+const prise=(p,o={})=>{const ic=p[1]==='vidéo'?'▶':'♪';const inner=`<span class="pl">${ic}</span><span><b>${p[0]}</b><small>${p[1]} · ${p[2]}</small></span>`;
+  return o.btn?`<button class="pr ${o.sel?'sel':''}" data-act="pick" data-i="${o.i}" aria-pressed="${!!o.sel}">${inner}<span class="r"></span></button>`:`<div class="pr ${o.nw?'nw':''}">${inner}${o.nw?'<span class="tag nw">Nouvelle</span>':''}</div>`;};
+
+/* P2 : la page de l'abonnement, « 7 jours offerts » sur la ligne du haut */
+const PLANS=[['an','À l’année','2,50 € par mois','29,99 €',1],['mois','Au mois','Sans engagement','3,99 €',1],['vie','À vie','Une fois, pour toujours','59,99 €',0]];
+const plans=sel=>PLANS.map(([k,n,s,p,t])=>`<button class="plan ${k===sel?'on':''}" data-act="plan" data-plan="${k}" aria-pressed="${k===sel}"><span class="r"></span><span class="pt"><span class="pn"><b>${n}</b>${t?'<span class="tag">7 jours offerts</span>':''}</span><small>${s}</small></span><span class="px">${p}</span></button>`).join('');
+const cta=sel=>sel==='vie'?'Acheter à vie · 59,99 €':'Essayer 7 jours gratuits';
+const legal=sel=>`<p class="sm" style="margin:8px 0 0">${sel==='vie'?'Achat unique, rien à renouveler.':'Rien à payer pendant l’essai. Je te préviens 2 jours avant la fin. Annulable à tout moment dans Google Play.'} Prix d’exemple.</p><button class="btn b4">Restaurer mes achats · Conditions</button>`;
+const p2=(sel,x='')=>`<div style="display:flex;justify-content:space-between;align-items:center"><button class="pill" data-act="pwx" aria-label="Fermer" style="width:44px;justify-content:center">×</button></div>
+ <h2 style="font-size:26px;margin:4px 0 12px;text-align:center">Ce qui change avec ${MP(30)}</h2>
+ <table class="st"><tr><th></th><th>Gratuit</th><th style="color:var(--or)">Médi+</th></tr>
+ <tr><td>Fiches</td><td>10</td><td><b>Sans fin</b></td></tr><tr><td>Prises par fiche</td><td>5</td><td><b>Sans fin</b></td></tr>
+ <tr><td>Vidéos</td><td>Avec ma signature</td><td><b>À toi</b></td></tr><tr><td>Son amélioré</td><td>—</td><td><b>Oui</b></td></tr><tr><td>La loge de Médi</td><td>Pièces libres</td><td><b>Toutes</b></td></tr></table>
+ <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">${plans(sel)}</div>
+ <button class="btn b1" style="margin-top:12px" data-act="buy">${cta(sel)}</button>${legal(sel)}${x}`;
+const storeHTML=sel=>{const v=sel==='vie';const px={an:'29,99 € par an',mois:'3,99 € par mois',vie:'59,99 €'}[sel];
+ return `<div class="dim" style="z-index:8"></div><div class="store"><span class="sim">Fenêtre simulée · c’est Google qui l’affiche</span><h4>Médi+ · ${{an:'À l’année',mois:'Au mois',vie:'À vie'}[sel]}</h4><div>Médi : carnet de guitare</div><div style="margin:8px 0"><b>${v?px+' (exemple)':'7 jours gratuits, puis '+px+' (exemple)'}</b></div><div style="color:#555;font-size:13px">${v?'Achat unique.':'Annulable à tout moment dans Google Play.'} Moyen de paiement : celui de ton compte Google.</div><button class="btn" data-act="storeok">${v?'Acheter':'Commencer l’essai gratuit'}</button><button class="btn cn" data-act="storeno">Annuler</button></div>`;};
+const bienv=(retour)=>`<div class="pwl" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center"><div class="rays"></div><div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:14px">${M('contente',130,{plus:1,a:'hop'})}<h2 style="font-size:30px">Bienvenue dans ${MP(34)}</h2><div class="bul">Ton carnet n’a plus de dernière page. Je te préviens 2 jours avant la fin de l’essai.</div><button class="btn b1" data-act="bienvok">${retour}</button></div></div>`;
+const ad=s=>`<div class="adx"><div class="adtop"><span class="adtag">Annonce</span><span data-sec>${s.sec>0?'Ta place arrive dans '+s.sec+' s':'Ta place est prête'}</span></div>
+ <div class="adart"><svg viewBox="0 0 320 380" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle class="rg1" cx="160" cy="170" r="80" fill="none" stroke="#fff" stroke-width="4"/><circle class="rg2" cx="160" cy="170" r="80" fill="none" stroke="#fff" stroke-width="4"/><circle cx="160" cy="170" r="52" fill="#f6f1ea"/><path d="M142 150l46 20-46 20z" fill="#2a6f6a"/><text x="160" y="300" text-anchor="middle" fill="#fff" font-size="20" font-weight="800" font-family="system-ui">Ici, une courte annonce</text><text x="160" y="328" text-anchor="middle" fill="#cfe6e3" font-size="14" font-family="system-ui">pub dessinée pour la maquette</text></svg></div>
+ <div class="adbar"><i class="${s.sec>0?'go':'full'}"></i></div>
+ ${s.sec>0?'<p class="sm" style="margin:0;min-height:48px">Tu pourras fermer à la fin.</p>':'<button class="btn b1" data-act="adclose">Fermer ✕</button>'}</div>`;
+
+/* montage d'un prototype */
+function mount(el,cfg){
+  let st=cfg.init(),tm=null,tt=null;
+  const host=el.querySelector('.pwh'),capEl=el.querySelector('.cap'),cx=el.querySelector('.cx');
+  const api={
+    draw(){host.innerHTML=cfg.render(st);capEl.textContent='Écran : '+cfg.cap(st);el.dataset.s=st.s;if(cfg.ctl&&cx)cx.innerHTML=cfg.ctl(st);},
+    timer(fn,ms){clearInterval(tm);tm=setInterval(fn,ms)},stop(){clearInterval(tm)},
+    toast(t,ms=7000){clearTimeout(tt);st.toast=t;if(t&&!t.keep){tt=setTimeout(()=>{st.toast=null;api.draw()},ms)}},
+    host,el
+  };
+  el.addEventListener('click',e=>{
+    if(e.target.closest('[data-rec]')){api.stop();clearTimeout(tt);st=cfg.init();api.draw();return}
+    const b=e.target.closest('[data-act]');if(!b||!b.dataset.act||!el.contains(b))return;
+    cfg.act(b.dataset.act,b,st,api);
+  });
+  api.draw();
+}
+const shell=(id,h,note,b,steps)=>`<div class="it" id="${id}"><h3>${h}</h3><p class="nt">${note}</p><div class="pwh"></div><div class="ctl"><button class="rec" data-rec>↺ Recommencer</button><span class="cap"></span></div><div class="ctl cx" style="margin-top:4px"></div></div>`;
+
+/* A3 : les bandeaux */
+const BAN_TXT={
+ fiche:n=>n>=10?'Tes <b>10 fiches</b> gratuites sont là. Pour la suivante, une petite pub (ou Médi+).':`Il te reste <b>${10-n} place${10-n>1?'s':''}</b> gratuite${10-n>1?'s':''}. Ensuite, tu pourras continuer gratuitement en regardant une petite pub.`,
+ prise:n=>n>=5?'Tes <b>5 prises</b> gratuites sont là. Pour la suivante, une petite pub (ou Médi+).':`Tu as <b>${n} prises</b> sur 5. Pour continuer gratuitement, une petite pub te donnera une place de plus.`};
+const BAN_SLIM={fiche:n=>`<b>${n>=10?'Plus de place':10-n+' place'+(10-n>1?'s':'')+' gratuite'+(10-n>1?'s':'')}</b> · puis une petite pub pour continuer ›`,prise:n=>`<b>${n} prises sur 5</b> · puis une petite pub pour continuer ›`};
+function a3(kind,v){const F=kind==='fiche',N=F?[8,9,10]:[3,4,5],mx=F?10:5;
+ return {init:()=>({s:'liste',n:N[0],info:false}),
+  cap:s=>s.info?'Comment ça marche':'Liste avec bandeau',
+  ctl:s=>`<div class="seg" role="group" aria-label="Nombre">${N.map(k=>`<button data-act="n" data-n="${k}" class="${k===s.n?'on':''}">${k} ${F?'fiches':'prises'}</button>`).join('')}</div>`,
+  render:s=>{
+   const ban=v==='A'?`<button class="ban" data-act="info">${M('curieuse',46)}<span style="flex:1"><p>${BAN_TXT[kind](s.n)}</p><span class="gauge"><i style="width:${s.n/mx*100}%"></i></span></span></button>`
+     :`<button class="slim" data-act="info"><span class="gauge"><i style="width:${s.n/mx*100}%"></i></span><span>${BAN_SLIM[kind](s.n)}</span></button>`;
+   const body=F?`${titre('Mes fiches')}${ban}${fiches(s.n)}`:`<div class="tt"><button class="pill" style="width:44px;justify-content:center" aria-label="Retour">‹</button><span class="sm">Oasis</span></div><h1 style="font-size:28px;margin:0 0 10px">Wonderwall</h1><div class="tt" style="margin-bottom:8px"><h2 style="font-size:20px">Mes prises</h2><button class="pill">${M('neutre',24)} Enregistrer</button></div>${ban}${PR0.concat([]).slice(0,s.n).map(p=>prise(p)).join('')}`;
+   const over=s.info?sheet(`${bulle('contente','Pas de souci, rien ne se perd et rien ne se bloque en lecture.')}<div class="tl" style="gap:6px"><div><i></i><span><b>Une courte vidéo</b><small>Tu regardes, tu gagnes une place de plus. Tu choisis quand.</small></span></div><div><i></i><span><b>${MP(18)}</b><small>Sans fin, avec 7 jours offerts pour essayer.</small></span></div></div><button class="btn b2" data-act="ok">Compris</button>`):'';
+   return phone(body,{over});},
+  act:(a,b,s,api)=>{if(a==='n')s.n=+b.dataset.n;if(a==='info')s.info=true;if(a==='ok')s.info=false;api.draw();}};}
+
+/* L3 et Q2 : les parcours complets */
+function flow(kind){
+ const F=kind==='fiche',base=F?10:5,CAP={liste:F?'Mes fiches':'La fiche',sheet:'Le choix de Médi',repl:'Choisir la prise à remplacer',pub:'La vidéo, dans le même cadre',pw:'Page Médi+ (P2)',store:'Fenêtre du store (simulée)',bienv:'Bienvenue (B2)',work:F?'Créer la fiche':'Enregistrer la prise'};
+ const init=()=>({s:'liste',n:10,items:PR0.map(p=>p.slice()),gain:0,credit:false,abo:false,plan:'an',sel:null,mode:null,sec:5,toast:null,undo:null,nw:-1,from:'sheet'});
+ const cnt=s=>F?s.n:s.items.length;
+ const trig=s=>{const c=cnt(s);
+  if(s.s==='repl')return '';
+  const bl=bulle('contente',F?`Ton carnet a <b>${c} fiches</b>, bravo ! Pour en ouvrir une de plus, tu choisis.`:`Cette fiche a ses <b>${c} prises</b>. Pour garder la nouvelle, tu choisis.`);
+  return `${bl}<button class="btn b1 two" data-act="trial"><b>Essayer 7 jours offerts</b><small>Puis un carnet sans fin. Rien à payer avant.</small></button>
+  <button class="btn b2 two" data-act="video"><b>Regarder une courte vidéo</b><small>${F?'Tu gagnes une place de plus':'Tu gagnes une prise de plus'}</small></button>
+  ${F?'':'<button class="btn b3 two" data-act="repl"><b>Remplacer une ancienne prise</b><small>La nouvelle prend sa place</small></button>'}
+  <button class="btn b4" data-act="later">Plus tard</button>`;};
+ const toast=(s,low)=>s.toast?`<div class="toast ${low?'low':''}" role="status">${M('contente',40)}<span>${s.toast.m}</span>${s.toast.a?`<button class="tu" data-act="${s.toast.a}">Annuler</button>`:''}</div>`:'';
+ const render=s=>{
+  const c=cnt(s),max=base+s.gain;
+  const right=s.abo?`<span class="pill">${MP(22)}</span>`:`<span class="pill" style="flex-direction:column;gap:3px;justify-content:center;padding:6px 12px"><span>${c} sur ${max}</span><span class="gauge" style="width:48px;height:5px"><i style="width:${Math.min(100,c/max*100)}%"></i></span></span>`;
+  if(s.s==='work'){
+   let body;
+   if(F)body=`<div class="tt"><button class="pill" data-act="workx" aria-label="Fermer" style="width:44px;justify-content:center">×</button><h1 style="font-size:22px">Nouvelle fiche</h1><span style="width:44px;text-align:right">${s.abo?M('neutre',30,{plus:1}):''}</span></div><div class="fld"><small>Titre</small><b>Tennessee Whiskey</b></div><div class="fld"><small>Artiste</small><b>Chris Stapleton</b></div><div class="fld"><small>Accords</small><div class="chips"><span class="chip">A</span><span class="chip">D</span><span class="chip">E</span><span class="chip">F♯m</span></div></div><button class="btn b1" style="margin-top:14px" data-act="garder">Garder la fiche</button>`;
+   else body=`<div class="tt"><button class="pill" data-act="workx" aria-label="Fermer" style="width:44px;justify-content:center">×</button><h1 style="font-size:22px">Nouvelle prise</h1><span style="width:44px;text-align:right">${s.abo?M('neutre',30,{plus:1}):''}</span></div><div class="rcp">${M('curieuse',120,{a:'hop'})}<div class="bul">Je compte pour toi : 1, 2, 3, 4. Joue quand tu veux.</div><div style="font:800 34px var(--d)">0:37</div><button class="recbtn" aria-label="Arrêter la prise" data-act="garder"><i></i></button><span class="sm">Touche le rond pour arrêter et garder.</span></div>`;
+   return phone(`${body}${toast(s,true)}`,{tab:false});
+  }
+  let body;
+  if(F)body=`${titre('Mes fiches',right)}${fiches(s.n,s.nw)}`;
+  else body=`<div class="tt"><button class="pill" style="width:44px;justify-content:center" aria-label="Retour">‹</button><span class="sm">Oasis</span></div><h1 style="font-size:28px;margin:0 0 10px">Wonderwall</h1><div class="tt" style="margin-bottom:8px"><h2 style="font-size:20px">Mes prises</h2>${right}</div><button class="btn b1 ${s.s==='liste'&&!s.toast?'hint':''}" data-act="trig" style="margin-bottom:12px">${M('neutre',28,{c:'cr'})} Enregistrer une prise</button>${s.items.map((p,i)=>prise(p,{nw:i===s.nw})).join('')}`;
+  let over='';
+  if(s.s==='sheet')over=sheet(trig(s));
+  if(s.s==='repl')over=sheet(`${bulle('curieuse','Choisis la prise que ta nouvelle prise remplacera. Elle reste jusqu’à ce que tu gardes la nouvelle.')}<div style="width:100%">${s.items.map((p,i)=>prise(p,{btn:1,i,sel:s.sel===i})).join('')}</div><button class="btn b1" data-act="replgo" ${s.sel==null?'disabled style="opacity:.4"':''}>Remplacer celle-ci</button><button class="btn b4" data-act="replback">Retour</button>`);
+  if(s.s==='pub')over=ad(s);
+  if(s.s==='pw')over=`<div class="pwl">${p2(s.plan)}</div>`;
+  if(s.s==='store')over=`<div class="pwl">${p2(s.plan)}</div>${storeHTML(s.plan)}`;
+  if(s.s==='bienv')over=bienv(F?'Continuer ma fiche':'Continuer ma prise');
+  return phone(body+toast(s,false),{over,cr:F?'trig':'',hint:F&&s.s==='liste'&&!s.toast});
+ };
+ const act=(a,b,s,api)=>{
+  const go=x=>{s.s=x;api.draw()};
+  const work=(m)=>{s.s='work';api.toast(m?{m}:null);api.draw()};
+  if(a==='trig'){if(s.abo||s.credit)return work(F?'Ta place est là, vas-y.':'Ta place est là, vas-y.');return go('sheet')}
+  if(a==='later'){go('liste');api.toast({m:'Pas de souci, ton carnet est là quand tu veux.'});api.draw();return}
+  if(a==='video'){s.sec=5;s.s='pub';api.draw();api.timer(()=>{if(s.s!=='pub'){api.stop();return}s.sec--;if(s.sec<=0){s.sec=0;api.stop();api.draw()}else{const e=api.host.querySelector('[data-sec]');if(e)e.textContent='Ta place arrive dans '+s.sec+' s'}},1000);return}
+  if(a==='adclose'&&s.sec===0){s.gain++;s.credit=true;return work(F?'Une place de plus, c’est fait. À toi de créer !':'Une prise de plus, c’est fait. Je compte pour toi.')}
+  if(a==='trial'){s.from=s.s;return go('pw')}
+  if(a==='pwx')return go('sheet');
+  if(a==='plan'){s.plan=b.dataset.plan;return api.draw()}
+  if(a==='buy')return go('store');
+  if(a==='storeno')return go('pw');
+  if(a==='storeok'){s.abo=true;return go('bienv')}
+  if(a==='bienvok')return work('Bienvenue dans Médi+ ! Je te laisse continuer.');
+  if(a==='repl'){s.sel=null;return go('repl')}
+  if(a==='pick'){s.sel=+b.dataset.i;return api.draw()}
+  if(a==='replback')return go('sheet');
+  if(a==='replgo'&&s.sel!=null){s.mode='repl';s.s='work';api.toast({m:`Ta nouvelle prise remplacera <b>« ${s.items[s.sel][0]} »</b> quand tu la gardes.`,a:'replcancel',keep:true});api.draw();return}
+  if(a==='replcancel'){s.mode=null;s.sel=null;s.s='liste';api.toast(null);api.draw();return}
+  if(a==='workx'){const k=s.credit&&!s.abo;s.mode=null;s.sel=null;s.s='liste';api.toast(k?{m:'Ta place offerte t’attend, je la garde.'}:null);api.draw();return}
+  if(a==='garder'){
+   if(F){s.n++;s.nw=s.n-1;s.credit=false;s.s='liste';api.toast({m:`Ta ${s.n}e fiche est là.`});api.draw();return}
+   const np=['Prise du 17 déc','audio','0:37'];
+   if(s.mode==='repl'){const old=s.items[s.sel];s.undo={old,idx:s.sel};s.items.splice(s.sel,1);s.items.unshift(np);s.nw=0;s.mode=null;s.sel=null;s.s='liste';api.toast({m:`<b>« ${old[0]} »</b> est remplacée par ta nouvelle prise.`,a:'undo'},9000);api.draw();return}
+   s.items.unshift(np);s.nw=0;s.credit=false;s.s='liste';api.toast({m:'Prise gardée.'});api.draw();return}
+  if(a==='undo'&&s.undo){s.items.shift();s.items.splice(s.undo.idx,0,s.undo.old);s.undo=null;s.nw=-1;api.toast({m:'C’est annulé, ta prise est revenue.'});api.draw();return}
+ };
+ return {init,render,act,cap:s=>CAP[s.s]};
+}
+
+/* P2 en 360 et 390 */
+function p2view(w){return {init:()=>({s:'p2',plan:'an'}),cap:()=>'Page Médi+ en '+w+' px',render:s=>phone(`<div style="padding-top:2px">${p2(s.plan)}</div>`,{tab:false,w:'w'+w}),act:(a,b,s,api)=>{if(a==='plan'){s.plan=b.dataset.plan;api.draw()}}};}
+
+const T=(h)=>`<div class="test"><b>À tester</b><ol>${h}</ol></div>`;
+const SECS=[
+{id:'a3',t:'A3 · Les bandeaux doux',in:'Deux bandeaux, jamais le mot « limite » : dans Mes fiches quand il reste 2 places (8 sur 10), et dans les prises d’une fiche dès la 3e (il en reste 2 sur 5). Chacun dit qu’on pourra continuer gratuitement en regardant une petite pub. Aucune pub ne démarre ici : toucher le bandeau ouvre seulement l’explication. Change le nombre sous le téléphone pour voir le texte à 9 fiches, 4 ou 5 prises.',
+ items:[['f-a','A3-1 · Médi parle · Mes fiches','Bandeau de Médi en tête de liste, jauge dessous.',a3('fiche','A'),1],['f-b','A3-2 · Ligne fine · Mes fiches','Une seule ligne, presque rien à lire. Même explication au toucher.',a3('fiche','B')],['p-a','A3-1 · Médi parle · Mes prises','Bandeau de Médi au-dessus des prises, dès 3 prises.',a3('prise','A'),1],['p-b','A3-2 · Ligne fine · Mes prises','Une seule ligne, dès 3 prises.',a3('prise','B')]],
+ test:'<li>Touche un bandeau : la feuille « Comment ça marche ? » s’ouvre, « Compris » la ferme.</li><li>Change 8 / 9 / 10 fiches, 3 / 4 / 5 prises : le texte et la jauge suivent.</li>'},
+{id:'l3',t:'L3 · Le carnet est rempli (11e fiche)',in:'Prototype complet. Mes fiches affiche 10 sur 10 ; touche le carré orange « Créer » de la barre du bas. Médi propose trois choix. Chaque bouton mène à ce qui se passe vraiment, puis on revient à la création de la fiche.',
+ items:[['flow-f','L3 · Créer une 11e fiche','Trois choix : 7 jours offerts, courte vidéo, plus tard.',flow('fiche'),1]],
+ test:'<li><b>Vidéo</b> : Créer, Regarder une courte vidéo. La vidéo se lance dans le même cadre (5 s ici, une vraie pub dure plus). Pas de bouton fermer avant la fin. Fermer : Médi dit « une place de plus », écran de création, Garder la fiche : 11 sur 11.</li><li><b>7 jours</b> : Essayer 7 jours offerts, page P2 (change de formule), bouton orange, fenêtre du store simulée, Commencer l’essai, bienvenue B2, Continuer : la création reprend, Médi+ remplace la jauge.</li><li><b>Plus tard</b> : Médi rassure, rien n’est perdu.</li><li>Dans P2, la croix revient aux trois choix. Dans le store, Annuler revient à P2. Après la vidéo, si tu fermes la création (×), la place offerte est gardée.</li>'},
+{id:'q2',t:'Q2 · La 6e prise d’une fiche',in:'Même logique, avec un 3e choix : remplacer une ancienne prise (gratuit, sans pub). Touche « Enregistrer une prise » : la fiche a ses 5 prises.',
+ items:[['flow-p','Q2 · Enregistrer une 6e prise','7 jours, courte vidéo, ou remplacer une ancienne.',flow('prise'),1]],
+ test:'<li><b>Vidéo</b> : comme L3, puis l’enregistrement (Médi compte), le rond pour garder : 6 sur 6.</li><li><b>7 jours</b> : P2, store simulé, B2, puis l’enregistrement.</li><li><b>Remplacer</b> : choisis une prise (le bouton reste grisé avant), « Remplacer celle-ci », la bulle de Médi dit laquelle partira avec « Annuler ». Garde : la nouvelle prend sa place, l’ancienne part, Médi le dit avec « Annuler » (9 s) qui remet l’ancienne.</li><li>Ensuite, Enregistrer encore : le choix revient (la place offerte est consommée).</li>'},
+{id:'p2',t:'P2 · Page Médi+ (7 jours sur une ligne)',in:'« 7 jours offerts » est une pastille sur la ligne du nom de la formule, qui ne passe jamais à la ligne. Montrée en 360 et 390 px de large (sans cadre, taille réelle de l’écran). Le prix est à droite, la mention du prix par mois dessous. Prix d’exemple.',
+ items:[['p2-360','360 px','Petit téléphone Android.',p2view(360),0,'wrap'],['p2-390','390 px','Taille courante.',p2view(390),0,'wrap']],
+ test:'<li>Touche une formule : la sélection change, la pastille reste d’une ligne.</li>'}
+];
+const VAL=[['L1','Médi fête, puis propose','Le premier choix au toucher de « Créer ».'],['A1','Pastille Médi+ dans le Profil','À côté de la molette.'],['A2','Carte en tête des réglages','Ce que tu as, et « Découvrir Médi+ ».'],['B2','Bienvenue dans Médi+','Médi met sa pastille, retour où on était.'],['R1','Une semaine avec toi','7e jour joué, une fois, refermable.'],['R2','Ta vidéo est prête','Ligne pour retirer la signature avec Médi+.'],['R3','Fonction réservée','Pastille « + », petite bulle, pas la grande page.'],['R4','Fin de l’essai (jour 5)','Notification + bulle. Obligatoire pour la confiance.'],['R5','Ton 1er mois','Une vraie offre, une seule fois.'],['G1','Gratuit','Ce que tu as, et Médi+.'],['G2','Essai en cours','Jours qui restent, date, arrêter.'],['G3','Abonné','Prochain paiement, formule, arrêter.'],['F1','Tout reste là','Bulle au retour, une seule fois.'],['F2','Pièces de la loge','Les pièces portées restent, les autres repassent « avec Médi+ ».']];
+
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+nav.innerHTML=SECS.map(s=>`<a href="#${s.id}">${s.t.split(' · ')[0]}</a>`).join('')+'<a href="#valide">Déjà validé</a>';
+main.innerHTML=SECS.map(s=>`<section id="${s.id}"><h2>${s.t}</h2><p class="in">${s.in}</p>${T(s.test)}<div class="row">${s.items.map(it=>`<div class="it" ${it[5]==='wrap'?'style="width:auto;max-width:100%"':''}><h3><b>${it[0].toUpperCase().startsWith('F-')||it[0].startsWith('f-')?'':''}</b>${it[1]}${it[4]?'<span class="reco">à tester d’abord</span>':''}</h3><p class="nt" style="min-height:0">${it[2]}</p><div class="${it[5]||''}"><div class="pwh" data-id="${it[0]}"></div></div><div class="ctl"><button class="rec" data-rec>↺ Recommencer</button><span class="cap"></span></div><div class="cx ctl" style="margin-top:4px"></div></div>`).join('')}</div></section>`).join('')+
+`<section id="valide"><h2>Déjà validé, sans le redessiner</h2><p class="in">Ce que Lucas a validé au 1er tour. Ces écrans restent comme dans la maquette du 15/12.</p><div class="val">${VAL.map(([k,n,d])=>`<div class="card"><b>${k}</b> · ${n}<br><span class="sm">${d}</span></div>`).join('')}</div><div class="rg"><h3>Règles gardées</h3><ul><li><b>Gratuit</b> : 10 fiches, 5 prises par fiche. Rien n’est supprimé ni bloqué en lecture.</li><li><b>Pub</b> : seulement après un geste (« Regarder une courte vidéo »), jamais pendant une prise, jamais seule.</li><li><b>Prix d’exemple</b> : 3,99 € / mois, 29,99 € / an, 59,99 € à vie. Aucun chiffre d’usage n’est affiché hors des exemples marqués.</li></ul></div></section>`;
+const REG={};SECS.forEach(s=>s.items.forEach(it=>REG[it[0]]=it[3]));
+main.querySelectorAll('.it').forEach(el=>{const h=el.querySelector('.pwh');if(!h)return;const cfg=REG[h.dataset.id];mount(el,cfg)});
+}
+
+</script>
+</body>
+</html>
