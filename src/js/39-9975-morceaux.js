@@ -518,7 +518,6 @@ function moEdAttach() {
 { const _ca = catAdd; catAdd = async function (x) { const sh = await _ca(x); try { { const k = moKey(x.t, x.a); sh.song = {k, t: x.t, a: x.a, src: 'cat', art: moArts()[k] || ''}; await DB.put('sheets', sh); } } catch (e) {} return sh; }; }
 
 /* ── Créer avec un tuto : le premier écran aussi ── */
-{ const _pr = crPreRender; crPreRender = function (...a) { const r = _pr.apply(this, a); try { if (CR.pre && CR.pre.step !== 2) moAttach($('cr-pre-q'), {onPick: s => { if (!CR.pre) return; CR.pre.song = s; if (s) { CR.pre.q = s.t; CR.pre.a = s.a || ''; $('cr-pre-q').value = s.t; $('cr-pre-a').value = s.a || ''; crPreGo(); } else $('cr-pre-a').focus(); }}); } catch (e) {} return r; }; }
 { const _pd = crPreDone; crPreDone = function (...a) { const s = CR.pre && CR.pre.song; const r = _pd.apply(this, a); try { if (s && draft) moSetSong(s); } catch (e) {} return r; }; }
 
 /* ── Découvrir : la recherche ouvre la page du morceau ── */

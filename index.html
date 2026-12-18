@@ -8048,6 +8048,81 @@ button.prc-cd{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer
 .r1-lic b{display:block;font-family:var(--display,var(--serif));font-size:16px;color:var(--cream);margin-bottom:2px}
 .r1-g .mo-box>.r1-row>.r1-i{flex:none;width:40px;display:flex;flex-direction:row}
 .r1-g .rgm-sw.r1-row{text-align:left}
+/* ═══ 18/12 : « Créer une fiche avec un tuto », une seule page (choix de Lucas, animation 1 de
+   https://claude.ai/artifact/JazR9p9e1Nq79N8FyMb4rJ). Code : crPreRender dans 39-9958-creer-beta.js. ═══ */
+#cr-pre .tut{--T:9s;gap:0}
+#cr-pre .tut>*{flex:none}
+#cr-pre .tut .cr-said{margin-bottom:12px}
+#cr-pre .tut .cr-said p{font-size:14.5px}
+#cr-pre .tut .cr-big{width:100%;height:54px;padding:0 16px;font:700 19px var(--display)}
+#cr-pre .tut .cr-big::placeholder{color:var(--cream3);font-weight:500}
+#cr-pre .tut .mo-dd{margin-top:6px}
+.tut-q{margin:12px 2px 8px;min-height:18px;font-size:13px;color:var(--cream3)}
+.tut-q b{color:var(--cream);font-weight:600}
+.tut-src{display:flex;gap:8px}
+.tut-src button{flex:1;min-width:0;min-height:48px;border:0;border-radius:14px;background:var(--card2);color:var(--cream);display:flex;align-items:center;justify-content:center;gap:7px;font:600 14px var(--sans);cursor:pointer}
+.tut-src button:active{background:var(--card3)}
+.tut-src svg{width:18px;height:18px;flex:none}
+.tut-src .tut-h{fill:var(--card2)}
+.tut-how{margin-top:16px;background:var(--card);border-radius:22px;padding:16px 14px 14px}
+.tut-how h2{margin:0;font:700 19px/1.15 var(--display);color:var(--cream)}
+.tut-how h2 em{font-style:normal;color:var(--gold)}
+.tut-in{display:flex;gap:14px;align-items:center;margin-top:12px}
+.tut-ph{position:relative;flex:none;width:150px;height:250px;border-radius:22px;background:var(--card2);border:4px solid var(--card3);overflow:hidden}
+.tut-ph svg{display:block}
+.tut-pl{position:absolute;left:50%;top:92px;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:var(--card3);color:var(--cream);display:grid;place-items:center}
+.tut-pl svg{width:14px;height:14px}
+.tut-cap{position:absolute;left:10px;bottom:12px;right:44px}
+.tut-cap i{display:block;height:5px;border-radius:3px;background:var(--card3);margin-top:5px}
+.tut-cap i+i{width:60%}
+.tut-col{position:absolute;right:8px;top:104px;display:grid;gap:10px}
+.tut-col i{width:28px;height:28px;border-radius:50%;background:var(--card3);display:grid;place-items:center}
+.tut-col .sh{background:var(--cream);color:var(--bg);animation:tutShp var(--T) infinite}
+.tut-col svg{width:15px;height:15px}
+.tut-sheet{position:absolute;left:0;right:0;bottom:0;height:118px;background:var(--card3);border-radius:14px 14px 0 0;padding:10px 12px;transform:translateY(100%);animation:tutSht var(--T) infinite}
+.tut-sheet b{display:block;font:600 10px var(--sans);color:var(--cream3);margin-bottom:10px}
+.tut-apps{display:flex;gap:6px}
+.tut-apps span{width:28px;text-align:center;font-size:7.5px;line-height:1.3;color:var(--cream3)}
+.tut-apps i{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--cream4);margin-bottom:3px}
+.tut-apps .me{color:var(--cream);font-weight:700}
+.tut-apps .me i{background:var(--gold);animation:tutMep var(--T) infinite}
+.tut-md{width:19px;height:20px}.tut-md .b{fill:var(--bg)}.tut-md .e{fill:var(--gold)}
+.tut-mo{width:54px;height:57px}.tut-mo .b{fill:var(--gold)}.tut-mo .e{fill:var(--bg)}
+.tut-got{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:0;animation:tutGot var(--T) infinite}
+.tut-got .v{position:absolute;top:64px;width:44px;height:30px;border-radius:7px;background:var(--card3);color:var(--cream);display:grid;place-items:center;animation:tutFly var(--T) infinite}
+.tut-got .v svg{width:12px;height:12px}
+.tut-got .tut-mo{margin-top:26px;transform-origin:50% 100%;animation:tutHop var(--T) infinite}
+.tut-got p{margin:0;background:var(--bulle);color:var(--bulle-ink);border-radius:10px;padding:5px 9px;font-size:9.5px}
+.tut-f{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;border:2.5px solid var(--cream);background:rgba(246,241,234,.3);opacity:0;animation:tutFin var(--T) infinite}
+@keyframes tutShp{0%,6%{box-shadow:0 0 0 0 rgba(255,138,42,.9)}18%{box-shadow:0 0 0 9px rgba(255,138,42,0)}100%{box-shadow:0 0 0 0 rgba(255,138,42,0)}}
+@keyframes tutSht{0%,29%{transform:translateY(100%)}35%,64%{transform:none}68%,100%{transform:translateY(100%)}}
+@keyframes tutMep{0%,36%{box-shadow:0 0 0 0 rgba(255,138,42,.9)}48%{box-shadow:0 0 0 8px rgba(255,138,42,0)}100%{box-shadow:0 0 0 0 rgba(255,138,42,0)}}
+@keyframes tutGot{0%,64%{opacity:0}68%,96%{opacity:1}100%{opacity:0}}
+@keyframes tutFly{0%,68%{transform:translateY(-54px);opacity:0}71%{transform:translateY(-54px);opacity:1}80%{transform:translateY(34px) scale(.35);opacity:1}82%,100%{transform:translateY(34px) scale(.2);opacity:0}}
+@keyframes tutHop{0%,80%{transform:none}83%{transform:scale(1.14,.86)}87%{transform:translateY(-9px) scale(.95,1.06)}91%,100%{transform:none}}
+@keyframes tutFin{0%,12%{opacity:0;transform:translate(109px,183px)}16%{opacity:1;transform:translate(109px,183px)}22%,25%{opacity:1;transform:translate(109px,183px) scale(.7)}30%{opacity:0;transform:translate(109px,183px)}44%{opacity:0;transform:translate(83px,165px)}48%{opacity:1;transform:translate(83px,165px)}54%,57%{opacity:1;transform:translate(83px,165px) scale(.7)}62%,100%{opacity:0;transform:translate(83px,165px)}}
+.tut-st{flex:1;min-width:0;display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.tut-st li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.3;color:var(--cream3);animation:var(--T) infinite}
+.tut-st li:nth-child(1){animation-name:tutL1}.tut-st li:nth-child(2){animation-name:tutL2}.tut-st li:nth-child(3){animation-name:tutL3}
+.tut-st li>i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--card3);color:var(--cream);font:700 13px/24px var(--display);font-style:normal;text-align:center;animation:var(--T) infinite}
+.tut-st li:nth-child(1)>i{animation-name:tutN1}.tut-st li:nth-child(2)>i{animation-name:tutN2}.tut-st li:nth-child(3)>i{animation-name:tutN3}
+.tut-st b{color:inherit;font-weight:700}
+@keyframes tutL1{0%,31%{color:var(--cream)}34%,100%{color:var(--cream3)}}
+@keyframes tutL2{0%,31%{color:var(--cream3)}34%,64%{color:var(--cream)}67%,100%{color:var(--cream3)}}
+@keyframes tutL3{0%,64%{color:var(--cream3)}67%,97%{color:var(--cream)}100%{color:var(--cream3)}}
+@keyframes tutN1{0%,31%{background:var(--gold);color:var(--bg)}34%,100%{background:var(--card3);color:var(--cream)}}
+@keyframes tutN2{0%,31%{background:var(--card3);color:var(--cream)}34%,64%{background:var(--gold);color:var(--bg)}67%,100%{background:var(--card3);color:var(--cream)}}
+@keyframes tutN3{0%,64%{background:var(--card3);color:var(--cream)}67%,97%{background:var(--gold);color:var(--bg)}100%{background:var(--card3);color:var(--cream)}}
+.tut-tip{margin:12px 0 0;font-size:12.5px;color:var(--cream3)}
+.tut-or{display:flex;align-items:center;gap:10px;color:var(--cream3);font-size:13px;margin:16px 0 8px}
+.tut-or::before,.tut-or::after{content:"";flex:1;height:1px;background:var(--card3)}
+.tut-lnk{display:flex;gap:8px}
+.tut-lnk input{flex:1;min-width:0;height:48px;border:0;border-radius:14px;background:var(--card);padding:0 14px;outline:0;color:var(--cream);font:500 14.5px var(--sans)}
+.tut-lnk input::placeholder{color:var(--cream3)}
+.tut-lnk input:focus{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.tut-lnk button{height:48px;padding:0 18px;border:0;border-radius:14px;background:var(--card2);color:var(--cream);font:600 14.5px var(--sans);cursor:pointer}
+#cr-pre .tut .cr-skip{min-height:44px;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.tut-ph *,.tut-st li,.tut-st li>i{animation:none!important}.tut-sheet{transform:none}.tut-st li{color:var(--cream)}}
 </style>
 </head>
 <body>
@@ -8737,7 +8812,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '4969a9a9';
+const GM_VER = '6bc53100';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 function erApp() {
@@ -20028,60 +20103,81 @@ function crTutRm(id) {
   crTutRender(); toast('Tuto retiré', false, () => { draft.links.splice(k, 0, l); crTutRender(); });
 }
 
-/* ── « Créer une fiche avec un tuto » : un écran avant (le morceau, puis la vidéo) ── */
+/* ── « Créer une fiche avec un tuto » : un écran avant ──
+   18/12 (choix de Lucas, maquette https://claude.ai/artifact/JazR9p9e1Nq79N8FyMb4rJ, animation 1) : une seule page, plus de clé YouTube ni de
+   liste de résultats. Le morceau (un champ, la liste des vrais morceaux dessous), Médi propose de le chercher sur YouTube / TikTok / Instagram
+   (leur propre recherche « <morceau> guitare tuto »), en gros l'animation « Partage-la à Médi » (un petit téléphone joue les trois gestes,
+   les étapes s'allument avec lui), puis « ou colle un lien » et « Continuer sans tuto ». Styles : 99-zzztuto-partage.css (tut-). */
+const TUT_NET = {
+  yt: ['YouTube', q => 'https://www.youtube.com/results?search_query=' + q, '<svg viewBox="0 0 20 20"><rect x="1.5" y="4" width="17" height="12" rx="4" fill="currentColor"/><path class="tut-h" d="M8.3 7.3v5.4l4.6-2.7z"/></svg>'],
+  tt: ['TikTok', q => 'https://www.tiktok.com/search?q=' + q, '<svg viewBox="0 0 20 20"><path d="M11 2.5h2.6c.2 2 1.4 3.2 3.4 3.4v2.6c-1.3 0-2.4-.4-3.4-1v5.4a4.8 4.8 0 1 1-4.8-4.8v2.7a2.1 2.1 0 1 0 2.2 2.1z" fill="currentColor"/></svg>'],
+  ig: ['Instagram', q => 'https://www.instagram.com/explore/search/keyword/?q=' + q, '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="15" height="15" rx="4.5"/><circle cx="10" cy="10" r="3.4"/><circle cx="14.4" cy="5.6" r=".6" fill="currentColor"/></svg>']};
+const TUT_MED = c => `<svg class="${c}" viewBox="-20 -10 240 250" aria-hidden="true"><g transform="rotate(-14 100 110)"><path class="b" d="M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z"/><rect class="e" x="72" y="64" width="20" height="42" rx="10"/><rect class="e" x="124" y="64" width="20" height="42" rx="10"/></g></svg>`;
+const TUT_PLAY = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12l10-6z" fill="currentColor"/></svg>';
 function newSheetTuto() {
-  CR.pre = {step: 1, q: '', a: '', pick: null}; CR.tab = 'yt';
+  CR.pre = {q: '', a: '', song: null};
   let o = $('cr-pre'); if (!o) { document.body.insertAdjacentHTML('beforeend', '<div id="cr-pre" role="dialog" aria-label="Créer une fiche avec un tuto"></div>'); o = $('cr-pre'); }
   crPreRender(); requestAnimationFrame(() => o.classList.add('on'));
-  setTimeout(() => { const t = $('cr-pre-q'); if (t) t.focus(); }, 280);
+  setTimeout(() => { const t = $('cr-pre-q'); if (t && CR.pre && !CR.pre.q) t.focus(); }, 300);
 }
 function crPreClose() { const o = $('cr-pre'); if (!o) return; o.classList.remove('on'); setTimeout(() => o.remove(), 260); CR.pre = null; }
+const tutQ = () => { const P = CR.pre; return P ? (P.q.trim() + (P.a.trim() ? ' ' + P.a.trim() : '')).trim() : ''; };
 function crPreRender() {
   const o = $('cr-pre'), P = CR.pre; if (!o || !P) return;
-  const top = `<div class="cr-pt"><button type="button" class="ed-x" onclick="${P.step === 2 ? 'CR.pre.step=1;crPreRender()' : 'crPreClose()'}" aria-label="${P.step === 2 ? 'Retour' : 'Fermer'}"><svg viewBox="0 0 24 24">${P.step === 2 ? '<path d="M15 6l-6 6 6 6"/>' : '<path d="M6 6l12 12M18 6L6 18"/>'}</svg></button><span>Avec un tuto</span><i></i></div>`;
-  if (P.step === 1) {
-    o.innerHTML = `${top}<div class="cr-pb"><div class="cr-said">${mediSVG('curieuse', {size: 46})}<p>Quel morceau tu veux apprendre ? Je te trouve les tutos.</p></div>
-      <input id="cr-pre-q" class="cr-big" placeholder="Quel morceau ?" value="${esc(P.q)}" autocomplete="off" enterkeyhint="next" oninput="CR.pre.q=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();$('cr-pre-a').focus()}">
-      <input id="cr-pre-a" class="cr-big a" placeholder="Artiste (facultatif)" value="${esc(P.a)}" autocomplete="off" enterkeyhint="search" oninput="CR.pre.a=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();crPreGo()}">
-      <button type="button" class="cr-cta" onclick="crPreGo()">Chercher les tutos</button>
-      <button type="button" class="cr-skip" onclick="crPreDone(null)">Continuer sans tuto</button></div>`;
-    return;
-  }
-  const k = CR.tab, res = FT.res[k], q = P.q.trim();
-  const tabs = `<div class="ft-tabs" role="tablist">${Object.keys(FT_SRC).map(t => `<button type="button" role="tab" aria-selected="${k === t}" class="${k === t ? 'on' : ''}" onclick="CR.tab='${t}';crPreSearch()">${FT_SRC[t]}</button>`).join('')}</div>`;
-  const paste = `<p class="ft-or">Tu as déjà le lien d’une vidéo ?</p><div class="ft-key"><input id="cr-lnk" type="url" inputmode="url" placeholder="Colle un lien YouTube" autocomplete="off" onkeydown="if(event.key==='Enter')crLink()"><button type="button" onclick="crLink()">Voir</button></div>`;
-  let list;
-  if (k === 'tt' || k === 'ig') list = vSocialPanel(k, q, 'crLink', 'cr-lnk');   // 10/12 : plus de fausses vidéos (39-99999999-videos.js)
-  else if (CR.load || !res) list = '<p class="ft-demo">Je cherche…</p>';
-  else if (res.nokey) list = `<p class="ft-demo">Pour chercher sur YouTube ici, il me faut ta clé YouTube (gratuite).</p><div class="ft-key"><input id="cr-key" placeholder="Ta clé YouTube (AIza…)" autocomplete="off" spellcheck="false"><button type="button" onclick="crKey()">OK</button></div>` + paste;
-  else if (!res.list || !res.list.length) list = `<p class="ft-demo">${res.err ? 'YouTube ne répond pas.' : 'Rien trouvé.'}</p>` + paste;
-  else { CR.list = res.list; list = (k === 'sh' ? `<div class="ft-grid">${res.list.map((x, j) => `<button type="button" class="ft-gi${P.pick && P.pick.id === x.id ? ' on' : ''}" onclick="crPick(${j})">${ftTh(x)}<span>${esc(x.t)}</span></button>`).join('')}</div>` : res.list.map((x, j) => ftRow(x, `crPick(${j})`).replace('class="ft-it"', `class="ft-it${P.pick && P.pick.id === x.id ? ' on' : ''}"`)).join('')) + paste; }
-  o.innerHTML = `${top}<div class="cr-pb"><div class="cr-sq"><b>${esc(q)}</b>${P.a ? `<small>${esc(P.a)}</small>` : ''}</div>${tabs}${list}</div>
-    <div class="cr-pf"><button type="button" class="cr-cta"${P.pick ? '' : ' disabled'} onclick="crPreDone(CR.pre.pick)">${P.pick ? 'Continuer avec ce tuto' : 'Choisis un tuto'}</button></div>`;
+  o.innerHTML = `<div class="cr-pt"><button type="button" class="ed-x" onclick="crPreClose()" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span>Avec un tuto</span><i></i></div>
+    <div class="cr-pb tut">
+      <div class="cr-said">${mediSVG('curieuse', {size: 46})}<p id="tut-say"></p></div>
+      <input id="cr-pre-q" class="cr-big" placeholder="Le morceau, l’artiste" aria-label="Le morceau, l’artiste" value="${esc(P.q + (P.a ? ', ' + P.a : ''))}" autocomplete="off" enterkeyhint="done" oninput="tutIn(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}">
+      <p class="tut-q" id="tut-q"></p>
+      <div class="tut-src">${Object.keys(TUT_NET).map(n => `<button type="button" onclick="tutGo('${n}')">${TUT_NET[n][2]}${TUT_NET[n][0]}</button>`).join('')}</div>
+      <section class="tut-how" aria-label="Comment envoyer une vidéo à Médi">
+        <h2>Tu as trouvé ta vidéo ?<br><em>Partage-la à Médi.</em></h2>
+        <div class="tut-in">
+          <div class="tut-ph" aria-hidden="true">
+            <div class="tut-pl">${TUT_PLAY}</div><div class="tut-cap"><i></i><i></i></div>
+            <div class="tut-col"><i></i><i></i><i class="sh"><svg viewBox="0 0 20 20"><path d="M10 3l5 5h-3.4v6H8.4V8H5zM4 15.5h12v2H4z" fill="currentColor"/></svg></i></div>
+            <div class="tut-sheet"><b>Partager</b><div class="tut-apps"><span><i></i>Mess.</span><span><i></i>Mail</span><span class="me"><i>${TUT_MED('tut-md')}</i>Médi</span><span><i></i>Notes</span></div></div>
+            <div class="tut-got"><div class="v">${TUT_PLAY}</div>${TUT_MED('tut-mo')}<p>Je l’ai attrapée.</p></div>
+            <div class="tut-f"></div>
+          </div>
+          <ol class="tut-st"><li><i>1</i><span>Sur la vidéo, touche <b>Partager</b>.</span></li><li><i>2</i><span>Choisis <b>Médi</b> dans la liste.</span></li><li><i>3</i><span>Ta fiche s’ouvre, <b>la vidéo en haut</b>.</span></li></ol>
+        </div>
+        <p class="tut-tip">Médi n’est pas dans la liste ? Glisse la rangée, ou touche « Plus ».</p>
+      </section>
+      <div class="tut-or">ou colle un lien</div>
+      <div class="tut-lnk"><input id="cr-lnk" type="url" inputmode="url" placeholder="Lien YouTube, TikTok ou Instagram" aria-label="Lien de la vidéo" autocomplete="off" onkeydown="if(event.key==='Enter')tutLink()"><button type="button" onclick="tutLink()">Voir</button></div>
+      <button type="button" class="cr-skip" onclick="mes('tuto_sans');crPreDone(null)">Continuer sans tuto</button>
+    </div>`;
+  tutUp();
+  // la liste des vrais morceaux sous le champ (comme le titre d'une fiche)
+  try { moAttach($('cr-pre-q'), {onPick: (s, r) => { const P = CR.pre, i = $('cr-pre-q'); if (!P || !i) return; P.song = s; P.q = (s || r).t || ''; P.a = (s || r).a || ''; i.value = P.q + (P.a ? ', ' + P.a : ''); i.blur(); tutUp(); }}); } catch (e) {}
 }
-function crPreGo() { const P = CR.pre; if (!P.q.trim()) { const t = $('cr-pre-q'); if (t) t.focus(); return; } P.step = 2; P.pick = null; FT.res = {}; crPreSearch(); }
-async function crPreSearch() {
-  const P = CR.pre; if (!P) return;
-  FT.q = P.q.trim() + (P.a.trim() ? ' ' + P.a.trim() : '') + ' guitare tuto'; FT.tab = CR.tab;
-  if (CR.tab === 'tt' || CR.tab === 'ig' || FT.res[CR.tab]) { crPreRender(); return; }
-  CR.load = true; crPreRender();
-  try { await ftSearch(); } catch (e) {}
-  CR.load = false; crPreRender();
+function tutIn(v) { const P = CR.pre; if (!P) return; P.q = v; P.a = ''; P.song = null; tutUp(); }
+function tutUp() {
+  const q = tutQ(), a = $('tut-q'), b = $('tut-say'); if (!a || !b) return;
+  a.innerHTML = q ? `Je cherche <b>« ${esc(q)} guitare tuto »</b> sur :` : 'Je le cherche pour toi sur :';
+  b.textContent = q ? 'Choisis où chercher, je t’attends ici.' : 'Quel morceau tu veux apprendre ?';
 }
-function crKey() { const v = ($('cr-key').value || '').trim(); if (!v) return; LS.set('gms_ytkey', v); FT.res = {}; crPreSearch(); }
+function tutGo(n) {
+  const q = tutQ(), t = $('cr-pre-q');
+  if (!q) { if (t) t.focus(); return; }
+  mes('tuto_cherche', n);
+  window.open(TUT_NET[n][1](encodeURIComponent(q + ' guitare tuto')), '_blank', 'noopener');
+}
+function tutLink() { if (!($('cr-lnk').value || '').trim()) { $('cr-lnk').focus(); return; } mes('tuto_lien'); crLink(); }
+function crPreGo() { crPreRender(); }   // (un morceau choisi dans Découvrir arrive ici déjà écrit : moTuto)
 function crLink() {
   const u = ($('cr-lnk').value || '').trim(), id = ytId(u);
   if (!id) { const so = vSocialV(u); if (so) { so.t = CR.pre.q.trim() || so.t; crPreDone(so); return; } toast('Ce lien n’est pas une vidéo YouTube, TikTok ou Instagram', true); return; }
   const sh = /shorts\//.test(u);
-  CR.pre.pick = {id, k: sh ? 'sh' : 'yt', yt: id, v: sh, c: 0, t: 'Vidéo YouTube', by: 'YouTube', url: sh ? 'https://www.youtube.com/shorts/' + id : 'https://www.youtube.com/watch?v=' + id};
-  const x = CR.pre.pick; crPreDone(x);
+  const x = {id, k: sh ? 'sh' : 'yt', yt: id, v: sh, c: 0, t: 'Vidéo YouTube', by: 'YouTube', url: sh ? 'https://www.youtube.com/shorts/' + id : 'https://www.youtube.com/watch?v=' + id};
+  crPreDone(x);
   ytMeta(id).then(m => {   // 02/12 : le vrai titre du tuto dès qu'on l'a
     if (!m) return; x.t = m.t; x.by = m.by;
     const l = draft && (draft.links || []).find(l => l.crTuto && l.url === x.url); if (l) { l.title = m.t; l.by = m.by; }
     try { crTutoRender(); crTutRender(); } catch (e) {}
   });
 }
-function crPick(j) { const x = CR.list && CR.list[j]; if (!x || !CR.pre) return; CR.pre.pick = CR.pre.pick && CR.pre.pick.id === x.id ? null : x; crPreRender(); }
 // on ouvre l'éditeur : le titre est déjà écrit, la vidéo choisie en haut
 function crPreDone(x) {
   const P = CR.pre; if (!P) return;
@@ -21735,7 +21831,6 @@ function moEdAttach() {
 { const _ca = catAdd; catAdd = async function (x) { const sh = await _ca(x); try { { const k = moKey(x.t, x.a); sh.song = {k, t: x.t, a: x.a, src: 'cat', art: moArts()[k] || ''}; await DB.put('sheets', sh); } } catch (e) {} return sh; }; }
 
 /* ── Créer avec un tuto : le premier écran aussi ── */
-{ const _pr = crPreRender; crPreRender = function (...a) { const r = _pr.apply(this, a); try { if (CR.pre && CR.pre.step !== 2) moAttach($('cr-pre-q'), {onPick: s => { if (!CR.pre) return; CR.pre.song = s; if (s) { CR.pre.q = s.t; CR.pre.a = s.a || ''; $('cr-pre-q').value = s.t; $('cr-pre-a').value = s.a || ''; crPreGo(); } else $('cr-pre-a').focus(); }}); } catch (e) {} return r; }; }
 { const _pd = crPreDone; crPreDone = function (...a) { const s = CR.pre && CR.pre.song; const r = _pd.apply(this, a); try { if (s && draft) moSetSong(s); } catch (e) {} return r; }; }
 
 /* ── Découvrir : la recherche ouvre la page du morceau ── */
@@ -30821,6 +30916,15 @@ async function prcNew(vide) {
 // garder la fiche dans Modifier (ou Créer) : elle n'est plus « à finir »
 { const _sv = saveSheet; saveSheet = async function (...a) { if (draft && draft.afinir) delete draft.afinir; return _sv.apply(this, a); }; }
 NAVX.unshift(['#prc.on', () => { if (PRC.scr === 'pick') prcGo('b'); else prcClose(); }]);
+
+/* 18/12 : une vidéo partagée pendant que « Créer une fiche avec un tuto » est ouvert : cet écran se ferme, et le morceau
+   qu'on venait d'écrire est déjà dans « Le morceau » (on ne le retape pas). */
+{ const _o = prcOpen; prcOpen = async function (sh) {
+  const P = CR.pre, k = P && P.q.trim() ? {q: P.q.trim(), song: P.song} : null; if (P) crPreClose();
+  const r = await _o.apply(this, arguments);
+  try { const i = $('prc-t'); if (k && i && PRC.sh === sh) { i.value = k.q; i.dataset.touched = '1'; delete i.dataset.auto; PRC.song = k.song || null; prcHint(); } } catch (e) {}
+  return r;
+}; }
 /* ═══════ LABO : JUGER LE PILOTE « 1 TUTO = 1 FICHE » (10/12, livraison de l'agent Supabase de Lucas) ═══════
    Mode test seulement (le Labo). Des agents ont regardé 20 tutos courts et tiré une fiche par tuto, au format de Créer :
    docs/labo/pilote-fiches-10-12.json (lu à la demande, pas dans index.html). Pour chaque tuto : la vidéo, ce que l'agent a noté
@@ -32411,7 +32515,7 @@ function r1Arrange() {
    la liste ci-dessous + l'écran, la version, le type d'appareil, la semaine d'installation et le nombre de jours depuis
    (pour voir si les gens reviennent sans les suivre un par un). Envoi par lots, en arrière-plan, vers la table Supabase
    « mesures » (mesure_envoyer). Se coupe dans Confidentialité (gms_nomes). Ajouter une mesure : mes('nom', 'détail', nombre).
-   Noms : ouverture, vue, accueil_fin, fiche_ouverte, fiche_gardee (neuve | modif), fiche_supprimee, prise (audio | video),
+   Noms : tuto_cherche (yt | tt | ig), tuto_lien, tuto_sans (Créer avec un tuto, 39-9958), ouverture, vue, accueil_fin, fiche_ouverte, fiche_gardee (neuve | modif), fiche_supprimee, prise (audio | video),
    partage_recu (youtube | tiktok | instagram | fichier | lien), partage_choix (dans | nouvelle | vide), envoi (png | mp4…),
    pdf, sauvegarde. ═══ */
 const MES = {q: [], t: 0, vue: ''};

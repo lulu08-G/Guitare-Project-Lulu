@@ -230,3 +230,12 @@ async function prcNew(vide) {
 // garder la fiche dans Modifier (ou Créer) : elle n'est plus « à finir »
 { const _sv = saveSheet; saveSheet = async function (...a) { if (draft && draft.afinir) delete draft.afinir; return _sv.apply(this, a); }; }
 NAVX.unshift(['#prc.on', () => { if (PRC.scr === 'pick') prcGo('b'); else prcClose(); }]);
+
+/* 18/12 : une vidéo partagée pendant que « Créer une fiche avec un tuto » est ouvert : cet écran se ferme, et le morceau
+   qu'on venait d'écrire est déjà dans « Le morceau » (on ne le retape pas). */
+{ const _o = prcOpen; prcOpen = async function (sh) {
+  const P = CR.pre, k = P && P.q.trim() ? {q: P.q.trim(), song: P.song} : null; if (P) crPreClose();
+  const r = await _o.apply(this, arguments);
+  try { const i = $('prc-t'); if (k && i && PRC.sh === sh) { i.value = k.q; i.dataset.touched = '1'; delete i.dataset.auto; PRC.song = k.song || null; prcHint(); } } catch (e) {}
+  return r;
+}; }

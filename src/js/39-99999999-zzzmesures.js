@@ -3,7 +3,7 @@
    la liste ci-dessous + l'écran, la version, le type d'appareil, la semaine d'installation et le nombre de jours depuis
    (pour voir si les gens reviennent sans les suivre un par un). Envoi par lots, en arrière-plan, vers la table Supabase
    « mesures » (mesure_envoyer). Se coupe dans Confidentialité (gms_nomes). Ajouter une mesure : mes('nom', 'détail', nombre).
-   Noms : ouverture, vue, accueil_fin, fiche_ouverte, fiche_gardee (neuve | modif), fiche_supprimee, prise (audio | video),
+   Noms : tuto_cherche (yt | tt | ig), tuto_lien, tuto_sans (Créer avec un tuto, 39-9958), ouverture, vue, accueil_fin, fiche_ouverte, fiche_gardee (neuve | modif), fiche_supprimee, prise (audio | video),
    partage_recu (youtube | tiktok | instagram | fichier | lien), partage_choix (dans | nouvelle | vide), envoi (png | mp4…),
    pdf, sauvegarde. ═══ */
 const MES = {q: [], t: 0, vue: ''};
