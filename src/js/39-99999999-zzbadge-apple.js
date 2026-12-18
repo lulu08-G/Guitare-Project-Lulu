@@ -7,7 +7,8 @@ function amqWhere(x) {
   if ((r = cw.closest('.card-row'))) return [r.querySelector('.card-txt .sub'), 0];
   if ((r = cw.closest('.flr-head'))) return [r.querySelector('h2'), 4];
   if ((r = cw.closest('.dvv-vc'))) return [cw.closest('.dvv-cv'), 3];
-  const bt = cw.closest('button, a, [role="button"]'), sm = bt && bt.querySelector(':scope>small');
+  // une ligne de liste (tuile, Mon carnet…) : le badge va sur la ligne de l'artiste (le 1er <small> hors de la pochette)
+  const bt = cw.closest('button, a, [role="button"], li'), sm = bt && [...bt.querySelectorAll('small')].find(e => !e.closest('.am-cw'));
   if (sm) return [sm, 1];
   return [cw, 5];   // ailleurs : juste à droite de la pochette
 }
