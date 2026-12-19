@@ -117,3 +117,6 @@ https://claude.ai/artifact/Bu4buVWn9QSmjSSfQnfvsn (copie `maquettes/9-tous-tes-c
 ## M. 15/12 : fait et à faire
 - Fait : remontée des bugs (table `erreurs`, `src/js/01-erreurs.js`), page web `supprimer-compte.html` (à donner au Play Store : « URL de suppression du compte »), rappels dans l'appli Android (`39-99999999-zzrappels.js`, `Rappels.java`), page Confidentialité mise à jour.
 - Monétisation, merch, IA : `docs/MONETISATION.md` (rien de codé, « ? » à trancher par Lucas).
+
+## N. À faire par Lucas pendant l'essai de l'APK (noté le 19/12)
+- **Filmer un vrai exemple de « Partage-la à Médi »** (en même temps que l'essai de l'APK et des comptes Google) : enregistrer son écran en partageant une vraie vidéo vers Médi. Ensuite, refaire la page « Tu as trouvé ta vidéo ? Partage-la à Médi » de « Créer une fiche avec un tuto » (`crPreRender`, `39-9958`, `99-zzztuto-partage.css`) avec cet exemple réel à la place de l'animation dessinée. Aussi dans le tableau à feux https://claude.ai/artifact/Wvzk84U9snvmuSjaV6GDGb (étape 5).
