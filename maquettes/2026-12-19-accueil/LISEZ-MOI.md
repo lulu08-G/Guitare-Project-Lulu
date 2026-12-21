@@ -41,3 +41,14 @@ Carnet en mémoire, vide à chaque ouverture ; connexion et rappel simulés ; mi
 - Le rappel proposé dès l'accueil.
 - « Choisis ton Médi » retiré de la première ouverture.
 - Huit écrans annoncés « deux minutes ».
+
+## 21/12 : quatre variantes du début
+
+Le fichier contient maintenant quatre ordres d'écrans (`BV_VAR`), choisis par `bvVar('a'|'b'|'c'|'d')` avant `onbShow()` :
+
+- **a** « En trois gestes » : salut, visite (un écran, trois cartes), morceau, accords, tuto, compte, guitare ;
+- **b** « Le partage d'abord » : salut, tuto, rythme, biblio, morceau, accords, compte, guitare ;
+- **c** « Ta bibliothèque de sons » : salut, biblio, rythme, tuto, morceau, accords, compte, guitare ;
+- **d** celle du 19/12 (par défaut).
+
+À l'intégration : garder une seule variante (fixer `BV.v` et l'ordre), retirer les écrans des autres. L'écran du choix de variante et « Voir une autre variante » n'existent que dans l'aperçu.

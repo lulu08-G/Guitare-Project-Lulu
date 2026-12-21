@@ -209,6 +209,44 @@ body:has(#bv) #toast.toast>svg{display:none}
 .bv-card small{font:500 14px var(--sans);color:var(--cream3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:8px}
 .bv-card .rd.af{background:none;border:1.5px dashed var(--card3);color:var(--cream3)}
 
+/* ── 21/12, les variantes : l'appli en trois gestes, le rythme, la bibliothèque ── */
+.bv-vis{display:flex;flex-direction:column;gap:10px}
+.bv-vc{display:flex;gap:12px;padding:14px;border-radius:20px;background:var(--card);transition:opacity .35s,background .35s}
+.bv-vc .n{flex:none;width:26px;height:26px;border-radius:13px;background:var(--gold);color:var(--ink);font:800 14px/26px var(--display);text-align:center;transition:background .3s,color .3s}
+.bv-vc .in{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.bv-vc .in>b{font:800 17px/26px var(--display);color:var(--cream)}
+.bv-vis[data-b="1"] .bv-vc:nth-child(n+2),.bv-vis[data-b="2"] .bv-vc:nth-child(3){background:none;box-shadow:inset 0 0 0 1.5px var(--card3);opacity:.6}
+.bv-vis[data-b="1"] .bv-vc:nth-child(n+2) .n,.bv-vis[data-b="2"] .bv-vc:nth-child(3) .n{background:var(--card3);color:var(--cream3)}
+.bv-vis[data-b="1"] .bv-vc:nth-child(n+2) .in>:not(b),.bv-vis[data-b="2"] .bv-vc:nth-child(3) .in>:not(b){display:none}
+.bv-vc .in>:not(b){animation:bvIn .4s var(--e2) both}
+.bv-flow{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.bv-flow .th{flex:none;width:64px;height:44px;border-radius:10px;background:var(--bulle);color:var(--cream);display:flex;align-items:center;justify-content:center}
+.bv-flow .th svg{width:16px;height:16px}
+.bv-flow .aw{flex:none;width:16px;height:16px;fill:none;stroke:var(--cream4);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bv-flow .sq{flex:none;width:44px;height:44px;border-radius:13px;background:var(--card3);color:var(--cream);display:flex;align-items:center;justify-content:center}
+.bv-flow .sq>svg{width:20px;height:20px}
+.bv-flow .sq.me{background:var(--bulle);box-shadow:0 0 0 2px var(--gold)}
+.bv-flow .sq.me .bv-mi{width:28px;height:29px}
+.bv-flow .fi{flex:none;width:40px;height:48px;border-radius:9px;background:var(--card2);box-shadow:inset 0 0 0 1.5px var(--card3);display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 8px}
+.bv-flow .fi i{height:4px;border-radius:2px;background:var(--cream4)}.bv-flow .fi i:first-child{background:var(--gold);width:70%}
+#bv .bv-vc .flr-way.has{margin:0}
+.wv{display:flex;align-items:flex-end;gap:2px;height:14px}
+.wv i{flex:1;min-width:0;border-radius:1px;background:var(--gold)}
+.bv-shelf{display:flex;gap:8px}
+.bv-shelf>span{flex:0 1 52px;min-width:0;display:flex;flex-direction:column;gap:5px;line-height:0}
+.bv-shelf>span svg,.bv-shelf>span img{max-width:100%;height:auto}
+.bv-shelf .pl{height:52px;border-radius:11px;border:1.5px dashed var(--card3);align-items:center;justify-content:center;color:var(--cream3);font:600 20px/1 var(--sans)}
+.bv-lib{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+.bv-lib li{min-width:0;display:flex;flex-direction:column;gap:3px;animation:bvIn .45s var(--e2) both;animation-delay:calc(var(--i) * 70ms + 150ms)}
+.bv-lib li>:first-child{line-height:0;width:100%!important;height:auto!important;aspect-ratio:1;display:block;overflow:hidden;border-radius:16px}
+.bv-lib li svg:not(.amq),.bv-lib li img:not(.amq){width:100%!important;height:auto!important;aspect-ratio:1}
+.bv-lib .wv{margin:5px 0 3px}
+.bv-lib b{font:700 13.5px/1.25 var(--sans);color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bv-lib small{font:500 12px var(--sans);color:var(--cream3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bv-lib .pl span{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:16px;border:1.5px dashed color-mix(in srgb,var(--gold) 55%,var(--card3));color:var(--gold);font:600 28px/1 var(--sans)}
+.bv-lib .pl b{margin-top:22px;color:var(--cream3)}
+.bv-s-biblio .bv-lh{margin-bottom:10px}
+
 /* petits écrans */
 @media (max-height:700px){
   #bv h1{font-size:34px}#bv .bv-hd h2{font-size:24px}.bv-hd{padding-bottom:12px}
@@ -218,9 +256,11 @@ body:has(#bv) #toast.toast>svg{display:none}
   .bv-sht{padding:12px 6px 14px}.bv-sht>b{margin-bottom:8px}.bv-sht .apps>*{width:42px;font-size:8.5px}.bv-sht .apps i{width:40px;height:40px;border-radius:11px}
   .bv-v .col{right:4px;bottom:8px;gap:8px}.bv-v .cap{left:10px;right:62px;bottom:12px}
   .bv-fiche{gap:8px}#bv .bv-fh{gap:12px}#bv .bv-fh h2{font-size:20px}.bv-part{padding:12px 12px 14px;gap:8px;border-radius:20px}.bv-tu .th{width:88px;height:50px}.bv-gh{min-height:60px}
+  .bv-vc{padding:11px 12px;border-radius:18px}.bv-vis[data-b="2"] .bv-vc:nth-child(1) .in>:not(b),.bv-vis[data-b="3"] .bv-vc:nth-child(-n+2) .in>:not(b){display:none}
+  .bv-lib{max-width:228px;margin:0 auto}.bv-lib small{display:none}.bv-lib .pl b{margin-top:20px}.bv-s-biblio .bv-lh{text-align:center;margin-bottom:8px}.bv-s-biblio .bv-sub{display:none}.bv-vis{gap:8px}.bv-vc .in{gap:8px}.bv-lib{gap:10px}.bv-lib b{font-size:12.5px}
   .bv-pad{gap:6px;margin-top:8px}.bv-pad button{min-height:44px;font-size:16px}.bv-s-accords .bv-fine{margin-top:6px;font-size:12.5px}.bv-s-accords .bv-say{margin-top:6px}.bv-chs{gap:8px 4px}
 }
 @media (prefers-reduced-motion:reduce){
   #bv,.bv-s,.bv-m,.bv-prog i,.bv-prog b,.bv-sht,.bv-got{transition:none!important}
-  .bv-ch,.bv-chs.ed .bv-ch.new,.bv-song,.bv-card,.bv-new .bv-re,.bv-say .bulle.pop,.bv-got .vd,.bv-got .vc,.bv-ph .sh::after,.bv-ph .me i::after{animation:none!important}
+  .bv-lib li,.bv-vc .in>:not(b),.bv-ch,.bv-chs.ed .bv-ch.new,.bv-song,.bv-card,.bv-new .bv-re,.bv-say .bulle.pop,.bv-got .vd,.bv-got .vc,.bv-ph .sh::after,.bv-ph .me i::after{animation:none!important}
 }

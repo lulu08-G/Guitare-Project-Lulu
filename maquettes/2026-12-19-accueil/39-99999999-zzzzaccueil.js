@@ -6,10 +6,24 @@
    de la fiche, ou plus tard, avec un rappel sur Android).
    Un seul Médi, qui voyage d'un écran à l'autre : .bv-m suit le repère .bv-slot de l'écran en cours. « Passer » toujours là.
    Remplace onbShow (39-5) ; « Choisis ton Médi » n'est plus ouvert à la fin (secondaire, Lucas). Préfixe bv-. ═══ */
-const BV = {s: -1, beat: 1, ans: -1, id: null, kind: '', touched: 0, tried: 0, raf: 0, ask: 0, done: 0, busy: 0};
+const BV = {v: 'd', vb: 1, pt: 0, s: -1, beat: 1, ans: -1, id: null, kind: '', touched: 0, tried: 0, raf: 0, ask: 0, done: 0, busy: 0};
 const BV_ORD = ['salut', 'question', 'fiche', 'morceau', 'accords', 'tuto', 'compte', 'guitare'];
 const BV_TOP = ['Em', 'G', 'D', 'C', 'Am', 'E', 'A', 'Dm', 'F', 'Bm', 'B7', 'Cadd9'].filter(n => findChord1(n));   // les plus joués (comme « + Accord »), puis les suivants
 const BV_MAXCH = 8;
+/* 21/12 : les variantes (Lucas : une vraie présentation rapide, le partage vers Médi en avant, s'enregistrer soi-même, collectionner ses sons).
+   a « en trois gestes » · b « le partage d'abord » · c « ta bibliothèque de sons » · d celle du 19/12 */
+const BV_VAR = {
+  a: {ord: ['salut', 'visite', 'morceau', 'accords', 'tuto', 'compte', 'guitare'], lead: 'Ton carnet de guitare. Je te montre en trois gestes, puis on fait ta première fiche.'},
+  b: {ord: ['salut', 'tuto', 'rythme', 'biblio', 'morceau', 'accords', 'compte', 'guitare'], lead: 'Tu apprends tes morceaux avec des tutos ? Envoie-les-moi : j’en fais des fiches que tu ne perds plus.'},
+  c: {ord: ['salut', 'biblio', 'rythme', 'tuto', 'morceau', 'accords', 'compte', 'guitare'], lead: 'Je garde ta bibliothèque de sons : chaque morceau que tu apprends, avec toi qui le joues.'},
+  d: {ord: ['salut', 'question', 'fiche', 'morceau', 'accords', 'tuto', 'compte', 'guitare'], lead: 'Ton carnet de guitare. Les morceaux que tu apprends, je les garde pour que tu ne les perdes plus.'}};
+function bvVar(v) { BV.v = BV_VAR[v] ? v : 'd'; BV_ORD.splice(0, BV_ORD.length, ...BV_VAR[BV.v].ord); }
+const BV_VIS = ['',
+  'Depuis YouTube, TikTok ou Instagram : <b>Partager, puis Médi.</b> J’en fais une fiche.',
+  '<b>Vingt secondes de toi qui joues.</b> C’est ta main qui fait foi, pas des flèches.',
+  'Ta bibliothèque : <b>chaque morceau, avec toi qui le joues.</b> Elle grandit avec toi.'];
+const BV_ARW = '<svg class="aw" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5"/></svg>';
+const bvWave = k => `<span class="wv">${Array.from({length: 9}, (_, i) => `<i style="height:${Math.round(20 + 80 * BV_DEMO.pk[(i * 3 + k * 5) % BV_DEMO.pk.length])}%"></i>`).join('')}</span>`;
 const BV_PICK = 'M10 18.4C8.9 18.4 2.7 11.6 2.3 7.5 1.9 3.6 5.4 1.5 10 1.5s8.1 2.1 7.7 6C17.3 11.6 11.1 18.4 10 18.4z';
 const BV_PK = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${BV_PICK}"/></svg>`;
 const BV_PLAY = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12l10-6z" fill="currentColor"/></svg>';
@@ -44,7 +58,7 @@ const bvOk = n => n === 'accords' ? !!bvSheet() && BV.kind !== 'deja' : n === 'c
 function bvHSalut() {
   return `<div class="bv-mid"><i class="bv-slot"></i>
       <div class="bv-tx"><h1>Salut,<br>moi c’est Médi.</h1>
-      <p class="bv-lead">Ton carnet de guitare. Les morceaux que tu apprends, je les garde pour que tu ne les perdes plus.</p></div></div>
+      <p class="bv-lead">${BV_VAR[BV.v].lead}</p></div></div>
     <div class="bv-bot">${bvCta('C’est parti', 'bvNext()')}<p class="bv-fine">Deux minutes, sans guitare.</p>
       ${bvNeedAcc() ? '<button type="button" class="bv-link" onclick="bvLogin()">J’ai déjà un compte</button>' : ''}</div>`;
 }
@@ -108,13 +122,13 @@ function bvHAccords() {
 }
 function bvTrySay(t) {
   const s = bvSheet();
-  return [s ? 'Quand tu trouves son tuto, envoie-le-moi. <b>Essaie : touche Partager.</b>' : 'Tu regardes un tuto ? Envoie-le-moi. <b>Essaie : touche Partager.</b>',
+  return [s ? 'Quand tu trouves son tuto, envoie-le-moi. <b>Essaie : touche Partager.</b>' : 'Pas de lien à copier, rien à retaper. <b>Essaie : touche Partager.</b>',
     '<b>Maintenant, choisis Médi</b> dans la liste.',
     s ? 'Voilà. <b>Je le range dans ta fiche</b>, avec le reste.' : 'Voilà. <b>Je commence sa fiche</b>, la vidéo avec.'][t];
 }
 function bvHTuto() {
   const s = bvSheet(), t = BV.tried > 1 ? 2 : 0, ti = s ? s.title : '', ch = s ? bvP0(s).chords.slice(0, 4) : [];
-  return `<div class="bv-hd">${s ? '<h2>Et son tuto ?<br><em>Envoie-le-moi.</em></h2>' : '<h2>Le plus simple :<br><em>pars du tuto.</em></h2>'}<p class="bv-sub">Depuis YouTube, TikTok ou Instagram.</p></div>
+  return `<div class="bv-hd">${s ? '<h2>Et son tuto ?<br><em>Envoie-le-moi.</em></h2>' : '<h2>Tu regardes un tuto ?<br><em>Envoie-le-moi.</em></h2>'}<p class="bv-sub">Depuis YouTube, TikTok ou Instagram.</p></div>
     <div class="bv-fill bv-phw"><div class="bv-ph" data-t="${t}">
       <div class="bv-v"><span class="pl">${BV_PLAY}</span><div class="cap"><b>${ti ? esc(ti) + ', tuto guitare' : 'Tuto guitare'}</b><i></i></div>
         <div class="col"><span class="ic">${BV_HEART}</span><span class="ic">${BV_TALK}</span><button type="button" class="sh" onclick="bvTry(1)" aria-label="Partager la vidéo">${BV_SHARE}</button><small>Partager</small></div></div>
@@ -154,8 +168,34 @@ function bvHGuitare() {
     ${bvSay('bv-b-g', (ch.length ? 'Il manque le plus important' : 'Commence par le plus important') + ' : <b>ta prise</b>. Vingt secondes suffisent.')}
     <div class="bv-bot" id="bv-bt-g">${bvCta('Oui, je joue vingt secondes', 'bvJoue()')}<button type="button" class="bv-sec" onclick="bvPlusTard()">Pas maintenant</button></div>`;
 }
-const BV_HTML = {salut: bvHSalut, question: bvHQuestion, fiche: bvHFiche, morceau: bvHMorceau, accords: bvHAccords, tuto: bvHTuto, compte: bvHCompte, guitare: bvHGuitare};
-const BV_FACE = {question: () => BV.ans >= 0 ? BV_ANS[BV.ans][1] : 'curieuse', morceau: () => 'curieuse', tuto: () => BV.tried > 1 ? 'contente' : 'curieuse', compte: () => 'contente'};
+function bvHVisite() {   // l'appli en trois gestes, sur un seul écran : ils s'allument un par un
+  return `<div class="bv-hd"><h2>Médi,<br><em>en trois gestes.</em></h2></div>
+    <div class="bv-stage"><div class="bv-vis" data-b="${BV.vb}" aria-hidden="true">
+      <div class="bv-vc"><span class="n">1</span><div class="in"><b>Partage un tuto à Médi</b>
+        <div class="bv-flow"><span class="th">${BV_PLAY}</span>${BV_ARW}<span class="sq">${BV_SHARE}</span>${BV_ARW}<span class="sq me">${BV_MED('bv-mi')}</span>${BV_ARW}<span class="fi"><i></i><i></i><i></i></span></div></div></div>
+      <div class="bv-vc"><span class="n">2</span><div class="in"><b>Enregistre ton rythme toi-même</b><div class="bv-pl">${bvPlayerHTML()}</div></div></div>
+      <div class="bv-vc"><span class="n">3</span><div class="in"><b>Collectionne tes sons</b>
+        <div class="bv-shelf">${bvTop().slice(0, 4).map((x, i) => `<span>${moCover({t: x.t, a: x.a}, 52, 11)}${bvWave(i)}</span>`).join('')}<span class="pl">+</span></div></div></div>
+    </div></div>
+    ${bvSay('bv-b-v', BV_VIS[BV.vb])}
+    <div class="bv-bot">${bvCta(BV.vb < 3 ? 'Suivant' : 'Je fais ma première fiche', 'bvNext()', 'bv-c-v')}</div>`;
+}
+function bvHRythme() {
+  const d = BV_DEMO;
+  return `<div class="bv-hd"><h2>Le rythme,<br><em>enregistre-le toi-même.</em></h2><p class="bv-sub">Vingt secondes de toi qui joues, dans la fiche.</p></div>
+    <div class="bv-stage"><div class="bv-fiche" aria-hidden="true"><div class="bv-part"><span class="bv-pn">Couplet</span>
+      <div class="bv-p1">${bvChords(d.ch)}</div><div class="bv-pl">${bvPlayerHTML()}</div></div></div></div>
+    ${bvSay('bv-b-r', 'Aucune flèche ne vaut <b>ta main</b>. Tu te réécoutes, et le rythme revient.')}
+    <div class="bv-bot">${bvCta('Suivant', 'bvNext()')}</div>`;
+}
+function bvHBiblio() {
+  return `<div class="bv-hd"><h2>Tes sons,<br><em>en collection.</em></h2><p class="bv-sub">Un morceau appris, une fiche. Avec toi qui le joues.</p></div>
+    <div class="bv-stage"><p class="bv-lh">Un carnet, par exemple</p><ul class="bv-lib" aria-hidden="true">${bvTop().slice(0, 5).map((x, i) => `<li style="--i:${i}">${moCover({t: x.t, a: x.a}, 96, 16)}${bvWave(i)}<b>${esc(x.t)}</b><small>${esc(x.a)}</small></li>`).join('')}<li class="pl" style="--i:5"><span>+</span><b>Le tien</b></li></ul></div>
+    ${bvSay('bv-b-l', 'Ici, c’est <b>toi qui joues</b>. Plus tu en gardes, plus elle te ressemble.')}
+    <div class="bv-bot">${bvCta('Suivant', 'bvNext()')}</div>`;
+}
+const BV_HTML = {visite: bvHVisite, rythme: bvHRythme, biblio: bvHBiblio, salut: bvHSalut, question: bvHQuestion, fiche: bvHFiche, morceau: bvHMorceau, accords: bvHAccords, tuto: bvHTuto, compte: bvHCompte, guitare: bvHGuitare};
+const BV_FACE = {biblio: () => 'contente', rythme: () => 'clin', visite: () => BV.vb === 2 ? 'contente' : BV.vb === 3 ? 'clin' : 'neutre', question: () => BV.ans >= 0 ? BV_ANS[BV.ans][1] : 'curieuse', morceau: () => 'curieuse', tuto: () => BV.tried > 1 ? 'contente' : 'curieuse', compte: () => 'contente'};
 
 /* ── le cadre, le passage d'un écran à l'autre, Médi qui suit ── */
 function bvShow(at) {
@@ -191,7 +231,7 @@ function bvGo(k, dir) {
 }
 function bvProg() {
   const el = $('bv'), p = el && el.querySelector('.bv-prog'); if (!p) return;
-  const v = BV.s + (bvNom() === 'fiche' ? (BV.beat - 1) / 3 : 0);
+  const v = BV.s + (bvNom() === 'fiche' ? (BV.beat - 1) / 3 : bvNom() === 'visite' ? (BV.vb - 1) / 3 : 0);
   p.style.setProperty('--p', Math.max(0, Math.min(1, v / (BV_ORD.length - 1))).toFixed(3)); p.setAttribute('aria-valuenow', BV.s + 1);
 }
 function bvPlace(now) {   // Médi rejoint le repère de l'écran en cours (la position vient de la mise en page, pas de l'animation)
@@ -214,6 +254,7 @@ function bvNext() {
   const n = bvNom();
   if (n === 'question') { if (BV.ans < 0) return; try { mes('accueil_q', BV_ANS[BV.ans][3]); } catch (e) {} }
   if (n === 'fiche' && BV.beat < 3) return bvBeat(BV.beat + 1);
+  if (n === 'visite' && BV.vb < 3) return bvVis(BV.vb + 1);
   if (n === 'accords') try { mes('accueil_accords', BV.kind, bvP0(bvSheet()).chords.length); } catch (e) {}
   if (n === 'tuto') try { mes('accueil_partage', BV.tried > 1 ? 'essaye' : 'vu'); } catch (e) {}
   let k = BV.s + 1; while (k < BV_ORD.length && !bvOk(BV_ORD[k])) k++;
@@ -224,6 +265,7 @@ function bvBack() {
   if (BV.s <= 0 || BV.done) return;
   if (BV.ask) { bvGo(BV.s, -1); return; }
   if (bvNom() === 'fiche' && BV.beat > 1) return bvBeat(BV.beat - 1);
+  if (bvNom() === 'visite' && BV.vb > 1) return bvVis(BV.vb - 1);
   let k = BV.s - 1; while (k > 0 && !bvOk(BV_ORD[k])) k--;
   bvGo(k, -1);
 }
@@ -238,6 +280,15 @@ function bvAns(i) {
   try { son('coche'); } catch (e) {}
 }
 
+/* ── l'appli en trois gestes ── */
+function bvVis(n) {
+  BV.vb = n; const f = document.querySelector('#bv .bv-s-visite:not(.out) .bv-vis'); if (!f) return;
+  f.dataset.b = n; const c = $('bv-c-v'); if (c) c.textContent = n < 3 ? 'Suivant' : 'Je fais ma première fiche';
+  const p = f.children[n - 1]; if (p) try { p.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } catch (e) {}
+  bvFace(BV_FACE.visite()); bvHop(); bvTell('bv-b-v', BV_VIS[n]); bvProg();
+  if (n === 2) setTimeout(bvPlay, 420); else bvPlayStop(true);
+  try { son('coche'); } catch (e) {}
+}
 /* ── la fiche, en trois temps ── */
 function bvBeat(n) {
   BV.beat = n; const f = document.querySelector('#bv .bv-s-fiche:not(.out) .bv-fiche'); if (!f) return;
@@ -249,13 +300,14 @@ function bvBeat(n) {
   if (n === 2) setTimeout(bvPlay, 420); else bvPlayStop(true);
 }
 function bvPlayStop(reset) {
-  cancelAnimationFrame(BV.raf);
-  const w = document.querySelector('#bv .bv-pl .flr-way'); if (!w) return;
+  cancelAnimationFrame(BV.raf); BV.pt++;
+  const w = document.querySelector('#bv .bv-s:not(.out) .bv-pl .flr-way'); if (!w) return;
   w.classList.remove('on');
   if (reset) { w.classList.remove('started'); w.querySelectorAll('.flr-cols i').forEach(c => c.classList.remove('lit', 'land')); }
 }
 function bvPlay() {   // la bille-médiator saute sur l'onde, comme dans la fiche (flrPaint) ; pas de son : c'est un dessin, ta prise n'existe pas encore
-  const w = document.querySelector('#bv .bv-s-fiche:not(.out) .bv-pl .flr-way'); if (!w || bvNom() !== 'fiche' || BV.beat !== 2) return;
+  const w = document.querySelector('#bv .bv-s:not(.out) .bv-pl .flr-way'); if (!w) return;
+  cancelAnimationFrame(BV.raf); const tok = ++BV.pt, alive = () => tok === BV.pt && w.isConnected && !w.closest('.out');
   const sn = w.querySelector('.flr-snd'), cols = [...sn.querySelectorAll('.flr-cols i')], ball = sn.querySelector('.flr-ball'), tm = w.querySelector('.flr-tm'), ds = sn.querySelector('.flr-dust');
   const r = sn.getBoundingClientRect(); if (!r.width) return;
   const G = cols.map(e => { const q = e.getBoundingClientRect(); return {x: q.left - r.left + q.width / 2, y: q.top - r.top}; }), n = G.length;
@@ -276,7 +328,7 @@ function bvPlay() {   // la bille-médiator saute sur l'onde, comme dans la fich
     const beat = Math.floor(t / bt), o = paint(u, (t % bt) / bt);
     if (beat !== nb) { nb = beat; const c = cols[o.k]; if (c) { c.classList.remove('land'); void c.offsetWidth; c.classList.add('land'); }
       ds.style.transform = `translate(${o.x - 3}px,${o.y - 2}px)`; ds.classList.remove('go1'); void ds.offsetWidth; ds.classList.add('go1'); }
-    if (u < END && bvNom() === 'fiche' && BV.beat === 2) BV.raf = requestAnimationFrame(tick); else { w.classList.remove('on'); paint(u); }
+    if (u < END && alive()) BV.raf = requestAnimationFrame(tick); else { w.classList.remove('on'); paint(u); }
   };
   BV.raf = requestAnimationFrame(tick);
 }
@@ -410,7 +462,8 @@ function bvRapAsk() { rapChoix(); }
 // le retour du téléphone : l'écran d'avant (sur le premier écran, il quitte l'appli comme partout)
 try { NAVX.unshift(['#bv:not([data-s="salut"])', () => bvBack()]); } catch (e) {}
 addEventListener('resize', () => { if ($('bv')) bvPlace(true); });
-const BV_IN = {morceau: bvInMorceau, accords: () => bvChRow(), fiche: () => { if (BV.beat === 2) setTimeout(bvPlay, 500); }};
+const BV_IN = {morceau: bvInMorceau, accords: () => bvChRow(), fiche: () => { if (BV.beat === 2) setTimeout(bvPlay, 500); },
+  visite: () => { if (BV.vb === 2) setTimeout(bvPlay, 500); }, rythme: () => setTimeout(bvPlay, 650)};
 onbShow = function () {
   const k = LS.get('gms_bv', null);
   if (k && BV_ORD.indexOf(k.s) > 0 && sheets.some(z => z.id === k.id)) { BV.id = k.id; BV.kind = k.kind || ''; bvShow(k.s); } else bvShow('salut');
