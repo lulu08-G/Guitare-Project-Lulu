@@ -211,7 +211,7 @@ const idDe = (k, v) => k + ':' + (v == null ? '' : v);
 const CLE = 'gms_perso';
 function etat0() {
   return {v: 1, premier: true, medi: null, jour: 1, cpt: {jours: 0, fiches: 0, prises: 0, accord: 0, capo: 0, glisse: 0}, paliers: {}, inv: {}, neuf: {}, attente: [],
-    cadeau: {ouvert: 0, id: null, n: 0, trois: null}, packs: {}, cadre: 'carte', vus: [], joue: 0, accordJour: 0, graines: null, file: null, arrivee: false, migre: 0};
+    cadeau: {ouvert: 0, id: null, n: 0, trois: null}, packs: {}, cadre: 'scene', vus: [], joue: 0, accordJour: 0, graines: null, file: null, arrivee: false, migre: 0};
 }
 let E = null;
 function sauver() { if (E) LS.set(CLE, E); }
@@ -242,7 +242,7 @@ function tmClean(o) {
   const nf = o.neuf || {}; Object.keys(nf).forEach(id => { if (s.inv[id]) s.neuf[id] = 1; });
   (Array.isArray(o.attente) ? o.attente : []).forEach(a => { const d = a && DEFI(a.defi), i = a && +a.palier; if (d && d.paliers[i] != null && !s.attente.some(x => x.defi === a.defi && x.palier === i)) { const g = PIECES.find(p => p.defi === a.defi && p.palier === i); if (g) s.attente.push({defi: a.defi, palier: i, piece: g.id}); } });
   const c = o.cadeau || {}; s.cadeau = {ouvert: entier(c.ouvert), id: PAR_ID[c.id] && PAR_ID[c.id].route === 'cadeau' ? c.id : null, n: entier(c.n), trois: Array.isArray(c.trois) ? c.trois.filter(id => PAR_ID[id] && PAR_ID[id].route === 'cadeau').slice(0, 3) : null};
-  s.cadre = o.cadre === 'scene' ? 'scene' : 'carte';
+  s.cadre = 'scene';   // 21/12 (Lucas) : seulement la grande scène, plus de choix du cadre
   s.vus = Array.isArray(o.vus) ? o.vus.map(Number).filter(i => i >= 0 && i < MP_PRE.length && Number.isInteger(i)).filter((i, n, a) => a.indexOf(i) === n) : [];
   s.joue = entier(o.joue); s.accordJour = entier(o.accordJour);
   s.graines = Array.isArray(o.graines) ? o.graines.filter(x => typeof x === 'string').slice(0, 500) : null;
@@ -1306,19 +1306,7 @@ enrobe('pfRender', o => function () {
   if (ch) { ch.innerHTML = ''; ch.style.display = 'none'; }   // gardé vide : Épinglées s'accroche après lui (39-9990)
   return r;
 });
-// Réglages › Médi : le cadre du Profil et « Où vit ton Médi »
-window.tmCadre = function (c, b) {
-  E.cadre = c === 'scene' ? 'scene' : 'carte'; sauver(); son('cocher');
-  const g = b && b.closest('.tm-seg'); if (g) g.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x.dataset.c === E.cadre));
-  profilMaj();
-};
-enrobe('rgmHTML', o => function () {
-  const h = o.apply(this, arguments); if (!E || E.premier) return h;
-  const seg = `<div class="tm-set"><span class="tm-set-t"><b>Cadre du Profil</b><small>Comment ton Médi t’accueille</small></span><div class="tm-seg" role="radiogroup" aria-label="Cadre du Profil">`
-    + [['carte', 'La carte'], ['scene', 'La grande scène']].map(([c, t]) => `<button type="button" role="radio" data-c="${c}" aria-checked="${E.cadre === c}" onclick="tmCadre('${c}',this)">${t}</button>`).join('') + '</div></div>';
-  const ov = `<button type="button" class="mo-row tm-set-ov" onclick="tmOuvitOpen()"><span class="mo-t"><b>Où vit ton Médi</b><small>Médi parle et fait ; ton Médi, c’est toi</small></span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14"/></svg></button>`;
-  const i = h.lastIndexOf('</div></section>'); return i < 0 ? h : h.slice(0, i) + seg + ov + h.slice(i);
-});
+// 21/12 (Lucas) : plus de « Cadre du Profil » ni de « Où vit ton Médi » dans les Réglages (c'était du test) ; le Profil = la grande scène.
 
 /* ═══════ LE DÉMARRAGE ═══════ */
 E = TME = tmClean(LS.get(CLE, null)) || migreA();

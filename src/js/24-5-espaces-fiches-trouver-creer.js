@@ -51,7 +51,7 @@ function renderPlus() {
   h += grp('Mes fiches', [
     row('backupAll()', svg('save'), 'Sauvegarder toutes mes fiches', bk),
     row("document.getElementById('json-in').click()", svg('load'), 'Restaurer ou importer', 'Depuis un fichier de sauvegarde')]);
-  h += grp('L’appli', [row("go('privacy')", svg('privacy'), 'Confidentialité', 'Tes fiches restent sur ton téléphone'), snHTML()]);
+  h += grp('L’appli', [row("go('privacy')", svg('privacy'), 'Confidentialité', 'Ce qui reste sur ton téléphone, ce qui en sort'), snHTML()]);
   if (IS_TEST) h += grp('Tests', [row("go('labo')", svg('labo'), 'Labo de tests', 'Essaie des idées et donne ton avis')]);
   if (IS_ADMIN) h += grp('Admin', [row("go('admin')", svg('labo'), 'Admin', 'Les vidéos des cours')]);
   $('plus-body').innerHTML = h;
