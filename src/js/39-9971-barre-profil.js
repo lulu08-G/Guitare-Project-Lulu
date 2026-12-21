@@ -5,8 +5,9 @@ const TBX_RING_B = '<g transform="rotate(-20 12 12)"><path d="M1.6 12A10.4 3.3 0
 const TBX_RING_F = '<g transform="rotate(-20 12 12)"><path d="M1.6 12A10.4 3.3 0 0 0 22.4 12"/></g>';
 const TBX = {
   disc: {   // 03/12 (Lucas) : retour à la planète ronde DC du 30/11
-    o: `<g class="tbx-orb">${TBX_RING_B}</g><circle cx="12" cy="12" r="6.4" class="bgf"/><g class="tbx-orb"><g class="bgs">${TBX_RING_F}</g>${TBX_RING_F}</g><path d="M10.3 9.4v2.2M13.7 9.4v2.2" stroke-width="2.2"/>`,
-    f: `<g class="tbx-orb"><g class="flo">${TBX_RING_B}</g></g><circle cx="12" cy="12" r="6.4" class="fl"/><g class="tbx-orb"><g class="bgs">${TBX_RING_F}</g><g class="flo">${TBX_RING_F}</g></g><path class="inks" d="M10.3 9.4v2.2M13.7 9.4v2.2" stroke-width="2.2"/>`},
+    // 21/12 (Lucas) : « Médi regarde » : la planète saute, les yeux vont à gauche puis à droite, l'anneau balance
+    o: `<g class="tbx-pl"><g class="tbx-orb">${TBX_RING_B}</g><circle cx="12" cy="12" r="6.4" class="bgf"/><g class="tbx-orb"><g class="bgs">${TBX_RING_F}</g>${TBX_RING_F}</g><path class="tbx-eye" d="M10.3 9.4v2.2M13.7 9.4v2.2" stroke-width="2.2"/></g>`,
+    f: `<g class="tbx-pl"><g class="tbx-orb"><g class="flo">${TBX_RING_B}</g></g><circle cx="12" cy="12" r="6.4" class="fl"/><g class="tbx-orb"><g class="bgs">${TBX_RING_F}</g><g class="flo">${TBX_RING_F}</g></g><path class="inks tbx-eye" d="M10.3 9.4v2.2M13.7 9.4v2.2" stroke-width="2.2"/></g>`},
   train: {
     o: '<path d="M9 3.5h6l4 17H5z"/><path d="M6.5 15h11"/><g class="tbx-tick"><path d="M12 15l3.6-10"/><circle cx="14.5" cy="8" r="1.1"/></g><path d="M10.4 16.7v2M13.6 16.7v2" stroke-width="2"/>',
     f: '<path class="fl" d="M9 3.5h6l4 17H5z"/><path class="inks" d="M6.5 15h11"/><g class="tbx-tick"><path class="inks" d="M12 15l3.6-10"/><circle class="ink" cx="14.5" cy="8" r="1.2"/></g><path class="inks" d="M10.4 16.7v2M13.6 16.7v2" stroke-width="2"/>'},
