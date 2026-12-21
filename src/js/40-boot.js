@@ -14,7 +14,10 @@
     }
     await DB.put('meta', {k:'migrated', v:true});
   }
-  if (!sheets.length) {
+  // 21/12 (choix de Lucas) : une nouvelle installation démarre avec 0 fiche (plus de fiches d'exemple) ; les carnets d'avant ne changent pas
+  const NOSEED = LS.get('gms_noseed', false) || (!hadSheets && !LS.get('gms_onboarded', false));
+  if (NOSEED) { LS.set('gms_noseed', true); try { for (const k of ['seed_fr_v1', 'seed_add_v3', 'seed_fr_v2']) if (!(await DB.get('meta', k))) await DB.put('meta', {k, v: true}); } catch (e) {} }
+  if (!sheets.length && !NOSEED) {
     const demo = newSheet_();
     demo.title = 'Wonderwall'; demo.artist = 'Oasis'; demo.capo = 2; demo.bpm = 87;
     demo.difficulty = 'Débutant'; demo.color = 'gold';
@@ -81,7 +84,7 @@
   } catch (e) { console.warn('seed', e); }
   try { if (typeof tmInit === 'function') tmInit(); } catch (e) {}   // « Ton Médi » (mode test) : la migration, après le chargement des fiches
   renderHome(); const navBack = navRestore();   // actualiser : on reste au même endroit (23-6) ; sinon l'app s'ouvre sur Découvrir
-  if (!hadSheets && !LS.get('gms_onboarded', false)) onbShow();   // nouvelle installation : 3 écrans d'accueil, une seule fois // l'app s'ouvre sur Découvrir ; ancien commentaire : Fiches (le cahier vide propose « + Créer »)
+  if ((!hadSheets && !LS.get('gms_onboarded', false)) || LS.get('gms_bv', null)) onbShow();   // nouvelle installation : l'accueil (39-…-zzzzaccueil), une seule fois ; gms_bv = reprise après la connexion Google // l'app s'ouvre sur Découvrir ; ancien commentaire : Fiches (le cahier vide propose « + Créer »)
   try { syStart(); } catch (e) {}   // 11/12 : le carnet synchronisé avec le compte (mode test)
   gmsShareIn();   // vidéo partagée depuis YouTube (19/11)
   if (LAB_OPEN && !LAB_Q.has('url') && !navBack) go('home');   // 03/12 : avec ?beta, l'appli s'ouvre sur Mes fiches (le labo : Coffre › Le labo de tests)

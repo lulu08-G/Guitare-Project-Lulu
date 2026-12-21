@@ -16,8 +16,18 @@ const URL = 'file://' + path.resolve(__dirname, '../index.html');
     for (const v of ['disc', 'home', 'cof', 'plus', 'tuner', 'metro', 'lib', 'ent', 'labo', 'blocs', 'exo', 'cours', 'atelier', 'privacy', 'admin']) {
       await p.evaluate(v => go(v), v); await p.waitForTimeout(250); await scrollX(v);
     }
+    // nouvelle installation : l'accueil, 0 fiche, puis le guide de la première fiche (une seule fois)
+    if (!await p.evaluate(() => !!document.getElementById('bv'))) fail(`${n} : l'accueil ne s'ouvre pas`);
+    if (await p.evaluate(() => sheets.length)) fail(`${n} : le carnet devrait être vide au départ`);
+    await p.evaluate(() => bvSkip()); await p.waitForTimeout(600);
+    if (await p.evaluate(() => !!document.getElementById('bv'))) fail(`${n} : l'accueil ne se ferme pas`);
+    await p.evaluate(() => newSheet()); await p.waitForTimeout(900); await scrollX('guide');
+    if (!await p.evaluate(() => !!document.getElementById('gd'))) fail(`${n} : le guide de la première fiche ne s'ouvre pas`);
+    await p.evaluate(() => { for (let i = 0; i < 4; i++) gdNext(); }); await p.waitForTimeout(400);
+    if (await p.evaluate(() => !!document.getElementById('gd') || !LS.get('gms_guide_creer', false))) fail(`${n} : le guide ne se ferme pas`);
+    await p.evaluate(async () => { draft = null; go('home'); for (const x of CATALOG.slice(0, 4)) await catAdd(x); renderHome(); }); await p.waitForTimeout(300);
     const n0 = await p.evaluate(() => sheets.length);
-    if (n0 < 3) fail(`${n} : fiches de départ manquantes (${n0})`);
+    if (n0 < 3) fail(`${n} : fiches de test manquantes (${n0})`);
     await p.evaluate(() => viewSheet(sheets[0].id)); await p.waitForTimeout(400); await scrollX('fiche');
     await p.evaluate(() => editSheet(sheets[0].id)); await p.waitForTimeout(400); await scrollX('éditeur');
     await p.evaluate(() => { go('blocs'); blocOpen('b1'); lvPlay('lv-b-b1-1'); }); await p.waitForTimeout(1200);
