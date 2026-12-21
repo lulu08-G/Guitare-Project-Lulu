@@ -52,3 +52,8 @@ Le fichier contient maintenant quatre ordres d'écrans (`BV_VAR`), choisis par `
 - **d** celle du 19/12 (par défaut).
 
 À l'intégration : garder une seule variante (fixer `BV.v` et l'ordre), retirer les écrans des autres. L'écran du choix de variante et « Voir une autre variante » n'existent que dans l'aperçu.
+
+## 21/12 soir : la variante choisie (e, « B2 ») et le guide
+
+- `bvVar('e')` : salut, tuto, rythme, biblio, compte ; aucune fiche créée, fin sur Mes fiches vide.
+- `39-99999999-zzzzguide.js` + `99-zzzzguide.css` : le guide de la première fiche (enveloppe `newSheet`, vu une fois : `gms_guide_creer`) et l'état vide de Mes fiches (enveloppe `renderHome`). À copier dans `src/js` / `src/css` avec l'accueil.

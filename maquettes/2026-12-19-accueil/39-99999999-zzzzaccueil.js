@@ -10,12 +10,14 @@ const BV = {v: 'd', vb: 1, pt: 0, s: -1, beat: 1, ans: -1, id: null, kind: '', t
 const BV_ORD = ['salut', 'question', 'fiche', 'morceau', 'accords', 'tuto', 'compte', 'guitare'];
 const BV_TOP = ['Em', 'G', 'D', 'C', 'Am', 'E', 'A', 'Dm', 'F', 'Bm', 'B7', 'Cadd9'].filter(n => findChord1(n));   // les plus joués (comme « + Accord »), puis les suivants
 const BV_MAXCH = 8;
+const BV_VIG = ['feu', 'rock', 'love', 'fr', 'film'];   // vignettes dessinées par nous (Médi dans son décor), jamais de vraies personnes
 /* 21/12 : les variantes (Lucas : une vraie présentation rapide, le partage vers Médi en avant, s'enregistrer soi-même, collectionner ses sons).
    a « en trois gestes » · b « le partage d'abord » · c « ta bibliothèque de sons » · d celle du 19/12 */
 const BV_VAR = {
   a: {ord: ['salut', 'visite', 'morceau', 'accords', 'tuto', 'compte', 'guitare'], lead: 'Ton carnet de guitare. Je te montre en trois gestes, puis on fait ta première fiche.'},
   b: {ord: ['salut', 'tuto', 'rythme', 'biblio', 'morceau', 'accords', 'compte', 'guitare'], lead: 'Tu apprends tes morceaux avec des tutos ? Envoie-les-moi : j’en fais des fiches que tu ne perds plus.'},
   c: {ord: ['salut', 'biblio', 'rythme', 'tuto', 'morceau', 'accords', 'compte', 'guitare'], lead: 'Je garde ta bibliothèque de sons : chaque morceau que tu apprends, avec toi qui le joues.'},
+  e: {ord: ['salut', 'tuto', 'rythme', 'biblio', 'compte'], lead: 'Tu apprends tes morceaux avec des tutos ? Envoie-les-moi : j’en fais des fiches que tu ne perds plus.'},
   d: {ord: ['salut', 'question', 'fiche', 'morceau', 'accords', 'tuto', 'compte', 'guitare'], lead: 'Ton carnet de guitare. Les morceaux que tu apprends, je les garde pour que tu ne les perdes plus.'}};
 function bvVar(v) { BV.v = BV_VAR[v] ? v : 'd'; BV_ORD.splice(0, BV_ORD.length, ...BV_VAR[BV.v].ord); }
 const BV_VIS = ['',
@@ -188,9 +190,10 @@ function bvHRythme() {
     ${bvSay('bv-b-r', 'Aucune flèche ne vaut <b>ta main</b>. Tu te réécoutes, et le rythme revient.')}
     <div class="bv-bot">${bvCta('Suivant', 'bvNext()')}</div>`;
 }
+function bvVig(i) { try { const k = Object.keys(GP_MED); return gpPoch(BV_VIG.filter(x => k.includes(x))[i] || k[i * 2 % k.length], 96, 16); } catch (e) { return ''; } }
 function bvHBiblio() {
   return `<div class="bv-hd"><h2>Tes sons,<br><em>en collection.</em></h2><p class="bv-sub">Un morceau appris, une fiche. Avec toi qui le joues.</p></div>
-    <div class="bv-stage"><p class="bv-lh">Un carnet, par exemple</p><ul class="bv-lib" aria-hidden="true">${bvTop().slice(0, 5).map((x, i) => `<li style="--i:${i}">${moCover({t: x.t, a: x.a}, 96, 16)}${bvWave(i)}<b>${esc(x.t)}</b><small>${esc(x.a)}</small></li>`).join('')}<li class="pl" style="--i:5"><span>+</span><b>Le tien</b></li></ul></div>
+    <div class="bv-stage"><p class="bv-lh">Un carnet, par exemple</p><ul class="bv-lib" aria-hidden="true">${bvTop().slice(0, 5).map((x, i) => `<li style="--i:${i}"><span class="vg">${bvVig(i)}<i>${BV_PLAY}</i></span>${bvWave(i)}<b>${esc(x.t)}</b><small>${esc(x.a)}</small></li>`).join('')}<li class="pl" style="--i:5"><span>+</span><b>Le tien</b></li></ul></div>
     ${bvSay('bv-b-l', 'Ici, c’est <b>toi qui joues</b>. Plus tu en gardes, plus elle te ressemble.')}
     <div class="bv-bot">${bvCta('Suivant', 'bvNext()')}</div>`;
 }
@@ -451,6 +454,7 @@ async function bvEnd(mode) {
   const s = bvSheet();
   try { renderHome(); } catch (e) {}
   try { if (s || curView === 'labo') go('home'); } catch (e) {}
+  try { if (!s && BV.v === 'e') go('home'); } catch (e) {}
   if (mode === 'joue' && s) { try { await viewSheet(s.id); } catch (e) {} }
   el.classList.add('bye'); setTimeout(() => el.remove(), 400);
   if (mode === 'joue' && s) setTimeout(() => { try { bvRec(); } catch (e) {} }, 560);

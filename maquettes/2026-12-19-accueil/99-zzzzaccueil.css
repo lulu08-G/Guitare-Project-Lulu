@@ -240,6 +240,9 @@ body:has(#bv) #toast.toast>svg{display:none}
 .bv-lib li{min-width:0;display:flex;flex-direction:column;gap:3px;animation:bvIn .45s var(--e2) both;animation-delay:calc(var(--i) * 70ms + 150ms)}
 .bv-lib li>:first-child{line-height:0;width:100%!important;height:auto!important;aspect-ratio:1;display:block;overflow:hidden;border-radius:16px}
 .bv-lib li svg:not(.amq),.bv-lib li img:not(.amq){width:100%!important;height:auto!important;aspect-ratio:1}
+.bv-lib .vg{position:relative}.bv-lib .vg>svg{width:100%!important;height:100%!important}
+.bv-lib .vg>i{position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:12px;background:color-mix(in srgb,var(--bg) 78%,transparent);color:var(--cream);display:flex;align-items:center;justify-content:center}
+.bv-lib .vg>i svg{width:10px!important;height:10px!important;aspect-ratio:auto}
 .bv-lib .wv{margin:5px 0 3px}
 .bv-lib b{font:700 13.5px/1.25 var(--sans);color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bv-lib small{font:500 12px var(--sans);color:var(--cream3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
