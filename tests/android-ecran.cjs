@@ -1,4 +1,4 @@
-// 14/12 : captures de l'appli Android dans l'émulateur de GitHub (workflow android.yml). Pas lancé en local.
+// 14/12 (21/12 : accueil B2, carnet vide) : captures de l'appli Android dans l'émulateur de GitHub (workflow android.yml). Pas lancé en local.
 // Installe l'APK, ouvre l'appli, puis pilote la page par le débogage de la WebView (APK de test seulement).
 const {execSync} = require('child_process'), fs = require('fs'), http = require('http'), WebSocket = require('ws');
 const APP = 'com.mediguitare.app', sh = c => execSync(c, {encoding: 'utf8'}).trim(), wait = ms => new Promise(r => setTimeout(r, ms));
@@ -22,7 +22,9 @@ const shot = n => { fs.writeFileSync(`ecran-${n}.png`, execSync('adb exec-out sc
   const ws = new WebSocket(pages.find(p => p.webSocketDebuggerUrl).webSocketDebuggerUrl); await new Promise(r => ws.on('open', r));
   let id = 0; const ev = expr => new Promise(r => { const i = ++id; ws.on('message', m => { const j = JSON.parse(m); if (j.id === i) r(j.result); }); ws.send(JSON.stringify({id: i, method: 'Runtime.evaluate', params: {expression: expr, userGesture: true, awaitPromise: true}})); });
   console.log('natif()', JSON.stringify(await ev('typeof natif === "function" && natif()')));
-  await ev(`localStorage.gms_onboarded = 'true'; location.reload()`); await wait(8000); shot('2-mes-fiches');
+  // 21/12 : nouvelle installation = l'accueil B2 (1-ouverture), puis Mes fiches vide (0 fiche au premier lancement)
+  await ev(`bvNext()`); await wait(1500); shot('1b-accueil-partage');
+  await ev(`bvSkip()`); await wait(2000); shot('2-mes-fiches');
   await ev(`go('cof')`); await wait(2000);
   await ev(`cofPick(document.getElementById('cc1-sw'))`); await wait(2000); shot('3-choix');
   await ev(`document.querySelector('#fp-pop .imp-row').click()`); await wait(5000); shot('4-importer');

@@ -42,7 +42,7 @@ body:has(#bv) #toast.toast>svg{display:none}
 .bv-cta:active{transform:scale(.97)}
 .bv-cta:disabled{background:var(--card2);color:var(--cream4)}
 .bv-cta.dk{background:var(--card2);color:var(--cream)}
-.bv-sec{min-height:48px;background:none;color:var(--cream2);font:600 15.5px var(--sans)}
+
 .bv-link{align-self:center;min-height:44px;padding:0 12px;background:none;color:var(--cream3);font:600 14.5px var(--sans);text-decoration:underline;text-underline-offset:3px}
 .bv-fine{margin-top:6px;text-align:center;color:var(--cream3);font:500 13.5px var(--sans)}
 .bv-bot .sb-btns{gap:8px}
@@ -68,23 +68,22 @@ body:has(#bv) #toast.toast>svg{display:none}
 .bv-lead{margin-top:16px;max-width:320px;color:var(--cream2);font:500 17px/1.48 var(--sans);text-wrap:pretty}
 
 /* ── la question ── */
-.bv-ans{flex:none;display:flex;flex-direction:column;gap:10px;margin-top:6px}
-.bv-ans button{min-height:60px;border-radius:18px;padding:0 18px;background:var(--card);border:1.5px solid transparent;display:flex;align-items:center;gap:14px;text-align:left;color:var(--cream);font:600 16.5px var(--sans);
-  transition:background .2s,border-color .2s,transform .15s}
-.bv-ans button:active{transform:scale(.98)}
-.bv-ans button svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--cream4);stroke-width:1.8;transform:rotate(-14deg);transition:fill .2s,stroke .2s,transform .4s var(--e2)}
-.bv-ans button.on{background:var(--acc-soft);border-color:var(--gold)}
-.bv-ans button.on svg{fill:var(--gold);stroke:var(--gold);transform:rotate(-14deg) scale(1.18)}
+
+
+
+
+
+
 
 /* ── la fiche (les mêmes pièces que la vraie : en-tête, partie, accords, lecteur, tuto) ── */
 .bv-stage{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -22px;padding:0 22px 4px;scrollbar-width:none}
 .bv-stage::-webkit-scrollbar{display:none}
 .bv-fiche{display:flex;flex-direction:column;gap:12px}
-#bv .bv-fh{display:flex;align-items:center;gap:14px;margin:0}
-.bv-fh .cv{flex:none;line-height:0;border-radius:13px}
-.bv-fh>div{min-width:0;flex:1}
-#bv .bv-fh h2{font:800 22px/1.15 var(--display);letter-spacing:-.01em;color:var(--cream);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.bv-fh p{margin-top:3px;color:var(--cream3);font:500 14px var(--sans)}
+
+
+
+
+
 .bv-part{background:var(--card);border-radius:22px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:12px}
 .bv-pn{color:var(--cream3);font:600 14px var(--sans)}
 .bv-chs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 4px}
@@ -93,31 +92,31 @@ body:has(#bv) #toast.toast>svg{display:none}
 .bv-ch svg{display:block;max-width:100%;height:auto}
 @keyframes bvIn{0%{opacity:0;transform:translateY(10px) scale(.9)}100%{opacity:1;transform:none}}
 /* une pièce pas encore là : sa place, en pointillés */
-.bv-gh{min-height:68px;border-radius:14px;border:1.5px dashed var(--card3);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--cream4);font:600 13.5px var(--sans)}
-.bv-gh>svg{width:16px;height:16px;fill:currentColor;transform:rotate(-14deg)}
-.bv-p3 .bv-gh>svg{transform:none}
-.bv-re{display:none}
-.bv-fiche[data-b="2"] .bv-p2 .bv-gh,.bv-fiche[data-b="3"] .bv-p2 .bv-gh,.bv-fiche[data-b="3"] .bv-p3 .bv-gh{display:none}
-.bv-fiche[data-b="2"] .bv-p2 .bv-re,.bv-fiche[data-b="3"] .bv-p2 .bv-re{display:block}
-.bv-fiche[data-b="3"] .bv-p3 .bv-re{display:flex}
-.bv-new .bv-re{animation:bvIn .4s var(--e2) both}
+
+
+
+
+
+
+
+
 /* le lecteur d'une prise : celui de la fiche (49-fiche-lecture.css), posé là pour être regardé */
 #bv .flr-way.has{display:flex;margin:9px 0 0}
 #bv .flr-way .flr-snd,#bv .flr-way .flr-go{pointer-events:none;cursor:default}
 /* le tuto rangé avec */
-.bv-tu{align-items:center;gap:14px;padding:2px 0}
-.bv-tu .th{flex:none;width:104px;height:60px;border-radius:12px;background:var(--bulle);display:flex;align-items:center;justify-content:center;color:var(--cream)}
-.bv-tu .th svg{width:20px;height:20px}
-.bv-tu .tx{min-width:0;display:flex;flex-direction:column;gap:2px}
-.bv-tu small{font:800 10.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
-.bv-tu b{font:700 15px/1.25 var(--sans);color:var(--cream)}
-.bv-tu i{font:500 13px var(--sans);font-style:normal;color:var(--cream3)}
+
+
+
+
+
+
+
 /* la prise qui manque, Médi l'attend */
-.bv-gh.rec{gap:10px;color:var(--cream3);border-color:color-mix(in srgb,var(--gold) 55%,var(--card3))}
-.bv-gh.rec .bv-mr{width:26px;height:27px;fill:none;transform:none;overflow:visible}
-.bv-mr .b{fill:var(--gold)}.bv-mr .e{fill:var(--ink)}
-.bv-gh.rec i{width:10px;height:10px;border-radius:5px;background:var(--terra);margin-left:-4px}
-.bv-s-guitare .bv-ch{animation-delay:calc(var(--i) * 60ms + 120ms)}
+
+
+
+
+
 
 /* ── son tuto : l'essai du partage, dans un petit téléphone ── */
 .bv-phw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding-top:6px}
@@ -170,35 +169,35 @@ body:has(#bv) #toast.toast>svg{display:none}
 .bv-ph[data-t="1"]+.bv-tip{opacity:1}
 
 /* ── son morceau ── */
-.bv-find{flex:none}
-.bv-in{width:100%;min-height:54px;border-radius:16px;padding:0 16px;background:var(--card);border:1.5px solid var(--card3);color:var(--cream);font:500 17px var(--sans);outline:none;transition:border-color .2s}
-.bv-in::placeholder{color:var(--cream4)}
-.bv-in:focus,.bv-in:focus-visible{border-color:var(--gold);outline:none}
-.bv-find .mo-dd{margin:8px 0 0;max-width:none}
-.bv-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:14px -8px 0;padding:0 8px;scrollbar-width:none}
-.bv-list::-webkit-scrollbar{display:none}
+
+
+
+
+
+
+
 .bv-lh{margin:0 0 6px;color:var(--cream3);font:600 13.5px var(--sans)}
-.bv-song{width:100%;min-height:62px;display:flex;align-items:center;gap:12px;padding:7px 8px;margin:0 -8px;width:calc(100% + 16px);border-radius:14px;background:none;text-align:left;transition:background .15s;animation:bvIn .4s var(--e1) both;animation-delay:calc(var(--i) * 45ms + 120ms)}
-.bv-song:active{background:var(--card)}
-.bv-song .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.bv-song b{font:700 15.5px/1.25 var(--sans);color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bv-song small{font:500 13.5px var(--sans);color:var(--cream3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:8px}
-.bv-song .go{flex:none;width:18px;height:18px;fill:none;stroke:var(--cream4);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+
+
+
+
+
 .bv-card .rd{flex:none;padding:5px 9px;border-radius:9px;background:var(--acc-soft);color:var(--gold);font:700 11.5px var(--sans);white-space:nowrap}
-.bv-s-morceau.typing :is(.bv-list,.bv-say,.bv-bot){display:none}
-.bv-s-morceau.typing .bv-find{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+.bv-say,.bv-bot){display:none}
+
 
 /* ── ses accords : la fiche, quatre places, et les accords à toucher ── */
 .bv-chs.ed .bv-ch{animation:none;background:none;border:0;padding:0;color:inherit;border-radius:12px;transition:transform .15s,opacity .15s}
 .bv-chs.ed .bv-ch:active{transform:scale(.94);opacity:.6}
 .bv-chs.ed .bv-ch.new{animation:bvIn .35s var(--e2) both}
-.bv-ch0{display:block;border:1.5px dashed var(--card3);border-radius:12px}
-.bv-ch0::before{content:"";display:block;padding-top:calc(120.6% + 22px)}
-.bv-pad{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
-.bv-pad button{min-height:48px;border-radius:14px;background:var(--card);color:var(--cream);font:800 17px var(--display);transition:transform .12s,background .15s,color .15s}
-.bv-pad button:active{transform:scale(.94);background:var(--acc-soft);color:var(--gold)}
-.bv-s-accords .bv-fine{margin-top:10px}
-.bv-s-accords .bv-say{margin-top:10px}
+
+
+
+
+
+
+
 
 /* ── la fiche qu'on vient de faire, puis le compte ── */
 .bv-cards{flex:none;list-style:none;margin:0;padding:0}
@@ -210,32 +209,32 @@ body:has(#bv) #toast.toast>svg{display:none}
 .bv-card .rd.af{background:none;border:1.5px dashed var(--card3);color:var(--cream3)}
 
 /* ── 21/12, les variantes : l'appli en trois gestes, le rythme, la bibliothèque ── */
-.bv-vis{display:flex;flex-direction:column;gap:10px}
-.bv-vc{display:flex;gap:12px;padding:14px;border-radius:20px;background:var(--card);transition:opacity .35s,background .35s}
-.bv-vc .n{flex:none;width:26px;height:26px;border-radius:13px;background:var(--gold);color:var(--ink);font:800 14px/26px var(--display);text-align:center;transition:background .3s,color .3s}
-.bv-vc .in{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
-.bv-vc .in>b{font:800 17px/26px var(--display);color:var(--cream)}
-.bv-vis[data-b="1"] .bv-vc:nth-child(n+2),.bv-vis[data-b="2"] .bv-vc:nth-child(3){background:none;box-shadow:inset 0 0 0 1.5px var(--card3);opacity:.6}
-.bv-vis[data-b="1"] .bv-vc:nth-child(n+2) .n,.bv-vis[data-b="2"] .bv-vc:nth-child(3) .n{background:var(--card3);color:var(--cream3)}
-.bv-vis[data-b="1"] .bv-vc:nth-child(n+2) .in>:not(b),.bv-vis[data-b="2"] .bv-vc:nth-child(3) .in>:not(b){display:none}
-.bv-vc .in>:not(b){animation:bvIn .4s var(--e2) both}
-.bv-flow{display:flex;align-items:center;justify-content:space-between;gap:4px}
-.bv-flow .th{flex:none;width:64px;height:44px;border-radius:10px;background:var(--bulle);color:var(--cream);display:flex;align-items:center;justify-content:center}
-.bv-flow .th svg{width:16px;height:16px}
-.bv-flow .aw{flex:none;width:16px;height:16px;fill:none;stroke:var(--cream4);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.bv-flow .sq{flex:none;width:44px;height:44px;border-radius:13px;background:var(--card3);color:var(--cream);display:flex;align-items:center;justify-content:center}
-.bv-flow .sq>svg{width:20px;height:20px}
-.bv-flow .sq.me{background:var(--bulle);box-shadow:0 0 0 2px var(--gold)}
-.bv-flow .sq.me .bv-mi{width:28px;height:29px}
-.bv-flow .fi{flex:none;width:40px;height:48px;border-radius:9px;background:var(--card2);box-shadow:inset 0 0 0 1.5px var(--card3);display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 8px}
-.bv-flow .fi i{height:4px;border-radius:2px;background:var(--cream4)}.bv-flow .fi i:first-child{background:var(--gold);width:70%}
-#bv .bv-vc .flr-way.has{margin:0}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .wv{display:flex;align-items:flex-end;gap:2px;height:14px}
 .wv i{flex:1;min-width:0;border-radius:1px;background:var(--gold)}
-.bv-shelf{display:flex;gap:8px}
-.bv-shelf>span{flex:0 1 52px;min-width:0;display:flex;flex-direction:column;gap:5px;line-height:0}
-.bv-shelf>span svg,.bv-shelf>span img{max-width:100%;height:auto}
-.bv-shelf .pl{height:52px;border-radius:11px;border:1.5px dashed var(--card3);align-items:center;justify-content:center;color:var(--cream3);font:600 20px/1 var(--sans)}
+
+
+
+
 .bv-lib{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
 .bv-lib li{min-width:0;display:flex;flex-direction:column;gap:3px;animation:bvIn .45s var(--e2) both;animation-delay:calc(var(--i) * 70ms + 150ms)}
 .bv-lib li>:first-child{line-height:0;width:100%!important;height:auto!important;aspect-ratio:1;display:block;overflow:hidden;border-radius:16px}
@@ -265,5 +264,5 @@ body:has(#bv) #toast.toast>svg{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   #bv,.bv-s,.bv-m,.bv-prog i,.bv-prog b,.bv-sht,.bv-got{transition:none!important}
-  .bv-lib li,.bv-vc .in>:not(b),.bv-ch,.bv-chs.ed .bv-ch.new,.bv-song,.bv-card,.bv-new .bv-re,.bv-say .bulle.pop,.bv-got .vd,.bv-got .vc,.bv-ph .sh::after,.bv-ph .me i::after{animation:none!important}
+  .bv-lib li,.bv-ch,.bv-chs.ed .bv-ch.new,.bv-card,.bv-say .bulle.pop,.bv-got .vd,.bv-got .vc,.bv-ph .sh::after,.bv-ph .me i::after{animation:none!important}
 }

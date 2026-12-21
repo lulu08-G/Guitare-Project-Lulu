@@ -157,8 +157,6 @@ function renderOptBlocks() {
       <span id="rec-state" style="font-size:12px;color:var(--cream4)"></span>
     </div>
 
-    <div class="part-sub" style="margin-top:18px"><span class="part-sub-t">À venir</span></div>
-    <div class="coffre-soon">D’autres façons de remplir les Médias arrivent bientôt.</div>
     </div>`;
   $('opt-host').innerHTML = h;
   if (draft.blocks.coffre) { renderLinks(); renderDraftMedia(); }

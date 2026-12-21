@@ -146,7 +146,6 @@ function pfSettings() {
   document.body.classList.add('ds-beta');
   const q = $('disc-q'); if (q) q.placeholder = 'Un morceau, un artiste…';
   // nouvelle installation : après les écrans d'accueil, on choisit son Médi
-  { const o = onbEnd; onbEnd = function () { const r = o.apply(this, arguments); if (!mpGet()) setTimeout(() => mpPickOpen(), 400); return r; }; }
 })();
 { const _fpTrimSave = fpTrimSave; fpTrimSave = async function () {
   const T = FP.T; if (!(PF.live && curView === 'plus' && T && T.save)) return _fpTrimSave.apply(this, arguments);

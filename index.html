@@ -8185,7 +8185,7 @@ body:has(#bv) #toast.toast>svg{display:none}
 .bv-cta:active{transform:scale(.97)}
 .bv-cta:disabled{background:var(--card2);color:var(--cream4)}
 .bv-cta.dk{background:var(--card2);color:var(--cream)}
-.bv-sec{min-height:48px;background:none;color:var(--cream2);font:600 15.5px var(--sans)}
+
 .bv-link{align-self:center;min-height:44px;padding:0 12px;background:none;color:var(--cream3);font:600 14.5px var(--sans);text-decoration:underline;text-underline-offset:3px}
 .bv-fine{margin-top:6px;text-align:center;color:var(--cream3);font:500 13.5px var(--sans)}
 .bv-bot .sb-btns{gap:8px}
@@ -8211,23 +8211,22 @@ body:has(#bv) #toast.toast>svg{display:none}
 .bv-lead{margin-top:16px;max-width:320px;color:var(--cream2);font:500 17px/1.48 var(--sans);text-wrap:pretty}
 
 /* ── la question ── */
-.bv-ans{flex:none;display:flex;flex-direction:column;gap:10px;margin-top:6px}
-.bv-ans button{min-height:60px;border-radius:18px;padding:0 18px;background:var(--card);border:1.5px solid transparent;display:flex;align-items:center;gap:14px;text-align:left;color:var(--cream);font:600 16.5px var(--sans);
-  transition:background .2s,border-color .2s,transform .15s}
-.bv-ans button:active{transform:scale(.98)}
-.bv-ans button svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--cream4);stroke-width:1.8;transform:rotate(-14deg);transition:fill .2s,stroke .2s,transform .4s var(--e2)}
-.bv-ans button.on{background:var(--acc-soft);border-color:var(--gold)}
-.bv-ans button.on svg{fill:var(--gold);stroke:var(--gold);transform:rotate(-14deg) scale(1.18)}
+
+
+
+
+
+
 
 /* ── la fiche (les mêmes pièces que la vraie : en-tête, partie, accords, lecteur, tuto) ── */
 .bv-stage{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -22px;padding:0 22px 4px;scrollbar-width:none}
 .bv-stage::-webkit-scrollbar{display:none}
 .bv-fiche{display:flex;flex-direction:column;gap:12px}
-#bv .bv-fh{display:flex;align-items:center;gap:14px;margin:0}
-.bv-fh .cv{flex:none;line-height:0;border-radius:13px}
-.bv-fh>div{min-width:0;flex:1}
-#bv .bv-fh h2{font:800 22px/1.15 var(--display);letter-spacing:-.01em;color:var(--cream);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.bv-fh p{margin-top:3px;color:var(--cream3);font:500 14px var(--sans)}
+
+
+
+
+
 .bv-part{background:var(--card);border-radius:22px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:12px}
 .bv-pn{color:var(--cream3);font:600 14px var(--sans)}
 .bv-chs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 4px}
@@ -8236,31 +8235,31 @@ body:has(#bv) #toast.toast>svg{display:none}
 .bv-ch svg{display:block;max-width:100%;height:auto}
 @keyframes bvIn{0%{opacity:0;transform:translateY(10px) scale(.9)}100%{opacity:1;transform:none}}
 /* une pièce pas encore là : sa place, en pointillés */
-.bv-gh{min-height:68px;border-radius:14px;border:1.5px dashed var(--card3);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--cream4);font:600 13.5px var(--sans)}
-.bv-gh>svg{width:16px;height:16px;fill:currentColor;transform:rotate(-14deg)}
-.bv-p3 .bv-gh>svg{transform:none}
-.bv-re{display:none}
-.bv-fiche[data-b="2"] .bv-p2 .bv-gh,.bv-fiche[data-b="3"] .bv-p2 .bv-gh,.bv-fiche[data-b="3"] .bv-p3 .bv-gh{display:none}
-.bv-fiche[data-b="2"] .bv-p2 .bv-re,.bv-fiche[data-b="3"] .bv-p2 .bv-re{display:block}
-.bv-fiche[data-b="3"] .bv-p3 .bv-re{display:flex}
-.bv-new .bv-re{animation:bvIn .4s var(--e2) both}
+
+
+
+
+
+
+
+
 /* le lecteur d'une prise : celui de la fiche (49-fiche-lecture.css), posé là pour être regardé */
 #bv .flr-way.has{display:flex;margin:9px 0 0}
 #bv .flr-way .flr-snd,#bv .flr-way .flr-go{pointer-events:none;cursor:default}
 /* le tuto rangé avec */
-.bv-tu{align-items:center;gap:14px;padding:2px 0}
-.bv-tu .th{flex:none;width:104px;height:60px;border-radius:12px;background:var(--bulle);display:flex;align-items:center;justify-content:center;color:var(--cream)}
-.bv-tu .th svg{width:20px;height:20px}
-.bv-tu .tx{min-width:0;display:flex;flex-direction:column;gap:2px}
-.bv-tu small{font:800 10.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
-.bv-tu b{font:700 15px/1.25 var(--sans);color:var(--cream)}
-.bv-tu i{font:500 13px var(--sans);font-style:normal;color:var(--cream3)}
+
+
+
+
+
+
+
 /* la prise qui manque, Médi l'attend */
-.bv-gh.rec{gap:10px;color:var(--cream3);border-color:color-mix(in srgb,var(--gold) 55%,var(--card3))}
-.bv-gh.rec .bv-mr{width:26px;height:27px;fill:none;transform:none;overflow:visible}
-.bv-mr .b{fill:var(--gold)}.bv-mr .e{fill:var(--ink)}
-.bv-gh.rec i{width:10px;height:10px;border-radius:5px;background:var(--terra);margin-left:-4px}
-.bv-s-guitare .bv-ch{animation-delay:calc(var(--i) * 60ms + 120ms)}
+
+
+
+
+
 
 /* ── son tuto : l'essai du partage, dans un petit téléphone ── */
 .bv-phw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding-top:6px}
@@ -8313,35 +8312,35 @@ body:has(#bv) #toast.toast>svg{display:none}
 .bv-ph[data-t="1"]+.bv-tip{opacity:1}
 
 /* ── son morceau ── */
-.bv-find{flex:none}
-.bv-in{width:100%;min-height:54px;border-radius:16px;padding:0 16px;background:var(--card);border:1.5px solid var(--card3);color:var(--cream);font:500 17px var(--sans);outline:none;transition:border-color .2s}
-.bv-in::placeholder{color:var(--cream4)}
-.bv-in:focus,.bv-in:focus-visible{border-color:var(--gold);outline:none}
-.bv-find .mo-dd{margin:8px 0 0;max-width:none}
-.bv-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:14px -8px 0;padding:0 8px;scrollbar-width:none}
-.bv-list::-webkit-scrollbar{display:none}
+
+
+
+
+
+
+
 .bv-lh{margin:0 0 6px;color:var(--cream3);font:600 13.5px var(--sans)}
-.bv-song{width:100%;min-height:62px;display:flex;align-items:center;gap:12px;padding:7px 8px;margin:0 -8px;width:calc(100% + 16px);border-radius:14px;background:none;text-align:left;transition:background .15s;animation:bvIn .4s var(--e1) both;animation-delay:calc(var(--i) * 45ms + 120ms)}
-.bv-song:active{background:var(--card)}
-.bv-song .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.bv-song b{font:700 15.5px/1.25 var(--sans);color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bv-song small{font:500 13.5px var(--sans);color:var(--cream3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:8px}
-.bv-song .go{flex:none;width:18px;height:18px;fill:none;stroke:var(--cream4);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+
+
+
+
+
 .bv-card .rd{flex:none;padding:5px 9px;border-radius:9px;background:var(--acc-soft);color:var(--gold);font:700 11.5px var(--sans);white-space:nowrap}
-.bv-s-morceau.typing :is(.bv-list,.bv-say,.bv-bot){display:none}
-.bv-s-morceau.typing .bv-find{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+.bv-say,.bv-bot){display:none}
+
 
 /* ── ses accords : la fiche, quatre places, et les accords à toucher ── */
 .bv-chs.ed .bv-ch{animation:none;background:none;border:0;padding:0;color:inherit;border-radius:12px;transition:transform .15s,opacity .15s}
 .bv-chs.ed .bv-ch:active{transform:scale(.94);opacity:.6}
 .bv-chs.ed .bv-ch.new{animation:bvIn .35s var(--e2) both}
-.bv-ch0{display:block;border:1.5px dashed var(--card3);border-radius:12px}
-.bv-ch0::before{content:"";display:block;padding-top:calc(120.6% + 22px)}
-.bv-pad{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
-.bv-pad button{min-height:48px;border-radius:14px;background:var(--card);color:var(--cream);font:800 17px var(--display);transition:transform .12s,background .15s,color .15s}
-.bv-pad button:active{transform:scale(.94);background:var(--acc-soft);color:var(--gold)}
-.bv-s-accords .bv-fine{margin-top:10px}
-.bv-s-accords .bv-say{margin-top:10px}
+
+
+
+
+
+
+
 
 /* ── la fiche qu'on vient de faire, puis le compte ── */
 .bv-cards{flex:none;list-style:none;margin:0;padding:0}
@@ -8353,32 +8352,32 @@ body:has(#bv) #toast.toast>svg{display:none}
 .bv-card .rd.af{background:none;border:1.5px dashed var(--card3);color:var(--cream3)}
 
 /* ── 21/12, les variantes : l'appli en trois gestes, le rythme, la bibliothèque ── */
-.bv-vis{display:flex;flex-direction:column;gap:10px}
-.bv-vc{display:flex;gap:12px;padding:14px;border-radius:20px;background:var(--card);transition:opacity .35s,background .35s}
-.bv-vc .n{flex:none;width:26px;height:26px;border-radius:13px;background:var(--gold);color:var(--ink);font:800 14px/26px var(--display);text-align:center;transition:background .3s,color .3s}
-.bv-vc .in{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
-.bv-vc .in>b{font:800 17px/26px var(--display);color:var(--cream)}
-.bv-vis[data-b="1"] .bv-vc:nth-child(n+2),.bv-vis[data-b="2"] .bv-vc:nth-child(3){background:none;box-shadow:inset 0 0 0 1.5px var(--card3);opacity:.6}
-.bv-vis[data-b="1"] .bv-vc:nth-child(n+2) .n,.bv-vis[data-b="2"] .bv-vc:nth-child(3) .n{background:var(--card3);color:var(--cream3)}
-.bv-vis[data-b="1"] .bv-vc:nth-child(n+2) .in>:not(b),.bv-vis[data-b="2"] .bv-vc:nth-child(3) .in>:not(b){display:none}
-.bv-vc .in>:not(b){animation:bvIn .4s var(--e2) both}
-.bv-flow{display:flex;align-items:center;justify-content:space-between;gap:4px}
-.bv-flow .th{flex:none;width:64px;height:44px;border-radius:10px;background:var(--bulle);color:var(--cream);display:flex;align-items:center;justify-content:center}
-.bv-flow .th svg{width:16px;height:16px}
-.bv-flow .aw{flex:none;width:16px;height:16px;fill:none;stroke:var(--cream4);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.bv-flow .sq{flex:none;width:44px;height:44px;border-radius:13px;background:var(--card3);color:var(--cream);display:flex;align-items:center;justify-content:center}
-.bv-flow .sq>svg{width:20px;height:20px}
-.bv-flow .sq.me{background:var(--bulle);box-shadow:0 0 0 2px var(--gold)}
-.bv-flow .sq.me .bv-mi{width:28px;height:29px}
-.bv-flow .fi{flex:none;width:40px;height:48px;border-radius:9px;background:var(--card2);box-shadow:inset 0 0 0 1.5px var(--card3);display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 8px}
-.bv-flow .fi i{height:4px;border-radius:2px;background:var(--cream4)}.bv-flow .fi i:first-child{background:var(--gold);width:70%}
-#bv .bv-vc .flr-way.has{margin:0}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .wv{display:flex;align-items:flex-end;gap:2px;height:14px}
 .wv i{flex:1;min-width:0;border-radius:1px;background:var(--gold)}
-.bv-shelf{display:flex;gap:8px}
-.bv-shelf>span{flex:0 1 52px;min-width:0;display:flex;flex-direction:column;gap:5px;line-height:0}
-.bv-shelf>span svg,.bv-shelf>span img{max-width:100%;height:auto}
-.bv-shelf .pl{height:52px;border-radius:11px;border:1.5px dashed var(--card3);align-items:center;justify-content:center;color:var(--cream3);font:600 20px/1 var(--sans)}
+
+
+
+
 .bv-lib{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
 .bv-lib li{min-width:0;display:flex;flex-direction:column;gap:3px;animation:bvIn .45s var(--e2) both;animation-delay:calc(var(--i) * 70ms + 150ms)}
 .bv-lib li>:first-child{line-height:0;width:100%!important;height:auto!important;aspect-ratio:1;display:block;overflow:hidden;border-radius:16px}
@@ -8408,7 +8407,7 @@ body:has(#bv) #toast.toast>svg{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   #bv,.bv-s,.bv-m,.bv-prog i,.bv-prog b,.bv-sht,.bv-got{transition:none!important}
-  .bv-lib li,.bv-vc .in>:not(b),.bv-ch,.bv-chs.ed .bv-ch.new,.bv-song,.bv-card,.bv-new .bv-re,.bv-say .bulle.pop,.bv-got .vd,.bv-got .vc,.bv-ph .sh::after,.bv-ph .me i::after{animation:none!important}
+  .bv-lib li,.bv-ch,.bv-chs.ed .bv-ch.new,.bv-card,.bv-say .bulle.pop,.bv-got .vd,.bv-got .vc,.bv-ph .sh::after,.bv-ph .me i::after{animation:none!important}
 }
 /* 21/12 : le guide de la première fiche (gd-) + le carnet vide */
 #gd{position:fixed;inset:0;z-index:1900;opacity:0;transition:opacity .25s;touch-action:none;-webkit-tap-highlight-color:transparent}
@@ -9128,7 +9127,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = 'f4e56e39';
+const GM_VER = '8dd86d62';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 function erApp() {
@@ -13582,7 +13581,7 @@ function renderTuto() {
     <div class="tt-actions">
       <button type="button" class="btn btn-primary" onclick="tutoSearch()">${icon('search', 15)} Trouver les tutos</button>
       <button type="button" class="btn btn-ghost ${listen === 'dict' ? 'tt-live' : ''}" onclick="tutoDictate()">${icon('mic', 15)} ${listen === 'dict' ? 'Je t’écoute…' : 'Dicter le titre'}</button>
-      <button type="button" class="btn btn-ghost ${listen === 'audio' || listen === 'wait' ? 'tt-live' : ''}" onclick="tutoRecognize()">${icon('wave', 15)} ${listen === 'audio' ? 'Écoute du morceau (9 s)…' : listen === 'wait' ? 'Recherche…' : 'Reconnaître un morceau qui passe'}</button>
+      ${keys.audd ? `<button type="button" class="btn btn-ghost ${listen === 'audio' || listen === 'wait' ? 'tt-live' : ''}" onclick="tutoRecognize()">${icon('wave', 15)} ${listen === 'audio' ? 'Écoute du morceau (9 s)…' : listen === 'wait' ? 'Recherche…' : 'Reconnaître un morceau qui passe'}</button>` : ''}
     </div>
     ${mine.length ? `<div class="tt-sub">Depuis ton cahier</div><div class="filters">${mine.map(s => chip(s.title, s.artist)).join('')}</div>` : ''}
     ${recent.length ? `<div class="tt-sub">Recherches récentes</div><div class="filters">${recent.map(r => chip(r.t, r.a)).join('')}</div>` : ''}
@@ -13591,14 +13590,14 @@ function renderTuto() {
       <div><div class="tt-sub">Je veux apprendre</div><div class="filters">${Object.entries(T_KIND).map(([k, v]) => `<button type="button" class="filt ${tuto.kind===k?'on':''}" onclick="tutoOpt('kind','${k}')">${v.n}</button>`).join('')}</div></div>
       <div><div class="tt-sub">Langue des tutos</div><div class="filters">${Object.entries(T_LANG).map(([k, v]) => `<button type="button" class="filt ${tuto.lang===k?'on':''}" onclick="tutoOpt('lang','${k}')">${v}</button>`).join('')}</div></div>
     </div></details>
-    <button type="button" class="tt-keys-btn" onclick="tuto.showKeys=!tuto.showKeys;renderTuto()">Options avancées : vidéos YouTube dans l’appli & reconnaissance audio ${keys.yt ? '· YouTube ✓' : ''}${keys.audd ? ' · Audio ✓' : ''}</button>
+    ${IS_ADMIN ? `<button type="button" class="tt-keys-btn" onclick="tuto.showKeys=!tuto.showKeys;renderTuto()">Options avancées : vidéos YouTube dans l’appli & reconnaissance audio ${keys.yt ? '· YouTube ✓' : ''}${keys.audd ? ' · Audio ✓' : ''}</button>
     ${tuto.showKeys ? `<div class="tt-keys">
       <p class="exo-note" style="margin-top:0">Ces deux options utilisent des services externes avec <b>ta propre clé gratuite</b>. Elle reste uniquement dans ce navigateur. Sans clé, tout le reste fonctionne.</p>
       <div class="frow">
         <div class="fg"><label>Clé YouTube Data API v3</label><input type="text" id="tt-ytkey" value="${esc(keys.yt)}" placeholder="AIza…"><div class="exo-note">À créer gratuitement sur <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener" style="color:var(--gold2)">Google Cloud Console</a> → activer « YouTube Data API v3 » → Identifiants → Clé API.</div></div>
         <div class="fg"><label>Jeton AudD (reconnaissance audio)</label><input type="text" id="tt-audd" value="${esc(keys.audd)}" placeholder="jeton AudD"><div class="exo-note">Jeton gratuit pour un usage léger sur <a href="https://audd.io" target="_blank" rel="noopener" style="color:var(--gold2)">audd.io</a>. Sinon, utilise <a href="https://www.shazam.com" target="_blank" rel="noopener" style="color:var(--gold2)">Shazam</a> puis tape le titre.</div></div>
       </div>
-      <button type="button" class="btn btn-primary btn-sm" onclick="tutoSaveKeys()">Enregistrer</button></div>` : ''}
+      <button type="button" class="btn btn-primary btn-sm" onclick="tutoSaveKeys()">Enregistrer</button></div>` : ''}` : ''}   <!-- 21/12 : clés seulement avec ?admin -->
   </div>`;
 
   if (!tuto.show) {
@@ -13640,8 +13639,7 @@ function renderTuto() {
   host.innerHTML = h;
 }
 function tutoYTHTML(key) {
-  if (!key) return `<div class="exo-vis" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px;font-size:13px;color:var(--cream2);line-height:1.6">Avec une clé YouTube gratuite, les meilleurs tutos s’affichent <b>ici</b>, avec miniatures, et se regardent sans quitter l’appli.</div>
-    <button type="button" class="btn btn-ghost btn-sm" onclick="tuto.showKeys=true;renderTuto();window.scrollTo({top:0,behavior:'smooth'})">Ajouter ma clé</button></div>`;
+  if (!key) return '';   // 21/12 : plus de clé YouTube demandée
   if (tuto.ytLoading) return '<div class="exo-vis exo-note">Chargement des vidéos…</div>';
   if (tuto.ytErr) return `<div class="exo-vis exo-note" style="color:var(--terra)">${esc(tuto.ytErr)}</div>`;
   if (!tuto.yt) return `<button type="button" class="btn btn-ghost btn-sm" onclick="tutoLoadYT()">Charger les vidéos</button>`;
@@ -13836,7 +13834,6 @@ function atOpt(k, v) { tuto[k] = v; at.ytFor = ''; if (tuto.title && LS.get('gms
 function atExt() { at.ext = Date.now(); }
 function atLinks(i) { at.lk = at.lk === i ? -1 : i; atRenderTutos(); }
 function atPinLink(i) { const [u, l] = atLinkList[i]; atKeep(u, l); }
-function atKeyForm() { tuto.showKeys = true; go('tuto'); }
 function atRenderTutos() {
   const h = $('at-pan-t'); if (!h) return;
   if (!tuto.title) { h.innerHTML = mediBulle('neutre', 'Un morceau en tête ? Tape son titre en haut : je crée la fiche, et les tutos arrivent ici.', {size: 56, cls: 'at-medi'}); return; }
@@ -13851,8 +13848,8 @@ function atRenderTutos() {
   }
   o += `<div class="at-sc at-sites" style="margin-top:10px">${tutoSites().map(([n, d, u]) => `<a class="at-chip" href="${u}" target="_blank" rel="noopener" title="${esc(d)}" onclick="atExt()">${esc(n)}</a>`).join('')}</div>`;
   const key = LS.get('gms_ytkey', '');
-  o += `<div class="at-lbl"><span>Dans l’appli (YouTube)</span></div>`;
-  if (!key) o += `<div class="at-note">Pour voir les vidéos ici, <button type="button" onclick="atKeyForm()">ajoute une clé YouTube</button> (gratuite).</div>`;
+  if (key) o += `<div class="at-lbl"><span>Dans l’appli (YouTube)</span></div>`;   // 21/12 : sans clé, rien (plus de clé demandée)
+  if (!key) ;
   else if (tuto.ytLoading) o += `<div class="at-note">Chargement des vidéos…</div>`;
   else if (tuto.ytErr) o += `<div class="at-note" style="color:var(--terra)">${esc(tuto.ytErr)}</div>`;
   else if (!tuto.yt) o += `<button type="button" class="at-chip" onclick="at.ytFor='';atLoadYT()">Charger les vidéos</button>`;
@@ -15745,8 +15742,6 @@ function renderOptBlocks() {
       <span id="rec-state" style="font-size:12px;color:var(--cream4)"></span>
     </div>
 
-    <div class="part-sub" style="margin-top:18px"><span class="part-sub-t">À venir</span></div>
-    <div class="coffre-soon">D’autres façons de remplir les Médias arrivent bientôt.</div>
     </div>`;
   $('opt-host').innerHTML = h;
   if (draft.blocks.coffre) { renderLinks(); renderDraftMedia(); }
@@ -17223,26 +17218,6 @@ async function restoreBackup(d) {
 // rappel discret dans Fiches : jamais sauvegardé, ou plus de 14 jours et des fiches ont changé
 // demande au navigateur de ne pas effacer les données de l'app quand il manque de place
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()); } catch (e) {}
-/* ═══════ PREMIER LANCEMENT : Médi se présente (une seule fois, nouvelle installation) ═══════ */
-function onbShow() {
-  if ($('onb')) return;
-  const el = document.createElement('div');
-  el.id = 'onb'; el.className = 'onb'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Bienvenue');
-  document.body.appendChild(el); onbRender();
-}
-// 04/12 (choix B) : un seul écran d’accueil qui sert aussi de connexion (Google, e-mail, « Plus tard ») ; sans Supabase branché, « C’est parti »
-function onbRender() {
-  $('onb').innerHTML = `<div class="onb-card onb2 onbB">
-    <div class="onb-mid"><div class="onb-art onbB-m">${mediSVG('clin', {size: 150, anim: 'wake'})}</div>
-    <div class="onb-tx"><h2>Salut,<br>moi c’est Médi.</h2><p>Je garde les morceaux que tu apprends sur le tas : tes accords, ton rythme, tes prises. Et je t’aide à passer les murs de la guitare.</p></div></div>
-    <div class="onb-bot">${sbOn() ? sbBtnsHTML('onb', 'onbEnd', 'onbEnd()') : '<button type="button" class="onb-next" onclick="onbEnd()">C’est parti</button>'}</div>
-  </div>`;
-}
-function onbEnd() {
-  LS.set('gms_onboarded', true); const el = $('onb'); if (el) el.remove();
-  // 02/12 (testeurs) : avec le lien de test, l'appli s'ouvrait sur le Labo derrière l'accueil ; un nouvel utilisateur arrive sur ses fiches
-  if (curView === 'labo') go('home');
-}
 /* ═══════ ANIMATIONS CLÉS DE LA REFONTE (planche « Ce qui bouge », validée le 18/11/2026) ═══════
    Lancement : Médi tombe, s'écrase, rebondit, le nom apparaît (une fois par ouverture).
    Fiche enregistrée : la fiche file se ranger dans l'onglet Fiches, qui rebondit avec un +1.
@@ -20139,7 +20114,7 @@ function ftGo() { FT.res = {}; ftSearch(); }
 async function ftSearch() {
   const k = FT.tab; if (FT.res[k] || k === 'tt' || k === 'ig') { ftDraw(); return; }
   const key = LS.get('gms_ytkey', '');
-  if (!key) { FT.res[k] = {nokey: true}; ftDraw(); return; }   // pour de vrai (29/11) : plus d'exemples pour YouTube, il faut la clé
+  if (!key) { FT.res[k] = {nokey: true}; ftDraw(); return; }   // sans clé (tout le monde) : chercher dans YouTube puis Partager › Médi
   FT.load = k; ftDraw();
   try {
     const q = FT.q + (k === 'sh' ? ' #shorts' : '');
@@ -20159,9 +20134,7 @@ function ftResHTML() {
   if (FT.load === k) return ftSaid('Je cherche…');
   const r = FT.res[k]; if (!r) return '';
   const paste = `<p class="ft-or">Tu as déjà le lien d’une vidéo ?</p><div class="ft-key"><input id="ft-lnk" type="url" inputmode="url" placeholder="Colle un lien YouTube" autocomplete="off" onkeydown="if(event.key==='Enter')ftLink()"><button type="button" onclick="ftLink()">Voir</button></div>`;
-  if (r.nokey) return ftSaid(r.err ? 'YouTube refuse la clé. Vérifie-la, ou colles-en une autre.' : 'Pour chercher sur YouTube ici, il me faut ta clé YouTube (gratuite). Tu la colles une fois, je m’en souviens.')
-    + `<div class="ft-key"><input id="ft-key" placeholder="Ta clé YouTube (AIza…)" autocomplete="off" spellcheck="false" value="${esc(LS.get('gms_ytkey', ''))}" onkeydown="if(event.key==='Enter')ftKey()"><button type="button" onclick="ftKey()">OK</button></div>
-    <a class="ft-how" href="https://developers.google.com/youtube/v3/getting-started" target="_blank" rel="noopener">Comment avoir une clé YouTube ?</a>` + paste;
+  if (r.nokey) return vSocialPanel(k, FT.q, 'ftLink', 'ft-lnk');   // 21/12 : plus de clé YouTube demandée
   if (r.off) return ftSaid('Pas de réseau : je ne peux pas chercher sur YouTube.') + paste;
   if (r.err) return ftSaid('YouTube ne répond pas (' + esc(r.err) + '). Réessaie dans un instant.') + paste;
   FT.list = r.list;
@@ -20170,7 +20143,6 @@ function ftResHTML() {
   if (k === 'sh') return `<div class="ft-grid">${r.list.map((v, j) => `<button type="button" class="ft-gi" onclick="ftPick(${j})">${ftTh(v)}<span>${esc(v.t)}</span></button>`).join('')}</div>` + note;
   return r.list.map((v, j) => ftRow(v, `ftPick(${j})`)).join('') + note;
 }
-function ftKey() { const v = ($('ft-key').value || '').trim(); if (!v) return; LS.set('gms_ytkey', v); FT.res = {}; ftSearch(); }
 /* 02/12 (testeurs) : un lien collé s'appelait « Vidéo YouTube · YouTube ». On demande le vrai titre et la chaîne à YouTube
    (oEmbed, sans clé), puis à noembed.com en secours ; sans réseau, on garde l'ancien nom. */
 const YT_META = {}, YT_TRIED = new Set();
@@ -21621,7 +21593,6 @@ function pfSettings() {
   document.body.classList.add('ds-beta');
   const q = $('disc-q'); if (q) q.placeholder = 'Un morceau, un artiste…';
   // nouvelle installation : après les écrans d'accueil, on choisit son Médi
-  { const o = onbEnd; onbEnd = function () { const r = o.apply(this, arguments); if (!mpGet()) setTimeout(() => mpPickOpen(), 400); return r; }; }
 })();
 { const _fpTrimSave = fpTrimSave; fpTrimSave = async function () {
   const T = FP.T; if (!(PF.live && curView === 'plus' && T && T.save)) return _fpTrimSave.apply(this, arguments);
@@ -22891,7 +22862,7 @@ function faCovPhoto(id) {   // ta photo, réduite en 300 × 300 (≈ 20 Ko), gar
    - La fiche en image : dessinée ici (titre, accords en doigtés, la note, Médi en signature), puis le menu Partager
      du téléphone (ou un téléchargement sur PC) ;
    - La fiche en PDF : la fenêtre « Mon carnet » (printOne) ;
-   - Le lien de la fiche : bientôt, avec les comptes (grisé).
+   - (21/12 : « Le lien de la fiche · Bientôt » retiré ; il reviendra avec le partage entre amis.)
    Rien n'est envoyé chez nous : tout est fabriqué dans le téléphone. */
 const SH_IC = {
   // 03/12 (Lucas, maquette 3) : Médi qui sort d'une boîte ouverte, à la place de la flèche habituelle
@@ -22920,7 +22891,6 @@ function shOpen(e) {
     ${opt('vid', 'Ma prise en vidéo', nt ? 'Pour TikTok, Reels, Shorts · accords à l’écran' : 'Enregistre d’abord une prise dans la fiche', 'shClose();shvOpen()', !nt)}
     ${opt('img', 'La fiche en image', 'Pour WhatsApp, un ami, une story', 'shImage()')}
     ${opt('pdf', 'La fiche en PDF', 'À imprimer, comme « Mon carnet »', 'shClose();printOne()')}
-    ${opt('link', 'Le lien de la fiche', 'Bientôt, avec les comptes', '', true)}
     <button type="button" class="sh-x" onclick="shClose()">Fermer</button></div>`;
   m.classList.add('on');
 }
@@ -31652,8 +31622,11 @@ function vSocialV(u) {
 }
 // la recherche TikTok / Instagram : ces sites ne laissent pas chercher depuis une autre appli (plus de fausses vidéos)
 function vSocialPanel(k, q, pasteFn, pasteId) {
-  const n = FT_SRC[k], su = k === 'tt' ? 'https://www.tiktok.com/search?q=' + encodeURIComponent(q) : 'https://www.instagram.com/explore/search/keyword/?q=' + encodeURIComponent(q);
-  return `<div class="ft-said">${mediSVG('curieuse', {size: 34})}<p>${n} ne laisse pas chercher ses vidéos depuis une autre appli. Trouve-la dans ${n}, puis Partager › Médi : elle arrive ici.</p></div>
+  // 21/12 (étape 3) : YouTube / Shorts sans clé = la même carte (plus de clé demandée à l'utilisateur)
+  const yt = k === 'yt' || k === 'sh', n = yt ? 'YouTube' : FT_SRC[k];
+  const su = yt ? 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q + (k === 'sh' ? ' #shorts' : ''))
+    : k === 'tt' ? 'https://www.tiktok.com/search?q=' + encodeURIComponent(q) : 'https://www.instagram.com/explore/search/keyword/?q=' + encodeURIComponent(q);
+  return `<div class="ft-said">${mediSVG('curieuse', {size: 34})}<p>${yt ? 'Trouve ta vidéo dans YouTube, puis Partager › Médi : elle arrive ici.' : n + ' ne laisse pas chercher ses vidéos depuis une autre appli. Trouve-la dans ' + n + ', puis Partager › Médi : elle arrive ici.'}</p></div>
     <a class="vx-btn" href="${esc(su)}" target="_blank" rel="noopener">Chercher dans ${n}</a>
     <p class="ft-or">Tu as déjà son lien ?</p><div class="ft-key"><input id="${pasteId}" type="url" inputmode="url" placeholder="Colle un lien ${n}" autocomplete="off" onkeydown="if(event.key==='Enter')${pasteFn}()"><button type="button" onclick="${pasteFn}()">Voir</button></div>`;
 }
@@ -32918,7 +32891,6 @@ function mesTog(b) { const off = !mesOff(); LS.set('gms_nomes', off); if (off) M
 { const _s = saveSheet; saveSheet = async function () { let neuve = false; try { neuve = !!draft && !sheets.some(s => s.id === draft.id); } catch (e) {} const n0 = sheets.length, r = await _s.apply(this, arguments); try { if (neuve ? sheets.length > n0 : true) mes('fiche_gardee', neuve ? 'neuve' : 'modif', sheets.length); } catch (e) {} return r; }; }
 { const _d = delSheet; delSheet = async function () { const n0 = sheets.length, r = await _d.apply(this, arguments); if (sheets.length < n0) mes('fiche_supprimee', '', sheets.length); return r; }; }
 { const _v = viewSheet; viewSheet = async function () { mes('fiche_ouverte'); return _v.apply(this, arguments); }; }
-{ const _o = onbEnd; onbEnd = function () { mes('accueil_fin'); return _o.apply(this, arguments); }; }
 { const _p = DB.put; DB.put = function (st, o) { try { if (st === 'media' && o && !MES.rest) mes('prise', /^video/.test(o.type || '') ? 'video' : 'audio'); } catch (e) {} return _p.apply(this, arguments); }; }
 { const _r = restoreBackup; restoreBackup = async function () { MES.rest = 1; try { return await _r.apply(this, arguments); } finally { MES.rest = 0; } }; }
 { const _b = backupAll; backupAll = async function () { mes('sauvegarde', '', sheets.length); return _b.apply(this, arguments); }; }
@@ -32929,34 +32901,16 @@ function mesTog(b) { const off = !mesOff(); LS.set('gms_nomes', off); if (off) M
 { const _p = gmPrint; gmPrint = function () { mes('pdf'); return _p.apply(this, arguments); }; }
 setTimeout(() => { try { mes('ouverture', '', sheets.length); } catch (e) {} }, 4000);
 setTimeout(() => { const b = $('mes-tog'); if (b && mesOff()) { b.setAttribute('aria-pressed', 'false'); b.textContent = 'Les mesures sont coupées. Les remettre'; } }, 0);
-/* ═══ 19/12 : le nouvel accueil, « Ta première fiche » (maquette réelle, en attente du oui de Lucas).
-   Deux minutes, sans guitare, huit temps : Médi se présente · une question (tu le joues encore ?) · la fiche en trois temps
-   (accords, prise, tuto : les vrais schémas d'accords et le vrai lecteur) · « Tu joues quoi en ce moment ? » (son morceau : la fiche
-   naît vide, on n'a sûrement pas la sienne toute prête, Lucas 19/12) · ses accords, posés au doigt · son tuto (l'essai du partage,
-   dans un petit téléphone) · le compte (avec une raison : mettre la fiche à l'abri) · « Ta guitare est à côté ? » (l'enregistreur
-   de la fiche, ou plus tard, avec un rappel sur Android).
+/* ═══ L'accueil « B2 » (choix de Lucas, 21/12 ; maquette https://claude.ai/artifact/GCnAVv9rtA6ZogTpoex5e7).
+   Cinq temps, sans guitare et sans créer de fiche : Médi se présente · l'essai du partage d'un tuto (dans un petit téléphone)
+   · le rythme, enregistré soi-même · la bibliothèque de sons · le compte (si on n'est pas connecté) ; puis Mes fiches, vide.
    Un seul Médi, qui voyage d'un écran à l'autre : .bv-m suit le repère .bv-slot de l'écran en cours. « Passer » toujours là.
-   Remplace onbShow (39-5) ; « Choisis ton Médi » n'est plus ouvert à la fin (secondaire, Lucas). Préfixe bv-. ═══ */
-const BV = {v: 'e', vb: 1, pt: 0, s: -1, beat: 1, ans: -1, id: null, kind: '', touched: 0, tried: 0, raf: 0, ask: 0, done: 0, busy: 0};
-const BV_ORD = ['salut', 'question', 'fiche', 'morceau', 'accords', 'tuto', 'compte', 'guitare'];
-const BV_TOP = ['Em', 'G', 'D', 'C', 'Am', 'E', 'A', 'Dm', 'F', 'Bm', 'B7', 'Cadd9'].filter(n => findChord1(n));   // les plus joués (comme « + Accord »), puis les suivants
+   Remplace l'ancien accueil (39-5) ; les variantes non retenues (A, C, D du 19-21/12) ont été retirées le 21/12. Préfixe bv-. ═══ */
+const BV = {pt: 0, s: -1, id: null, kind: '', touched: 0, tried: 0, raf: 0, ask: 0, done: 0, busy: 0};
+const BV_ORD = ['salut', 'tuto', 'rythme', 'biblio', 'compte'];   // choix de Lucas (21/12, « B2 ») : le partage d'abord, sans créer de fiche à l'accueil
 const BV_MAXCH = 8;
 const BV_VIG = ['feu', 'rock', 'love', 'fr', 'film'];   // vignettes dessinées par nous (Médi dans son décor), jamais de vraies personnes
-/* 21/12 : les variantes (Lucas : une vraie présentation rapide, le partage vers Médi en avant, s'enregistrer soi-même, collectionner ses sons).
-   a « en trois gestes » · b « le partage d'abord » · c « ta bibliothèque de sons » · d celle du 19/12 */
-const BV_VAR = {
-  a: {ord: ['salut', 'visite', 'morceau', 'accords', 'tuto', 'compte', 'guitare'], lead: 'Ton carnet de guitare. Je te montre en trois gestes, puis on fait ta première fiche.'},
-  b: {ord: ['salut', 'tuto', 'rythme', 'biblio', 'morceau', 'accords', 'compte', 'guitare'], lead: 'Tu apprends tes morceaux avec des tutos ? Envoie-les-moi : j’en fais des fiches que tu ne perds plus.'},
-  c: {ord: ['salut', 'biblio', 'rythme', 'tuto', 'morceau', 'accords', 'compte', 'guitare'], lead: 'Je garde ta bibliothèque de sons : chaque morceau que tu apprends, avec toi qui le joues.'},
-  e: {ord: ['salut', 'tuto', 'rythme', 'biblio', 'compte'], lead: 'Tu apprends tes morceaux avec des tutos ? Envoie-les-moi : j’en fais des fiches que tu ne perds plus.'},
-  d: {ord: ['salut', 'question', 'fiche', 'morceau', 'accords', 'tuto', 'compte', 'guitare'], lead: 'Ton carnet de guitare. Les morceaux que tu apprends, je les garde pour que tu ne les perdes plus.'}};
-function bvVar(v) { BV.v = BV_VAR[v] ? v : 'e'; BV_ORD.splice(0, BV_ORD.length, ...BV_VAR[BV.v].ord); }
-bvVar('e');   // choix de Lucas (21/12) : le partage d'abord, sans créer de fiche à l'accueil ; les autres ordres restent pour l'aperçu
-const BV_VIS = ['',
-  'Depuis YouTube, TikTok ou Instagram : <b>Partager, puis Médi.</b> J’en fais une fiche.',
-  '<b>Vingt secondes de toi qui joues.</b> C’est ta main qui fait foi, pas des flèches.',
-  'Ta bibliothèque : <b>chaque morceau, avec toi qui le joues.</b> Elle grandit avec toi.'];
-const BV_ARW = '<svg class="aw" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5"/></svg>';
+const BV_LEAD = 'Tu apprends tes morceaux avec des tutos ? Envoie-les-moi : j’en fais des fiches que tu ne perds plus.';   // 21/12 : les variantes non retenues (A, C, D) retirées
 const bvWave = k => `<span class="wv">${Array.from({length: 9}, (_, i) => `<i style="height:${Math.round(20 + 80 * BV_DEMO.pk[(i * 3 + k * 5) % BV_DEMO.pk.length])}%"></i>`).join('')}</span>`;
 const BV_PICK = 'M10 18.4C8.9 18.4 2.7 11.6 2.3 7.5 1.9 3.6 5.4 1.5 10 1.5s8.1 2.1 7.7 6C17.3 11.6 11.1 18.4 10 18.4z';
 const BV_PK = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${BV_PICK}"/></svg>`;
@@ -32967,42 +32921,25 @@ const BV_HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7
 const BV_TALK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a2 2 0 012 2v8a2 2 0 01-2 2h-7l-4.5 3v-3H5a2 2 0 01-2-2v-8a2 2 0 012-2z"/></svg>';
 const BV_NOTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h12a1.5 1.5 0 011.5 1.5v12a1.5 1.5 0 01-1.5 1.5H6A1.5 1.5 0 014.5 18V6A1.5 1.5 0 016 4.5zM8 9h8M8 12.5h8M8 16h5"/></svg>';
 const BV_MED = c => `<svg class="${c}" viewBox="-20 -10 240 250" aria-hidden="true"><g transform="rotate(-14 100 110)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="72" y="64" width="20" height="42" rx="10"/><rect class="e" x="124" y="64" width="20" height="42" rx="10"/></g></svg>`;
-const BV_ANS = [
-  ['Oui, sans hésiter', 'contente', 'Bien joué. Je vais t’aider à garder les prochains aussi.', 'oui'],
-  ['À peu près, avec des trous', 'curieuse', 'Les trous, c’est souvent le rythme. C’est lui que je garde le mieux.', 'trous'],
-  ['Non, il est parti', 'clin', 'Ça arrive à tous ceux qui apprennent seuls. Avec moi, il ne partira plus.', 'parti']];
-const BV_BEAT = ['',
-  '<b>Tes accords</b>, avec les doigts. Plus besoin de les rechercher.',
-  '<b>Ta prise</b> : vingt secondes de toi qui joues. Tu te réécoutes, et le rythme revient.',
-  '<b>Ton tuto</b>, rangé avec. Dans trois mois, tu ouvres la fiche et tout est là.'];
 const BV_DEMO = {t: 'Wonderwall', a: 'Oasis', capo: 2, bpm: 87, ch: ['Em7', 'G', 'Dsus4', 'A7sus4'], pk: [.9, .35, .7, .6, .3, .65, .8, .3, .95, .4, .7, .55, .3, .7, .85, .35, .9, .4, .65, .6]};
 const bvApercu = () => !!window.GM_APERCU;   // l'aperçu de la maquette : la connexion et les rappels y sont simulés
 const bvNeedAcc = () => { try { return sbOn() && !sbUser(); } catch (e) { return false; } };
 const bvSheet = () => sheets.find(z => z.id === BV.id) || null;
 const bvNom = () => BV_ORD[BV.s] || '';
-const bvSm = () => innerHeight < 700;   // petit écran : les pochettes d'en-tête un cran plus petites
 const bvP0 = s => { if (!s.parts || !s.parts.length) s.parts = [newPart('')]; return s.parts[0]; };
 const bvArt = s => s.artist && s.artist !== '—' ? esc(s.artist) : 'Ton morceau à toi';
 const bvCta = (txt, fn, id, cls) => `<button type="button" class="bv-cta${cls ? ' ' + cls : ''}"${id ? ` id="${id}"` : ''} onclick="${fn}">${txt}</button>`;
 const bvSay = (id, html) => `<div class="bv-say"><i class="bv-slot"></i><p class="bulle" id="${id}" aria-live="polite">${html}</p></div>`;
 // un temps ne s'affiche que s'il a lieu d'être : les accords d'une fiche née ici, le compte si on n'est pas connecté, la prise s'il y a une fiche
-const bvOk = n => n === 'accords' ? !!bvSheet() && BV.kind !== 'deja' : n === 'compte' ? bvNeedAcc() : n === 'guitare' ? !!bvSheet() : true;
+const bvOk = n => n === 'compte' ? bvNeedAcc() : true;
 
 /* ── les écrans ── */
 function bvHSalut() {
   return `<div class="bv-mid"><i class="bv-slot"></i>
       <div class="bv-tx"><h1>Salut,<br>moi c’est Médi.</h1>
-      <p class="bv-lead">${BV_VAR[BV.v].lead}</p></div></div>
+      <p class="bv-lead">${BV_LEAD}</p></div></div>
     <div class="bv-bot">${bvCta('C’est parti', 'bvNext()')}<p class="bv-fine">Deux minutes, sans guitare.</p>
       ${bvNeedAcc() ? '<button type="button" class="bv-link" onclick="bvLogin()">J’ai déjà un compte</button>' : ''}</div>`;
-}
-function bvHQuestion() {
-  const a = BV.ans >= 0 ? BV_ANS[BV.ans] : null;
-  return `<div class="bv-hd"><h2>Un morceau appris il y a trois mois.<br><em>Tu le joues encore ?</em></h2></div>
-    <div class="bv-ans" role="radiogroup" aria-label="Ta réponse">${BV_ANS.map((x, i) => `<button type="button" role="radio" aria-checked="${i === BV.ans}" class="${i === BV.ans ? 'on' : ''}" onclick="bvAns(${i})">${BV_PK}<span>${x[0]}</span></button>`).join('')}</div>
-    <div class="bv-fill"></div>
-    ${bvSay('bv-b-q', a ? a[2] : 'Dis-moi franchement.')}
-    <div class="bv-bot"><button type="button" class="bv-cta" id="bv-c-q" onclick="bvNext()"${a ? '' : ' disabled'}>Continuer</button></div>`;
 }
 function bvPlayerHTML() {   // le vrai lecteur d'une prise (flrWayHTML, 39-9984), posé là pour être regardé : il ne se touche pas
   return `<div class="flr-way has nost" data-m="snd" style="--dz:${(120 / BV_DEMO.bpm).toFixed(3)}s"><div class="flr-stage">
@@ -33012,47 +32949,8 @@ function bvPlayerHTML() {   // le vrai lecteur d'une prise (flrWayHTML, 39-9984)
 }
 // une rangée d'accords en doigtés (noms de la bibliothèque, ou les accords d'une fiche), 4 par ligne comme dans la fiche
 const bvChords = list => `<div class="bv-chs">${list.slice(0, BV_MAXCH).map((x, i) => { const c = typeof x === 'string' ? newChord(x) : x; return `<div class="bv-ch" style="--i:${i}"><b>${esc(c.name)}</b>${chordSVG(c, {size: 1.3})}</div>`; }).join('')}</div>`;
-function bvHFiche() {
-  const d = BV_DEMO;
-  return `<div class="bv-hd"><h2>Une fiche par morceau.</h2></div>
-    <div class="bv-stage"><div class="bv-fiche" data-b="${BV.beat}" aria-hidden="true">
-      <div class="bv-fh flr-head"><span class="cv">${moCover({t: d.t, a: d.a}, bvSm() ? 48 : 60, 13)}</span><div><h2>${esc(d.t)}</h2><p>${esc(d.a)} · capo ${d.capo} · tempo ${d.bpm}</p></div></div>
-      <div class="bv-part"><span class="bv-pn">Couplet</span>
-        <div class="bv-p1">${bvChords(d.ch)}</div>
-        <div class="bv-p2"><div class="bv-gh">${BV_PK}<span>ta prise</span></div><div class="bv-re bv-pl">${bvPlayerHTML()}</div></div>
-      </div>
-      <div class="bv-p3"><div class="bv-gh">${BV_PLAY}<span>ton tuto</span></div>
-        <div class="bv-re bv-tu"><span class="th">${BV_PLAY}</span><span class="tx"><small>YouTube</small><b>Le tuto qui m’a servi</b><i>youtube.com</i></span></div></div>
-    </div></div>
-    ${bvSay('bv-b-f', BV_BEAT[BV.beat])}
-    <div class="bv-bot">${bvCta(BV.beat < 3 ? 'Suivant' : 'Je fais la mienne', 'bvNext()', 'bv-c-f')}</div>`;
-}
 function bvTop() {   // des morceaux pour ne pas avoir à écrire : les plus joués à la guitare
   return POPULAR.slice(0, 6).map(([t, a]) => ({t, a}));
-}
-function bvHMorceau() {
-  return `<div class="bv-hd"><h2>Tu joues quoi<br>en ce moment ?</h2></div>
-    <div class="bv-find"><input id="bv-q" class="bv-in" type="text" placeholder="Un titre, un artiste" aria-label="Un titre, un artiste" autocomplete="off" autocapitalize="sentences" enterkeyhint="search"></div>
-    <div class="bv-list"><p class="bv-lh">Les plus joués à la guitare</p>
-      ${bvTop().map((x, i) => `<button type="button" class="bv-song" style="--i:${i}" onclick="bvPickTop(${i})">${moCover({t: x.t, a: x.a}, 48, 11)}<span class="tx"><b>${esc(x.t)}</b><small>${esc(x.a)}</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`).join('')}</div>
-    ${bvSay('bv-b-m', 'Celui que tu apprends, ou que tu ne veux pas perdre. <b>Je commence sa fiche.</b>')}
-    <div class="bv-bot"><button type="button" class="bv-link" onclick="bvNoSong()">Je choisirai plus tard</button></div>`;
-}
-function bvAccSay(n) {
-  if (BV.kind === 'equipe' && !BV.touched) return 'L’équipe a déjà une fiche pour ce morceau : <b>voilà ses accords</b>. Touche-en un pour le retirer.';
-  return n ? 'Les voilà, <b>avec les doigts</b>. Touche un accord posé pour le retirer.' : 'Touche les accords du morceau, <b>dans l’ordre</b>. Sans guitare, de tête.';
-}
-function bvHAccords() {
-  const s = bvSheet(), n = bvP0(s).chords.length;
-  return `<div class="bv-hd"><h2>Et ses accords ?</h2></div>
-    <div class="bv-stage"><div class="bv-fiche">
-      <div class="bv-fh flr-head"><span class="cv">${faCover(s, bvSm() ? 44 : 52, 12)}</span><div><h2>${esc(s.title)}</h2><p>${bvArt(s)}</p></div></div>
-      <div class="bv-part"><div class="bv-chs ed" id="bv-row" aria-live="polite"></div></div>
-    </div></div>
-    <div class="bv-pad" role="group" aria-label="Les accords les plus joués">${BV_TOP.map(c => `<button type="button" onclick="bvChAdd('${c}')" aria-label="Ajouter ${c}">${c}</button>`).join('')}</div>
-    <p class="bv-fine">Il en manque ? Tu les ajouteras dans ta fiche.</p>
-    ${bvSay('bv-b-a', bvAccSay(n))}
-    <div class="bv-bot">${bvCta(n ? 'Continuer' : 'Je ne les connais pas encore', 'bvNext()', 'bv-c-a', n ? '' : 'dk')}</div>`;
 }
 function bvTrySay(t) {
   const s = bvSheet();
@@ -33091,29 +32989,6 @@ function bvHCompte() {
       <button type="button" class="sb-later" onclick="bvAcc('')">Plus tard, je reste sur ce téléphone</button>
       <p class="sb-note">Tes prises restent sur ce téléphone.</p></div></div>`;
 }
-function bvHGuitare() {
-  const s = bvSheet(), ch = bvP0(s).chords.filter(c => c.name);
-  return `<div class="bv-hd"><h2>Ta guitare<br>est à côté ?</h2></div>
-    <div class="bv-stage"><div class="bv-fiche" aria-hidden="true">
-      <div class="bv-part"><span class="bv-pn">${esc(s.title)}</span>
-        ${ch.length ? `<div class="bv-p1">${bvChords(ch)}</div>` : ''}
-        <div class="bv-p2"><div class="bv-gh rec">${BV_MED('bv-mr')}<i></i><span>ta prise, vingt secondes</span></div></div>
-      </div></div></div>
-    ${bvSay('bv-b-g', (ch.length ? 'Il manque le plus important' : 'Commence par le plus important') + ' : <b>ta prise</b>. Vingt secondes suffisent.')}
-    <div class="bv-bot" id="bv-bt-g">${bvCta('Oui, je joue vingt secondes', 'bvJoue()')}<button type="button" class="bv-sec" onclick="bvPlusTard()">Pas maintenant</button></div>`;
-}
-function bvHVisite() {   // l'appli en trois gestes, sur un seul écran : ils s'allument un par un
-  return `<div class="bv-hd"><h2>Médi,<br><em>en trois gestes.</em></h2></div>
-    <div class="bv-stage"><div class="bv-vis" data-b="${BV.vb}" aria-hidden="true">
-      <div class="bv-vc"><span class="n">1</span><div class="in"><b>Partage un tuto à Médi</b>
-        <div class="bv-flow"><span class="th">${BV_PLAY}</span>${BV_ARW}<span class="sq">${BV_SHARE}</span>${BV_ARW}<span class="sq me">${BV_MED('bv-mi')}</span>${BV_ARW}<span class="fi"><i></i><i></i><i></i></span></div></div></div>
-      <div class="bv-vc"><span class="n">2</span><div class="in"><b>Enregistre ton rythme toi-même</b><div class="bv-pl">${bvPlayerHTML()}</div></div></div>
-      <div class="bv-vc"><span class="n">3</span><div class="in"><b>Collectionne tes sons</b>
-        <div class="bv-shelf">${bvTop().slice(0, 4).map((x, i) => `<span>${moCover({t: x.t, a: x.a}, 52, 11)}${bvWave(i)}</span>`).join('')}<span class="pl">+</span></div></div></div>
-    </div></div>
-    ${bvSay('bv-b-v', BV_VIS[BV.vb])}
-    <div class="bv-bot">${bvCta(BV.vb < 3 ? 'Suivant' : 'Je fais ma première fiche', 'bvNext()', 'bv-c-v')}</div>`;
-}
 function bvHRythme() {
   const d = BV_DEMO;
   return `<div class="bv-hd"><h2>Le rythme,<br><em>enregistre-le toi-même.</em></h2><p class="bv-sub">Vingt secondes de toi qui joues, dans la fiche.</p></div>
@@ -33129,8 +33004,8 @@ function bvHBiblio() {
     ${bvSay('bv-b-l', 'Ici, c’est <b>toi qui joues</b>. Plus tu en gardes, plus elle te ressemble.')}
     <div class="bv-bot">${bvCta('Suivant', 'bvNext()')}</div>`;
 }
-const BV_HTML = {visite: bvHVisite, rythme: bvHRythme, biblio: bvHBiblio, salut: bvHSalut, question: bvHQuestion, fiche: bvHFiche, morceau: bvHMorceau, accords: bvHAccords, tuto: bvHTuto, compte: bvHCompte, guitare: bvHGuitare};
-const BV_FACE = {biblio: () => 'contente', rythme: () => 'clin', visite: () => BV.vb === 2 ? 'contente' : BV.vb === 3 ? 'clin' : 'neutre', question: () => BV.ans >= 0 ? BV_ANS[BV.ans][1] : 'curieuse', morceau: () => 'curieuse', tuto: () => BV.tried > 1 ? 'contente' : 'curieuse', compte: () => 'contente'};
+const BV_HTML = {salut: bvHSalut, tuto: bvHTuto, rythme: bvHRythme, biblio: bvHBiblio, compte: bvHCompte};
+const BV_FACE = {biblio: () => 'contente', rythme: () => 'clin', tuto: () => BV.tried > 1 ? 'contente' : 'curieuse', compte: () => 'contente'};
 
 /* ── le cadre, le passage d'un écran à l'autre, Médi qui suit ── */
 function bvShow(at) {
@@ -33166,7 +33041,7 @@ function bvGo(k, dir) {
 }
 function bvProg() {
   const el = $('bv'), p = el && el.querySelector('.bv-prog'); if (!p) return;
-  const v = BV.s + (bvNom() === 'fiche' ? (BV.beat - 1) / 3 : bvNom() === 'visite' ? (BV.vb - 1) / 3 : 0);
+  const v = BV.s;
   p.style.setProperty('--p', Math.max(0, Math.min(1, v / (BV_ORD.length - 1))).toFixed(3)); p.setAttribute('aria-valuenow', BV.s + 1);
 }
 function bvPlace(now) {   // Médi rejoint le repère de l'écran en cours (la position vient de la mise en page, pas de l'animation)
@@ -33187,10 +33062,6 @@ function bvHop() {
 function bvTell(id, html) { const b = $(id); if (!b || b.innerHTML === html) return; b.innerHTML = html; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); bvPlace(); }
 function bvNext() {
   const n = bvNom();
-  if (n === 'question') { if (BV.ans < 0) return; try { mes('accueil_q', BV_ANS[BV.ans][3]); } catch (e) {} }
-  if (n === 'fiche' && BV.beat < 3) return bvBeat(BV.beat + 1);
-  if (n === 'visite' && BV.vb < 3) return bvVis(BV.vb + 1);
-  if (n === 'accords') try { mes('accueil_accords', BV.kind, bvP0(bvSheet()).chords.length); } catch (e) {}
   if (n === 'tuto') try { mes('accueil_partage', BV.tried > 1 ? 'essaye' : 'vu'); } catch (e) {}
   let k = BV.s + 1; while (k < BV_ORD.length && !bvOk(BV_ORD[k])) k++;
   if (k >= BV_ORD.length) return bvEnd(bvSheet() ? '' : 'sans');
@@ -33199,41 +33070,15 @@ function bvNext() {
 function bvBack() {
   if (BV.s <= 0 || BV.done) return;
   if (BV.ask) { bvGo(BV.s, -1); return; }
-  if (bvNom() === 'fiche' && BV.beat > 1) return bvBeat(BV.beat - 1);
-  if (bvNom() === 'visite' && BV.vb > 1) return bvVis(BV.vb - 1);
   let k = BV.s - 1; while (k > 0 && !bvOk(BV_ORD[k])) k--;
   bvGo(k, -1);
 }
 function bvSkip() { try { mes('accueil_passe', bvNom()); } catch (e) {} bvEnd('passe'); }
 
 /* ── la question ── */
-function bvAns(i) {
-  BV.ans = i; const a = BV_ANS[i];
-  document.querySelectorAll('#bv .bv-s:not(.out) .bv-ans button').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-checked', j === i); });
-  const c = $('bv-c-q'); if (c) c.disabled = false;
-  bvFace(a[1]); bvHop(); bvTell('bv-b-q', a[2]);
-  try { son('coche'); } catch (e) {}
-}
 
 /* ── l'appli en trois gestes ── */
-function bvVis(n) {
-  BV.vb = n; const f = document.querySelector('#bv .bv-s-visite:not(.out) .bv-vis'); if (!f) return;
-  f.dataset.b = n; const c = $('bv-c-v'); if (c) c.textContent = n < 3 ? 'Suivant' : 'Je fais ma première fiche';
-  const p = f.children[n - 1]; if (p) try { p.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } catch (e) {}
-  bvFace(BV_FACE.visite()); bvHop(); bvTell('bv-b-v', BV_VIS[n]); bvProg();
-  if (n === 2) setTimeout(bvPlay, 420); else bvPlayStop(true);
-  try { son('coche'); } catch (e) {}
-}
 /* ── la fiche, en trois temps ── */
-function bvBeat(n) {
-  BV.beat = n; const f = document.querySelector('#bv .bv-s-fiche:not(.out) .bv-fiche'); if (!f) return;
-  cancelAnimationFrame(BV.raf); f.dataset.b = n;
-  const c = $('bv-c-f'); if (c) c.textContent = n < 3 ? 'Suivant' : 'Je fais la mienne';
-  const p = f.querySelector('.bv-p' + n);
-  if (p) { p.classList.remove('bv-new'); void p.offsetWidth; p.classList.add('bv-new'); try { p.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } catch (e) {} }
-  bvFace(n === 2 ? 'contente' : n === 3 ? 'clin' : 'neutre'); bvHop(); bvTell('bv-b-f', BV_BEAT[n]); bvProg();
-  if (n === 2) setTimeout(bvPlay, 420); else bvPlayStop(true);
-}
 function bvPlayStop(reset) {
   cancelAnimationFrame(BV.raf); BV.pt++;
   const w = document.querySelector('#bv .bv-s:not(.out) .bv-pl .flr-way'); if (!w) return;
@@ -33269,67 +33114,7 @@ function bvPlay() {   // la bille-médiator saute sur l'onde, comme dans la fich
 }
 
 /* ── son morceau : la fiche naît ici (vide ; avec ses accords seulement si l'équipe a déjà la fiche) ── */
-function bvInMorceau(sec) {
-  const inp = sec.querySelector('#bv-q'); if (!inp) return;
-  moAttach(inp, {onPick: (song, r) => bvMake(song, r), ownLabel: 'Mon morceau à moi'});
-  const typing = () => { sec.classList.toggle('typing', document.activeElement === inp && inp.value.trim().length >= 2); bvPlace(true); };
-  inp.addEventListener('input', typing); inp.addEventListener('focus', typing); inp.addEventListener('blur', () => setTimeout(typing, 160));
-}
-function bvPickTop(i) { const x = bvTop()[i]; if (!x) return; const k = moKey(x.t, x.a); bvMake({k, t: x.t, a: x.a, y: '', art: moArts()[k] || '', url: '', src: 'mo'}, null); }
-async function bvMake(song, r) {
-  const t = ((song || r || {}).t || '').trim(); if (!t || BV.busy || bvNom() !== 'morceau') return;
-  BV.busy = 1;
-  try {
-    const old = bvSheet();   // il change d'avis : la fiche faite juste avant par l'accueil s'en va
-    if (old && BV.kind !== 'deja') { sheets = sheets.filter(z => z.id !== old.id); try { await DB.del('sheets', old.id); } catch (e) {} }
-    const k = song ? song.k : '';
-    let sh = song ? moMine(k)[0] : sheets.find(z => z.title.trim().toLowerCase() === t.toLowerCase()), kind = 'deja';
-    if (!sh) {
-      const ci = song ? moCat(k) : -1;
-      if (ci >= 0) { sh = await catAdd(CATALOG[ci]); sh.fromCat = true; kind = 'equipe'; }
-      else { sh = newSheet_(); sh.title = titleTaken(t) ? uniqueTitle(t) : t; sh.artist = song && song.a ? song.a : '—'; sh.afinir = 1; sh.color = COLORS[sheets.length % COLORS.length][0]; sheets.push(sh); kind = 'vide'; }
-    }
-    if (song && !sh.song) { sh.song = song; try { await moArtCopy(sh.song); } catch (e) {} }
-    sh.updatedAt = Date.now(); await DB.put('sheets', clone(sh));
-    BV.id = sh.id; BV.kind = kind; BV.touched = 0;
-    try { mes('accueil_fiche', kind); } catch (e) {}
-    try { son('garde'); } catch (e) {}
-    try { renderHome(); } catch (e) {}
-    const inp = $('bv-q'); if (inp) inp.blur();
-    bvNext();
-  } finally { BV.busy = 0; }
-}
-function bvNoSong() { try { mes('accueil_fiche', 'aucune'); } catch (e) {} bvNext(); }
-
 /* ── ses accords : on les pose au doigt, dans l'ordre ; un accord posé se retire d'un toucher ── */
-function bvChRow(neuf) {
-  const s = bvSheet(), row = $('bv-row'); if (!s || !row) return;
-  const ch = bvP0(s).chords, n = ch.length;
-  row.innerHTML = ch.map((c, i) => `<button type="button" class="bv-ch${i === neuf ? ' new' : ''}" onclick="bvChDel(${i})" aria-label="Retirer ${esc(c.name)}"><b>${esc(c.name)}</b>${chordSVG(c, {size: 1.3})}</button>`).join('')
-    + Array.from({length: Math.max(0, 4 - n)}, () => '<i class="bv-ch0"></i>').join('');
-  const c = $('bv-c-a'); if (c) { c.textContent = n ? 'Continuer' : 'Je ne les connais pas encore'; c.classList.toggle('dk', !n); }
-  if (neuf != null) { const e = row.children[neuf]; try { if (e) e.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } catch (x) {} }
-}
-async function bvChSave(s) {
-  const n = bvP0(s).chords.length;
-  if (BV.kind === 'vide') { if (n) delete s.afinir; else s.afinir = 1; }   // « À finir » : seulement tant qu'elle n'a rien
-  s.updatedAt = Date.now(); try { await DB.put('sheets', clone(s)); } catch (e) {}
-}
-function bvChAdd(name) {
-  const s = bvSheet(); if (!s || bvNom() !== 'accords') return;
-  const p = bvP0(s);
-  if (p.chords.length >= BV_MAXCH) { bvFace('clin'); bvTell('bv-b-a', 'Huit, c’est déjà une belle suite. <b>Les autres, tu les ajouteras dans ta fiche.</b>'); return; }
-  p.chords.push(newChord(name)); BV.touched = 1; bvChSave(s); bvChRow(p.chords.length - 1);
-  bvFace('contente'); bvHop(); bvTell('bv-b-a', bvAccSay(p.chords.length));
-  try { son('coche'); } catch (e) {}
-}
-function bvChDel(i) {
-  const s = bvSheet(); if (!s || bvNom() !== 'accords') return;
-  const p = bvP0(s); if (!p.chords[i]) return;
-  p.chords.splice(i, 1); BV.touched = 1; bvChSave(s); bvChRow();
-  bvFace('neutre'); bvTell('bv-b-a', bvAccSay(p.chords.length));
-  try { son('decoche'); } catch (e) {}
-}
 
 /* ── son tuto : l'essai du partage (1 : « Partager » touché, 2 : Médi choisi) ── */
 function bvTry(n) {
@@ -33363,20 +33148,6 @@ function bvAcc0(how) {
 }
 
 /* ── la prise : tout de suite, ou plus tard ── */
-function bvJoue() { try { mes('accueil_guitare', 'oui'); } catch (e) {} bvEnd('joue'); }
-function bvPlusTard() {
-  try { mes('accueil_guitare', 'non'); } catch (e) {}
-  const rap = (() => { try { return (natif() || bvApercu()) && !RAP().on; } catch (e) { return false; } })();
-  if (!rap) return bvEnd('plus_tard');
-  BV.ask = 1; bvFace('curieuse'); bvHop();
-  bvTell('bv-b-g', 'Elle t’attend dans ton carnet. <b>Je te fais signe pour jouer ?</b>');
-  $('bv-bt-g').innerHTML = bvCta('Oui, fais-moi signe', 'bvRap(1)') + '<button type="button" class="bv-sec" onclick="bvRap(0)">Non merci</button>';
-}
-function bvRap(yes) {
-  try { mes('accueil_rappel', yes ? 'oui' : 'non'); } catch (e) {}
-  try { const r = RAP(); r.vu = true; rapSave(r); } catch (e) {}   // la question est posée : Médi ne la repose pas au 2e jour joué
-  bvEnd(yes ? 'rappel' : 'plus_tard');
-}
 
 /* ── la fin : l'appli, avec sa fiche ── */
 async function bvEnd(mode) {
@@ -33385,22 +33156,15 @@ async function bvEnd(mode) {
   try { mes('accueil_fin', mode || ''); } catch (e) {}
   const s = bvSheet();
   try { renderHome(); } catch (e) {}
-  try { if (s || curView === 'labo') go('home'); } catch (e) {}
-  try { if (!s && BV.v === 'e') go('home'); } catch (e) {}
-  if (mode === 'joue' && s) { try { await viewSheet(s.id); } catch (e) {} }
+  try { go('home'); } catch (e) {}   // toujours Mes fiches (le carnet vide t'attend)
   el.classList.add('bye'); setTimeout(() => el.remove(), 400);
-  if (mode === 'joue' && s) setTimeout(() => { try { bvRec(); } catch (e) {} }, 560);
-  else if (mode === 'rappel') setTimeout(() => { try { bvRapAsk(); } catch (e) {} }, 560);
-  else if (s && mode !== 'passe') setTimeout(() => toast('Ta fiche t’attend ici. Ouvre-la quand tu as ta guitare.'), 700);
+  if (s && mode !== 'passe') setTimeout(() => toast('Ta fiche t’attend ici. Ouvre-la quand tu as ta guitare.'), 700);
 }
-function bvRec() { fpRec('rh', $('pvb-0') || document.querySelector('#sv-parts .pv-block'), 0); }   // l'enregistreur de la fiche, la fiche sous les yeux (A1, 11/12)
-function bvRapAsk() { rapChoix(); }
 // le retour du téléphone : l'écran d'avant (sur le premier écran, il quitte l'appli comme partout)
 try { NAVX.unshift(['#bv:not([data-s="salut"])', () => bvBack()]); } catch (e) {}
 addEventListener('resize', () => { if ($('bv')) bvPlace(true); });
-const BV_IN = {morceau: bvInMorceau, accords: () => bvChRow(), fiche: () => { if (BV.beat === 2) setTimeout(bvPlay, 500); },
-  visite: () => { if (BV.vb === 2) setTimeout(bvPlay, 500); }, rythme: () => setTimeout(bvPlay, 650)};
-onbShow = function () {
+const BV_IN = {rythme: () => setTimeout(bvPlay, 650)};
+function onbShow() {   // l'accueil (l'ancien, 39-5, retiré le 21/12)
   const k = LS.get('gms_bv', null);
   if (k && BV_ORD.indexOf(k.s) > 0 && sheets.some(z => z.id === k.id)) { BV.id = k.id; BV.kind = k.kind || ''; bvShow(k.s); } else bvShow('salut');
 };

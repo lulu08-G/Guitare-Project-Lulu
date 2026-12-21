@@ -169,7 +169,6 @@ function atOpt(k, v) { tuto[k] = v; at.ytFor = ''; if (tuto.title && LS.get('gms
 function atExt() { at.ext = Date.now(); }
 function atLinks(i) { at.lk = at.lk === i ? -1 : i; atRenderTutos(); }
 function atPinLink(i) { const [u, l] = atLinkList[i]; atKeep(u, l); }
-function atKeyForm() { tuto.showKeys = true; go('tuto'); }
 function atRenderTutos() {
   const h = $('at-pan-t'); if (!h) return;
   if (!tuto.title) { h.innerHTML = mediBulle('neutre', 'Un morceau en tête ? Tape son titre en haut : je crée la fiche, et les tutos arrivent ici.', {size: 56, cls: 'at-medi'}); return; }
@@ -184,8 +183,8 @@ function atRenderTutos() {
   }
   o += `<div class="at-sc at-sites" style="margin-top:10px">${tutoSites().map(([n, d, u]) => `<a class="at-chip" href="${u}" target="_blank" rel="noopener" title="${esc(d)}" onclick="atExt()">${esc(n)}</a>`).join('')}</div>`;
   const key = LS.get('gms_ytkey', '');
-  o += `<div class="at-lbl"><span>Dans l’appli (YouTube)</span></div>`;
-  if (!key) o += `<div class="at-note">Pour voir les vidéos ici, <button type="button" onclick="atKeyForm()">ajoute une clé YouTube</button> (gratuite).</div>`;
+  if (key) o += `<div class="at-lbl"><span>Dans l’appli (YouTube)</span></div>`;   // 21/12 : sans clé, rien (plus de clé demandée)
+  if (!key) ;
   else if (tuto.ytLoading) o += `<div class="at-note">Chargement des vidéos…</div>`;
   else if (tuto.ytErr) o += `<div class="at-note" style="color:var(--terra)">${esc(tuto.ytErr)}</div>`;
   else if (!tuto.yt) o += `<button type="button" class="at-chip" onclick="at.ytFor='';atLoadYT()">Charger les vidéos</button>`;
