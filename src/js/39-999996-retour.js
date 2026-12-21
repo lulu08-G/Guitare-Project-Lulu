@@ -73,3 +73,15 @@ function navxSwipe(el, close) {
   new MutationObserver(() => { if (!q) q = requestAnimationFrame(scan); }).observe(document.body, {childList: true, subtree: true});
   scan();
 })();
+
+/* ── 21/12 (Lucas : « sur une fiche, retour quitte l'appli ») : le bouton retour d'Android, dans l'appli des stores.
+   Sans ce relais, le navigateur de l'appli (WebView) n'a pas d'historique géré : le retour fermait l'appli tout de suite.
+   MainActivity.java appelle gmBack(peutReculer) : true = on s'en occupe, false = on est sur Mes fiches, l'appli peut se fermer. */
+function gmBack(canBack) {
+  try {
+    if (navCloseTop()) return true;                 // une feuille, une fenêtre, une bulle : on la ferme
+    if (curView === 'home' && !edDirty()) return false;   // Mes fiches : le retour quitte l'appli, comme partout
+    if (canBack) { history.back(); return true; }   // l'écran d'avant (popstate fait le reste, y compris « Garder ma fiche ? »)
+    navTo({v: 'home'}, true); return true;           // rien derrière : Mes fiches
+  } catch (e) { console.error(e); return false; }
+}

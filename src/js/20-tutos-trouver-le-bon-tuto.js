@@ -210,7 +210,7 @@ function renderTuto() {
     <div class="tt-actions">
       <button type="button" class="btn btn-primary" onclick="tutoSearch()">${icon('search', 15)} Trouver les tutos</button>
       <button type="button" class="btn btn-ghost ${listen === 'dict' ? 'tt-live' : ''}" onclick="tutoDictate()">${icon('mic', 15)} ${listen === 'dict' ? 'Je t’écoute…' : 'Dicter le titre'}</button>
-      <button type="button" class="btn btn-ghost ${listen === 'audio' || listen === 'wait' ? 'tt-live' : ''}" onclick="tutoRecognize()">${icon('wave', 15)} ${listen === 'audio' ? 'Écoute du morceau (9 s)…' : listen === 'wait' ? 'Recherche…' : 'Reconnaître un morceau qui passe'}</button>
+      ${keys.audd ? `<button type="button" class="btn btn-ghost ${listen === 'audio' || listen === 'wait' ? 'tt-live' : ''}" onclick="tutoRecognize()">${icon('wave', 15)} ${listen === 'audio' ? 'Écoute du morceau (9 s)…' : listen === 'wait' ? 'Recherche…' : 'Reconnaître un morceau qui passe'}</button>` : ''}
     </div>
     ${mine.length ? `<div class="tt-sub">Depuis ton cahier</div><div class="filters">${mine.map(s => chip(s.title, s.artist)).join('')}</div>` : ''}
     ${recent.length ? `<div class="tt-sub">Recherches récentes</div><div class="filters">${recent.map(r => chip(r.t, r.a)).join('')}</div>` : ''}
@@ -219,14 +219,14 @@ function renderTuto() {
       <div><div class="tt-sub">Je veux apprendre</div><div class="filters">${Object.entries(T_KIND).map(([k, v]) => `<button type="button" class="filt ${tuto.kind===k?'on':''}" onclick="tutoOpt('kind','${k}')">${v.n}</button>`).join('')}</div></div>
       <div><div class="tt-sub">Langue des tutos</div><div class="filters">${Object.entries(T_LANG).map(([k, v]) => `<button type="button" class="filt ${tuto.lang===k?'on':''}" onclick="tutoOpt('lang','${k}')">${v}</button>`).join('')}</div></div>
     </div></details>
-    <button type="button" class="tt-keys-btn" onclick="tuto.showKeys=!tuto.showKeys;renderTuto()">Options avancées : vidéos YouTube dans l’appli & reconnaissance audio ${keys.yt ? '· YouTube ✓' : ''}${keys.audd ? ' · Audio ✓' : ''}</button>
+    ${IS_ADMIN ? `<button type="button" class="tt-keys-btn" onclick="tuto.showKeys=!tuto.showKeys;renderTuto()">Options avancées : vidéos YouTube dans l’appli & reconnaissance audio ${keys.yt ? '· YouTube ✓' : ''}${keys.audd ? ' · Audio ✓' : ''}</button>
     ${tuto.showKeys ? `<div class="tt-keys">
       <p class="exo-note" style="margin-top:0">Ces deux options utilisent des services externes avec <b>ta propre clé gratuite</b>. Elle reste uniquement dans ce navigateur. Sans clé, tout le reste fonctionne.</p>
       <div class="frow">
         <div class="fg"><label>Clé YouTube Data API v3</label><input type="text" id="tt-ytkey" value="${esc(keys.yt)}" placeholder="AIza…"><div class="exo-note">À créer gratuitement sur <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener" style="color:var(--gold2)">Google Cloud Console</a> → activer « YouTube Data API v3 » → Identifiants → Clé API.</div></div>
         <div class="fg"><label>Jeton AudD (reconnaissance audio)</label><input type="text" id="tt-audd" value="${esc(keys.audd)}" placeholder="jeton AudD"><div class="exo-note">Jeton gratuit pour un usage léger sur <a href="https://audd.io" target="_blank" rel="noopener" style="color:var(--gold2)">audd.io</a>. Sinon, utilise <a href="https://www.shazam.com" target="_blank" rel="noopener" style="color:var(--gold2)">Shazam</a> puis tape le titre.</div></div>
       </div>
-      <button type="button" class="btn btn-primary btn-sm" onclick="tutoSaveKeys()">Enregistrer</button></div>` : ''}
+      <button type="button" class="btn btn-primary btn-sm" onclick="tutoSaveKeys()">Enregistrer</button></div>` : ''}` : ''}   <!-- 21/12 : clés seulement avec ?admin -->
   </div>`;
 
   if (!tuto.show) {
@@ -268,8 +268,7 @@ function renderTuto() {
   host.innerHTML = h;
 }
 function tutoYTHTML(key) {
-  if (!key) return `<div class="exo-vis" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px;font-size:13px;color:var(--cream2);line-height:1.6">Avec une clé YouTube gratuite, les meilleurs tutos s’affichent <b>ici</b>, avec miniatures, et se regardent sans quitter l’appli.</div>
-    <button type="button" class="btn btn-ghost btn-sm" onclick="tuto.showKeys=true;renderTuto();window.scrollTo({top:0,behavior:'smooth'})">Ajouter ma clé</button></div>`;
+  if (!key) return '';   // 21/12 : plus de clé YouTube demandée
   if (tuto.ytLoading) return '<div class="exo-vis exo-note">Chargement des vidéos…</div>';
   if (tuto.ytErr) return `<div class="exo-vis exo-note" style="color:var(--terra)">${esc(tuto.ytErr)}</div>`;
   if (!tuto.yt) return `<button type="button" class="btn btn-ghost btn-sm" onclick="tutoLoadYT()">Charger les vidéos</button>`;

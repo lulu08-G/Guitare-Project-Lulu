@@ -5,7 +5,7 @@
    - La fiche en image : dessinée ici (titre, accords en doigtés, la note, Médi en signature), puis le menu Partager
      du téléphone (ou un téléchargement sur PC) ;
    - La fiche en PDF : la fenêtre « Mon carnet » (printOne) ;
-   - Le lien de la fiche : bientôt, avec les comptes (grisé).
+   - (21/12 : « Le lien de la fiche · Bientôt » retiré ; il reviendra avec le partage entre amis.)
    Rien n'est envoyé chez nous : tout est fabriqué dans le téléphone. */
 const SH_IC = {
   // 03/12 (Lucas, maquette 3) : Médi qui sort d'une boîte ouverte, à la place de la flèche habituelle
@@ -34,7 +34,6 @@ function shOpen(e) {
     ${opt('vid', 'Ma prise en vidéo', nt ? 'Pour TikTok, Reels, Shorts · accords à l’écran' : 'Enregistre d’abord une prise dans la fiche', 'shClose();shvOpen()', !nt)}
     ${opt('img', 'La fiche en image', 'Pour WhatsApp, un ami, une story', 'shImage()')}
     ${opt('pdf', 'La fiche en PDF', 'À imprimer, comme « Mon carnet »', 'shClose();printOne()')}
-    ${opt('link', 'Le lien de la fiche', 'Bientôt, avec les comptes', '', true)}
     <button type="button" class="sh-x" onclick="shClose()">Fermer</button></div>`;
   m.classList.add('on');
 }

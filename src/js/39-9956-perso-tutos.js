@@ -92,7 +92,7 @@ function ftGo() { FT.res = {}; ftSearch(); }
 async function ftSearch() {
   const k = FT.tab; if (FT.res[k] || k === 'tt' || k === 'ig') { ftDraw(); return; }
   const key = LS.get('gms_ytkey', '');
-  if (!key) { FT.res[k] = {nokey: true}; ftDraw(); return; }   // pour de vrai (29/11) : plus d'exemples pour YouTube, il faut la clé
+  if (!key) { FT.res[k] = {nokey: true}; ftDraw(); return; }   // sans clé (tout le monde) : chercher dans YouTube puis Partager › Médi
   FT.load = k; ftDraw();
   try {
     const q = FT.q + (k === 'sh' ? ' #shorts' : '');
@@ -112,9 +112,7 @@ function ftResHTML() {
   if (FT.load === k) return ftSaid('Je cherche…');
   const r = FT.res[k]; if (!r) return '';
   const paste = `<p class="ft-or">Tu as déjà le lien d’une vidéo ?</p><div class="ft-key"><input id="ft-lnk" type="url" inputmode="url" placeholder="Colle un lien YouTube" autocomplete="off" onkeydown="if(event.key==='Enter')ftLink()"><button type="button" onclick="ftLink()">Voir</button></div>`;
-  if (r.nokey) return ftSaid(r.err ? 'YouTube refuse la clé. Vérifie-la, ou colles-en une autre.' : 'Pour chercher sur YouTube ici, il me faut ta clé YouTube (gratuite). Tu la colles une fois, je m’en souviens.')
-    + `<div class="ft-key"><input id="ft-key" placeholder="Ta clé YouTube (AIza…)" autocomplete="off" spellcheck="false" value="${esc(LS.get('gms_ytkey', ''))}" onkeydown="if(event.key==='Enter')ftKey()"><button type="button" onclick="ftKey()">OK</button></div>
-    <a class="ft-how" href="https://developers.google.com/youtube/v3/getting-started" target="_blank" rel="noopener">Comment avoir une clé YouTube ?</a>` + paste;
+  if (r.nokey) return vSocialPanel(k, FT.q, 'ftLink', 'ft-lnk');   // 21/12 : plus de clé YouTube demandée
   if (r.off) return ftSaid('Pas de réseau : je ne peux pas chercher sur YouTube.') + paste;
   if (r.err) return ftSaid('YouTube ne répond pas (' + esc(r.err) + '). Réessaie dans un instant.') + paste;
   FT.list = r.list;
@@ -123,7 +121,6 @@ function ftResHTML() {
   if (k === 'sh') return `<div class="ft-grid">${r.list.map((v, j) => `<button type="button" class="ft-gi" onclick="ftPick(${j})">${ftTh(v)}<span>${esc(v.t)}</span></button>`).join('')}</div>` + note;
   return r.list.map((v, j) => ftRow(v, `ftPick(${j})`)).join('') + note;
 }
-function ftKey() { const v = ($('ft-key').value || '').trim(); if (!v) return; LS.set('gms_ytkey', v); FT.res = {}; ftSearch(); }
 /* 02/12 (testeurs) : un lien collé s'appelait « Vidéo YouTube · YouTube ». On demande le vrai titre et la chaîne à YouTube
    (oEmbed, sans clé), puis à noembed.com en secours ; sans réseau, on garde l'ancien nom. */
 const YT_META = {}, YT_TRIED = new Set();

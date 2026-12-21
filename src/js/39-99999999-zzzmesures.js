@@ -41,7 +41,6 @@ function mesTog(b) { const off = !mesOff(); LS.set('gms_nomes', off); if (off) M
 { const _s = saveSheet; saveSheet = async function () { let neuve = false; try { neuve = !!draft && !sheets.some(s => s.id === draft.id); } catch (e) {} const n0 = sheets.length, r = await _s.apply(this, arguments); try { if (neuve ? sheets.length > n0 : true) mes('fiche_gardee', neuve ? 'neuve' : 'modif', sheets.length); } catch (e) {} return r; }; }
 { const _d = delSheet; delSheet = async function () { const n0 = sheets.length, r = await _d.apply(this, arguments); if (sheets.length < n0) mes('fiche_supprimee', '', sheets.length); return r; }; }
 { const _v = viewSheet; viewSheet = async function () { mes('fiche_ouverte'); return _v.apply(this, arguments); }; }
-{ const _o = onbEnd; onbEnd = function () { mes('accueil_fin'); return _o.apply(this, arguments); }; }
 { const _p = DB.put; DB.put = function (st, o) { try { if (st === 'media' && o && !MES.rest) mes('prise', /^video/.test(o.type || '') ? 'video' : 'audio'); } catch (e) {} return _p.apply(this, arguments); }; }
 { const _r = restoreBackup; restoreBackup = async function () { MES.rest = 1; try { return await _r.apply(this, arguments); } finally { MES.rest = 0; } }; }
 { const _b = backupAll; backupAll = async function () { mes('sauvegarde', '', sheets.length); return _b.apply(this, arguments); }; }
