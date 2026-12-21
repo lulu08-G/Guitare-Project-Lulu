@@ -9127,7 +9127,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '8dd86d62';
+const GM_VER = 'd0d1cfce';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 function erApp() {
@@ -26276,6 +26276,18 @@ function navxSwipe(el, close) {
   new MutationObserver(() => { if (!q) q = requestAnimationFrame(scan); }).observe(document.body, {childList: true, subtree: true});
   scan();
 })();
+
+/* ── 21/12 (Lucas : « sur une fiche, retour quitte l'appli ») : le bouton retour d'Android, dans l'appli des stores.
+   Sans ce relais, le navigateur de l'appli (WebView) n'a pas d'historique géré : le retour fermait l'appli tout de suite.
+   MainActivity.java appelle gmBack(peutReculer) : true = on s'en occupe, false = on est sur Mes fiches, l'appli peut se fermer. */
+function gmBack(canBack) {
+  try {
+    if (navCloseTop()) return true;                 // une feuille, une fenêtre, une bulle : on la ferme
+    if (curView === 'home' && !edDirty()) return false;   // Mes fiches : le retour quitte l'appli, comme partout
+    if (canBack) { history.back(); return true; }   // l'écran d'avant (popstate fait le reste, y compris « Garder ma fiche ? »)
+    navTo({v: 'home'}, true); return true;           // rien derrière : Mes fiches
+  } catch (e) { console.error(e); return false; }
+}
 /* ═══════ Avant la sortie (bêta, 03/12, choix de Lucas sur https://claude.ai/artifact/8TSBuLrrmDLHpG1ACXnExP) ═══════
    13 : une bulle de Médi (notification) s'efface dès qu'une feuille s'ouvre (réglages, défis, choisir son Médi…).
    11 : l'accordeur n'a plus l'ancien bandeau de Répét' (« Débloque ton jeu », Murs / Suites / Rythmes, ancien bouton).
