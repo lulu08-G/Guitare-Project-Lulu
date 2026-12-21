@@ -42,19 +42,21 @@ function pfeMount() {
 }
 // appui long → glisser ; un toucher court garde son action
 function pfeHold(el, pin, tap) {
-  let t = 0, drag = null, sx = 0, sy = 0;
+  let t = 0, drag = null, sx = 0, sy = 0, down = false;
   el.addEventListener('contextmenu', e => e.preventDefault());
   el.addEventListener('dragstart', e => e.preventDefault());
   el.addEventListener('touchmove', e => { if (drag) e.preventDefault(); }, {passive: false});
   el.addEventListener('pointerdown', e => {
-    if (e.button) return; sx = e.clientX; sy = e.clientY; const id = e.pointerId;
-    t = setTimeout(() => { try { el.setPointerCapture(id); } catch (_) {} drag = pfeStart(el, pin, e); }, 380);
+    if (e.button) return; sx = e.clientX; sy = e.clientY; const id = e.pointerId; down = e.pointerType === 'mouse';
+    // 21/12 (Lucas : « il faut maintenir vachement longtemps ») : 0,2 s au doigt ; à la souris, glisser suffit
+    t = setTimeout(() => { try { el.setPointerCapture(id); } catch (_) {} drag = pfeStart(el, pin, e); }, 200);
   });
   el.addEventListener('pointermove', e => {
+    if (!drag && down && e.buttons === 1 && Math.hypot(e.clientX - sx, e.clientY - sy) > 6) { clearTimeout(t); down = false; try { el.setPointerCapture(e.pointerId); } catch (_) {} drag = pfeStart(el, pin, e); }
     if (!drag) { if (Math.hypot(e.clientX - sx, e.clientY - sy) > 10) clearTimeout(t); return; }
     e.preventDefault(); drag.move(e);
   });
-  const end = e => { clearTimeout(t); if (drag) { const d = drag; drag = null; el._moved = true; d.end(e); setTimeout(() => { el._moved = false; }, 50); } };
+  const end = e => { clearTimeout(t); down = false; if (drag) { const d = drag; drag = null; el._moved = true; d.end(e); setTimeout(() => { el._moved = false; }, 50); } };
   el.addEventListener('pointerup', end); el.addEventListener('pointercancel', () => { clearTimeout(t); if (drag) { drag.end(null); drag = null; } });
   el.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (el._moved) return; tap && tap(e); }, true);
 }
