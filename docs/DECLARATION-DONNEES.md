@@ -1,0 +1,69 @@
+# La déclaration « Sécurité des données » du Play Store (préparée le 21/12/2026)
+
+À recopier dans la Play Console : **Règles et programmes › Contenu de l'appli › Sécurité des données**.
+Les réponses suivent l'ordre des écrans. Vérifié dans le code le 21/12 (ce qui part du téléphone, vers où).
+
+> Si l'appli change (Médi+, pubs, partage entre amis…), **la déclaration doit être mise à jour avant la mise à jour de l'appli.**
+
+## Avant de commencer : deux adresses à donner
+
+| Où dans la Play Console | Adresse |
+|---|---|
+| Contenu de l'appli › Règles de confidentialité | `https://lulu08-g.github.io/Guitare-Project-Lulu/confidentialite.html` |
+| Sécurité des données › lien de suppression du compte | `https://lulu08-g.github.io/Guitare-Project-Lulu/supprimer-compte.html` |
+
+Ouvre les deux sur ton téléphone avant : elles doivent s'afficher (GitHub Pages).
+
+## Écran 1 · Collecte et sécurité des données
+
+| Question | Réponse |
+|---|---|
+| Votre application collecte-t-elle ou partage-t-elle certains des types de données utilisateur requis ? | **Oui** |
+| Toutes les données utilisateur collectées par votre application sont-elles chiffrées en transit ? | **Oui** (tout passe en HTTPS) |
+| Quelles méthodes de création de compte votre application prend-elle en charge ? | **OAuth** (Google) **et** « Nom d'utilisateur et autre méthode d'authentification » (e-mail + code à 6 chiffres, sans mot de passe) |
+| Lien pour supprimer le compte | l'adresse `supprimer-compte.html` ci-dessus |
+| Proposez-vous aux utilisateurs un moyen de demander la suppression de certaines de leurs données sans supprimer leur compte ? | **Oui** (supprimer une fiche l'efface aussi du serveur) — question facultative, « Non » est accepté aussi |
+
+## Écran 2 · Types de données (cocher seulement ceux-ci)
+
+| Catégorie › type | Pourquoi on l'a |
+|---|---|
+| Infos personnelles › **Adresse e-mail** | connexion (compte facultatif) |
+| Infos personnelles › **Nom** | donné par Google à la connexion (gardé par Supabase, jamais affiché) |
+| Infos personnelles › **ID utilisateur** | l'identifiant du compte, pour ranger tes fiches sur le serveur |
+| Photos et vidéos › **Photos** | la photo de pochette d'une fiche, copiée avec la fiche si on a un compte |
+| Activité dans l'appli › **Interactions avec l'appli** | les mesures anonymes (écrans ouverts, fiche gardée…) |
+| Activité dans l'appli › **Historique des recherches dans l'appli** | le titre tapé part chez Apple Music pour trouver le morceau |
+| Activité dans l'appli › **Autres contenus générés par l'utilisateur** | les fiches (titres, accords, notes, liens de tutos), copiées sur le compte |
+| Infos et performances de l'appli › **Journaux de plantage** | la remontée des bugs |
+| Infos et performances de l'appli › **Diagnostics** | avec un bug : la version, l'écran, « android » |
+
+**Ne pas cocher** : position, contacts, finances, santé, messages, **audio** (les prises et le micro restent sur le téléphone), **vidéos** (idem), fichiers, agenda, identifiants de l'appareil (aucun), navigation web.
+
+## Écran 3 · Pour chaque type coché
+
+Pour **tous** : « Collectées » oui, « **Partagées** » **non** (personne d'autre ne les reçoit : Supabase est notre prestataire, ça ne compte pas comme un partage ; la recherche chez Apple est faite à ta demande, exemption « action de l'utilisateur »), « Traitées de manière éphémère » **non**.
+
+| Type | Obligatoire ou facultative ? | Pourquoi (cases) |
+|---|---|---|
+| Adresse e-mail | Facultative | Gestion du compte |
+| Nom | Facultative | Gestion du compte |
+| ID utilisateur | Facultative | Fonctionnement de l'appli, Gestion du compte |
+| Photos | Facultative | Fonctionnement de l'appli |
+| Interactions avec l'appli | Facultative (on les coupe dans Confidentialité) | Analyses |
+| Historique des recherches dans l'appli | Facultative | Fonctionnement de l'appli |
+| Autres contenus générés par l'utilisateur | Facultative | Fonctionnement de l'appli |
+| Journaux de plantage | **Obligatoire** | Analyses |
+| Diagnostics | **Obligatoire** | Analyses |
+
+## Ce qui n'est pas à déclarer, et pourquoi
+
+- **Les prises audio / vidéo, le micro, la caméra** : tout reste sur le téléphone (l'accordeur analyse le son sur place). Ce qui ne quitte pas le téléphone n'est pas « collecté ».
+- **Les vidéos YouTube, TikTok, Instagram** : ce sont les lecteurs de ces sites, avec leurs règles (dit dans la page Confidentialité).
+- **Partager une vidéo, une image ou un PDF** : c'est toi qui l'envoies, par le menu Partager du téléphone.
+- **Les rappels, la vibration, l'impression** : sur le téléphone.
+
+## Avant d'envoyer l'AAB (rappel, déjà dans `docs/AVANT-SORTIE.md`)
+
+- Le **mode test** doit être éteint dans l'AAB : le micro de débug (`?beta`) envoie des sons vers GitHub ; il n'est pas déclaré ici.
+- Coordonnées du développeur dans la Play Console : l'adresse e-mail de contact se met **dans la Play Console**, jamais dans le dépôt.
