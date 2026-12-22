@@ -286,11 +286,19 @@ try { koHub(); } catch (e) {}
 
 /* ── Découvrir : les versions publiques des autres sur la page d'un morceau ; l'ami derrière un lien d'invitation ── */
 { const _o = dvvOpen; dvvOpen = function (i) { const v = DVV_REG.get(i); if (v && v.kind === 'ko') return koFiche(v.who.n, koReg(v.fid)); return _o.apply(this, arguments); }; }
-{ const _s = dvvSong; dvvSong = function (s) { const x = _s.apply(this, arguments); try { koSong(s.k || moKey(s.t, s.a)); } catch (e) {} return x; }; }
-async function koSong(sk) { if (!koReady() || !sk) return; let l; try { l = await koRpc('fiches_du_morceau', {p_cle: sk}); } catch (e) { return; }
-  if (DVV.sk !== sk || !$('dvv-list') || !Array.isArray(l) || !l.length) return;
-  l.forEach(r => { const f = koFC(r), n = koPs(r.pseudo); if (f && n && !DVV.vers.some(v => v.kind === 'ko' && v.fid === f.id && v.who.n === n)) DVV.vers.push({kind: 'ko', who: {n, st: koSt(r.medi)}, fid: f.id, ti: 'La version de ' + n, sub: f.artiste, ch: f.ch, lk: 0, pr: 0}); });
-  const so = document.querySelector('#ds-song .dvv-soon'); if (so) so.remove(); dvvList(); }
+{ const _s = dvvSong; dvvSong = function (s) { const re = KO.re; KO.re = 0; if (!re) KO.vc = null; const x = _s.apply(this, arguments); if (!re) try { koSong(s.k || moKey(s.t, s.a), s); } catch (e) {} return x; }; }
+{ const _v = dvvVersions; dvvVersions = function (sk) { const l = _v.apply(this, arguments); return KO.vc && KO.vc.sk === sk ? l.concat(KO.vc.l) : l; }; }
+// 23/12 (Lucas) : tes amis en haut (après Médi et ta version), avant les inconnus
+const koEst = v => v.kind === 'ko' && koFr().some(u => u.n === v.who.n);
+{ const _t = dvvSorted; dvvSorted = function () { const l = _t.apply(this, arguments); if (DVV.mode !== 'lk') return l; const h = v => v.kind === 'medi' ? 0 : v.kind === 'me' ? 1 : koEst(v) ? 2 : 3; return l.slice().sort((a, b) => h(a) - h(b)); }; }
+{ const _c = dvvCard; dvvCard = function (v) { const h = _c.apply(this, arguments); return koEst(v) ? h.replace('</b></span>', '</b><span class="dvv-moi">dans tes amis</span></span>') : h; }; }
+async function koSong(sk, s) { if (!koReady() || !sk) return; let l; try { l = await koRpc('fiches_du_morceau', {p_cle: sk}); } catch (e) { return; }
+  const ov = $('ds-song'); if (DVV.sk !== sk || !ov || ov.classList.contains('off') || !Array.isArray(l) || !l.length) return;
+  const n0 = []; l.forEach(r => { const f = koFC(r), n = koPs(r.pseudo); if (f && n && !n0.some(v => v.fid === f.id && v.who.n === n)) n0.push({kind: 'ko', who: {n, st: koSt(r.medi)}, fid: f.id, ti: 'La version de ' + n, sub: f.artiste, ch: f.ch, lk: 0, pr: 0}); });
+  if (!n0.length) return; KO.vc = {sk, l: n0};
+  // un morceau que ni Médi ni toi n'avez : la page disait « Personne ne l'a encore écrite » et ces versions ne s'affichaient pas (corrigé le 23/12)
+  KO.re = 1; try { ov.querySelectorAll('.dvs-dock').forEach(e => e.remove()); dvvSong({...s, k: sk}); } finally { KO.re = 0; }
+  ov.querySelectorAll('.dvv-soon').forEach(e => e.remove()); }
 function koBoot() {
   try { const q = new URLSearchParams(location.search), a = koPs((q.get('ami') || '').toLowerCase()); if (a) { LS.set('gms_ko_inv', a); history.replaceState(null, '', location.pathname); if (!q.has('ici')) invAppli(a); } } catch (e) {}
   koInvGo();
