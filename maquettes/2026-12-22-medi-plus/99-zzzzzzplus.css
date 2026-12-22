@@ -43,3 +43,4 @@ button.pls-cd{cursor:pointer}.pls-a2{display:flex;flex-direction:column;gap:10px
 .dp-ov .pls-cd,.dp-ov .pls-bt.gr{background:var(--card3)}
 @media(max-width:380px){#pls.p2 h2{font-size:21px}#pls.p2 .pls-b{gap:9px}.pls-t{font-size:13px}.pls-t td,.pls-t th{padding:6px 4px}}
 @media(max-height:700px){#pls.p2 .pls-xx{margin-bottom:-8px}}
+#pls.p2 .pls-bt.or{position:sticky;bottom:0;z-index:2;flex:none;box-shadow:0 0 0 10px var(--bg)}

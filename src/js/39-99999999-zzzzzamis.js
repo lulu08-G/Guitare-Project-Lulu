@@ -165,7 +165,7 @@ async function koBlocked() { let l = []; try { l = await koRpc('blocages_liste')
 
 /* ── la fiche de quelqu'un s'ouvre dans la même vue de lecture que les miennes : koFiche, dans 39-99999999-zzzzzzprises.js ── */
 async function koAdd() { const src = KO.sheet; if (!src) return; const s = sheetClean(src), now = Date.now(); s.id = uid(); s.createdAt = now; s.updatedAt = now; s.media = []; s.de = koPs(KO.from);
-  sheets.push(s); await DB.put('sheets', s); mes('fiche_ami_ajoutee'); const b = $('ko-add'); if (b) { b.disabled = true; b.innerHTML = DVV_OK + 'Dans ton carnet'; }
+  sheets.push(s); await DB.put('sheets', s); mes('fiche_ajoutee', 'ami', sheets.length); const b = $('ko-add'); if (b) { b.disabled = true; b.innerHTML = DVV_OK + 'Dans ton carnet'; }
   toast('Elle est dans ton carnet. Change ce que tu veux, la sienne ne bouge pas.', false, async () => { sheets = sheets.filter(z => z.id !== s.id); await DB.del('sheets', s.id); const b2 = $('ko-add'); if (b2) { b2.disabled = false; b2.innerHTML = DVV_CARNET + 'Ajouter à mon carnet'; } }); }
 
 /* ── Privée / Amis / Publique : la pastille sous le titre de la fiche (elle ouvre trois lignes expliquées) ── */

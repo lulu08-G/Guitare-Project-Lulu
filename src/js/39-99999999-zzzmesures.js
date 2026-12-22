@@ -3,7 +3,7 @@
    la liste ci-dessous + l'écran, la version, le type d'appareil, la semaine d'installation et le nombre de jours depuis
    (pour voir si les gens reviennent sans les suivre un par un). Envoi par lots, en arrière-plan, vers la table Supabase
    « mesures » (mesure_envoyer). Se coupe dans Confidentialité (gms_nomes). Ajouter une mesure : mes('nom', 'détail', nombre).
-   Noms : tuto_cherche (yt | tt | ig), tuto_lien, tuto_sans (Créer avec un tuto, 39-9958), ouverture, vue, accueil_fin, fiche_ouverte, fiche_gardee (neuve | modif), fiche_supprimee, prise (audio | video),
+   Noms : tuto_cherche (yt | tt | ig), tuto_lien, tuto_sans (Créer avec un tuto, 39-9958), ouverture, vue, accueil_fin, fiche_ouverte, fiche_gardee (neuve | modif), fiche_supprimee, fiche_ajoutee (equipe | ami, nombre = taille du carnet ; 22/12, pour régler la part gratuite), prise (audio | video),
    partage_recu (youtube | tiktok | instagram | fichier | lien), partage_choix (dans | nouvelle | vide), envoi (png | mp4…),
    pdf, sauvegarde. ═══ */
 const MES = {q: [], t: 0, vue: ''};
@@ -39,6 +39,7 @@ function mesTog(b) { const off = !mesOff(); LS.set('gms_nomes', off); if (off) M
 /* les points de mesure : on enveloppe ce qui existe, rien ne change pour la personne */
 { const _g = go; go = function (v) { const r = _g.apply(this, arguments); try { if (typeof v === 'string' && v !== MES.vue) { MES.vue = v; mes('vue', v); } } catch (e) {} return r; }; }
 { const _s = saveSheet; saveSheet = async function () { let neuve = false; try { neuve = !!draft && !sheets.some(s => s.id === draft.id); } catch (e) {} const n0 = sheets.length, r = await _s.apply(this, arguments); try { if (neuve ? sheets.length > n0 : true) mes('fiche_gardee', neuve ? 'neuve' : 'modif', sheets.length); } catch (e) {} return r; }; }
+[['dsAdd', 'equipe']].forEach(([f, d]) => { const _a = window[f]; if (typeof _a === 'function') window[f] = async function () { const n0 = sheets.length, r = await _a.apply(this, arguments); if (sheets.length > n0) mes('fiche_ajoutee', d, sheets.length); return r; }; });
 { const _d = delSheet; delSheet = async function () { const n0 = sheets.length, r = await _d.apply(this, arguments); if (sheets.length < n0) mes('fiche_supprimee', '', sheets.length); return r; }; }
 { const _v = viewSheet; viewSheet = async function () { mes('fiche_ouverte'); return _v.apply(this, arguments); }; }
 { const _p = DB.put; DB.put = function (st, o) { try { if (st === 'media' && o && !MES.rest) mes('prise', /^video/.test(o.type || '') ? 'video' : 'audio'); } catch (e) {} return _p.apply(this, arguments); }; }
