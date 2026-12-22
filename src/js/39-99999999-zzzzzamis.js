@@ -182,7 +182,7 @@ async function koVisSet(id, v) { const s = sheets.find(x => x.id === id); if (!s
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-kv]'); if (!b) return; e.stopPropagation(); e.preventDefault(); koVisAsk(b.dataset.kv); }, true);
 { const _h = flrHead; flrHead = function (s) { const x = _h.apply(this, arguments); try { const t = document.querySelector('#flr-head .flr-ht'); if (t && koOn() && s && s.id && sheets.some(z => z.id === s.id) && !t.querySelector('[data-kv]')) t.insertAdjacentHTML('beforeend', koPP(s.id)); } catch (e) {} return x; }; }
 /* ce qui part : la fiche sans ses prises, sans sa photo de pochette */
-function koStrip(s) { const c = JSON.parse(JSON.stringify(s)); delete c.media; delete c.xcal; delete c.vis; delete c.afinir; delete c.de; if (c.song) { delete c.song.ph; }
+function koStrip(s) { const c = JSON.parse(JSON.stringify(s)); delete c.media; delete c.xcal; delete c.vis; delete c.afinir; delete c.de; if (c.song) { const d = c.song.artD || '', ph = !!c.song.ph || (d.startsWith('data:') && !moCvPick(c.song).ap); delete c.song.ph; if (d && !MO_AP.test(d)) delete c.song.artD; if (ph) c._ph = 1; }   // la pochette d'Apple choisie part, sa photo à lui jamais (_ph : il en avait une)
   (c.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); c._acc = dvvChords(s).slice(0, 12); c._cle = moKey(s.title || '', s.artist || ''); return c; }
 function koQueue(id) { if (!koOn()) return; KO.q[id] = 1; LS.set('gms_ko_q', KO.q); clearTimeout(KO.ft); KO.ft = setTimeout(koFlush, 1500); }
 async function koFlush() {
@@ -299,5 +299,7 @@ function koInvGo() {   // l'ami derrière un lien d'invitation : son profil, dè
   if (!koOn()) return; koLoad(2).then(() => { const a = LS.get('gms_ko_inv', ''); if (a) { LS.set('gms_ko_inv', ''); koProf(a); } });
 }
 setTimeout(koBoot, 1800);
+// 22/12 : avant ce jour, une photo de pochette partait avec la fiche partagée (jamais affichée chez les autres) ; on renvoie ces fiches une fois, sans elle
+setTimeout(() => { try { if (!koOn() || LS.get('gms_ko_ph', 0)) return; if (!koReady()) return; sheets.forEach(s => { if (koVisOf(s) !== 'prv' && s.song && String(s.song.artD || '').startsWith('data:')) koQueue(s.id); }); LS.set('gms_ko_ph', 1); } catch (e) {} }, 6000);
 /* les partages comptent pour un badge */
 { const _s = shSend; shSend = async function () { const r = await _s.apply(this, arguments); try { if (r !== false) LS.set('gms_npart', (+LS.get('gms_npart', 0) || 0) + 1); } catch (e) {} return r; }; }

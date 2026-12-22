@@ -9410,7 +9410,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '67c43e5c';
+const GM_VER = '3ee1cfc0';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 // nos essais : un serveur local, ou l'émulateur de GitHub. L'appli Android aussi s'appelle « localhost » : elle, elle envoie (22/12)
@@ -21849,7 +21849,7 @@ function dfVal(k) {
   const s = dfSt();
   if (k === 'jours') return Math.max(dfStreak(), s.best || 0);
   if (k === 'fiches') return sheets.filter(x => !x._ko && !dfFromCat(x)).length;
-  if (k === 'prises') return sheets.reduce((a, x) => a + (x.media || []).length + (x.parts || []).reduce((b, p) => b + (p.rec ? 1 : 0) + (p.recAlt || []).length, 0), 0);
+  if (k === 'prises') return sheets.reduce((a, x) => a + (x.media || []).length + (x.parts || []).reduce((b, p) => b + (p.rec && !p.rec.de ? 1 : 0) + (p.recAlt || []).length, 0), 0);
   if (k === 'ajout') return sheets.filter(x => !x._ko && dfFromCat(x)).length;
   if (k === 'aime') return (LS.get('gms_likes', []) || []).length;
   if (k === 'acc') return s.acc || 0;
@@ -30938,7 +30938,7 @@ function derives() {
   return {
     fiches: sheets.filter(ficheAMoi).length,
     prises: sheets.reduce((a, s) => a + (s.media || []).filter(estPrise).length, 0) + cof,
-    rythmes: sheets.reduce((a, s) => a + (s.parts || []).reduce((b, p) => b + (p.rec ? 1 : 0) + (Array.isArray(p.recAlt) ? p.recAlt.length : 0), 0), 0),
+    rythmes: sheets.reduce((a, s) => a + (s._ko ? [] : s.parts || []).reduce((b, p) => b + (p.rec && !p.rec.de ? 1 : 0) + (Array.isArray(p.recAlt) ? p.recAlt.length : 0), 0), 0),
     partages: E.npar, aimes: (LS.get('gms_likes', []) || []).length
   };
 }
@@ -34194,7 +34194,7 @@ async function koVisSet(id, v) { const s = sheets.find(x => x.id === id); if (!s
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-kv]'); if (!b) return; e.stopPropagation(); e.preventDefault(); koVisAsk(b.dataset.kv); }, true);
 { const _h = flrHead; flrHead = function (s) { const x = _h.apply(this, arguments); try { const t = document.querySelector('#flr-head .flr-ht'); if (t && koOn() && s && s.id && sheets.some(z => z.id === s.id) && !t.querySelector('[data-kv]')) t.insertAdjacentHTML('beforeend', koPP(s.id)); } catch (e) {} return x; }; }
 /* ce qui part : la fiche sans ses prises, sans sa photo de pochette */
-function koStrip(s) { const c = JSON.parse(JSON.stringify(s)); delete c.media; delete c.xcal; delete c.vis; delete c.afinir; delete c.de; if (c.song) { delete c.song.ph; }
+function koStrip(s) { const c = JSON.parse(JSON.stringify(s)); delete c.media; delete c.xcal; delete c.vis; delete c.afinir; delete c.de; if (c.song) { const d = c.song.artD || '', ph = !!c.song.ph || (d.startsWith('data:') && !moCvPick(c.song).ap); delete c.song.ph; if (d && !MO_AP.test(d)) delete c.song.artD; if (ph) c._ph = 1; }   // la pochette d'Apple choisie part, sa photo à lui jamais (_ph : il en avait une)
   (c.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); c._acc = dvvChords(s).slice(0, 12); c._cle = moKey(s.title || '', s.artist || ''); return c; }
 function koQueue(id) { if (!koOn()) return; KO.q[id] = 1; LS.set('gms_ko_q', KO.q); clearTimeout(KO.ft); KO.ft = setTimeout(koFlush, 1500); }
 async function koFlush() {
@@ -34311,6 +34311,8 @@ function koInvGo() {   // l'ami derrière un lien d'invitation : son profil, dè
   if (!koOn()) return; koLoad(2).then(() => { const a = LS.get('gms_ko_inv', ''); if (a) { LS.set('gms_ko_inv', ''); koProf(a); } });
 }
 setTimeout(koBoot, 1800);
+// 22/12 : avant ce jour, une photo de pochette partait avec la fiche partagée (jamais affichée chez les autres) ; on renvoie ces fiches une fois, sans elle
+setTimeout(() => { try { if (!koOn() || LS.get('gms_ko_ph', 0)) return; if (!koReady()) return; sheets.forEach(s => { if (koVisOf(s) !== 'prv' && s.song && String(s.song.artD || '').startsWith('data:')) koQueue(s.id); }); LS.set('gms_ko_ph', 1); } catch (e) {} }, 6000);
 /* les partages comptent pour un badge */
 { const _s = shSend; shSend = async function () { const r = await _s.apply(this, arguments); try { if (r !== false) LS.set('gms_npart', (+LS.get('gms_npart', 0) || 0) + 1); } catch (e) {} return r; }; }
 /* ═══ Les prises partagées avec ses amis (22/12, choix de Lucas sur https://claude.ai/artifact/SQ8SV1gh364ap9NjvfeAw8)
@@ -34350,7 +34352,7 @@ async function kzGetBlob(path) { if (!KZ_PATH.test(path)) return null; if (KZ.bl
 /* ── ce qui doit être en ligne : mes prises « Amis », et le rythme enregistré des parties de mes fiches partagées ── */
 // s.vk : la fiche a été partagée en sachant que le rythme enregistré part avec elle (avant le 22/12 au soir, Médi disait le contraire)
 { const _s = koVisSet; koVisSet = function (id, v) { const s = sheets.find(x => x.id === id); if (s && kzOn() && v !== 'prv') s.vk = 1; return _s.apply(this, arguments); }; }
-function kzRy() { const out = []; (sheets || []).forEach(s => { if (s._ko || koVisOf(s) === 'prv') return; (s.parts || []).forEach((p, k) => { const r = p.rec; if (!r || !KZ_ID.test(r.mediaId || '') || !(s.vk || KZ.mine.includes(r.mediaId))) return; const a = +r.start || 0, b = +r.end || +r.dur || 0;
+function kzRy() { const out = []; (sheets || []).forEach(s => { if (s._ko || koVisOf(s) === 'prv') return; (s.parts || []).forEach((p, k) => { const r = p.rec; if (!r || r.de || !KZ_ID.test(r.mediaId || '') || !(s.vk || KZ.mine.includes(r.mediaId))) return; const a = +r.start || 0, b = +r.end || +r.dur || 0;
     if (b - a > 0) out.push({id: r.mediaId, fiche: s.id, partie: k, nom: txtCut(p.name || '', 80), titre: txtCut(s.title || '', 200), genre: 'audio', duree: +(b - a).toFixed(2), debut: a, fin: b}); }); }); return out; }
 function kzWant() { const out = new Map();
   cofAll().forEach(({s, m}) => { if (kzIs(m) && KZ_ID.test(m.mediaId || '') && kzD(m) > 0 && !out.has(m.mediaId)) out.set(m.mediaId, {id: m.mediaId, fiche: cofIsBox(s) ? '' : s.id, partie: null, nom: txtCut(m.name || '', 80), titre: txtCut(cofIsBox(s) ? (m.song && m.song.t || '') : s.title || '', 200), genre: m.kind === 'video' ? 'video' : 'audio', duree: +kzD(m).toFixed(2), debut: +m.a || 0, fin: +m.b || 0}); });
@@ -34482,7 +34484,7 @@ async function koFiche(n, fi) {
   const id = KO_REG[fi]; n = koPs(n); if (!id || !n || !koNeed(() => koFiche(n, fi))) return;
   let c, l; try { c = await koRpc('fiche_voir', {p_pseudo: n, p_id: id}); l = kzOn() ? (await kzDe(n)).filter(t => t.fiche === id) : []; } catch (e) { return koErr(e); }
   const s = c && sheetClean(c); if (!s) { toast('Cette fiche n’est plus partagée.', true); return; }
-  s.media = []; delete s.vis; (s.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); if (s.song) { delete s.song.ph; delete s.song.artD; }
+  s.media = []; delete s.vis; (s.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); if (s.song) { delete s.song.ph; if (!MO_AP.test(s.song.artD || '')) delete s.song.artD; }
   KO.sheet = JSON.parse(JSON.stringify(s)); KO.from = n;
   l.forEach(t => { const mid = 'ko:' + t.path; if (t.partie != null) { const p = (s.parts || [])[t.partie]; if (p && !t.v) p.rec = {mediaId: mid, start: t.a, end: t.b || t.a + t.d, dur: t.b || t.a + t.d, at: t.le}; }
     else s.media.push({id: 'k' + t.id, mediaId: mid, kind: t.v ? 'video' : 'audio', name: t.nom, at: t.le, dur: t.b || t.d, a: t.a, b: t.b}); });
@@ -34552,7 +34554,7 @@ const CGU = [
   ['L’appli', ['Médi est gratuite et marche aussi sans compte. On l’améliore souvent : une fonction peut changer ou disparaître.', 'On fait de notre mieux pour qu’elle marche bien, sans pouvoir promettre qu’elle ne tombera jamais en panne. Pense à sauvegarder tes fiches (Réglages › Mon carnet). Rien dans cette page ne t’enlève les droits que la loi te donne.']],
   ['Ton compte', ['Tu as au moins 15 ans, ou l’accord d’un parent. L’adresse e-mail est la tienne, et ton pseudo ne fait pas croire que tu es quelqu’un d’autre.', 'Tu peux supprimer ton compte quand tu veux : Réglages › Mon compte.']],
   ['Ce que tu crées est à toi', ['Tes fiches, tes prises et tes textes t’appartiennent. Tu nous autorises seulement à les garder, à les copier sur tes appareils et à les montrer aux personnes que tu as choisies, pour faire marcher l’appli.', 'Cette autorisation s’arrête quand tu repasses une fiche ou une prise en privé, ou quand tu la supprimes. Quelqu’un qui a déjà ajouté ta fiche à son carnet garde sa copie.']],
-  ['Ce que tu peux partager', ['Ta façon de jouer un morceau : tes accords, ton rythme, tes notes, tes prises à toi. Une chanson garde ses auteurs : la jouer ne te donne pas de droits sur elle.', 'Ne partage pas : les paroles d’une chanson, l’enregistrement d’un artiste, une partition ou une tablature recopiée d’un livre ou d’un site ; rien d’insultant, de haineux, de violent, de sexuel ou d’interdit par la loi ; rien sur la vie privée de quelqu’un ; pas de publicité ni de messages en masse.']],
+  ['Ce que tu peux partager', ['Ta façon de jouer un morceau : tes accords, ton rythme, tes notes, tes prises à toi. Une chanson garde ses auteurs : la jouer ne te donne pas de droits sur elle.', 'Ne partage pas : les paroles d’une chanson, l’enregistrement d’un artiste, le son d’un tuto, une partition ou une tablature recopiée d’un livre ou d’un site ; rien d’insultant, de haineux, de violent, de sexuel ou d’interdit par la loi ; rien sur la vie privée de quelqu’un ; pas de publicité ni de messages en masse.']],
   ['Signaler, bloquer, retirer', ['Sur chaque profil et chaque fiche d’un autre guitariste, « Signaler » nous prévient et « Bloquer » le fait disparaître pour toi.', 'Une personne lit les signalements, pas un robot. On peut retirer une fiche ou une prise, ou fermer un compte si c’est grave ou si ça se répète. Si ça t’arrive, on te dit pourquoi, et tu peux nous demander de revoir la décision.', 'Tu es l’auteur ou l’ayant droit de quelque chose qui n’a rien à faire ici ? Écris-nous : on le retire vite.']],
   ['À ne pas faire', ['Forcer l’accès au compte de quelqu’un, aspirer les fiches des autres avec un programme, ou chercher à casser le service.']],
   ['Les accords et les tutos', ['Une fiche peut contenir des erreurs, même les nôtres : ton oreille a le dernier mot.', 'Les vidéos de YouTube, TikTok et Instagram, et les pochettes d’Apple Music, viennent de ces services et suivent leurs règles. Médi n’est ni leur filiale ni leur partenaire.']],

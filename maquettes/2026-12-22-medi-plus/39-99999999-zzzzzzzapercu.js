@@ -1,6 +1,7 @@
 /* ═══ L'APERÇU SEULEMENT (jamais dans l'appli) : carnet en mémoire, prises fabriquées, micro et caméra simulés, le plan « où et quand » ═══ */
 { const S = {sheets: new Map(), media: new Map(), meta: new Map()}, K = s => s === 'meta' ? 'k' : 'id';
   Object.assign(DB, {open: async () => {}, get: async (s, k) => S[s].get(k), all: async s => [...S[s].values()], put: async (s, v) => { S[s].set(v[K(s)], v); return v; }, del: async (s, k) => { S[s].delete(k); }}); }
+{ const _p = DB.put; DB.put = async (st, v) => { if (st === 'sheets') plsNote(v); return _p(st, v); }; }
 const AP = {pool: [], wav: {}, ix: null};
 // une vraie suite d'accords grattée, en cordes pincées de synthèse (pour que les lecteurs et l'export aient un son)
 function apWav(noms, sec, seed) {
@@ -29,9 +30,9 @@ async function apSet(o) {   // le carnet et l'abonnement de la scène
   document.querySelectorAll('.dp-ov').forEach(x => x.remove()); document.body.classList.remove('dp-lock'); plsHide(); try { shvClose(); } catch (e) {} try { fpPopClose(); } catch (e) {} try { createAskClose(true); } catch (e) {} const sp = $('sh-pop'); if (sp) sp.classList.remove('on');
   for (let i = 0; i < 5; i++) if (document.body.classList.contains('tm-on')) { gmBack(true); await new Promise(r => setTimeout(r, 60)); }
   document.querySelectorAll('.ap-nt').forEach(x => x.remove());
-  Object.assign(PLS, {plan: 'free', form: 'an', bf: 0, bp: {}, non: {}, carte: '', go: null, rem: null, offre: 0, neuf: 0, cad: 0, jr: 7, back: null, kind: null}, o.pls || {});
+  Object.assign(PLS, {plan: 'free', form: 'an', bf: 0, bp: {}, non: {}, carte: '', go: null, rem: null, offre: 0, don: 0, jr: 7, back: null, kind: null}, o.pls || {});
   for (const s of await DB.all('sheets')) await DB.del('sheets', s.id);
-  const L = AP.pool.slice(0, o.n || 6).map(clone); const now = Date.now(); L.forEach((s, i) => { s.updatedAt = s.createdAt = now - i * 864e5; });
+  kzGuestOff(); const L = AP.pool.slice(0, (o.n || 6) + (o.aj || 0)).map(clone); if (o.aj) L.slice(o.n).forEach(s => { s.fromCat = true; delete s.sg; }); if (o.aj && o.jo) L.unshift(L.pop()); const now = Date.now(); L.forEach((s, i) => { s.updatedAt = s.createdAt = now - i * 864e5; });
   SB.s = null; L[0].media = AP_P.slice(0, o.p || 0).map((q, i) => ({id: 'ap-' + i, mediaId: 'ap-m' + i, name: q[0], kind: 'audio', at: now - q[2] * 864e5 - 36e5, dur: q[1]}));
   sheets.length = 0; for (const s of L) { sheets.push(s); await DB.put('sheets', s); }
   draft = null; cur = null; try { tmTest.cpt('fiches', 0); } catch (e) {}
@@ -42,14 +43,15 @@ const AP_S = [
     ['Une carte en haut des Réglages', 'Où tu en es, et la page Médi+', async () => { await apSet({n: 6}); go('plus'); setTimeout(pfSettings, 500); }, 'Touche la carte'],
     ['La vitrine de Médi', 'Les 8 packs : à l’unité, ou avec Médi+ à vie', async () => { await apSet({n: 6}); go('plus'); setTimeout(() => tmTest.va('vitrine'), 500); }, 'Touche le bandeau, ou un pack']]],
   ['Quand le carnet se remplit', [
-    ['Il reste 2 places', 'Mes fiches, à 8, 9 et 10 fiches', async () => { await apSet({n: 8}); go('home'); }, 'Touche la bulle de Médi'],
-    ['La 11e fiche', 'Au moment où tu touches Créer', async () => { await apSet({n: 10}); go('home'); }, 'Touche « Créer »'],
-    ['La 11e fiche, dès le premier jour', 'À décider : un cadeau de bienvenue', async () => { await apSet({n: 10, pls: {neuf: 1}}); go('home'); }, 'Touche « Créer »', 1],
+    ['8 fiches à toi sur 10', 'Mes fiches, à 8, 9 et 10', async () => { await apSet({n: 8, aj: 4}); go('home'); }, 'Touche la bulle de Médi', 1],
+    ['Créer la 11e', 'Au moment où tu touches Créer', async () => { await apSet({n: 10, aj: 2}); go('home'); }, 'Touche « Créer »'],
+    ['Ajouter sans compter', 'Déjà 10 à toi : tu en ajoutes quand même', async () => { await apSet({n: 10, aj: 2}); go('home'); await kzMedi(CATALOG.findIndex(x => !dsMine(x))); }, 'Touche « Ajouter »', 1],
+    ['La 11e, en t’enregistrant', 'Sur une fiche ajoutée : ta prise est gardée', async () => { await apSet({n: 10, aj: 2, jo: 1}); apFiche(); }, 'Enregistre-toi, puis Garder', 1],
     ['La 3e prise d’une fiche', 'Au-dessus de Mes prises', async () => { await apSet({n: 6, p: 3}); apFiche(); }, 'Touche la bulle de Médi'],
     ['La 6e prise d’une fiche', 'Dans Modifier, quand tu enregistres', async () => { await apSet({n: 6, p: 5}); apEdit(); }, 'Enregistrer, puis Audio']]],
   ['Quand tu touches une option réservée', [
     ['Partager ta vidéo', 'Le son amélioré, et sans ma signature', async () => { await apSet({n: 6, p: 3}); cur = sheets[0]; viewSheet(cur.id); setTimeout(() => shvOpen(), 500); }, 'Touche « Son » ou « Médi »'],
-    ['Montrer une vidéo à tes amis', 'Le son est gratuit, la vidéo est dans Médi+', apVid, 'Touche « Privée », puis « Amis »', 1]]],
+    ['Montrer une vidéo à tes amis', 'Le son est gratuit, la vidéo est dans Médi+', apVid, 'Touche « Privée », puis « Amis »']]],
   ['Un mot de Médi, une fois', [
     ['7 jours joués', 'Une carte dans Mes fiches', async () => { await apSet({n: 6, pls: {carte: 'r1'}}); go('home'); }, 'Voir, ou la croix'],
     ['30 jours joués', 'Une offre dans ton Profil', async () => { await apSet({n: 7, pls: {carte: 'r5'}}); go('plus'); setTimeout(() => scrollTo({top: 330, behavior: 'smooth'}), 900); }, 'Descends un peu']]],
@@ -57,7 +59,17 @@ const AP_S = [
     ['L’essai commence', 'La bienvenue, puis plus une pub', async () => { await apSet({n: 6}); go('home'); PLS.form = 'an'; plsAchat(); }, 'Le carnet est sans fin'],
     ['2 jours avant la fin', 'Une notification, et une carte', async () => { await apSet({n: 12, pls: {plan: 'essai', jr: 2, carte: 'r4'}}); go('home'); setTimeout(apNotif, 700); }, 'Touche « Gérer »'],
     ['Mon abonnement', 'Changer de formule, arrêter', async () => { await apSet({n: 12, pls: {plan: 'abo'}}); go('plus'); setTimeout(() => { pfSettings(); plsG(); }, 500); }, 'Ferme : la carte des Réglages'],
-    ['Si tu arrêtes', 'Tes fiches restent toutes là', async () => { await apSet({n: 14, pls: {plan: 'fini'}}); go('home'); setTimeout(plsFin, 500); }, 'Puis touche « Créer »']]]];
+    ['Si tu arrêtes', 'Tes fiches restent toutes là', async () => { await apSet({n: 14, pls: {plan: 'fini'}}); go('home'); setTimeout(plsFin, 500); }, 'Puis touche « Créer »']]],
+  ['À part : prendre la fiche d’un ami', [
+    ['Avec son rythme, ou sans', 'Médi te demande, une seule fois', () => apAmi(1, 0), 'Touche « Ajouter »', 1],
+    ['Sa pochette est sa photo', 'Elle ne vient pas, Médi le dit', () => apAmi(0, 1), 'Touche « Ajouter »', 1]]]];
+async function apAmi(ry, ph) {   // une fiche d'exemple, comme celle d'un ami
+  await apSet({n: 6}); SB.s = {user: {id: '00000000-0000-4000-8000-000000000000', email: ''}}; KO.me = {pseudo: 'lulu'}; go('home');
+  const s = clone(AP.pool.find(x => x.title.startsWith(ry ? 'Let Her Go' : 'Perfect'))); if (!ry) s.parts.forEach(p => { p.rhythm = null; }); s.media = []; s.links = []; if (ph) s._ph = 1; KO.sheet = clone(s); KO.from = 'zoe'; KO.cur = null;
+  if (ry) { s.parts[0].rec = {mediaId: 'ko:ap', start: 0, end: 18, dur: 18, at: Date.now() - 864e5}; s.media = [{id: 'k1', mediaId: 'ko:ap', kind: 'audio', name: 'Ma version', at: Date.now() - 864e5, dur: 18}]; }
+  if (!await DB.get('media', 'ko:ap')) await DB.put('media', {id: 'ko:ap', blob: apWav(['G', 'D', 'Em', 'C'], 18, 301), type: 'audio/wav'});
+  const u = {n: 'zoe', lien: 'ami'}; await kzGuest(s, 'zoe', `<div class="dvv-au kz-gbar">${dvvAv(koU({pseudo: 'zoe'}), 40)}<span class="dvv-aut"><b>zoe</b><small>${ry ? 'avec ses prises' : 'sans ses prises'}</small></span></div>`, `<div class="ds-act dvv-dock ko-dock kz-gdock"><button type="button" class="ds-add" id="ko-add" onclick="koAdd()">${DVV_CARNET}Ajouter à mon carnet</button></div>`);
+}
 function apFiche() { viewSheet(sheets[0].id); setTimeout(() => { const h = $('fp-perso'); if (h) scrollTo({top: h.getBoundingClientRect().top + scrollY - 90, behavior: 'smooth'}); }, 700); }
 function apEdit() { editSheet(sheets[0].id); setTimeout(() => { const h = $('cr-mp'); if (h) scrollTo({top: h.getBoundingClientRect().top + scrollY - 90, behavior: 'smooth'}); }, 700); }
 function apNotif() { const d = document.createElement('div'); d.className = 'ap-nt'; d.innerHTML = `${plsMedi(34)}<span><b>Ton essai Médi+ finit dans 2 jours</b><small>Rien à faire pour continuer. Pour arrêter : Réglages, Médi+.</small></span>`; d.onclick = () => { d.remove(); plsG(); }; document.body.appendChild(d); setTimeout(() => d.remove(), 7000); }
@@ -66,8 +78,8 @@ function apPlan() {
   o = document.createElement('div'); o.id = 'ap'; let i = 0;
   o.innerHTML = `<div class="ap-b"><header>${plsMedi(76, 'contente', 'jump')}<h1>Où et quand on voit ${PLS_N}</h1><p>C’est ta vraie appli. Touche un moment, essaie-le, puis reviens ici avec « Plan ».</p></header>
     ${AP_S.map(([t, L], g) => `<section><h2>${t}</h2><div class="ap-l">${L.map((x, k) => `<button type="button" onclick="apGo(${g},${k})"><i>${++i}</i><span><b>${x[0]}${x[4] ? '<em>Nouveau</em>' : ''}</b><small>${x[1]}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`).join('')}</div></section>`).join('')}
-    <section><h2>Où on ne le voit jamais</h2><p>À l’ouverture de l’appli, dans Découvrir, le Hub, l’accordeur et le métronome, et pendant que tu joues ou que tu t’enregistres. Une proposition par semaine au plus, et rien les trois premiers jours, sauf si tu touches à ta 11e fiche.</p></section>
-    <section><h2>Ce qui a changé ce soir</h2><ul><li>Les 8 packs de la vitrine sont compris avec Médi+ à vie seulement.</li><li>Nouvelle ligne : ce que tu montres à tes amis. Gratuit : 30 min de son. Médi+ : 3 h de son et 30 min de vidéo, 2 min par vidéo.</li><li>2,99 € par mois, 24,99 € par an. À 30 jours joués : la 1re année à 19,99 €.</li><li>Le bouton « Partager » de la vidéo ne bloque plus l’aperçu.</li></ul></section><section><h2>Et depuis le 17 décembre</h2><ul><li>« Toute la loge » est devenu « les 8 packs de la vitrine ». Les légendes et les récompenses des défis se gagnent en jouant, elles ne s’achètent pas.</li><li>Le compteur « 8 sur 10 » à côté du titre n’a plus de place : il est dans la bulle.</li><li>La pastille est posée dans le nouveau Profil.</li></ul></section>
+    <section><h2>Où on ne le voit jamais</h2><p>À l’ouverture de l’appli, dans Découvrir, le Hub, l’accordeur et le métronome, et pendant que tu joues ou que tu t’enregistres. Une proposition par semaine au plus, et rien les trois premiers jours, sauf si tu arrives à ta 11e fiche à toi.</p></section>
+    <section><h2>Ce qui a changé</h2><ul><li>Seules les fiches à toi comptent dans les 10 : créées, modifiées, ou enregistrées. En ajouter reste gratuit et sans fin.</li><li>La prise ou le changement qui fait la 11e est toujours gardé, et offert. Médi en parle après.</li><li>À partir de la 12e, il demande avant de commencer, pour que tu ne perdes jamais une prise.</li><li>Le cadeau des trois premiers jours est retiré : il ne sert plus.</li></ul></section><section><h2>Et depuis le 17 décembre</h2><ul><li>« Toute la loge » est devenu « les 8 packs de la vitrine ». Les légendes et les récompenses des défis se gagnent en jouant, elles ne s’achètent pas.</li><li>Le compteur « 8 sur 10 » à côté du titre n’a plus de place : il est dans la bulle.</li><li>La pastille est posée dans le nouveau Profil.</li></ul></section>
     <section><h2>Simulé ici</h2><p>La fenêtre de Google, la pub (5 secondes), le micro et la caméra, tous les prix, la connexion, tes amis, et le menu Partager du téléphone. Les morceaux et les prises sont des exemples, les pochettes sont celles de Médi.</p></section></div>`;
   document.body.appendChild(o); requestAnimationFrame(() => o.classList.add('on'));
 }

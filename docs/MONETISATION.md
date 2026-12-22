@@ -111,7 +111,7 @@ Même lien https://claude.ai/artifact/KDegeHKq5vW2HhWnTG32JN ; sources inactives
 
 Ce qui arrive vraiment (calcul : prix affiché, moins 20 % de TVA incluse, moins 15 % du store ; à vérifier avec le statut de Lucas) : mois 2,12 €, année 17,70 € (1re année à 19,99 € : 14,16 €), à vie 42,49 €, pack monde 1,41 €, pack costume 0,70 €.
 
-## Qui va payer, et que compter dans les 10 fiches (réflexion du 22/12, à valider par Lucas)
+## Qui va payer, et que compter dans les 10 fiches (réflexion et choix du 22/12)
 **Aucun chiffre à nous : pas encore d'utilisateurs.** Repères du marché (RevenueCat, lus dans des résultats de recherche) : 82 % des essais gratuits commencent le jour de l'installation (rapport 2025) ; une appli gratuite avec option payante convertit environ 2 % des gens en 35 jours, une appli fermée environ 10 %. Ce sont des moyennes de toutes sortes d'applis, pas des carnets de guitare.
 
 | Qui | Ce qu'il fait | Le risque |
@@ -122,9 +122,19 @@ Ce qui arrive vraiment (calcul : prix affiché, moins 20 % de TVA incluse, moins
 
 - **Ne compter que les fiches créées** : presque personne n'arriverait à 10, et la bibliothèque serait gratuite sans fin. Écarté.
 - **Deux compteurs** (10 créées + 10 ajoutées) : trop compliqué à expliquer. Écarté.
-- **Conseil : toutes les fiches comptent, mais rien ne bloque les 3 premiers jours.** À la 11e fiche, Médi dit bravo, « Continuer » est gratuit, et l'essai est proposé dessous sans insister. Ce qui est ajouté reste. Après 3 jours, la règle normale : une petite pub ou Médi+. Moment 6 de la maquette.
-- La faille acceptée : quelqu'un peut remplir son carnet en 3 jours. Il restera les prises, la vidéo, le son et les fiches suivantes.
-- **À coder avec** : les seuils (10 fiches, 5 prises, 3 jours) lus dans `reglages_publics`, pour les changer sans mise à jour de l'appli.
-- **Pour trancher sur du vrai** : `fiche_gardee` (créée) et `fiche_ajoutee` (équipe ou ami, ajoutée le 22/12) sont comptées avec la taille du carnet et le nombre de jours depuis l'installation. À relire après les 12 testeurs : combien arrivent à 10, quand, et avec quelles fiches.
+- **Choix de Lucas (22/12) : seules les fiches « à toi » comptent dans les 10**, celles qu'on crée, qu'on modifie (accords, rythme, note) ou où on s'enregistre. Ajouter une fiche (Médi, ami, publique) sans y toucher est gratuit et sans fin. Ouvrir, jouer, ranger, épingler, changer la pochette, le capo ou le tempo ne compte pas. Une fiche ne compte qu'une fois. Cela remplace le cadeau des 3 premiers jours (retiré).
+- La prise ou le changement qui fait la 11e est **toujours gardé et offert** : Médi en parle après. À partir de la 12e, il demande avant de commencer, pour ne jamais perdre une prise.
+- Revers accepté : celui qui ajoute sans jamais toucher ne voit pas ce moment-là. Danger à surveiller : ne pas décourager de personnaliser (d'où le compteur clair et la fiche offerte).
+- **À coder avec** : les seuils (10 fiches à toi, 5 prises) lus dans `reglages_publics`, pour les changer sans mise à jour de l'appli.
+- **Pour trancher sur du vrai** : `fiche_gardee` (créée) et `fiche_ajoutee` (équipe ou ami, ajoutée le 22/12) sont comptées avec la taille du carnet et le nombre de jours depuis l'installation. À relire après les 12 testeurs : combien arrivent à 10 fiches à eux, quand, et combien ajoutent sans toucher.
 
 Sources : [RevenueCat 2025](https://revenuecat.com/state-of-subscription-apps-2025), [RevenueCat, repères 2026](https://www.revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026), [RevenueCat, construire l'offre gratuite](https://www.revenuecat.com/blog/growth/freemium-tier-design).
+
+## Enregistrer le son d'un tuto avec le micro (question de Lucas, 22/12 ; pas un avis juridique)
+Rien ne l'empêche : le micro prend ce qu'il entend. Résultats de recherche, textes officiels pas relus en entier.
+- **Pour soi, dans son téléphone** : en France, la copie privée le couvre en principe (source licite, usage privé seulement ; le Conseil d'État y a rattaché l'extraction du son de YouTube, d'après Next). YouTube, lui, l'interdit dans ses conditions.
+- **Partagé à des amis** : ce n'est plus sûr d'être de la copie privée, et ça devient notre affaire dès que le fichier est chez nous. Un hébergeur n'est pas responsable d'office, mais doit retirer vite ce qu'on lui signale. **Attention : le rythme enregistré d'une partie part tout seul avec une fiche partagée** (amis, mode test).
+- **Pour nous** : ne jamais le proposer (pas de bouton, de conseil ni de vidéo de démo « enregistre le tuto ») ; YouTube interdit aux applis qui utilisent son lecteur d'offrir un moyen de séparer ou de télécharger le son. Ne rien promettre non plus sur ce détournement dans la fiche du store.
+- Fait : « le son d'un tuto » ajouté à ce qu'on ne partage pas dans les conditions. À faire avant d'ouvrir le partage des prises : l'écran pour lire les signalements ; question à poser au juriste avec la SACEM.
+
+Sources : [Next, Conseil d'État et stream ripping](https://next.ink/news/108456-pour-conseil-detat-stream-ripping-sur-youtube-est-copie-privee.htm), [YouTube, règles des développeurs](https://developers.google.com/youtube/terms/developer-policies-guide), [CCI Paris, responsabilité des hébergeurs](https://www.entreprises.cci-paris-idf.fr/fiches-pratiques/la-responsabilite-des-hebergeurs).

@@ -44,7 +44,7 @@ function derives() {
   return {
     fiches: sheets.filter(ficheAMoi).length,
     prises: sheets.reduce((a, s) => a + (s.media || []).filter(estPrise).length, 0) + cof,
-    rythmes: sheets.reduce((a, s) => a + (s.parts || []).reduce((b, p) => b + (p.rec ? 1 : 0) + (Array.isArray(p.recAlt) ? p.recAlt.length : 0), 0), 0),
+    rythmes: sheets.reduce((a, s) => a + (s._ko ? [] : s.parts || []).reduce((b, p) => b + (p.rec && !p.rec.de ? 1 : 0) + (Array.isArray(p.recAlt) ? p.recAlt.length : 0), 0), 0),
     partages: E.npar, aimes: (LS.get('gms_likes', []) || []).length
   };
 }
