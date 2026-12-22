@@ -49,7 +49,7 @@ h1,h2,h3,b.d{font-family:var(--display);font-weight:800;letter-spacing:-.02em;li
 .mv-flotte{animation:mflot 4.4s ease-in-out infinite}@keyframes mflot{0%,100%{transform:translateY(-1%) rotate(-3deg)}50%{transform:translateY(-6%) rotate(4deg)}}
 /* yeux */
 .neuf{animation:neuf .3s var(--reb)}@keyframes neuf{from{transform:scaleY(.2);transform-origin:50% 54%}}
-.vif *{transform-box:fill-box}.vif .h-cl,.vif .h-oe{transform-origin:center;animation:hcl 4.2s infinite}@keyframes hcl{0%,93%,100%{transform:none}96%{transform:scaleY(.08)}}
+.vif [class^="h-"]:not(.h-sue):not(.h-zz):not(.h-bat){transform-box:fill-box}.vif .h-cl,.vif .h-oe{transform-origin:center;animation:hcl 4.2s infinite}@keyframes hcl{0%,93%,100%{transform:none}96%{transform:scaleY(.08)}}
 .vif .h-look{animation:hlook 5s ease-in-out infinite}@keyframes hlook{0%,30%,100%{transform:none}38%,55%{transform:translateX(-5px)}64%,84%{transform:translateX(5px)}}
 .vif .h-trem{animation:htrem .22s linear infinite}@keyframes htrem{0%,100%{transform:translate(-.9px,.5px)}50%{transform:translate(.9px,-.6px)}}
 .vif .h-flot{animation:hflot .9s ease-in-out infinite}@keyframes hflot{50%{transform:scaleX(1.2)}}.vif .h-flot2{animation:hflo2 .7s linear infinite}@keyframes hflo2{to{stroke-dashoffset:-26}}
@@ -282,6 +282,38 @@ h1,h2,h3,b.d{font-family:var(--display);font-weight:800;letter-spacing:-.02em;li
 .pal{display:block;text-align:center}.pal .im{margin:0}.sal .li{gap:10px}.fini .tx .jau{display:block!important;width:100%}.fini .tx .jau i{min-width:0}
 .pal .im{position:absolute;left:0;top:0}
 .cdi{height:152px}.pal{top:14px}.co0{top:118px}.co1{top:117.500px}.cur{top:106px}.cpt{padding-top:8px}
+
+/* ── le premier choix, d'autres gestes ── */
+.qui h1.mo{font-size:clamp(34px,10vw,40px);text-wrap:balance}
+.po{background:#0b0810;touch-action:none}.po .scn{position:absolute;inset:0;width:100%;height:100%}.nuit,.jour{position:absolute;inset:0;overflow:hidden}.nuit .scn{filter:brightness(.13)}.nuit .mf>img{filter:brightness(.09)}
+.pm{position:absolute;transform-origin:51.500% 85.300%}.nuit .yx *{animation-delay:var(--dl)}.nuit .yx{opacity:.9}
+.jour .scn{filter:brightness(1.12)}.jour .pm::before{content:'';position:absolute;left:26%;top:82%;width:50%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,6,4,.6),transparent)}.jour .pm.on .mf{animation:gsaut .55s var(--doux)}
+.halo{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;box-shadow:0 0 0 3px rgba(255,238,205,.5),0 0 34px 8px rgba(255,214,150,.3);background:radial-gradient(circle,rgba(255,240,210,.12),rgba(255,214,150,.02) 70%)}
+.fais{position:absolute;top:-60px;transform-origin:50% 0;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);background:linear-gradient(rgba(255,232,190,.34),rgba(255,232,190,.1));pointer-events:none}
+.po .voile{pointer-events:none}.jour .pm.elu{z-index:5;transition:transform .52s var(--doux)}.sort .jour .pm:not(.elu),.sort .nuit .pm{opacity:0;transition:opacity .3s}.sort .qui,.tire .qui{opacity:0;transition:opacity .2s;pointer-events:none}
+.se{background:#17121f;touch-action:none}.fnd{position:absolute;inset:-14px;filter:blur(5px) brightness(.62)}.fnd .af{inset:0}
+.git{position:absolute;filter:drop-shadow(0 16px 22px rgba(0,0,0,.45));will-change:transform}.git svg{display:block;width:100%;height:auto;overflow:visible}.oeg{will-change:transform}.git.son .cor path{animation:cson .5s linear}.git.son .cor path:nth-child(2n){animation-delay:.04s}@keyframes cson{0%,100%{transform:none}15%{transform:translateX(3px)}30%{transform:translateX(-3px)}50%{transform:translateX(2px)}70%{transform:translateX(-1px)}}
+.chu{position:absolute;inset:0;pointer-events:none}.un{position:absolute;transform-origin:51.500% 85.300%}.un>i{position:absolute;left:28%;top:82%;width:47%;height:6.500%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+.se .qui p{margin-bottom:8px}.se .qui p:last-child{margin-bottom:20px}.tmb{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -22px 12px;padding:0 16px}.tmb::-webkit-scrollbar{display:none}.tmb button{flex:none;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;overflow:hidden;opacity:.6;transition:.2s var(--reb)}.tmb .on{opacity:1;background:rgba(255,138,42,.24)}.tmb img{width:84px;height:84px;margin:-17px}
+.di{background:#1a1322;touch-action:none}.mur{position:absolute;inset:0;filter:blur(4px) brightness(.5)}.dbac{position:absolute;left:0;right:0;top:0;perspective:900px;perspective-origin:50% 34%}
+.dq{position:absolute;left:50%;bottom:22px;width:var(--s);height:var(--s);margin-left:calc(var(--s) / -2);transform-origin:50% 100%;will-change:transform}.pch{position:absolute;inset:0;border-radius:7px;overflow:hidden;background:#222;container-type:size;box-shadow:0 -3px 14px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.14)}.pch::after{content:'';position:absolute;inset:0;background:#0b0712;opacity:calc(1 - var(--o,1))}
+.pch b{position:absolute;left:5cqw;right:5cqw;top:2.200cqw;font:800 10.500cqw/1 var(--display);white-space:nowrap;color:#fff;text-shadow:0 1px 10px rgba(8,6,12,.7),0 0 2px rgba(8,6,12,.6)}.pch i{position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,.16) 0 3%,transparent 3.500% 60%,rgba(255,255,255,.1) 72%,transparent 84%)}
+.vyl{position:absolute;inset:2%;width:96%;height:96%;transition:translate .5s var(--doux)}.dq.la .vyl{translate:21% 0;animation:htour 7s linear infinite}.tire .dq{transition:transform .5s var(--doux)}.tire .dq.la .vyl{translate:36% 0;animation-duration:1.8s}
+.cai{position:absolute;z-index:3;left:-6px;right:-6px;height:74px;border-radius:10px;background:#a9622f;border-top:7px solid #d18646;box-shadow:0 -10px 20px rgba(10,4,2,.4),0 14px 0 #7c421c}.cai::before,.cai::after{content:'';position:absolute;top:24px;width:8px;height:8px;border-radius:50%;background:#5c2e12;left:22px}.cai::after{left:auto;right:22px}.cai span{position:absolute;left:50%;top:14px;width:104px;height:30px;margin-left:-52px;border-radius:16px;background:#42200e;box-shadow:inset 0 5px 6px rgba(0,0,0,.5)}
+.di .qui p{margin:0 0 16px;font-size:18px}.di .qui{bottom:calc(20px + var(--sb))}.tire .cai{translate:0 160px;transition:translate .45s var(--doux)}
+.ml{background:#17121f;touch-action:none}.liv{position:absolute;inset:0}.bd{position:absolute;inset:0;overflow:hidden}.fil{position:absolute;inset:0;will-change:transform}.pag{position:absolute;top:0;width:100%;height:100%}.cou_ .pag{box-shadow:0 0 0 2px #f6f1ea}.cpe{position:absolute;inset:0;width:100%;height:100%;opacity:.0;transition:opacity .2s;pointer-events:none}.cpe path{stroke:#f6f1ea;stroke-width:3}.cou_ .cpe{opacity:1}
+.fl{position:absolute;z-index:5;width:48px;height:48px;display:grid;place-items:center}.fl.g{left:2px}.fl.d{right:2px}.fl svg{width:16px;height:18px;fill:#fff;opacity:.75;rotate:90deg;filter:drop-shadow(0 1px 3px rgba(8,6,12,.8));transition:.2s var(--reb)}.fl.d svg{rotate:-90deg}.fl:active svg{fill:var(--or);scale:1.35}
+.ml .voile{height:40%;pointer-events:none}.ml .qui h1 span{display:inline-block}.ml .qui .nv{animation:sylb .4s var(--reb);color:var(--or)}@keyframes sylb{from{translate:0 -60%;opacity:0}}.ml .qui p{max-width:none}
+.chx{padding-top:calc(74px + var(--sh))}.chx h1{margin-top:0;font-size:36px}.chx .haut{position:fixed}.sst_{padding:8px 20px 20px;color:var(--brume);font-size:16px}.chx .car .im{position:absolute;inset:0 0 0 42%;overflow:hidden;display:block}.chx .car .im::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--s1) 2%,transparent 46%)}
+.im .scn{position:absolute;width:100%;height:240%;bottom:-20%;filter:brightness(.3)}.im .mm{position:absolute;width:220px;height:220px;right:-34px;top:-52px}.im2::before{content:'';position:absolute;z-index:1;right:6px;top:4px;width:136px;height:128px;border-radius:50%;background:rgba(255,226,180,.26)}.im2 .mm{z-index:2}
+.im3 svg:first-child{position:absolute;width:300px;right:-50px;top:-150px}.im3 .mm{width:170px;height:170px;top:6px;right:-34px}
+.im4 .pch{inset:auto;width:104px;height:104px;right:8px;top:52px}.im4 .pch:nth-child(1){top:12px;right:34px;--o:.6}.im4 .pch:nth-child(2){top:32px;right:21px;--o:.8}
+.im5>span{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 36%,0 58%)}.im5>span:nth-child(2){clip-path:polygon(0 58%,100% 36%,100% 57%,0 79%)}.im5>span:nth-child(3){clip-path:polygon(0 79%,100% 57%,100% 100%,0 100%)}.chx .im .af{inset:0;left:0}.chx .im .af::after{display:none}
+body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}
+.pag .af>img{-webkit-mask:linear-gradient(#000 84%,transparent 99%);mask:linear-gradient(#000 84%,transparent 99%)}
+.tire .dq:not(.la){opacity:0!important;transition:opacity .25s}
+.qui h1.lgn{font-size:clamp(28px,8.400vw,34px);white-space:nowrap}
+@media(max-height:700px){.se .qui h1{font-size:42px}.se .qui h1.lgn{font-size:30px}.se .qui h1.mo{font-size:34px}}
 </style></head><body>
 <div id="tel"><div id="app"></div></div>
 <script>const IS_TEST = true;
@@ -1037,7 +1069,6 @@ const MOTS = {
 
 /* ── le calque arrière : aura dessinée, dos, corps, tenue, objet ── */
 const DEVANT = new Set(['ronde', 'ambre', 'sol', 'etoilu', 'pixsh']);   // les lunettes : par-dessus les yeux
-const NEZ = {sol: 30, etoilu: 34, pixsh: 32, ambre: 26};              // les verres sombres se portent sur le bout du nez : l'humeur reste visible
 const LIBRE_H = {};                                                    // ce qui ne reçoit pas le filtre (le verre du bocal)
 const AUR_SVG = new Set(['anneau', 'ondes', 'juste', 'harmoniques', 'lune', 'larsen', 'notes']);
 const LUM0 = {bord: '#ffcf9e', ombre: '#1d0f3c'};
@@ -1069,8 +1100,8 @@ function svgArriere(st, w, L) {
   return svgDoc(s + '</g>', w);
 }
 function svgDevant(st, w, L) {
-  L = L || LUM0; const p = morceaux(st), d = DEVANT.has(st.acc) ? `<g transform="translate(0 ${NEZ[st.acc] || 0})">${p.A}</g>` : ''; if (!p.H && !d) return '';
-  return svgDoc(`<defs>${vol('v2', {k: .8, bord: L.bord, ombre: L.ombre, op: .5, hi: .42})}</defs><g transform="${ROT}"><g filter="url(#v2)">${d}</g>${LIBRE_H[st.hat] || ''}<g filter="url(#v2)">${p.H}</g></g>`, w);
+  L = L || LUM0; const p = morceaux(st), u = !st.leg && LUN[st.acc], d = u ? u.m : ''; if (!p.H && !d) return '';
+  return svgDoc(`<defs>${vol('v2', {k: .8, bord: L.bord, ombre: L.ombre, op: .5, hi: .42})}</defs><g transform="${ROT}">${u && !u.noir ? `<path d="${u.v.join('')}" ${u.n}/>` : ''}<g filter="url(#v2)">${d}</g>${u ? u.r : ''}${LIBRE_H[st.hat] || ''}<g filter="url(#v2)">${p.H}</g></g>`, w);
 }
 function svgAura(st, w) {
   if (!AUR_SVG.has(st.aura)) return '';
@@ -1095,7 +1126,7 @@ function cadre(k, v) { const c = k + v; if (_cadre[c]) return _cadre[c]; const d
 /* ── Médi en petit dans l'appli : à plat (comme aujourd'hui), ou en volume (images prêtes d'avance, aucun filtre à l'écran) ── */
 function svgPlat(st, w) {
   const p = morceaux(st), M = MATS[st.mat], g = M && M.g ? lg('co', M.g, 0, 0, M.diag ? 1 : .35, 1) : '', d = DEVANT.has(st.acc);
-  return svgDoc(`<defs>${g}${M && M.defs || ''}<clipPath id="cb"><path d="${MP_BODY}"/></clipPath></defs><g transform="${ROT}">${p.back}<path d="${MP_BODY}" fill="${g ? 'url(#co)' : st.col}"/><g clip-path="url(#cb)">${M && M.sur ? M.sur : p.mot}${p.libre ? '' : p.O}</g><path d="M34 60Q36 34 62 25" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round" fill="none"/>${p.libre ? p.O : ''}${d ? '' : p.A}</g>${humSVG(st.eye, st)}<g transform="${ROT}">${d ? `<g transform="translate(0 ${NEZ[st.acc] || 0})">${p.A}</g>` : ''}${LIBRE_H[st.hat] || ''}${p.H}</g>`, w);
+  return svgDoc(`<defs>${g}${M && M.defs || ''}<clipPath id="cb"><path d="${MP_BODY}"/></clipPath></defs><g transform="${ROT}">${p.back}<path d="${MP_BODY}" fill="${g ? 'url(#co)' : st.col}"/><g clip-path="url(#cb)">${M && M.sur ? M.sur : p.mot}${p.libre ? '' : p.O}</g><path d="M34 60Q36 34 62 25" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round" fill="none"/>${p.libre ? p.O : ''}${d ? '' : p.A}</g>${humSVG(st.eye, st)}<g transform="${ROT}">${d ? (LUN[st.acc].noir ? '' : `<path d="${LUN[st.acc].v.join('')}" ${LUN[st.acc].n}/>`) + LUN[st.acc].m + LUN[st.acc].r : ''}${LIBRE_H[st.hat] || ''}${p.H}</g>`, w);
 }
 
 </script>
@@ -1204,7 +1235,42 @@ const HUM = {
   noel: {n: 'Matin de Noël', d: 'Le paquet a la forme d’un ampli.', mv: 'saute', s: e => deux((x, i) => `<g><ellipse cx="${x}" cy="84" rx="25" ry="30" fill="#fff" stroke="#16101c" stroke-width="3.5"/><circle cx="${x}" cy="86" r="20" fill="#3b1f5e"/><path d="M${x - 18} 94A20 20 0 0 0 ${x + 18} 94Q${x} 84 ${x - 18} 94Z" fill="#ff8fc4" opacity=".75"/><g class="h-tw" style="animation-delay:${i * .15}s"><path d="${etoile4(x - 6, 77, 11)}" fill="#fff"/></g><circle cx="${x + 9}" cy="93" r="4" fill="#fff"/><circle cx="${x - 7}" cy="98" r="2.4" fill="#fff"/></g>`) + joues(.6)},
   oreille: {n: 'Il écoute le bois', d: 'Il manque un dixième de millimètre.', mv: 'penche', s: e => oeil(OG, e, {ry: 24, rx: 21, r: 13, py: 3, cls: 'h-look'}) + sourcil('M112 84Q129 94 146 84', e, 10) + sourcil('M58 52Q74 42 92 50', e, 8) + sourcil('M114 66L146 60', e, 7)}
 };
-function humSVG(k, st, vif) { const h = HUM[k] || HUM.cl, e = encre(st); return `<g transform="${ROT}">${h.s(e)}</g>`; }
+function humSVG(k, st, vif) { const h = HUM[k] || HUM.cl, e = encre(st), L = !st.leg && LUN[st.acc]; if (!L || !L.noir) return `<g transform="${ROT}">${h.s(e)}</g>`; const s = c => h.s(c); s.dehors = h.s(e); return `<g transform="${ROT}">${yeuxVerre(s, L, st.acc)}</g>`; }
+
+</script>
+<script>
+/* ═══════ LES LUNETTES : posées sur les yeux, jamais à côté.
+   v = la forme des verres (un par œil), c = leur centre, n = le verre, m = la monture, r = les reflets.
+   Verre foncé : l'humeur s'y lit en clair, comme sur un écran. Verre clair : on voit les yeux à travers. ═══════ */
+const _bx = (x, y, w, h, a, b) => `M${x + a} ${y}H${x + w - b}Q${x + w} ${y} ${x + w} ${y + b}V${y + h - a}Q${x + w} ${y + h} ${x + w - a} ${y + h}H${x + a}Q${x} ${y + h} ${x} ${y + h - a}V${y + a}Q${x} ${y} ${x + a} ${y}Z`;
+const _et5 = (x, y, r) => Array.from({length: 10}, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .56 : r; return `${i ? 'L' : 'M'}${(x + Math.cos(a) * q).toFixed(1)} ${(y + Math.sin(a) * q).toFixed(1)}`; }).join('') + 'Z';
+const _rd = (x, y, r) => `M${x - r} ${y}A${r} ${r} 0 1 1 ${x + r} ${y}A${r} ${r} 0 1 1 ${x - r} ${y}Z`;
+const _pix = (L, x0, y0, q, c) => L.map((l, j) => [...l].map((k, i) => c[k] ? `<rect x="${x0 + i * q}" y="${y0 + j * q}" width="${q + .4}" height="${q + .4}" fill="${c[k]}"/>` : '').join('')).join('');
+const _bras = (c, w, y = 76, g = 46, d = 160) => `<path d="M${g} ${y}L${g - 24} ${y - 8}M${d} ${y}L${d + 24} ${y - 8}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const LUN = {
+  ronde: {v: [_rd(74, 85, 29), _rd(132, 85, 29)], n: 'fill="#e6f4ff" fill-opacity=".2"',
+    m: _bras('#c9991a', 6, 80, 43, 163) + `<path d="${_rd(74, 85, 29)}${_rd(132, 85, 29)}" fill="none" stroke="#d9a520" stroke-width="7"/><path d="M99 80q4-6 8 0" stroke="#d9a520" stroke-width="6" fill="none"/>`,
+    r: '<path d="M55 78Q59 64 72 62M113 78Q117 64 130 62" stroke="#fff" stroke-opacity=".75" stroke-width="4" fill="none" stroke-linecap="round"/>'},
+  sol: {noir: 1, k: .84, c: [[74, 85], [132, 85]], v: [_bx(45, 60, 56, 50, 20, 9), _bx(105, 60, 56, 50, 20, 9)], n: 'fill="#17151f"',
+    m: _bras('#0f0d14', 8, 74, 46, 160) + `<path d="${_bx(45, 60, 56, 50, 20, 9)}${_bx(105, 60, 56, 50, 20, 9)}" fill="none" stroke="#0f0d14" stroke-width="7"/><path d="M42 61H164" stroke="#0f0d14" stroke-width="9" stroke-linecap="round"/><path d="M99 76q4-6 8 0" stroke="#0f0d14" stroke-width="6" fill="none"/>`,
+    r: '<path d="M52 78L62 66M110 78L120 66" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>'},
+  ambre: {v: [_bx(46, 58, 55, 54, 25, 10), _bx(105, 58, 55, 54, 25, 10)], n: 'fill="#ff9a2e" fill-opacity=".42"',
+    m: _bras('#4a2a14', 6, 74, 46, 160) + `<path d="${_bx(46, 58, 55, 54, 25, 10)}${_bx(105, 58, 55, 54, 25, 10)}" fill="none" stroke="#5a3218" stroke-width="6"/><path d="M44 58H162" stroke="#5a3218" stroke-width="7" stroke-linecap="round"/>`,
+    r: '<path d="M54 100L88 64M113 100L147 64" stroke="#fff" stroke-opacity=".28" stroke-width="7" stroke-linecap="round"/>'},
+  etoilu: {noir: 1, k: .74, c: [[72, 87], [134, 87]], v: [_rd(72, 87, 24), _rd(134, 87, 24)], n: 'fill="#43103f"',
+    m: _bras('#d92c63', 7, 74, 44, 162) + `<path d="${_et5(72, 86, 40)}${_rd(72, 87, 23)}${_et5(134, 86, 40)}${_rd(134, 87, 23)}" fill="#ff4f8f" fill-rule="evenodd" stroke="#ff4f8f" stroke-width="9" stroke-linejoin="round"/>`,
+    r: '<path d="M56 82q3-9 12-11M118 82q3-9 12-11" stroke="#fff" stroke-opacity=".7" stroke-width="4" fill="none" stroke-linecap="round"/>'},
+  pixsh: {noir: 1, k: .8, c: [[73, 87], [133, 87]], v: ['M46 64H100V100H91V109H55V100H46Z', 'M106 64H160V100H151V109H115V100H106Z'], n: 'fill="#1d1730"',
+    m: _pix(['################'], 31, 56, 9, {'#': '#0f0c16'}) + '<path d="M46 64H100V100H91V109H55V100H46ZM106 64H160V100H151V109H115V100H106Z" fill="none" stroke="#0f0c16" stroke-width="7" stroke-linejoin="miter"/>',
+    r: _pix(['oo', 'o.'], 51, 69, 6, {o: '#8f7bd6'}) + _pix(['oo', 'o.'], 111, 69, 6, {o: '#8f7bd6'})}
+};
+Object.keys(LUN).forEach(k => { const L = LUN[k], A0 = `<path d="${L.v.join('')}" ${L.n}/>${L.m}${L.r}`; MP_PLUS.acc[k] = () => A0; });
+/* les yeux d'un Médi qui porte des verres foncés */
+function yeuxVerre(s, L, id) {
+  const V = L.v.join(''), clairs = s('#f6f1ea');
+  return `<clipPath id="lh${id}"><path clip-rule="evenodd" d="M-300 -300H500V500H-300ZM40 26H166V113H40Z"/></clipPath><g clip-path="url(#lh${id})">${s.dehors}</g><path d="${V}" ${L.n}/>` +
+    L.v.map((v, i) => `<clipPath id="lv${id}${i}"><path d="${v}"/></clipPath><g clip-path="url(#lv${id}${i})"><g transform="translate(${L.c[i][0]} ${L.c[i][1]}) scale(${L.k}) translate(${i ? -129 : -77} -84)">${clairs}</g></g>`).join('');
+}
 
 </script>
 <script>
@@ -1930,7 +1996,7 @@ class Monde {
       const f = () => { if (t !== this._tour) return; this.q('.md-arr').src = u; const d = this.q('.md-dev'); d.style.visibility = v ? '' : 'hidden'; if (v) d.src = v; }; if (o.net) f(); else Promise.all([A, D].map(i => i.decode ? i.decode().catch(() => 0) : 0)).then(f); }
     if (a.leg !== n.leg) { this.q('.md-l1').innerHTML = legDos(n); this.q('.md-l2').innerHTML = legDev(n); this.el.classList.toggle('leg-f', !!(n.leg && LEG[n.leg].flotte)); }
     if (a.aura !== n.aura || o.net) { const s = garde('u' + n.aura, () => svgAura(n, 600)), e = this.q('.md-aur'); e.style.visibility = s ? '' : 'hidden'; if (s) e.src = s; this.da = AURAS[n.aura]; this.ga = null; }
-    if (a.eye !== n.eye || a.col !== n.col || a.mat !== n.mat || o.net) { const s = this.q('.md-hum'); s.innerHTML = humSVG(n.eye, n); if (a.eye !== n.eye) { const c = this.q('.md-corps'); c.className = 'md-corps mv-' + (HUM[n.eye] || HUM.cl).mv; if (!o.net) { s.classList.remove('neuf'); void s.getBoundingClientRect(); s.classList.add('neuf'); } } s.classList.toggle('vif', !this.o.fixe && !CALME); }
+    if (a.eye !== n.eye || a.col !== n.col || a.mat !== n.mat || a.acc !== n.acc || a.leg !== n.leg || o.net) { const s = this.q('.md-hum'); s.innerHTML = humSVG(n.eye, n); if (a.eye !== n.eye) { const c = this.q('.md-corps'); c.className = 'md-corps mv-' + (HUM[n.eye] || HUM.cl).mv; if (!o.net) { s.classList.remove('neuf'); void s.getBoundingClientRect(); s.classList.add('neuf'); } } s.classList.toggle('vif', !this.o.fixe && !CALME); }
     if (o.geste) this.geste(o.geste);
   }
   geste(g) { const e = this.q('.md-med'); e.classList.remove('g-saut', 'g-hop', 'g-entre', 'g-tour'); void e.offsetWidth; e.classList.add('g-' + g); }
@@ -1963,7 +2029,7 @@ function mediFixe(st, w, L, c) { st = enLeg(st); c = c || cleSt(st); const v = g
 const VISAGE = '10 2 196 208';
 function vignette(p, st, creux) {
   const k = p.k, v = p.v;
-  if (k === 'eye') { st = enLeg(st); const c = st.mat && MATS[st.mat] && MATS[st.mat].g ? MATS[st.mat].g[1][1] : st.col; return `<svg class="vg vg-hum" viewBox="${VISAGE}" aria-hidden="true"><g transform="${ROT}"><path d="${MP_BODY}" transform="translate(5 3)" fill="${creux ? '#0c0a10' : ombre(c)}"/><path d="${MP_BODY}" fill="${creux ? '#24212b' : c}"/>${creux ? '' : `<path d="M34 60Q36 34 62 25" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".6"/>`}</g>${humSVG(v, creux ? Object.assign({}, st, {col: '#3a3640', mat: ''}) : st)}</svg>`; }
+  if (k === 'eye') { st = Object.assign({}, enLeg(st), {acc: ''}); const c = st.mat && MATS[st.mat] && MATS[st.mat].g ? MATS[st.mat].g[1][1] : st.col; return `<svg class="vg vg-hum" viewBox="${VISAGE}" aria-hidden="true"><g transform="${ROT}"><path d="${MP_BODY}" transform="translate(5 3)" fill="${creux ? '#0c0a10' : ombre(c)}"/><path d="${MP_BODY}" fill="${creux ? '#24212b' : c}"/>${creux ? '' : `<path d="M34 60Q36 34 62 25" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".6"/>`}</g>${humSVG(v, creux ? Object.assign({}, st, {col: '#3a3640', mat: ''}) : st)}</svg>`; }
   if (k === 'hat' || k === 'out' || k === 'acc') return v ? `<img class="vg" loading="lazy" src="${garde('p' + p.id + (creux ? 'x' : ''), () => svgPiece(k, v, 220, {creux}))}" alt="">` : RIEN;
   if (k === 'leg') return v ? `<span class="vg vg-leg">${mediFixe(Object.assign({}, ST0, {leg: v, eye: st.eye}), 300)}</span>` : RIEN;
   if (k === 'dec') return `<span class="vg vg-dec">${affiche(Object.assign({}, ST0, {dec: v}), {vide: 1})}</span>`;
@@ -2003,11 +2069,125 @@ function deb1(el) {
   const fin = e => { if (!g) return; const d = (e.clientX - g.x) / el.clientWidth, v = d / Math.max(1, e.timeStamp - g.t) * 1000, ok = g.ok, p = g.p; g = null; if (!ok) { M[i].geste('saut'); vibre(15); vers(i); return; } vers(Math.abs(v) > .7 || Math.abs(d) > .3 ? Math.round(p) - Math.sign(d) : Math.round(p)); };
   el.addEventListener('pointerup', fin); el.addEventListener('pointercancel', fin);
   el.onclick = async e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.j) return vers(+b.dataset.j); const a = b.dataset.a;
-    if (a === 'ret') return va('accueil'); if (a === 'lui') return adopte(L[i]);
+    if (a === 'ret') return va('choix'); if (a === 'lui') return adopte(L[i]);
     if (a === 'autres') { b.disabled = true; const R = $('.rideau', el); R.classList.remove('iris'); void R.offsetWidth; R.classList.add('iris'); Q.style.opacity = 0; await pause(370); tir = (tir + 1) % 3; L = SKINS.slice(tir * 3, tir * 3 + 3); i = 1; pos = 1; M.forEach((m, j) => m.set(L[j].st, {net: 1})); place(); await pause(260); Q.style.opacity = ''; dit(); M[1].geste('saut'); } };
   place(); dit();
 }
 
+
+</script>
+<script>
+/* ═══════ LE PREMIER CHOIX, D'AUTRES GESTES : éclairer, secouer, feuilleter, composer. Les mêmes neuf Médis gratuits partout. ═══════ */
+let MELO = null;
+const V0 = `viewBox="${VB.join(' ')}" aria-hidden="true"`;
+const vivant = st => mediFixe(st, 420).replace('<svg ', '<svg class="vif" ');          // un Médi posé qui cligne
+const borne = (v, a, b) => Math.max(a, Math.min(b, v));
+const pied = (el, k, a, b) => { $('.qui', el).innerHTML = `<div class="ent"><h1${k.hab.length > 12 ? ' class="lgn"' : ''}>${k.hab}</h1><p>${k.mot}</p></div>${b}<div class="li"><button class="bt or" data-a="lui">C’est lui</button>${a}</div>`; };
+
+/* ── 1. LA POURSUITE : ils sont neuf dans le noir, on ne voit que leurs yeux. Le doigt tient la lumière. ── */
+const scene_ = () => { let s = '<rect width="400" height="700" fill="#5a1f3c"/>'; for (let i = 0; i < 10; i++) s += `<path d="M${i * 44 - 10} 0Q${i * 44 + 8} 250 ${i * 44 - 6} 470H${i * 44 + 16}Q${i * 44 + 26} 240 ${i * 44 + 12} 0Z" fill="#7d2b4e"/><path d="M${i * 44 + 14} 0Q${i * 44 + 30} 240 ${i * 44 + 20} 470H${i * 44 + 30}Q${i * 44 + 38} 250 ${i * 44 + 26} 0Z" fill="#43152e"/>`;
+  s += '<path d="M0 0H400V40Q370 78 334 44Q300 82 267 44Q234 82 200 44Q166 82 133 44Q100 82 66 44Q30 78 0 40Z" fill="#8f3357"/><path d="M0 40Q30 78 66 44Q100 82 133 44Q166 82 200 44Q234 82 267 44Q300 82 334 44Q370 78 400 40" fill="none" stroke="#ffb35c" stroke-width="5"/>';
+  s += '<rect y="462" width="400" height="238" fill="#9a5a34"/>'; for (let i = 0; i < 7; i++) s += `<path d="M0 ${470 + i * i * 5 + i * 9}H400" stroke="#74401f" stroke-width="${2 + i * .5}"/>`; for (let i = -6; i < 7; i++) s += `<path d="M${200 + i * 34} 462L${200 + i * 92} 700" stroke="#74401f" stroke-width="2"/>`;
+  return `<svg class="scn" viewBox="0 0 400 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s}<rect y="456" width="400" height="8" fill="#43152e"/></svg>`; };
+function deb2(el) {
+  el.className += ' po'; const pt = innerHeight < 700, L = melange(SKINS), W = el.clientWidth, H = el.clientHeight, R = [[.13, .5, .87], [.21, .59, .9], [.17, .5, .83]], bas = H - (pt ? 212 : 250);
+  const P = L.map((k, i) => { const r = i / 3 | 0, t = W * [.5, .57, .66][r] * (pt ? .84 : 1); return {k, r, t, x: W * R[r][i % 3], y: bas - (2 - r) * bas * (pt ? .235 : .225)}; });
+  const met = (p, i, f) => `<div class="pm" data-i="${i}" style="width:${p.t}px;height:${p.t}px;left:${p.x - p.t * .515}px;top:${p.y - p.t * .853}px;--dl:${-(i * 1.37 % 4).toFixed(2)}s">${f(p.k.st)}</div>`;
+  el.innerHTML = `<div class="nuit">${scene_()}${P.map((p, i) => met(p, i, st => mediFixe(st, 420).replace(/<svg [\s\S]*<\/svg>/, `<svg class="yx vif" ${V0}>${humSVG(st.eye, Object.assign({}, st, {col: '#3a3640', mat: ''}))}</svg>`))).join('')}</div><div class="fais"></div><div class="jour">${scene_()}${P.map((p, i) => met(p, i, vivant)).join('')}</div><div class="halo"></div><div class="haut">${rond('ret', 'ret', 'Retour')}<span class="pl"></span></div><div class="voile" style="height:46%"></div><div class="qui omb"><div class="ent"><h1 class="mo">Qui sort de l’ombre ?</h1><p>Promène la lumière sur eux.</p></div></div>`;
+  const J = $('.jour', el), F = $('.fais', el), A = $('.halo', el), jm = $$('.jour .pm', el); let x = W * .5, y = -80, r = W * .2, i = -1, main = false, vu = false, an = 0, fini = false;
+  const place = () => { J.style.clipPath = `circle(${r}px at ${x}px ${y}px)`; A.style.transform = `translate(${x - r}px,${y - r}px)`; A.style.width = A.style.height = 2 * r + 'px'; const a = Math.atan2(y + 60, x - W * .5) - Math.PI / 2, d = Math.hypot(x - W * .5, y + 60); F.style.cssText = `width:${2 * r}px;height:${d}px;left:${W * .5 - r}px;transform:rotate(${a}rad)`; };
+  const pres = () => { let b = -1, m = 1e9; P.forEach((p, j) => { const d = Math.hypot(p.x - x, p.y - p.t * .27 - y); if (d < m) { m = d; b = j; } }); return [b, m]; };
+  const allume = j => { if (j === i) return; if (jm[i]) jm[i].classList.remove('on'); i = j; if (jm[i]) { void jm[i].offsetWidth; jm[i].classList.add('on'); vibre(10); if (vu) pied(el, P[i].k, '', ''); } };
+  const vers = (X, Y, RR, ms, f) => { const t = ++an, x0 = x, y0 = y, r0 = r, t0 = performance.now(), pas = q => { if (t !== an || !el.isConnected) return; const u = Math.min(1, (q - t0) / ms), e = 1 - Math.pow(1 - u, 3); x = x0 + (X - x0) * e; y = y0 + (Y - y0) * e; r = r0 + (RR - r0) * e; place(); if (!vu) allume(pres()[0]); u < 1 ? requestAnimationFrame(pas) : f && f(); }; requestAnimationFrame(pas); };
+  const sur = (j, ms = 260) => { allume(j); vers(P[j].x, P[j].y - P[j].t * .29, P[j].t * .39, ms); };
+  let n = 0; const balade = () => { if (vu || !el.isConnected) return; const p = P[[7, 3, 1, 5, 8, 4, 0, 6, 2][n++ % 9]]; vers(p.x, p.y - p.t * .27, W * .19, CALME ? 1 : 900, () => setTimeout(balade, 420)); };
+  place(); setTimeout(balade, 350);
+  const bouge = e => { const b = el.getBoundingClientRect(); an++; x = e.clientX - b.left; y = borne(e.clientY - b.top - (e.pointerType === 'touch' ? 34 : 0), 30, bas); r = W * .19; place(); const [j, d] = pres(); if (d < 90) allume(j); };
+  el.addEventListener('pointerdown', e => { if (fini || e.target.closest('button')) return; main = vu = true; el.setPointerCapture(e.pointerId); i = -1; $$('.on', J).forEach(q => q.classList.remove('on')); bouge(e); }); el.addEventListener('pointermove', e => main && bouge(e));
+  const lache = () => { if (!main) return; main = false; sur(pres()[0]); }; el.addEventListener('pointerup', lache); el.addEventListener('pointercancel', lache);
+  el.onclick = async e => { const a = (e.target.closest('[data-a]') || {dataset: {}}).dataset.a; if (a === 'ret') return va('choix'); if (a !== 'lui' || fini) return; fini = true; const p = P[i], m = jm[i]; el.classList.add('sort'); m.classList.add('elu'); vers(W / 2, H * .44, W * .46, 520); m.style.transform = `translate(${W / 2 - p.x}px,${H * .44 + W * .3 - p.y}px) scale(${W * .98 / p.t})`; vibre(30); await pause(1050); if (el.isConnected) vers(W / 2, H * .44, 0, 240, () => adopte(p.k)); };
+}
+
+/* ── 2. SECOUE LA GUITARE : ton médiator est tombé dedans, comme toujours. ── */
+const guit_ = () => { const C = 'M200 118C250 110 304 130 312 180C318 222 282 244 284 280C286 322 356 338 356 416C356 500 286 538 200 538S44 500 44 416C44 338 114 322 116 280C118 244 82 222 88 180C96 130 150 110 200 118Z', x = i => 170 + i * 12;
+  return `<svg viewBox="0 -60 400 610" aria-hidden="true"><defs>${lg('gt', [[0, '#ffd08a'], [.45, '#f2a24a'], [1, '#c96a24']], .1, 0, .7, 1)}<clipPath id="gc"><path d="${C}"/></clipPath><clipPath id="gh"><circle cx="200" cy="262" r="49"/></clipPath></defs><path d="${C}" transform="translate(9 7)" fill="#5c2a12"/><path d="${C}" fill="url(#gt)" stroke="#5c2a12" stroke-width="9"/><path d="${C}" fill="none" stroke="#fff0d2" stroke-width="3.5"/><g clip-path="url(#gc)" fill="none" stroke="#a8541c" stroke-opacity=".3" stroke-width="2.4">${[62, 84, 104, 128, 150, 252, 270, 292, 318, 340].map((a, i) => `<path d="M${a} 100Q${a + (i % 2 ? 9 : -8)} 320 ${a + (i % 3) * 4} 545"/>`).join('')}</g><path d="M96 190Q100 146 150 138" stroke="#fff" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <path d="M243 300C262 296 300 322 304 366C306 394 270 398 254 374C244 358 236 326 243 300Z" fill="#54240f"/><path d="M252 312Q284 330 292 362" stroke="#fff" stroke-opacity=".22" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <circle cx="200" cy="262" r="66" fill="none" stroke="#5c2a12" stroke-width="3"/><circle cx="200" cy="262" r="59" fill="none" stroke="#f6f1ea" stroke-width="7"/><circle cx="200" cy="262" r="59" fill="none" stroke="#1f8f86" stroke-width="7" stroke-dasharray="10 8"/><circle cx="200" cy="262" r="50" fill="#1a0c0a"/><g clip-path="url(#gh)"><path d="M148 262a52 52 0 0 1 104 0q-52 -34 -104 0Z" fill="#000" opacity=".6"/><g class="oeg"></g></g>
+  <rect x="164" y="-70" width="72" height="280" fill="#3a1d12"/><rect x="164" y="-70" width="7" height="280" fill="#5c3220"/>${[-44, -2, 38, 76, 112, 146, 178].map(y => `<rect x="164" y="${y}" width="72" height="4.500" rx="2" fill="#e9dfcf"/>`).join('')}<path d="M200 50l9 8-9 16-9-16ZM200 88l9 8-9 14-9-14Z" fill="#ff8a2a"/>
+  <path d="M128 432Q136 420 160 422H240Q264 420 272 432L278 448Q262 458 240 454H160Q138 458 122 448Z" fill="#3a1d12"/><rect x="156" y="428" width="88" height="6" rx="3" fill="#fff6e4"/>${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${x(i)}" cy="444" r="4" fill="#fff6e4"/>`).join('')}<g class="cor">${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${x(i)} -70V431" stroke="${i < 3 ? '#f3d9a4' : '#fff'}" stroke-width="${3.4 - i * .4}"/>`).join('')}</g></svg>`; };
+function deb3(el) {
+  el.className += ' se'; const pt = innerHeight < 700, L = melange(SKINS), W = el.clientWidth, H = el.clientHeight, G = Math.min(W * 1.12, H * .62 * 400 / 520), hx = W / 2, gy = pt ? -34 : -10, hy = gy + (262 + 60) / 400 * G, S = W * (pt ? .94 : 1.16), sol = H - (pt ? 246 : 286);
+  el.innerHTML = `<div class="fnd">${affiche(Object.assign({}, ST0, {dec: 'chambre'}), {vide: 1})}</div><div class="git" style="width:${G}px;left:${W / 2 - G / 2}px;top:${gy}px;transform-origin:50% ${262 / 550 * 100}%">${guit_()}</div><div class="chu"></div><div class="voile" style="height:52%"></div><div class="haut">${rond('ret', 'ret', 'Retour')}<span class="pl"></span></div><div class="qui omb"><div class="ent"><h1 class="mo">Il est tombé dedans.</h1><p>Secoue la guitare, il finira bien par sortir.</p></div></div>`;
+  const g = $('.git', el), C = $('.chu', el), O = $('.oeg', el); let n = 0, ici = -1, en = 0, gx = 0, gyy = 0, vx = 0, vy = 0, dr = null, occ = false, sens = 0, ox = 0, oy = 0, pas = 0;
+  const guette = () => { O.innerHTML = n < L.length ? `<g class="gt vif" transform="translate(200 266) scale(.6) translate(-103 -84)">${humSVG(['ro', 'cl', 'malin', 'ro', 'timide', 'ro'][n % 6], {col: '#3a3640', mat: ''})}</g>` : ''; };
+  const pose = () => { g.style.transform = `translate(${gx}px,${gyy}px) rotate(${(gx * .07).toFixed(2)}deg)`; ox += (-gx * .22 - ox) * .3; oy += (-gyy * .16 - oy) * .3; O.style.transform = `translate(${ox.toFixed(1)}px,${(oy - Math.min(1, en) * 4).toFixed(1)}px)`; };
+  const ressort = t => { if (!el.isConnected) return; if (!dr) { vx += -gx * .16; vy += -gyy * .16; vx *= .84; vy *= .84; gx += vx; gyy += vy; } pose(); pas = requestAnimationFrame(ressort); }; ressort(); guette();
+  const montre = j => { ici = j; const k = L[j]; C.innerHTML = `<div class="un" style="width:${S}px;height:${S}px;left:${W / 2 - S * .515}px;top:${sol - S * .853}px"><i></i>${vivant(k.st)}</div>`; pied(el, k, n < L.length ? '<button class="bt so" data-a="enc">Secoue encore</button>' : '', `<div class="tmb">${L.slice(0, n).map((q, h) => `<button data-j="${h}" class="${h === j ? 'on' : ''}" aria-label="${q.hab}"><img src="${garde('v' + q.id, () => svgPlat(q.st, 160))}" alt=""></button>`).join('')}</div>`); const F = $('.tmb', el), b = $('.tmb .on', el); F.scrollLeft = b.offsetLeft - F.clientWidth / 2 + 26; };
+  const sort = async () => { if (occ || n >= L.length) return; occ = true; en = 0; const old = $('.un', C); if (old && !CALME) old.animate([{transform: 'none'}, {transform: `translate(${-W}px,10px) rotate(-50deg)`}], {duration: 260, easing: 'ease-in', fill: 'forwards'}); O.innerHTML = ''; vibre(45); g.classList.remove('son'); void g.offsetWidth; g.classList.add('son'); if (old) await pause(200); if (!el.isConnected) return; n++; montre(n - 1); guette();
+    const u = $('.un', C), dy = hy - (sol - S * .3); if (!CALME) await u.animate([{transform: `translate(0,${dy}px) scale(.16) rotate(-260deg)`, opacity: 0, easing: 'ease-out'}, {transform: `translate(${W * .05}px,${dy - 26}px) scale(.34) rotate(-190deg)`, opacity: 1, offset: .16, easing: 'cubic-bezier(.3,.2,.6,1)'}, {transform: `translate(${W * .1}px,${dy * 1.04}px) scale(.8) rotate(-70deg)`, offset: .46, easing: 'cubic-bezier(.5,0,.9,.6)'}, {transform: 'translate(0,3%) scale(1.09,.87) rotate(0)', offset: .74, easing: 'ease-out'}, {transform: 'translate(0,-7%) scale(.96,1.05) rotate(3deg)', offset: .87, easing: 'ease-in'}, {transform: 'none'}], {duration: 900}).finished.catch(() => 0); vibre(20); occ = false; };
+  const energie = v => { if (occ || n >= L.length) return; en += v; if (en >= 1) sort(); };
+  el.addEventListener('pointerdown', e => { if (e.target.closest('button,.tmb')) return; dr = {x: e.clientX, y: e.clientY, lx: e.clientX, d: 0, gx, gyy}; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => { if (!dr) return; const dx = e.clientX - dr.lx; dr.lx = e.clientX; dr.d += Math.abs(dx); gx = borne((e.clientX - dr.x) * .7 + dr.gx, -90, 90); gyy = borne((e.clientY - dr.y) * .5 + dr.gyy, -60, 60); if (Math.abs(dx) > 1 && Math.sign(dx) !== sens) { sens = Math.sign(dx); if (dr.d > 18) { vibre(8); energie(.24); } dr.d = 0; } });
+  const lache = e => { if (!dr) return; if (Math.abs(e.clientX - dr.x) < 7 && Math.abs(e.clientY - dr.y) < 7) { vx = 16; vibre(8); energie(.34); } dr = null; }; el.addEventListener('pointerup', lache); el.addEventListener('pointercancel', lache);
+  let la = null; const mo = e => { if (!el.isConnected) return removeEventListener('devicemotion', mo); const a = e.accelerationIncludingGravity; if (!a || a.x == null) return; if (la) { const d = Math.abs(a.x - la.x) + Math.abs(a.y - la.y); if (d > 14) { vx += (a.x - la.x) * 1.4; energie(.16); } } la = {x: a.x, y: a.y}; }; addEventListener('devicemotion', mo);
+  el.onclick = async e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.j) { vibre(10); return occ || montre(+b.dataset.j); } const a = b.dataset.a; if (a === 'ret') return va('choix'); if (a === 'lui' && !occ) return adopte(L[ici]); if (a === 'enc' && !occ) { for (const v of [20, -26, 24]) { vx = v; vibre(10); await pause(130); } if (el.isConnected) sort(); } };
+}
+
+/* ── 3. LE BAC À DISQUES : neuf pochettes, on feuillette, on tire la bonne. ── */
+const vinyle = c => `<svg class="vyl" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#15121a"/>${[88, 78, 68, 58, 48].map(r => `<circle cx="100" cy="100" r="${r}" fill="none" stroke="#39333f" stroke-width="1.600"/>`).join('')}<path d="M100 100L40 22A98 98 0 0 1 76 6ZM100 100L160 178A98 98 0 0 1 124 194Z" fill="#fff" opacity=".1"/><circle cx="100" cy="100" r="34" fill="${c}"/><path d="${MP_BODY}" transform="translate(78 74) scale(.22)" fill="#121014" opacity=".85"/></svg>`;
+const poch = k => `<div class="pch">${affiche(k.st, {sol: .8, k: .92})}<b>${k.hab}</b><i></i></div>`;
+function deb4(el) {
+  el.className += ' di'; const pt = innerHeight < 700, L = SKINS, W = el.clientWidth, H = el.clientHeight, S = Math.min(W * .7, H * .4), bas = H - (pt ? 168 : 206); let pos = 0, i = 0, an = 0, fini = false;
+  el.innerHTML = `<div class="mur">${affiche(Object.assign({}, ST0, {dec: 'loge'}), {vide: 1})}</div><div class="dbac" style="--s:${S}px;height:${bas}px">${L.map((k, j) => `<div class="dq" data-j="${j}">${vinyle(k.st.mat ? '#c9702a' : k.st.col)}${poch(k)}</div>`).join('')}</div><div class="cai" style="top:${bas - 58}px"><span></span></div><div class="haut">${rond('ret', 'ret', 'Retour')}<span class="pl"></span></div><div class="qui"></div>`;
+  const D = $$('.dq', el), Q = $('.qui', el);
+  const place = () => D.forEach((e, j) => { const d = j - pos; e.style.visibility = d < -1.02 || d > 5.4 ? 'hidden' : ''; e.style.zIndex = 50 - j; const f = borne(-d, 0, 1), a = Math.max(0, d); e.style.transform = `translate3d(0,${(-a * S * .13 + f * 30).toFixed(1)}px,${(-a * 46).toFixed(1)}px) rotateX(${(f * -96 - 5).toFixed(1)}deg)`; e.style.setProperty('--o', borne(1 - a * .17, 0, 1).toFixed(2)); e.style.opacity = d > 4.4 ? 5.4 - d : f > .8 ? (1 - f) * 5 : 1; e.classList.toggle('la', Math.abs(d) < .02); });
+  const dit = () => Q.innerHTML = `<div class="ent"><p>${L[i].mot}</p></div><div class="li"><button class="bt or" data-a="lui">C’est lui</button><button class="bt so" data-a="sui">${i < 8 ? 'Le suivant' : 'Le premier'}</button></div>`;
+  const vers = j => { j = borne(j, 0, 8); const neuf = j !== i; i = j; if (neuf) { dit(); vibre(12); } const t = ++an, f = () => { if (t !== an || !el.isConnected) return; pos += (i - pos) * .17; if (Math.abs(i - pos) < .004 || CALME) { pos = i; return place(); } place(); requestAnimationFrame(f); }; f(); };
+  let g = null; el.addEventListener('pointerdown', e => { if (fini || e.target.closest('button')) return; g = {x: e.clientX, y: e.clientY, p: pos, t: e.timeStamp}; an++; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => { if (!g) return; const d = (e.clientY - g.y) - (e.clientX - g.x); if (Math.abs(d) > 5) g.ok = 1; let p = g.p + d / 105; if (p < 0) p *= .25; if (p > 8) p = 8 + (p - 8) * .25; const q = Math.round(borne(p, 0, 8)); if (q !== i) { i = q; dit(); vibre(8); } pos = p; place(); });
+  const lache = e => { if (!g) return; const d = (e.clientY - g.y) - (e.clientX - g.x), v = d / Math.max(1, e.timeStamp - g.t), ok = g.ok, p = g.p; g = null; if (!ok) { const b = el.getBoundingClientRect(), y = e.clientY - b.top, haut = bas - 40 - S; return vers(y < haut && y > haut - S * .5 ? i + Math.ceil((haut - y) / (S * .13)) : i + (y < bas ? 1 : 0)); } vers(Math.abs(v) > .55 && Math.round(pos) === Math.round(p) ? Math.round(p) + Math.sign(d) : Math.round(pos)); }; el.addEventListener('pointerup', lache); el.addEventListener('pointercancel', lache);
+  el.onclick = async e => { const a = (e.target.closest('[data-a]') || {dataset: {}}).dataset.a; if (fini) return; if (a === 'ret') return va('choix'); if (a === 'sui') return vers(i < 8 ? i + 1 : 0); if (a !== 'lui') return; fini = true; an++; pos = i; place(); vibre(30); el.classList.add('tire'); const q = D[i]; q.style.zIndex = 99; q.style.transform = `translate3d(0,${-S * .42}px,60px) rotateX(0deg)`; await pause(1500); if (el.isConnected) adopte(L[i]); };
+  place(); dit();
+}
+
+/* ── 4. LE MÉLI-MÉLO : un livre coupé en trois. On glisse la tête, les yeux, le corps, et le nom se fait tout seul. ── */
+const ML = [
+  [['Mo', {hat: ''}], ['Za', {hat: 'bonnet'}], ['Ti', {hat: 'casq'}], ['Bé', {hat: 'beret'}], ['Fa', {hat: 'bob'}]],
+  [['mi', {eye: 'cl'}], ['ri', {eye: 'ri'}], ['lo', {eye: 'ro'}], ['pi', {eye: 'clin'}], ['do', {eye: 'dodo'}], ['ké', {eye: 'malin'}], ['so', {eye: 'ro', acc: 'ronde'}]],
+  [['bus', {col: '#8fc8ff', col2: '#ff8a2a', mot: 'ray', out: 'sangle', dec: 'bus'}], ['lin', {col: '#7fe0c0', out: 'marin', dec: 'parc'}], ['ra', {col: '#ff8a2a', out: 'ech', dec: 'chambre'}], ['zo', {col: '#f6f1ea', col2: '#ff8a2a', mot: 'demi', out: 'noeud', dec: 'loge'}], ['co', {col: '#ffd84a', col2: '#ff8a2a', mot: 'vag', dec: 'balcon'}], ['dine', {col: '#ffb877', col2: '#fff3dc', mot: 'pois', out: 'noeud', dec: 'cuisine'}], ['na', {col: '#b9a7ff', out: 'ech', dec: 'balcon'}], ['pa', {mat: 'ecaille', out: 'sangle', dec: 'chambre'}]]
+];
+const melSt = I => Object.assign({}, ST0, ...I.map((v, b) => ML[b][v][1])), melNom = I => I.map((v, b) => ML[b][v][0]).join('');
+function deb5(el) {
+  el.className += ' ml'; const pt = innerHeight < 700, W = el.clientWidth, sol = pt ? .6 : .62, kk = pt ? .84 : .98; let I = [1, 2, 0], occ = false;
+  const pg = st => affiche(st, {sol, k: kk}).replace('<svg ', '<svg class="vif" ');
+  el.innerHTML = `<div class="liv">${[0, 1, 2].map(b => `<div class="bd" data-b="${b}"><div class="fil"></div></div>`).join('')}<svg class="cpe" aria-hidden="true"></svg></div><div class="voile"></div>${[0, 1, 2].map(b => ['g', 'd'].map(s => `<button class="fl ${s}" data-b="${b}" data-s="${s}" aria-label="${['Tête', 'Yeux', 'Corps'][b]} ${s === 'g' ? 'd’avant' : 'd’après'}">${PIC()}</button>`).join('')).join('')}<div class="haut">${rond('ret', 'ret', 'Retour')}<span class="pl"></span></div><div class="qui omb"><h1></h1><p></p><div class="li"><button class="bt or" data-a="lui">C’est lui</button><button class="bt so" data-a="haz">${ico('de')}Au hasard</button></div></div>`;
+  const B = $$('.bd', el), F = $$('.fil', el), N = $('.qui h1', el), tourne = (b, d) => (I[b] + d + ML[b].length * 9) % ML[b].length, avec = (b, v) => { const J = I.slice(); J[b] = v; return J; };
+  $('.qui p', el).textContent = `Un Médi sur ${ML[0].length * ML[1].length * ML[2].length}. Glisse sa tête, ses yeux ou son corps.`;
+  const nom = b => { N.innerHTML = I.map((v, j) => `<span class="${j === b ? 'nv' : ''}">${ML[j][v][0]}</span>`).join(''); };
+  const page = (st, x) => { const d = document.createElement('div'); d.className = 'pag'; d.style.left = x * 100 + '%'; d.innerHTML = pg(st); return d; };
+  const pret = d => Promise.all($$('img', d).map(i => i.decode ? i.decode().catch(() => 0) : 0));
+  const bande = async (b, garde_) => { const v = page(melSt(I), 0), cs = [page(melSt(avec(b, tourne(b, -1))), -1), page(melSt(avec(b, tourne(b, 1))), 1)]; v.style.opacity = garde_ ? 0 : 1; F[b].append(v, ...cs); await pret(v); v.style.opacity = 1; [...F[b].children].forEach(c => c !== v && !cs.includes(c) && c.remove()); F[b].style.transition = ''; F[b].style.transform = ''; };
+  const coupe = () => { const m = $('.af-m', el), r = m.getBoundingClientRect(), o = el.getBoundingClientRect(), k = r.width / 400, H = el.clientHeight, a = -14 * Math.PI / 180, y = (v, X) => { const cx = r.left - o.left + 200 * k, cy = r.top - o.top + 240 * k; return cy + (v - 110) * k * Math.cos(a) + (X - cx - (110 - v) * k * Math.sin(a) * -1) * Math.tan(a); }, l = [y(53, 0), y(53, W), y(113, 0), y(113, W)];
+    const c = [[0, 0, l[0], l[1]], [l[0], l[1], l[2], l[3]], [l[2], l[3], H, H]]; B.forEach((e, b) => e.style.clipPath = `polygon(0 ${c[b][0] - (b ? 1 : 0)}px,100% ${c[b][1] - (b ? 1 : 0)}px,100% ${c[b][3]}px,0 ${c[b][2]}px)`); $('.cpe', el).innerHTML = [0, 2].map(i => `<path d="M0 ${l[i]}L${W} ${l[i + 1]}"/>`).join('');
+    $$('.fl', el).forEach(e => { const b = +e.dataset.b, d = e.dataset.s === 'd', v = [18, 83, 150][b]; e.style.top = y(v, d ? W - 24 : 24) - 24 + 'px'; }); el._l = l; };
+  const rend = async sauf => { await Promise.all([0, 1, 2].map(b => bande(b, 1))); };
+  const glisse = async (b, d, cible) => { if (occ) return; occ = true; if (cible != null) { const q = F[b].children[d > 0 ? 2 : 1], n = page(melSt(avec(b, cible)), d); await pret(n); q.replaceWith(n); } F[b].style.transition = CALME ? 'none' : 'transform .34s cubic-bezier(.3,1.25,.5,1)'; F[b].style.transform = `translateX(${-d * 100}%)`; el.classList.add('cou_'); vibre(14); I[b] = cible != null ? cible : tourne(b, d); nom(b); await pause(350); if (!el.isConnected) return; await rend(); el.classList.remove('cou_'); occ = false; };
+  const ou = e => { const o = el.getBoundingClientRect(), x = (e.clientX - o.left) / W, y = e.clientY - o.top, l = el._l; return y < l[0] + (l[1] - l[0]) * x ? 0 : y < l[2] + (l[3] - l[2]) * x ? 1 : 2; };
+  let g = null; el.addEventListener('pointerdown', e => { if (occ || e.target.closest('button')) return; g = {b: ou(e), x: e.clientX, t: e.timeStamp}; F[g.b].style.transition = 'none'; el.setPointerCapture(e.pointerId); el.classList.add('cou_'); });
+  el.addEventListener('pointermove', e => g && (F[g.b].style.transform = `translateX(${borne(e.clientX - g.x, -W, W)}px)`));
+  const lache = e => { if (!g) return; const d = e.clientX - g.x, v = Math.abs(d) / Math.max(1, e.timeStamp - g.t), b = g.b; g = null; if (Math.abs(d) < 7) { F[b].style.transform = ''; el.classList.remove('cou_'); return glisse(b, 1); } if (Math.abs(d) > W * .28 || v > .45) return glisse(b, d < 0 ? 1 : -1); F[b].style.transition = 'transform .3s cubic-bezier(.3,1.3,.5,1)'; F[b].style.transform = ''; el.classList.remove('cou_'); }; el.addEventListener('pointerup', lache); el.addEventListener('pointercancel', lache);
+  el.onclick = async e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.s) return glisse(+d.b, d.s === 'd' ? 1 : -1); if (d.a === 'ret') return va('choix');
+    if (d.a === 'haz') { if (occ) return; for (const q of melange([0, 1, 2])) { if (!el.isConnected) return; let v = I[q]; while (v === I[q]) v = Math.random() * ML[q].length | 0; await glisse(q, Math.random() < .5 ? 1 : -1, v); } }
+    if (d.a === 'lui' && !occ) { const st = melSt(I), n = melNom(I); MELO = {id: 'melo', hab: n, nom: n, mot: 'Fait par toi, en trois morceaux.', st, genre: 'libre', ids: ['dec', 'mat', 'mot', 'out', 'acc', 'hat', 'eye'].filter(k => st[k] && !(k === 'eye' && st[k] === 'cl')).map(k => k + ':' + st[k])}; adopte(MELO); } };
+  (async () => { [0, 1, 2].forEach(b => bande(b)); coupe(); nom(-1); if (CALME) return; await pause(700); for (const b of [0, 1, 2]) { if (!el.isConnected || g || occ) return; F[b].style.transition = 'transform .3s ease-in-out'; F[b].style.transform = `translateX(${b === 1 ? 46 : -46}px)`; el.classList.add('cou_'); await pause(300); if (g || occ) return; F[b].style.transform = ''; await pause(180); } el.classList.remove('cou_'); })();
+}
+
+/* ── les cinq façons ── */
+function choix(el) {
+  el.className += ' acc chx'; const c = (n, t, s, im) => `<button class="car" data-e="${n}">${im}<span class="tx"><b>${t}</b><span>${s}</span></span></button>`, S = i => SKINS[i].st;
+  el.innerHTML = `<div class="haut">${rond('ret', 'ret', 'Retour')}</div><h1>Le premier choix</h1><p class="sst_">Cinq gestes, les mêmes Médis gratuits.</p><div class="acc-l">${c('deb2', 'La poursuite', 'Ils sont dans le noir. Tu tiens la lumière.', `<span class="im im2">${scene_()}<span class="mm">${mediFixe(S(4), 420)}</span></span>`)}${c('deb3', 'Secoue la guitare', 'Il est tombé dedans, comme toujours.', `<span class="im im3">${guit_()}<span class="mm">${mediFixe(S(1), 420)}</span></span>`)}${c('deb4', 'Le bac à disques', 'Neuf pochettes. On feuillette, on tire.', `<span class="im im4">${[6, 3, 2].map(i => poch(SKINS[i])).join('')}</span>`)}${c('deb5', 'Le méli-mélo', 'Tête, yeux, corps : tu le composes.', `<span class="im im5">${[[1, 2, 1], [1, 2, 0], [1, 1, 4]].map(I => `<span>${affiche(melSt(I), {sol: .92, k: 1})}</span>`).join('')}</span>`)}${c('deb1', 'Trois mondes', 'Celui que tu as déjà vu.', affiche(S(0), {sol: .9, k: .92}))}</div>`;
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) return va('accueil'); va(b.dataset.e); };
+}
 
 </script>
 <script>
@@ -2244,7 +2424,7 @@ function eclat(el, o) {
 <script>
 /* ═══════ LA VITRINE : on voit tout avant. Pour soi, ou pour un ami. ═══════ */
 /* un pack : un monde (sept pièces) ou un costume (trois pièces) */
-const LOT = id => { const s = SKINS.find(q => q.id === id); if (s) return s; const k = PACK(id); if (k) return Object.assign({prix: '1,99 €', genre: 'monde'}, k); const c = COFFRET(id); return c && Object.assign({hab: c.nom, genre: 'costume'}, c); };
+const LOT = id => { if (id === 'melo') return MELO || SKINS[0]; const s = SKINS.find(q => q.id === id); if (s) return s; const k = PACK(id); if (k) return Object.assign({prix: '1,99 €', genre: 'monde'}, k); const c = COFFRET(id); return c && Object.assign({hab: c.nom, genre: 'costume'}, c); };
 const aLot = k => E.packs.includes(k.id);
 const prendsLot = k => { E.packs.push(k.id); sauve(); };
 const banne = (() => { let s = ''; for (let i = 0; i < 9; i++) s += `<path d="M${i * 48} 0H${i * 48 + 48}V46a24 22 0 0 1 -48 0Z" fill="${i % 2 ? '#f6f1ea' : '#ff8a2a'}"/>`; return `<svg class="ban" viewBox="0 0 432 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52H432V72H0Z" fill="#000" opacity=".22"/>${s}<path d="M0 0H432V9H0Z" fill="#000" opacity=".16"/></svg>`; })();
@@ -2301,13 +2481,13 @@ function dansapp(el) {
 <script>
 /* ═══════ L'ESSAI : l'accueil et le passage d'un écran à l'autre ═══════ */
 let ECRAN = '';
-const ECR = {accueil, deb1, persB, pack: pagePack, ouvre, defis, palier, tournee, cadeau, eclat, vitrine, offrir, recu, salle, dansapp};
+const ECR = {accueil, choix, deb1, deb2, deb3, deb4, deb5, persB, pack: pagePack, ouvre, defis, palier, tournee, cadeau, eclat, vitrine, offrir, recu, salle, dansapp};
 function va(n, o, net) { if (!ECR[n]) n = 'accueil'; TOUS.clear(); ECRAN = n; const a = $('#app'); a.innerHTML = '<div class="ec"></div>'; ECR[n](a.firstChild, o || {}); if (!net) try { history.pushState({n, o}, '', '#' + n + (o && (o.id || o.pack) ? '-' + (o.id || o.pack) : '')); } catch (e) {} }
 addEventListener('popstate', e => { const s = e.state; if (s && !['ouvre', 'cadeau', 'recu', 'palier'].includes(s.n)) va(s.n, s.o, 1); else va('accueil', 0, 1); });
 function accueil(el) {
   el.className += ' acc'; const T = PIECES.filter(p => !p.rien), S = (d, x) => Object.assign({}, PACK(d).st, x), c = (n, t, s, st) => `<button class="car" data-e="${n}">${affiche(st, {sol: .9, k: .92})}<span class="tx"><b>${t}</b><span>${s}</span></span></button>`, nb = r => T.filter(p => p.r === r).length, lg_ = (r, t) => `<div class="r-${r}"><i style="flex:${nb(r)}"></i></div>`;
   const R = [['libre', 'à toi dès le départ'], ['exploit', 'à débloquer avec les défis'], ['cadeau', 'dans les boîtes de la tournée'], ['pack', 'dans les packs payants']];
-  el.innerHTML = `<div class="acc-h"><div class="sc"></div></div><h1>Médi, ses mondes</h1><div class="acc-l">${c('deb1', 'Le premier choix', 'Neuf Médis tout prêts, tous gratuits.', SKINS[2].st)}${c('defis', 'Tes défis', 'Six gestes, 54 paliers, une fin.', S('stade', {dec: 'aurore', hat: '', out: '', acc: '', aura: 'lanternes', eye: 'etoile', col: '#ff8a2a'}))}${c('persB', 'Le flight-case', 'Six tiroirs, et tout va ensemble.', S('club'))}${c('tournee', 'Ta tournée', 'Un geste fait, une boîte.', S('garage'))}${c('salle', 'Les légendes', 'Neuf. Aucune ne s’achète.', legSt('dragon'))}${c('vitrine', 'La vitrine', 'Tu vois tout avant. Tu gardes, ou tu offres.', COFFRET('pirate').st)}${c('dansapp', 'Dans l’appli', 'Ton Médi à plat, sur de vraies captures.', COFFRET('sorcier').st)}</div>
+  el.innerHTML = `<div class="acc-h"><div class="sc"></div></div><h1>Médi, ses mondes</h1><div class="acc-l">${c('choix', 'Le premier choix', 'Cinq façons de rencontrer le tien.', SKINS[2].st)}${c('defis', 'Tes défis', 'Six gestes, 54 paliers, une fin.', S('stade', {dec: 'aurore', hat: '', out: '', acc: '', aura: 'lanternes', eye: 'etoile', col: '#ff8a2a'}))}${c('persB', 'Le flight-case', 'Six tiroirs, et tout va ensemble.', S('club'))}${c('tournee', 'Ta tournée', 'Un geste fait, une boîte.', S('garage'))}${c('salle', 'Les légendes', 'Neuf. Aucune ne s’achète.', legSt('dragon'))}${c('vitrine', 'La vitrine', 'Tu vois tout avant. Tu gardes, ou tu offres.', COFFRET('pirate').st)}${c('dansapp', 'Dans l’appli', 'Ton Médi à plat, sur de vraies captures.', COFFRET('sorcier').st)}</div>
   <h2>${T.length} pièces</h2><div class="rep"><div class="rb">${R.map(([r]) => `<i class="r-${r}" style="flex:${nb(r)}"></i>`).join('')}</div>${R.map(([r, t]) => `<div class="rl r-${r}">${PIC()}<b>${nb(r)}</b><span>${t}</span></div>`).join('')}</div><button class="z" data-e="zero">Remettre l’essai à zéro</button>`;
   const m = new Monde($('.sc', el), E.st, {sol: .8, k: 1}); $('.acc-h', el).onclick = () => m.geste('saut'); el.addEventListener('scroll', () => m.actif = el.scrollTop < 420, {passive: true});
   el.addEventListener('click', e => { const b = e.target.closest('[data-e]'); if (!b) return; if (b.dataset.e === 'zero') { E = JSON.parse(E0); sauve(); return va('accueil'); } va(b.dataset.e); });

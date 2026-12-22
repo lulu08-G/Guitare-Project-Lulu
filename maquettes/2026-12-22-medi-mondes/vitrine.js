@@ -1,6 +1,6 @@
 /* ═══════ LA VITRINE : on voit tout avant. Pour soi, ou pour un ami. ═══════ */
 /* un pack : un monde (sept pièces) ou un costume (trois pièces) */
-const LOT = id => { const s = SKINS.find(q => q.id === id); if (s) return s; const k = PACK(id); if (k) return Object.assign({prix: '1,99 €', genre: 'monde'}, k); const c = COFFRET(id); return c && Object.assign({hab: c.nom, genre: 'costume'}, c); };
+const LOT = id => { if (id === 'melo') return MELO || SKINS[0]; const s = SKINS.find(q => q.id === id); if (s) return s; const k = PACK(id); if (k) return Object.assign({prix: '1,99 €', genre: 'monde'}, k); const c = COFFRET(id); return c && Object.assign({hab: c.nom, genre: 'costume'}, c); };
 const aLot = k => E.packs.includes(k.id);
 const prendsLot = k => { E.packs.push(k.id); sauve(); };
 const banne = (() => { let s = ''; for (let i = 0; i < 9; i++) s += `<path d="M${i * 48} 0H${i * 48 + 48}V46a24 22 0 0 1 -48 0Z" fill="${i % 2 ? '#f6f1ea' : '#ff8a2a'}"/>`; return `<svg class="ban" viewBox="0 0 432 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52H432V72H0Z" fill="#000" opacity=".22"/>${s}<path d="M0 0H432V9H0Z" fill="#000" opacity=".16"/></svg>`; })();

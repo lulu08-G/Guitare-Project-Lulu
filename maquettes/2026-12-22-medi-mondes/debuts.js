@@ -21,7 +21,7 @@ function deb1(el) {
   const fin = e => { if (!g) return; const d = (e.clientX - g.x) / el.clientWidth, v = d / Math.max(1, e.timeStamp - g.t) * 1000, ok = g.ok, p = g.p; g = null; if (!ok) { M[i].geste('saut'); vibre(15); vers(i); return; } vers(Math.abs(v) > .7 || Math.abs(d) > .3 ? Math.round(p) - Math.sign(d) : Math.round(p)); };
   el.addEventListener('pointerup', fin); el.addEventListener('pointercancel', fin);
   el.onclick = async e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.j) return vers(+b.dataset.j); const a = b.dataset.a;
-    if (a === 'ret') return va('accueil'); if (a === 'lui') return adopte(L[i]);
+    if (a === 'ret') return va('choix'); if (a === 'lui') return adopte(L[i]);
     if (a === 'autres') { b.disabled = true; const R = $('.rideau', el); R.classList.remove('iris'); void R.offsetWidth; R.classList.add('iris'); Q.style.opacity = 0; await pause(370); tir = (tir + 1) % 3; L = SKINS.slice(tir * 3, tir * 3 + 3); i = 1; pos = 1; M.forEach((m, j) => m.set(L[j].st, {net: 1})); place(); await pause(260); Q.style.opacity = ''; dit(); M[1].geste('saut'); } };
   place(); dit();
 }

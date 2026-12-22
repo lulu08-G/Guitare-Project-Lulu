@@ -111,7 +111,7 @@ class Monde {
       const f = () => { if (t !== this._tour) return; this.q('.md-arr').src = u; const d = this.q('.md-dev'); d.style.visibility = v ? '' : 'hidden'; if (v) d.src = v; }; if (o.net) f(); else Promise.all([A, D].map(i => i.decode ? i.decode().catch(() => 0) : 0)).then(f); }
     if (a.leg !== n.leg) { this.q('.md-l1').innerHTML = legDos(n); this.q('.md-l2').innerHTML = legDev(n); this.el.classList.toggle('leg-f', !!(n.leg && LEG[n.leg].flotte)); }
     if (a.aura !== n.aura || o.net) { const s = garde('u' + n.aura, () => svgAura(n, 600)), e = this.q('.md-aur'); e.style.visibility = s ? '' : 'hidden'; if (s) e.src = s; this.da = AURAS[n.aura]; this.ga = null; }
-    if (a.eye !== n.eye || a.col !== n.col || a.mat !== n.mat || o.net) { const s = this.q('.md-hum'); s.innerHTML = humSVG(n.eye, n); if (a.eye !== n.eye) { const c = this.q('.md-corps'); c.className = 'md-corps mv-' + (HUM[n.eye] || HUM.cl).mv; if (!o.net) { s.classList.remove('neuf'); void s.getBoundingClientRect(); s.classList.add('neuf'); } } s.classList.toggle('vif', !this.o.fixe && !CALME); }
+    if (a.eye !== n.eye || a.col !== n.col || a.mat !== n.mat || a.acc !== n.acc || a.leg !== n.leg || o.net) { const s = this.q('.md-hum'); s.innerHTML = humSVG(n.eye, n); if (a.eye !== n.eye) { const c = this.q('.md-corps'); c.className = 'md-corps mv-' + (HUM[n.eye] || HUM.cl).mv; if (!o.net) { s.classList.remove('neuf'); void s.getBoundingClientRect(); s.classList.add('neuf'); } } s.classList.toggle('vif', !this.o.fixe && !CALME); }
     if (o.geste) this.geste(o.geste);
   }
   geste(g) { const e = this.q('.md-med'); e.classList.remove('g-saut', 'g-hop', 'g-entre', 'g-tour'); void e.offsetWidth; e.classList.add('g-' + g); }
@@ -144,7 +144,7 @@ function mediFixe(st, w, L, c) { st = enLeg(st); c = c || cleSt(st); const v = g
 const VISAGE = '10 2 196 208';
 function vignette(p, st, creux) {
   const k = p.k, v = p.v;
-  if (k === 'eye') { st = enLeg(st); const c = st.mat && MATS[st.mat] && MATS[st.mat].g ? MATS[st.mat].g[1][1] : st.col; return `<svg class="vg vg-hum" viewBox="${VISAGE}" aria-hidden="true"><g transform="${ROT}"><path d="${MP_BODY}" transform="translate(5 3)" fill="${creux ? '#0c0a10' : ombre(c)}"/><path d="${MP_BODY}" fill="${creux ? '#24212b' : c}"/>${creux ? '' : `<path d="M34 60Q36 34 62 25" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".6"/>`}</g>${humSVG(v, creux ? Object.assign({}, st, {col: '#3a3640', mat: ''}) : st)}</svg>`; }
+  if (k === 'eye') { st = Object.assign({}, enLeg(st), {acc: ''}); const c = st.mat && MATS[st.mat] && MATS[st.mat].g ? MATS[st.mat].g[1][1] : st.col; return `<svg class="vg vg-hum" viewBox="${VISAGE}" aria-hidden="true"><g transform="${ROT}"><path d="${MP_BODY}" transform="translate(5 3)" fill="${creux ? '#0c0a10' : ombre(c)}"/><path d="${MP_BODY}" fill="${creux ? '#24212b' : c}"/>${creux ? '' : `<path d="M34 60Q36 34 62 25" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".6"/>`}</g>${humSVG(v, creux ? Object.assign({}, st, {col: '#3a3640', mat: ''}) : st)}</svg>`; }
   if (k === 'hat' || k === 'out' || k === 'acc') return v ? `<img class="vg" loading="lazy" src="${garde('p' + p.id + (creux ? 'x' : ''), () => svgPiece(k, v, 220, {creux}))}" alt="">` : RIEN;
   if (k === 'leg') return v ? `<span class="vg vg-leg">${mediFixe(Object.assign({}, ST0, {leg: v, eye: st.eye}), 300)}</span>` : RIEN;
   if (k === 'dec') return `<span class="vg vg-dec">${affiche(Object.assign({}, ST0, {dec: v}), {vide: 1})}</span>`;
