@@ -21,6 +21,9 @@ const ampli = (x, y, w, h, o = {}) => B(x, y, w, h, o.c || '#1c1822', 8) + B(x +
 const guitare = (x, y, s, rot, c1, c2, o = {}) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">` + B(-6, -170, 12, 120, '#4a2a16', 3) + F('M-9 -168L-11 -198H11L9 -168Z', '#2c1810') + F('M0 -66C-30 -66 -40 -46 -34 -26C-31 -14 -46 -6 -46 18C-46 48 -26 62 0 62C26 62 46 48 46 18C46 -6 31 -14 34 -26C40 -46 30 -66 0 -66Z', c2) + F('M0 -60C-25 -60 -34 -44 -28 -26C-25 -13 -40 -4 -40 18C-40 44 -22 56 0 56C22 56 40 44 40 18C40 -4 25 -13 28 -26C34 -44 25 -60 0 -60Z', c1) + (o.elec ? B(-16, -26, 32, 8, '#16101c', 3) + B(-16, -8, 32, 8, '#16101c', 3) : C(0, -12, 12, '#1a0f0c') + C(0, -12, 15, 'none', 'stroke="#f4dfb4" stroke-width="2"')) + B(-16, 22, 32, 7, '#2c1810', 2) + T('M-3 -168V24M3 -168V24', '#f3e8d2', 1, 'opacity=".7"') + F('M-26 -44C-22 -54 -10 -57 -2 -57C-14 -52 -20 -46 -22 -34Z', '#fff', 'opacity=".35"') + '</g>';
 
 const MONDES = {
+base: {n: 'Le fond uni', bord: '#ffe9c8', ombre: '#1a1230', sol: '#3a3346', part: '', faire: () => ({   // tout en transparence : c'est la couleur de Médi qui fait le fond (voir teinte)
+  loin: `<circle cx="200" cy="296" r="236" fill="#fff" opacity=".05"/><circle cx="200" cy="296" r="176" fill="#fff" opacity=".07"/>`,
+  milieu: B(-40, 452, 480, 230, '#0b0612', 0, 'opacity=".2"') + '<ellipse cx="200" cy="508" rx="158" ry="33" fill="#fff" opacity=".11"/><ellipse cx="200" cy="508" rx="122" ry="24" fill="#fff" opacity=".09"/>', devant: ''})},
 loge: {n: 'Ta loge', bord: '#ffdca8', ombre: '#2a1030', sol: '#2a1b26', part: 'poudre', faire: () => {
   const amp = (x, y) => halo(x, y, 30, '#ffd38a', .7) + C(x, y, 8.5, '#fff3d6') + C(x - 2.5, y - 2.500, 3, '#fff');
   return {

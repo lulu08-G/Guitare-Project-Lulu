@@ -8548,13 +8548,13 @@ body.csh-cof .nav-tools .csh-btn{display:none!important}
 .ko-hr .ko-ivp{margin:-12px 0 0}
 .ko-h2{font-size:14.5px!important;margin:18px 0 10px!important}
 body.csh-cof #nav-title{white-space:nowrap}
-@media(max-width:374px){body.csh-cof #nav-title{font-size:18px}.ko-tl{font-size:12px!important;padding:0 8px 0 4px!important}}
+
 .ko-top{gap:6px}
-.ko-tl{min-height:44px;padding:0;border:0;background:none;color:var(--cream);font:700 12.5px var(--sans);display:inline-flex;align-items:center;gap:4px;cursor:pointer;position:relative;padding:0 11px 0 6px;z-index:0}
-.ko-tl::before{content:"";position:absolute;inset:4px 0;border-radius:18px;background:var(--card);z-index:-1}
-.ko-tl .acc-w{width:24px;height:24px;background:none;display:grid;place-items:center}
-.ko-tl .acc-w svg{width:22px;height:22px}
-.ko-tl .cof-met{width:20px;height:20px}
+
+
+
+
+
 .hb-b,.hb-f{transform-box:view-box;transform-origin:12px 12px}
 #tabbar .ic-f .flo1{stroke:var(--gold);stroke-width:1.9;fill:none}
 #tabbar .ic-f .dim{opacity:.5}
@@ -8563,8 +8563,8 @@ body.csh-cof #nav-title{white-space:nowrap}
 #tb-train.on .hb-f{animation:hbHop .5s .3s cubic-bezier(.3,1.3,.5,1) both}
 @keyframes hbOut{0%{transform:translate(6px,1.5px) rotate(14deg)}100%{transform:none}}
 @keyframes hbHop{0%,100%{transform:none}45%{transform:translateY(-2.5px)}}
-.ko-tls{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:0 16px 4px;scrollbar-width:none}
-.ko-tls::-webkit-scrollbar{display:none}
+
+
 .ko-tile{flex:none;width:96px;min-height:104px;border:0;border-radius:16px;background:var(--card);color:var(--cream);padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
 .ko-tile:active{transform:scale(.96)}
 .ko-tile b{font:800 12.5px var(--display);max-width:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
@@ -8610,6 +8610,16 @@ button.ko-bc{cursor:pointer;min-height:44px}
 .ko-dock .ds-add{flex:1}.ko-dock .ds-add:disabled{opacity:.8}
 .ko-mb{flex:1 1 100%;display:flex}.ko-mb .pf-bdg{position:static;margin:0;transform:none}.ko-me{flex-wrap:wrap}
 .ko-my b{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ko-my .amq-col,.ko-my [class^=amq]{display:none}
+#ko-kb>.mp-btn{background:var(--gold);color:var(--ink);opacity:1}
+/* 22/12 soir (Lucas) : le haut du Hub au même format que Mes fiches et Découvrir ; partout « Accordeur » et « Métronome » écrits, les logos seuls sur les petits écrans */
+.fh-tx{display:none;font:700 12px var(--sans);color:var(--cream);white-space:nowrap}
+@media(min-width:350px){.fh-tools{gap:6px}.fh-t{width:auto;padding:0 10px 0 6px;gap:3px}.fh-t .fh-tx{display:inline}.fh-t .acc-w{width:26px;height:26px}.fh-t .acc-w svg{width:22px;height:22px}.fh-t .cof-met{width:20px;height:20px}}
+@media(max-width:899px){body.csh-cof nav{background:var(--bg);height:auto;padding:14px 14px 14px;backdrop-filter:none}
+  body.csh-cof #nav-title{font-family:var(--serif);font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1}
+  body.csh-cof .nav-tools .ko-top{margin-left:auto}}
+/* téléphones courants de 350 à 389 px (Galaxy 360, iPhone 375) : les noms restent, en plus serré */
+@media(min-width:350px) and (max-width:389px){.fh-tools{gap:4px}.fh-t{padding:0 8px 0 3px;gap:1px}.fh-t .fh-tx{font-size:11px;letter-spacing:-.01em}.fh-t .acc-w{width:22px;height:22px}.fh-t .acc-w svg{width:20px;height:20px}.fh-t .cof-met{width:18px;height:18px}
+  .hm-top h1,body.csh-cof #nav-title{font-size:23px!important}.hm-top{gap:4px}}
 </style>
 </head>
 <body>
@@ -9299,7 +9309,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '32654b4c';
+const GM_VER = 'f47a9ae0';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 function erApp() {
@@ -25725,7 +25735,7 @@ function pbTab() {
      (comme la feuille Partager de la fiche). */
 const FH_TUN = `<span class="acc-w"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="acc-arc" d="M4 17.5 A8 8 0 0 1 20 17.5"/><path class="acc-tk" d="M12 3.6v2.6"/><g class="acc-n"><path transform="translate(7.3 9.4) scale(.047)" d="${FS_BODY}"/></g></svg></span>`;
 const FH_MET = () => COF_MET();
-const fhTools = () => `<span class="fh-tools"><button type="button" class="fh-t" onclick="go('tuner')" aria-label="Accordeur" title="Accordeur">${FH_TUN}</button><button type="button" class="fh-t" onclick="typeof cofMetro==='function'?cofMetro():go('metro')" aria-label="Métronome" title="Métronome">${FH_MET()}</button></span>`;
+const fhTools = () => `<span class="fh-tools"><button type="button" class="fh-t" onclick="go('tuner')" aria-label="Accordeur" title="Accordeur">${FH_TUN}<span class="fh-tx">Accordeur</span></button><button type="button" class="fh-t" onclick="typeof cofMetro==='function'?cofMetro():go('metro')" aria-label="Métronome" title="Métronome">${FH_MET()}<span class="fh-tx">Métronome</span></button></span>`;
 const FH_X = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>';
 
 /* ── la liste : la croix, la pochette ── */
@@ -31401,7 +31411,8 @@ NAVX.unshift(['#prc.on', () => { if (PRC.scr === 'pick') prcGo('b'); else prcClo
    11/12 : les fiches que l'agent du ZBook dépose sur le serveur (deposer_fiche_medi → table fiches_medi_a_juger) arrivent ici en
    temps réel, rangées par lot ; leurs jugements partent sur le serveur (juger_fiche_medi). Période de test (11/12) : sans compte,
    en mode test seulement (migration 20261211140000_a_juger_ouvert.sql, à refermer avant les stores : docs/AVANT-SORTIE.md).
-   22/12 : le lot du jour (100 fiches faites par recherche, vidéos non regardées) = docs/labo/fiches-22-12.json, jugements sur le téléphone.
+   22/12 : les lots du jour (fiches faites par recherche, vidéos non regardées) = docs/labo/fiches-22-12.json, jugements sur le téléphone ;
+   les accords lus dans une source (confiance ≥ 0,8) sont rangés à part de ceux à comparer au tuto.
    PIL.src = 'serveur' (les dépôts), 'lot' (22/12) ou 'fichier' (le pilote du 10/12, jugements sur le téléphone). Clé d'un tuto : pilK. */
 const PIL = {d: null, fd: null, ld: null, sd: null, src: 'fichier', st: '', sJ: {}, pend: {}, err: '', fix: -1, tk: 0};
 const PIL_GR = [['vert', 'Fiches sûres'], ['orange', 'À vérifier'], ['a_part', 'Leçons de rythme'], ['rouge', 'Pas de fiche']];
@@ -31416,6 +31427,7 @@ const pilK = t => t._id ? 'd' + t._id : t.video;
 // 15/12 : la fiche a-t-elle un rythme (des cases remplies) ? Ces fiches-là demandent l'oreille de Lucas, les autres se lisent
 const pilRhOk = r => !!(r && Array.isArray(r.cells) && r.cells.some(c => c));
 const pilRh = t => !!(t.fiche && (t.fiche.parts || []).some(p => pilRhOk(p.rhythm) || (p.rhs || []).some(x => pilRhOk(x.r))));
+const pilSur = t => +(t.confiance || {}).accords >= .8;
 const pilT = t => (t.fiche && t.fiche.title) || t.titre_video || t.video || 'Fiche n° ' + t._id;
 async function pilLoad() {
   if (!PIL.ld) try { const r = await fetch('docs/labo/fiches-22-12.json', {cache: 'no-cache'}); const d = r.ok && await r.json(); if (d && Array.isArray(d.tutos)) PIL.ld = {tutos: d.tutos.map(t => Object.assign(t, {_lot: (t.themes || []).slice(0, 2).join(', ')}))}; } catch (e) {}
@@ -31458,7 +31470,7 @@ function pilSrvSave(k) {
 function pilCardHTML() {
   const J = LS.get('gms_pilote_juge', {}), n = Object.values(J).filter(j => j && j.jugement).length;
   const sd = PIL.sd && PIL.sd.tutos.length, sn = sd ? Object.values(PIL.sJ).filter(j => j && j.jugement).length : 0;
-  return `<button type="button" class="lsn-card" onclick="labGo('pil')"><span class="lsn-ci">${PIL_IC}</span><span class="lsn-cc"><small>100 nouvelles le 22/12</small><b>Fiches de Médi</b><small>${sd ? `${sd} dépôt${sd > 1 ? 's' : ''} de l’agent${sn ? ` · ${sn} jugé${sn > 1 ? 's' : ''}` : ''}` : `20 tutos à juger${n ? ` · ${n} jugé${n > 1 ? 's' : ''}` : ''}`}</small></span></button>`;
+  return `<button type="button" class="lsn-card" onclick="labGo('pil')"><span class="lsn-ci">${PIL_IC}</span><span class="lsn-cc"><small>Les lots du 22/12</small><b>Fiches de Médi</b><small>${sd ? `${sd} dépôt${sd > 1 ? 's' : ''} de l’agent${sn ? ` · ${sn} jugé${sn > 1 ? 's' : ''}` : ''}` : `20 tutos à juger${n ? ` · ${n} jugé${n > 1 ? 's' : ''}` : ''}`}</small></span></button>`;
 }
 async function pilShow(h) {
   const tk = ++PIL.tk;
@@ -31476,14 +31488,16 @@ async function pilShow(h) {
 function pilGroups(T) {
   const J = pilJ(), I = T.map((t, i) => i), dn = i => !!(J[pilK(T[i])] || {}).jugement;
   return [['Avec rythme', 'À écouter : ouvre le tuto si tu as un doute.', I.filter(i => !dn(i) && pilRh(T[i]))],
-    ['Accords seulement', 'À lire : pas besoin de la vidéo si tu connais le morceau.', I.filter(i => !dn(i) && T[i].fiche && !pilRh(T[i]))],
+    ...(pilLot() ? [['Accords plutôt sûrs', 'À lire : pas besoin de la vidéo si tu connais le morceau.', I.filter(i => !dn(i) && T[i].fiche && !pilRh(T[i]) && pilSur(T[i]))],
+      ['Accords à comparer au tuto', 'La grille habituelle du morceau, ou une source moins claire.', I.filter(i => !dn(i) && T[i].fiche && !pilRh(T[i]) && !pilSur(T[i]))]]
+      : [['Accords seulement', 'À lire : pas besoin de la vidéo si tu connais le morceau.', I.filter(i => !dn(i) && T[i].fiche && !pilRh(T[i]))]]),
     ['Sans fiche', '', I.filter(i => !dn(i) && !T[i].fiche)],
     ['Déjà jugées', '', I.filter(dn)]];
 }
 // le suivant à juger, dans le même tas d'abord
 function pilNext(i) {
   const T = PIL.d.tutos; if (!pilTas()) return i + 1 < T.length ? i + 1 : -1;
-  const G = pilGroups(T).slice(0, 3), g = G.find(x => x[2].includes(i)), L = (g ? g[2] : []).concat(...G.map(x => x[2]));
+  const G = pilGroups(T).slice(0, -1), g = G.find(x => x[2].includes(i)), L = (g ? g[2] : []).concat(...G.map(x => x[2]));
   return L.find(k => k !== i) ?? -1;
 }
 function pilListHTML() {
@@ -31500,7 +31514,7 @@ function pilListHTML() {
     ? pilGroups(T).map(([l, s, L]) => L.length ? `<h2 class="pil-h">${l}<span>${L.length}</span></h2>${s ? `<p class="pil-gs">${s}</p>` : ''}${L.map(i => row(T[i], i)).join('')}` : '').join('')
       || '<p class="pil-sub">Rien de déposé pour l’instant. Les fiches de l’agent apparaîtront ici dès qu’il les envoie.</p>'
     : PIL_GR.map(([v, l]) => { const L = T.map((t, i) => [t, i]).filter(([t]) => t.verdict === v); return L.length ? `<h2 class="pil-h">${l}<span>${L.length}</span></h2>${L.map(([t, i]) => row(t, i)).join('')}` : ''; }).join('');
-  return `<div class="pil" id="pil-list"><div class="rp-top"><div><small>Le labo · ${pilSrv() ? 'en direct du serveur' : pilLot() ? 'le lot du 22/12' : 'pilote du 10/12'}</small><h1>Fiches de Médi</h1></div></div>
+  return `<div class="pil" id="pil-list"><div class="rp-top"><div><small>Le labo · ${pilSrv() ? 'en direct du serveur' : pilLot() ? 'les lots du 22/12' : 'pilote du 10/12'}</small><h1>Fiches de Médi</h1></div></div>
     ${tabs}${why ? `<p class="pil-sub pil-why">${why}</p>` : ''}
     <p class="pil-sub">${pilSrv() ? `Un toucher par fiche suffit. Commence par celles qui ont un rythme ; les autres se lisent sans la vidéo. Ton jugement part tout de suite sur le serveur.` : pilLot() ? `Fiches faites avec des recherches : les vidéos existent, mais personne ne les a regardées. Tes jugements restent sur ce téléphone : à la fin, « Exporter mes jugements ».` : `Des agents ont regardé ${T.length} tutos courts et tiré une fiche par tuto. Juge chaque résultat : rien ne part dans l’appli avant toi.`}</p>
     <div class="pil-cnt"><span><b>${n}</b> jugé${n > 1 ? 's' : ''} sur ${T.length}</span><span class="pil-bar"><i style="width:${T.length ? Math.round(n / T.length * 100) : 0}%"></i></span></div>
@@ -33414,10 +33428,10 @@ try { NAVX.unshift(['#gd', () => gdEnd('passe')]); } catch (e) {}
 /* ═══ Le Hub, les badges « pass de scène », les amis, les profils publics, Privée / Amis / Publique (22/12, choix de Lucas)
    Maquette réelle : https://claude.ai/artifact/JpYYemQguL9LJtUtFkFaRN. Serveur : supabase/migrations/20261222120000_amis.sql.
    Pour tout le monde : l'onglet « Hub » (logo aux deux Médi, prises en rangée, outils dans la ligne du titre) et les badges.
-   En mode test seulement, tant que Lucas n'a pas essayé (koOn) : pseudo, amis, profils, fiches partagées, signaler, bloquer.
+   Pour tout le monde aussi depuis le 22/12 soir (koOn) : pseudo, amis, profils, fiches partagées, signaler, bloquer.
    Une fiche partagée part SANS ses prises. Rien d'inventé : sans serveur ou sans compte, la partie amis explique quoi faire. ═══ */
 const KO = {me: LS.get('gms_ko_me', null), amis: LS.get('gms_ko_amis', []), pub: LS.get('gms_ko_pub', {}), q: LS.get('gms_ko_q', {}), t: 0, lien: {}, tm: {}};
-const koOn = () => sbOn() && IS_TEST;
+const koOn = () => sbOn();   // 22/12 soir (Lucas : « go tout mettre en prod ») : pour tout le monde
 const koIn = () => koOn() && !!sbUser();
 const koReady = () => koIn() && !!(KO.me && KO.me.pseudo);
 async function koRpc(fn, body) { if (!(await sbFresh())) throw Object.assign(new Error('pas connecté'), {status: 401}); return sbFetch('/rest/v1/rpc/' + fn, {method: 'POST', auth: 1, body: body || {}}); }
@@ -33693,8 +33707,9 @@ function koCof() {
   const full = document.createElement('div'); full.id = 'ko-kall'; ['.cv-bar', '.cc1-flt', '#cc1-list'].forEach(q => { const e = body.querySelector(q); if (e) full.appendChild(e); });
   const kp = document.createElement('div'); kp.id = 'ko-kp';
   const more = all.length > 3 ? `<button type="button" class="ko-all" onclick="koAllTakes()">Tout voir · ${all.length}${dsIc('rt', 13)}</button>` : '';
-  kp.innerHTML = `<h3 class="ko-h">Mes prises<span class="sp"></span>${more}</h3><div class="ko-kr">${all.slice(0, 8).map(o => `<button type="button" class="ko-kt" onclick="cofTake('${o.s.id}','${o.m.id}',this)"><span class="fp-th au poch c${fpPochC(o.m)}">${fpPochSVG(o.m)}<span class="fp-du">${cc1Dur(o.m)}</span></span><b>${esc(o.m.name || (o.m.kind === 'video' ? 'Ma vidéo' : 'Mon audio'))}</b></button>`).join('') || '<p class="pf-empty">Ta première prise arrivera ici.</p>'}</div>`;
+  kp.innerHTML = `<h3 class="ko-h">Mes prises<span class="sp"></span>${more}</h3><div class="ko-kr">${all.slice(0, 8).map(o => `<button type="button" class="ko-kt" onclick="cofTake('${o.s.id}','${o.m.id}',this)"><span class="fp-th${o.m.kind === 'video' ? '' : ' au poch c' + fpPochC(o.m)}" data-mid="${o.m.mediaId}" data-k="${o.m.kind}">${o.m.kind === 'video' ? `<video muted playsinline preload="metadata"></video><span class="fp-cam">${fpI('cam')}</span>` : fpPochSVG(o.m)}<span class="fp-du">${cc1Dur(o.m)}</span></span><b>${esc(o.m.name || (o.m.kind === 'video' ? 'Ma vidéo' : 'Mon audio'))}</b></button>`).join('') || '<p class="pf-empty">Ta première prise arrivera ici.</p>'}</div>`;
   full.style.display = 'none'; kp.appendChild(full); rec.after(kp);
+  cofHydrate(kp.querySelector('.ko-kr'));   // l'image d'une vidéo, l'onde d'un audio (comme la liste complète)
   if (koOn()) { const ks = document.createElement('div'); ks.id = 'ko-ks'; kp.after(ks); KO.find = null; koKFill(); koLoad(); }
 }
 { const _r = cofRender; cofRender = function () { const x = _r.apply(this, arguments); try { koCof(); } catch (e) { console.error(e); } return x; }; }
@@ -33706,7 +33721,7 @@ function koHub() {
   VIEW_TITLE.cof = 'Hub'; COF_BOX.title = 'Hub';
   const b = $('tb-train'); if (b) { const sv = b.querySelectorAll('svg'), sp = b.querySelector('span'); if (sp) sp.textContent = 'Hub'; if (sv[0]) sv[0].innerHTML = KO_HUB(0); if (sv[1]) sv[1].innerHTML = KO_HUB(1); }
   const n = $('nl-train'); if (n) { const sv = n.querySelector('svg'); if (sv) sv.innerHTML = KO_HUB(0); if (n.lastChild && n.lastChild.nodeType === 3) n.lastChild.textContent = 'Hub'; }
-  const t = document.querySelector('.nav-tools'); if (t && !t.querySelector('.ko-top')) t.insertAdjacentHTML('beforeend', `<span class="ko-top"><button type="button" class="ko-tl" onclick="go('tuner')">${FH_TUN}Accordeur</button><button type="button" class="ko-tl" onclick="cofMetro()">${FH_MET()}Métronome</button></span>`);
+  const t = document.querySelector('.nav-tools'); if (t && !t.querySelector('.ko-top')) t.insertAdjacentHTML('beforeend', `<span class="ko-top">${fhTools()}</span>`);   // le même haut que Mes fiches
 }
 { const _pb = pbTab; pbTab = function () { _pb.apply(this, arguments); try { koHub(); } catch (e) {} }; }
 try { koHub(); } catch (e) {}
