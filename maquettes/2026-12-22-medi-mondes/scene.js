@@ -123,12 +123,12 @@ function mediFixe(st, w, L, c) { st = enLeg(st); c = c || cleSt(st); const v = g
 const VISAGE = '10 2 196 208';
 function vignette(p, st, creux) {
   const k = p.k, v = p.v;
-  if (k === 'eye') { const c = st.mat && MATS[st.mat] && MATS[st.mat].g ? MATS[st.mat].g[1][1] : st.col; return `<svg class="vg vg-hum" viewBox="${VISAGE}" aria-hidden="true"><g transform="${ROT}"><path d="${MP_BODY}" transform="translate(5 3)" fill="${creux ? '#0c0a10' : ombre(c)}"/><path d="${MP_BODY}" fill="${creux ? '#24212b' : c}"/>${creux ? '' : `<path d="M34 60Q36 34 62 25" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".6"/>`}</g>${humSVG(v, creux ? Object.assign({}, st, {col: '#3a3640', mat: ''}) : st)}</svg>`; }
+  if (k === 'eye') { st = enLeg(st); const c = st.mat && MATS[st.mat] && MATS[st.mat].g ? MATS[st.mat].g[1][1] : st.col; return `<svg class="vg vg-hum" viewBox="${VISAGE}" aria-hidden="true"><g transform="${ROT}"><path d="${MP_BODY}" transform="translate(5 3)" fill="${creux ? '#0c0a10' : ombre(c)}"/><path d="${MP_BODY}" fill="${creux ? '#24212b' : c}"/>${creux ? '' : `<path d="M34 60Q36 34 62 25" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".6"/>`}</g>${humSVG(v, creux ? Object.assign({}, st, {col: '#3a3640', mat: ''}) : st)}</svg>`; }
   if (k === 'hat' || k === 'out' || k === 'acc') return v ? `<img class="vg" loading="lazy" src="${garde('p' + p.id + (creux ? 'x' : ''), () => svgPiece(k, v, 220, {creux}))}" alt="">` : RIEN;
   if (k === 'leg') return v ? `<span class="vg vg-leg">${mediFixe(Object.assign({}, ST0, {leg: v, eye: st.eye}), 300)}</span>` : RIEN;
   if (k === 'dec') return `<span class="vg vg-dec">${affiche(Object.assign({}, ST0, {dec: v}), {vide: 1})}</span>`;
   if (k === 'aura') return v ? `<img class="vg" src="${auraVig(v)}" alt="">` : RIEN;
-  const s = Object.assign({}, ST0, k === 'col' ? {col: v} : k === 'mat' ? {mat: v, col: st.col} : {mot: v, col: st.col, col2: st.col2 || '#ff8a2a'});
+  const s = Object.assign({}, ST0, k === 'col' ? {col: v} : k === 'mat' ? {mat: v, col: st.col} : {mot: v, col: st.col, col2: st.col2 || '#ff8a2a'}); Object.assign(s, enLeg(s));
   return `<img class="vg vg-med" loading="lazy" src="${garde('m' + cleSt(s), () => svgArriere(s, 260).replace(`viewBox="${VB.join(' ')}"`, 'viewBox="10 2 196 208"'))}" alt="">`;
 }
 const RIEN = '<svg class="vg vg-rien" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="17" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M18.500 41.500L41.500 18.500" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>';

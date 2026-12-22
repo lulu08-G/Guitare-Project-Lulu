@@ -131,27 +131,31 @@ h1,h2,h3,b.d{font-family:var(--display);font-weight:800;letter-spacing:-.02em;li
 .fic h2,.fic p{animation:mont .3s var(--doux)}
 .jau{height:8px;border-radius:4px;background:rgba(18,16,20,.7);width:110px;overflow:hidden}.jau i{display:block;height:100%;background:var(--men);border-radius:4px}
 .pa .fic{bottom:calc(45% + 10px)}.pa .fic,.pa .haut{transition:transform .42s var(--doux),opacity .3s}.pa.bas .fic{transform:translateY(calc(45% + 270px))}
-/* ── perso B : le flight-case ── */
-.pb{background:#0e0c10}
-.pb .cou{position:absolute;left:10px;right:10px;top:calc(10px + var(--sh));height:46%;border-radius:26px 26px 10px 10px;background:#2b2831;padding:9px}.pb .cou .md{inset:9px;border-radius:19px 19px 5px 5px}
+/* ── le flight-case ── */
+.pb{background:#0e0c10;--cou:44%}@media(max-height:700px){.pb{--cou:41%}}
+.pb .cou{position:absolute;left:10px;right:10px;top:calc(10px + var(--sh));height:var(--cou);border-radius:26px 26px 10px 10px;background:#2b2831;padding:9px}.pb .cou .md{inset:9px;border-radius:19px 19px 5px 5px}
+.pb .haut{left:22px;right:22px;top:calc(22px + var(--sh))}
 .pb .coin{position:absolute;width:38px;height:38px;z-index:5;pointer-events:none}.pb .coin path{fill:#cfcad6}.pb .coin circle{fill:#77717f}
-.pb .cor{position:absolute;left:10px;right:10px;top:calc(46% + 18px + var(--sh));bottom:0;background:#2b2831;border-radius:10px 10px 0 0;padding:9px 9px 0;display:flex;flex-direction:column}
+.pb .cor{position:absolute;left:10px;right:10px;top:calc(var(--cou) + 18px + var(--sh));bottom:0;background:#2b2831;border-radius:10px 10px 0 0;padding:9px 0 0;display:flex;flex-direction:column}
 .pb .cha{position:absolute;top:-13px;width:46px;height:18px;border-radius:5px;background:#cfcad6;z-index:4}.pb .cha::after{content:'';position:absolute;inset:7px 0;background:#77717f}
-.tir{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#25222b;border-radius:7px 7px 0 0;box-shadow:inset 0 9px 14px rgba(0,0,0,.55)}
-.tir section{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:0 12px calc(20px + var(--sb));overscroll-behavior-y:contain;scrollbar-width:none}.tir section::-webkit-scrollbar{display:none}
-.eti{position:sticky;top:0;z-index:3;display:flex;justify-content:center;padding:12px 0 10px;background:linear-gradient(#25222b 70%,transparent)}.eti span{background:#f2ead9;color:#221a12;font:800 19px/1 var(--display);padding:9px 18px 9px;rotate:-1.200deg;clip-path:polygon(0 8%,2% 0,98% 3%,100% 0,99% 50%,100% 96%,97% 100%,3% 97%,0 100%,1.500% 50%)}.eti span i{font-style:normal;opacity:.6;margin-left:8px}
-.mou{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tro{position:relative;aspect-ratio:1;padding:6px;transition:transform .15s}.tro:active{transform:scale(.95)}
-.tro>.vg{position:relative;transition:opacity .12s}.tro .fo{position:absolute;inset:6px;transform:scale(1.07);filter:brightness(.18) drop-shadow(0 1.500px 0 rgba(255,255,255,.2))}.tro.on:not(.d)>.vg:not(.vg-rien){opacity:0}.tro.on::after{content:'';position:absolute;left:50%;bottom:0;width:22px;height:4px;margin-left:-11px;border-radius:2px;background:var(--or)}.tro.vu::after{content:'';position:absolute;inset:3px;border-radius:26px;border:2.500px solid var(--r)}
-.tro .pt{position:absolute;right:12px;top:12px;width:13px;height:14px;fill:var(--r)}
-.tro.d{padding:4px}.tro.d .vg-dec{border-radius:22px}.tro.d.non .vg-dec{filter:brightness(.4) saturate(.4)}.tro.d.on::after{inset:4px;width:auto;height:auto;margin:0;border-radius:22px;background:none;box-shadow:inset 0 0 0 3px var(--or)}
-.pb .fic{left:26px;right:26px;top:calc(46% - 118px + var(--sh));height:112px;display:flex;flex-direction:column;justify-content:flex-end}.pb .fic h2{font-size:25px}.pb .fic p{font-size:14px}.pb .fic .g{margin-top:4px}
+.tir{flex:1;min-height:0;margin:0 9px;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;background:#1a181f;border-radius:7px;overscroll-behavior-x:contain}.tir::-webkit-scrollbar{display:none}
+.tir section{flex:0 0 calc(100% - 30px);margin-right:7px;scroll-snap-align:start;overflow-y:auto;padding:0 10px 16px;overscroll-behavior-y:contain;scrollbar-width:none;background:#25222b;border-radius:7px;box-shadow:inset 0 9px 14px rgba(0,0,0,.5)}.tir section:last-child{flex-basis:100%;margin-right:0}.tir section::-webkit-scrollbar{display:none}
+.tir.mont section{animation:mont_ 1.1s ease-in-out .1s 2}@keyframes mont_{0%,100%{transform:none}45%,60%{transform:translateX(-76px)}}
+.eti{display:flex;justify-content:center;padding:12px 0 8px}.eti span{background:#f2ead9;color:#221a12;font:800 17px/1 var(--display);padding:8px 16px;rotate:-1.200deg;clip-path:polygon(0 8%,2% 0,98% 3%,100% 0,99% 50%,100% 96%,97% 100%,3% 97%,0 100%,1.500% 50%)}.eti span i{font-style:normal;opacity:.6;margin-left:8px}
+.sst{position:sticky;top:0;z-index:3;display:flex;justify-content:center;gap:2px;background:#25222b}.sst button{min-height:44px;padding:0 11px;font:700 15px/1 Inter;color:#b9b4c0;position:relative;white-space:nowrap}.sst .on{color:var(--craie)}.sst .on::after{content:'';position:absolute;left:11px;right:11px;bottom:6px;height:3px;border-radius:2px;background:var(--or)}
+.rgle{text-align:center;font:500 14px/1.3 Inter;color:#cfc9d4;padding:2px 6px 8px}.rgle:empty{display:none}
+.mou{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tro{position:relative;aspect-ratio:1;padding:6px;transition:transform .15s;min-width:0}.tro:active{transform:scale(.95)}
+.tro>.vg,.tro>span:not(.fo){position:relative;display:block;width:100%;height:100%;transition:opacity .12s}.tro .fo{position:absolute;inset:6px;transform:scale(1.07);filter:brightness(.18) drop-shadow(0 1.500px 0 rgba(255,255,255,.2))}.tro .gh{opacity:.62;filter:saturate(.85)}.tro.vu .gh{opacity:1;filter:none}
+.tro.on::before{content:'';position:absolute;inset:1px;border-radius:24px;background:rgba(255,138,42,.14);box-shadow:inset 0 0 0 3px var(--or)}.tro.vu::before{content:'';position:absolute;inset:1px;border-radius:24px;box-shadow:inset 0 0 0 3px var(--r)}
+.tro .pt{position:absolute;right:9px;top:9px;width:14px;height:15px;fill:var(--r);stroke:#1a181f;stroke-width:3;paint-order:stroke}
+.tro.d{padding:4px}.tro.d .vg-dec{border-radius:22px}.tro.d.non .vg-dec{filter:brightness(.5) saturate(.6)}.tro.d.vu .vg-dec{filter:none}.tro.d.on::before,.tro.d.vu::before{z-index:2;inset:4px;border-radius:22px;background:none}
+.poig{position:relative;flex:none;display:grid;grid-template-columns:repeat(6,1fr);padding:8px 9px calc(8px + var(--sb))}.poig button{position:relative;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5px 0 7px;min-width:0}.poig b{font:700 12px/1 Inter;color:#b9b4c0}.poig .on b{color:var(--craie)}.poig .vv{display:block;width:36px;height:36px;transition:transform .25s var(--reb);opacity:.8}.poig .on .vv{transform:scale(1.14) translateY(-1px);opacity:1}.poig .vv .vg{width:100%;height:100%}.poig .vg-dec{border-radius:11px}.poig .vide{opacity:.55}.poig .vide .vg{filter:brightness(1.7)}
+.loq{position:absolute;left:9px;top:8px;width:calc((100% - 18px)/6);height:62px;transition:transform .28s var(--doux)}.loq::before{content:'';position:absolute;inset:0 2px;border-radius:16px;background:#3b3743}.loq::after{content:'';position:absolute;left:50%;top:-10px;width:26px;height:6px;margin-left:-13px;border-radius:3px;background:var(--or)}
+.pb .fic{position:absolute;z-index:5;pointer-events:none;left:26px;right:26px;top:calc(var(--cou) - 118px + var(--sh));height:112px;display:flex;flex-direction:column;justify-content:flex-end}.pb .fic h2{font-size:25px}.pb .fic p{font-size:14.500px}.pb .fic .g{margin-top:3px;display:flex;align-items:center;gap:8px;min-height:26px}.pb .fic .g button{pointer-events:auto}
+.de{font:600 14px/1.2 Inter}.de b{font:800 15px/1 var(--display);margin-left:7px;white-space:nowrap}.lk{position:relative;font:700 14px/1.2 Inter;color:var(--craie);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--or);text-decoration-thickness:2px}.lk::before{content:'';position:absolute;inset:-14px -8px}
+.aid{position:absolute;z-index:8;left:16px;right:16px;bottom:calc(92px + var(--sb));display:flex;align-items:center;gap:10px;padding:11px 16px 11px 12px;border-radius:22px;background:#2e1f12;color:#ffe2c6;pointer-events:none;animation:mont .3s both;box-shadow:0 8px 24px rgba(0,0,0,.5)}.aid p{font:600 15px/1.35 Inter}.aid.part{opacity:0;transition:opacity .25s}.aid svg{display:block;width:62px;height:62px;margin:-8px -6px -8px -4px}
 .file{position:fixed;z-index:50;pointer-events:none}
-/* ── perso C : touche Médi ── */
-.pc .zo{position:absolute;z-index:4;left:10px;height:48px;margin-top:-24px;display:grid;place-items:center}.pc .zo.dr{left:auto;right:10px}.pc .zo span{display:flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 10px;border-radius:17px;background:rgba(18,16,20,.6);font:700 14px/1 Inter;transition:.2s}.pc .zo.dr span{flex-direction:row-reverse;padding:0 10px 0 13px}.pc .zo svg{width:12px;height:13px;fill:#cfc9d6;transition:.25s var(--reb)}.pc .zo.on span{background:var(--craie);color:#1e1a16}.pc .zo.on svg{fill:var(--or);transform:scale(1.25)}
-.pc .bas_{position:absolute;z-index:5;left:0;right:0;bottom:calc(14px + var(--sb))}
-.pc .ti{text-align:center;padding:0 24px;min-height:122px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.pc .ti h2{font-size:32px}.pc .ti p{font:500 15px/1.35 Inter;margin-top:4px;color:#f1ebe3}.pc .ti .g{display:flex;gap:8px;align-items:center;justify-content:center;min-height:44px;margin-top:3px}
-.pc .sous{display:flex;justify-content:center;gap:4px;min-height:44px}.pc .sous button{min-height:44px;padding:0 13px;font:700 15px/1 Inter;color:#cfc9d6}.pc .sous .on{color:var(--or)}
-.bob{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px calc(50% - 41px) 8px;gap:8px}.bob button{flex:0 0 82px;height:86px;scroll-snap-align:center;border-radius:24px;background:rgba(18,16,20,.6);padding:7px;transition:transform .2s,background .2s;transform:scale(.84);position:relative}.bob .on{transform:scale(1.04);background:rgba(18,16,20,.88);box-shadow:inset 0 0 0 3px var(--or)}.bob .d{padding:0}.bob .non .vg{opacity:.55}.bob .non.on .vg{opacity:1}.bob .pt{position:absolute;right:9px;top:9px;width:12px;height:13px;fill:var(--r)}
+.r-libre{--r:#f6f1ea}.r-exploit{--r:#ffd84a}
 /* ── les packs ── */
 .pks{overflow-y:auto;background:var(--nuit)}.pks .t{padding:calc(70px + var(--sh)) 20px 18px}.pks .t h1{font-size:42px}.pks .t p{color:#c9c4cf;font-size:16px;margin-top:8px;max-width:320px}
 .pks .gl{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px calc(30px + var(--sb))}
@@ -241,6 +245,16 @@ h1,h2,h3,b.d{font-family:var(--display);font-weight:800;letter-spacing:-.02em;li
 .cad::before{content:'';position:absolute;z-index:3;left:0;right:0;top:0;height:210px;background:linear-gradient(rgba(12,8,20,.82) 45%,transparent);pointer-events:none}.cad .haut{z-index:5}.ecp::before{opacity:.5}
 .vit .rd,.dap .rd,.off .rd{background:var(--s2)}.vi.cof .tx{left:9px;right:4px}.vi.cof .tx b{font-size:clamp(14px,3.9vw,16.5px)}
 .sal .rtl em{margin-left:auto}.sal .rtl .jau{order:3;flex:1 0 100%;background:rgba(246,241,234,.18)}
+
+.dfs{display:grid;gap:7px;margin-bottom:9px}.dfs button{display:flex;align-items:center;gap:11px;min-height:54px;padding:4px 16px 4px 9px;border-radius:19px;background:var(--s1);text-align:left;transition:.25s}.dfs img{width:42px;height:42px;flex:none}.dfs span{flex:1;min-width:0}.dfs b{display:block;font:700 15.500px/1.2 Inter}.dfs i{display:block;font:500 13px/1.25 Inter;font-style:normal;color:#cfc9d4;margin-top:2px}.dfs em{font:800 15px/1 var(--display);font-style:normal;color:#cfc9d4;white-space:nowrap}.dfs .ok{background:var(--or);color:#1e0e02}.dfs .ok i,.dfs .ok em{color:inherit}.tr-b small{display:block;text-align:center;font:500 13px/1.3 Inter;color:var(--brume)}
+.tr-f{margin-bottom:330px}
+.vit h2{font-size:23px;padding:0 20px 11px}.ran.u{grid-template-columns:1fr}.vi.lar{height:200px}.vi.lar .tx b{font-size:25px}
+.rep{padding:0 20px}.rb{display:flex;gap:4px;height:22px;margin-bottom:16px}.rb i{background:var(--r);border-radius:6px}.rl{display:flex;align-items:center;gap:10px;padding:7px 0;font:500 15.500px/1.3 Inter;color:#ddd6e0}.rl svg{width:15px;height:16px;fill:var(--r)}.rl b{font:800 21px/1 var(--display);min-width:44px;color:var(--craie)}.acc h1+.acc-l{margin-top:20px}
+.dap .pres{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 0;justify-items:center}.dap .pres>span{width:78px;height:78px}
+
+.acc .car .tx{max-width:47%}
+.ran.d .vi .tx b{font-size:21px}
+@media(max-height:700px){.tr-b>p,.tr-b small{display:none}.tr-b h2{margin-bottom:11px}.dfs button{min-height:48px}.dfs i{display:none}}
 </style></head><body>
 <div id="tel"><div id="app"></div></div>
 <script>const IS_TEST = true;
@@ -1454,7 +1468,9 @@ L('vitrail', {n: 'Le Vitrail', mot: 'À jouer quand le soleil se couche.', col: 
   dev: () => `<g clip-path="url(#lcb)"><path class="l-refl" d="M-90 230L30 -20H78L-42 230Z" fill="#fff" opacity=".5"/></g>`});
 }
 /* ce que devient Médi quand il porte une légende */
-const enLeg = st => st.leg && LEG[st.leg] ? Object.assign({}, st, {mat: 'L_' + st.leg, col: LEG[st.leg].col, mot: '', hat: '', out: '', acc: '', aura: 0}) : st;
+/* un seul corps à la fois : une légende recouvre tout, une matière recouvre la couleur et le motif. Rien n'est effacé, ça attend dessous. */
+const COLMAT = {neon: '#ff8a2a', verre: '#8fc8ff'};
+const enLeg = st => st.leg && LEG[st.leg] ? Object.assign({}, st, {mat: 'L_' + st.leg, col: LEG[st.leg].col, mot: '', hat: '', out: '', acc: '', aura: 0}) : st.mat && MATS[st.mat] ? Object.assign({}, st, {mot: '', col: COLMAT[st.mat] || '#8fc8ff'}) : st;
 const LDEF = `<defs><clipPath id="lcb"><path d="${MP_BODY}"/></clipPath><clipPath id="lho"><path d="M52 122Q100 108 148 122Q152 168 100 208Q48 168 52 122Z"/></clipPath></defs>`;
 const legDos = st => st.leg && LEG[st.leg] ? `<g transform="${ROT}">${LEG[st.leg].dos()}</g>` : '';
 const legDev = st => st.leg && LEG[st.leg] ? `${LDEF}<g transform="${ROT}">${LEG[st.leg].dev()}</g>` : '';
@@ -1471,13 +1487,13 @@ Object.values(LEG).forEach(l => { MONDES['l_' + l.id] = {n: 'La salle · ' + l.n
 
 </script>
 <script>
-/* ═══════ LE CATALOGUE : chaque pièce a UNE route. libre · defi (un vrai usage) · cadeau (le cadeau du jour) · pack ═══════ */
+/* ═══════ LE CATALOGUE : chaque pièce a UNE route. libre (dès le départ) · cadeau (dans une boîte) · exploit (un défi très dur, jamais en vente) · pack (payant) ═══════ */
 const COLS = [['Orange', '#ff8a2a'], ['Lavande', '#b9a7ff'], ['Menthe', '#7fe0c0'], ['Ciel', '#8fc8ff'], ['Pêche', '#ffb877'], ['Craie', '#f6f1ea'], ['Tomate', '#ff5a4e'], ['Citron', '#ffd84a'], ['Rose', '#ff8fc4'], ['Sapin', '#3fa36b'], ['Prune', '#8a4fd6'], ['Charbon', '#3a3640'], ['Nuit', '#3d4fa8'], ['Lagon', '#29c4cf'], ['Bordeaux', '#7a2f45'], ['Olive', '#5d6b3a']];
 const ST0 = {col: '#8fc8ff', col2: '#ff8a2a', mot: '', eye: 'cl', hat: '', out: '', acc: '', mat: '', aura: 0, dec: 'loge'};
 const PIECES = [], PAR = {};
 const P = (k, v, n, r = 'libre', x = {}) => { const p = Object.assign({id: k + ':' + v, k, v, n, r}, x); PIECES.push(p); PAR[p.id] = p; return p; };
-const DEFIS = {fiches1: ['Écris ta première fiche', 1, 1], fiches10: ['Écris 10 fiches', 6, 10], fiches25: ['Écris 25 fiches', 6, 25], prises1: ['Enregistre ta première prise', 1, 1], prises10: ['Garde 10 prises', 4, 10], prises25: ['Garde 25 prises', 4, 25], jours3: ['Joue 3 jours', 3, 3], jours7: ['Joue 7 jours', 5, 7], jours30: ['Joue 30 jours', 5, 30], acc1: ['Accorde ta guitare une fois', 1, 1], acc5: ['Accorde ta guitare 5 fois', 3, 5], acc20: ['Accorde ta guitare 20 fois', 3, 20], capo: ['Pose un capo sur une fiche', 1, 1], glisse: ['Pose un glissé sur un accord', 0, 1],
-  jours100: ['Joue 100 jours', 41, 100], nuit: ['Garde 10 prises faites après 22 h', 10, 10], retour: ['Rejoue un morceau laissé trois mois', 0, 1], tempo: ['Joue 30 fois avec le métronome', 19, 30], fiches50: ['Écris 50 fiches', 27, 50]};
+const DEFIS = {nuit: ['Garde 10 prises faites après 22 h', 10, 10], tour3: ['Va au bout de trois tournées', 1, 3], tempo: ['Joue 50 fois avec le métronome', 19, 50], fiches50: ['Écris 50 fiches', 27, 50], jours100: ['Joue 100 jours', 41, 100], retour: ['Rejoue 5 morceaux laissés trois mois', 1, 5], barre: ['Écris 10 fiches avec un barré', 4, 10], artistes: ['Écris des fiches de 25 artistes', 14, 25],
+  prises50: ['Garde 50 prises', 18, 50], video: ['Filme-toi 25 fois', 6, 25], jours60: ['Joue 60 jours', 41, 60], acc100: ['Accorde ta guitare 100 fois', 34, 100], arpege: ['Écris 10 fiches en arpège', 3, 10], nuit2: ['Joue 3 heures dans la même semaine', 1, 3], memefiche: ['Rejoue 30 fois la même fiche', 12, 30]};
 const K = [['eye', 'Humeur', 'humeurs'], ['leg', 'Légende', 'légendes'], ['col', 'Couleur', 'couleurs'], ['mat', 'Matière', 'matières'], ['mot', 'Motif', 'motifs'], ['hat', 'Tête', 'chapeaux'], ['out', 'Tenue', 'tenues'], ['acc', 'Objet', 'objets'], ['dec', 'Monde', 'mondes'], ['aura', 'Aura', 'auras']];
 COLS.forEach(c => P('col', c[1], c[0]));
 P('mat', '', 'Mat', 'libre', {rien: 1}); [['ecaille', 'Écaille', 'libre', 0, 'Le médiator de ton grand-père.'], ['or', 'Doré', 'defi', 'fiches25', 'Il brille comme un premier jour.'], ['neon', 'Néon', 'defi', 'prises25', 'Pour les prises de nuit.'], ['verre', 'Transparent', 'libre', 0, 'On voit la corde à travers.']].forEach(([v, n, r, d, m]) => P('mat', v, n, r, {mot: m, defi: d || undefined}));
@@ -1501,9 +1517,9 @@ P('aura', 0, 'Rien', 'libre', {rien: 1});
 [['marbre', 'Marbre', 'Il pèse son petit poids.'], ['jean', 'Jean', 'Avec la poche pour les médiators.'], ['ardoise', 'Ardoise', 'L’accord du jour est au tableau.'], ['papier', 'Partition', 'Personne ne sait la lire. Lui non plus.'], ['mousse', 'Mousse des bois', 'Il est resté longtemps au même endroit.'], ['rouille', 'Vieille tôle', 'Le son d’avant.'], ['velours', 'Velours', 'Le fauteuil du premier rang.']].forEach(([v, n, m]) => P('mat', v, n, 'cadeau', {mot: m}));
 [['tartan', 'Écossais', 'Il a appris la cornemuse. Une fois.'], ['leo', 'Léopard', 'Discret, comme toujours.'], ['zebre', 'Zèbre', 'Blanc rayé, ou rayé blanc.'], ['coeurs', 'Cœurs', 'C’est la saison des ballades.'], ['croches', 'Croches', 'Deux par temps.'], ['camo', 'Camouflage', 'On ne l’a pas vu arriver.'], ['cocarde', 'Cocarde', 'Vise le milieu.'], ['jacquard', 'Jacquard', 'Prêté par un grand-père.'], ['arc', 'Arc-en-ciel', 'Après la pluie, un sol majeur.'], ['coulure', 'Peinture fraîche', 'Ne pas toucher.']].forEach(([v, n, m]) => P('mot', v, n, 'cadeau', {mot: m}));
 
-/* ── les légendes : cinq se gagnent en jouant, une arrive en trois éclats au bout des tournées, deux sont en vitrine ── */
+/* ── les légendes : huit exploits, aucune ne s'achète ── */
 P('leg', '', 'Aucune', 'libre', {rien: 1});
-[['revenant', 'defi', 'nuit'], ['foudre', 'eclat'], ['automate', 'defi', 'tempo'], ['etoiles', 'defi', 'fiches50'], ['phenix', 'defi', 'jours100'], ['kintsugi', 'defi', 'retour'], ['dragon', 'vit'], ['vitrail', 'vit']].forEach(([v, r, d]) => { P('leg', v, LEG[v].n, r, {mot: LEG[v].mot, defi: d, prix: r === 'vit' ? '2,99 €' : 0}); P('dec', 'l_' + v, MONDES['l_' + v].n, r, {defi: d, leg: v, mot: 'Elle vient avec sa légende.'}); });
+[['revenant', 'nuit'], ['foudre', 'tour3'], ['automate', 'tempo'], ['etoiles', 'fiches50'], ['phenix', 'jours100'], ['kintsugi', 'retour'], ['dragon', 'barre'], ['vitrail', 'artistes']].forEach(([v, d]) => { P('leg', v, LEG[v].n, 'exploit', {mot: LEG[v].mot, defi: d}); P('dec', 'l_' + v, MONDES['l_' + v].n, 'exploit', {defi: d, leg: v, mot: 'Elle vient avec sa légende.'}); });
 
 /* ── les coffrets de la vitrine : trois pièces, on voit tout avant ── */
 const COFFRETS = [
@@ -1512,7 +1528,7 @@ const COFFRETS = [
   {id: 'detective', nom: 'Le Détective', mot: 'Enquête sur les médiators perdus.', col: '#ffb877', eye: 'pl', dec: 'toits', p: [['hat', 'enquete', 'Casquette à rabats', 'Il réfléchit mieux dessous.'], ['out', 'impair', 'Imperméable', 'Col relevé, même en juin.'], ['acc', 'grosloupe', 'Grosse loupe', 'Le coupable est sous le canapé.']]}
 ];
 const COFFRET = id => COFFRETS.find(c => c.id === id);
-COFFRETS.forEach(c => { c.p.forEach(([k, v, n, m]) => P(k, v, n, 'vit', {cof: c.id, mot: m})); c.ids = c.p.map(a => a[0] + ':' + a[1]); c.prix = '0,99 €'; c.st = Object.assign({}, ST0, {col: c.col, eye: c.eye, dec: c.dec}, Object.fromEntries(c.p.map(a => [a[0], a[1]]))); });
+COFFRETS.forEach(c => { c.p.forEach(([k, v, n, m]) => P(k, v, n, 'pack', {pack: c.id, mot: m})); c.ids = c.p.map(a => a[0] + ':' + a[1]); c.prix = '0,99 €'; c.st = Object.assign({}, ST0, {col: c.col, eye: c.eye, dec: c.dec}, Object.fromEntries(c.p.map(a => [a[0], a[1]]))); });
 const legSt = v => Object.assign({}, ST0, {leg: v, dec: 'l_' + v, eye: {dragon: 'ro', phenix: 'cl', revenant: 'ro', foudre: 'pl', kintsugi: 'dodo', automate: 'ro', etoiles: 'cl', vitrail: 'cl'}[v]});
 
 /* ── les packs : un monde entier et son habitant, sept pièces ── */
@@ -1540,15 +1556,24 @@ PACKS.forEach(k => {
   k.st = Object.assign({}, ST0, {col: k.col, col2: '#ff8a2a', hat: g('hat'), out: g('out'), acc: g('acc'), eye: g('eye'), aura: g('aura'), mat: k.mat || '', dec: k.id});
 });
 const PACK = id => PACKS.find(p => p.id === id);
-const ROUTE = {libre: 'Libre', defi: 'Défi', cadeau: 'Cadeau', pack: 'Pack', eclat: 'Tournée', vit: 'Vitrine'};
+const ROUTE = {libre: 'Libre', cadeau: 'Cadeau', exploit: 'Exploit', pack: 'Pack'};
 
-/* ── l'état (exemple : quelques défis déjà gagnés) ── */
-let E = {st: Object.assign({}, ST0, {eye: 'ro', hat: 'audio'}), inv: {}, packs: [], cof: [], ecl: 1, t: {n: 2, j: 11, pris: {1: 'hat:gavroche', 2: 'mot:tartan', 3: 'mat:jean'}}};
-PIECES.filter(p => p.r === 'defi' && DEFIS[p.defi][1] >= DEFIS[p.defi][2]).forEach(p => E.inv[p.id] = 1); ['eye:sueur', 'hat:canard', 'aura:lucioles', 'acc:tasse', 'mot:flam', 'hat:gavroche', 'mot:tartan', 'mat:jean', 'mat:ardoise', 'mot:coeurs', 'out:plaid'].forEach(i => E.inv[i] = 1);
+/* ── la répartition : tout ce qui n'est nommé ici ni vendu est dans les boîtes ── */
+const LIBRES = 'col:#ff8a2a col:#b9a7ff col:#7fe0c0 col:#8fc8ff col:#ffb877 col:#f6f1ea mat:ecaille mot:ray mot:pois mot:etl eye:cl eye:ri eye:ro eye:clin eye:dodo eye:malin hat:bonnet hat:casq hat:audio out:ech out:marin out:sangle acc:ronde acc:fleur acc:harmo dec:loge dec:chambre aura:notes'.split(' ');
+const EXPLOITS = {'mat:or': 'prises50', 'mat:neon': 'video', 'aura:anneau': 'jours60', 'aura:harmoniques': 'acc100', 'mot:six': 'arpege', 'eye:rock': 'nuit2', 'acc:guit': 'memefiche'};
+const PAYANTS = ['volcan', 'stade', 'orbite', 'ouest', 'arcade'];           // les autres mondes se gagnent ; on en reçoit un dès le premier choix
+PIECES.forEach(p => { if (p.rien || p.k === 'leg' || p.leg || COFFRET(p.pack)) return; p.r = LIBRES.includes(p.id) ? 'libre' : EXPLOITS[p.id] ? 'exploit' : PAYANTS.includes(p.pack) ? 'pack' : 'cadeau'; p.defi = EXPLOITS[p.id]; });
+const MOTS_ = {'mat:neon': 'Pour ceux qui osent la caméra.', 'hat:pousse': 'Arrosée à la guitare.', 'hat:flamme': 'Ça chauffe là-haut.', 'out:cape': 'Elle fait la moitié du concert.', 'acc:guit': 'Toujours la même. Il ne s’en lasse pas.', 'acc:capo': 'Celui qu’on cherche toujours.', 'aura:etincelles': 'Elles ne brûlent pas. Promis.', 'aura:anneau': 'Soixante jours joués. Respect.', 'leg:vitrail': 'Un éclat de verre par artiste.'};
+PIECES.forEach(p => { if (MOTS_[p.id]) p.mot = MOTS_[p.id]; });
+[...LIBRES, ...Object.keys(EXPLOITS)].forEach(i => { if (!PAR[i]) console.error('pièce inconnue', i); });
+
+/* ── l'état d'exemple : quatre mois avec l'appli, 27 fiches, 18 prises, 41 jours joués ── */
+let E = {st: Object.assign({}, ST0, {eye: 'ro', hat: 'gavroche', out: 'ech', dec: 'camp'}), inv: {}, packs: ['camp'], ecl: 1, t: {n: 2, j: 9, pris: {1: 'hat:gavroche', 2: 'mot:tartan', 3: 'mat:jean'}, gr: {}}};
+'eye:sueur hat:canard aura:lucioles acc:tasse mot:flam hat:gavroche mot:tartan mat:jean mat:ardoise mot:coeurs out:plaid col:#ff5a4e col:#ffd84a acc:moust leg:revenant dec:l_revenant'.split(' ').forEach(i => E.inv[i] = 1);
 const E0 = JSON.stringify(E);
-try { const s = JSON.parse(localStorage.getItem('medi_mondes2') || 'null'); if (s && s.st && MONDES[s.st.dec]) E = s; } catch (e) {}
-const sauve = () => { try { localStorage.setItem('medi_mondes2', JSON.stringify(E)); } catch (e) {} };
-const aMoi = p => p.r === 'libre' || !!E.inv[p.id] || (p.pack && E.packs.includes(p.pack)) || (p.cof && E.cof.includes(p.cof)) || (p.r === 'eclat' && E.ecl >= 3);
+try { const s = JSON.parse(localStorage.getItem('medi_mondes3') || 'null'); if (s && s.st && MONDES[s.st.dec]) E = s; } catch (e) {}
+const sauve = () => { try { localStorage.setItem('medi_mondes3', JSON.stringify(E)); } catch (e) {} };
+const aMoi = p => p.r === 'libre' || !!E.inv[p.id] || (p.pack && E.packs.includes(p.pack)) || (p.defi === 'tour3' && E.ecl >= 3);
 const de = k => PIECES.filter(p => p.k === k);
 const pid = (k, v) => k + ':' + v;
 
@@ -1679,12 +1704,12 @@ function mediFixe(st, w, L, c) { st = enLeg(st); c = c || cleSt(st); const v = g
 const VISAGE = '10 2 196 208';
 function vignette(p, st, creux) {
   const k = p.k, v = p.v;
-  if (k === 'eye') { const c = st.mat && MATS[st.mat] && MATS[st.mat].g ? MATS[st.mat].g[1][1] : st.col; return `<svg class="vg vg-hum" viewBox="${VISAGE}" aria-hidden="true"><g transform="${ROT}"><path d="${MP_BODY}" transform="translate(5 3)" fill="${creux ? '#0c0a10' : ombre(c)}"/><path d="${MP_BODY}" fill="${creux ? '#24212b' : c}"/>${creux ? '' : `<path d="M34 60Q36 34 62 25" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".6"/>`}</g>${humSVG(v, creux ? Object.assign({}, st, {col: '#3a3640', mat: ''}) : st)}</svg>`; }
+  if (k === 'eye') { st = enLeg(st); const c = st.mat && MATS[st.mat] && MATS[st.mat].g ? MATS[st.mat].g[1][1] : st.col; return `<svg class="vg vg-hum" viewBox="${VISAGE}" aria-hidden="true"><g transform="${ROT}"><path d="${MP_BODY}" transform="translate(5 3)" fill="${creux ? '#0c0a10' : ombre(c)}"/><path d="${MP_BODY}" fill="${creux ? '#24212b' : c}"/>${creux ? '' : `<path d="M34 60Q36 34 62 25" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".6"/>`}</g>${humSVG(v, creux ? Object.assign({}, st, {col: '#3a3640', mat: ''}) : st)}</svg>`; }
   if (k === 'hat' || k === 'out' || k === 'acc') return v ? `<img class="vg" loading="lazy" src="${garde('p' + p.id + (creux ? 'x' : ''), () => svgPiece(k, v, 220, {creux}))}" alt="">` : RIEN;
   if (k === 'leg') return v ? `<span class="vg vg-leg">${mediFixe(Object.assign({}, ST0, {leg: v, eye: st.eye}), 300)}</span>` : RIEN;
   if (k === 'dec') return `<span class="vg vg-dec">${affiche(Object.assign({}, ST0, {dec: v}), {vide: 1})}</span>`;
   if (k === 'aura') return v ? `<img class="vg" src="${auraVig(v)}" alt="">` : RIEN;
-  const s = Object.assign({}, ST0, k === 'col' ? {col: v} : k === 'mat' ? {mat: v, col: st.col} : {mot: v, col: st.col, col2: st.col2 || '#ff8a2a'});
+  const s = Object.assign({}, ST0, k === 'col' ? {col: v} : k === 'mat' ? {mat: v, col: st.col} : {mot: v, col: st.col, col2: st.col2 || '#ff8a2a'}); Object.assign(s, enLeg(s));
   return `<img class="vg vg-med" loading="lazy" src="${garde('m' + cleSt(s), () => svgArriere(s, 260).replace(`viewBox="${VB.join(' ')}"`, 'viewBox="10 2 196 208"'))}" alt="">`;
 }
 const RIEN = '<svg class="vg vg-rien" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="17" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M18.500 41.500L41.500 18.500" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>';
@@ -1696,7 +1721,7 @@ function auraVig(k) { if (_av[k]) return _av[k]; const c = document.createElemen
 
 </script>
 <script>
-/* ═══════ LES TROIS DÉBUTS ═══════ */
+/* ═══════ LE PREMIER CHOIX ═══════ */
 const PIC = (c = '') => `<svg class="${c}" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 21C7 21 1 10.500 1 6C1 2.500 5.500 1 10 1S19 2.500 19 6C19 10.500 13 21 10 21Z"/></svg>`;
 const IC = {ret: '<path d="M14.500 5L7.500 12l7 7"/>', de: '<rect x="3.500" y="3.500" width="17" height="17" rx="5.500"/><path d="M8.300 9.200c0-1 3-1 3 0S9.900 12 9.800 12 8.300 10.200 8.300 9.200ZM13 13.700c0-1 3-1 3 0s-1.400 2.800-1.500 2.800S13 14.700 13 13.700Z" fill="currentColor"/>', ann: '<path d="M5 9h9.500a5 5 0 0 1 0 10H9M5 9l4.500-4.500M5 9l4.500 4.500"/>', x: '<path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>'};
 const ico = k => `<svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${IC[k]}</svg>`;
@@ -1704,12 +1729,12 @@ const rond = (a, k, l) => `<button class="rd" data-a="${a}" aria-label="${l}">${
 const pause = ms => new Promise(r => setTimeout(r, CALME ? Math.min(ms, 60) : ms));
 const melange = L => { L = L.slice(); for (let i = L.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [L[i], L[j]] = [L[j], L[i]]; } return L; };
 const vibre = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
-function adopte(k, st) { E = JSON.parse(E0); E.packs = [k.id]; E.st = Object.assign({}, st || k.st); sauve(); va('ouvre', {pack: k.id, st: st || k.st, depart: 1}); }
+function adopte(k, st) { E = JSON.parse(E0); Object.assign(E, {packs: [k.id], inv: {}, ecl: 0, t: {n: 1, j: 0, pris: {}, gr: {}}, vu: 0}); E.st = Object.assign({}, st || k.st); sauve(); va('ouvre', {pack: k.id, st: st || k.st, depart: 1}); }
 
-/* 1. Trois mondes : on glisse d'un monde à l'autre, chacun vit chez lui */
-let _ordre = melange(PACKS.map(p => p.id));
+/* Trois mondes : on glisse d'un monde à l'autre, chacun vit chez lui */
+let _ordre = melange(PACKS.map(p => p.id).filter(i => !PAYANTS.includes(i)));
 function deb1(el) {
-  el.className += ' d1'; let i = 1, pos = 1, L = trois(['camp', 'toits', 'stade']);
+  el.className += ' d1'; let i = 1, pos = 1, L = trois(['camp', 'toits', 'plage']);
   function trois(id) { return id.map(PACK); }
   el.innerHTML = `<div class="rideau">${[0, 1, 2].map(() => '<div class="p"><div></div></div>').join('')}<div class="voile"></div></div><div class="haut">${rond('ret', 'ret', 'Retour')}<span class="pl"></span></div><div class="qui omb"></div>`;
   const P = $$('.p', el), Q = $('.qui', el); let M = P.map((p, j) => new Monde(p.firstChild, L[j].st, {sol: .6, k: 1.06}));
@@ -1726,137 +1751,85 @@ function deb1(el) {
   place(); dit();
 }
 
-/* 2. Le lancer : au premier rang, on en attrape un */
-function deb2(el) {
-  el.className += ' d2'; el.innerHTML = `<div class="sc"></div><div class="voile" style="opacity:0;transition:.4s"></div><div class="haut">${rond('ret', 'ret', 'Retour')}<span class="pl"></span></div><p class="dit bul">Premier rang. Attrape un médiator&nbsp;!</p><div class="vols"></div><i class="flash"></i><div class="qui omb"></div>`;
-  const m = new Monde($('.sc', el), Object.assign({}, ST0, {dec: 'stade'}), {sol: .62, k: 1.06}), V = $('.vols', el), Q = $('.qui', el); m.set(Object.assign({}, ST0, {dec: 'stade'}), {nu: 1, net: 1}); m.camera(0, 0, 1.06);
-  let F = [], pris = null, sac = melange(PACKS), n = 0, t0 = 0, prochain = 0, lent = 1, W = el.clientWidth, H = el.clientHeight;
-  const lance = t => { const k = sac[n++ % 12], b = document.createElement('button'); b.className = 'vol'; b.setAttribute('aria-label', 'Attraper'); b.innerHTML = `<img src="${garde('nu' + k.id, () => svgArriere(Object.assign({}, k.st, {hat: '', out: '', acc: ''}), 400).replace(`viewBox="${VB.join(' ')}"`, 'viewBox="-2 -8 222 232"'))}" alt="">`; b.addEventListener('pointerdown', () => attrape(o)); b.addEventListener('click', () => attrape(o)); V.appendChild(b); const c = n % 3; const o = {k, b, t, x0: W * entre(.36, .64), x1: W * [.5, .2, .8][c] + entre(-20, 20), s: entre(3, 5) * (Math.random() < .5 ? -1 : 1), h: entre(.1, .24), d: 2.7}; F.push(o); };
-  const vole = ms => { if (!el.isConnected || pris) return; const t = ms / 1000; if (!t0) { t0 = t; prochain = t + .5; } if (t > prochain) { lance(t); prochain = t + .95 / lent; if (n === 7) { lent = .7; $('.dit', el).textContent = 'Je relance, plus doucement.'; } }
-    F = F.filter(o => { const u = (t - o.t) / o.d * lent; if (u > 1) { o.b.remove(); return false; } const s = .1 + Math.pow(u, 1.7) * 1.05, x = o.x0 + (o.x1 - o.x0) * Math.pow(u, 1.3), y = H * (.5 - o.h * 4 * u * (1 - u)) + H * .72 * Math.pow(u, 3.2); o.pos = [x, y, s, u]; o.b.style.zIndex = 3 + (u * 10 | 0); o.b.style.transform = `translate3d(${x}px,${y}px,0) scale(${s}) rotate(${o.s * u * 90}deg) rotateY(${o.s * u * 300}deg)`; return true; }); requestAnimationFrame(vole); };
-  async function attrape(o) { if (pris) return; pris = o.k; vibre(40); const f = $('.flash', el); f.classList.add('on'); F.forEach(q => { if (q !== o) q.b.animate([{opacity: 1}, {opacity: 0}], {duration: 200, fill: 'forwards'}); }); $('.dit', el).remove();
-    const [x, y, s] = o.pos, T = [W / 2 - 3, m.solY - m.m * .853 + m.m * .59, m.m / 400 * 222 / 150]; m.set(Object.assign({}, o.k.st, {eye: 'dodo', hat: '', out: '', acc: '', aura: 0}), {nu: 1});
-    await o.b.animate([{transform: `translate3d(${x}px,${y}px,0) scale(${s}) rotate(${o.s * 40}deg) rotateY(${o.s * 160}deg)`}, {transform: `translate3d(${W / 2}px,${H * .34}px,0) scale(1.5) rotate(20deg) rotateY(${o.s > 0 ? 720 : -720}deg)`, offset: .6, easing: 'ease-in'}, {transform: `translate3d(${T[0]}px,${T[1]}px,0) scale(${T[2]}) rotate(0deg) rotateY(${o.s > 0 ? 720 : -720}deg)`}], {duration: CALME ? 1 : 1100, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards'}).finished.catch(() => 0);
-    if (!el.isConnected) return; V.innerHTML = ''; F = []; m.set(Object.assign({}, o.k.st, {eye: 'cl', hat: '', out: '', acc: '', aura: 0}), {geste: 'hop'}); $('.voile', el).style.opacity = 1; await pause(480); if (!el.isConnected) return; m.set(o.k.st, {geste: 'saut'}); vibre(20);
-    Q.innerHTML = `<div class="ent"><h1>${o.k.hab}</h1><p>${o.k.mot}</p></div><div class="li ent"><button class="bt or" data-a="lui">C’est lui</button><button class="bt so" data-a="re">Relancer</button></div>`; }
-  el.onclick = e => { const a = (e.target.closest('[data-a]') || {dataset: {}}).dataset.a; if (a === 'ret') va('accueil'); if (a === 'lui') adopte(pris); if (a === 're') va('deb2'); };
-  if (CALME) { [0, 1, 2].forEach(c => { lance(0); const o = F[c]; o.pos = [W * (.22 + .28 * c), H * .5, .8, .7]; o.b.style.transform = `translate3d(${o.pos[0]}px,${o.pos[1]}px,0) scale(.7)`; }); } else requestAnimationFrame(vole);
-}
-
-/* 3. Trois questions : il se transforme à chaque réponse (4 × 3 × 3 = 36 Médi) */
-const QS = [
-  {q: 'Ta guitare, tu la joues où ?', r: [['Dehors, avec des gens', ['camp', 'plage', 'neige']], ['Fort. Très fort.', ['garage', 'volcan', 'stade']], ['Tard, quand tout dort', ['toits', 'club', 'atelier']], ['Dans ma tête, surtout', ['ouest', 'orbite', 'arcade']]]},
-  {q: 'Et quand ça sonne faux ?', r: [['Je rejoue, doucement', 'pleure'], ['C’est la faute de la guitare', 'blase'], ['Je fais comme si c’était voulu', 'malin']]},
-  {q: 'Ton médiator, il est comment ?', r: [['Neuf, encore brillant', ''], ['Usé jusqu’à l’os', 'ecaille'], ['Perdu. Encore.', 'verre']]}];
-function deb3(el) {
-  el.className += ' d3'; el.innerHTML = `<div class="sc"></div><div class="voile" style="height:62%"></div><div class="haut">${rond('ret', 'ret', 'Retour')}<span class="pl"></span></div><div class="qs omb"></div><div class="qui omb"></div>`;
-  let st = Object.assign({}, ST0, {col: '#f6f1ea', dec: 'chambre'}), n = 0, gr = null, k = null, occ = false; const m = new Monde($('.sc', el), st, {sol: .44, k: .92}), Z = $('.qs', el);
-  const pose = () => { Z.innerHTML = `<h2>${QS[n].q}</h2>` + QS[n].r.map((r, j) => `<button class="r" data-r="${j}" style="animation-delay:${.05 + j * .05}s">${r[0]}</button>`).join(''); };
-  const met = (o, g) => m.set(st = Object.assign({}, st, o), {geste: g || 'saut'});
-  el.onclick = async e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a; if (a === 'ret') return va('accueil'); if (a === 're') return va('deb3'); if (a === 'lui') return adopte(k, st);
-    if (b.dataset.r == null || occ) return; occ = true; b.classList.add('on'); vibre(20); const j = +b.dataset.r;
-    if (n === 0) { gr = QS[0].r[j][1]; const p = PACK(gr[0]).st; met({dec: p.dec, eye: 'ro'}); await pause(850); }
-    else if (n === 1) { met({eye: QS[1].r[j][1]}, 'hop'); await pause(1000); k = PACK(gr[j]); met({dec: k.id, col: k.st.col, out: k.st.out, hat: k.st.hat}); await pause(700); }
-    else { met({mat: QS[2].r[j][1], acc: k.st.acc}, 'tour'); await pause(620); met({eye: k.st.eye, aura: k.st.aura}); await pause(350); }
-    if (!el.isConnected) return; occ = false; if (++n < 3) return pose();
-    Z.innerHTML = ''; $('.qui', el).innerHTML = `<div class="ent"><h1>${k.hab}</h1><p>${k.mot}</p></div><div class="li ent"><button class="bt or" data-a="lui">C’est lui</button><button class="bt so" data-a="re">Recommencer</button></div>`; };
-  pose();
-}
 
 </script>
 <script>
-/* ═══════ LES TROIS PERSONNALISATIONS ═══════ */
-/* ce qu'on porte / ce qu'on essaie : une seule pièce pas encore à nous à la fois, elle part quand on en touche une autre */
+/* ═══════ LE FLIGHT-CASE : Médi dans le couvercle, six tiroirs dessous ═══════ */
+/* poser une pièce : UNE règle. Un seul corps à la fois (couleur, matière ou légende), le motif se peint sur la couleur,
+   une légende est déjà habillée. Ce qui est recouvert n'est pas perdu : il attend dessous et revient. */
+const NU = {col: {mat: '', leg: ''}, mot: {mat: '', leg: ''}, mat: {leg: ''}, hat: {leg: ''}, out: {leg: ''}, acc: {leg: ''}, aura: {leg: ''}};
+const poser = (st, p) => Object.assign({}, st, NU[p.k], p.k === 'leg' && p.v && st.dec !== 'l_' + p.v ? {dec: 'l_' + p.v} : {}, {[p.k]: p.v});
+const GESTE = {leg: 'saut', eye: 'hop', col: 'tour', mat: 'tour', mot: 'tour', hat: 'hop', out: 'hop', acc: 'hop', aura: 'saut', dec: 'saut'};
+/* ce que la pièce a déplacé, dit en une phrase */
+function effet(av, p) { const a = enLeg(av); if (av.leg && NU[p.k]) return `${LEG[av.leg].n} retourne dans sa salle.`; if (p.k === 'leg' && p.v) return 'Ses habits attendent dessous.'; if (av.mat && (p.k === 'col' || p.k === 'mot')) return p.k === 'mot' ? 'Peint sur sa couleur. La matière est rangée.' : 'La matière est rangée.'; if (p.k === 'mat' && a.mot) return 'Son motif attend dessous.'; return ''; }
 class Porte {
   constructor(m, dit) { this.m = m; this.dit = dit; this.st = Object.assign({}, E.st); this.ess = null; this.pile = []; }
-  vu() { const p = this.ess, s = this.st; return p ? Object.assign({}, s, p.k === 'leg' ? {dec: 'l_' + p.v} : SANS_LEG.has(p.k) ? {leg: ''} : {}, {[p.k]: p.v}) : s; }
-  met(p, g) { const av = this.vu(); if (aMoi(p)) { this.pile.push(this.st); this.st = Object.assign({}, this.st, SANS_LEG.has(p.k) ? {leg: ''} : {}, {[p.k]: p.v}); this.ess = null; E.st = this.st; sauve(); } else this.ess = p; if (av[p.k] !== p.v || g) this.m.set(this.vu(), {geste: g || GESTE[p.k]}); if (p.k === 'leg' && p.v) { const m = this.m; setTimeout(() => m.el.isConnected && m.pouvoir(), 420); } vibre(aMoi(p) ? 18 : 10); this.dit(p); }
+  vu() { return this.ess ? poser(this.st, this.ess) : this.st; }
+  porte(p) { return enLeg(this.vu())[p.k] === p.v && !(p.k === 'col' && enLeg(this.vu()).mat); }
+  met(p, g) { const av = this.vu(), deja = this.porte(p), ph = deja ? '' : effet(av, p); if (aMoi(p)) { if (!deja) this.pile.push(this.st); this.st = poser(this.st, p); this.ess = null; E.st = this.st; sauve(); } else this.ess = p; if (!deja || g) this.m.set(this.vu(), {geste: g || GESTE[p.k]}); if (p.k === 'leg' && p.v) { const m = this.m; setTimeout(() => m.el.isConnected && m.pouvoir(), 420); } vibre(aMoi(p) ? 18 : 10); this.dit(p, ph); }
   annule() { if (this.ess) this.ess = null; else if (this.pile.length) { this.st = this.pile.pop(); E.st = this.st; sauve(); } else return; this.m.set(this.vu(), {geste: 'hop'}); this.dit(null); }
-  hasard() { const s = {leg: ''}; K.forEach(([k]) => { if (k === 'dec' || k === 'leg') return; const L = de(k).filter(aMoi), vide = ['mat', 'mot', 'out', 'acc', 'aura'].includes(k) && Math.random() < .45; s[k] = vide ? L[0].v : un(L).v; }); s.dec = un(de('dec').filter(aMoi)).v; this.pile.push(this.st); this.st = Object.assign({}, this.st, s); this.ess = null; E.st = this.st; sauve(); this.m.set(this.st, {geste: 'tour'}); vibre(25); this.dit(null); }
+  hasard() { const s = {leg: '', mat: '', mot: ''}, a = k => de(k).filter(p => aMoi(p) && !p.rien); s.col = un(a('col')).v; const r = Math.random(); if (r < .3) s.mat = un(a('mat')).v; else if (r < .7) s.mot = un(a('mot')).v; s.eye = un(a('eye')).v; ['hat', 'out', 'acc', 'aura'].forEach(k => s[k] = Math.random() < (k === 'aura' ? .7 : .35) ? (k === 'aura' ? 0 : '') : un(a(k)).v); s.dec = un(a('dec').filter(p => !p.leg)).v; this.pile.push(this.st); this.st = Object.assign({}, this.st, s); this.ess = null; E.st = this.st; sauve(); this.m.set(this.st, {geste: 'tour'}); vibre(25); this.dit(null); }
 }
-const SANS_LEG = new Set(['col', 'mat', 'mot', 'hat', 'out', 'acc', 'aura']);   // une légende est un corps entier : remettre une couleur ou un chapeau la fait descendre
-const GESTE = {leg: 'saut', eye: 'hop', col: 'tour', mat: 'tour', mot: 'tour', hat: 'hop', out: 'hop', acc: 'hop', aura: 'saut', dec: 'saut'};
-const etq = p => `<span class="rt r-${p.r}">${PIC()}${p.r === 'pack' ? 'Pack ' + PACK(p.pack).nom : ROUTE[p.r]}</span>`;
+const etq = p => `<span class="rt r-${p.r}">${PIC()}${ROUTE[p.r]}</span>`;
 const ptR = p => aMoi(p) ? '' : PIC('pt r-' + p.r);
-/* la carte d'une pièce : son nom, sa phrase, d'où elle vient, quoi faire */
-function carte(p) { if (!p) return ''; const a = aMoi(p);
-  return `<h2>${p.n}</h2>${p.mot ? `<p>${p.mot}</p>` : ''}<div class="g">${a ? (p.rien || p.r === 'libre' ? '' : etq(p)) : p.r === 'defi' ? `${etq(p)}<span class="jau"><i style="width:${Math.max(6, DEFIS[p.defi][1] / DEFIS[p.defi][2] * 100)}%"></i></span><span style="font:600 13.500px Inter">${DEFIS[p.defi][0]}</span>` : p.r === 'cadeau' ? `${etq(p)}<span style="font:600 13.500px Inter">Dans une boîte de ta tournée</span>` : p.r === 'eclat' ? `<button class="bt or pt" data-va="tournee">Trois éclats : ${E.ecl} sur 3</button>` : p.r === 'vit' ? `<button class="bt or pt" data-pack="${p.cof || p.leg || p.v}">Voir en vitrine</button>` : `<button class="bt or pt" data-pack="${p.pack}">Voir le pack ${PACK(p.pack).nom}</button>`}</div>`; }
-const RANG = ['defi', 'eclat', 'cadeau', 'vit', 'pack'];
-const ordre = k => { const L = de(k); return L.filter(aMoi).concat(L.filter(p => !aMoi(p)).sort((a, b) => RANG.indexOf(a.r) - RANG.indexOf(b.r))); };
+/* la carte d'une pièce : son nom, sa phrase, comment on l'a */
+function carte(p, ph) { if (!p) return ''; const a = aMoi(p), D = p.defi && DEFIS[p.defi], v = D && (p.defi === 'tour3' ? E.ecl : D[1]);
+  return `<h2>${p.n}</h2>${ph || p.mot ? `<p>${ph || p.mot}</p>` : ''}${a ? '' : `<div class="g">${etq(p)}${D ? `<span class="de">${D[0]}<b>${v} / ${D[2]}</b></span>` : p.r === 'cadeau' ? `<button class="lk" data-va="tournee">Dans une boîte de ta tournée</button>` : `<button class="lk" data-pack="${p.pack}">${LOT(p.pack).nom} · ${LOT(p.pack).prix}</button>`}</div>`}`; }
+const RANG = ['cadeau', 'exploit', 'pack'];
+const ordre = k => { const L = de(k).filter(p => !(p.rien && (k === 'mat' || k === 'leg'))); return L.filter(aMoi).concat(L.filter(p => !aMoi(p)).sort((a, b) => RANG.indexOf(a.r) - RANG.indexOf(b.r))); };
 const pleine = k => de(k).filter(p => !p.rien);
-const barre = () => `<div class="haut">${rond('ret', 'ret', 'Retour')}<span class="pl"></span>${rond('ann', 'ann', 'Annuler')}${rond('has', 'de', 'Au hasard')}<button class="bt or pt" data-a="fin">Terminé</button></div>`;
-function gestesHaut(el, P) { el.addEventListener('click', e => { const b = e.target.closest('[data-a],[data-pack],[data-va]'); if (!b) return; const a = b.dataset.a; if (b.dataset.va) return va(b.dataset.va); if (b.dataset.pack) return va('pack', {id: b.dataset.pack, de: ECRAN}); if (a === 'ret' || a === 'fin') va('accueil'); if (a === 'ann') P.annule(); if (a === 'has') P.hasard(); }); }
 
-/* A. La loge : Médi en grand, le bac en bas */
-let _catA = 'eye';
-function persA(el, o) {
-  el.className += ' pa'; el.innerHTML = `<div class="sc"></div>${barre()}<div class="fic omb"></div><div class="bac"><button class="poi" aria-label="Baisser ou lever le bac"><i></i></button><div class="rail" role="tablist">${K.map(([k, n]) => `<button data-k="${k}">${n}</button>`).join('')}</div><div class="cpt"></div><div class="gri"></div></div>`;
-  const m = new Monde($('.sc', el), E.st, {sol: .405, k: innerHeight < 700 ? .8 : .98}), G = $('.gri', el), F = $('.fic', el);
-  const P = new Porte(m, p => { F.innerHTML = carte(p); marque(); $('[data-a=ann]', el).disabled = !P.pile.length && !P.ess; });
-  const marque = () => { const v = P.vu(); $$('.tu', G).forEach(b => { const p = PAR[b.dataset.p], on = v[p.k] === p.v; b.classList.toggle('on', on); b.classList.toggle('vu', on); }); const L = pleine(_catA); $('.cpt', el).innerHTML = `<b>${L.filter(aMoi).length}</b><span>sur ${L.length} ${K.find(q => q[0] === _catA)[2]}</span>`; };
-  const cat = k => { _catA = k; $$('.rail button', el).forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); if (on) b.parentNode.scrollTo({left: b.offsetLeft - 130, behavior: 'smooth'}); }); G.innerHTML = ordre(k).map(p => `<button class="tu ${k === 'dec' ? 'd' : ''} ${aMoi(p) ? '' : 'non'}" data-p="${p.id}" aria-label="${p.n}">${vignette(p, P.st)}${ptR(p)}</button>`).join(''); G.scrollTop = 0; if (P.ess) { P.ess = null; m.set(P.st); } F.innerHTML = k === 'eye' ? carte(PAR['eye:' + P.st.eye]) : ''; const z = {eye: [0, 0, 1.12], hat: [0, 26, 1.08], dec: [0, 0, 1], aura: [0, 0, 1]}[k] || [0, 0, 1.06]; m.camera(...z); marque(); };
-  $('.rail', el).onclick = e => { const b = e.target.closest('button'); if (b) cat(b.dataset.k); };
-  G.onclick = e => { const b = e.target.closest('.tu'); if (b) P.met(PAR[b.dataset.p]); };
-  const bas = v => { el.classList.toggle('bas', v); m.sol(v ? .66 : .405); m.camera(0, 0, v ? 1 : 1.06); };
-  const po = $('.poi', el); let y0 = null; po.addEventListener('pointerdown', e => { y0 = e.clientY; po.setPointerCapture(e.pointerId); }); po.addEventListener('pointerup', e => { if (y0 == null) return; const d = e.clientY - y0; y0 = null; bas(Math.abs(d) < 8 ? !el.classList.contains('bas') : d > 0); });
-  $('.sc', el).addEventListener('click', () => { if (el.classList.contains('bas')) bas(false); else m.geste('saut'); });
-  gestesHaut(el, P); $('[data-a=ann]', el).disabled = true; cat(_catA); if (o && o.ess) P.met(PAR[o.ess]);
-}
-
-/* B. Le flight-case : chaque pièce a sa place dans la mousse, une pièce manquante laisse un trou */
-let _catB = 0;
-function persB(el) {
-  const coin = (s) => `<svg class="coin" style="${s}" viewBox="0 0 38 38" aria-hidden="true"><path d="M0 27V26A26 26 0 0 1 26 0H38V9H27A18 18 0 0 0 9 27V38H0Z"/><circle cx="31" cy="4.500" r="2"/><circle cx="4.500" cy="31" r="2"/></svg>`;
-  el.className += ' pb'; el.innerHTML = `<div class="cou"><div class="sc"></div>${coin('left:0;top:0')}${coin('right:0;top:0;transform:scaleX(-1)')}</div>${barre()}<div class="fic omb"></div><div class="cor"><i class="cha" style="left:56px"></i><i class="cha" style="right:56px"></i><div class="tir">${K.map(([k, n]) => `<section data-k="${k}"><div class="eti"><span></span></div><div class="mou"></div></section>`).join('')}</div></div>`;
-  const m = new Monde($('.sc', el), E.st, {sol: .7, k: .84}), F = $('.fic', el), T = $('.tir', el), H = $('.haut', el); H.style.cssText = 'left:22px;right:22px;top:calc(22px + var(--sh))';
-  const P = new Porte(m, p => { F.innerHTML = carte(p); marque(); $('[data-a=ann]', el).disabled = !P.pile.length && !P.ess; });
-  const marque = () => { const v = P.vu(); $$('.tro', el).forEach(b => { const p = PAR[b.dataset.p], on = v[p.k] === p.v, a = aMoi(p); b.classList.toggle('on', on && a); b.classList.toggle('vu', on && !a); }); };
-  const place = p => { const k = p.k, a = aMoi(p), v = vignette(p, P.st); if (p.rien || k === 'dec') return v; if (k === 'leg') return `<span style="display:block;height:100%;${a ? '' : 'filter:brightness(.16)'}">${v}</span>`; if (k === 'aura') return `<span style="opacity:${a ? 1 : .3};display:block;height:100%">${v}</span>`; const trou = ['col', 'mat', 'mot'].includes(k) ? TROU : k === 'eye' ? (a ? TROU : vignette(p, P.st, 1)) : `<img class="vg" src="${garde('p' + p.id + 'x', () => svgPiece(k, p.v, 220, {creux: 1}))}" alt="">`; return `<span class="fo">${trou}</span>${a ? v : ''}`; };
-  const rempli = s => { if (s.dataset.ok) return; s.dataset.ok = 1; const k = s.dataset.k, L = pleine(k); $('.eti span', s).innerHTML = `${K.find(q => q[0] === k)[1]}<i>${L.filter(aMoi).length} / ${L.length}</i>`; $('.mou', s).innerHTML = ordre(k).map(p => `<button class="tro ${k === 'dec' ? 'd' : ''} ${aMoi(p) ? '' : 'non'} r-${p.r}" data-p="${p.id}" aria-label="${p.n}">${place(p)}${ptR(p)}</button>`).join(''); marque(); };
-  const voit = () => { const i = Math.round(T.scrollLeft / T.clientWidth); [i, i + 1, i - 1].forEach(j => { const s = T.children[j]; if (s) rempli(s); }); if (i !== _catB) { _catB = i; if (P.ess) { P.ess = null; m.set(P.st); marque(); } F.innerHTML = ''; } };
-  T.addEventListener('scroll', voit, {passive: true});
-  T.onclick = async e => { const b = e.target.closest('.tro'); if (!b) return; const p = PAR[b.dataset.p]; const im = b.querySelector('.vg'); if (im && !p.rien && p.k !== 'dec' && !CALME && P.vu()[p.k] !== p.v) { const r = im.getBoundingClientRect(), t = $('.md-med', el).getBoundingClientRect(), f = document.createElement('div'); f.className = 'file'; f.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; f.innerHTML = vignette(p, P.st); document.body.appendChild(f); await f.animate([{transform: 'none'}, {transform: `translate(${(t.left + t.width * .51 - r.left - r.width / 2)}px,${t.top + t.height * .55 - r.top - r.height / 2 - 40}px) scale(1.5)`, offset: .75}, {transform: `translate(${(t.left + t.width * .51 - r.left - r.width / 2)}px,${t.top + t.height * .58 - r.top - r.height / 2}px) scale(1.3)`, opacity: .3}], {duration: 360, easing: 'cubic-bezier(.3,.1,.4,1)'}).finished.catch(() => 0); f.remove(); } P.met(p, 'hop'); };
-  $('.sc', el).addEventListener('click', () => m.geste('saut'));
-  gestesHaut(el, P); $('[data-a=ann]', el).disabled = true; T.scrollLeft = _catB * T.clientWidth; voit(); rempli(T.children[_catB]);
-}
+const TIROIRS = [['eye', 'Humeur', [['eye', 'Humeur']]], ['corps', 'Corps', [['col', 'Couleur'], ['mot', 'Motif', 'Il se peint sur la couleur.'], ['mat', 'Matière', 'Elle recouvre la couleur et le motif.'], ['leg', 'Légende', 'Elle change tout son corps, habits compris.']]], ['hat', 'Tête', [['hat', 'Chapeaux']]], ['out', 'Tenue', [['out', 'Tenues']]], ['acc', 'Objet', [['acc', 'Objets']]], ['dec', 'Monde', [['dec', 'Mondes'], ['aura', 'Aura', 'Elle flotte autour de lui.']]]];
+let _tir = 0; const _sous = {corps: 'col', dec: 'dec'};
+const VIDE = {hat: 'bonnet', out: 'ech', acc: 'ronde'};
 const TROU = `<svg class="vg" viewBox="-2 -8 222 232" aria-hidden="true"><g transform="${ROT}"><path d="${MP_BODY}" fill="#08070a"/><path d="${MP_BODY}" fill="none" stroke="#2b2831" stroke-width="3"/></g></svg>`;
-
-/* C. Touche Médi : pas d'onglets, on touche ce qu'on veut changer */
-const ZONES = {hat: ['Tête', ['hat'], 0, .3], fond: ['Monde', ['dec', 'aura', 'leg'], 1, .3], eye: ['Yeux', ['eye'], 0, .52], corps: ['Matière', ['col', 'mat', 'mot'], 1, .52], acc: ['Objet', ['acc'], 0, .74], out: ['Tenue', ['out'], 1, .74]};
-let _zone = 'eye', _sz = 'eye';
-function persC(el) {
-  el.className += ' pc'; el.innerHTML = `<div class="sc"></div><div class="voile" style="height:54%"></div>${barre()}<div class="zs"></div><div class="bas_"><div class="ti omb"></div><div class="sous omb"></div><div class="bob"></div></div>`;
-  const m = new Monde($('.sc', el), E.st, {sol: .56, k: 1.05}), B = $('.bob', el), T = $('.ti', el); let mute = 0;
-  const P = new Porte(m, p => { T.innerHTML = p ? carte(p) : ''; $('[data-a=ann]', el).disabled = !P.pile.length && !P.ess; if (!p) centre(); });
-  const L0 = () => { const r = m.m, y = m.solY - r * .853; $('.zs', el).innerHTML = Object.entries(ZONES).map(([k, z]) => `<button class="zo ${z[2] ? 'dr' : ''} ${k === _zone ? 'on' : ''}" data-z="${k}" style="top:${y + r * z[3]}px"><span>${PIC()}${z[0]}</span></button>`).join(''); };
-  const centre = () => { const v = P.vu(), b = $$('button', B).find(q => PAR[q.dataset.p].v === v[_sz]); if (b) { mute = performance.now() + 250; B.scrollLeft = b.offsetLeft - B.clientWidth / 2 + 41; $$('button', B).forEach(q => q.classList.toggle('on', q === b)); T.innerHTML = carte(PAR[b.dataset.p]); } };
-  const zone = (z, s) => { if (P.ess) { P.ess = null; m.set(P.st); } _zone = z; _sz = s || ZONES[z][1][0]; L0(); const S = ZONES[z][1]; $('.sous', el).innerHTML = S.length > 1 ? S.map(k => `<button data-s="${k}" class="${k === _sz ? 'on' : ''}">${K.find(q => q[0] === k)[1]}</button>`).join('') : ''; B.innerHTML = ordre(_sz).map(p => `<button data-p="${p.id}" class="${_sz === 'dec' ? 'd' : ''} ${aMoi(p) ? '' : 'non'}" aria-label="${p.n}">${vignette(p, P.st)}${ptR(p)}</button>`).join(''); m.camera(...({hat: [0, 34, 1.14], eye: [0, 0, 1.2], fond: [0, 0, 1]}[z] || [0, 0, 1.08])); m.geste('hop'); centre(); };
-  let tm = 0; const lit = () => { if (performance.now() < mute) return; const c = B.scrollLeft + B.clientWidth / 2, L = $$('button', B); let b = L[0], d = 1e9; L.forEach(q => { const e = Math.abs(q.offsetLeft + 41 - c); if (e < d) { d = e; b = q; } }); if (!b.classList.contains('on')) { L.forEach(q => q.classList.toggle('on', q === b)); clearTimeout(tm); tm = setTimeout(() => P.met(PAR[b.dataset.p]), 60); } };
-  B.addEventListener('scroll', lit, {passive: true}); B.onclick = e => { const b = e.target.closest('button'); if (b) B.scrollTo({left: b.offsetLeft - B.clientWidth / 2 + 41, behavior: CALME ? 'auto' : 'smooth'}); };
-  $('.zs', el).onclick = e => { const b = e.target.closest('.zo'); if (b) zone(b.dataset.z); }; $('.sous', el).onclick = e => { const b = e.target.closest('button'); if (b) zone(_zone, b.dataset.s); };
-  $('.sc', el).addEventListener('click', e => { const r = $('.md-med', el).getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; if (x < .24 || x > .8 || y < .16 || y > .9) return zone('fond'); zone(y < .42 ? 'hat' : y < .62 ? (x > .68 ? 'corps' : 'eye') : y < .72 ? 'corps' : 'out'); });
-  gestesHaut(el, P); $('[data-a=ann]', el).disabled = true; zone(_zone, _sz);
+function persB(el, o) {
+  const coin = s => `<svg class="coin" style="${s}" viewBox="0 0 38 38" aria-hidden="true"><path d="M0 27V26A26 26 0 0 1 26 0H38V9H27A18 18 0 0 0 9 27V38H0Z"/><circle cx="31" cy="4.500" r="2"/><circle cx="4.500" cy="31" r="2"/></svg>`;
+  if (o && o.ess) { const p = PAR[o.ess], i = TIROIRS.findIndex(t => t[2].some(g => g[0] === p.k)); _tir = i; if (TIROIRS[i][2].length > 1) _sous[TIROIRS[i][0]] = p.k; }
+  el.className += ' pb'; el.innerHTML = `<div class="cou"><div class="sc"></div>${coin('left:0;top:0')}${coin('right:0;top:0;transform:scaleX(-1)')}</div><div class="haut">${rond('ret', 'ret', 'Retour')}<span class="pl"></span>${rond('ann', 'ann', 'Annuler')}${rond('has', 'de', 'Au hasard')}<button class="bt or pt" data-a="fin">Terminé</button></div><div class="fic omb"></div>
+   <div class="cor"><i class="cha" style="left:56px"></i><i class="cha" style="right:56px"></i><div class="tir">${TIROIRS.map(([id, n, G]) => `<section data-t="${id}"><div class="eti"><span></span></div>${G.length > 1 ? `<div class="sst" role="tablist">${G.map(g => `<button data-s="${g[0]}">${g[1]}</button>`).join('')}</div><p class="rgle"></p>` : ''}<div class="mou"></div></section>`).join('')}</div><div class="poig" role="tablist"><i class="loq"></i>${TIROIRS.map(([id, n], i) => `<button data-i="${i}" role="tab"><span class="vv"></span><b>${n}</b></button>`).join('')}</div></div>`;
+  const pt = innerHeight < 700, m = new Monde($('.sc', el), E.st, {sol: pt ? .76 : .7, k: pt ? .7 : .84}), F = $('.fic', el), T = $('.tir', el), W = () => T.children[1].offsetLeft - T.children[0].offsetLeft;
+  const P = new Porte(m, (p, ph) => { F.innerHTML = carte(p, ph); marque(); poig(); $('[data-a=ann]', el).disabled = !P.pile.length && !P.ess; });
+  const marque = () => $$('.tro', el).forEach(b => { const p = PAR[b.dataset.p], on = P.porte(p), a = aMoi(p); b.classList.toggle('on', on && a); b.classList.toggle('vu', on && !a); });
+  /* les poignées des tiroirs montrent ce qu'il porte en ce moment */
+  const poig = () => { const v = P.vu(), n = enLeg(v), leg = !!v.leg; $$('.poig button', el).forEach((b, i) => { const id = TIROIRS[i][0], q = $('.vv', b); let h, vide = 0;
+    if (id === 'eye') h = vignette(PAR['eye:' + v.eye], v); else if (id === 'corps') h = leg ? vignette(PAR['leg:' + v.leg], v) : `<img class="vg vg-med" src="${garde('c' + cleSt(Object.assign({}, n, {hat: '', out: '', acc: ''})), () => svgArriere(Object.assign({}, n, {hat: '', out: '', acc: ''}), 260).replace(`viewBox="${VB.join(' ')}"`, 'viewBox="10 2 196 208"'))}" alt="">`;
+    else if (id === 'dec') h = vignette(PAR['dec:' + v.dec], v); else { vide = !n[id]; h = `<img class="vg" src="${garde('p' + id + ':' + (n[id] || VIDE[id]) + (vide ? 'x' : ''), () => svgPiece(id, n[id] || VIDE[id], 220, {creux: vide}))}" alt="">`; }
+    q.innerHTML = h; q.classList.toggle('vide', !!vide); }); };
+  const place = p => { const k = p.k, a = aMoi(p), v = vignette(p, P.st); if (p.rien || k === 'dec') return v; if (k === 'leg' || k === 'aura' || k === 'eye') return `<span class="${a ? '' : 'gh'}">${v}</span>`; const trou = ['col', 'mat', 'mot'].includes(k) ? TROU : `<img class="vg" src="${garde('p' + p.id + 'x', () => svgPiece(k, p.v, 220, {creux: 1}))}" alt="">`; return `<span class="fo">${trou}</span>${a ? v : `<span class="gh">${v}</span>`}`; };
+  const rempli = (s, force) => { if (s.dataset.ok && !force) return; s.dataset.ok = 1; const t = TIROIRS.find(q => q[0] === s.dataset.t), k = t[2].length > 1 ? _sous[t[0]] : t[2][0][0], g = t[2].find(q => q[0] === k), L = pleine(k); $('.eti span', s).innerHTML = `${g[1]}<i>${L.filter(aMoi).length} / ${L.length}</i>`; if (t[2].length > 1) { $$('.sst button', s).forEach(b => b.classList.toggle('on', b.dataset.s === k)); $('.rgle', s).textContent = g[2] || ''; } $('.mou', s).innerHTML = ordre(k).map(p => `<button class="tro ${k === 'dec' ? 'd' : ''} ${aMoi(p) ? '' : 'non'} r-${p.r}" data-p="${p.id}" aria-label="${p.n}">${place(p)}${ptR(p)}</button>`).join(''); marque(); };
+  const quitte = () => { if (P.ess) { P.ess = null; m.set(P.st); marque(); poig(); } F.innerHTML = ''; };
+  const allume = () => { $$('.poig button', el).forEach((b, i) => { b.classList.toggle('on', i === _tir); b.setAttribute('aria-selected', i === _tir); }); $('.loq', el).style.transform = `translateX(${_tir * 100}%)`; };
+  let pret = false; const voit = () => { const i = Math.max(0, Math.min(5, Math.round(T.scrollLeft / W()))); [i, i + 1, i - 1].forEach(j => { const s = T.children[j]; if (s) rempli(s); }); if (i !== _tir && pret) { _tir = i; vibre(8); quitte(); allume(); } };
+  T.addEventListener('scroll', voit, {passive: true});
+  const ouvreT = i => T.scrollTo({left: i * W(), behavior: CALME || Math.abs(i - _tir) > 2 ? 'auto' : 'smooth'});
+  $('.poig', el).onclick = e => { const b = e.target.closest('button'); if (b) { aide(0); ouvreT(+b.dataset.i); } };
+  T.onclick = async e => { const s = e.target.closest('.sst button'); if (s) { const S = s.closest('section'); _sous[S.dataset.t] = s.dataset.s; quitte(); S.scrollTop = 0; vibre(8); return rempli(S, 1); }
+    const b = e.target.closest('.tro'); if (!b) return; const p = PAR[b.dataset.p], im = b.querySelector('.vg:not(.fo .vg)'); aide(0);
+    if (im && !p.rien && !['dec', 'leg'].includes(p.k) && !CALME && !P.porte(p)) { const r = im.getBoundingClientRect(), t = $('.md-med', el).getBoundingClientRect(), f = document.createElement('div'); f.className = 'file'; f.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; f.innerHTML = vignette(p, P.st); document.body.appendChild(f); await f.animate([{transform: 'none'}, {transform: `translate(${(t.left + t.width * .51 - r.left - r.width / 2)}px,${t.top + t.height * .55 - r.top - r.height / 2 - 40}px) scale(1.5)`, offset: .75}, {transform: `translate(${(t.left + t.width * .51 - r.left - r.width / 2)}px,${t.top + t.height * .58 - r.top - r.height / 2}px) scale(1.3)`, opacity: .3}], {duration: 360, easing: 'cubic-bezier(.3,.1,.4,1)'}).finished.catch(() => 0); f.remove(); if (!el.isConnected) return; } P.met(p, 'hop'); };
+  $('.sc', el).addEventListener('click', () => m.pouvoir());
+  el.addEventListener('click', e => { const b = e.target.closest('[data-a],[data-pack],[data-va]'); if (!b) return; const a = b.dataset.a; if (b.dataset.va) return va(b.dataset.va); if (b.dataset.pack) return va('pack', {id: b.dataset.pack, de: 'persB'}); if (a === 'ret' || a === 'fin') va('accueil'); if (a === 'ann') P.annule(); if (a === 'has') P.hasard(); });
+  /* la première fois : le tiroir d'à côté dépasse, Médi le dit, et ça part au premier geste */
+  let bu = null; const aide = v => { if (v) { bu = document.createElement('div'); bu.className = 'aid'; bu.innerHTML = `<span class="me">${svgPlat(Object.assign({}, ST0, {eye: 'ri'}), 50)}</span><p>Glisse pour changer de tiroir.<br>Ou touche une poignée en bas.</p>`; $('.cor', el).appendChild(bu); T.classList.add('mont'); setTimeout(() => T.classList.remove('mont'), 2300); } else if (bu) { E.vu = 1; sauve(); bu.classList.add('part'); const b = bu; bu = null; setTimeout(() => b.remove(), 260); } };
+  T.addEventListener('pointerdown', () => aide(0));
+  $('[data-a=ann]', el).disabled = true; T.style.scrollBehavior = 'auto'; T.scrollLeft = _tir * W(); T.style.scrollBehavior = ''; rempli(T.children[_tir]); voit(); allume(); poig(); requestAnimationFrame(() => { pret = true; voit(); });
+  if (o && o.ess) { P.met(PAR[o.ess]); const t = $(`.tro[data-p="${o.ess}"]`, el); if (t) t.closest('section').scrollTop = t.offsetTop - 110; } else if (!E.vu) setTimeout(() => el.isConnected && aide(1), 700);
 }
 
 </script>
 <script>
 /* ═══════ LES PACKS ═══════ */
-function pagePacks(el) {
-  el.className += ' pks'; const L = [PACK('neige'), ...PACKS.filter(p => p.id !== 'neige')], G = {neige: 1, volcan: 1, orbite: 1, stade: 0};
-  el.innerHTML = `<div class="haut" style="position:fixed">${rond('ret', 'ret', 'Retour')}</div><div class="t"><h1>Douze mondes</h1><p>Chacun a son habitant et ses sept pièces.</p></div><div class="gl">${L.map((k, i) => { const gd = i === 0 || i === 5; return `<button class="aff ${gd ? 'gd' : ''}" data-p="${k.id}">${affiche(k.st, {sol: gd ? .74 : .7, k: gd ? 1 : 1})}${k.saison ? `<span class="sai">${k.saison}</span>` : ''}${E.packs.includes(k.id) ? '<span class="oui">À toi</span>' : ''}<span class="tx omb"><b>${k.nom}</b><span>${gd ? k.hab + '. ' + k.mot : k.hab}</span></span></button>`; }).join('')}</div>`;
-  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) return va('accueil'); va('pack', {id: b.dataset.p, de: 'packs'}); };
-}
 function pagePack(el, o) {
-  const k = LOT(o.id), ret = () => va(o.de || 'packs'); el.className += ' pk'; let moi = false, seul = null;
+  const k = LOT(o.id), ret = () => va(o.de || 'vitrine'); el.className += ' pk'; let moi = false, seul = null;
   el.innerHTML = `<div class="sc"></div><div class="voile" style="height:60%"></div><div class="haut">${rond('ret', 'ret', 'Retour')}<span class="pl"></span><div class="sur"><button data-m="0" class="on">Sur ${k.hab}</button><button data-m="1">Sur le tien</button></div></div><div class="b"><h1 class="omb">${k.nom}</h1><p class="omb"></p><div class="pi p${k.ids.length}">${k.ids.map(i => `<button class="tu ${i[0] === 'd' ? 'd' : ''}" data-p="${i}" aria-label="${PAR[i].n}">${vignette(PAR[i], k.st)}</button>`).join('')}</div><div class="cta"></div><p class="nb"></p></div>`;
   const m = new Monde($('.sc', el), k.st, {sol: innerHeight < 700 ? .5 : .56, k: (k.leg ? 1 : 1.1) * (innerHeight < 700 ? .86 : 1)}), Tx = $('.b>p', el);
-  const st = () => { const base = moi ? Object.assign({}, E.st) : null; if (!seul) return moi ? Object.assign(base, k.st, {leg: k.leg || '', col: E.st.col, mat: E.st.mat, mot: E.st.mot}) : k.st; const p = PAR[seul], s = moi ? base : Object.assign({}, ST0, {col: k.st.col, dec: k.st.dec}); return Object.assign(s, SANS_LEG.has(p.k) ? {leg: ''} : {}, {[p.k]: p.v}); };
+  const st = () => { const base = moi ? Object.assign({}, E.st) : null; if (!seul) return moi ? Object.assign(base, k.st, {leg: k.leg || '', col: E.st.col, mat: k.st.mat || E.st.mat, mot: k.st.mot || E.st.mot}) : k.st; const p = PAR[seul], s = moi ? base : Object.assign({}, ST0, {col: k.st.col, dec: k.st.dec}); return poser(s, p); };
   const dit = g => { m.set(st(), {geste: g}); Tx.innerHTML = seul ? `<b style="font-weight:700">${PAR[seul].n}.</b> ${PAR[seul].mot}` : k.genre === 'monde' ? `${k.hab}. ${k.mot}` : k.mot; $$('.pi .tu', el).forEach(b => b.classList.toggle('on', b.dataset.p === seul)); $$('.sur button', el).forEach(b => b.classList.toggle('on', !!+b.dataset.m === moi)); };
-  const cta = () => { const a = aLot(k); $('.cta', el).innerHTML = a ? '<button class="bt or" data-a="tout">Tout porter</button>' : `<button class="bt or" data-a="ach">Pour moi · ${k.prix}</button><button class="bt so" data-a="off">L’offrir</button>`; $('.nb', el).textContent = a ? 'C’est à toi, pour toujours.' : k.genre === 'monde' ? 'Compris dans Médi+ (prix d’exemple)' : 'Prix d’exemple'; };
+  const cta = () => { const a = aLot(k); $('.cta', el).innerHTML = a ? '<button class="bt or" data-a="tout">Tout porter</button>' : `<button class="bt or" data-a="ach">Pour moi · ${k.prix}</button><button class="bt so" data-a="off">L’offrir</button>`; $('.nb', el).textContent = a ? 'C’est à toi, pour toujours.' : 'Prix d’exemple. Un seul paiement, à toi pour toujours.'; };
   el.onclick = e => { const b = e.target.closest('button'); if (!b) { if (e.target.closest('.sc')) m.pouvoir(); return; } const d = b.dataset;
     if (d.p) { seul = seul === d.p ? null : d.p; vibre(12); return dit(seul ? GESTE[PAR[seul].k] : 'saut'); } if (d.m) { moi = !!+d.m; return dit('tour'); }
     if (d.a === 'ret') return ret(); if (d.a === 'tout') { E.st = Object.assign({}, E.st, k.st, {leg: k.leg || '', col: E.st.col, mat: k.st.mat || E.st.mat}); sauve(); return va('accueil'); }
-    if (d.a === 'ach') { const f = document.createElement('div'); f.className = 'feu'; f.innerHTML = `<div><h2>${k.nom}</h2><p>Ici s’ouvrira la fenêtre du Play Store. Dans cet essai, rien n’est payé.</p><div class="px"><span>${k.genre === 'legende' ? 'La légende et sa salle' : k.ids.length + ' pièces, un seul paiement'}</span><span>${k.prix}</span></div><button class="bt or" data-a="ok">Faire comme si</button><button class="bt nu" data-a="non">Non merci</button></div>`; el.appendChild(f); }
+    if (d.a === 'ach') { const f = document.createElement('div'); f.className = 'feu'; f.innerHTML = `<div><h2>${k.nom}</h2><p>Ici s’ouvrira la fenêtre du Play Store. Dans cet essai, rien n’est payé.</p><div class="px"><span>${k.ids.length + ' pièces, un seul paiement'}</span><span>${k.prix}</span></div><button class="bt or" data-a="ok">Faire comme si</button><button class="bt nu" data-a="non">Non merci</button></div>`; el.appendChild(f); }
     if (d.a === 'off') return va('offrir', {id: k.id}); if (d.a === 'non') $('.feu', el).remove(); if (d.a === 'ok') { prendsLot(k); va('ouvre', {pack: k.id, st: k.st}); } };
   cta(); dit('entre');
 }
@@ -1872,16 +1845,20 @@ function ouvre(el, o) {
     for (const i of O) { if (!el.isConnected) return; const p = PAR[i];
       if (!vite && !CALME && ['hat', 'out', 'acc'].includes(p.k)) { const t = document.createElement('div'); t.className = 'tombe'; t.innerHTML = vignette(p, st); el.appendChild(t); const y = {hat: .36, out: .68, acc: .6}[p.k] * m.m + m.solY - m.m * .853 - 95; await t.animate([{transform: 'translateY(-240px) rotate(-30deg) scale(1.1)'}, {transform: `translateY(${y}px) rotate(0) scale(1)`}], {duration: 330, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards'}).finished.catch(() => 0); t.remove(); }
       if (!(dep && p.k === 'mat')) st = Object.assign({}, st, {[p.k]: p.v}); m.set(st, {geste: p.k === 'eye' || p.k === 'hat' ? 'hop' : GESTE[p.k]}); vibre(22); const c = $(`.rg [data-p="${i}"]`, el); if (c) c.classList.add('on'); nom(p.n, p.mot); if (p.k === 'leg') setTimeout(() => m.el.isConnected && m.pouvoir(), 350); await att(p.k === 'leg' ? 2600 : p.k === 'dec' ? 1500 : 1050); }
-    if (!el.isConnected) return; m.set(fin, {geste: 'saut'}); nom(dep ? 'Voilà ' + k.hab : k.nom, dep ? 'Son monde est à toi. Les autres t’attendent.' : 'Tout est dans ta collection.');
+    if (!el.isConnected) return; m.set(fin, {geste: 'saut'}); nom(dep ? 'Voilà ' + k.hab : k.nom, dep ? 'Tout son monde est à toi. Le reste se gagne en jouant.' : 'Tout est dans ta collection.');
     const F = $('.fin', el); F.innerHTML = o.ami ? '<button class="bt so" data-a="vit">Revenir à la vitrine</button>' : dep ? '<button class="bt or" data-a="hab">L’habiller</button><button class="bt so" data-a="acc">Plus tard</button>' : '<button class="bt or" data-a="por">Tout porter</button><button class="bt so" data-a="hab">Choisir</button>'; F.classList.add('on');
   })();
-  el.onclick = e => { const a = (e.target.closest('[data-a]') || {dataset: {}}).dataset.a; if (a === 'vit') va('vitrine'); if (a === 'hab') va('persA'); if (a === 'acc') va('accueil'); if (a === 'por') { E.st = Object.assign({}, fin, {leg: k.leg || '', col: E.st.col, mat: fin.mat || E.st.mat}); sauve(); va('accueil'); } };
+  el.onclick = e => { const a = (e.target.closest('[data-a]') || {dataset: {}}).dataset.a; if (a === 'vit') va('vitrine'); if (a === 'hab') va('persB'); if (a === 'acc') va('accueil'); if (a === 'por') { E.st = Object.assign({}, fin, {leg: k.leg || '', col: E.st.col, mat: fin.mat || E.st.mat}); sauve(); va('accueil'); } };
 }
 
 </script>
 <script>
-/* ═══════ LA TOURNÉE : une route de 30 jours joués, dix arrêts. Rien ne se perd, rien ne presse. ═══════ */
-const ARR = [3, 6, 9, 12, 15, 18, 21, 24, 27, 30].map((j, i) => ({j, i: i + 1, t: i === 9 ? 'fin' : i % 3 === 2 ? 'grand' : 'petit'}));
+/* ═══════ LA TOURNÉE : dix arrêts. Un défi réussi, Médi avance et ouvre une boîte. Un badge, et la boîte est grande. ═══════ */
+const ARR = [3, 6, 9, 12, 15, 18, 21, 24, 27, 30].map((j, i) => ({j, i: i + 1, t: i === 9 ? 'fin' : 'petit'}));
+/* des défis d'un soir ou deux, et un badge en cours : on fait celui qu'on veut (chiffres d'exemple) */
+const SOIR = [['Joue 2 jours', 1, 2], ['Garde une prise', 0, 1], ['Écris une fiche', 0, 1], ['Accorde ta guitare 3 fois', 2, 3], ['Joue 5 minutes au métronome', 0, 1], ['Cale les accords d’une fiche', 0, 1], ['Rejoue une fiche d’il y a un mois', 0, 1], ['Ajoute un tuto à une fiche', 0, 1]];
+const BADG = [['20 prises', 18, 20], ['30 fiches', 27, 30], ['50 jours joués', 41, 50], ['10 prises filmées', 6, 10], ['5 capos différents', 3, 5], ['40 accordages', 34, 40], ['5 fiches en arpège', 3, 5]];
+const choixDe = n => [[SOIR[n * 2 % 8], 0], [SOIR[(n * 2 + 1) % 8], 0], [BADG[n % 7], 1]];
 /* la boîte aux yeux de Médi (papier : un motif au choix quand on l'offre) */
 function boite(o = {}) {
   const MB_ = {etl: c => [[36, 96, 11], [82, 100, 6], [124, 104, 7], [166, 128, 11], [36, 158, 8], [78, 172, 8], [128, 170, 9], [30, 70, 6], [70, 74, 9], [140, 72, 8], [172, 78, 6]].map(([x, y, r]) => `<path d="${mpStar(x, y, r)}" fill="${c}"/>`).join('')}; const c = o.c || '#ff8a2a', r = o.r || (o.grand ? '#ffd84a' : '#f6f1ea'), mo = o.mot ? (MB_[o.mot] || MOTS[o.mot])(o.c2 || '#ffffff') : '', g = o.grand, id = 'bx' + (boite.n = (boite.n || 0) + 1);
@@ -1923,21 +1900,21 @@ function tournee(el, o) {
   const P = $('.t2', el), Lg = P.getTotalLength(), D = $('.tr-d', el), F0 = $('.tr-f', el);
   // la longueur de route où tombe chaque arrêt
   const pos = [0]; { let a = 1, n = 520; for (let i = 0; i <= n && a <= 10; i++) { const q = P.getPointAtLength(Lg * i / n); if (q.y <= TR.y(a) + .8) { pos[a] = Lg * i / n; a++; } } pos[0] = 120; for (; a <= 10; a++) pos[a] = Lg; }
-  const la = j => { if (j <= 0) return pos[0]; const i = Math.min(9, Math.ceil(j / 3) - 1); return pos[i] + (pos[i + 1] - pos[i]) * ((j / 3 - i) * .62 + .02); };   // il s'arrête juste avant la boîte
-  let ici = J();
+  const la = j => { if (j <= 0) return pos[0]; const i = Math.min(9, Math.ceil(j / 3) - 1); return pos[i] + (pos[i + 1] - pos[i]) * ((j / 3 - i) * .66); };   // il s'arrête juste avant la boîte
+  let ici = J(); const cen = () => { const h = D.clientHeight, b = $('.tr-b', el).offsetHeight; return Math.max(170, 80 + (h - b - 80) * .72); };
   const place = j => { const L0 = la(j), q = P.getPointAtLength(L0), M = $('.tr-m', el); P.style.strokeDasharray = `${L0} ${Lg}`; M.style.transform = `translate(${q.x * k}px,${q.y * k}px)`; return q.y * k; };
   const rempli = () => {
-    const p = pro(); $('.tr-t p', el).textContent = `${J()} jours joués sur 30`;
-    $('.tr-a', el).innerHTML = ARR.map(a => { const x = (a.i === 10 ? 195 : TR.x(a.i)) * k, y = TR.y(a.i) * k, pr = E.t.pris[a.i], ici_ = p && p.i === a.i, pret = ici_ && J() >= a.j, g = a.t === 'grand'; return `<button class="ar ${a.t} ${pr ? 'fait' : ''} ${ici_ ? 'ici' : ''} ${pret ? 'pret' : ''} ${a.i % 2 ? 'g' : 'd'}" data-i="${a.i}" style="left:${x}px;top:${y}px" aria-label="Jour ${a.j}">${pr ? `<span class="ga">${PAR[pr] ? vignette(PAR[pr], E.st) : ''}</span>${boiteImg('ouv', {ouverte: 1, ferme: 1})}` : a.t === 'fin' ? boiteImg('fin') : g ? boiteImg('gr', {grand: 1, c: '#ff8a2a'}) : boiteImg('pt', {})}<span class="jr">${pr ? PAR[pr].n : a.t === 'fin' ? 'Un éclat de légende' : g ? `Jour ${a.j} · tu choisis` : 'Jour ' + a.j}</span></button>`; }).join('');
+    const p = pro(); $('.tr-t p', el).textContent = `Arrêt ${Math.min(10, J() / 3)} sur 10`;
+    $('.tr-a', el).innerHTML = ARR.map(a => { const x = (a.i === 10 ? 195 : TR.x(a.i)) * k, y = TR.y(a.i) * k, pr = E.t.pris[a.i], ici_ = p && p.i === a.i, pret = ici_ && J() >= a.j, g = pret && (E.t.gr || {})[a.i]; return `<button class="ar ${a.t} ${pr ? 'fait' : ''} ${ici_ ? 'ici' : ''} ${pret ? 'pret' : ''} ${a.i % 2 ? 'g' : 'd'}" data-i="${a.i}" style="left:${x}px;top:${y}px" aria-label="Arrêt ${a.i}">${pr ? `<span class="ga">${PAR[pr] ? vignette(PAR[pr], E.st) : ''}</span>${boiteImg('ouv', {ouverte: 1, ferme: 1})}` : a.t === 'fin' ? boiteImg('fin') : g ? boiteImg('gr', {grand: 1, c: '#ff8a2a'}) : boiteImg('pt', {})}${pr || a.t === 'fin' || ici_ ? `<span class="jr">${pr ? PAR[pr].n : a.t === 'fin' ? 'Un éclat de légende' : pret ? (g ? 'Tu choisis' : 'Ouvre-la') : 'La prochaine'}</span>` : ''}</button>`; }).join('');
     const n = p ? p.j - J() : 0, B0 = $('.tr-b', el);
-    B0.innerHTML = !p ? `<h2>Tournée finie.</h2><p>La prochaine part quand tu veux.</p><button class="bt or" data-a="neuve">Repartir en tournée</button>` : n <= 0 ? `<h2>${p.t === 'fin' ? 'Tu y es. La grande scène.' : 'Une boîte t’attend.'}</h2><p>${p.t === 'grand' ? 'Une grande : tu choisis parmi trois.' : p.t === 'fin' ? 'Au fond du flight-case, un éclat de La Foudre.' : 'Elle a bougé quand tu es arrivé.'}</p><button class="bt or" data-a="ouvrir">L’ouvrir</button>`
-      : `<h2>Encore ${n} jour${n > 1 ? 's' : ''} à jouer.</h2><p>Un jour compte dès que tu joues. Tu t’arrêtes un mois ? Ta tournée t’attend.</p><button class="bt so" data-a="jour">Jouer un jour (essai)</button>`; };
+    B0.innerHTML = !p ? `<h2>Tournée finie.</h2><p>La prochaine part quand tu veux.</p><button class="bt or" data-a="neuve">Repartir en tournée</button>` : n <= 0 ? `<h2>${p.t === 'fin' ? 'Tu y es. La grande scène.' : (E.t.gr || {})[p.i] ? 'Un badge, une grande boîte.' : 'Une boîte t’attend.'}</h2><p>${p.t === 'fin' ? 'Au fond du flight-case, un éclat de La Foudre.' : (E.t.gr || {})[p.i] ? 'Tu choisis parmi trois.' : 'Elle a bougé quand tu es arrivé.'}</p><button class="bt or" data-a="ouvrir">L’ouvrir</button>`
+      : `<h2>Un défi, une boîte.</h2><p>Fais celui que tu veux, une boîte par jour au plus. Tu t’arrêtes un mois ? Rien ne bouge.</p><div class="dfs">${choixDe((E.t.n - 1) * 10 + p.i).map(([d, g]) => `<button data-d="${g}">${boiteImg(g ? 'gr' : 'pt', g ? {grand: 1} : {})}<span><b>${d[0]}</b>${g ? '<i>Badge : tu choisis parmi trois</i>' : ''}</span><em>${d[1]} / ${d[2]}</em></button>`).join('')}</div><small>Essai : touche un défi pour faire comme s’il était réussi.</small>`; };
   $('.tr-m', el).innerHTML = `<span class="mm"><i></i>${mediFixe(E.st, 260)}</span>`;
-  rempli(); const y = place(ici); requestAnimationFrame(() => D.scrollTop = y - D.clientHeight * .52);
-  const avance = async n => { const de_ = ici, vers_ = Math.min(30, J() + n), t0 = performance.now(), M = $('.tr-m', el); E.t.j = vers_; sauve(); M.classList.add('va'); await new Promise(f => { const pas = t => { const u = CALME ? 1 : Math.min(1, (t - t0) / 850), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; ici = de_ + (vers_ - de_) * e; const q = place(ici); D.scrollTop += (q - D.clientHeight * .52 - D.scrollTop) * .16; if (u < 1 && el.isConnected) requestAnimationFrame(pas); else f(); }; requestAnimationFrame(pas); }); M.classList.remove('va'); vibre(20); rempli(); };
+  rempli(); const y = place(ici); requestAnimationFrame(() => D.scrollTop = y - cen());
+  const avance = async n => { const de_ = ici, vers_ = Math.min(30, J() + n), t0 = performance.now(), M = $('.tr-m', el); E.t.j = vers_; sauve(); M.classList.add('va'); await new Promise(f => { const pas = t => { const u = CALME ? 1 : Math.min(1, (t - t0) / 850), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; ici = de_ + (vers_ - de_) * e; const q = place(ici); D.scrollTop += (q - cen() - D.scrollTop) * .16; if (u < 1 && el.isConnected) requestAnimationFrame(pas); else f(); }; requestAnimationFrame(pas); }); M.classList.remove('va'); vibre(20); rempli(); };
   let occ = false;
-  el.onclick = async e => { const b = e.target.closest('button'); if (!b || occ) return; const a = b.dataset.a; if (a === 'ret') return va('accueil'); if (a === 'ecl') return va('eclat', {}); if (a === 'jour') { occ = true; await avance(1); occ = false; return; } if (a === 'neuve') { E.t = {n: E.t.n + 1, j: 0, pris: {}}; sauve(); return va('tournee'); }
-    const p = pro(); if (a === 'ouvrir' || (b.dataset.i && p && +b.dataset.i === p.i && J() >= p.j)) return p.t === 'fin' ? va('eclat', {neuf: 1}) : va('cadeau', {t: p.t, i: p.i});
+  el.onclick = async e => { const b = e.target.closest('button'); if (!b || occ) return; const a = b.dataset.a; if (a === 'ret') return va('accueil'); if (a === 'ecl') return va('eclat', {}); if (b.dataset.d) { occ = true; const p = pro(); E.t.gr = E.t.gr || {}; if (+b.dataset.d) E.t.gr[p.i] = 1; b.classList.add('ok'); vibre(25); await pause(420); await avance(3); occ = false; return; } if (a === 'neuve') { E.t = {n: E.t.n + 1, j: 0, pris: {}, gr: {}}; sauve(); return va('tournee'); }
+    const p = pro(); if (a === 'ouvrir' || (b.dataset.i && p && +b.dataset.i === p.i && J() >= p.j)) return p.t === 'fin' ? va('eclat', {neuf: 1}) : va('cadeau', {t: (E.t.gr || {})[p.i] ? 'grand' : 'petit', i: p.i});
     if (b.dataset.i) { b.classList.remove('non'); void b.offsetWidth; b.classList.add('non'); vibre(10); } };
 }
 
@@ -1947,13 +1924,13 @@ function cadeau(el, o) {
   if (!L.length) return va('tournee');
   el.innerHTML = `<div class="sc"></div><div class="voile" style="height:70%"></div><div class="haut">${rond('ret', 'ret', 'Retour')}</div><div class="nom omb"><b>${o.nom || (grand ? 'La grande boîte' : 'Une boîte')}</b><i>Touche-la.</i></div><button class="grb" aria-label="Ouvrir la boîte"><span class="lu"></span>${boite({grand})}</button><div class="trio"></div><div class="fin"></div>`;
   const m = new Monde($('.sc', el), Object.assign({}, E.st, {eye: 'ro'}), {sol: .47, k: .72}), G0 = $('.grb', el), N = $('.nom', el), dit = (a, b) => N.innerHTML = `<b>${a}</b><i>${b || ''}</i>`;
-  const prend = p => { E.inv[p.id] = 1; if (o.i) E.t.pris[o.i] = p.id; sauve(); m.set(Object.assign({}, E.st, {leg: E.st.leg && p.k !== 'dec' ? '' : E.st.leg, [p.k]: p.v}), {geste: 'saut'}); vibre(30); const F = $('.fin', el); F.innerHTML = '<button class="bt or" data-a="mettre">Le garder sur lui</button><button class="bt so" data-a="plus">Plus tard</button>'; F.classList.add('on'); choix = p; };
+  const prend = p => { E.inv[p.id] = 1; if (o.i) E.t.pris[o.i] = p.id; sauve(); m.set(poser(E.st, p), {geste: 'saut'}); vibre(30); const F = $('.fin', el); F.innerHTML = '<button class="bt or" data-a="mettre">Le garder sur lui</button><button class="bt so" data-a="plus">Plus tard</button>'; F.classList.add('on'); choix = p; };
   G0.onclick = async () => { if (fini) return; n++; vibre(12 + n * 8); G0.classList.remove('t1', 't2', 't3'); void G0.offsetWidth; G0.classList.add('t' + n); m.geste('hop'); if (n < 3) return dit(N.querySelector('b').textContent, n === 1 ? 'Encore.' : 'Ça vient…'); fini = true; await pause(CALME ? 10 : 420); if (!el.isConnected) return; G0.classList.add('parti'); m.set(Object.assign({}, E.st, {eye: 'etoile'}), {geste: 'saut'});
     const T0 = $('.trio', el); T0.className = 'trio on n' + L.length; T0.innerHTML = L.map((p, i) => `<button class="pz" data-p="${p.id}" style="--i:${i}" aria-label="${p.n}">${vignette(p, E.st)}</button>`).join('');
     if (!grand) { dit(L[0].n, L[0].mot); await pause(900); if (el.isConnected) prend(L[0]); } else dit('Choisis-en une', 'Les deux autres reviendront dans une prochaine boîte.'); };
   el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
-    if (a === 'ret' || a === 'plus') return va('tournee'); if (a === 'mettre') { E.st = Object.assign({}, m.st, {eye: E.st.eye}, choix.k === 'eye' ? {eye: choix.v} : {}); sauve(); return va('tournee'); }
-    if (b.dataset.p && grand && !choix) { const p = PAR[b.dataset.p]; $$('.pz', el).forEach(q => q.classList.toggle('on', q === b)); dit(p.n, p.mot); m.set(Object.assign({}, E.st, {eye: 'etoile', leg: '', [p.k]: p.v}), {geste: 'hop'}); vibre(14); const F = $('.fin', el); F.innerHTML = '<button class="bt or" data-a="prendre">Je prends celle-là</button>'; F.classList.add('on'); el._p = p; }
+    if (a === 'ret' || a === 'plus') return va('tournee'); if (a === 'mettre') { E.st = poser(E.st, choix); sauve(); return va('tournee'); }
+    if (b.dataset.p && grand && !choix) { const p = PAR[b.dataset.p]; $$('.pz', el).forEach(q => q.classList.toggle('on', q === b)); dit(p.n, p.mot); m.set(poser(Object.assign({}, E.st, {eye: 'etoile'}), p), {geste: 'hop'}); vibre(14); const F = $('.fin', el); F.innerHTML = '<button class="bt or" data-a="prendre">Je prends celle-là</button>'; F.classList.add('on'); el._p = p; }
     if (a === 'prendre' && el._p && !choix) { $$('.pz', el).forEach(q => { if (q.dataset.p !== el._p.id) q.classList.add('off'); }); prend(el._p); } });
 }
 
@@ -1971,15 +1948,15 @@ function eclat(el, o) {
 </script>
 <script>
 /* ═══════ LA VITRINE : on voit tout avant. Pour soi, ou pour un ami. ═══════ */
-/* un lot : un monde, un coffret ou une légende, vendus de la même façon */
-const LOT = id => { const k = PACK(id); if (k) return Object.assign({prix: '1,99 €', genre: 'monde'}, k); const c = COFFRET(id); if (c) return Object.assign({hab: c.nom, genre: 'coffret'}, c); const l = LEG[id]; return l && {id, nom: l.n, hab: l.n, mot: l.mot, prix: '2,99 €', genre: 'legende', leg: id, ids: ['leg:' + id, 'dec:l_' + id], st: legSt(id)}; };
-const aLot = k => k.genre === 'monde' ? E.packs.includes(k.id) : k.genre === 'coffret' ? E.cof.includes(k.id) : !!E.inv['leg:' + k.id];
-const prendsLot = k => { if (k.genre === 'monde') E.packs.push(k.id); else if (k.genre === 'coffret') E.cof.push(k.id); else k.ids.forEach(i => E.inv[i] = 1); sauve(); };
+/* un pack : un monde (sept pièces) ou un costume (trois pièces) */
+const LOT = id => { const k = PACK(id); if (k) return Object.assign({prix: '1,99 €', genre: 'monde'}, k); const c = COFFRET(id); return c && Object.assign({hab: c.nom, genre: 'costume'}, c); };
+const aLot = k => E.packs.includes(k.id);
+const prendsLot = k => { E.packs.push(k.id); sauve(); };
 const banne = (() => { let s = ''; for (let i = 0; i < 9; i++) s += `<path d="M${i * 48} 0H${i * 48 + 48}V46a24 22 0 0 1 -48 0Z" fill="${i % 2 ? '#f6f1ea' : '#ff8a2a'}"/>`; return `<svg class="ban" viewBox="0 0 432 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52H432V72H0Z" fill="#000" opacity=".22"/>${s}<path d="M0 0H432V9H0Z" fill="#000" opacity=".16"/></svg>`; })();
 function vitrine(el) {
-  el.className += ' vit'; const carte_ = (k, c) => `<button class="vi ${c}" data-id="${k.id}">${affiche(k.st, {sol: c === 'leg' ? .72 : .78, k: c === 'leg' ? .92 : 1.02})}<span class="tx omb"><b>${k.nom}</b><span>${k.genre === 'legende' ? 'Légende' : k.ids.length + ' pièces'}</span></span><span class="tk">${aLot(k) ? 'À toi' : k.prix}</span></button>`;
-  el.innerHTML = `<div class="haut" style="position:fixed">${rond('ret', 'ret', 'Retour')}</div>${banne}<div class="t"><h1>La vitrine</h1><p>Ce que tu vois est ce qu’il y a dedans. Garde-le, ou offre-le.</p></div><div class="ran">${COFFRETS.map(c => carte_(LOT(c.id), 'cof')).join('')}<i class="et"></i></div><div class="ran d">${['dragon', 'vitrail'].map(l => carte_(LOT(l), 'leg')).join('')}<i class="et"></i></div><button class="car" data-e="packs" style="margin:4px 16px 0;width:calc(100% - 32px)">${affiche(PACK('neige').st, {sol: .9, k: .92})}<span class="tx"><b>Douze mondes</b><span>Un habitant et sept pièces.</span></span></button><p class="pt">Prix d’exemple. Rien n’est vendu ici.</p>`;
-  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) return va('accueil'); if (b.dataset.e) return va('packs'); va('pack', {id: b.dataset.id, de: 'vitrine'}); };
+  el.className += ' vit'; const c = (id, cl) => { const k = LOT(id); return `<button class="vi ${cl}" data-id="${k.id}">${affiche(k.st, {sol: cl === 'cof' ? .78 : cl === 'lar' ? .84 : .72, k: cl === 'cof' ? 1.02 : cl === 'lar' ? .95 : 1})}<span class="tx omb"><b>${k.nom}</b><span>${k.ids.length} pièces</span></span><span class="tk">${aLot(k) ? 'À toi' : k.prix}</span></button>`; };
+  el.innerHTML = `<div class="haut" style="position:fixed">${rond('ret', 'ret', 'Retour')}</div>${banne}<div class="t"><h1>La vitrine</h1><p>Ce que tu vois est ce qu’il y a dedans. Garde-le, ou offre-le.</p></div><h2>Les costumes</h2><div class="ran">${COFFRETS.map(k => c(k.id, 'cof')).join('')}<i class="et"></i></div><h2>Les mondes</h2><div class="ran d">${PAYANTS.slice(0, 2).map(i => c(i, 'leg')).join('')}<i class="et"></i></div><div class="ran d">${PAYANTS.slice(2, 4).map(i => c(i, 'leg')).join('')}<i class="et"></i></div><div class="ran u">${c(PAYANTS[4], 'lar')}<i class="et"></i></div><p class="pt">Prix d’exemple, rien n’est vendu ici. Les légendes et les sept autres mondes ne s’achètent pas : ils se gagnent.</p>`;
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) return va('accueil'); va('pack', {id: b.dataset.id, de: 'vitrine'}); };
 }
 /* offrir : le papier, le mot, puis ce que l'ami reçoit */
 const PAPIERS = [['', '#ff8a2a', '#f6f1ea', ''], ['etl', '#3d4fa8', '#ffd84a', '#ffd84a'], ['coeurs', '#ff8fc4', '#ffffff', '#ff5a4e'], ['tartan', '#d23c48', '#f6f1ea', '#1f5a46'], ['croches', '#7fe0c0', '#2a2433', '#1d6f63'], ['arc', '#f6f1ea', '#ff8a2a', '#fff']];
@@ -2006,43 +1983,37 @@ function salle(el, o) {
   const L = de('leg').filter(p => !p.rien); if (o && o.id) _leg = Math.max(0, L.findIndex(p => p.v === o.id)); el.className += ' sal';
   el.innerHTML = `<div class="sc"></div><div class="voile" style="height:56%"></div><div class="haut">${rond('ret', 'ret', 'Retour')}<span class="pl"></span><span class="chez">${L.filter(aMoi).length} sur ${L.length}</span></div><div class="b"><div class="q omb"></div><div class="rgl">${L.map((p, i) => `<button data-i="${i}" class="${aMoi(p) ? '' : 'non'}" aria-label="${p.n}">${vignette(p, ST0)}</button>`).join('')}</div></div>`;
   const m = new Monde($('.sc', el), legSt(L[_leg].v), {sol: .535, k: innerHeight < 700 ? .95 : 1.06}), Q = $('.q', el);
-  const va_ = (i, sens) => { _leg = (i + L.length) % L.length; const p = L[_leg], a = aMoi(p), d = p.defi && DEFIS[p.defi];
-    Q.innerHTML = `<h1>${p.n}</h1><p>${p.mot}</p><div class="rtl">${a ? `<b>Elle est à toi.</b>` : d ? `<b>${d[0]}</b><span class="jau"><i style="width:${Math.max(3, d[1] / d[2] * 100)}%"></i></span><em>${d[1]} / ${d[2]}</em>` : p.r === 'eclat' ? `<b>Trois éclats, un au bout de chaque tournée</b><em>${E.ecl} / 3</em>` : '<b>Dans la vitrine</b>'}</div><div class="li">${a ? '<button class="bt or" data-a="por">La porter</button>' : p.r === 'vit' ? `<button class="bt or" data-a="vit">La voir · ${p.prix}</button>` : p.r === 'eclat' ? '<button class="bt or" data-a="tou">Voir ma tournée</button>' : '<button class="bt so" data-a="ess">L’essayer sur le mien</button>'}</div>`;
+  const va_ = (i, sens) => { _leg = (i + L.length) % L.length; const p = L[_leg], a = aMoi(p), d = DEFIS[p.defi], v = p.defi === 'tour3' ? E.ecl : d[1];
+    Q.innerHTML = `<h1>${p.n}</h1><p>${p.mot}</p><div class="rtl">${a ? '<b>Elle est à toi.</b>' : `<b>${d[0]}</b><em>${v} / ${d[2]}</em><span class="jau"><i style="width:${Math.max(3, v / d[2] * 100)}%"></i></span>`}</div><div class="li">${a ? '<button class="bt or" data-a="por">La porter</button>' : `<button class="bt so" data-a="ess">L’essayer sur le mien</button>${p.defi === 'tour3' ? '<button class="bt so" data-a="tou">Ma tournée</button>' : ''}`}</div>`;
     $$('.rgl button', el).forEach((b, j) => { b.classList.toggle('on', j === _leg); if (j === _leg) b.parentNode.scrollTo({left: b.offsetLeft - b.parentNode.clientWidth / 2 + 34, behavior: 'smooth'}); });
     if (sens != null) { m.set(legSt(p.v), {geste: 'entre'}); vibre(14); clearTimeout(el._t); el._t = setTimeout(() => el.isConnected && m.pouvoir(), 900); } };
   va_(_leg); el._t = setTimeout(() => el.isConnected && m.pouvoir(), 1500);
   let g = null; const S = $('.sc', el); S.style.touchAction = 'pan-y'; S.addEventListener('pointerdown', e => { g = e.clientX; }); S.addEventListener('pointerup', e => { if (g == null) return; const d = e.clientX - g; g = null; if (Math.abs(d) < 12) { m.pouvoir(); vibre(30); } else if (Math.abs(d) > 40) va_(_leg + (d < 0 ? 1 : -1), 1); }); S.addEventListener('pointercancel', e => { g = null; });
-  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a, p = L[_leg]; if (b.dataset.i) return va_(+b.dataset.i, 1); if (a === 'ret') va('accueil'); if (a === 'por') { E.st = Object.assign({}, E.st, {leg: p.v, dec: 'l_' + p.v}); sauve(); va('accueil'); } if (a === 'vit') va('pack', {id: p.v, de: 'salle'}); if (a === 'tou') va('tournee'); if (a === 'ess') { _catA = 'leg'; va('persA', {ess: p.id}); } });
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a, p = L[_leg]; if (b.dataset.i) return va_(+b.dataset.i, 1); if (a === 'ret') va('accueil'); if (a === 'por') { E.st = Object.assign({}, E.st, {leg: p.v, dec: 'l_' + p.v}); sauve(); va('accueil'); } if (a === 'tou') va('tournee'); if (a === 'ess') va('persB', {ess: p.id}); });
 }
 
 </script>
 <script>
-/* ═══════ DANS L'APPLI : de vraies captures, trois façons de montrer ton Médi en petit ═══════ */
-const DA_N = [['plat', 'À plat', 'Comme aujourd’hui.'], ['vol', 'En volume', 'Tout entier, avec ses objets.'], ['tete', 'Cadré', 'En volume, juste la tête et le chapeau.']];
+/* ═══════ DANS L'APPLI : en petit, Médi est à plat (choix de Lucas). Avec sa matière, son motif, sa légende. ═══════ */
+const plat = st => { const n = enLeg(st), c = 'z' + cleSt(st) + st.eye, V = `viewBox="${VB.join(' ')}" aria-hidden="true"`; return `<span class="tet pl_"><span class="mf">${st.leg ? `<svg ${V}>${legDos(st)}</svg>` : ''}<img src="${garde(c, () => svgPlat(n, 300))}" alt="">${st.leg ? `<svg ${V}>${legDev(st)}</svg>` : ''}</span></span>`; };
 function dansapp(el) {
-  let m = 'tete'; el.className += ' dap'; const st = COFFRET('pirate').st, px = (w, s) => `<span style="width:${w}px;height:${w}px">${s}</span>`;
-  el.innerHTML = `<div class="haut" style="position:fixed">${rond('ret', 'ret', 'Retour')}</div><div class="t"><h1>Dans l’appli</h1></div><div class="tg" role="tablist"></div><p class="dq"></p><div class="pres"></div><div class="ecrs">${(CAPT['disc-tete'] ? ['disc', 'vers'] : []).map(n => `<div class="ecn">${DA_N.map(([k]) => `<img data-m="${k}" src="${CAPT[n + '-' + k]}" alt="">`).join('')}</div>`).join('')}</div><h2>Le même, partout</h2><div class="tai">
-   <div>${px(34, tete(st))}<b>Une liste</b></div><div>${px(58, tete(st))}<b>Une fiche</b></div><div>${px(118, mediFixe(st, 300))}<b>Son profil</b></div></div><div class="gd">${affiche(st, {sol: .8, k: 1})}<b class="omb">Chez toi : son monde entier</b></div><p class="dq fin_">Le Médi orange qui te parle reste à plat. C’est la voix de l’appli.</p>`;
-  const f = () => { $('.tg', el).innerHTML = DA_N.map(([k, n]) => `<button data-m="${k}" class="${k === m ? 'on' : ''}">${n}</button>`).join(''); $('.dq', el).textContent = DA_N.find(a => a[0] === m)[2]; const V = s => m === 'plat' ? `<span class="tet pl_"><span class="mf"><img src="${uri(svgPlat(s, 300))}" alt=""></span></span>` : m === 'vol' ? `<span class="tet pl_">${mediFixe(s, 300)}</span>` : tete(s); $('.pres', el).innerHTML = [COFFRET('pirate').st, PACK('volcan').st, COFFRET('sorcier').st].map(s => `<span>${V(s)}</span>`).join(''); $$('.ecn img', el).forEach(i => i.classList.toggle('on', i.dataset.m === m)); }; f();
-  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) return va('accueil'); if (b.dataset.m) { m = b.dataset.m; vibre(8); f(); } };
+  el.className += ' dap'; const st = E.st, px = (w, s) => `<span style="width:${w}px;height:${w}px">${s}</span>`, EX = [COFFRET('pirate').st, legSt('phenix'), Object.assign({}, ST0, {mat: 'jean', hat: 'gavroche', eye: 'malin'}), Object.assign({}, ST0, {col: '#7fe0c0', mot: 'leo', hat: 'canard', eye: 'ri'}), legSt('dragon'), PACK('toits').st, Object.assign({}, ST0, {mat: 'or', hat: 'audio'}), COFFRET('sorcier').st];
+  el.innerHTML = `<div class="haut" style="position:fixed">${rond('ret', 'ret', 'Retour')}</div><div class="t"><h1>Dans l’appli</h1></div><p class="dq">En petit, il est à plat, comme le Médi qui te parle.</p><div class="pres">${EX.map(s => `<span>${plat(s)}</span>`).join('')}</div>${CAPT['disc-plat'] ? `<div class="ecrs">${['disc', 'vers'].map(n => `<div class="ecn"><img class="on" src="${CAPT[n + '-plat']}" alt=""></div>`).join('')}</div>` : ''}<h2>Le tien, partout</h2><div class="tai"><div>${px(34, plat(st))}<b>Une liste</b></div><div>${px(58, plat(st))}<b>Une fiche</b></div><div>${px(112, plat(st))}<b>Une vidéo partagée</b></div></div><div class="gd">${affiche(st, {sol: .8, k: 1})}<b class="omb">En grand, chez lui</b></div>`;
+  el.onclick = e => { if (e.target.closest('[data-a]')) va('accueil'); };
 }
-/* en petit : la tête et le chapeau, sans l'objet ni l'aura */
-const tete = st => `<span class="tet">${mediFixe(Object.assign({}, st, {aura: 0, acc: DEVANT.has(st.acc) ? st.acc : ''}), 300)}</span>`;
 
 </script>
 <script>
 /* ═══════ L'ESSAI : l'accueil et le passage d'un écran à l'autre ═══════ */
 let ECRAN = '';
-const ECR = {accueil, deb1, deb2, deb3, persA, persB, persC, packs: pagePacks, pack: pagePack, ouvre, tournee, cadeau, eclat, vitrine, offrir, recu, salle, dansapp};
+const ECR = {accueil, deb1, persB, pack: pagePack, ouvre, tournee, cadeau, eclat, vitrine, offrir, recu, salle, dansapp};
 function va(n, o, net) { if (!ECR[n]) n = 'accueil'; TOUS.clear(); ECRAN = n; const a = $('#app'); a.innerHTML = '<div class="ec"></div>'; ECR[n](a.firstChild, o || {}); if (!net) try { history.pushState({n, o}, '', '#' + n + (o && (o.id || o.pack) ? '-' + (o.id || o.pack) : '')); } catch (e) {} }
 addEventListener('popstate', e => { const s = e.state; if (s && !['ouvre', 'cadeau', 'recu'].includes(s.n)) va(s.n, s.o, 1); else va('accueil', 0, 1); });
 function accueil(el) {
-  el.className += ' acc'; const T = PIECES.filter(p => !p.rien), S = (d, x) => Object.assign({}, PACK(d).st, x), c = (n, t, s, st) => `<button class="car" data-e="${n}">${affiche(st, {sol: .9, k: .92})}<span class="tx"><b>${t}</b><span>${s}</span></span></button>`;
-  el.innerHTML = `<div class="acc-h"><div class="sc"></div></div><h1>Médi, ses mondes</h1><div class="ch"><div><b>${T.length}</b>pièces</div><div><b>${pleine('eye').length}</b>humeurs</div><div><b>${pleine('dec').length}</b>mondes</div><div><b>${T.filter(aMoi).length}</b>à toi</div></div>
-  <h2>Nouveau</h2><div class="acc-l">${c('salle', 'Les légendes', 'Huit Médi qui changent de corps. Touche-les.', legSt('dragon'))}${c('tournee', 'Ta tournée', 'Des cadeaux au bout de la route, pas en une semaine.', S('ouest'))}${c('vitrine', 'La vitrine', 'Tu vois tout avant. Tu gardes, ou tu offres.', COFFRET('pirate').st)}${c('dansapp', 'Dans l’appli', 'Ton Médi en petit, sur de vraies captures.', COFFRET('sorcier').st)}</div>
-  <h2>Le premier choix</h2><div class="acc-l">${c('deb1', 'Trois mondes', 'Tu glisses de l’un à l’autre, chacun vit chez lui.', S('camp'))}${c('deb2', 'Le lancer', 'Au premier rang, tu attrapes un médiator au vol.', S('stade'))}${c('deb3', 'Trois questions', 'Il se transforme à chaque réponse.', S('orbite'))}</div>
-  <h2>Le personnaliser</h2><div class="acc-l">${c('persA', 'La loge', 'Lui en grand, tout le reste à portée de pouce.', S('garage'))}${c('persB', 'Le flight-case', 'Chaque pièce a sa place dans la mousse.', S('club'))}${c('persC', 'Touche Médi', 'Pas de menu : tu touches ce que tu veux changer.', S('plage'))}</div>
-  <h2>Les packs</h2><div class="acc-l">${c('packs', 'Douze mondes', 'Un habitant, sept pièces, une vraie ouverture.', S('neige')).replace('class="car"', 'class="car gr"')}</div><button class="z" data-e="zero">Remettre l’essai à zéro</button>`;
+  el.className += ' acc'; const T = PIECES.filter(p => !p.rien), S = (d, x) => Object.assign({}, PACK(d).st, x), c = (n, t, s, st) => `<button class="car" data-e="${n}">${affiche(st, {sol: .9, k: .92})}<span class="tx"><b>${t}</b><span>${s}</span></span></button>`, nb = r => T.filter(p => p.r === r).length, lg_ = (r, t) => `<div class="r-${r}"><i style="flex:${nb(r)}"></i></div>`;
+  const R = [['libre', 'à toi dès le départ'], ['cadeau', 'à gagner dans les boîtes'], ['exploit', 'exploits, jamais en vente'], ['pack', 'dans les packs payants']];
+  el.innerHTML = `<div class="acc-h"><div class="sc"></div></div><h1>Médi, ses mondes</h1><div class="acc-l">${c('deb1', 'Le premier choix', 'Trois mondes. Le sien vient avec lui.', S('camp'))}${c('persB', 'Le flight-case', 'Six tiroirs, et tout va ensemble.', S('club'))}${c('tournee', 'Ta tournée', 'Un défi réussi, une boîte.', S('garage'))}${c('salle', 'Les légendes', 'Huit exploits. Aucune ne s’achète.', legSt('dragon'))}${c('vitrine', 'La vitrine', 'Tu vois tout avant. Tu gardes, ou tu offres.', COFFRET('pirate').st)}${c('dansapp', 'Dans l’appli', 'Ton Médi à plat, sur de vraies captures.', COFFRET('sorcier').st)}</div>
+  <h2>${T.length} pièces</h2><div class="rep"><div class="rb">${R.map(([r]) => `<i class="r-${r}" style="flex:${nb(r)}"></i>`).join('')}</div>${R.map(([r, t]) => `<div class="rl r-${r}">${PIC()}<b>${nb(r)}</b><span>${t}</span></div>`).join('')}</div><button class="z" data-e="zero">Remettre l’essai à zéro</button>`;
   const m = new Monde($('.sc', el), E.st, {sol: .8, k: 1}); $('.acc-h', el).onclick = () => m.geste('saut'); el.addEventListener('scroll', () => m.actif = el.scrollTop < 420, {passive: true});
   el.addEventListener('click', e => { const b = e.target.closest('[data-e]'); if (!b) return; if (b.dataset.e === 'zero') { E = JSON.parse(E0); sauve(); return va('accueil'); } va(b.dataset.e); });
 }
