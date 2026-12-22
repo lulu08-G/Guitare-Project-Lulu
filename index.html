@@ -8441,6 +8441,175 @@ body:has(#gd){overflow:hidden}
 .gd-v2{background:none;min-height:48px;margin-top:10px;padding:0 14px;display:flex;align-items:center;gap:9px;color:var(--cream3);font:500 14px var(--sans)}
 .gd-v2 svg{width:18px;height:18px;flex:none}.gd-v2 b{color:var(--cream);font-weight:700}
 @media (prefers-reduced-motion:reduce){.gd-hole,.gd-say.in{transition:none;animation:none}}
+/* Le Hub, les badges « pass de scène », les amis, les profils publics, Privée / Amis / Publique (22/12) : voir 39-99999999-zzzzzamis.js */
+.ko-cv .pf-medi{display:block}
+.ko-bio{font:500 14px/1.35 var(--sans);color:var(--cream3);margin:2px 0 4px}
+.ko-btn{min-height:44px;padding:0 20px;border:1.5px solid transparent;border-radius:25px;background:none;color:var(--cream);font:800 14.5px var(--display);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;flex:none;transition:transform .12s}
+.ko-btn:active{transform:scale(.96)}
+.ko-btn.sm{padding:0 14px 0 12px}
+.ko-btn.add{background:var(--gold);color:var(--ink)}
+.ko-btn.add .ko-md{margin:-2px 0 0 -2px}
+.ko-btn.fr{border-color:var(--border2)}
+.ko-btn.fr svg{color:var(--gold);stroke-width:2.6}
+.ko-btn.rq{border-color:var(--border2);border-style:dashed;color:var(--cream3)}
+.ko-fl{display:flex;flex-direction:column;gap:8px;padding-bottom:24px}
+.ko-fi{display:flex;align-items:center;gap:12px;min-height:72px;padding:8px 12px 8px 8px;border:0;border-radius:16px;background:var(--card);text-align:left;cursor:pointer;color:var(--cream)}
+.ko-fi>span:not(.ko-cw):not(.ds-pc):not(.amq-col):not(:first-child){flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}
+.ko-fi b{font:800 15.5px var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ko-fi small{font:500 12.5px var(--sans);color:var(--cream3)}
+.ko-fi .dvv-cns{margin-top:3px}
+.ko-fi>.ko-cw,.ko-nv .ko-cw{flex:none!important;width:auto!important;display:block!important}
+.ko-fi .ds-pc{width:56px;height:56px}
+.ko-my{cursor:default}
+.ko-prv .ko-my{background:none;border:1px dashed var(--border2)}
+.ko-prv .ds-pc{opacity:.55}
+.ko-dim{color:var(--cream3)!important}
+.ko-h{font:800 16px var(--display);color:var(--cream);margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.ko-go{cursor:pointer}
+.ko-me{display:flex;gap:10px;margin:10px 0 0}
+.ko-mf{flex:1;min-width:0;min-height:52px;border:0;border-radius:16px;background:var(--card);color:var(--cream);display:flex;align-items:center;gap:8px;padding:0 12px;cursor:pointer}
+.ko-mf b{flex:1;text-align:left;font:800 14.5px var(--display);white-space:nowrap}
+.ko-stk{display:flex}
+.ko-stk .dvv-av+.dvv-av{margin-left:-11px}
+.ko-mp{flex:1.25}
+.ko-mp>svg:first-child{color:var(--gold);flex:none}
+.ko-n{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--gold);color:var(--ink);font:800 12.5px/22px var(--sans);font-style:normal;text-align:center;flex:none}
+.ko-t1{font:800 26px/1.1 var(--display);color:var(--cream);margin:4px 48px 16px 0}
+.ko-t2{font:800 20px var(--display);color:var(--cream);margin:0 48px 12px 0}
+.ko-q{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:24px;background:var(--card);color:var(--cream3);margin-bottom:4px}
+.ko-q input{flex:1;min-width:0;border:0;background:none;color:var(--cream);font:500 16px var(--sans);outline:0}
+.ko-row{width:100%;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px;border:0;border-radius:16px;background:var(--card);color:var(--cream);text-align:left;cursor:pointer}
+.ko-row{margin-bottom:8px}
+.ko-row span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ko-row b{font:700 15px var(--sans);color:var(--cream)}
+.ko-row small{font:500 12.5px var(--sans);color:var(--cream3)}
+.ko-u{display:flex;align-items:center;gap:12px;min-height:60px;padding:6px 0;cursor:pointer;color:var(--cream3)}
+.ko-ut{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ko-ut b{font:800 15.5px var(--display);color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ko-ut small{font:500 12.5px var(--sans);color:var(--cream3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ko-rq{background:var(--card);border-radius:18px;padding:4px 6px 4px 12px;margin-bottom:8px}
+.ko-yn{display:flex;align-items:center;gap:6px;flex:none}
+.ko-acc{min-height:44px;padding:0 14px 0 11px;border:0;border-radius:22px;background:var(--cream);color:var(--ink);font:800 14px var(--display);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.ko-acc svg{stroke-width:2.8}
+.ko-no{width:44px;height:44px;border:1.5px solid var(--border2);border-radius:50%;background:none;color:var(--cream3);display:grid;place-items:center;cursor:pointer}
+.ko-nv{display:flex;flex-direction:column;gap:8px}
+.ko-nv .dvv-st{display:none}
+.ko-say{display:flex;align-items:center;gap:10px;margin:0 44px 14px 0}
+.ko-say p{flex:1;margin:0;background:#2e1f12;color:#ffe2c6;border-radius:16px;padding:10px 14px;font:500 14px/1.4 var(--sans)}
+.ko-pp{flex:none;min-height:44px;padding:0 12px 0 4px;border:0;background:none;color:var(--cream3);font:700 13px var(--sans);display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.ko-pp .k{width:30px;height:30px;border-radius:50%;background:var(--card2,#28252c);display:grid;place-items:center;transition:transform .25s,background .2s}
+.ko-pp.on{color:var(--cream)}
+.ko-pp.on .k{background:var(--gold);color:var(--ink);transform:rotate(360deg)}
+.flr-head .ko-pp{margin:2px 0 -8px -4px}
+.ko-pp.pub{color:var(--cream)}
+.ko-pp.pub .k{background:var(--gold);color:var(--ink);transform:rotate(360deg);--ko-bg:var(--gold)}
+.ko-pp.ami{color:var(--cream)}
+.ko-pp.ami .k{background:var(--cream);color:var(--ink);--ko-bg:var(--cream)}
+.ko-pp .k{--ko-bg:var(--card2,#28252c)}
+.ko-ch{opacity:.6;margin-left:-2px}
+.ko-vr .k{width:40px;height:40px;border-radius:50%;background:var(--card2,#28252c);display:grid;place-items:center;flex:none;--ko-bg:var(--card2,#28252c)}
+.ko-vr>span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.ko-vr small{color:var(--cream3);font-size:12.5px}
+.ko-vr.on{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.ko-vr.on>svg{color:var(--gold);stroke-width:2.8}
+.ko-h svg{vertical-align:-2px;margin-right:2px;opacity:.8}
+.ko-tg{flex:none;display:inline-flex;align-items:center;gap:4px;font:700 11.5px var(--sans);font-style:normal;color:var(--cream3);--ko-bg:var(--card)}
+.ko-hid{display:flex;align-items:center;gap:8px;margin:12px 4px 0;color:var(--cream3);font-size:13.5px}
+.ko-vide{display:flex;flex-direction:column;align-items:center;padding:34px 0 10px}
+.ko-vi{overflow:visible}
+.ko-sayc{margin:18px 0 0;max-width:320px}
+.ko-vm{animation:koPeek 1s cubic-bezier(.3,1.3,.5,1) .35s both}
+.ko-ve{transform-box:fill-box;animation:koLook 2.6s ease-in-out 1.4s 1}
+@keyframes koPeek{from{transform:translateY(46px)}to{transform:none}}
+@keyframes koLook{0%,100%{transform:none}25%,45%{transform:translateX(-7px)}60%,80%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:reduce){.ko-vm,.ko-ve{animation:none}}
+.ko-sheet .dp-in{max-height:60vh}
+#ko-ks .ko-h:first-child{margin-top:18px}
+#ko-kp .ko-h{margin-top:26px}
+.ko-h .sp{flex:1}
+.ko-all{min-height:44px;margin:-12px -6px -12px 0;padding:0 6px;border:0;background:none;color:var(--gold);font:700 13px var(--sans);display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.ko-kr{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+.ko-kr::-webkit-scrollbar{display:none}
+.ko-kt{flex:none;width:104px;border:0;background:none;padding:0;display:flex;flex-direction:column;gap:6px;text-align:left;color:var(--cream);cursor:pointer}
+.ko-kt .fp-th{width:104px;height:104px;border-radius:16px;position:relative;display:block;overflow:hidden}
+.ko-kt b{font:700 12.5px/1.25 var(--sans);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ko-top{display:none}
+body.csh-cof .nav-tools .ko-top{display:flex}
+body.csh-cof .nav-tools .csh-btn{display:none!important}
+.ko-ivp{flex:none;min-height:44px;margin:-10px 0;padding:0;border:0;background:none;color:var(--cream);font:700 13px var(--sans);display:inline-flex;align-items:center;cursor:pointer}
+.ko-ivp::before{content:"";position:absolute}
+.ko-ivp{gap:0}
+.ko-ivp svg{color:var(--gold);margin-right:6px}
+.ko-ivp{position:relative;padding:0 14px 0 12px}
+.ko-ivp::after{content:"";position:absolute;inset:6px 0;border:1.5px solid var(--border2);border-radius:18px;pointer-events:none}
+.ko-ivp:active{transform:scale(.96)}
+.ko-hr{display:flex;align-items:center;gap:8px;margin-right:44px}
+.ko-hr .ko-t1{flex:1;margin:4px 0 16px}
+.ko-hr .ko-ivp{margin:-12px 0 0}
+.ko-h2{font-size:14.5px!important;margin:18px 0 10px!important}
+body.csh-cof #nav-title{white-space:nowrap}
+@media(max-width:374px){body.csh-cof #nav-title{font-size:18px}.ko-tl{font-size:12px!important;padding:0 8px 0 4px!important}}
+.ko-top{gap:6px}
+.ko-tl{min-height:44px;padding:0;border:0;background:none;color:var(--cream);font:700 12.5px var(--sans);display:inline-flex;align-items:center;gap:4px;cursor:pointer;position:relative;padding:0 11px 0 6px;z-index:0}
+.ko-tl::before{content:"";position:absolute;inset:4px 0;border-radius:18px;background:var(--card);z-index:-1}
+.ko-tl .acc-w{width:24px;height:24px;background:none;display:grid;place-items:center}
+.ko-tl .acc-w svg{width:22px;height:22px}
+.ko-tl .cof-met{width:20px;height:20px}
+.hb-b,.hb-f{transform-box:view-box;transform-origin:12px 12px}
+#tabbar .ic-f .flo1{stroke:var(--gold);stroke-width:1.9;fill:none}
+#tabbar .ic-f .dim{opacity:.5}
+#tabbar .ic-f .ed{stroke:var(--bg);stroke-width:1.6}
+#tb-train.on .hb-b{animation:hbOut .55s cubic-bezier(.3,1.3,.5,1) both}
+#tb-train.on .hb-f{animation:hbHop .5s .3s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes hbOut{0%{transform:translate(6px,1.5px) rotate(14deg)}100%{transform:none}}
+@keyframes hbHop{0%,100%{transform:none}45%{transform:translateY(-2.5px)}}
+.ko-tls{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+.ko-tls::-webkit-scrollbar{display:none}
+.ko-tile{flex:none;width:96px;min-height:104px;border:0;border-radius:16px;background:var(--card);color:var(--cream);padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.ko-tile:active{transform:scale(.96)}
+.ko-tile b{font:800 12.5px var(--display);max-width:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.ko-tile small{font:500 11.5px var(--sans);color:var(--cream3)}
+.ko-ci{}
+.ko-ci .ko-btn{min-height:44px;position:relative;background:none!important;border:0!important;padding:0 14px 0 12px;z-index:0}
+.ko-ci .ko-btn::before{content:"";position:absolute;inset:5px 0;border-radius:17px;z-index:-1;border:1.5px solid transparent}
+.ko-ci .ko-btn.add::before{background:var(--gold)}
+.ko-ci .ko-btn.fr::before{border-color:var(--border2);background:rgba(0,0,0,.18)}
+.ko-ci .ko-btn.rq::before{border-color:var(--border2);border-style:dashed}
+.ko-cv{position:relative}
+.ko-hp{margin-top:38px!important}
+.ko-bdg{display:block;flex:none;overflow:visible}
+.ko-sl{display:flex;align-items:center;gap:8px;margin-top:2px}
+.ko-sl .pf-st{flex:1;min-width:0;white-space:pre-line;font-size:12.5px;line-height:1.35}
+.ko-sl .ko-btn.sm{padding:0 11px 0 9px;font-size:13.5px;gap:6px}
+.ko-sl .ko-ci{margin:-6px 0;flex:none}
+button.pf-bdg{border:0;background:none;padding:0;cursor:pointer;align-items:center;width:max-content}
+.ko-b1>span{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:auto!important;height:auto!important;display:inline-flex;padding:0!important;margin:0 -1px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.ko-b1>i,.ko-bl>i{font:800 12.5px var(--sans);font-style:normal;color:var(--cream);background:var(--card);border:2px solid var(--bg);border-radius:14px;padding:5px 9px;margin-left:2px}
+.ko-bl{width:100%;min-height:60px;margin-top:10px;border:0;border-radius:16px;background:var(--card);color:var(--cream);display:flex;align-items:center;gap:8px;padding:6px 12px;cursor:pointer}
+.ko-bl b{font:800 14px var(--display);flex:none}
+.ko-bl>span{flex:1;display:flex;justify-content:flex-end;gap:2px;min-width:0;overflow:hidden}
+.ko-bl>i{border-color:transparent;background:var(--bg);flex:none}
+.ko-bh{font:500 13.5px/1.4 var(--sans);color:var(--cream3);margin:-4px 0 12px}
+.ko-bsh .dp-in{max-height:82vh}
+.ko-bg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;padding-bottom:20px}
+.ko-bc{border:0;background:none;padding:6px 0;color:var(--cream);display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:14px;text-align:center}
+button.ko-bc{cursor:pointer;min-height:44px}
+.ko-bc small{font:600 11px/1.2 var(--sans);color:var(--cream3)}
+.ko-bc em{font:800 11px var(--sans);font-style:normal;color:var(--cream3);border:1.5px solid var(--border2);border-radius:10px;padding:2px 8px}
+.ko-bc.on{background:var(--card)}
+.ko-bc.on em{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.ko-wait{display:grid;place-items:center;min-height:50vh}.ko-tn{font:500 13px/1.4 var(--sans);color:var(--cream3);margin:10px 0 0}
+.ko-lk{border:0;background:none;padding:0;color:var(--cream);font:inherit;text-decoration:underline;cursor:pointer}.ko-blk{display:block;min-height:44px;margin:18px auto 8px;font:600 13px var(--sans);color:var(--cream3)}
+.ko-psf{margin:14px 0 6px}.ko-psf>span{font:800 17px var(--display);color:var(--gold)}.ko-psf input{font:700 17px var(--display)!important}#ko-ps .mp-btn,#ko-kb>.mp-btn{width:100%;margin-top:10px}
+.ko-two{display:flex;gap:10px;margin-top:14px}.ko-two .mp-btn{flex:1;margin:0}
+.ko-rl p{font:500 14.5px/1.5 var(--sans);color:var(--cream3);margin:0 0 12px}.ko-rl b{color:var(--cream)}
+.ko-b0{width:100%;border:0;background:none;cursor:pointer}.ko-btn.acc{background:var(--cream);color:var(--ink)}.ko-btn.acc svg{stroke-width:2.8}
+.ko-nx{display:flex;align-items:center;gap:12px;min-height:52px;padding:4px 0;opacity:.9}.ko-nx>span:first-child{flex:none;opacity:.45}.ko-nx>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.ko-nx b{font:700 14px var(--sans);color:var(--cream)}.ko-nx i{display:block;height:5px;border-radius:3px;background:var(--card2,#28252c);overflow:hidden}.ko-nx u{display:block;height:100%;border-radius:3px;background:var(--gold)}.ko-nx small{font:600 12.5px var(--sans);color:var(--cream3);flex:none}
+.ko-fiche .dvv-vh{position:relative;padding-right:48px}.ko-fm{position:absolute;right:0;top:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--cream3);display:grid;place-items:center;cursor:pointer}
+.ko-paper{margin:14px 0 96px;border-radius:14px;overflow:hidden;background:#fff}.ko-paper .pg.pf2.ck1-pg2{width:192mm;min-height:0;height:auto;padding:5mm;overflow:visible;margin:0;box-shadow:none}
+.ko-dock .ds-add{flex:1}.ko-dock .ds-add:disabled{opacity:.8}
+.ko-mb{flex:1 1 100%;display:flex}.ko-mb .pf-bdg{position:static;margin:0;transform:none}.ko-me{flex-wrap:wrap}
+.ko-my b{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ko-my .amq-col,.ko-my [class^=amq]{display:none}
 </style>
 </head>
 <body>
@@ -8813,7 +8982,7 @@ body:has(#gd){overflow:hidden}
     <h2>Ce qui reste sur ton appareil</h2>
     <p>Tes fiches, tes enregistrements, tes photos et tes réglages sont rangés dans le stockage de ton navigateur ou de l’app. Tes prises (audio, vidéo) ne quittent jamais ton appareil, sauf si tu les partages toi-même. Si tu effaces les données ou désinstalles l’app sans compte, elles disparaissent : pense à « Sauvegarder toutes mes fiches » (Profil › Réglages).</p>
     <h2>Si tu crées un compte</h2>
-    <p>Ton adresse e-mail (ou ton compte Google : adresse e-mail et nom) sert seulement à te connecter. Tes fiches (avec la photo de pochette si tu en as choisi une) et tes réglages sont alors copiés sur notre serveur (Supabase, en Europe) pour les retrouver sur tes autres appareils ; tes prises n’y vont pas. « Supprimer mon compte » (Réglages › Mon compte) efface tout ce qui est sur le serveur.</p>
+    <p>Ton adresse e-mail (ou ton compte Google : adresse e-mail et nom) sert seulement à te connecter. Tes fiches (avec la photo de pochette si tu en as choisi une) et tes réglages sont alors copiés sur notre serveur (Supabase, en Europe) pour les retrouver sur tes autres appareils ; tes prises n’y vont pas. Si tu choisis un pseudo, les autres guitaristes voient ton pseudo, ta phrase, ton Médi et tes badges ; une fiche que tu passes en « Amis » ou « Publique » est copiée sur le serveur sans tes prises ni ta photo de pochette, et tu peux la repasser en privé quand tu veux. Tes amis, tes blocages et tes signalements y sont gardés aussi. « Supprimer mon compte » (Réglages › Mon compte) efface tout ce qui est sur le serveur.</p>
     <h2>Le micro et la caméra</h2>
     <p>L’app les demande seulement quand tu lances l’accordeur ou que tu t’enregistres. Le son est analysé sur ton appareil et n’est envoyé nulle part.</p>
     <h2>Les bugs</h2>
@@ -9130,7 +9299,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '686d8a94';
+const GM_VER = 'f7c04a30';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 function erApp() {
@@ -33237,6 +33406,320 @@ try { NAVX.unshift(['#gd', () => gdEnd('passe')]); } catch (e) {}
           <button type="button" class="gd-v1" onclick="newSheet()">Créer ma première fiche</button>
           <button type="button" class="gd-v2" onclick="newSheetTuto()">${typeof BV_SHARE === 'string' ? BV_SHARE : ''}<span>ou pars d’un tuto : <b>Partager, puis Médi</b></span></button>`; }
     } catch (e) {} return r; }; }
+/* ═══ Le Hub, les badges « pass de scène », les amis, les profils publics, Privée / Amis / Publique (22/12, choix de Lucas)
+   Maquette réelle : https://claude.ai/artifact/JpYYemQguL9LJtUtFkFaRN. Serveur : supabase/migrations/20261222120000_amis.sql.
+   Pour tout le monde : l'onglet « Hub » (logo aux deux Médi, prises en rangée, outils dans la ligne du titre) et les badges.
+   En mode test seulement, tant que Lucas n'a pas essayé (koOn) : pseudo, amis, profils, fiches partagées, signaler, bloquer.
+   Une fiche partagée part SANS ses prises. Rien d'inventé : sans serveur ou sans compte, la partie amis explique quoi faire. ═══ */
+const KO = {me: LS.get('gms_ko_me', null), amis: LS.get('gms_ko_amis', []), pub: LS.get('gms_ko_pub', {}), q: LS.get('gms_ko_q', {}), t: 0, lien: {}, tm: {}};
+const koOn = () => sbOn() && IS_TEST;
+const koIn = () => koOn() && !!sbUser();
+const koReady = () => koIn() && !!(KO.me && KO.me.pseudo);
+async function koRpc(fn, body) { if (!(await sbFresh())) throw Object.assign(new Error('pas connecté'), {status: 401}); return sbFetch('/rest/v1/rpc/' + fn, {method: 'POST', auth: 1, body: body || {}}); }
+const koErr = e => { const m = String(e && e.message || ''); toast(/pseudo_pris/.test(m) ? 'Ce pseudo est déjà pris.' : /pseudo_forme/.test(m) ? 'Ce pseudo ne va pas : 3 à 20 lettres, chiffres, points ou tirets bas.' : /trop_de/.test(m) ? 'Tu en as déjà beaucoup. Fais un peu de place d’abord.' : navigator.onLine === false ? 'Pas de réseau. Réessaie plus tard.' : 'Ça n’a pas marché. Réessaie plus tard.', true); };
+/* tout ce qui vient d'un autre téléphone est remis en forme avant d'être dessiné */
+const koPs = p => /^[a-z0-9._]{3,20}$/.test(p || '') ? p : '';
+const koSt = m => { const o = {}; if (m && typeof m === 'object' && !Array.isArray(m)) for (const k of Object.keys(m).slice(0, 30)) { const v = m[k]; if (/^[a-zA-Z0-9_]{1,16}$/.test(k) && (typeof v === 'number' || typeof v === 'boolean' || (typeof v === 'string' && /^[#a-zA-Z0-9_.-]{0,24}$/.test(v)))) o[k] = v; }
+  if (!/^#[0-9a-fA-F]{3,8}$/.test(o.col || '')) o.col = '#ff8a2a'; if (o.col2 != null && !/^#[0-9a-fA-F]{3,8}$/.test(o.col2)) delete o.col2; return o; };
+const koBClean = a => (Array.isArray(a) ? a : []).map(b => { const K = b && KO_BK.find(x => x.k === b.k); return K && K.ns.includes(+b.n) ? {k: K.k, n: +b.n, t: K.ns.indexOf(+b.n)} : null; }).filter(Boolean).slice(0, 40);
+const koFC = f => f && typeof f === 'object' ? {id: txtCut(f.id, 200), titre: txtCut(f.titre, 200), artiste: txtCut(f.artiste, 200), vis: f.vis === 'ami' ? 'ami' : 'pub', ch: (Array.isArray(f.accords) ? f.accords : []).map(c => txtCut(c, 12)).filter(Boolean).slice(0, 12)} : null;
+const koU = c => ({n: koPs(c && c.pseudo), st: koSt(c && c.medi), bio: txtCut(c && c.bio, 120), lien: ['moi', 'ami', 'envoyee', 'recue'].includes(c && c.lien) ? c.lien : '', nf: +(c && c.nf) || 0, na: +(c && c.na) || 0, der: koFC(c && c.der), badges: koBClean(c && c.badges)});
+const koQ = n => koPs(n);
+const koPl = (n, w) => n + ' ' + w + (n > 1 ? 's' : '');
+const koSave = () => { LS.set('gms_ko_me', KO.me); LS.set('gms_ko_amis', KO.amis); LS.set('gms_ko_pub', KO.pub); LS.set('gms_ko_q', KO.q); };
+const koFr = () => KO.amis.map(koU).filter(u => u.n && u.lien === 'ami');
+const koInc = () => KO.amis.map(koU).filter(u => u.n && u.lien === 'recue');
+
+const KO_IC = {ok: '<path d="M5 12l4 4 10-10"/>', dots: '<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>', clock: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', link: '<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>', eye: '<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>', flag: '<path d="M6 21V4h11l-2 4 2 4H6"/>', block: '<circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/>', lock: '<rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/>', globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5s1.2-6.1 3.8-8.5z"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', plus: '<path d="M12 5v14M5 12h14"/>', ami: `<g transform="translate(1.5 7) scale(.052)" stroke-width="36"><path d="${MEDI_BODY}"/></g><g transform="translate(10.5 3.5) scale(.062)" stroke-width="31"><path d="${MEDI_BODY}" fill="var(--ko-bg,var(--bg))"/></g>`};
+const koIc = (n, z = 18) => `<svg class="ds-i" width="${z}" height="${z}" viewBox="0 0 24 24" aria-hidden="true">${KO_IC[n]}</svg>`;
+const KO_MD = `<svg class="ko-md" width="20" height="22" viewBox="0 0 200 220" aria-hidden="true"><g transform="rotate(-14 100 110)"><path d="${MEDI_BODY}" fill="currentColor"/><path d="M66 92 Q80 78 94 92M120 92 Q134 78 148 92" stroke="var(--gold)" stroke-width="15" fill="none" stroke-linecap="round"/></g></svg>`;
+const KO_BK = [
+  {k: 'jours', c: '#ff8a2a', nm: 'jours joués', lab: n => n + ' j', ns: [7, 30, 100, 365], ic: '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.6 3-5.6 3.5-9.3 2 1.2 3.2 3 3.5 5 .9-.8 1.5-2 1.6-3.3 2.4 1.8 4.4 4.6 4.4 7.6 0 3.6-2.6 6.2-6.5 6.2z"/>'},
+  {k: 'fiches', c: '#8fe0c0', nm: 'fiches', lab: n => '' + n, ns: [5, 10, 25, 50], ic: '<path d="M7 3.5h7l4 4v13H7z"/><path d="M10 12h5M10 15.5h5"/>'},
+  {k: 'prises', c: '#b9a7ff', nm: 'prises', lab: n => '' + n, ns: [5, 20, 50, 100], ic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0012 0M12 17v3.5"/>'},
+  {k: 'accords', c: '#f6f1ea', nm: 'accords', lab: n => '' + n, ns: [10, 25, 50], ic: '<path d="M6.5 5h11M6.5 5v15M12 5v15M17.5 5v15M6.5 10h11M6.5 15h11"/><circle cx="12" cy="7.5" r="1.5" fill="currentColor"/>'},
+  {k: 'partages', c: '#8ec5ff', nm: 'partages', lab: n => '' + n, ns: [1, 10, 50], ic: '<path d="M12 14V4M8 7.500l4-4 4 4M5 12v7.500h14V12"/>'}
+];
+const KO_INK = '#121014', koBNm = (K, n) => n > 1 ? K.nm : K.nm.replace(/s( |$)/g, '$1');
+function koBdg(b, z = 56) {   // le pass de scène (style 11), sans fond
+  const K = KO_BK.find(x => x.k === b.k), c = K.c, W = K.nm.split(' ')[0].toUpperCase(), num = '' + b.n;
+  return `<svg class="ko-bdg" width="${z}" height="${z}" viewBox="0 0 64 64" role="img" aria-label="${b.n} ${koBNm(K, b.n)}"><path d="M22 1l10 14 10-14" fill="none" stroke="#f6f1ea" stroke-opacity=".7" stroke-width="3" stroke-linejoin="round"/><g transform="rotate(-5 32 36)"><rect x="14" y="13" width="36" height="48" rx="6" fill="${c}" stroke="${KO_INK}" stroke-width="2"/><rect x="25" y="17.5" width="14" height="4" rx="2" fill="${KO_INK}"/><path d="M14 48h36v7a6 6 0 01-6 6H20a6 6 0 01-6-6z" fill="${KO_INK}" fill-opacity=".9"/><text x="32" y="43" text-anchor="middle" font-size="${num.length > 2 ? 15 : 20}" fill="${KO_INK}" style="font-family:var(--display);font-weight:800">${num}</text><text x="32" y="56.5" text-anchor="middle" font-size="5" fill="${c}" letter-spacing=".8" style="font-family:var(--sans);font-weight:800">${W}</text></g></svg>`;
+}
+
+/* ── les badges : que des choses comptées pour de vrai sur ce téléphone ── */
+const koCount = () => { let d = 0, p = 0; try { d = (dfSt().days || []).length; } catch (e) {} try { p = cofAll().length; } catch (e) {}
+  return {jours: d, fiches: sheets.length, prises: p, accords: new Set(sheets.flatMap(s => dvvChords(s))).size, partages: +LS.get('gms_npart', 0) || 0}; };
+function koBMine() { const c = koCount(), out = []; KO_BK.forEach(K => K.ns.forEach((v, t) => { if (c[K.k] >= v) out.push({k: K.k, n: v, t}); })); return out.sort((a, b) => b.t - a.t); }
+const koBKey = b => b.k + ':' + b.n;
+function koBShown(l) {   // les 5 montrés : ceux choisis, sinon le plus haut de chaque famille
+  const pick = LS.get('gms_ko_show', null);
+  if (Array.isArray(pick)) { const s = l.filter(b => pick.includes(koBKey(b))); if (s.length) return s.slice(0, 5); }
+  const seen = new Set(), best = l.filter(b => !seen.has(b.k) && seen.add(b.k)); return best.concat(l.filter(b => !best.includes(b))).slice(0, 5);
+}
+function koBStrip(l, top, who) {
+  const more = l.length - top.length;
+  if (!l.length) return who === '@me' ? `<button type="button" class="pf-bdg ko-b0" onclick="koBAll('@me')"><small>Tes badges arriveront ici.</small></button>` : '';
+  return `<button type="button" class="pf-bdg stick ko-b1" onclick="koBAll('${who}')" aria-label="${who === '@me' ? 'Mes badges' : 'Ses badges'}">${top.map((b, i) => `<span style="transform:rotate(${[-8, 5, -3, 7, -5][i]}deg)">${koBdg(b, 52)}</span>`).join('')}${more > 0 ? `<i>+${more}</i>` : ''}</button>`;
+}
+function koBAll(who) {
+  const mine = who === '@me', l = mine ? koBMine() : (KO.cur && KO.cur.n === who ? KO.cur.badges : []), sh = mine ? koBShown(l).map(koBKey) : [], c = mine ? koCount() : null;
+  const next = mine ? KO_BK.map(K => { const n = K.ns.find(v => c[K.k] < v); return n ? `<div class="ko-nx"><span>${koBdg({k: K.k, n}, 34)}</span><span><b>${n} ${koBNm(K, n)}</b><i><u style="width:${Math.round(c[K.k] / n * 100)}%"></u></i></span><small>${c[K.k]} sur ${n}</small></div>` : ''; }).join('') : '';
+  dpOpen('ko-bdgs', `<h2 class="ko-t2">${mine ? 'Mes badges' : 'Ses badges'}${l.length ? ' · ' + l.length : ''}</h2>${mine && l.length ? '<p class="ko-bh">Touche un badge pour le montrer sur ton profil. Cinq au plus.</p>' : ''}
+    <div class="ko-bg">${l.map(b => { const K = KO_BK.find(x => x.k === b.k), on = mine && sh.includes(koBKey(b)); return `<${mine ? 'button type="button"' : 'div'} class="ko-bc${on ? ' on' : ''}" ${mine ? `onclick="koBTog('${koBKey(b)}')" aria-pressed="${on}"` : ''}>${koBdg(b, 60)}<small>${b.n} ${koBNm(K, b.n)}</small>${mine ? `<em>${on ? 'Montré' : 'Montrer'}</em>` : ''}</${mine ? 'button' : 'div'}>`; }).join('')}</div>
+    ${mine ? `<h3 class="ko-h">Les prochains</h3>${next || '<p class="pf-empty">Tu les as tous.</p>'}` : ''}`, 'ko-sheet ko-bsh');
+}
+function koBTog(key) { const l = koBMine(); let sh = koBShown(l).map(koBKey);
+  if (sh.includes(key)) sh = sh.filter(k => k !== key); else { if (sh.length >= 5) { toast('Cinq badges au plus. Retires-en un d’abord.', true); return; } sh.push(key); }
+  LS.set('gms_ko_show', sh); koBAll('@me'); try { if (curView === 'plus') renderPlus(); } catch (e) {} koProfSync(); }
+
+/* ── le serveur : mon profil, mes amis ── */
+const koMyBio = () => txtCut(pfGet().bio || '', 120);
+const koMyBadges = () => koBShown(koBMine()).map(b => ({k: b.k, n: b.n}));
+async function koProfSync(force) {   // ma carte chez nous suit ce téléphone (phrase, Médi, badges montrés)
+  if (!koReady()) return; const b = {p_pseudo: null, p_bio: koMyBio(), p_medi: koSt(mpMe()), p_badges: koMyBadges()}, h = JSON.stringify(b);
+  if (!force && LS.get('gms_ko_ph', '') === h) return;
+  try { await koRpc('profil_enregistrer', b); LS.set('gms_ko_ph', h); } catch (e) {}
+}
+async function koLoad(force) {
+  if (!koIn() || KO.busy || (!force && Date.now() - KO.t < 30e3)) return; KO.busy = true;
+  try {
+    if (!KO.me || force === 2) { const me = await koRpc('profil_moi'); if (me && koPs(me.pseudo)) { KO.me = {pseudo: me.pseudo}; const P = pfGet(); if (P.n !== me.pseudo) { P.n = me.pseudo; LS.set('gms_prof', P); }
+      const on = {}; (Array.isArray(me.fiches) ? me.fiches : []).forEach(f => { on[f.id] = f.vis; }); KO.pub = on; } else KO.me = null; }
+    if (KO.me) { const l = await koRpc('amis_liste'); KO.amis = Array.isArray(l) ? l : []; KO.t = Date.now(); KO.lien = {}; koProfSync(); koFlush(); }
+    koSave();
+  } catch (e) { if (e && e.status === 404) KO.off = true; }
+  KO.busy = false; koPaint();
+}
+function koPaint() { try { koKFill(); koListFill(); if (curView === 'plus') koMine(); } catch (e) {} }
+
+/* ── le pseudo : choisi une fois, avec les règles du partage ── */
+function koRules() { dpOpen('ko-rules', `<h2 class="ko-t2">Les règles du partage</h2><div class="ko-rl"><p><b>Tes fiches à toi.</b> Partage ce que tu as écrit : tes accords, ton rythme, tes notes.</p><p><b>Pas de paroles de chansons.</b> Elles appartiennent à leurs auteurs.</p><p><b>Du respect.</b> Rien d’insultant, de haineux ou de choquant, ni dans un pseudo ni dans une fiche.</p><p><b>Pas de faux compte.</b> On ne se fait pas passer pour quelqu’un d’autre.</p><p><b>Tu gardes la main.</b> Une fiche repasse en privé quand tu veux, et tout part si tu supprimes ton compte.</p><p>Une fiche ou un profil signalé peut être retiré. Chaque profil a « Signaler » et « Bloquer » derrière ses trois points.</p></div>`, 'ko-sheet'); }
+function koNeed(then) {   // avant tout geste d'ami : un compte, puis un pseudo
+  if (!koOn()) return false;
+  if (!koIn()) { KO.then = then; dpOpen('ko-log', `<div class="ko-say">${mediSVG('content', {size: 44})}<p>Pour retrouver tes amis, il te faut un compte. C’est le même qui garde ton carnet.</p></div>${sbBtnsHTML('amis', 'koLogged')}`, 'ko-sheet'); return false; }
+  if (!KO.me) { koPseudoAsk(then); return false; }
+  return true;
+}
+function koLogged() { const o = $('ko-log'); if (o) dpClose(o); const t = KO.then; KO.then = null; koLoad(2).then(() => { if (koIn() && !KO.me) koPseudoAsk(t); else if (t) t(); }); }
+function koPseudoAsk(then) { KO.then = then || null;
+  dpOpen('ko-ps', `<div class="ko-say">${mediSVG('content', {size: 44})}<p>Choisis ton pseudo. C’est le nom que verront les autres guitaristes.</p></div>
+    <label class="ko-q ko-psf"><span>@</span><input type="text" id="ko-psi" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ton_pseudo" oninput="koPsIn(this)" onkeydown="if(event.key==='Enter')koPsGo()"></label>
+    <p class="ko-bh" id="ko-psh">3 à 20 lettres, chiffres, points ou tirets bas.</p>
+    <button type="button" class="mp-btn" id="ko-psb" onclick="koPsGo()" disabled>Garder</button>
+    <p class="ko-tn">En gardant ce pseudo, tu acceptes <button type="button" class="ko-lk" onclick="koRules()">les règles du partage</button>.</p>`, 'ko-sheet');
+  setTimeout(() => { const i = $('ko-psi'); if (i) i.focus(); }, 350); }
+function koPsIn(i) { const v = i.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '_').replace(/[^a-z0-9._]/g, ''); if (v !== i.value) i.value = v; const b = $('ko-psb'); if (b) b.disabled = !koPs(v); }
+async function koPsGo() { const i = $('ko-psi'), b = $('ko-psb'), v = i && i.value; if (!koPs(v) || !b || b.disabled) return; b.disabled = true;
+  try { const r = await koRpc('profil_enregistrer', {p_pseudo: v, p_bio: koMyBio(), p_medi: koSt(mpMe()), p_badges: koMyBadges()});
+    KO.me = {pseudo: koPs(r && r.pseudo) || v}; const P = pfGet(); P.n = KO.me.pseudo; LS.set('gms_prof', P); koSave(); mes('pseudo_choisi');
+    dpClose($('ko-ps')); toast('C’est noté, ' + KO.me.pseudo + '.'); const t = KO.then; KO.then = null; KO.t = 0; koLoad(1); try { if (curView === 'plus') renderPlus(); } catch (e) {} if (t) t();
+  } catch (e) { b.disabled = false; koErr(e); } }
+
+/* ── le bouton Ajouter / Demande envoyée / Accepter / Ami ── */
+const koLien = u => KO.lien[u.n] != null ? KO.lien[u.n] : u.lien;
+function koBtn(u, small) {
+  const s = koLien(u); if (s === 'moi') return '';
+  const lab = s === 'ami' ? koIc('ok', 16) + 'Ami' : s === 'envoyee' ? koIc('clock', 15) + (small ? 'Envoyée' : 'Demande envoyée') : s === 'recue' ? koIc('ok', 16) + 'Accepter' : KO_MD + (small ? 'Ajouter' : 'Ajouter en ami');
+  return `<button type="button" class="ko-btn ${s === 'ami' ? 'fr' : s === 'envoyee' ? 'rq' : s === 'recue' ? 'acc' : 'add'}${small ? ' sm' : ''}" data-ko="${u.n}" data-l="${s}" aria-pressed="${s === 'ami'}">${lab}</button>`;
+}
+async function koTap(n, s) {
+  if (!koNeed(() => koTap(n, s))) return;
+  if (s === 'ami') { dpOpen('ko-rm', `<div class="ko-say">${mediSVG('neutre', {size: 44})}<p>Retirer ${n} de tes amis ? Vous ne verrez plus vos fiches réservées aux amis.</p></div><div class="ko-two"><button type="button" class="mp-btn dk" onclick="dpClose($('ko-rm'))">Garder</button><button type="button" class="mp-btn" onclick="dpClose($('ko-rm'));koDo('${n}','ami_retirer')">Retirer</button></div>`, 'ko-sheet'); return; }
+  koDo(n, s === 'envoyee' ? 'ami_retirer' : s === 'recue' ? 'ami_repondre' : 'ami_demander', s === 'recue' ? {p_oui: true} : null);
+}
+async function koDo(n, fn, more) {
+  try { const r = await koRpc(fn, Object.assign({p_pseudo: n}, more || {})); KO.lien[n] = typeof r === 'string' ? r : '';
+    if (fn === 'ami_demander') mes('ami_demande'); if (KO.lien[n] === 'ami') { mes('ami_accepte'); toast(n + ' et toi, vous êtes amis.'); son('pret'); } else if (fn === 'ami_demander' && KO.lien[n] === 'envoyee') toast('Demande envoyée à ' + n + '.');
+    koSync(); KO.t = 0; koLoad(1); if (KO.cur && KO.cur.n === n && $('ko-prof')) koProf(n);
+  } catch (e) { koErr(e); } }
+function koSync() { document.querySelectorAll('[data-ko]').forEach(b => { const n = b.dataset.ko, t = document.createElement('div'); t.innerHTML = koBtn({n, lien: b.dataset.l}, b.classList.contains('sm')); if (t.firstChild) b.replaceWith(t.firstChild); }); }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ko]'); if (b) { e.stopPropagation(); e.preventDefault(); koTap(b.dataset.ko, KO.lien[b.dataset.ko] != null ? KO.lien[b.dataset.ko] : b.dataset.l); } }, true);
+async function koAns(n, ok) { try { const r = await koRpc('ami_repondre', {p_pseudo: n, p_oui: !!ok}); KO.lien[n] = typeof r === 'string' ? r : ''; if (ok && r === 'ami') { mes('ami_accepte'); toast(n + ' et toi, vous êtes amis.'); son('pret'); } KO.amis = KO.amis.filter(c => ok || c.pseudo !== n); KO.t = 0; koPaint(); koLoad(1); } catch (e) { koErr(e); } }
+
+/* ── le profil d'un guitariste ── */
+const koStats = u => `${koPl(u.nf, 'fiche')}\n${koPl(u.na, 'ami')}`;
+const koFi = (n, f, right) => `<button type="button" class="ko-fi" onclick="koFiche('${n}',${koReg(f.id)})">${dsPoch(f.titre, 56, 12)}<span><b>${esc(f.titre || 'Sans titre')}</b><small>${esc(f.artiste || '')}</small><span class="dvv-cns">${f.ch.slice(0, 5).map(c => `<span>${esc(c)}</span>`).join('')}</span></span>${right || ''}</button>`;
+const KO_REG = []; const koReg = id => { KO_REG.push(id); if (KO_REG.length > 400) KO_REG.splice(0, 200, ...new Array(200)); return KO_REG.length - 1; };
+function koVide(k) {   // Médi passe la tête derrière un carnet : ouvert et vide, ou fermé par un ruban
+  const medi = `<g class="ko-vm"><g transform="translate(74 6) rotate(14) scale(.3)"><path d="${MEDI_BODY}" fill="var(--gold)"/><g class="ko-ve"><ellipse cx="74" cy="92" rx="9" ry="13" fill="#121014"/><ellipse cx="122" cy="92" rx="9" ry="13" fill="#121014"/></g></g></g>`;
+  const L = 'fill="none" stroke="var(--cream)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+  if (k === 'rien') return `<svg class="ko-vi" width="190" height="124" viewBox="0 0 190 124" aria-hidden="true">${medi}<path d="M95 52c-16-9-40-10-62-4v64c22-6 46-5 62 4 16-9 40-10 62-4V48c-22-6-46-5-62 4z" fill="var(--bg)" ${L.replace('fill="none" ', '')}/><path d="M95 52v64" ${L}/><g ${L} stroke-opacity=".28" stroke-dasharray="1 7"><path d="M45 66c13-2.500 27-2 39 2M45 80c13-2.500 27-2 39 2M45 94c13-2.500 27-2 39 2M106 68c12-4 26-4.500 39-2M106 82c12-4 26-4.500 39-2M106 96c12-4 26-4.500 39-2"/></g></svg>`.replace(/\.500/g, '.5');
+  return `<svg class="ko-vi" width="190" height="124" viewBox="0 0 190 124" aria-hidden="true">${medi}<rect x="52" y="44" width="86" height="72" rx="9" fill="var(--bg)" ${L.replace('fill="none" ', '')}/><path d="M66 44v72" ${L} stroke-opacity=".35"/><path d="M52 80h86" stroke="var(--gold)" stroke-width="7"/><rect x="88" y="70" width="22" height="20" rx="5" fill="var(--bg)" stroke="var(--gold)" stroke-width="2.4"/><path d="M93 70v-4a6 6 0 0112 0v4" fill="none" stroke="var(--gold)" stroke-width="2.4"/></svg>`;
+}
+async function koProf(n) {
+  n = koPs(n); if (!n) return; if (!koNeed(() => koProf(n))) return;
+  if (KO.me && n === KO.me.pseudo) return koPubOpen();
+  { const o0 = $('ko-prof'); if (!o0 || !o0.classList.contains('on')) dpOpen('ko-prof', `<div class="ko-wait">${mediSVG('neutre', {size: 56, anim: 1})}</div>`, 'mp-full ko-prof'); }
+  let r; try { r = await koRpc('profil_voir', {p_pseudo: n}); } catch (e) { const o = $('ko-prof'); if (o) dpClose(o); return koErr(e); }
+  if (!$('ko-prof')) return;
+  if (!r) { $('ko-prof').querySelector('.dp-b').innerHTML = `<div class="ko-vide">${koVide('rien')}<div class="ko-say ko-sayc">${mediSVG('neutre', {size: 40})}<p>Ce profil n’existe pas, ou plus.</p></div></div>`; return; }
+  const u = koU(r), isF = u.lien === 'ami', sh = (Array.isArray(r.fiches) ? r.fiches : []).map(koFC).filter(Boolean), hid = +r.cachees || 0, top = u.badges.slice(0, 5); KO.cur = u; KO.lien[n] = u.lien; mes('profil_vu');
+  const head = `<section class="pf-cover p1 ko-cv" style="--tint:${u.st.col}"><button type="button" class="pf-gear ko-more" onclick="koMore('${n}','')" aria-label="Signaler ou bloquer">${koIc('dots', 20)}</button>
+    <div class="pf-ch"><span class="pf-medi">${mpSVG(u.st, 104, {anim: 1})}</span><div class="pf-id"><h2 class="pf-nm">${esc(u.n)}</h2><p class="ko-bio">${esc(u.bio)}</p><div class="ko-sl"><small class="pf-st">${koStats(u)}</small><span class="ko-ci">${koBtn(u, true)}</span></div></div></div>
+    ${sh.length ? koBStrip(u.badges, top, n) : ''}</section>`;
+  const body = sh.length ? `<h3 class="ko-h${top.length ? ' ko-hp' : ''}">Ses fiches · ${sh.length}</h3><div class="ko-fl">${sh.map(f => koFi(n, f, f.vis === 'ami' ? `<i class="ko-tg">${koIc('ami', 14)}Amis</i>` : '')).join('')}</div>${hid ? `<p class="ko-hid">${koIc('ami', 16)}${hid > 1 ? hid + ' autres fiches, pour ses amis.' : 'Une autre fiche, pour ses amis.'}</p>` : ''}`
+    : `<div class="ko-vide">${koVide(hid ? 'amis' : 'rien')}<div class="ko-say ko-sayc">${mediSVG('neutre', {size: 40})}<p>${hid ? `${esc(u.n)} garde ses fiches pour ses amis. Deviens son ami pour les voir.` : `${esc(u.n)} n’a encore rien partagé. Ses fiches arriveront ici.`}</p></div></div>`;
+  $('ko-prof').querySelector('.dp-b').innerHTML = head + body;
+}
+function koMore(n, fid) {
+  dpOpen('ko-more', `<h2 class="ko-t2">${esc(n)}</h2><button type="button" class="ko-row" onclick="dpClose($('ko-more'));koSig('${n}',${fid === '' ? -1 : fid})">${koIc('flag')}<span><b>${fid === '' ? 'Signaler ce profil' : 'Signaler cette fiche'}</b><small>Un contenu qui ne va pas, un faux compte</small></span></button><button type="button" class="ko-row" onclick="dpClose($('ko-more'));koBlock('${n}',1)">${koIc('block')}<span><b>Bloquer</b><small>Vous ne vous verrez plus</small></span></button>`, 'ko-sheet');
+}
+function koSig(n, fi) { const R = [['droits', 'Ce n’est pas à cette personne', 'Une fiche copiée, des paroles, quelque chose qui t’appartient'], ['contenu', 'Un contenu choquant', 'Insultes, haine, images ou mots qui n’ont rien à faire ici'], ['personne', 'Un faux compte', 'Il se fait passer pour quelqu’un, ou il embête les gens'], ['autre', 'Autre chose', 'Dis-le-nous, on regarde']];
+  dpOpen('ko-sig', `<h2 class="ko-t2">Qu’est-ce qui ne va pas ?</h2>${R.map(r => `<button type="button" class="ko-row" onclick="koSigGo('${n}',${fi},'${r[0]}')"><span><b>${r[1]}</b><small>${r[2]}</small></span>${dsIc('rt', 14)}</button>`).join('')}`, 'ko-sheet'); }
+async function koSigGo(n, fi, r) { dpClose($('ko-sig')); try { await koRpc('signaler', {p_pseudo: n, p_fiche: fi >= 0 ? KO_REG[fi] || '' : '', p_raison: r, p_detail: ''}); mes('signalement', r); toast('Merci. On regarde ça, et on retire si besoin.'); } catch (e) { koErr(e); } }
+async function koBlock(n, on) { try { await koRpc('bloquer', {p_pseudo: n, p_oui: !!on}); if (on) { mes('blocage'); ['ko-fiche', 'ko-prof'].forEach(id => { const o = $(id); if (o) dpClose(o); }); toast(n + ' et toi, vous ne vous verrez plus.'); } else { toast(n + ' est débloqué.'); koBlocked(); } KO.t = 0; koLoad(1); } catch (e) { koErr(e); } }
+async function koBlocked() { let l = []; try { l = await koRpc('blocages_liste'); } catch (e) { return koErr(e); } l = (Array.isArray(l) ? l : []).map(koPs).filter(Boolean);
+  dpOpen('ko-blk', `<h2 class="ko-t2">Personnes bloquées</h2>${l.length ? l.map(n => `<div class="ko-u"><span class="ko-ut"><b>${n}</b></span><button type="button" class="ko-btn fr sm" onclick="koBlock('${n}',0)">Débloquer</button></div>`).join('') : '<p class="pf-empty">Personne.</p>'}`, 'ko-sheet'); }
+
+/* ── la fiche de quelqu'un : en lecture (le rendu du PDF), puis « Ajouter à mon carnet » ── */
+async function koFiche(n, fi) {
+  const id = KO_REG[fi]; if (!id || !koNeed(() => koFiche(n, fi))) return;
+  dpOpen('ko-fiche', `<div class="ko-wait">${mediSVG('neutre', {size: 56, anim: 1})}</div>`, 'mp-full ko-fiche');
+  let c; try { c = await koRpc('fiche_voir', {p_pseudo: n, p_id: id}); } catch (e) { dpClose($('ko-fiche')); return koErr(e); }
+  const s = c && sheetClean(c), o = $('ko-fiche'); if (!o) return;
+  if (!s) { o.querySelector('.dp-b').innerHTML = `<div class="ko-say ko-sayc">${mediSVG('neutre', {size: 40})}<p>Cette fiche n’est plus partagée.</p></div>`; return; }
+  s.media = []; delete s.vis; (s.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); if (s.song) { delete s.song.ph; delete s.song.artD; } KO.sheet = s; KO.from = n;
+  const u = KO.cur && KO.cur.n === n ? KO.cur : koU((KO.amis.find(a => a.pseudo === n)) || {pseudo: n});
+  let paper = ''; try { printOpts = printOpts || {}; const keep = Object.assign({}, printOpts); Object.assign(printOpts, {mode: 1, num: true, style: 'fiche', fmt: 'a4', toc: false, theme: 'app', tips: false, rh: true, notes: true, size: 'compacte'}); paper = pSongHTML(s, 0); Object.keys(printOpts).forEach(k => delete printOpts[k]); Object.assign(printOpts, keep); } catch (e) { paper = ''; }
+  o.querySelector('.dp-b').innerHTML = `<div class="dvv-vh">${dsPoch(s.title, 64, 12)}<span class="dvv-vht"><b>${esc(s.title || 'Sans titre')}</b><small>${esc(s.artist || '')}</small></span><button type="button" class="ko-fm" onclick="koMore('${n}',${fi})" aria-label="Signaler ou bloquer">${koIc('dots', 20)}</button></div>
+    <div class="dvv-au ko-go" role="link" tabindex="0" onclick="if(!event.target.closest('button')){dpClose($('ko-fiche'));koProf('${n}')}">${dvvAv(u, 40)}<span class="dvv-aut"><b>${esc(n)}</b><small>sa fiche, sans ses prises</small></span>${koBtn(u, true)}</div>
+    <div class="ko-paper"><div class="pg pf-app pf2 ck1-pg2">${paper}</div></div>
+    <div class="ds-act dvv-dock ko-dock"><button type="button" class="ds-add" id="ko-add" onclick="koAdd()">${DVV_CARNET}Ajouter à mon carnet</button></div>`;
+  const box = o.querySelector('.ko-paper'), pg = box && box.firstElementChild; if (pg) { const w = pg.offsetWidth; pg.style.zoom = w ? Math.min(1, box.clientWidth / w) : 1; }
+}
+async function koAdd() { const src = KO.sheet; if (!src) return; const s = sheetClean(src), now = Date.now(); s.id = uid(); s.createdAt = now; s.updatedAt = now; s.media = []; s.de = koPs(KO.from);
+  sheets.push(s); await DB.put('sheets', s); mes('fiche_ami_ajoutee'); const b = $('ko-add'); if (b) { b.disabled = true; b.innerHTML = DVV_OK + 'Dans ton carnet'; }
+  toast('Elle est dans ton carnet. Change ce que tu veux, la sienne ne bouge pas.', false, async () => { sheets = sheets.filter(z => z.id !== s.id); await DB.del('sheets', s.id); const b2 = $('ko-add'); if (b2) { b2.disabled = false; b2.innerHTML = DVV_CARNET + 'Ajouter à mon carnet'; } }); }
+
+/* ── Privée / Amis / Publique : la pastille sous le titre de la fiche (elle ouvre trois lignes expliquées) ── */
+const KO_V = {prv: ['lock', 'Privée', 'Dans ton carnet seulement'], ami: ['ami', 'Amis', 'Tes amis la voient sur ton profil'], pub: ['globe', 'Publique', 'Tout le monde, et dans Découvrir']};
+const koVisOf = s => s && (s.vis === 'ami' || s.vis === 'pub') ? s.vis : 'prv';
+const koVis = id => koVisOf(sheets.find(s => s.id === id));
+const koPP = id => { const v = koVis(id), V = KO_V[v]; return `<button type="button" class="ko-pp ${v}" data-kv="${id}" aria-label="${V[1]} : toucher pour changer"><span class="k">${koIc(V[0], 15)}</span>${V[1]}<svg class="ds-i ko-ch" width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`; };
+function koVisAsk(id) { if (!koNeed(() => koVisAsk(id))) return; const v = koVis(id);
+  dpOpen('ko-vis', `<h2 class="ko-t2">Qui voit cette fiche ?</h2>${Object.keys(KO_V).map(k => `<button type="button" class="ko-row ko-vr${k === v ? ' on' : ''}" onclick="dpClose($('ko-vis'));koVisSet('${id}','${k}')"><span class="k">${koIc(KO_V[k][0], 18)}</span><span><b>${KO_V[k][1]}</b><small>${KO_V[k][2]}</small></span>${k === v ? koIc('ok', 18) : ''}</button>`).join('')}<p class="ko-tn">Tes prises ne partent pas avec elle.</p>`, 'ko-sheet'); }
+async function koVisSet(id, v) { const s = sheets.find(x => x.id === id); if (!s || koVisOf(s) === v) return;
+  if (v === 'prv') delete s.vis; else s.vis = v; s.updatedAt = Date.now(); await DB.put('sheets', s); mes('fiche_vis', v);
+  document.querySelectorAll('[data-kv="' + id + '"]').forEach(x => { const t = document.createElement('div'); t.innerHTML = koPP(id); x.replaceWith(t.firstChild); }); if ($('ko-pub')) koPubFill();
+  toast(v === 'pub' ? 'Tout le monde peut la voir. Tes prises restent sur ton téléphone.' : v === 'ami' ? 'Tes amis la voient sur ton profil.' : 'Elle est de nouveau privée.'); }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-kv]'); if (!b) return; e.stopPropagation(); e.preventDefault(); koVisAsk(b.dataset.kv); }, true);
+{ const _h = flrHead; flrHead = function (s) { const x = _h.apply(this, arguments); try { const t = document.querySelector('#flr-head .flr-ht'); if (t && koOn() && s && s.id && sheets.some(z => z.id === s.id) && !t.querySelector('[data-kv]')) t.insertAdjacentHTML('beforeend', koPP(s.id)); } catch (e) {} return x; }; }
+/* ce qui part : la fiche sans ses prises, sans sa photo de pochette */
+function koStrip(s) { const c = JSON.parse(JSON.stringify(s)); delete c.media; delete c.xcal; delete c.vis; delete c.afinir; delete c.de; if (c.song) { delete c.song.ph; }
+  (c.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); c._acc = dvvChords(s).slice(0, 12); c._cle = moKey(s.title || '', s.artist || ''); return c; }
+function koQueue(id) { if (!koOn()) return; KO.q[id] = 1; LS.set('gms_ko_q', KO.q); clearTimeout(KO.ft); KO.ft = setTimeout(koFlush, 1500); }
+async function koFlush() {
+  if (!koReady() || KO.fl) return; KO.fl = true;
+  for (const id of Object.keys(KO.q)) { const s = sheets.find(x => x.id === id), v = koVisOf(s);
+    try { if (v === 'prv') { if (KO.pub[id]) await koRpc('fiche_partager', {p_id: id, p_vis: 'prv', p_contenu: null}); delete KO.pub[id]; }
+      else { const c = koStrip(s); if (JSON.stringify(c).length > 380000) { toast('Cette fiche est trop lourde pour être partagée.', true); delete s.vis; await DB.put('sheets', s); } else { await koRpc('fiche_partager', {p_id: id, p_vis: v, p_contenu: c}); KO.pub[id] = v; } }
+      delete KO.q[id];
+    } catch (e) { if (e && e.status >= 400 && e.status < 500 && e.status !== 401 && e.status !== 408 && e.status !== 429) delete KO.q[id]; else break; } }
+  KO.fl = false; koSave();
+}
+{ const _put = DB.put, _del = DB.del;
+  DB.put = function (store, v) { const r = _put.apply(DB, arguments); try { if (store === 'sheets' && v && v.id && (koVisOf(v) !== 'prv' || KO.pub[v.id])) koQueue(v.id); } catch (e) {} return r; };
+  DB.del = function (store, key) { const r = _del.apply(DB, arguments); try { if (store === 'sheets' && key && KO.pub[key]) koQueue(key); } catch (e) {} return r; }; }
+window.addEventListener('online', () => { koFlush(); });
+/* déconnexion : plus rien des amis sur ce téléphone ; un autre compte repart de zéro */
+{ const _f = sbForget; sbForget = function () { KO.me = null; KO.amis = []; KO.pub = {}; KO.q = {}; KO.t = 0; KO.lien = {}; koSave(); LS.set('gms_ko_ph', ''); return _f.apply(this, arguments); }; }
+
+/* ── mon Profil : mes badges, mes amis, mon profil public ── */
+function koMine() {
+  const pb = $('plus-body'); if (!pb) return; const cv = pb.querySelector('.pf-cover'), l = koBMine();
+  if (cv) { const bd = cv.querySelector('.pf-bdg'); if (bd && !bd.classList.contains('ko-b1') && !bd.classList.contains('ko-b0')) bd.outerHTML = koBStrip(l, koBShown(l), '@me'); }
+  const st = pb.querySelector('.pf-st'); if (st) st.textContent = st.textContent.replace(/\d+ badges?$/, koPl(l.length, 'badge'));
+  const ch = pb.querySelector('.pf-chips'); if (!ch || !koOn()) return;
+  let r = pb.querySelector('.ko-me'); if (!r) { r = document.createElement('div'); r.className = 'ko-me'; ch.after(r); }
+  const fr = koFr(), inc = koInc();
+  r.innerHTML = (cv ? '' : `<div class="ko-mb">${koBStrip(l, koBShown(l), '@me')}</div>`) + `<button type="button" class="ko-mf" onclick="koList()"><span class="ko-stk">${fr.slice(0, 3).map(u => dvvAv(u, 28)).join('')}</span><b>${koReady() ? koPl(fr.length, 'ami') : 'Mes amis'}</b>${inc.length ? `<i class="ko-n">${inc.length}</i>` : ''}</button><button type="button" class="ko-mf ko-mp" onclick="koPubOpen()">${koIc('eye', 20)}<b>Mon profil public</b>${dsIc('rt', 14)}</button>`;
+}
+{ const _p = pfRender; pfRender = function () { const x = _p.apply(this, arguments); try { koMine(); koLoad(); } catch (e) { console.error(e); } return x; }; }
+function koRow(u, right, sub) { return `<div class="ko-u" role="button" tabindex="0" onclick="if(!event.target.closest('button'))koProf('${u.n}')">${dvvAv(u, 44)}<span class="ko-ut"><b>${esc(u.n)}</b><small>${sub || koPl(u.nf, 'fiche')}</small></span>${right}</div>`; }
+const koReq = u => `<div class="ko-rq">${koRow(u, `<span class="ko-yn"><button type="button" class="ko-acc" onclick="koAns('${u.n}',1)">${koIc('ok', 16)}Accepter</button><button type="button" class="ko-no" onclick="koAns('${u.n}',0)" aria-label="Refuser">${koIc('x', 16)}</button></span>`, 'veut être ton ami')}</div>`;
+const KO_URL = 'https://lulu08-g.github.io/Guitare-Project-Lulu/';
+const koInvB = () => `<button type="button" class="ko-ivp" onclick="koInvite()">${koIc('link', 16)}Inviter</button>`;
+async function koInvite() { if (!koNeed(koInvite)) return; const url = KO_URL + '?ami=' + KO.me.pseudo, text = 'Retrouve-moi sur Médi, mon carnet de guitare : ' + KO.me.pseudo; mes('ami_invite');
+  try { if (navigator.share) { await navigator.share({title: 'Médi', text, url}); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + ' ' + url); toast('Ton lien est copié. Colle-le où tu veux.'); } catch (e) { toast(url); } }
+function koFindIn(id, fill) { clearTimeout(KO.st); const q = (($(id) || {}).value || '').toLowerCase().replace(/[^a-z0-9._]/g, ''); KO.fq = q; if (q.length < 2) { KO.find = null; window[fill](); return; }
+  KO.st = setTimeout(async () => { try { const l = await koRpc('profils_chercher', {p_q: q}); if (KO.fq === q) { KO.find = (Array.isArray(l) ? l : []).map(koU).filter(u => u.n); window[fill](); } } catch (e) {} }, 350); }
+const koQH = (id, fill) => `<label class="ko-q">${dsIc('search', 18)}<input type="search" id="${id}" placeholder="Chercher un pseudo" autocomplete="off" autocapitalize="none" oninput="koFindIn('${id}','${fill}')"></label>`;
+const koFound = () => KO.find.length ? KO.find.map(u => koRow(u, koBtn(u, true))).join('') : `<p class="pf-empty">Personne avec ce pseudo. Envoie-lui ton lien avec « Inviter ».</p>`;
+function koList() { if (!koNeed(koList)) return; KO.find = null; dpOpen('ko-list', `<div class="ko-hr"><h2 class="ko-t1">Mes amis</h2>${koInvB()}</div>${koQH('ko-lq', 'koListFill')}<div id="ko-lb"></div>`, 'mp-full ko-list'); koListFill(); koLoad(); }
+function koListFill() { const b = $('ko-lb'); if (!b) return; if (KO.find) { b.innerHTML = koFound(); return; } const fr = koFr(), inc = koInc(), out = KO.amis.map(koU).filter(u => u.n && u.lien === 'envoyee');
+  b.innerHTML = (inc.length ? `<h3 class="ko-h">Demandes <i class="ko-n">${inc.length}</i></h3>` + inc.map(koReq).join('') : '') + `<h3 class="ko-h">Mes amis · ${fr.length}</h3>` + (fr.length ? fr.map(u => koRow(u, dsIc('rt', 14), u.der ? `a partagé « ${esc(u.der.titre)} »` : '')).join('') : `<p class="pf-empty">Pas encore d’ami ici. Cherche un pseudo, ou envoie ton lien.</p>`)
+    + (out.length ? `<h3 class="ko-h">Demandes envoyées</h3>` + out.map(u => koRow(u, koBtn(u, true))).join('') : '') + `<button type="button" class="ko-lk ko-blk" onclick="koBlocked()">Personnes bloquées</button>`; }
+
+/* ── mon profil public : ce que voient les autres ── */
+function koPubOpen() { if (!koNeed(koPubOpen)) return; dpOpen('ko-pub', '<div id="ko-pubb"></div>', 'mp-full ko-prof ko-pub'); koPubFill(); koProfSync(); }
+function koPubFill() {
+  const b = $('ko-pubb'); if (!b) return;
+  const P = pfGet(), me = mpMe(), all = sheets.slice().sort((a, c) => (a.title || '').localeCompare(c.title || '')), G = k => all.filter(s => koVisOf(s) === k), A = G('pub'), F = G('ami'), Z = G('prv'), l = koBMine(), top = koBShown(l);
+  const row = s => `<div class="ko-fi ko-my">${dsPoch(s.title, 56, 12)}<span><b>${esc(s.title || 'Sans titre')}</b><small>${esc(s.artist || '')}</small></span>${koPP(s.id)}</div>`;
+  b.innerHTML = `<div class="ko-say">${mediSVG('neutre', {size: 44})}<p>Voilà ce que voient les autres. Tes prises ne sortent pas de ton téléphone.</p></div>
+    <section class="pf-cover p1 ko-cv" style="--tint:${me.col}"><div class="pf-ch"><span class="pf-medi">${mpSVG(me, 104, {anim: 1})}</span><div class="pf-id"><h2 class="pf-nm">${esc(KO.me.pseudo)}</h2><p class="ko-bio">${esc(P.bio || '')}</p><small class="pf-st">${koPl(A.length + F.length, 'fiche')} · ${koPl(koFr().length, 'ami')}</small></div></div></section>
+    <button type="button" class="ko-bl" onclick="koBAll('@me')"><b>Badges montrés</b><span>${top.map(x => koBdg(x, 42)).join('')}</span><i>Choisir</i>${dsIc('rt', 13)}</button>
+    <h3 class="ko-h">${koIc('globe', 15)} Pour tout le monde · ${A.length}</h3><div class="ko-fl">${A.map(row).join('') || '<p class="pf-empty">Aucune fiche publique pour l’instant.</p>'}</div>
+    <h3 class="ko-h">${koIc('ami', 15)} Pour tes amis · ${F.length}</h3><div class="ko-fl">${F.map(row).join('') || '<p class="pf-empty">Aucune fiche réservée à tes amis.</p>'}</div>
+    <h3 class="ko-h ko-dim">${koIc('lock', 15)} Dans ton carnet seulement · ${Z.length}</h3><div class="ko-fl ko-prv">${Z.map(row).join('')}</div>
+    <button type="button" class="ko-lk ko-blk" onclick="koRules()">Les règles du partage</button>`;
+}
+
+/* ── le Hub : m'enregistrer, mes prises en rangée, mes amis ── */
+function koKFill() { const ks = $('ko-ks'); if (!ks) return; const rd = String(koReady());
+  if (ks.dataset.r !== rd) { ks.dataset.r = rd; ks.innerHTML = `<h3 class="ko-h">Mes amis<span class="sp"></span>${koReady() ? koInvB() : ''}</h3>${koReady() ? koQH('ko-kq', 'koKFill') : ''}<div id="ko-kb"></div>`; }
+  const b = $('ko-kb'); if (!b) return;
+  if (!koIn()) { b.innerHTML = `<div class="ko-say">${mediSVG('content', {size: 44})}<p>Retrouve tes amis guitaristes ici, et les fiches qu’ils partagent.</p></div><button type="button" class="mp-btn" onclick="koNeed(koPaint)">Me connecter</button>`; return; }
+  if (!KO.me) { b.innerHTML = `<div class="ko-say">${mediSVG('content', {size: 44})}<p>Il te faut un pseudo pour que tes amis te trouvent.</p></div><button type="button" class="mp-btn" onclick="koNeed(koPaint)">Choisir mon pseudo</button>`; return; }
+  if (KO.find) { b.innerHTML = koFound(); return; }
+  const fr = koFr(), inc = koInc(), der = fr.filter(u => u.der).slice(0, 4);
+  b.innerHTML = (fr.length ? `<div class="ko-tls">${fr.map(u => `<button type="button" class="ko-tile" onclick="koProf('${u.n}')">${dvvAv(u, 46)}<b>${esc(u.n)}</b><small>${koPl(u.nf, 'fiche')}</small></button>`).join('')}</div>` : '<p class="pf-empty">Pas encore d’ami ici. Cherche un pseudo, ou envoie ton lien.</p>')
+    + (inc.length ? `<h3 class="ko-h ko-h2">Demandes <i class="ko-n">${inc.length}</i></h3>` + inc.map(koReq).join('') : '')
+    + (der.length ? `<h3 class="ko-h ko-h2">Leurs dernières fiches</h3><div class="ko-nv">${der.map(u => koFi(u.n, u.der, `<span class="ko-cw">${dvvAv(u, 28)}</span>`)).join('')}</div>` : '');
+}
+function koAllTakes() { const h = $('ko-kall'); if (!h) return; const o = dpOpen('ko-takes', '<h2 class="ko-t1">Mes prises</h2><div id="ko-tk"></div>', 'mp-full ko-list'); const t = $('ko-tk'); while (h.firstChild) t.appendChild(h.firstChild);
+  new MutationObserver((m, ob) => { if (!document.body.contains(o)) { ob.disconnect(); try { if (curView === 'cof') cofRender(); } catch (e) {} } }).observe(document.body, {childList: true}); }
+function koCof() {
+  const body = $('cof-body'); if (!body || body.querySelector('#ko-kp')) return;
+  if ($('ko-tk')) return;   // « Tout voir » est ouvert : la liste complète y vit
+  ['.cc1-sum', '.cof-tools'].forEach(q => { const e = body.querySelector(q); if (e) e.remove(); });
+  const rec = body.querySelector('.cof-rec'); if (!rec) return; const all = cofAll();
+  const full = document.createElement('div'); full.id = 'ko-kall'; ['.cv-bar', '.cc1-flt', '#cc1-list'].forEach(q => { const e = body.querySelector(q); if (e) full.appendChild(e); });
+  const kp = document.createElement('div'); kp.id = 'ko-kp';
+  const more = all.length > 3 ? `<button type="button" class="ko-all" onclick="koAllTakes()">Tout voir · ${all.length}${dsIc('rt', 13)}</button>` : '';
+  kp.innerHTML = `<h3 class="ko-h">Mes prises<span class="sp"></span>${more}</h3><div class="ko-kr">${all.slice(0, 8).map(o => `<button type="button" class="ko-kt" onclick="cofTake('${o.s.id}','${o.m.id}',this)"><span class="fp-th au poch c${fpPochC(o.m)}">${fpPochSVG(o.m)}<span class="fp-du">${cc1Dur(o.m)}</span></span><b>${esc(o.m.name || (o.m.kind === 'video' ? 'Ma vidéo' : 'Mon audio'))}</b></button>`).join('') || '<p class="pf-empty">Ta première prise arrivera ici.</p>'}</div>`;
+  full.style.display = 'none'; kp.appendChild(full); rec.after(kp);
+  if (koOn()) { const ks = document.createElement('div'); ks.id = 'ko-ks'; kp.after(ks); KO.find = null; koKFill(); koLoad(); }
+}
+{ const _r = cofRender; cofRender = function () { const x = _r.apply(this, arguments); try { koCof(); } catch (e) { console.error(e); } return x; }; }
+
+/* ── l'onglet : « Hub », le logo aux deux Médi ; accordeur et métronome écrits dans la ligne du titre ── */
+const KO_HBM = 'M12 20.5c-.9 0-6.5-6.4-6.9-10.1C4.7 6.7 7.9 4 12 4s7.3 2.7 6.9 6.4c-.4 3.7-6 10.1-6.9 10.1z';
+const KO_HUB = f => `<g class="hb-b"><g transform="translate(8 11) rotate(-16) scale(.7) translate(-12 -12)"><path class="${f ? 'fl dim' : ''}" d="${KO_HBM}"/>${f ? '' : '<path d="M10.2 9v2.6M14.2 9v2.6" stroke-width="2.6"/>'}</g></g><g class="hb-f"><g transform="translate(15 13) rotate(8) scale(.8) translate(-12 -12)"><path class="${f ? 'fl ed' : 'bgf'}" d="${KO_HBM}"/><path class="${f ? 'inks' : ''}" d="M10.2 9v2.6M14.2 9v2.6" stroke-width="2.7"/></g></g>`;
+function koHub() {
+  VIEW_TITLE.cof = 'Hub'; COF_BOX.title = 'Hub';
+  const b = $('tb-train'); if (b) { const sv = b.querySelectorAll('svg'), sp = b.querySelector('span'); if (sp) sp.textContent = 'Hub'; if (sv[0]) sv[0].innerHTML = KO_HUB(0); if (sv[1]) sv[1].innerHTML = KO_HUB(1); }
+  const n = $('nl-train'); if (n) { const sv = n.querySelector('svg'); if (sv) sv.innerHTML = KO_HUB(0); if (n.lastChild && n.lastChild.nodeType === 3) n.lastChild.textContent = 'Hub'; }
+  const t = document.querySelector('.nav-tools'); if (t && !t.querySelector('.ko-top')) t.insertAdjacentHTML('beforeend', `<span class="ko-top"><button type="button" class="ko-tl" onclick="go('tuner')">${FH_TUN}Accordeur</button><button type="button" class="ko-tl" onclick="cofMetro()">${FH_MET()}Métronome</button></span>`);
+}
+{ const _pb = pbTab; pbTab = function () { _pb.apply(this, arguments); try { koHub(); } catch (e) {} }; }
+try { koHub(); } catch (e) {}
+
+/* ── Découvrir : les versions publiques des autres sur la page d'un morceau ; l'ami derrière un lien d'invitation ── */
+{ const _o = dvvOpen; dvvOpen = function (i) { const v = DVV_REG.get(i); if (v && v.kind === 'ko') return koFiche(v.who.n, koReg(v.fid)); return _o.apply(this, arguments); }; }
+{ const _s = dvvSong; dvvSong = function (s) { const x = _s.apply(this, arguments); try { koSong(s.k || moKey(s.t, s.a)); } catch (e) {} return x; }; }
+async function koSong(sk) { if (!koReady() || !sk) return; let l; try { l = await koRpc('fiches_du_morceau', {p_cle: sk}); } catch (e) { return; }
+  if (DVV.sk !== sk || !$('dvv-list') || !Array.isArray(l) || !l.length) return;
+  l.forEach(r => { const f = koFC(r), n = koPs(r.pseudo); if (f && n && !DVV.vers.some(v => v.kind === 'ko' && v.fid === f.id && v.who.n === n)) DVV.vers.push({kind: 'ko', who: {n, st: koSt(r.medi)}, fid: f.id, ti: 'La version de ' + n, sub: f.artiste, ch: f.ch, lk: 0, pr: 0}); });
+  const so = document.querySelector('#ds-song .dvv-soon'); if (so) so.remove(); dvvList(); }
+function koBoot() {
+  try { const a = koPs((new URLSearchParams(location.search).get('ami') || '').toLowerCase()); if (a) { LS.set('gms_ko_inv', a); history.replaceState(null, '', location.pathname); } } catch (e) {}
+  if (!koOn()) return; koLoad(2).then(() => { const a = LS.get('gms_ko_inv', ''); if (a) { LS.set('gms_ko_inv', ''); koProf(a); } });
+}
+setTimeout(koBoot, 1800);
+/* les partages comptent pour un badge */
+{ const _s = shSend; shSend = async function () { const r = await _s.apply(this, arguments); try { if (r !== false) LS.set('gms_npart', (+LS.get('gms_npart', 0) || 0) + 1); } catch (e) {} return r; }; }
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });
