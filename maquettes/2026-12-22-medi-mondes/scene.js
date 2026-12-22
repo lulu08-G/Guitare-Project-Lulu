@@ -64,12 +64,12 @@ function dessineGrains(x, d, L, t, dt, z, k) {
 }
 const _img = {};   // les calques de Médi, gardés (une image par état)
 const garde = (cle, f) => { if (_img[cle] == null) { const s = f(); _img[cle] = s ? uri(s) : ''; const L = Object.keys(_img); if (L.length > 260) L.slice(0, 80).forEach(k => delete _img[k]); } return _img[cle]; };
-const cleSt = st => [st.col, st.col2, st.mot, st.hat, st.out, st.acc, st.mat].join('|');
+const cleSt = st => st.leg ? 'leg ' + st.leg : [st.col, st.col2, st.mot, st.hat, st.out, st.acc, st.mat].join('|');
 const TOUS = new Set(); let _t0 = 0;
 class Monde {
   constructor(el, st, o = {}) {
     this.el = el; this.o = Object.assign({sol: .6, k: 1}, o); this.st = {}; this.cam = {x: 0, y: 0, z: 1}; this.par = [0, 0]; this.vise = [0, 0]; el.classList.add('md'); if (o.fixe) el.classList.add('fixe');
-    el.innerHTML = '<div class="md-cam"><div class="md-loin"></div><div class="md-mil"></div><canvas class="md-vol"></canvas><div class="md-med"><i class="md-omb"></i><div class="md-corps"><img class="md-aur" alt=""><img class="md-arr" alt=""><svg class="md-hum" viewBox="' + VB.join(' ') + '" aria-hidden="true"></svg><img class="md-dev" alt=""></div></div><canvas class="md-vol2"></canvas><div class="md-dvt"></div></div><i class="md-bas"></i>';
+    el.innerHTML = '<div class="md-cam"><div class="md-loin"></div><div class="md-mil"></div><canvas class="md-vol"></canvas><div class="md-med"><i class="md-omb"></i><div class="md-corps"><img class="md-aur" alt=""><svg class="md-l1 lv" viewBox="' + VB.join(' ') + '" aria-hidden="true"></svg><img class="md-arr" alt=""><svg class="md-hum" viewBox="' + VB.join(' ') + '" aria-hidden="true"></svg><svg class="md-l2 lv" viewBox="' + VB.join(' ') + '" aria-hidden="true"></svg><img class="md-dev" alt=""></div></div><canvas class="md-vol2"></canvas><div class="md-dvt"></div></div><i class="md-bas"></i>';
     this.q = s => el.querySelector(s); this.actif = o.actif !== false; this.mesure(); this.set(st, {net: 1}); TOUS.add(this);
     if (!o.fixe) { this._mv = e => { const r = el.getBoundingClientRect(); this.vise = [((e.clientX - r.left) / r.width - .5) * 2, ((e.clientY - r.top) / r.height - .5) * 2]; }; el.addEventListener('pointermove', this._mv); }
   }
@@ -83,16 +83,18 @@ class Monde {
     this.zT = {x: 0, y: 0, w: w / s, h: Math.min(h, this.solY + 150 * s) / s}; this.zM = {m: 1, x: w / 2 / s, y: this.solY / s - 108 * o.k, w: 158 * o.k, h: 140 * o.k}; this.gr = null;
   }
   set(st, o = {}) {
-    const a = this.st, n = this.st = Object.assign({}, ST0, st), M = MONDES[n.dec] || MONDES.loge, neuf = a.dec !== n.dec;
+    const a = this.st, n = this.st = enLeg(Object.assign({}, ST0, st)), M = MONDES[n.dec] || MONDES.loge, neuf = a.dec !== n.dec; if (a.leg !== n.leg) this.el.classList.remove('pouv');
     if (neuf) { const P = plansDe(n.dec); ['loin', 'milieu', 'devant'].forEach((k, i) => { const e = this.q(['.md-loin', '.md-mil', '.md-dvt'][i]), im = new Image(); im.alt = ''; im.src = P[k]; if (o.net) { e.innerHTML = ''; e.appendChild(im); return; } im.className = 'va'; e.appendChild(im); const f = () => { requestAnimationFrame(() => im.classList.remove('va')); setTimeout(() => { while (e.firstChild !== im && e.firstChild) e.firstChild.remove(); }, 460); }; im.decode ? im.decode().then(f, f) : f(); }); this.el.style.setProperty('--sol', M.sol); this.el.style.setProperty('--bord', M.bord); this.dv = VOLE[M.part]; this.gr = null; }
     if (o.nu) { this.q('.md-med').style.opacity = 0; } else this.q('.md-med').style.opacity = 1;
     if (neuf || cleSt(a) !== cleSt(n)) { const w = 720, c = cleSt(n) + '|' + n.dec, t = this._tour = (this._tour || 0) + 1, A = new Image(), D = new Image(), u = garde('a' + c, () => svgArriere(n, w, M)), v = garde('d' + c, () => svgDevant(n, w, M)); A.src = u; D.src = v || u;
       const f = () => { if (t !== this._tour) return; this.q('.md-arr').src = u; const d = this.q('.md-dev'); d.style.visibility = v ? '' : 'hidden'; if (v) d.src = v; }; if (o.net) f(); else Promise.all([A, D].map(i => i.decode ? i.decode().catch(() => 0) : 0)).then(f); }
+    if (a.leg !== n.leg) { this.q('.md-l1').innerHTML = legDos(n); this.q('.md-l2').innerHTML = legDev(n); this.el.classList.toggle('leg-f', !!(n.leg && LEG[n.leg].flotte)); }
     if (a.aura !== n.aura || o.net) { const s = garde('u' + n.aura, () => svgAura(n, 600)), e = this.q('.md-aur'); e.style.visibility = s ? '' : 'hidden'; if (s) e.src = s; this.da = AURAS[n.aura]; this.ga = null; }
     if (a.eye !== n.eye || a.col !== n.col || a.mat !== n.mat || o.net) { const s = this.q('.md-hum'); s.innerHTML = humSVG(n.eye, n); if (a.eye !== n.eye) { const c = this.q('.md-corps'); c.className = 'md-corps mv-' + (HUM[n.eye] || HUM.cl).mv; if (!o.net) { s.classList.remove('neuf'); void s.getBoundingClientRect(); s.classList.add('neuf'); } } s.classList.toggle('vif', !this.o.fixe && !CALME); }
     if (o.geste) this.geste(o.geste);
   }
   geste(g) { const e = this.q('.md-med'); e.classList.remove('g-saut', 'g-hop', 'g-entre', 'g-tour'); void e.offsetWidth; e.classList.add('g-' + g); }
+  pouvoir() { const l = LEG[this.st.leg]; if (!l) return this.geste('saut'); this.geste('hop'); const e = this.el; e.classList.remove('pouv'); void e.offsetWidth; e.dataset.l = l.id; e.classList.add('pouv'); clearTimeout(this._p); const A = {phenix: 'flammes', etoiles: 'meteores', dragon: 'braises', foudre: 'etincelles', kintsugi: 'poussiere', automate: 'copeaux', vitrail: 'confettis', revenant: 'lucioles'}; this.da = AURAS[A[l.id]]; this.ga = null; this._p = setTimeout(() => { e.classList.remove('pouv'); this.da = AURAS[this.st.aura]; this.ga = null; }, 2200); }
   sol(v) { this.el.classList.add('bouge'); this.o.sol = v; this.mesure(); clearTimeout(this._b); this._b = setTimeout(() => this.el.classList.remove('bouge'), 460); }
   camera(x, y, z) { this.cam = {x, y, z}; }
   pas(t, dt) {
@@ -117,12 +119,13 @@ function affiche(st, o = {}) {   // un monde immobile qui remplit son cadre (o.s
   const P = plansDe(st.dec), M = MONDES[st.dec], c = cleSt(st) + '|' + st.dec;
   return `<span class="af" style="--sol:${M.sol};--af-y:${o.sol || .8};--af-k:${o.k || 1}"><img src="${P.loin}" alt=""><img src="${P.milieu}" alt="">${o.vide ? '' : `<span class="af-m">${mediFixe(st, 420, M, c)}</span>`}<img src="${P.devant}" alt=""></span>`;
 }
-function mediFixe(st, w, L, c) { c = c || cleSt(st); const v = garde('d' + c, () => svgDevant(st, 720, L)), u = garde('u' + st.aura, () => svgAura(st, 600)); return `<span class="mf">${u ? `<img src="${u}" alt="">` : ''}<img src="${garde('a' + c, () => svgArriere(st, 720, L))}" alt=""><svg viewBox="${VB.join(' ')}" aria-hidden="true">${humSVG(st.eye, st)}</svg>${v ? `<img src="${v}" alt="">` : ''}</span>`; }
+function mediFixe(st, w, L, c) { st = enLeg(st); c = c || cleSt(st); const v = garde('d' + c, () => svgDevant(st, 720, L)), u = garde('u' + st.aura, () => svgAura(st, 600)); const V = `viewBox="${VB.join(' ')}" aria-hidden="true"`; return `<span class="mf">${u ? `<img src="${u}" alt="">` : ''}${st.leg ? `<svg ${V}>${legDos(st)}</svg>` : ''}<img src="${garde('a' + c, () => svgArriere(st, 720, L || (st.leg && MONDES['l_' + st.leg])))}" alt=""><svg viewBox="${VB.join(' ')}" aria-hidden="true">${humSVG(st.eye, st)}</svg>${st.leg ? `<svg ${V}>${legDev(st)}</svg>` : ''}${v ? `<img src="${v}" alt="">` : ''}</span>`; }
 const VISAGE = '10 2 196 208';
 function vignette(p, st, creux) {
   const k = p.k, v = p.v;
   if (k === 'eye') { const c = st.mat && MATS[st.mat] && MATS[st.mat].g ? MATS[st.mat].g[1][1] : st.col; return `<svg class="vg vg-hum" viewBox="${VISAGE}" aria-hidden="true"><g transform="${ROT}"><path d="${MP_BODY}" transform="translate(5 3)" fill="${creux ? '#0c0a10' : ombre(c)}"/><path d="${MP_BODY}" fill="${creux ? '#24212b' : c}"/>${creux ? '' : `<path d="M34 60Q36 34 62 25" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".6"/>`}</g>${humSVG(v, creux ? Object.assign({}, st, {col: '#3a3640', mat: ''}) : st)}</svg>`; }
   if (k === 'hat' || k === 'out' || k === 'acc') return v ? `<img class="vg" loading="lazy" src="${garde('p' + p.id + (creux ? 'x' : ''), () => svgPiece(k, v, 220, {creux}))}" alt="">` : RIEN;
+  if (k === 'leg') return v ? `<span class="vg vg-leg">${mediFixe(Object.assign({}, ST0, {leg: v, eye: st.eye}), 300)}</span>` : RIEN;
   if (k === 'dec') return `<span class="vg vg-dec">${affiche(Object.assign({}, ST0, {dec: v}), {vide: 1})}</span>`;
   if (k === 'aura') return v ? `<img class="vg" src="${auraVig(v)}" alt="">` : RIEN;
   const s = Object.assign({}, ST0, k === 'col' ? {col: v} : k === 'mat' ? {mat: v, col: st.col} : {mot: v, col: st.col, col2: st.col2 || '#ff8a2a'});

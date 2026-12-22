@@ -1,0 +1,11 @@
+/* ═══════ DANS L'APPLI : de vraies captures, trois façons de montrer ton Médi en petit ═══════ */
+const DA_N = [['plat', 'À plat', 'Comme aujourd’hui.'], ['vol', 'En volume', 'Tout entier, avec ses objets.'], ['tete', 'Cadré', 'En volume, juste la tête et le chapeau.']];
+function dansapp(el) {
+  let m = 'tete'; el.className += ' dap'; const st = COFFRET('pirate').st, px = (w, s) => `<span style="width:${w}px;height:${w}px">${s}</span>`;
+  el.innerHTML = `<div class="haut" style="position:fixed">${rond('ret', 'ret', 'Retour')}</div><div class="t"><h1>Dans l’appli</h1></div><div class="tg" role="tablist"></div><p class="dq"></p><div class="pres"></div><div class="ecrs">${(CAPT['disc-tete'] ? ['disc', 'vers'] : []).map(n => `<div class="ecn">${DA_N.map(([k]) => `<img data-m="${k}" src="${CAPT[n + '-' + k]}" alt="">`).join('')}</div>`).join('')}</div><h2>Le même, partout</h2><div class="tai">
+   <div>${px(34, tete(st))}<b>Une liste</b></div><div>${px(58, tete(st))}<b>Une fiche</b></div><div>${px(118, mediFixe(st, 300))}<b>Son profil</b></div></div><div class="gd">${affiche(st, {sol: .8, k: 1})}<b class="omb">Chez toi : son monde entier</b></div><p class="dq fin_">Le Médi orange qui te parle reste à plat. C’est la voix de l’appli.</p>`;
+  const f = () => { $('.tg', el).innerHTML = DA_N.map(([k, n]) => `<button data-m="${k}" class="${k === m ? 'on' : ''}">${n}</button>`).join(''); $('.dq', el).textContent = DA_N.find(a => a[0] === m)[2]; const V = s => m === 'plat' ? `<span class="tet pl_"><span class="mf"><img src="${uri(svgPlat(s, 300))}" alt=""></span></span>` : m === 'vol' ? `<span class="tet pl_">${mediFixe(s, 300)}</span>` : tete(s); $('.pres', el).innerHTML = [COFFRET('pirate').st, PACK('volcan').st, COFFRET('sorcier').st].map(s => `<span>${V(s)}</span>`).join(''); $$('.ecn img', el).forEach(i => i.classList.toggle('on', i.dataset.m === m)); }; f();
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) return va('accueil'); if (b.dataset.m) { m = b.dataset.m; vibre(8); f(); } };
+}
+/* en petit : la tête et le chapeau, sans l'objet ni l'aura */
+const tete = st => `<span class="tet">${mediFixe(Object.assign({}, st, {aura: 0, acc: DEVANT.has(st.acc) ? st.acc : ''}), 300)}</span>`;

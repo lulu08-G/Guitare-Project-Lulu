@@ -3,9 +3,9 @@ const COLS = [['Orange', '#ff8a2a'], ['Lavande', '#b9a7ff'], ['Menthe', '#7fe0c0
 const ST0 = {col: '#8fc8ff', col2: '#ff8a2a', mot: '', eye: 'cl', hat: '', out: '', acc: '', mat: '', aura: 0, dec: 'loge'};
 const PIECES = [], PAR = {};
 const P = (k, v, n, r = 'libre', x = {}) => { const p = Object.assign({id: k + ':' + v, k, v, n, r}, x); PIECES.push(p); PAR[p.id] = p; return p; };
-const DEFIS = {fiches1: ['Écris ta première fiche', 1, 1], fiches10: ['Écris 10 fiches', 6, 10], fiches25: ['Écris 25 fiches', 6, 25], prises1: ['Enregistre ta première prise', 1, 1], prises10: ['Garde 10 prises', 4, 10], prises25: ['Garde 25 prises', 4, 25], jours3: ['Joue 3 jours', 3, 3], jours7: ['Joue 7 jours', 5, 7], jours30: ['Joue 30 jours', 5, 30], acc1: ['Accorde ta guitare une fois', 1, 1], acc5: ['Accorde ta guitare 5 fois', 3, 5], acc20: ['Accorde ta guitare 20 fois', 3, 20], capo: ['Pose un capo sur une fiche', 1, 1], glisse: ['Pose un glissé sur un accord', 0, 1]};
-const K = [['eye', 'Humeur', 'humeurs'], ['col', 'Couleur', 'couleurs'], ['mat', 'Matière', 'matières'], ['mot', 'Motif', 'motifs'], ['hat', 'Tête', 'chapeaux'], ['out', 'Tenue', 'tenues'], ['acc', 'Objet', 'objets'], ['dec', 'Monde', 'mondes'], ['aura', 'Aura', 'auras']];
-const df = d => ({defi: d});
+const DEFIS = {fiches1: ['Écris ta première fiche', 1, 1], fiches10: ['Écris 10 fiches', 6, 10], fiches25: ['Écris 25 fiches', 6, 25], prises1: ['Enregistre ta première prise', 1, 1], prises10: ['Garde 10 prises', 4, 10], prises25: ['Garde 25 prises', 4, 25], jours3: ['Joue 3 jours', 3, 3], jours7: ['Joue 7 jours', 5, 7], jours30: ['Joue 30 jours', 5, 30], acc1: ['Accorde ta guitare une fois', 1, 1], acc5: ['Accorde ta guitare 5 fois', 3, 5], acc20: ['Accorde ta guitare 20 fois', 3, 20], capo: ['Pose un capo sur une fiche', 1, 1], glisse: ['Pose un glissé sur un accord', 0, 1],
+  jours100: ['Joue 100 jours', 41, 100], nuit: ['Garde 10 prises faites après 22 h', 10, 10], retour: ['Rejoue un morceau laissé trois mois', 0, 1], tempo: ['Joue 30 fois avec le métronome', 19, 30], fiches50: ['Écris 50 fiches', 27, 50]};
+const K = [['eye', 'Humeur', 'humeurs'], ['leg', 'Légende', 'légendes'], ['col', 'Couleur', 'couleurs'], ['mat', 'Matière', 'matières'], ['mot', 'Motif', 'motifs'], ['hat', 'Tête', 'chapeaux'], ['out', 'Tenue', 'tenues'], ['acc', 'Objet', 'objets'], ['dec', 'Monde', 'mondes'], ['aura', 'Aura', 'auras']];
 COLS.forEach(c => P('col', c[1], c[0]));
 P('mat', '', 'Mat', 'libre', {rien: 1}); [['ecaille', 'Écaille', 'libre', 0, 'Le médiator de ton grand-père.'], ['or', 'Doré', 'defi', 'fiches25', 'Il brille comme un premier jour.'], ['neon', 'Néon', 'defi', 'prises25', 'Pour les prises de nuit.'], ['verre', 'Transparent', 'libre', 0, 'On voit la corde à travers.']].forEach(([v, n, r, d, m]) => P('mat', v, n, r, {mot: m, defi: d || undefined}));
 P('mot', '', 'Uni', 'libre', {rien: 1}); [['ray', 'Rayures'], ['pois', 'Pois'], ['demi', 'Moitié'], ['ecl', 'Éclair'], ['chev', 'Chevrons'], ['dam', 'Damier'], ['vag', 'Vagues'], ['etl', 'Étoiles']].forEach(m => P('mot', m[0], m[1]));
@@ -24,6 +24,23 @@ P('acc', '', 'Rien', 'libre', {rien: 1});
 P('dec', 'loge', 'Ta loge', 'libre', {mot: 'Le miroir, les ampoules, le calme avant.'}); P('dec', 'chambre', 'Ta chambre', 'libre', {mot: 'Là où tout commence.'});
 P('aura', 0, 'Rien', 'libre', {rien: 1});
 [['etincelles', 'Étincelles', 'defi', 'jours3', 'Trois jours joués. Elles restent.'], ['notes', 'Notes', 'defi', 'fiches1', 'La musique commence.'], ['ondes', 'Ondes', 'defi', 'prises1', 'On t’entend.'], ['juste', 'La note juste', 'defi', 'acc1', 'Six cordes justes.'], ['harmoniques', 'Harmoniques', 'defi', 'acc20', 'Tu entends ce que les autres ratent.'], ['anneau', 'Anneau de feu', 'defi', 'jours30', 'Trente jours joués. Respect.'], ['lucioles', 'Lucioles', 'cadeau', 0, 'Elles sortent quand on joue tard.'], ['poussiere', 'Poussière de scène', 'cadeau', 0, 'Celle qui danse dans les projecteurs.']].forEach(([v, n, r, d, m]) => P('aura', v, n, r, {defi: d || undefined, mot: m}));
+
+[['marbre', 'Marbre', 'Il pèse son petit poids.'], ['jean', 'Jean', 'Avec la poche pour les médiators.'], ['ardoise', 'Ardoise', 'L’accord du jour est au tableau.'], ['papier', 'Partition', 'Personne ne sait la lire. Lui non plus.'], ['mousse', 'Mousse des bois', 'Il est resté longtemps au même endroit.'], ['rouille', 'Vieille tôle', 'Le son d’avant.'], ['velours', 'Velours', 'Le fauteuil du premier rang.']].forEach(([v, n, m]) => P('mat', v, n, 'cadeau', {mot: m}));
+[['tartan', 'Écossais', 'Il a appris la cornemuse. Une fois.'], ['leo', 'Léopard', 'Discret, comme toujours.'], ['zebre', 'Zèbre', 'Blanc rayé, ou rayé blanc.'], ['coeurs', 'Cœurs', 'C’est la saison des ballades.'], ['croches', 'Croches', 'Deux par temps.'], ['camo', 'Camouflage', 'On ne l’a pas vu arriver.'], ['cocarde', 'Cocarde', 'Vise le milieu.'], ['jacquard', 'Jacquard', 'Prêté par un grand-père.'], ['arc', 'Arc-en-ciel', 'Après la pluie, un sol majeur.'], ['coulure', 'Peinture fraîche', 'Ne pas toucher.']].forEach(([v, n, m]) => P('mot', v, n, 'cadeau', {mot: m}));
+
+/* ── les légendes : cinq se gagnent en jouant, une arrive en trois éclats au bout des tournées, deux sont en vitrine ── */
+P('leg', '', 'Aucune', 'libre', {rien: 1});
+[['revenant', 'defi', 'nuit'], ['foudre', 'eclat'], ['automate', 'defi', 'tempo'], ['etoiles', 'defi', 'fiches50'], ['phenix', 'defi', 'jours100'], ['kintsugi', 'defi', 'retour'], ['dragon', 'vit'], ['vitrail', 'vit']].forEach(([v, r, d]) => { P('leg', v, LEG[v].n, r, {mot: LEG[v].mot, defi: d, prix: r === 'vit' ? '2,99 €' : 0}); P('dec', 'l_' + v, MONDES['l_' + v].n, r, {defi: d, leg: v, mot: 'Elle vient avec sa légende.'}); });
+
+/* ── les coffrets de la vitrine : trois pièces, on voit tout avant ── */
+const COFFRETS = [
+  {id: 'pirate', nom: 'Le Pirate', mot: 'Cherche un trésor. Trouve un capo.', col: '#ff8a2a', eye: 'malin', dec: 'plage', p: [['hat', 'tricorne', 'Tricorne', 'La plume est vraie. Le crâne, non.'], ['out', 'corsaire', 'Veste de corsaire', 'Elle a vu la mer deux fois.'], ['acc', 'perroquet', 'Perroquet', 'Il ne connaît qu’un refrain.']]},
+  {id: 'sorcier', nom: 'Le Sorcier', mot: 'A transformé un fa en fa barré.', col: '#b9a7ff', eye: 'etoile', dec: 'orbite', p: [['hat', 'pointu', 'Chapeau pointu', 'Le bout pique du nez.'], ['out', 'robe', 'Robe étoilée', 'Trop longue pour la pédale.'], ['acc', 'baguette', 'Baguette', 'Pas pour la batterie.']]},
+  {id: 'detective', nom: 'Le Détective', mot: 'Enquête sur les médiators perdus.', col: '#ffb877', eye: 'pl', dec: 'toits', p: [['hat', 'enquete', 'Casquette à rabats', 'Il réfléchit mieux dessous.'], ['out', 'impair', 'Imperméable', 'Col relevé, même en juin.'], ['acc', 'grosloupe', 'Grosse loupe', 'Le coupable est sous le canapé.']]}
+];
+const COFFRET = id => COFFRETS.find(c => c.id === id);
+COFFRETS.forEach(c => { c.p.forEach(([k, v, n, m]) => P(k, v, n, 'vit', {cof: c.id, mot: m})); c.ids = c.p.map(a => a[0] + ':' + a[1]); c.prix = '0,99 €'; c.st = Object.assign({}, ST0, {col: c.col, eye: c.eye, dec: c.dec}, Object.fromEntries(c.p.map(a => [a[0], a[1]]))); });
+const legSt = v => Object.assign({}, ST0, {leg: v, dec: 'l_' + v, eye: {dragon: 'ro', phenix: 'cl', revenant: 'ro', foudre: 'pl', kintsugi: 'dodo', automate: 'ro', etoiles: 'cl', vitrail: 'cl'}[v]});
 
 /* ── les packs : un monde entier et son habitant, sept pièces ── */
 const PACKS = [
@@ -50,16 +67,14 @@ PACKS.forEach(k => {
   k.st = Object.assign({}, ST0, {col: k.col, col2: '#ff8a2a', hat: g('hat'), out: g('out'), acc: g('acc'), eye: g('eye'), aura: g('aura'), mat: k.mat || '', dec: k.id});
 });
 const PACK = id => PACKS.find(p => p.id === id);
-const ROUTE = {libre: 'Libre', defi: 'Défi', cadeau: 'Cadeau', pack: 'Pack'};
+const ROUTE = {libre: 'Libre', defi: 'Défi', cadeau: 'Cadeau', pack: 'Pack', eclat: 'Tournée', vit: 'Vitrine'};
 
 /* ── l'état (exemple : quelques défis déjà gagnés) ── */
-let E = {st: Object.assign({}, ST0, {eye: 'ro', hat: 'audio'}), inv: {}, packs: []};
-PIECES.filter(p => p.r === 'defi' && DEFIS[p.defi][1] >= DEFIS[p.defi][2]).forEach(p => E.inv[p.id] = 1); ['eye:sueur', 'hat:canard', 'aura:lucioles', 'acc:tasse', 'mot:flam'].forEach(i => E.inv[i] = 1);
+let E = {st: Object.assign({}, ST0, {eye: 'ro', hat: 'audio'}), inv: {}, packs: [], cof: [], ecl: 1, t: {n: 2, j: 11, pris: {1: 'hat:gavroche', 2: 'mot:tartan', 3: 'mat:jean'}}};
+PIECES.filter(p => p.r === 'defi' && DEFIS[p.defi][1] >= DEFIS[p.defi][2]).forEach(p => E.inv[p.id] = 1); ['eye:sueur', 'hat:canard', 'aura:lucioles', 'acc:tasse', 'mot:flam', 'hat:gavroche', 'mot:tartan', 'mat:jean', 'mat:ardoise', 'mot:coeurs', 'out:plaid'].forEach(i => E.inv[i] = 1);
 const E0 = JSON.stringify(E);
-try { const s = JSON.parse(localStorage.getItem('medi_mondes') || 'null'); if (s && s.st && MONDES[s.st.dec]) E = s; } catch (e) {}
-const sauve = () => { try { localStorage.setItem('medi_mondes', JSON.stringify(E)); } catch (e) {} };
-const aMoi = p => p.r === 'libre' || !!E.inv[p.id] || (p.pack && E.packs.includes(p.pack));
+try { const s = JSON.parse(localStorage.getItem('medi_mondes2') || 'null'); if (s && s.st && MONDES[s.st.dec]) E = s; } catch (e) {}
+const sauve = () => { try { localStorage.setItem('medi_mondes2', JSON.stringify(E)); } catch (e) {} };
+const aMoi = p => p.r === 'libre' || !!E.inv[p.id] || (p.pack && E.packs.includes(p.pack)) || (p.cof && E.cof.includes(p.cof)) || (p.r === 'eclat' && E.ecl >= 3);
 const de = k => PIECES.filter(p => p.k === k);
 const pid = (k, v) => k + ':' + v;
-const provenance = p => aMoi(p) ? (p.r === 'libre' ? 'À toi depuis le début.' : p.r === 'defi' ? 'Gagné : ' + DEFIS[p.defi][0].toLowerCase() + '.' : p.r === 'cadeau' ? 'Trouvé dans un cadeau.' : 'Dans ton pack ' + PACK(p.pack).nom + '.')
-  : p.r === 'defi' ? DEFIS[p.defi][0] + ' : tu en es à ' + DEFIS[p.defi][1] + ' sur ' + DEFIS[p.defi][2] + '.' : p.r === 'cadeau' ? 'Se cache dans un cadeau du jour.' : 'Dans le pack ' + PACK(p.pack).nom + '.';
