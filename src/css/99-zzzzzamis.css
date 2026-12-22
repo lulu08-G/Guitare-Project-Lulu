@@ -23,13 +23,16 @@
 .ko-dim{color:var(--cream3)!important}
 .ko-h{font:800 16px var(--display);color:var(--cream);margin:22px 0 10px;display:flex;align-items:center;gap:8px}
 .ko-go{cursor:pointer}
-.ko-me{display:flex;gap:10px;margin:10px 0 0}
-.ko-mf{flex:1;min-width:0;min-height:52px;border:0;border-radius:16px;background:var(--card);color:var(--cream);display:flex;align-items:center;gap:8px;padding:0 12px;cursor:pointer}
-.ko-mf b{flex:1;text-align:left;font:800 14.5px var(--display);white-space:nowrap}
+.ko-me{margin:10px 0 0;border-radius:20px;background:var(--card);overflow:hidden}
+.pf-chips+.ko-me{margin-top:-12px}
+.ko-mf{width:100%;min-height:60px;border:0;background:none;color:var(--cream);display:flex;align-items:center;gap:12px;padding:8px 16px 8px 12px;cursor:pointer;text-align:left}
+.ko-mf:active{background:var(--card2)}
+.ko-mi{flex:none;width:44px;display:flex;justify-content:center;color:var(--gold)}
+.ko-hu .bgf{fill:var(--card)}
+.ko-mt{flex:1;min-width:0}.ko-mt b{display:block;font:800 15.5px/1.2 var(--display)}.ko-mt small{display:block;margin-top:2px;font:500 12.5px/1.25 var(--sans);color:var(--cream3)}
+.ko-mf>svg:last-child{flex:none;color:var(--cream3)}
 .ko-stk{display:flex}
 .ko-stk .dvv-av+.dvv-av{margin-left:-11px}
-.ko-mp{flex:1.25}
-.ko-mp>svg:first-child{color:var(--gold);flex:none}
 .ko-n{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--gold);color:var(--ink);font:800 12.5px/22px var(--sans);font-style:normal;text-align:center;flex:none}
 .ko-t1{font:800 26px/1.1 var(--display);color:var(--cream);margin:4px 48px 16px 0}
 .ko-t2{font:800 20px var(--display);color:var(--cream);margin:0 48px 12px 0}
@@ -165,7 +168,7 @@ button.ko-bc{cursor:pointer;min-height:44px}
 .ko-fiche .dvv-vh{position:relative;padding-right:48px}.ko-fm{position:absolute;right:0;top:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--cream3);display:grid;place-items:center;cursor:pointer}
 .ko-paper{margin:14px 0 96px;border-radius:14px;overflow:hidden;background:#fff}.ko-paper .pg.pf2.ck1-pg2{width:192mm;min-height:0;height:auto;padding:5mm;overflow:visible;margin:0;box-shadow:none}
 .ko-dock .ds-add{flex:1}.ko-dock .ds-add:disabled{opacity:.8}
-.ko-mb{flex:1 1 100%;display:flex}.ko-mb .pf-bdg{position:static;margin:0;transform:none}.ko-me{flex-wrap:wrap}
+.ko-mb{display:flex;padding:12px 12px 0}.ko-mb .pf-bdg{position:static;margin:0;transform:none}
 .ko-my b{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ko-my .amq-col,.ko-my [class^=amq]{display:none}
 #ko-kb>.mp-btn{background:var(--gold);color:var(--ink);opacity:1}
 /* 22/12 soir (Lucas) : le haut du Hub au même format que Mes fiches et Découvrir ; partout « Accordeur » et « Métronome » écrits, les logos seuls sur les petits écrans */

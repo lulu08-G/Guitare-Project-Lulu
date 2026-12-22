@@ -1,8 +1,7 @@
 /* ═══════ « Ton Médi » (maquette validée par Lucas le 10/12/2026), 1/2 : LES DESSINS ═══════
    https://claude.ai/artifact/LLepo7qShqCCy3KmmJ49A8 (copie maquettes/11-ton-medi-10-12.html, scènes 11 à 15, recopiées sans retouche)
    Les nouvelles pièces (chapeaux, tenues, objets, yeux, décors, onze auras) et les retouches des pièces d'origine se branchent
-   dans MP_PLUS (39-9972) et TM_DECORS. Seulement en mode test (?beta, IS_TEST) : hors du mode test, Médi est dessiné comme avant. */
-var TM_DECORS = {};
+   dans MP_PLUS (39-9972). Seulement en mode test (?beta, IS_TEST) : hors du mode test, Médi est dessiné comme avant. */
 if (IS_TEST) {
 /* ═══════ 11 · PIÈCES DE TÊTE ET DÉCORS (dessins seulement, aucun écran, aucun CSS) ═══════
    Branche dans le kit, sans rien modifier :
@@ -86,80 +85,6 @@ if (IS_TEST) {
     `<path d="M66 74L88 82V95A11 11 0 0 1 66 95Z" fill="${encre}"/><path d="M118 81L140 74V95A11 11 0 0 1 118 95Z" fill="${encre}"/>`
     + `<path d="M59 60L92 72M113 69L145 59" stroke="${encre}" stroke-width="9.5" fill="none" stroke-linecap="round"/>`;
 
-  /* ── DÉCORS (360 × 240, sol vers y = 200) ── */
-  const miroir = s => `<g transform="translate(360 0) scale(-1 1)">${s}</g>`;
-
-  // Rideau de scène : deux pans de velours bordeaux tirés sur les côtés, un plancher, un rond de lumière plat au sol
-  TM_DECORS.rideau = () => {
-    const pan = `<path d="M0 0H116Q112 72 88 124Q84 132 90 140Q104 172 98 206H0Z" fill="#8c2136"/>`
-      + trait('M34 26Q34 92 44 126M70 26Q68 84 66 124M30 144Q26 180 30 204M62 144Q70 176 66 204', '#6b1727', 5)
-      + trait('M96 26Q92 70 80 108', '#a33148', 4)
-      + trait('M0 126Q50 138 90 131', '#c79a4a', 6) + `<path d="M84 134l10 22-12-2z" fill="#c79a4a"/>`;
-    return `<rect width="360" height="240" fill="#251a22"/>`
-      + `<rect y="200" width="360" height="40" fill="#4b382e"/><rect y="200" width="360" height="4" fill="#5c463a"/>`
-      + trait('M46 204L28 240M126 204L116 240M234 204L244 240M314 204L332 240', '#3a2b23', 2)
-      + `<ellipse cx="180" cy="219" rx="94" ry="14" fill="#6a5443"/>`
-      + pan + miroir(pan)
-      + `<path d="M0 0H360V24Q330 40 300 24Q270 40 240 24Q210 40 180 24Q150 40 120 24Q90 40 60 24Q30 40 0 24Z" fill="#6b1727"/>`;
-  };
-
-  // Nuit de camp : ciel nuit, quelques étoiles, sapins en silhouette, un petit feu sur le côté, une bûche
-  const sapin = (x, y, h, c) => { const w = h * .42; let s = `<rect x="${x - 3}" y="${y - 10}" width="6" height="12" fill="${c}"/>`;
-    [0, .3, .58].forEach((k, i) => { const b = y - 6 - h * k, t = b - h * (.46 - i * .04), l = w * (1 - k * .7); s += `<path d="M${x - l} ${b.toFixed(1)}Q${x} ${(b + 5).toFixed(1)} ${x + l} ${b.toFixed(1)}L${x} ${t.toFixed(1)}Z" fill="${c}"/>`; });
-    return s; };
-  TM_DECORS.camp = () =>
-    `<rect width="360" height="240" fill="#18203a"/>`
-    + `<circle cx="84" cy="74" r="14" fill="#e9e2c8"/><circle cx="91" cy="70" r="12.5" fill="#18203a"/>`
-    + [[24, 22, 2], [118, 16, 1.6], [150, 44, 2.2], [208, 22, 1.8], [252, 48, 2.2], [296, 18, 2], [338, 52, 1.6], [186, 62, 1.5], [36, 96, 1.6], [322, 96, 1.8], [276, 84, 2.2], [120, 104, 1.6], [300, 118, 1.5]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#f6f1ea" opacity=".8"/>`).join('')
-    + `<path d="M0 152Q60 122 130 142Q200 160 262 134Q322 114 360 140V204H0Z" fill="#1f2a4a"/>`
-    + sapin(22, 204, 150, '#0e1626') + sapin(82, 204, 104, '#111b2c') + sapin(334, 204, 164, '#0e1626') + sapin(240, 204, 70, '#111b2c')
-    + `<path d="M0 204Q180 192 360 204V240H0Z" fill="#1d2426"/>`
-    // la bûche pour s'asseoir, à gauche
-    + `<rect x="64" y="200" width="58" height="22" rx="11" fill="#5a4232"/><ellipse cx="115" cy="211" rx="8" ry="11" fill="#8a6c4e"/><ellipse cx="115" cy="211" rx="3.5" ry="5" fill="none" stroke="#5a4232" stroke-width="2"/>`
-    + trait('M74 205h22', '#fff', 3, ' stroke-opacity=".18"')
-    // le petit feu, à droite
-    + `<g transform="translate(-12 0)"><ellipse cx="284" cy="219" rx="44" ry="8" fill="#33302a"/>`
-    + trait('M266 220L302 210M268 210L302 220', '#4a3324', 7)
-    + `<path d="M284 214Q266 206 274 190Q278 196 282 192Q280 178 290 168Q292 182 298 188Q304 196 300 206Q296 214 284 214Z" fill="#d9662a"/>`
-    + `<path d="M285 213Q276 208 280 198Q284 202 287 190Q294 198 293 206Q292 212 285 213Z" fill="#f0b24a"/>`
-    + `<circle cx="302" cy="170" r="2" fill="#d9662a"/><circle cx="276" cy="160" r="1.6" fill="#d9662a"/></g>`;
-
-  // Porche au crépuscule : planches, un poteau, une rambarde, ciel orangé en aplats, un rocking-chair en silhouette sur le côté
-  TM_DECORS.porche = () => {
-    const bois = '#33272b', chaise = '#241b20';
-    let bal = ''; for (let x = 20; x < 360; x += 28) if (x < 60 || x > 84) bal += `<rect x="${x}" y="152" width="5" height="36" fill="${bois}"/>`;
-    return `<rect width="360" height="240" fill="#51456a"/>`
-      + `<path d="M0 66Q90 56 180 66Q270 76 360 62V240H0Z" fill="#9a5a66"/>`
-      + `<path d="M0 116Q100 104 200 116Q290 126 360 112V240H0Z" fill="#c98a62"/>`
-      + `<circle cx="112" cy="168" r="22" fill="#eec187"/>`
-      + `<path d="M0 174Q90 146 180 168Q270 188 360 154V204H0Z" fill="#6b4a5a"/>`
-      + `<rect y="146" width="360" height="7" fill="${bois}"/><rect y="186" width="360" height="6" fill="${bois}"/>${bal}`
-      + `<rect y="198" width="360" height="42" fill="#5d4635"/><rect y="198" width="360" height="4" fill="#77593f"/>`
-      + trait('M40 202L24 240M112 202L104 240M180 202V240M248 202L256 240M320 202L336 240', '#47352a', 2)
-      + `<rect width="360" height="16" fill="#2b2126"/>`
-      + `<rect x="62" y="0" width="17" height="200" fill="${bois}"/><path d="M79 16H110Q84 22 79 48Z" fill="${bois}"/><path d="M62 16H34Q58 22 62 48Z" fill="${bois}"/>`
-      // le rocking-chair, à droite
-      + `<g transform="translate(-12 0)">` + trait('M262 98L270 178M298 94L302 178', chaise, 5) + trait('M258 100Q279 86 301 95', chaise, 8)
-      + trait('M273 104L277 158M285 100L288 158', chaise, 4)
-      + trait('M264 160H312', chaise, 8) + trait('M267 138H314', chaise, 5) + trait('M310 138V160M308 162L306 194M270 162L274 194', chaise, 5)
-      + trait('M250 190Q286 208 326 188', chaise, 6) + `</g>`;
-  };
-
-  // Mur d'amplis : des amplis empilés derrière, grilles, potards, un câble au sol
-  TM_DECORS.amplis = () => {
-    const corps = '#111015', grille = '#332e30', hp = '#2a2628', lise = '#6a6258', panneau = '#8f8674';
-    const baffle = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${corps}"/><rect x="${x + 7}" y="${y + 7}" width="${w - 14}" height="${h - 14}" rx="3" fill="${grille}" stroke="${lise}" stroke-width="1.5"/><circle cx="${x + w / 2}" cy="${y + h / 2}" r="${Math.min(w, h) / 2 - 16}" fill="${hp}"/>`;
-    const tete = (x, y, w, h) => { let p = ''; for (let i = 0; i < 5; i++) p += `<circle cx="${x + 20 + i * 13}" cy="${y + 13}" r="3.6" fill="${corps}"/>`;
-      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${corps}"/><rect x="${x + 7}" y="${y + 6}" width="${w - 14}" height="14" rx="3" fill="${panneau}"/>${p}<circle cx="${x + w - 16}" cy="${y + 13}" r="2.8" fill="#d9662a"/>`
-        + `<rect x="${x + 7}" y="${y + 23}" width="${w - 14}" height="${h - 29}" rx="2" fill="${grille}"/>`; };
-    return `<rect width="360" height="240" fill="#1c1a21"/>`
-      + tete(138, 112, 84, 40) + baffle(128, 150, 104, 52)
-      + baffle(12, 122, 108, 80) + tete(20, 82, 92, 40)
-      + baffle(240, 138, 108, 64) + baffle(240, 76, 108, 62) + tete(250, 38, 88, 38)
-      + `<rect y="200" width="360" height="40" fill="#2a262e"/><rect y="200" width="360" height="3" fill="#39343e"/>`
-      + trait('M92 206Q104 230 150 224Q214 214 258 226Q296 236 322 222', '#0c0b0f', 4)
-      + `<rect x="320" y="216" width="16" height="7" rx="2" fill="#a19ca8" transform="rotate(-22 322 222)"/>`;
-  };
 })();
 
 
