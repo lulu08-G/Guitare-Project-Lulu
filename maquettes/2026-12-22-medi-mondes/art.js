@@ -54,7 +54,6 @@ const MOTS = {
 
 /* ── le calque arrière : aura dessinée, dos, corps, tenue, objet ── */
 const DEVANT = new Set(['ronde', 'ambre', 'sol', 'etoilu', 'pixsh']);   // les lunettes : par-dessus les yeux
-const NEZ = {sol: 30, etoilu: 34, pixsh: 32, ambre: 26};              // les verres sombres se portent sur le bout du nez : l'humeur reste visible
 const LIBRE_H = {};                                                    // ce qui ne reçoit pas le filtre (le verre du bocal)
 const AUR_SVG = new Set(['anneau', 'ondes', 'juste', 'harmoniques', 'lune', 'larsen', 'notes']);
 const LUM0 = {bord: '#ffcf9e', ombre: '#1d0f3c'};
@@ -86,8 +85,8 @@ function svgArriere(st, w, L) {
   return svgDoc(s + '</g>', w);
 }
 function svgDevant(st, w, L) {
-  L = L || LUM0; const p = morceaux(st), d = DEVANT.has(st.acc) ? `<g transform="translate(0 ${NEZ[st.acc] || 0})">${p.A}</g>` : ''; if (!p.H && !d) return '';
-  return svgDoc(`<defs>${vol('v2', {k: .8, bord: L.bord, ombre: L.ombre, op: .5, hi: .42})}</defs><g transform="${ROT}"><g filter="url(#v2)">${d}</g>${LIBRE_H[st.hat] || ''}<g filter="url(#v2)">${p.H}</g></g>`, w);
+  L = L || LUM0; const p = morceaux(st), u = !st.leg && LUN[st.acc], d = u ? u.m : ''; if (!p.H && !d) return '';
+  return svgDoc(`<defs>${vol('v2', {k: .8, bord: L.bord, ombre: L.ombre, op: .5, hi: .42})}</defs><g transform="${ROT}">${u && !u.noir ? `<path d="${u.v.join('')}" ${u.n}/>` : ''}<g filter="url(#v2)">${d}</g>${u ? u.r : ''}${LIBRE_H[st.hat] || ''}<g filter="url(#v2)">${p.H}</g></g>`, w);
 }
 function svgAura(st, w) {
   if (!AUR_SVG.has(st.aura)) return '';
@@ -108,3 +107,9 @@ const _cadre = {}; let _mes = null;
 function cadre(k, v) { const c = k + v; if (_cadre[c]) return _cadre[c]; const d = CADRES[k]; if (!_mes) { _mes = document.createElement('div'); _mes.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;visibility:hidden'; document.body.appendChild(_mes); }
   _cadre[c] = d; _mes.innerHTML = svgPiece(k, v, 100); let b = null; const S = _mes.querySelector('svg'), M = S.getScreenCTM(); [...S.children].forEach(g => { if (g.tagName === 'g' || g.tagName === 'path') { try { const r = g.getBoundingClientRect(); if (r.width < 1) return; const I = M.inverse(), p = new DOMPoint(r.left, r.top).matrixTransform(I), q = new DOMPoint(r.right, r.bottom).matrixTransform(I); b = b ? [Math.min(b[0], p.x), Math.min(b[1], p.y), Math.max(b[2], q.x), Math.max(b[3], q.y)] : [p.x, p.y, q.x, q.y]; } catch (e) {} } }); _mes.innerHTML = '';
   if (b) { const L = Math.max(b[2] - b[0], b[3] - b[1], 60) + 18, x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2; _cadre[c] = [x - L / 2, y - L / 2, L, L].map(n => +n.toFixed(1)); } if (v === 'planete') { const [x, y, L] = _cadre[c]; _cadre[c] = [x + L * .5, y + L * .4, L * .52, L * .52]; } return _cadre[c]; }
+
+/* ── Médi en petit dans l'appli : à plat (comme aujourd'hui), ou en volume (images prêtes d'avance, aucun filtre à l'écran) ── */
+function svgPlat(st, w) {
+  const p = morceaux(st), M = MATS[st.mat], g = M && M.g ? lg('co', M.g, 0, 0, M.diag ? 1 : .35, 1) : '', d = DEVANT.has(st.acc);
+  return svgDoc(`<defs>${g}${M && M.defs || ''}<clipPath id="cb"><path d="${MP_BODY}"/></clipPath></defs><g transform="${ROT}">${p.back}<path d="${MP_BODY}" fill="${g ? 'url(#co)' : st.col}"/><g clip-path="url(#cb)">${M && M.sur ? M.sur : p.mot}${p.libre ? '' : p.O}</g><path d="M34 60Q36 34 62 25" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round" fill="none"/>${p.libre ? p.O : ''}${d ? '' : p.A}</g>${humSVG(st.eye, st)}<g transform="${ROT}">${d ? (LUN[st.acc].noir ? '' : `<path d="${LUN[st.acc].v.join('')}" ${LUN[st.acc].n}/>`) + LUN[st.acc].m + LUN[st.acc].r : ''}${LIBRE_H[st.hat] || ''}${p.H}</g>`, w);
+}

@@ -33,7 +33,7 @@ Chaque point dit **ce qu'on fait**. « Lucas » = une décision à prendre par l
 2. **Supprimer son compte** depuis l'appli (Réglages › Mon compte) **et** depuis une page web (se connecter avec le code par e-mail, puis supprimer). Côté Supabase : une fonction serveur qui efface le compte et ses données.
 3. **Déclaration des données** (Google Play « Sécurité des données », Apple « Confidentialité ») : brouillon des réponses préparé dans `docs/` (e-mail = compte ; micro et caméra = sur le téléphone seulement ; fiches et prises = envoyées seulement si synchronisées).
 
-4. **Amis et profils publics (22/12)** : avant de les ouvrir à tous, appliquer la migration `supabase/migrations/20261222120000_amis.sql` au projet Supabase (pas fait : jeton de l'API de gestion refusé le 22/12), essayer à deux comptes sur de vrais téléphones, nommer Lucas admin pour lire `signalements_liste()` (écran de modération à faire), écrire les conditions d'utilisation (les « règles du partage » de l'appli en sont le résumé), compléter la déclaration des données, puis retirer `IS_TEST` de `koOn()` (`39-99999999-zzzzzamis.js`).
+4. **Amis et profils publics (22/12)** : ouverts à tous le 22/12 soir à la demande de Lucas ; reste à faire : (migration `supabase/migrations/20261222120000_amis.sql` appliquée le 22/12 soir) essayer à deux comptes sur de vrais téléphones, nommer Lucas admin pour lire `signalements_liste()` (écran de modération à faire), écrire les conditions d'utilisation (les « règles du partage » de l'appli en sont le résumé), compléter la déclaration des données.
 
 ## E. Fragile, pas bloquant
 1. **APK** : retester sur de vrais téléphones micro, caméra, fabrication de la vidéo, bouton retour, écran allumé (liste de tests à faire par Lucas + testeurs).
