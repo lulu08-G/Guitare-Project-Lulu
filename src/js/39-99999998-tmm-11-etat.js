@@ -56,7 +56,16 @@ function monte(k, n, muet) {
   return L;
 }
 const boitePrete = () => { const a = ARR.find(x => !E.t.pris[x.i]); return !!a && E.t.j >= a.j; };
-const signes = () => aChoisir() ? 0 : E.att.length + (boitePrete() ? 1 : 0);
+/* ce qui attend d'être ouvert : les récompenses des défis, et la boîte de la tournée. La boîte du Profil les ouvre toutes. */
+const attente = () => { if (aChoisir()) return []; const a = boitePrete() && ARR.find(x => !E.t.pris[x.i]); return (a ? ['b' + E.t.n + '.' + a.i] : []).concat(E.att); };
+/* le point de l'onglet : seulement du nouveau. Il s'éteint dès qu'on a vu la boîte sur le Profil. */
+const vuCad = () => { const v = LS.get(CLE + '_vu', []); return Array.isArray(v) ? v : []; };
+const signes = () => { const L = attente(); if (curView === 'plus') { if (L.join() !== vuCad().join()) LS.set(CLE + '_vu', L); return 0; } const v = vuCad(); return L.filter(i => !v.includes(i)).length; };
+function ouvreCadeau() {
+  const a = boitePrete() && ARR.find(x => !E.t.pris[x.i]);
+  if (a) return a.t === 'fin' ? va('eclat', {neuf: 1}) : va('cadeau', {t: a.t, i: a.i, chez: 1});
+  if (E.att.length) va('palier', {id: E.att[0], chez: 1});
+}
 /* ce qui était déjà fait avant : tout est à toi, et seul le plus haut palier de chaque geste attend qu'on l'ouvre */
 function migre() {
   if (!E.graines) E.graines = sheets.filter(s => !s.fromCat && typeof CATALOG !== 'undefined' && CATALOG.some(x => x.t.toLowerCase() === String(s.title || '').trim().toLowerCase())).map(s => s.id);

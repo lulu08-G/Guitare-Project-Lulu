@@ -9090,6 +9090,16 @@ h1,h2,h3,b.d{font-family:var(--display);font-weight:800;letter-spacing:-.02em;li
 .tri9 b{display:block;font:800 clamp(14px,4vw,16px)/1.1 var(--display);white-space:nowrap}.tri9 small{display:block;margin-top:4px;font:500 12.500px/1.2 Inter;color:#d6cfda;white-space:nowrap}.tri9 .on{color:var(--ac,var(--or));font-weight:700}
 .im9{display:flow-root;position:relative;height:62px;margin-bottom:9px}.im9.defis .psv{width:43px;margin:0 auto;transform:rotate(-7deg)}.im9.tournee img{display:block;width:66px;height:66px;margin:-4px auto 0}
 .im9.vitrine{width:76px;margin:0 auto 9px;border-radius:12px 12px 4px 4px;background:rgba(10,8,14,.45);overflow:hidden}.im9 .ban{position:absolute;left:0;top:0;width:100%;height:21px}.im9.vitrine img{position:absolute;left:7px;top:7px;width:62px;height:62px;object-fit:contain}.im9 i{position:absolute;left:0;right:0;bottom:0;height:6px;background:#6b4326;box-shadow:inset 0 2px 0 #8f5c36}
+/* ── la boîte du Profil : elle fait signe tant qu'elle n'est pas ouverte ── */
+.te9 .esp{position:relative}.bxp{position:absolute;z-index:3;right:-6px;bottom:-34px;width:104px;padding:6px 0 0;text-align:center}.bxp[hidden],.te9.arr .bxp{display:none}
+.bxi{display:block;position:relative;width:78px;height:78px;margin:0 auto}.bxi .bo{display:block;width:100%;height:100%;overflow:visible;position:relative;transform-origin:50% 92%;animation:prfAppel 2.6s ease-in-out 1.2s infinite}
+.te9:not(.arr):has(.bxp:not([hidden])) .idt h1{padding-right:98px}.bxi::after{content:'';position:absolute;z-index:-1;left:4px;right:4px;bottom:-1px;height:13px;border-radius:50%;background:rgba(6,4,10,.6);filter:blur(3px)}
+.bxi::before{content:'';position:absolute;inset:0;border-radius:22px;border:2px solid var(--or);opacity:0;animation:prfHalo 2.6s ease-out 1.2s infinite}
+.bxp b{display:inline-block;position:relative;margin-top:-4px;padding:5px 11px 6px;border-radius:14px;background:var(--or);color:#121014;font:800 14px/1 var(--display);white-space:nowrap}.bxp:active .bxi{transform:scale(.94)}
+@keyframes prfAppel{0%,50%,100%{transform:none}9%{transform:translateY(-8px) rotate(-10deg)}19%{transform:translateY(0) rotate(9deg)}28%{transform:rotate(-6deg)}37%{transform:rotate(3deg)}}
+@keyframes prfHalo{0%{opacity:0;transform:scale(.8)}10%{opacity:.75;transform:scale(1)}45%,100%{opacity:0;transform:scale(1.4)}}
+.pal.att .im::after{content:'';position:absolute;right:7px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--or);box-shadow:0 0 0 3px #121014}
+@media(prefers-reduced-motion:reduce){.bxi .bo,.bxi::before{animation:none}}
 </style></template>
 <script>
 /* ═══════════════════════════════════════════════════════════
@@ -9360,7 +9370,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '0ac6c689';
+const GM_VER = 'edc70a2c';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 function erApp() {
@@ -30731,7 +30741,16 @@ function monte(k, n, muet) {
   return L;
 }
 const boitePrete = () => { const a = ARR.find(x => !E.t.pris[x.i]); return !!a && E.t.j >= a.j; };
-const signes = () => aChoisir() ? 0 : E.att.length + (boitePrete() ? 1 : 0);
+/* ce qui attend d'être ouvert : les récompenses des défis, et la boîte de la tournée. La boîte du Profil les ouvre toutes. */
+const attente = () => { if (aChoisir()) return []; const a = boitePrete() && ARR.find(x => !E.t.pris[x.i]); return (a ? ['b' + E.t.n + '.' + a.i] : []).concat(E.att); };
+/* le point de l'onglet : seulement du nouveau. Il s'éteint dès qu'on a vu la boîte sur le Profil. */
+const vuCad = () => { const v = LS.get(CLE + '_vu', []); return Array.isArray(v) ? v : []; };
+const signes = () => { const L = attente(); if (curView === 'plus') { if (L.join() !== vuCad().join()) LS.set(CLE + '_vu', L); return 0; } const v = vuCad(); return L.filter(i => !v.includes(i)).length; };
+function ouvreCadeau() {
+  const a = boitePrete() && ARR.find(x => !E.t.pris[x.i]);
+  if (a) return a.t === 'fin' ? va('eclat', {neuf: 1}) : va('cadeau', {t: a.t, i: a.i, chez: 1});
+  if (E.att.length) va('palier', {id: E.att[0], chez: 1});
+}
 /* ce qui était déjà fait avant : tout est à toi, et seul le plus haut palier de chaque geste attend qu'on l'ouvre */
 function migre() {
   if (!E.graines) E.graines = sheets.filter(s => !s.fromCat && typeof CATALOG !== 'undefined' && CATALOG.some(x => x.t.toLowerCase() === String(s.title || '').trim().toLowerCase())).map(s => s.id);
@@ -31063,14 +31082,14 @@ function defis(el, o) {
   /* où tombe le curseur sur la corde : pas régulier d'un palier à l'autre */
   const ou = (f, n) => { const v = E.cpt[f.k]; if (n < 0) return 8.5; const a = n ? SEUILS[n - 1] : 0; return n - .5 + (v - a) / (SEUILS[n] - a) * .72; };
   const maj = () => { $('.tot', el).textContent = `${paliersFaits()} sur ${FAMS.length * 9}`;
-    FAMS.forEach(f => { const S = $(`section[data-f=${f.k}]`, el), n = suivantP(f), v = E.cpt[f.k]; $('.cpt b', S).textContent = mille(v); $('.cpt span', S).textContent = v > 1 ? f.des : f.un; $('.cpt em', S).textContent = n < 0 ? 'Fini' : `encore ${mille(SEUILS[n] - v)}`; $('.cdi', S).style.setProperty('--v', Math.max(0, ou(f, n) + .5)); $$('.pal', S).forEach((b, i) => { const p = PAR[b.dataset.p]; b.classList.toggle('a', aMoi(p)); b.classList.toggle('sui', i === n); b.setAttribute('aria-label', `${compte(f, SEUILS[i])} : ${p.n}`); }); });
+    FAMS.forEach(f => { const S = $(`section[data-f=${f.k}]`, el), n = suivantP(f), v = E.cpt[f.k]; $('.cpt b', S).textContent = mille(v); $('.cpt span', S).textContent = v > 1 ? f.des : f.un; $('.cpt em', S).textContent = n < 0 ? 'Fini' : `encore ${mille(SEUILS[n] - v)}`; $('.cdi', S).style.setProperty('--v', Math.max(0, ou(f, n) + .5)); $$('.pal', S).forEach((b, i) => { const p = PAR[b.dataset.p]; b.classList.toggle('a', aMoi(p)); b.classList.toggle('sui', i === n); b.classList.toggle('att', E.att.includes(p.id)); b.setAttribute('aria-label', `${compte(f, SEUILS[i])} : ${p.n}`); }); });
     const L = $('.fini .tx', el); $('span', L).textContent = `Les ${FAMS.length * 9} paliers, sans exception.`; $('.jau i', L).style.width = Math.max(3, paliersFaits() / FAMS.length / 9 * 100) + '%'; };
   const centre = () => FAMS.forEach(f => { const n = suivantP(f), D = $(`section[data-f=${f.k}] .cde`, el), b = D.querySelectorAll('.pal')[n < 0 ? 8 : n]; D.scrollLeft = b.offsetLeft - D.clientWidth / 2 + b.offsetWidth / 2 - 30; });
-  const montre = (p, g) => { _pal = p.id; m.set(poser(E.st, p), {geste: g || 'saut'}); const D = defi(p), a = aMoi(p); F.innerHTML = `<h2>${p.n}</h2><p>${p.mot}</p><div class="g">${a ? `<button class="bt or pt" data-a="met">Le mettre</button>` : `<span class="de">${D[0]}<b>${mille(D[1])} / ${mille(D[2])}</b></span>`}</div>`; $$('[data-p]', el).forEach(b => b.classList.toggle('on', b.dataset.p === p.id)); if (p.k === 'leg') setTimeout(() => m.el.isConnected && m.pouvoir(), 420); };
-  maj(); centre(); const dep = PAR[o && o.id || ''] || PAR[FAMS[0].p[Math.max(0, suivantP(FAMS[0]))]]; montre(dep, 'entre');
-  if (o && o.id && dep.fam) { const S = $(`section[data-f=${dep.fam}]`, el), b = $(`.pal[data-p="${dep.id}"]`, el); $('.cds', el).scrollTop = S.offsetTop - 60; $('.cde', S).scrollLeft = b.offsetLeft - 120; } else if (dep.fin) $('.cds', el).scrollTop = 9999;
+  const montre = (p, g) => { _pal = p.id; m.set(poser(E.st, p), {geste: g || 'saut'}); const D = defi(p), a = aMoi(p); F.innerHTML = `<h2>${p.n}</h2><p>${p.mot}</p><div class="g">${E.att.includes(p.id) ? '<button class="bt or pt" data-a="ouv">L’ouvrir</button>' : a ? `<button class="bt or pt" data-a="met">Le mettre</button>` : `<span class="de">${D[0]}<b>${mille(D[1])} / ${mille(D[2])}</b></span>`}</div>`; $$('[data-p]', el).forEach(b => b.classList.toggle('on', b.dataset.p === p.id)); if (p.k === 'leg') setTimeout(() => m.el.isConnected && m.pouvoir(), 420); };
+  maj(); centre(); const dep = PAR[o && o.id || ''] || PAR[E.att[0] || ''] || PAR[FAMS[0].p[Math.max(0, suivantP(FAMS[0]))]]; montre(dep, 'entre');
+  if ((o && o.id || E.att.length) && dep.fam) { const S = $(`section[data-f=${dep.fam}]`, el), b = $(`.pal[data-p="${dep.id}"]`, el); $('.cds', el).scrollTop = S.offsetTop - 60; $('.cde', S).scrollLeft = b.offsetLeft - 120; } else if (dep.fin) $('.cds', el).scrollTop = 9999;
   $('.sc', el).addEventListener('click', () => m.pouvoir());
-  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.a === 'ret') return retour(); if (d.a === 'leg') return va('salle'); if (d.a === 'met') { E.st = poser(E.st, PAR[_pal]); sauve(); vibre(20); m.set(E.st, {geste: 'saut'}); b.textContent = 'C’est sur lui'; b.disabled = true; return; }
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.a === 'ret') return retour(); if (d.a === 'leg') return va('salle'); if (d.a === 'ouv') return va('palier', {id: _pal}); if (d.a === 'met') { E.st = poser(E.st, PAR[_pal]); sauve(); vibre(20); m.set(E.st, {geste: 'saut'}); b.textContent = 'C’est sur lui'; b.disabled = true; return; }
     if (d.p) { vibre(12); montre(PAR[d.p]); } });
 }
 
@@ -31084,7 +31103,7 @@ function palier(el, o) {
   const tire = async () => { if (fait) return; fait = true; E.att = E.att.filter(i => i !== p.id); sauve(); son('defi'); mesure('medi_palier', p.id); vibre(60); vibreC(60, 1100); el.classList.add('joue'); m.geste('hop'); await pause(430); if (!el.isConnected) return;
     const S = $('.sc', el), st = poser(E.st, p); if (['dec', 'leg'].includes(p.k) && !CALME) { S.classList.add('irs'); await pause(330); m.set(st, {net: 1}); await pause(120); } else m.set(st); m.geste('saut'); vibre(30); if (p.k === 'leg') setTimeout(() => m.el.isConnected && m.pouvoir(), 500);
     el.classList.add('lib'); N.innerHTML = `<b>${p.n}</b><i>${p.mot}</i>`; const F = $('.fin', el); await pause(620); if (!el.isConnected) return; F.innerHTML = '<button class="bt or" data-a="mettre">Le garder sur lui</button><button class="bt so" data-a="plus">Plus tard</button>'; F.classList.add('on'); };
-  el.addEventListener('click', e => { const a = (e.target.closest('[data-a]') || {dataset: {}}).dataset.a, ret = () => fait ? (E.att.length ? va('palier', {id: E.att[0]}) : va('defis', {id: p.id})) : retour(); if (a === 'mettre') { E.st = poser(E.st, p); sauve(); return ret(); } if (a) return ret(); if (e.target.closest('.cdg,.sc')) tire(); });
+  el.addEventListener('click', e => { const a = (e.target.closest('[data-a]') || {dataset: {}}).dataset.a, ret = () => fait ? (E.att.length ? va('palier', {id: E.att[0], chez: o.chez}) : o.chez ? ferme() : va('defis', {id: p.id})) : retour(); if (a === 'mettre') { E.st = poser(E.st, p); sauve(); return ret(); } if (a) return ret(); if (e.target.closest('.cdg,.sc')) tire(); });
 }
 
 Object.assign(ECR, {defis, palier});
@@ -31153,8 +31172,8 @@ function tournee(el, o) {
 
 /* ── ouvrir une boîte : trois touchers. Grande boîte : trois pièces, on en choisit une ── */
 function cadeau(el, o) {
-  const grand = o.t === 'grand', L = suivante(grand ? 3 : 1); el.className += ' cad'; let n = 0, fini = false, choix = null;
-  if (!L.length) { if (o.i) E.t.pris[o.i] = 'rien'; sauve(); dire('Tu as déjà tout ce que je mets dans mes boîtes. Chapeau.'); return va('tournee'); }
+  const grand = o.t === 'grand', L = suivante(grand ? 3 : 1), rentre = () => o.chez ? ferme() : va('tournee'); el.className += ' cad'; let n = 0, fini = false, choix = null;
+  if (!L.length) { if (o.i) E.t.pris[o.i] = 'rien'; sauve(); dire('Tu as déjà tout ce que je mets dans mes boîtes. Chapeau.'); return rentre(); }
   el.innerHTML = `<div class="sc"></div><div class="voile" style="height:70%"></div><div class="haut">${rond('ret', 'ret', 'Retour')}</div><div class="nom omb"><b>${o.nom || (grand ? 'La grande boîte' : 'Une boîte')}</b><i>Touche-la.</i></div><button class="grb" aria-label="Ouvrir la boîte"><span class="lu"></span>${boite({grand})}</button><div class="trio"></div><div class="fin"></div>`;
   const m = new Monde($('.sc', el), Object.assign({}, E.st, {eye: 'ro'}), {sol: .47, k: .72}), G0 = $('.grb', el), N = $('.nom', el), dit = (a, b) => N.innerHTML = `<b>${a}</b><i>${b || ''}</i>`;
   const prend = p => { E.inv[p.id] = 1; if (o.i) E.t.pris[o.i] = p.id; sauve(); son('cadeau'); mesure('medi_boite', p.id); m.set(poser(E.st, p), {geste: 'saut'}); vibre(30); const F = $('.fin', el); F.innerHTML = '<button class="bt or" data-a="mettre">Le garder sur lui</button><button class="bt so" data-a="plus">Plus tard</button>'; F.classList.add('on'); choix = p; };
@@ -31162,7 +31181,7 @@ function cadeau(el, o) {
     const T0 = $('.trio', el); T0.className = 'trio on n' + L.length; T0.innerHTML = L.map((p, i) => `<button class="pz" data-p="${p.id}" style="--i:${i}" aria-label="${p.n}">${vignette(p, E.st)}</button>`).join('');
     if (!grand) { dit(L[0].n, L[0].mot); await pause(900); if (el.isConnected) prend(L[0]); } else dit('Choisis-en une', 'Les deux autres reviendront dans une prochaine boîte.'); };
   el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
-    if (a === 'ret' || a === 'plus') return va('tournee'); if (a === 'mettre') { E.st = poser(E.st, choix); sauve(); return va('tournee'); }
+    if (a === 'ret' || a === 'plus') return rentre(); if (a === 'mettre') { E.st = poser(E.st, choix); sauve(); return rentre(); }
     if (b.dataset.p && grand && !choix) { const p = PAR[b.dataset.p]; $$('.pz', el).forEach(q => q.classList.toggle('on', q === b)); dit(p.n, p.mot); m.set(poser(Object.assign({}, E.st, {eye: 'etoile'}), p), {geste: 'hop'}); vibre(14); const F = $('.fin', el); F.innerHTML = '<button class="bt or" data-a="prendre">Je prends celle-là</button>'; F.classList.add('on'); el._p = p; }
     if (a === 'prendre' && el._p && !choix) { $$('.pz', el).forEach(q => { if (q.dataset.p !== el._p.id) q.classList.add('off'); }); prend(el._p); } });
 }
@@ -31306,8 +31325,8 @@ const mesChiffres = () => { const n = sheets.length, j = E.cpt.jours; return `${
 function profMonte() {
   if (PROF.fond) return; const V = document.getElementById('v-plus');
   PROF.fond = hote_('tmm-fond', '<div class="fnd9 prf"><div class="sc"></div><div class="nap"></div><canvas class="plu"></canvas></div>'); PROF.fond.setAttribute('aria-hidden', 'true');
-  PROF.tete = hote_('tmm-tete', `<div class="te9"><div class="haut"><button class="bt so pt" data-a="arr">Arranger</button><span class="pl"></span><button class="rd" data-a="reg" aria-label="Réglages">${dsIc('gear', 22)}</button></div><div class="esp"></div><header class="idt"></header></div>`);
-  PROF.trio = hote_('tmm-trio', '<div class="tri9"></div>'); PROF.trio.r.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { vibre(12); va(b.dataset.v); } });
+  PROF.tete = hote_('tmm-tete', `<div class="te9"><div class="haut"><button class="bt so pt" data-a="arr">Arranger</button><span class="pl"></span><button class="rd" data-a="reg" aria-label="Réglages">${dsIc('gear', 22)}</button></div><div class="esp"><button class="bxp" data-a="cad" hidden></button></div><header class="idt"></header></div>`);
+  PROF.trio = hote_('tmm-trio', '<div class="tri9"></div>'); PROF.trio.r.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; vibre(12); if (b.dataset.v === 'defis' && E.att.length) return ouvre([['defis', {id: E.att[0]}], ['palier', {id: E.att[0]}]]); va(b.dataset.v); });
   PROF.reg = hote_('tmm-reg', '<div class="rg9"><div class="rgp"></div></div>'); PROF.reg.hidden = true;
   V.insertBefore(PROF.fond, V.firstChild); document.body.appendChild(PROF.reg); profTaille();
   PROF.m = new Monde(PROF.fond.q('.sc'), E.st, {sol: PROF.sol, k: profK(PROF.sol, PROF.pt ? .74 : .78)}); PROF.P = pluie(PROF.fond.q('.plu'));
@@ -31316,7 +31335,7 @@ function profMonte() {
   PROF.tete.r.addEventListener('pointermove', e => { PROF.m.vise = [(e.clientX / innerWidth - .5) * 2, (e.clientY / PROF.H - .5) * 2]; });
   PROF.tete.r.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) { if (e.target.closest('.esp')) PROF.m.pouvoir(); return; } const d = b.dataset;
-    if (d.a === 'arr') return arrange(true); if (d.a === 'reg') return pfSettings(); if (d.a === 'tous') return va('tousPass');
+    if (d.a === 'cad') { vibre(20); return ouvreCadeau(); } if (d.a === 'arr') return arrange(true); if (d.a === 'reg') return pfSettings(); if (d.a === 'tous') return va('tousPass');
     if (d.b) { balance(b); vibre(12); va('badge', {b: d.b}); }
   });
   PROF.reg.r.addEventListener('input', e => { const P = pfGet(); P.bio = e.target.value.slice(0, 80); LS.set('gms_prof', P); profId(); });
@@ -31364,6 +31383,12 @@ function profCoche() {
   const c = enLeg(E.st).dec, L = montres(moiP(), 5).map(b => b.join(':')), r = PROF.reg.r; $$('[data-d]', r).forEach(b => b.classList.toggle('on', b.dataset.d === 'dec:' + c)); $$('[data-t]', r).forEach(b => b.classList.toggle('on', L.includes(b.dataset.t)));
   const e = r.querySelector('.rgp em'); if (e) e.textContent = L.length + ' sur 5'; const o = r.querySelector('.rnp .on'); if (o && !PROF._vu) { PROF._vu = 1; o.parentNode.scrollLeft = o.offsetLeft - 120; }
 }
+/* la boîte posée à côté de Médi : elle n'est là que s'il y a quelque chose à ouvrir, et un toucher l'ouvre */
+function profBoite() {
+  const L = attente(), n = L.length, B0 = PROF.tete.q('.bxp'); B0.hidden = !n; if (!n) return;
+  const g = L[0][0] === 'b' && L[0].includes('.') && (ARR[+L[0].split('.')[1] - 1] || {}).t === 'grand', m = n > 1 ? n + ' cadeaux' : 'Ouvre-moi'; if (B0._m === m + g) return; B0._m = m + g;
+  B0.setAttribute('aria-label', n > 1 ? `${n} cadeaux à ouvrir` : 'Un cadeau à ouvrir'); B0.innerHTML = `<span class="bxi">${boite({grand: g})}</span><b>${m}</b>`;
+}
 /* trois portes de la même famille : un dessin, un nom, où on en est */
 function profTrio() {
   const g = E.att.length, b = boitePrete(), n = paliersFaits(), a = Math.min(10, Math.floor(E.t.j / 3) + 1), mi = E.packs.length, haut = gagnes(moiP())[0] || ['fiches', 0];
@@ -31374,7 +31399,7 @@ function profTrio() {
 /* la page de l'appli, avec la nouvelle tête : le décor derrière, Épinglées en premier, puis Mes défis, Ma tournée et La vitrine */
 function profHabille() {
   const body = document.getElementById('plus-body'), cov = body.querySelector('.pf-cover'), ch = body.querySelector('.pf-chips'), ep = body.querySelector('.pfe'); if (!cov || !ch) return;
-  profMonte(); cov.innerHTML = ''; cov.className = 'pf-cover tmm-vide'; body.insertBefore(PROF.tete, body.firstChild); if (ep) PROF.tete.after(ep);
+  profMonte(); profBoite(); cov.innerHTML = ''; cov.className = 'pf-cover tmm-vide'; body.insertBefore(PROF.tete, body.firstChild); if (ep) PROF.tete.after(ep);
   ch.className = 'pf-chips tmm-trio'; ch.innerHTML = ''; ch.appendChild(PROF.trio); profTrio();
   if (PROF.arr) arrange(false); profTaille(); profId(); PROF.m.set(E.st, {net: 1}); profCouleurs(); profPlace(); setTimeout(() => { if (curView === 'plus') profPlace(); }, 60);
   if (ARRIVE) { ARRIVE = false; PROF.m.geste('entre'); setTimeout(() => dire('Te voilà chez toi. Le décor, la phrase, les badges : tout se change dans Arranger.', 'Arranger', () => arrange(true)), 500); }
@@ -31479,7 +31504,7 @@ window.tmTest = {
   cpt(k, n) { if (!FAM(k)) return null; const L = monte(k, ent(n)); sauve(); annonce(L); tabMedi(); if (curView === 'plus' && !PILE.length) renderPlus(); return L; },
   donner(id) { if (!PAR[id]) return false; E.inv[id] = 1; sauve(); return aMoi(PAR[id]); },
   porter(o) { Object.assign(E.st, o); sauve(); tabMedi(); if (curView === 'plus') renderPlus(); }, va, pieces: () => PIECES.map(p => p.id),
-  etat: () => JSON.parse(JSON.stringify(E)), raz() { localStorage.removeItem(CLE); clearTimeout(_sv); _sv = 0; location.reload(); }
+  etat: () => JSON.parse(JSON.stringify(E)), raz() { localStorage.removeItem(CLE); localStorage.removeItem(CLE + '_vu'); clearTimeout(_sv); _sv = 0; location.reload(); }
 };
 })();
 

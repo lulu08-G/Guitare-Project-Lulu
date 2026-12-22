@@ -56,8 +56,8 @@ const mesChiffres = () => { const n = sheets.length, j = E.cpt.jours; return `${
 function profMonte() {
   if (PROF.fond) return; const V = document.getElementById('v-plus');
   PROF.fond = hote_('tmm-fond', '<div class="fnd9 prf"><div class="sc"></div><div class="nap"></div><canvas class="plu"></canvas></div>'); PROF.fond.setAttribute('aria-hidden', 'true');
-  PROF.tete = hote_('tmm-tete', `<div class="te9"><div class="haut"><button class="bt so pt" data-a="arr">Arranger</button><span class="pl"></span><button class="rd" data-a="reg" aria-label="Réglages">${dsIc('gear', 22)}</button></div><div class="esp"></div><header class="idt"></header></div>`);
-  PROF.trio = hote_('tmm-trio', '<div class="tri9"></div>'); PROF.trio.r.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { vibre(12); va(b.dataset.v); } });
+  PROF.tete = hote_('tmm-tete', `<div class="te9"><div class="haut"><button class="bt so pt" data-a="arr">Arranger</button><span class="pl"></span><button class="rd" data-a="reg" aria-label="Réglages">${dsIc('gear', 22)}</button></div><div class="esp"><button class="bxp" data-a="cad" hidden></button></div><header class="idt"></header></div>`);
+  PROF.trio = hote_('tmm-trio', '<div class="tri9"></div>'); PROF.trio.r.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; vibre(12); if (b.dataset.v === 'defis' && E.att.length) return ouvre([['defis', {id: E.att[0]}], ['palier', {id: E.att[0]}]]); va(b.dataset.v); });
   PROF.reg = hote_('tmm-reg', '<div class="rg9"><div class="rgp"></div></div>'); PROF.reg.hidden = true;
   V.insertBefore(PROF.fond, V.firstChild); document.body.appendChild(PROF.reg); profTaille();
   PROF.m = new Monde(PROF.fond.q('.sc'), E.st, {sol: PROF.sol, k: profK(PROF.sol, PROF.pt ? .74 : .78)}); PROF.P = pluie(PROF.fond.q('.plu'));
@@ -66,7 +66,7 @@ function profMonte() {
   PROF.tete.r.addEventListener('pointermove', e => { PROF.m.vise = [(e.clientX / innerWidth - .5) * 2, (e.clientY / PROF.H - .5) * 2]; });
   PROF.tete.r.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) { if (e.target.closest('.esp')) PROF.m.pouvoir(); return; } const d = b.dataset;
-    if (d.a === 'arr') return arrange(true); if (d.a === 'reg') return pfSettings(); if (d.a === 'tous') return va('tousPass');
+    if (d.a === 'cad') { vibre(20); return ouvreCadeau(); } if (d.a === 'arr') return arrange(true); if (d.a === 'reg') return pfSettings(); if (d.a === 'tous') return va('tousPass');
     if (d.b) { balance(b); vibre(12); va('badge', {b: d.b}); }
   });
   PROF.reg.r.addEventListener('input', e => { const P = pfGet(); P.bio = e.target.value.slice(0, 80); LS.set('gms_prof', P); profId(); });
@@ -114,6 +114,12 @@ function profCoche() {
   const c = enLeg(E.st).dec, L = montres(moiP(), 5).map(b => b.join(':')), r = PROF.reg.r; $$('[data-d]', r).forEach(b => b.classList.toggle('on', b.dataset.d === 'dec:' + c)); $$('[data-t]', r).forEach(b => b.classList.toggle('on', L.includes(b.dataset.t)));
   const e = r.querySelector('.rgp em'); if (e) e.textContent = L.length + ' sur 5'; const o = r.querySelector('.rnp .on'); if (o && !PROF._vu) { PROF._vu = 1; o.parentNode.scrollLeft = o.offsetLeft - 120; }
 }
+/* la boîte posée à côté de Médi : elle n'est là que s'il y a quelque chose à ouvrir, et un toucher l'ouvre */
+function profBoite() {
+  const L = attente(), n = L.length, B0 = PROF.tete.q('.bxp'); B0.hidden = !n; if (!n) return;
+  const g = L[0][0] === 'b' && L[0].includes('.') && (ARR[+L[0].split('.')[1] - 1] || {}).t === 'grand', m = n > 1 ? n + ' cadeaux' : 'Ouvre-moi'; if (B0._m === m + g) return; B0._m = m + g;
+  B0.setAttribute('aria-label', n > 1 ? `${n} cadeaux à ouvrir` : 'Un cadeau à ouvrir'); B0.innerHTML = `<span class="bxi">${boite({grand: g})}</span><b>${m}</b>`;
+}
 /* trois portes de la même famille : un dessin, un nom, où on en est */
 function profTrio() {
   const g = E.att.length, b = boitePrete(), n = paliersFaits(), a = Math.min(10, Math.floor(E.t.j / 3) + 1), mi = E.packs.length, haut = gagnes(moiP())[0] || ['fiches', 0];
@@ -124,7 +130,7 @@ function profTrio() {
 /* la page de l'appli, avec la nouvelle tête : le décor derrière, Épinglées en premier, puis Mes défis, Ma tournée et La vitrine */
 function profHabille() {
   const body = document.getElementById('plus-body'), cov = body.querySelector('.pf-cover'), ch = body.querySelector('.pf-chips'), ep = body.querySelector('.pfe'); if (!cov || !ch) return;
-  profMonte(); cov.innerHTML = ''; cov.className = 'pf-cover tmm-vide'; body.insertBefore(PROF.tete, body.firstChild); if (ep) PROF.tete.after(ep);
+  profMonte(); profBoite(); cov.innerHTML = ''; cov.className = 'pf-cover tmm-vide'; body.insertBefore(PROF.tete, body.firstChild); if (ep) PROF.tete.after(ep);
   ch.className = 'pf-chips tmm-trio'; ch.innerHTML = ''; ch.appendChild(PROF.trio); profTrio();
   if (PROF.arr) arrange(false); profTaille(); profId(); PROF.m.set(E.st, {net: 1}); profCouleurs(); profPlace(); setTimeout(() => { if (curView === 'plus') profPlace(); }, 60);
   if (ARRIVE) { ARRIVE = false; PROF.m.geste('entre'); setTimeout(() => dire('Te voilà chez toi. Le décor, la phrase, les badges : tout se change dans Arranger.', 'Arranger', () => arrange(true)), 500); }
