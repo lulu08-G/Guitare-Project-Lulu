@@ -95,7 +95,7 @@ window.tmTest = {
   cpt(k, n) { if (!FAM(k)) return null; const L = monte(k, ent(n)); sauve(); annonce(L); tabMedi(); if (curView === 'plus' && !PILE.length) renderPlus(); return L; },
   donner(id) { if (!PAR[id]) return false; E.inv[id] = 1; sauve(); return aMoi(PAR[id]); },
   porter(o) { Object.assign(E.st, o); sauve(); tabMedi(); if (curView === 'plus') renderPlus(); }, va, pieces: () => PIECES.map(p => p.id),
-  etat: () => JSON.parse(JSON.stringify(E)), raz() { localStorage.removeItem(CLE); clearTimeout(_sv); _sv = 0; location.reload(); }
+  etat: () => JSON.parse(JSON.stringify(E)), raz() { localStorage.removeItem(CLE); localStorage.removeItem(CLE + '_vu'); clearTimeout(_sv); _sv = 0; location.reload(); }
 };
 })();
 

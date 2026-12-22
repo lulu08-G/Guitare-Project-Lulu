@@ -63,8 +63,8 @@ function tournee(el, o) {
 
 /* ── ouvrir une boîte : trois touchers. Grande boîte : trois pièces, on en choisit une ── */
 function cadeau(el, o) {
-  const grand = o.t === 'grand', L = suivante(grand ? 3 : 1); el.className += ' cad'; let n = 0, fini = false, choix = null;
-  if (!L.length) { if (o.i) E.t.pris[o.i] = 'rien'; sauve(); dire('Tu as déjà tout ce que je mets dans mes boîtes. Chapeau.'); return va('tournee'); }
+  const grand = o.t === 'grand', L = suivante(grand ? 3 : 1), rentre = () => o.chez ? ferme() : va('tournee'); el.className += ' cad'; let n = 0, fini = false, choix = null;
+  if (!L.length) { if (o.i) E.t.pris[o.i] = 'rien'; sauve(); dire('Tu as déjà tout ce que je mets dans mes boîtes. Chapeau.'); return rentre(); }
   el.innerHTML = `<div class="sc"></div><div class="voile" style="height:70%"></div><div class="haut">${rond('ret', 'ret', 'Retour')}</div><div class="nom omb"><b>${o.nom || (grand ? 'La grande boîte' : 'Une boîte')}</b><i>Touche-la.</i></div><button class="grb" aria-label="Ouvrir la boîte"><span class="lu"></span>${boite({grand})}</button><div class="trio"></div><div class="fin"></div>`;
   const m = new Monde($('.sc', el), Object.assign({}, E.st, {eye: 'ro'}), {sol: .47, k: .72}), G0 = $('.grb', el), N = $('.nom', el), dit = (a, b) => N.innerHTML = `<b>${a}</b><i>${b || ''}</i>`;
   const prend = p => { E.inv[p.id] = 1; if (o.i) E.t.pris[o.i] = p.id; sauve(); son('cadeau'); mesure('medi_boite', p.id); m.set(poser(E.st, p), {geste: 'saut'}); vibre(30); const F = $('.fin', el); F.innerHTML = '<button class="bt or" data-a="mettre">Le garder sur lui</button><button class="bt so" data-a="plus">Plus tard</button>'; F.classList.add('on'); choix = p; };
@@ -72,7 +72,7 @@ function cadeau(el, o) {
     const T0 = $('.trio', el); T0.className = 'trio on n' + L.length; T0.innerHTML = L.map((p, i) => `<button class="pz" data-p="${p.id}" style="--i:${i}" aria-label="${p.n}">${vignette(p, E.st)}</button>`).join('');
     if (!grand) { dit(L[0].n, L[0].mot); await pause(900); if (el.isConnected) prend(L[0]); } else dit('Choisis-en une', 'Les deux autres reviendront dans une prochaine boîte.'); };
   el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
-    if (a === 'ret' || a === 'plus') return va('tournee'); if (a === 'mettre') { E.st = poser(E.st, choix); sauve(); return va('tournee'); }
+    if (a === 'ret' || a === 'plus') return rentre(); if (a === 'mettre') { E.st = poser(E.st, choix); sauve(); return rentre(); }
     if (b.dataset.p && grand && !choix) { const p = PAR[b.dataset.p]; $$('.pz', el).forEach(q => q.classList.toggle('on', q === b)); dit(p.n, p.mot); m.set(poser(Object.assign({}, E.st, {eye: 'etoile'}), p), {geste: 'hop'}); vibre(14); const F = $('.fin', el); F.innerHTML = '<button class="bt or" data-a="prendre">Je prends celle-là</button>'; F.classList.add('on'); el._p = p; }
     if (a === 'prendre' && el._p && !choix) { $$('.pz', el).forEach(q => { if (q.dataset.p !== el._p.id) q.classList.add('off'); }); prend(el._p); } });
 }

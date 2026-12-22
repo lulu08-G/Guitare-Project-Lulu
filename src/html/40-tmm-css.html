@@ -643,4 +643,14 @@ h1,h2,h3,b.d{font-family:var(--display);font-weight:800;letter-spacing:-.02em;li
 .tri9 b{display:block;font:800 clamp(14px,4vw,16px)/1.1 var(--display);white-space:nowrap}.tri9 small{display:block;margin-top:4px;font:500 12.500px/1.2 Inter;color:#d6cfda;white-space:nowrap}.tri9 .on{color:var(--ac,var(--or));font-weight:700}
 .im9{display:flow-root;position:relative;height:62px;margin-bottom:9px}.im9.defis .psv{width:43px;margin:0 auto;transform:rotate(-7deg)}.im9.tournee img{display:block;width:66px;height:66px;margin:-4px auto 0}
 .im9.vitrine{width:76px;margin:0 auto 9px;border-radius:12px 12px 4px 4px;background:rgba(10,8,14,.45);overflow:hidden}.im9 .ban{position:absolute;left:0;top:0;width:100%;height:21px}.im9.vitrine img{position:absolute;left:7px;top:7px;width:62px;height:62px;object-fit:contain}.im9 i{position:absolute;left:0;right:0;bottom:0;height:6px;background:#6b4326;box-shadow:inset 0 2px 0 #8f5c36}
+/* ── la boîte du Profil : elle fait signe tant qu'elle n'est pas ouverte ── */
+.te9 .esp{position:relative}.bxp{position:absolute;z-index:3;right:-6px;bottom:-34px;width:104px;padding:6px 0 0;text-align:center}.bxp[hidden],.te9.arr .bxp{display:none}
+.bxi{display:block;position:relative;width:78px;height:78px;margin:0 auto}.bxi .bo{display:block;width:100%;height:100%;overflow:visible;position:relative;transform-origin:50% 92%;animation:prfAppel 2.6s ease-in-out 1.2s infinite}
+.te9:not(.arr):has(.bxp:not([hidden])) .idt h1{padding-right:98px}.bxi::after{content:'';position:absolute;z-index:-1;left:4px;right:4px;bottom:-1px;height:13px;border-radius:50%;background:rgba(6,4,10,.6);filter:blur(3px)}
+.bxi::before{content:'';position:absolute;inset:0;border-radius:22px;border:2px solid var(--or);opacity:0;animation:prfHalo 2.6s ease-out 1.2s infinite}
+.bxp b{display:inline-block;position:relative;margin-top:-4px;padding:5px 11px 6px;border-radius:14px;background:var(--or);color:#121014;font:800 14px/1 var(--display);white-space:nowrap}.bxp:active .bxi{transform:scale(.94)}
+@keyframes prfAppel{0%,50%,100%{transform:none}9%{transform:translateY(-8px) rotate(-10deg)}19%{transform:translateY(0) rotate(9deg)}28%{transform:rotate(-6deg)}37%{transform:rotate(3deg)}}
+@keyframes prfHalo{0%{opacity:0;transform:scale(.8)}10%{opacity:.75;transform:scale(1)}45%,100%{opacity:0;transform:scale(1.4)}}
+.pal.att .im::after{content:'';position:absolute;right:7px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--or);box-shadow:0 0 0 3px #121014}
+@media(prefers-reduced-motion:reduce){.bxi .bo,.bxi::before{animation:none}}
 </style></template>
