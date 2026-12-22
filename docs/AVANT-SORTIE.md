@@ -131,12 +131,15 @@ https://claude.ai/artifact/Bu4buVWn9QSmjSSfQnfvsn (copie `maquettes/9-tous-tes-c
 Trois interrupteurs, `OUVERT` dans `src/js/39-8-labo.js` (web et APK) :
 - `vitrine` : **false** tant que la vraie facturation n'existe pas (aujourd'hui « Faire comme si » donne le pack sans payer) ;
 - `prises` : **false** tant que la SACEM n'a pas répondu (et remettre alors les textes de confidentialité et la déclaration) ;
+- `plus` (Médi+) : **false** tant qu'on ne peut pas payer pour de vrai ; pour l'ouvrir : produits dans la Play Console, RevenueCat (`plsAchat`, `plsRest`), AdMob + consentement (`plsAd`), le serveur qui écrit `private.medi_plus` avec `source = 'play'` ;
+- avant la vente, effacer les essais : `delete from public.reglages_publics where cle = 'achats_test'; delete from private.medi_plus where source = 'test';` et ne plus accepter `source: 'test'` sur le téléphone ;
+- faire relire les conditions d'achat (préavis de 3 mois, remboursement de l'abonnement entamé, 14 jours pour changer d'avis : proposés le 23/12, à confirmer par Lucas) ;
 - `medi` : reste à true.
 
 ## D5 bis. Prises partagées avec ses amis
 
 Reste à faire :
 - essayer avec deux vrais comptes sur l'APK (envoi, écoute, vidéo, retour en privé, suppression du compte) ;
-- retirer `video_test` de `reglages_publics` et brancher `private.medi_plus` sur la facturation ;
+- brancher `private.medi_plus` sur la facturation (`video_test` retiré le 23/12 : la vidéo demande Médi+, même d'essai) ;
 - relire le forfait et les prix de Supabase (`docs/HEBERGEMENT.md`), et compresser la vidéo avant l'envoi (480p) : aujourd'hui le fichier part tel quel ;
-- signalement d'une prise : l'écran de modération n'existe pas encore ; avis juridique avant tout partage « public ».
+- avis juridique avant tout partage « public ».

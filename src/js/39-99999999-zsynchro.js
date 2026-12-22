@@ -8,7 +8,7 @@
    - 1re connexion sur ce téléphone (gms_sync_uid ≠ le compte) : fusion, rien n'est perdu (les fiches identiques, comme les fiches
      de l'équipe ajoutées sur chaque téléphone, ne sont pas doublées ; les préférences sont réunies).
    - Temps réel : un WebSocket Realtime (sans SDK) prévient qu'une ligne a changé, le téléphone va alors chercher les lignes. ═══════ */
-const SY_KEYS = ['gms_prof', 'gms_groups', 'gms_likes', 'gms_medi', 'gms_perso', 'gms_mondes', 'gms_df', 'gms_coffre', 'gms_lefty', 'gms_mm', 'gms_mm2'];
+const SY_KEYS = ['gms_prof', 'gms_groups', 'gms_likes', 'gms_medi', 'gms_perso', 'gms_mondes', 'gms_df', 'gms_coffre', 'gms_lefty', 'gms_mm', 'gms_mm2', 'gms_plus'];
 const SY = {busy: false, merging: false, quiet: 0, ft: 0, err: 0};
 const syQ = () => LS.get('gms_sync_q', {});        // 'genre:id' → {genre, id, contenu, maj, supprime}
 const syMaj = () => LS.get('gms_sync_maj', {});    // 'genre:id' → maj de la version que ce téléphone a

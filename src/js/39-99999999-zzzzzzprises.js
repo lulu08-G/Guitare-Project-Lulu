@@ -1,7 +1,7 @@
 /* ═══ Les prises partagées avec ses amis (22/12, choix de Lucas sur https://claude.ai/artifact/SQ8SV1gh364ap9NjvfeAw8)
    MODE TEST seulement (kzOn) tant que Lucas ne l'a pas essayé sur l'APK. Serveur : supabase/migrations/20261222200000_prises_partagees.sql.
    Toute prise naît privée ; « Amis » l'envoie dans le bucket « prises » (chemin <compte>/<id du son>), lue par ses amis seulement.
-   Audio : 30 min en ligne. Vidéo : avec Médi+ (30 min, 2 min par vidéo ; ouverte à tous pendant les tests, réglage video_test).
+   Audio : 30 min en ligne. Vidéo : avec Médi+ (30 min, 2 min par vidéo ; 20261223120000).
    Le rythme enregistré des parties suit une fiche partagée. La fiche d'un ami s'ouvre dans la vraie vue de lecture (invitée :
    elle vit dans « sheets » le temps de la lecture avec _ko, jamais écrite : DB.put la refuse, cofAll l'ignore). Préfixe kz. ═══ */
 const KZ = {tk: [], st: LS.get('gms_kz_st', null), mine: LS.get('gms_kz_mine', []), de: {}, blobs: new Map(), run: Promise.resolve(), t: 0};

@@ -338,7 +338,7 @@ function ex2Opts(k) {
   if (k === 'acc') return {t: 'Les accords', o: [['roll', 'Qui défilent', cal], ['one', 'Un à la fois', true], ['box', 'L’encadré', true], ['none', 'Aucun', true]], v: EX2.acc,
     h: (EX2.acc === 'one' ? 'Médi retourne la carte à chaque accord. ' : EX2.acc === 'box' ? 'Tes doigtés défilent, Médi danse dessus. ' : '') + (cal ? '« Qui défilent » suit tes accords calés sur la prise.' : 'Cale tes accords d’abord : « Qui défilent » les suit alors sur la prise. Les autres suivent le tempo.')};
   if (k === 'fmt') return {t: 'Format', o: [['9:16', '9:16', true], ['1:1', '1:1', true]], v: SHV.fmt, h: '9:16 pour les stories, Reels, TikTok.'};
-  if (k === 'snd') return {t: 'Le son', o: [['raw', 'Tel quel', true], ['lab', 'Amélioré', true]], v: EX2.snd, h: '« Amélioré » = le réglage « Réseaux » du Labo, même volume.'};
+  if (k === 'snd') return {t: 'Le son', o: [['raw', 'Tel quel', true], ['lab', 'Amélioré', true]], v: EX2.snd, h: 'Amélioré : plus clair et plus équilibré, au même volume.'};
   if (k === 'me') return {t: 'Médi', o: [['on', 'En signature', true], ['off', 'Sans', true]], v: SHV.medi ? 'on' : 'off', h: 'Petit, en bas à gauche, avec le nom de l’appli.'};
   return {t: 'La prise', o: o.map((x, i) => [String(i), x.name, true]), v: String(SHV.sel), h: 'Choisis la prise à mettre en vidéo.'};
 }

@@ -66,6 +66,7 @@ Pour **tous** : « Collectées » oui, « **Partagées** » **non** (personne d'
 
 - **Le micro de l'accordeur, les prises privées** : tout reste sur le téléphone. Seules les prises passées en « Amis » partent (à déclarer, **facultatif**, « Fonctionnement de l'appli »). Si `OUVERT.prises` est à `false` dans la version envoyée au Play Store : retirer audio et vidéos de la déclaration et des deux pages de confidentialité.
 - **Les vidéos YouTube, TikTok, Instagram** : ce sont les lecteurs de ces sites, avec leurs règles (dit dans la page Confidentialité).
+- **Médi+ (23/12)** : la formule et sa date de fin sont gardées avec le compte. À la vraie vente, déclarer « Informations financières › **Historique des achats** » (collecté, lié au compte, pour le fonctionnement de l'appli). Avec AdMob : identifiant publicitaire, interactions et données de diagnostic, « Partagées » oui, plus le consentement.
 - **Partager une vidéo, une image ou un PDF** : c'est toi qui l'envoies, par le menu Partager du téléphone.
 - **Les rappels, la vibration, l'impression** : sur le téléphone.
 

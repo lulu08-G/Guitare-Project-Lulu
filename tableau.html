@@ -180,6 +180,10 @@ function bug(e) {
     el('small', '', `${nb(e.fois)} fois · dernier ${heure(e.dernier)} · ${(e.appareils || []).join(', ')} · écran ${(e.ou || []).map(x => VUES[x] || x).join(', ')}`)));
   d.append(el('pre', '', `Depuis le ${heure(e.premier)}\nVersions : ${(e.versions || []).join(', ')}\n\n${e.pile || 'Pas de détail.'}`)); return d;
 }
+function argent() {
+  const P = D.plus || {}, v = [['À l’essai (7 jours)', P.essai], ['Au mois', P.mois], ['À l’année', P.an], ['À vie', P.vie], ['Offert', P.cadeau], ['Arrêté', P.finis]], c = barres('Les abonnés', v.map(([t, n]) => [t, n || 0]));
+  c.append(el('p', '', `${P.test ? `${nb(P.test)} en achat d’essai, à part. ` : ''}La vraie vente n’a pas commencé.`)); return c;
+}
 function tableJours() {
   const t = el('table', '', el('tr', '', ['Jour', ...Object.values(MET)].map(x => el('th', '', x)))); (D.serie || []).slice().reverse().forEach(x => t.append(el('tr', '', el('td', '', jour(x.j)), Object.keys(MET).map(k => el('td', '', nb(x[k]))))));
   return el('details', '', el('summary', '', el('b', '', 'Voir les chiffres jour par jour')), el('div', 'tab', t));
@@ -223,7 +227,8 @@ function dessine() {
       tuile('Fiches publiques', nb(K.pub), `${nb(K.ami)} pour les amis`), tuile('Amitiés', nb(K.amities), `${nb(C.pseudos)} pseudo${S(C.pseudos)} · ${nb(K.blocages)} blocage${S(K.blocages)}`),
       tuile('Sons en ligne', nb((K.audio || [0])[0]), `${nb((K.audio || [0, 0])[1])} min`), tuile('Vidéos en ligne', nb((K.video || [0])[0]), `${nb((K.video || [0, 0])[1])} min`),
       tuile('Place des fichiers', octets((D.place || {}).fichiers), 'sur le serveur'), tuile('Place des données', octets((D.place || {}).base), 'fiches, comptes, mesures'))),
-    sec('L’argent', el('div', 'c', vide(D.plus ? `${nb(D.plus)} compte${S(D.plus)} Médi+.` : 'Rien à afficher : rien n’est encore en vente. Les abonnés et les achats viendront ici avec le Play Store.'))),
+    sec('Médi+', el('div', 'g g2', argent(),
+      barres('Du carnet à Médi+', [['Le choix pub ou Médi+ (11e fiche, 6e prise)', N('plus_porte')[0]], ['Une pub regardée', N('plus_pub')[0]], ['Page Médi+ ouverte', N('plus_page')[0]], ['Fenêtre d’achat ouverte', N('plus_achat_vu')[0]], ['Pris', N('plus_achat')[0]], ['Terminé', N('plus_fini')[0]]], 'Compte aussi les achats d’essai.'))),
     el('p', '', `${rien ? 'Pas encore de mesures sur la période. ' : ''}Les mesures sont anonymes : on compte des ouvertures, pas des personnes. Le mode test n’est pas compté${D.test ? ` (${nb(D.test)} mesures de côté)` : ''}.`));
   scrollTo(0, y);
 }

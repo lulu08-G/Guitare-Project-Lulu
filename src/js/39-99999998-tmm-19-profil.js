@@ -125,7 +125,7 @@ function profTrio() {
   const g = E.att.length, b = boitePrete(), n = paliersFaits(), a = Math.min(10, Math.floor(E.t.j / 3) + 1), mi = E.packs.length, haut = gagnes(moiP())[0] || ['fiches', 0];
   const t = (v, img, nom, et, on) => `<button data-v="${v}"><span class="im9 ${v}">${img}</span><b>${nom}</b><small${on ? ' class="on"' : ''}>${et}</small></button>`;
   PROF.trio.q('.tri9').innerHTML = t('defis', pass(haut[0], haut[1]), 'Mes défis', g ? `${g} à ouvrir` : `${n} sur ${FAMS.length * 9}`, g) + t('tournee', boiteImg('or', {}), 'Ma tournée', b ? 'Une boîte !' : `Arrêt ${a} sur 10`, b)
-    + (TM_VENTE ? t('vitrine', `${banne}<img src="${garde('phat:tricorne', () => svgPiece('hat', 'tricorne', 220))}" alt=""><i></i>`, 'La vitrine', mi ? `${mi} pack${mi > 1 ? 's' : ''} à toi` : `${PAYANTS.length + COFFRETS.length} packs`) : '');
+    + (TM_VENTE ? t('vitrine', `${banne}<img src="${garde('phat:tricorne', () => svgPiece('hat', 'tricorne', 220))}" alt=""><i></i>`, 'La vitrine', plsVie() ? 'Tout est à toi' : mi ? `${mi} pack${mi > 1 ? 's' : ''} à toi` : `${PAYANTS.length + COFFRETS.length} packs`) : '');
 }
 /* la page de l'appli, avec la nouvelle tête : le décor derrière, Épinglées en premier, puis Mes défis, Ma tournée et La vitrine */
 function profHabille() {

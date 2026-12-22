@@ -140,3 +140,6 @@ Rien ne l'empêche : le micro prend ce qu'il entend. Résultats de recherche, te
 - Fait : « le son d'un tuto » ajouté à ce qu'on ne partage pas dans les conditions. À faire avant d'ouvrir le partage des prises : l'écran pour lire les signalements ; question à poser au juriste avec la SACEM.
 
 Sources : [Next, Conseil d'État et stream ripping](https://next.ink/news/108456-pour-conseil-detat-stream-ripping-sur-youtube-est-copie-privee.htm), [YouTube, règles des développeurs](https://developers.google.com/youtube/terms/developer-policies-guide), [CCI Paris, responsabilité des hébergeurs](https://www.entreprises.cci-paris-idf.fr/fiches-pratiques/la-responsabilite-des-hebergeurs).
+
+## Codé (23/12)
+Médi+ est dans l'appli de tout le monde, en achats d'essai (rien n'est payé, pas de vraie pub). « À vie » : l'idée de Lucas (l'appli reste entière sur le téléphone, seul l'en ligne peut s'arrêter) est écrite sur l'écran d'achat et dans les conditions. Engagements proposés dans les conditions, à confirmer par Lucas puis à faire relire : préavis de 3 mois, remboursement de la partie d'abonnement pas encore utilisée, 14 jours pour changer d'avis. Pas écrit : rembourser les achats à vie faits juste avant un arrêt.
