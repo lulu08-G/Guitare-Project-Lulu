@@ -8613,10 +8613,13 @@ button.ko-bc{cursor:pointer;min-height:44px}
 #ko-kb>.mp-btn{background:var(--gold);color:var(--ink);opacity:1}
 /* 22/12 soir (Lucas) : le haut du Hub au même format que Mes fiches et Découvrir ; partout « Accordeur » et « Métronome » écrits, les logos seuls sur les petits écrans */
 .fh-tx{display:none;font:700 12px var(--sans);color:var(--cream);white-space:nowrap}
-@media(min-width:380px){.fh-tools{gap:6px}.fh-t{width:auto;padding:0 10px 0 6px;gap:3px}.fh-t .fh-tx{display:inline}.fh-t .acc-w{width:26px;height:26px}.fh-t .acc-w svg{width:22px;height:22px}.fh-t .cof-met{width:20px;height:20px}}
+@media(min-width:350px){.fh-tools{gap:6px}.fh-t{width:auto;padding:0 10px 0 6px;gap:3px}.fh-t .fh-tx{display:inline}.fh-t .acc-w{width:26px;height:26px}.fh-t .acc-w svg{width:22px;height:22px}.fh-t .cof-met{width:20px;height:20px}}
 @media(max-width:899px){body.csh-cof nav{background:var(--bg);height:auto;padding:14px 14px 14px;backdrop-filter:none}
   body.csh-cof #nav-title{font-family:var(--serif);font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1}
   body.csh-cof .nav-tools .ko-top{margin-left:auto}}
+/* téléphones courants de 350 à 389 px (Galaxy 360, iPhone 375) : les noms restent, en plus serré */
+@media(min-width:350px) and (max-width:389px){.fh-tools{gap:4px}.fh-t{padding:0 8px 0 3px;gap:1px}.fh-t .fh-tx{font-size:11px;letter-spacing:-.01em}.fh-t .acc-w{width:22px;height:22px}.fh-t .acc-w svg{width:20px;height:20px}.fh-t .cof-met{width:18px;height:18px}
+  .hm-top h1,body.csh-cof #nav-title{font-size:23px!important}.hm-top{gap:4px}}
 </style>
 </head>
 <body>
@@ -9306,7 +9309,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '3628d4e8';
+const GM_VER = '88093aec';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 function erApp() {
@@ -33700,8 +33703,9 @@ function koCof() {
   const full = document.createElement('div'); full.id = 'ko-kall'; ['.cv-bar', '.cc1-flt', '#cc1-list'].forEach(q => { const e = body.querySelector(q); if (e) full.appendChild(e); });
   const kp = document.createElement('div'); kp.id = 'ko-kp';
   const more = all.length > 3 ? `<button type="button" class="ko-all" onclick="koAllTakes()">Tout voir · ${all.length}${dsIc('rt', 13)}</button>` : '';
-  kp.innerHTML = `<h3 class="ko-h">Mes prises<span class="sp"></span>${more}</h3><div class="ko-kr">${all.slice(0, 8).map(o => `<button type="button" class="ko-kt" onclick="cofTake('${o.s.id}','${o.m.id}',this)"><span class="fp-th au poch c${fpPochC(o.m)}">${fpPochSVG(o.m)}<span class="fp-du">${cc1Dur(o.m)}</span></span><b>${esc(o.m.name || (o.m.kind === 'video' ? 'Ma vidéo' : 'Mon audio'))}</b></button>`).join('') || '<p class="pf-empty">Ta première prise arrivera ici.</p>'}</div>`;
+  kp.innerHTML = `<h3 class="ko-h">Mes prises<span class="sp"></span>${more}</h3><div class="ko-kr">${all.slice(0, 8).map(o => `<button type="button" class="ko-kt" onclick="cofTake('${o.s.id}','${o.m.id}',this)"><span class="fp-th${o.m.kind === 'video' ? '' : ' au poch c' + fpPochC(o.m)}" data-mid="${o.m.mediaId}" data-k="${o.m.kind}">${o.m.kind === 'video' ? `<video muted playsinline preload="metadata"></video><span class="fp-cam">${fpI('cam')}</span>` : fpPochSVG(o.m)}<span class="fp-du">${cc1Dur(o.m)}</span></span><b>${esc(o.m.name || (o.m.kind === 'video' ? 'Ma vidéo' : 'Mon audio'))}</b></button>`).join('') || '<p class="pf-empty">Ta première prise arrivera ici.</p>'}</div>`;
   full.style.display = 'none'; kp.appendChild(full); rec.after(kp);
+  cofHydrate(kp.querySelector('.ko-kr'));   // l'image d'une vidéo, l'onde d'un audio (comme la liste complète)
   if (koOn()) { const ks = document.createElement('div'); ks.id = 'ko-ks'; kp.after(ks); KO.find = null; koKFill(); koLoad(); }
 }
 { const _r = cofRender; cofRender = function () { const x = _r.apply(this, arguments); try { koCof(); } catch (e) { console.error(e); } return x; }; }
