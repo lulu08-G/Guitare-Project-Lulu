@@ -68,7 +68,7 @@ function flrArpHTML(p) {
 }
 function flrAltHTML(p) {
   const w = pWay(p);
-  if (w === 'arp') return flrArpHTML(p);
+  if (w === 'arp') return cur && (cur.parts || []).includes(p) && ap2Old(p) ? '' : flrArpHTML(p);   // en lecture, l'arpège est déjà au-dessus (ap2Read)
   const tk = w !== 'rh' && p.rec ? FB_TKRH[fbTkKey(p.rec)] : null;
   if (w !== 'rh' && !tk) return '';
   const chs = p.chords.length ? p.chords : [null], gr = [];

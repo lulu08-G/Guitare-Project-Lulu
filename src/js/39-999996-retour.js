@@ -4,6 +4,10 @@
    - Filet : toute autre fenêtre ouverte (role="dialog" visible) se ferme par son bouton Fermer / Retour / ×.
    - Toutes les feuilles qui montent du bas se baissent au doigt (quand leur contenu est tout en haut). */
 const NAVX = [
+  // ce qui se pose devant une prise ouverte (22/12) : à fermer avant elle
+  ['.dp-ov.cgu-ov:not(.off)', () => dpClose(document.querySelector('.dp-ov.cgu-ov:not(.off)'))],
+  ['#sbm', () => sbmClose()],
+  ...['#ko-rules', '#ko-ps', '#ko-log', '#kz-vis'].map(q => [q + ':not(.off)', () => dpClose(document.querySelector(q))]),
   ['#rq-ask.on', () => rqAskClose()],   // l'enregistreur demande avant d'abandonner (11/12) : le retour = Continuer
   ['#fp-cam', () => fpCamX()],
   ['#fp-pop', () => fpXClose()],
