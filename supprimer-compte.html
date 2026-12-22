@@ -62,7 +62,7 @@ small{display:block;color:var(--brume);font-size:13px;margin-top:24px}
       <li>ton compte (adresse e-mail, connexion Google) ;</li>
       <li>la copie de tes fiches et de tes réglages sur notre serveur.</li>
     </ul>
-    <p>Tes prises audio et vidéo n’ont jamais quitté ton téléphone. Les fiches gardées dans l’appli restent sur ton téléphone tant que tu ne la désinstalles pas.</p>
+    <p>Les prises que tu avais partagées avec tes amis sont effacées du serveur ; les autres n’ont jamais quitté ton téléphone. Les fiches gardées dans l’appli restent sur ton téléphone tant que tu ne la désinstalles pas.</p>
     <div class="err" id="err3" role="alert"></div>
     <button class="danger" id="b3">Supprimer mon compte</button>
   </section>
@@ -85,6 +85,17 @@ async function api(path, body, tok) {
   if (!r.ok) throw Object.assign(new Error((j && (j.msg || j.message || j.error_description)) || 'erreur'), {code: r.status});
   return j;
 }
+// les prises partagées sont des fichiers à part : effacées avant le compte
+async function effacePrises() {
+  const u = JSON.parse(atob(jeton.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub;
+  for (let k = 0; k < 20; k++) {
+    const l = (await api('/storage/v1/object/list/prises', {prefix: u + '/', limit: 200}, jeton)).map(f => u + '/' + f.name);
+    if (!l.length) return;
+    const r = await fetch(SB + '/storage/v1/object/prises', {method: 'DELETE', headers: {apikey: KEY, 'Content-Type': 'application/json', Authorization: 'Bearer ' + jeton}, body: JSON.stringify({prefixes: l})});
+    if (!r.ok) throw new Error('prises ' + r.status);
+  }
+  throw new Error('trop de fichiers');
+}
 function voir(n) { ['e1','e2','e3','e4'].forEach(e => $(e).classList.toggle('cache', e !== n)); const i = $(n).querySelector('input'); if (i) i.focus(); }
 function occupe(b, on, txt) { b.disabled = on; if (txt) b.textContent = txt; }
 $('b1').onclick = async () => {
@@ -106,7 +117,7 @@ $('b2').onclick = async () => {
 $('b2r').onclick = () => voir('e1');
 $('b3').onclick = async () => {
   occupe($('b3'), true, 'J’efface…'); $('err3').textContent = '';
-  try { await api('/rest/v1/rpc/supprimer_mon_compte', {}, jeton); voir('e4'); }
+  try { await effacePrises(); await api('/rest/v1/rpc/supprimer_mon_compte', {}, jeton); voir('e4'); }
   catch (e) { $('err3').textContent = 'Ça n’a pas marché. Réessaie dans un moment.'; occupe($('b3'), false, 'Supprimer mon compte'); }
 };
 $('mail').onkeydown = e => { if (e.key === 'Enter') $('b1').click(); };

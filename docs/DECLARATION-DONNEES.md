@@ -32,13 +32,15 @@ Ouvre les deux sur ton téléphone avant : elles doivent s'afficher (GitHub Page
 | Infos personnelles › **Nom** | donné par Google à la connexion (gardé par Supabase, jamais affiché) |
 | Infos personnelles › **ID utilisateur** | l'identifiant du compte, pour ranger tes fiches sur le serveur |
 | Photos et vidéos › **Photos** | la photo de pochette d'une fiche, copiée avec la fiche si on a un compte |
+| Photos et vidéos › **Vidéos** | une vidéo que tu passes en « Amis » (22/12) |
+| Fichiers audio › **Enregistrements vocaux ou sonores** | une prise que tu passes en « Amis », et le rythme enregistré des parties d'une fiche partagée (22/12) |
 | Activité dans l'appli › **Interactions avec l'appli** | les mesures anonymes (écrans ouverts, fiche gardée…) |
 | Activité dans l'appli › **Historique des recherches dans l'appli** | le titre tapé part chez Apple Music pour trouver le morceau |
 | Activité dans l'appli › **Autres contenus générés par l'utilisateur** | les fiches (titres, accords, notes, liens de tutos), copiées sur le compte |
 | Infos et performances de l'appli › **Journaux de plantage** | la remontée des bugs |
 | Infos et performances de l'appli › **Diagnostics** | avec un bug : la version, l'écran, « android » |
 
-**Ne pas cocher** : position, contacts, finances, santé, messages, **audio** (les prises et le micro restent sur le téléphone), **vidéos** (idem), fichiers, agenda, identifiants de l'appareil (aucun), navigation web.
+**Ne pas cocher** : position, contacts, finances, santé, messages, fichiers, agenda, identifiants de l'appareil (aucun), navigation web.
 
 ## Écran 3 · Pour chaque type coché
 
@@ -58,11 +60,11 @@ Pour **tous** : « Collectées » oui, « **Partagées** » **non** (personne d'
 
 ## Amis et profils publics (22/12, ouverts à tous)
 
-À ajouter à la déclaration : **pseudo** (identifiant choisi), **contenu créé par l'utilisateur** visible des autres (phrase du profil, fiches passées en « Amis » ou « Publique », sans les prises), **liste d'amis**, blocages et signalements. Collectés, pas partagés avec des tiers, supprimés avec le compte. Les stores exigent pour ce contenu : Signaler, Bloquer (faits), une modération qui répond, des conditions d'utilisation.
+À ajouter à la déclaration : **pseudo** (identifiant choisi), **contenu créé par l'utilisateur** visible des autres (phrase du profil, fiches passées en « Amis » ou « Publique », prises passées en « Amis »), **liste d'amis**, blocages et signalements. Collectés, pas partagés avec des tiers, supprimés avec le compte. Les stores exigent pour ce contenu : Signaler, Bloquer (faits), une modération qui répond, des conditions d'utilisation.
 
 ## Ce qui n'est pas à déclarer, et pourquoi
 
-- **Les prises audio / vidéo, le micro, la caméra** : tout reste sur le téléphone (l'accordeur analyse le son sur place). Ce qui ne quitte pas le téléphone n'est pas « collecté ».
+- **Le micro de l'accordeur, les prises privées** : tout reste sur le téléphone. Seules les prises passées en « Amis » partent (à déclarer, **facultatif**, « Fonctionnement de l'appli »). Si `OUVERT.prises` est à `false` dans la version envoyée au Play Store : retirer audio et vidéos de la déclaration et des deux pages de confidentialité.
 - **Les vidéos YouTube, TikTok, Instagram** : ce sont les lecteurs de ces sites, avec leurs règles (dit dans la page Confidentialité).
 - **Partager une vidéo, une image ou un PDF** : c'est toi qui l'envoies, par le menu Partager du téléphone.
 - **Les rappels, la vibration, l'impression** : sur le téléphone.

@@ -1,18 +1,18 @@
 /* ═══════ « MÉDI, SES MONDES » (maquette validée par Lucas le 22/12/2026) : LES OUTILS ═══════
    Maquette : https://claude.ai/artifact/Em1aHb6WtJgCUJZjwcLkv9 ; sources maquettes/2026-12-22-medi-mondes/.
-   Seulement en mode test (?beta, IS_TEST) : hors du mode test, l'ancien Médi (gms_medi, défis gms_df) reste tel quel.
+   Pour tout le monde depuis le 22/12 (OUVERT.medi, 39-8) ; l'ancien Médi (gms_medi, défis gms_df) reste sur l'appareil, plus affiché.
    Remplace « Ton Médi » du 10/12 (gms_perso, laissé sur l'appareil).
    UNE SEULE FONCTION sur plusieurs fichiers 39-99999998-tmm-01 à -20 (assemblés à la suite) : elle s'ouvre ici, elle se ferme à la fin de
    tmm-20 ; ses noms courts ne touchent pas ceux de l'appli. Ses écrans vivent dans une ombre (styles : src/html/40-tmm-css.html).
      02-09 dessins · 10 catalogue (258 pièces, une route chacune) · 11 état et vrais compteurs · 12 le monde vivant · 13 méli-mélo ·
      14 coffres · 15 flight-case · 16 défis · 17 tournée · 18 légendes · 18b vitrine et packs · 19 profil · 20 branchements.
-   LES PACKS (tmm-18b, la vitrine) : ACHATS D'ESSAI, rien n'est payé (TM_VENTE = le mode test, écrit sur la fenêtre d'achat).
-   Avant d'ouvrir à tous : la vraie facturation du Play Store, et E.packs remplacé par ce que le serveur a vérifié. Aucun faux compteur. */
+   LES PACKS (tmm-18b, la vitrine) : ACHATS D'ESSAI, rien n'est payé (TM_VENTE = OUVERT.vitrine, écrit sur la fenêtre d'achat).
+   Avant le Play Store : la vraie facturation du Play Store, et E.packs remplacé par ce que le serveur a vérifié. Aucun faux compteur. */
 var TME = null, TM_PRET = false, TM_APRES_LOOK = [];
 var TM_ST0 = {col: '#7fe0c0', col2: '#3fa36b', mot: '', eye: 'cl', hat: '', out: '', acc: '', mat: '', aura: 0, dec: ''};
-var TM_VENTE = IS_TEST;
+var TM_VENTE = OUVERT.vitrine;
 (function () {
-if (!IS_TEST) return;
+if (!OUVERT.medi) return;
 
 /* ── l'ombre : les styles des écrans, partagés par la couche plein écran, le fond du Profil et sa tête ── */
 const CSS_ = document.getElementById('tmm-css').content.querySelector('style').textContent;

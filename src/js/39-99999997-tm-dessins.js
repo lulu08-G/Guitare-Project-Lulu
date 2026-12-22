@@ -1,8 +1,8 @@
 /* ═══════ « Ton Médi » (maquette validée par Lucas le 10/12/2026), 1/2 : LES DESSINS ═══════
    https://claude.ai/artifact/LLepo7qShqCCy3KmmJ49A8 (copie maquettes/11-ton-medi-10-12.html, scènes 11 à 15, recopiées sans retouche)
    Les nouvelles pièces (chapeaux, tenues, objets, yeux, décors, onze auras) et les retouches des pièces d'origine se branchent
-   dans MP_PLUS (39-9972). Seulement en mode test (?beta, IS_TEST) : hors du mode test, Médi est dessiné comme avant. */
-if (IS_TEST) {
+   dans MP_PLUS (39-9972). Pour tout le monde depuis le 22/12 (OUVERT.medi, 39-8). */
+if (OUVERT.medi) {
 /* ═══════ 11 · PIÈCES DE TÊTE ET DÉCORS (dessins seulement, aucun écran, aucun CSS) ═══════
    Branche dans le kit, sans rien modifier :
      MP_PLUS.hat  feutre · gavroche · paille · ranger · porkpie · meche

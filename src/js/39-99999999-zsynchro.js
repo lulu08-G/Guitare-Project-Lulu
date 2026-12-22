@@ -1,6 +1,6 @@
 /* ═══════ Le carnet synchronisé (11/12, point 2 de docs/SUPABASE-SUITE.md) ═══════
    Connecté, tout le carnet est sauvegardé sur le compte à chaque changement et arrive en temps réel sur les autres téléphones.
-   Mode test seulement tant que Lucas n'a pas essayé (sbOn exige IS_TEST).
+   Pour tout le monde depuis le 17/12.
    - Sur le serveur, table `carnet` (supabase/migrations/20261211120000_carnet.sql) : une ligne par fiche (genre 'fiche') ou par
      préférence de SY_KEYS (genre 'reglage', contenu {v}) ; `maj` = l'heure du changement sur le téléphone ; le plus récent gagne.
    - Les prises audio / vidéo restent sur le téléphone : la fiche garde seulement leur référence.
@@ -237,14 +237,14 @@ function syDelAsk() {
   let m = $('sy-del'); if (m) m.remove();
   m = document.createElement('div'); m.id = 'sy-del'; m.className = 'on'; m.setAttribute('role', 'alertdialog'); m.setAttribute('aria-modal', 'true');
   m.addEventListener('click', e => { if (e.target === m) m.remove(); });
-  m.innerHTML = `<div class="sh-box fh-askb">${mediSVG('curieuse', {size: 60, anim: 'still'})}<p class="bulle">Tu supprimes ton compte ? Ton carnet part du serveur, sans retour. Tes fiches restent sur ce téléphone.</p>
+  m.innerHTML = `<div class="sh-box fh-askb">${mediSVG('curieuse', {size: 60, anim: 'still'})}<p class="bulle">Tu supprimes ton compte ? Ton carnet et tes prises partagées partent du serveur, sans retour. Tes fiches restent sur ce téléphone.</p>
     <div class="fh-btns"><button type="button" class="mp-btn dk" onclick="$('sy-del').remove()">Garder</button><button type="button" class="mp-btn fh-go" onclick="syDelGo()">Supprimer</button></div></div>`;
   document.body.appendChild(m); const b = m.querySelector('.mp-btn.dk'); if (b) b.focus();
 }
 async function syDelGo() {
   const m = $('sy-del'); if (m) m.remove();
   if (!navigator.onLine) { toast('Il faut internet pour supprimer ton compte.', true); return; }
-  try { await sbFresh(); await sbFetch('/rest/v1/rpc/supprimer_mon_compte', {method: 'POST', auth: 1, body: {}}); }
+  try { await sbFresh(); await kzDelAll(); await sbFetch('/rest/v1/rpc/supprimer_mon_compte', {method: 'POST', auth: 1, body: {}}); }
   catch (e) { toast('Je n’arrive pas à supprimer ton compte. Réessaie dans un instant.', true); return; }
   sbForget(); toast('Ton compte est supprimé. Tes fiches restent sur ce téléphone.');
   if ($('pf-set')) { dpClose($('pf-set')); setTimeout(pfSettings, 280); }

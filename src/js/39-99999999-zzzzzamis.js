@@ -68,7 +68,7 @@ function koBTog(key) { const l = koBMine(); let sh = koBShown(l).map(koBKey);
 const koMyBio = () => txtCut(pfGet().bio || '', 120);
 const koMyBadges = () => koBShown(koBMine()).map(b => ({k: b.k, n: b.n}));
 async function koProfSync(force) {   // ma carte chez nous suit ce téléphone (phrase, Médi, badges montrés)
-  if (!koReady()) return; const b = {p_pseudo: null, p_bio: koMyBio(), p_medi: koSt(typeof tmVieux === 'function' ? tmVieux(mpMe()) : mpMe()), p_badges: koMyBadges()}, h = JSON.stringify(b);
+  if (!koReady()) return; const b = {p_pseudo: null, p_bio: koMyBio(), p_medi: koSt(mpMe()), p_badges: koMyBadges()}, h = JSON.stringify(b);
   if (!force && LS.get('gms_ko_ph', '') === h) return;
   try { await koRpc('profil_enregistrer', b); LS.set('gms_ko_ph', h); } catch (e) {}
 }
@@ -102,7 +102,7 @@ function koPseudoAsk(then) { KO.then = then || null;
   setTimeout(() => { const i = $('ko-psi'); if (i) i.focus(); }, 350); }
 function koPsIn(i) { const v = i.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '_').replace(/[^a-z0-9._]/g, ''); if (v !== i.value) i.value = v; const b = $('ko-psb'); if (b) b.disabled = !koPs(v); }
 async function koPsGo() { const i = $('ko-psi'), b = $('ko-psb'), v = i && i.value; if (!koPs(v) || !b || b.disabled) return; b.disabled = true;
-  try { const r = await koRpc('profil_enregistrer', {p_pseudo: v, p_bio: koMyBio(), p_medi: koSt(typeof tmVieux === 'function' ? tmVieux(mpMe()) : mpMe()), p_badges: koMyBadges()});
+  try { const r = await koRpc('profil_enregistrer', {p_pseudo: v, p_bio: koMyBio(), p_medi: koSt(mpMe()), p_badges: koMyBadges()});
     KO.me = {pseudo: koPs(r && r.pseudo) || v}; const P = pfGet(); P.n = KO.me.pseudo; LS.set('gms_prof', P); koSave(); mes('pseudo_choisi');
     dpClose($('ko-ps')); toast('C’est noté, ' + KO.me.pseudo + '.'); const t = KO.then; KO.then = null; KO.t = 0; koLoad(1); try { if (curView === 'plus') renderPlus(); } catch (e) {} if (t) t();
   } catch (e) { b.disabled = false; koErr(e); } }
@@ -178,7 +178,7 @@ function koVisAsk(id) { if (!koNeed(() => koVisAsk(id))) return; const v = koVis
 async function koVisSet(id, v) { const s = sheets.find(x => x.id === id); if (!s || koVisOf(s) === v) return;
   if (v === 'prv') delete s.vis; else s.vis = v; s.updatedAt = Date.now(); await DB.put('sheets', s); mes('fiche_vis', v);
   document.querySelectorAll('[data-kv="' + id + '"]').forEach(x => { const t = document.createElement('div'); t.innerHTML = koPP(id); x.replaceWith(t.firstChild); }); if ($('ko-pub')) koPubFill();
-  toast(v === 'pub' ? 'Tout le monde peut la voir. Tes prises restent sur ton téléphone.' : v === 'ami' ? 'Tes amis la voient sur ton profil.' : 'Elle est de nouveau privée.'); }
+  toast(v === 'pub' ? 'Tout le monde peut la voir, sans tes prises.' : v === 'ami' ? 'Tes amis la voient sur ton profil.' : 'Elle est de nouveau privée.'); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-kv]'); if (!b) return; e.stopPropagation(); e.preventDefault(); koVisAsk(b.dataset.kv); }, true);
 { const _h = flrHead; flrHead = function (s) { const x = _h.apply(this, arguments); try { const t = document.querySelector('#flr-head .flr-ht'); if (t && koOn() && s && s.id && sheets.some(z => z.id === s.id) && !t.querySelector('[data-kv]')) t.insertAdjacentHTML('beforeend', koPP(s.id)); } catch (e) {} return x; }; }
 /* ce qui part : la fiche sans ses prises, sans sa photo de pochette */

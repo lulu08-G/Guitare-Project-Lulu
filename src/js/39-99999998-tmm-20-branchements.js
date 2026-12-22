@@ -1,4 +1,4 @@
-/* ═══════ LES BRANCHEMENTS DANS L'APPLI (mode test) ═══════ */
+/* ═══════ LES BRANCHEMENTS DANS L'APPLI ═══════ */
 /* ton Médi en petit, partout où l'appli dessinait un Médi habillé : à plat (choix de Lucas), d'un seul tenant */
 let _uq = 0;
 function platSVG(st, size) {
@@ -6,9 +6,7 @@ function platSVG(st, size) {
   new Set([...s.matchAll(/ id="([^"]+)"/g)].map(m => m[1])).forEach(i => { s = s.split(`id="${i}"`).join(`id="${q}${i}"`).split(`url(#${i})`).join(`url(#${q}${i})`).split(`href="#${i}"`).join(`href="#${q}${i}"`); });
   return `<svg class="medi mp" width="${size}" height="${Math.round(size * 1.12)}" viewBox="-40 -80 290 330" aria-hidden="true">${s}</svg>`;
 }
-{ const o = mpSVG; mpSVG = function (st, size, op) { return st && 'dec' in st ? platSVG(st, size) : o(st, size, op); }; }
-// ce que voient les autres (leur appli n'a pas forcément les nouvelles pièces) : le même Médi, avec les pièces d'avant
-window.tmVieux = st => { const n = enLeg(st), o = Object.assign({}, n); delete o.leg; delete o.dec; o.aura = 0; if (st.leg || !['or', 'neon'].includes(o.mat)) o.mat = ''; if (o.eye === 'etoile') o.eye = 'et'; if (!['cl', 'ri', 'clin', 'ro', 'pl', 'et'].includes(o.eye)) o.eye = 'cl'; return o; };
+{ const o = mpSVG; mpSVG = function (st, size, op) { if (st && 'dec' in st) try { return platSVG(st, size); } catch (e) {} return o(st, size, op); }; }   // une pièce inconnue (l'appli d'un ami plus récente) : l'ancien dessin
 
 /* ── l'onglet Profil : le coffre (première fois), puis ton Médi ; un point quand quelque chose t'attend ── */
 function tabMedi() {

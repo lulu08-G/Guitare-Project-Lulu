@@ -28,7 +28,7 @@ ECR.pack = function (el, o) {
     if (d.p) { seul = seul === d.p ? null : d.p; vibre(12); return dit(seul ? GESTE[PAR[seul].k] : 'saut'); } if (d.m) { moi = !!+d.m; return dit('tour'); }
     if (d.a === 'ret') return retour(); if (d.a === 'tout') return porteLot(k);
     if (d.a === 'rend') { E.packs = E.packs.filter(i => i !== k.id); habille(); sauve(); tabMedi(); vibre(12); return cta(); }
-    if (d.a === 'ach') { const f = document.createElement('div'); f.className = 'feu'; f.innerHTML = `<div role="dialog" aria-label="${k.nom}"><h2>${k.nom}</h2><p>Ici s’ouvrira la fenêtre du Play Store. En mode test, rien n’est payé.</p><div class="px"><span>${k.ids.length} pièces, un seul paiement</span><span>${k.prix}</span></div><button class="bt or" data-a="ok">Faire comme si</button><button class="bt nu" data-a="non">Non merci</button></div>`; el.appendChild(f); mesure('pack_voir', k.id); }
+    if (d.a === 'ach') { const f = document.createElement('div'); f.className = 'feu'; f.innerHTML = `<div role="dialog" aria-label="${k.nom}"><h2>${k.nom}</h2><p>C’est un essai : rien n’est payé. Plus tard, la fenêtre du Play Store s’ouvrira ici.</p><div class="px"><span>${k.ids.length} pièces, un seul paiement</span><span>${k.prix}</span></div><button class="bt or" data-a="ok">Faire comme si</button><button class="bt nu" data-a="non">Non merci</button></div>`; el.appendChild(f); mesure('pack_voir', k.id); }
     if (d.a === 'non') $('.feu', el).remove(); if (d.a === 'ok') { if (!aLot(k)) E.packs.push(k.id); sauve(); mesure('pack_essai', k.id); va('deballe', {id: k.id}); }
   };
   cta(); dit('entre');

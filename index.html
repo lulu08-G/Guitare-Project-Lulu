@@ -8441,11 +8441,11 @@ body.kz-guest #v-sheet{padding-bottom:110px}
     <div class="hm-top hide-m"><h1>Confidentialité</h1></div>
     <p class="priv-lead">Médi n’a pas de publicité et ne sait pas qui tu es. Tes fiches restent sur ton appareil ; un compte est possible, jamais obligatoire.</p>
     <h2>Ce qui reste sur ton appareil</h2>
-    <p>Tes fiches, tes enregistrements, tes photos et tes réglages sont rangés dans le stockage de ton navigateur ou de l’app. Tes prises (audio, vidéo) ne quittent jamais ton appareil, sauf si tu les partages toi-même. Si tu effaces les données ou désinstalles l’app sans compte, elles disparaissent : pense à « Sauvegarder toutes mes fiches » (Profil › Réglages).</p>
+    <p>Tes fiches, tes enregistrements, tes photos et tes réglages sont rangés dans le stockage de ton navigateur ou de l’app. Tes prises (audio, vidéo) restent sur ton appareil, sauf celles que tu choisis de partager. Si tu effaces les données ou désinstalles l’app sans compte, elles disparaissent : pense à « Sauvegarder toutes mes fiches » (Profil › Réglages).</p>
     <h2>Si tu crées un compte</h2>
-    <p>Ton adresse e-mail (ou ton compte Google : adresse e-mail et nom) sert seulement à te connecter. Tes fiches (avec la photo de pochette si tu en as choisi une) et tes réglages sont alors copiés sur notre serveur (Supabase, en Europe) pour les retrouver sur tes autres appareils ; tes prises n’y vont pas. Si tu choisis un pseudo, les autres guitaristes voient ton pseudo, ta phrase, ton Médi et tes badges ; une fiche que tu passes en « Amis » ou « Publique » est copiée sur le serveur sans tes prises ni ta photo de pochette, et tu peux la repasser en privé quand tu veux. Tes amis, tes blocages et tes signalements y sont gardés aussi. « Supprimer mon compte » (Réglages › Mon compte) efface tout ce qui est sur le serveur.</p>
+    <p>Ton adresse e-mail (ou ton compte Google : adresse e-mail et nom) sert seulement à te connecter. Tes fiches (avec la photo de pochette si tu en as choisi une) et tes réglages sont alors copiés sur notre serveur (Supabase, en Europe) pour les retrouver sur tes autres appareils ; tes prises privées n’y vont pas. Une prise que tu passes en « Amis » (le son, ou la vidéo) est copiée sur ce serveur : seuls toi et tes amis pouvez l’écouter, et elle en est retirée quand tu la repasses en privé. Si tu choisis un pseudo, les autres guitaristes voient ton pseudo, ta phrase, ton Médi et tes badges ; une fiche que tu passes en « Amis » ou « Publique » est copiée sur le serveur sans ta photo de pochette ni tes prises, à part le rythme enregistré de ses parties, que seuls tes amis entendent, et tu peux la repasser en privé quand tu veux. Tes amis, tes blocages et tes signalements y sont gardés aussi. « Supprimer mon compte » (Réglages › Mon compte) efface tout ce qui est sur le serveur.</p>
     <h2>Le micro et la caméra</h2>
-    <p>L’app les demande seulement quand tu lances l’accordeur ou que tu t’enregistres. Le son est analysé sur ton appareil et n’est envoyé nulle part.</p>
+    <p>L’app les demande seulement quand tu lances l’accordeur ou que tu t’enregistres. Le son de l’accordeur est analysé sur ton appareil et n’est envoyé nulle part.</p>
     <h2>Les bugs</h2>
     <p>Quand l’app plante, elle nous envoie le message d’erreur, l’écran où c’était, sa version et le type d’appareil (« android », « chrome mobile »…). Jamais ton nom, ton e-mail, tes fiches ni tes prises.</p>
     <h2>Ce qui sert dans l’app</h2>
@@ -8457,7 +8457,7 @@ body.kz-guest #v-sheet{padding-bottom:110px}
       <li><b>Pochettes et titres</b> : la recherche d’un morceau interroge Apple Music (le titre tapé seulement).</li>
       <li><b>Liens externes</b> : les sites ouverts depuis l’app ont leurs propres règles.</li>
     </ul>
-    <p class="priv-date">Mise à jour : 21 décembre 2026.</p>
+    <p class="priv-date">Mise à jour : 22 décembre 2026.</p>
   </div>
 </div>
 <!-- ══ LABO DE TESTS (caché : ?beta) ══ -->
@@ -9410,7 +9410,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '4205eb1b';
+const GM_VER = '67c43e5c';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 // nos essais : un serveur local, ou l'émulateur de GitHub. L'appli Android aussi s'appelle « localhost » : elle, elle envoie (22/12)
@@ -17717,6 +17717,9 @@ const LAB_Q = (() => { try { return new URLSearchParams(location.search); } catc
 // 04/12 (Lucas) : tout ce qui était derrière ?beta est l'appli de tout le monde.
 // ?beta ne garde que le mode test (IS_TEST, retenu sur l'appareil, ?beta=0 le coupe) : le Labo (le micro de débug s'y allume), ?test.
 const IS_TEST = (() => { try { if (LAB_Q.has('beta')) LS.set('gms_beta', LAB_Q.get('beta') !== '0'); } catch (e) {} return !!LS.get('gms_beta', false); })();   // 22/12 (Lucas) : plus de mode test d'office dans l'APK ; pour le remettre : LS.get('gms_beta', natif())
+// 22/12 nuit (Lucas : « mets tout en main et sur l'APK ») : ce qui était en mode test est l'appli de tout le monde.
+// AVANT L'ENVOI AU PLAY STORE : prises à false tant que la SACEM n'a pas répondu, vitrine à false tant que la vraie facturation n'existe pas.
+const OUVERT = {medi: true, prises: true, vitrine: true};
 const LAB_OPEN = LAB_Q.has('beta') && LAB_Q.get('beta') !== '0';
 const LAB_QS = [['utile', 'Utile ?'], ['fun', 'Fun ?'], ['compris', 'Compris sans aide ?'], ['encombrant', 'Encombrant ?'], ['marche', 'Ça marche ?']];
 const TCHIK_SVG = cls => `<svg class="mt-pal ${cls || ''}" viewBox="0 0 200 200" aria-hidden="true"><g class="pv"><ellipse cx="100" cy="34" rx="70" ry="12" fill="#ffe7a3"/><ellipse cx="100" cy="50" rx="70" ry="12" fill="#ffd166"/><rect x="96" y="50" width="8" height="40" fill="#ffd166"/><circle cx="100" cy="140" r="58" fill="#ffd166"/><rect x="76" y="122" width="14" height="28" rx="7" fill="#1a0d02"/><rect x="110" y="122" width="14" height="28" rx="7" fill="#1a0d02"/></g></svg>`;
@@ -21679,7 +21682,7 @@ function mpSVG(st, size, o = {}) {
   if (!MP_PLUS.aura[lv] && lv >= 3) aura += `<g${an ? ' class="au-spin"' : ''}><circle cx="100" cy="112" r="150" fill="none" stroke="#ffd84a" stroke-width="5" stroke-dasharray="2 26" stroke-linecap="round" opacity=".8"/></g>`;
   if (!MP_PLUS.aura[lv] && lv >= 1) aura += [[-22, 30, 14], [222, 50, 11], [214, 196, 15], [-12, 186, 10]].map(([x, y, r], i) => `<path d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z" fill="#ffd84a"${an ? ` class="au-tw" style="animation-delay:${i * .4}s"` : ''}/>`).join('');
   const glassesHide = st.acc === 'sol' || !!MP_PLUS.cacheYeux[st.acc];
-  return `<svg${IS_TEST ? ` class="medi mp${o.anim && typeof o.anim === 'string' ? ' a-' + o.anim : ''}${o.cls ? ' ' + o.cls : ''}"` : ''} width="${size}" height="${size * 1.12}" viewBox="-40 -80 290 330" style="display:block;overflow:visible${o.style ? ';' + o.style : ''}" aria-hidden="true"><defs><clipPath id="${id}"><path d="${MP_BODY}"/></clipPath>${defs}</defs>${aura}
+  return `<svg${OUVERT.medi ? ` class="medi mp${o.anim && typeof o.anim === 'string' ? ' a-' + o.anim : ''}${o.cls ? ' ' + o.cls : ''}"` : ''} width="${size}" height="${size * 1.12}" viewBox="-40 -80 290 330" style="display:block;overflow:visible${o.style ? ';' + o.style : ''}" aria-hidden="true"><defs><clipPath id="${id}"><path d="${MP_BODY}"/></clipPath>${defs}</defs>${aura}
     <g class="mv"><g transform="rotate(-14 100 110)">${back}${extra}<path class="mp-corps" d="${MP_BODY}" fill="${fill}" ${stroke2}/><g clip-path="url(#${id})">${M ? nuitStars : mot}${st.out === 'sangle' || MP_PLUS.libre[st.out] ? '' : O}</g>${st.out === 'sangle' || MP_PLUS.libre[st.out] ? O : ''}${glassesHide ? '' : '<g class="mc">' + E + '</g>'}${A}${H}</g></g>${auraDevant}</svg>`;
 }
 // O est dessiné dans le corps (découpé), sauf la sangle qui dépasse
@@ -29454,8 +29457,8 @@ function vvToggle(k, b) {
 /* ═══════ « Ton Médi » (maquette validée par Lucas le 10/12/2026), 1/2 : LES DESSINS ═══════
    https://claude.ai/artifact/LLepo7qShqCCy3KmmJ49A8 (copie maquettes/11-ton-medi-10-12.html, scènes 11 à 15, recopiées sans retouche)
    Les nouvelles pièces (chapeaux, tenues, objets, yeux, décors, onze auras) et les retouches des pièces d'origine se branchent
-   dans MP_PLUS (39-9972). Seulement en mode test (?beta, IS_TEST) : hors du mode test, Médi est dessiné comme avant. */
-if (IS_TEST) {
+   dans MP_PLUS (39-9972). Pour tout le monde depuis le 22/12 (OUVERT.medi, 39-8). */
+if (OUVERT.medi) {
 /* ═══════ 11 · PIÈCES DE TÊTE ET DÉCORS (dessins seulement, aucun écran, aucun CSS) ═══════
    Branche dans le kit, sans rien modifier :
      MP_PLUS.hat  feutre · gavroche · paille · ranger · porkpie · meche
@@ -30002,19 +30005,19 @@ if (IS_TEST) {
 }
 /* ═══════ « MÉDI, SES MONDES » (maquette validée par Lucas le 22/12/2026) : LES OUTILS ═══════
    Maquette : https://claude.ai/artifact/Em1aHb6WtJgCUJZjwcLkv9 ; sources maquettes/2026-12-22-medi-mondes/.
-   Seulement en mode test (?beta, IS_TEST) : hors du mode test, l'ancien Médi (gms_medi, défis gms_df) reste tel quel.
+   Pour tout le monde depuis le 22/12 (OUVERT.medi, 39-8) ; l'ancien Médi (gms_medi, défis gms_df) reste sur l'appareil, plus affiché.
    Remplace « Ton Médi » du 10/12 (gms_perso, laissé sur l'appareil).
    UNE SEULE FONCTION sur plusieurs fichiers 39-99999998-tmm-01 à -20 (assemblés à la suite) : elle s'ouvre ici, elle se ferme à la fin de
    tmm-20 ; ses noms courts ne touchent pas ceux de l'appli. Ses écrans vivent dans une ombre (styles : src/html/40-tmm-css.html).
      02-09 dessins · 10 catalogue (258 pièces, une route chacune) · 11 état et vrais compteurs · 12 le monde vivant · 13 méli-mélo ·
      14 coffres · 15 flight-case · 16 défis · 17 tournée · 18 légendes · 18b vitrine et packs · 19 profil · 20 branchements.
-   LES PACKS (tmm-18b, la vitrine) : ACHATS D'ESSAI, rien n'est payé (TM_VENTE = le mode test, écrit sur la fenêtre d'achat).
-   Avant d'ouvrir à tous : la vraie facturation du Play Store, et E.packs remplacé par ce que le serveur a vérifié. Aucun faux compteur. */
+   LES PACKS (tmm-18b, la vitrine) : ACHATS D'ESSAI, rien n'est payé (TM_VENTE = OUVERT.vitrine, écrit sur la fenêtre d'achat).
+   Avant le Play Store : la vraie facturation du Play Store, et E.packs remplacé par ce que le serveur a vérifié. Aucun faux compteur. */
 var TME = null, TM_PRET = false, TM_APRES_LOOK = [];
 var TM_ST0 = {col: '#7fe0c0', col2: '#3fa36b', mot: '', eye: 'cl', hat: '', out: '', acc: '', mat: '', aura: 0, dec: ''};
-var TM_VENTE = IS_TEST;
+var TM_VENTE = OUVERT.vitrine;
 (function () {
-if (!IS_TEST) return;
+if (!OUVERT.medi) return;
 
 /* ── l'ombre : les styles des écrans, partagés par la couche plein écran, le fond du Profil et sa tête ── */
 const CSS_ = document.getElementById('tmm-css').content.querySelector('style').textContent;
@@ -31457,7 +31460,7 @@ ECR.pack = function (el, o) {
     if (d.p) { seul = seul === d.p ? null : d.p; vibre(12); return dit(seul ? GESTE[PAR[seul].k] : 'saut'); } if (d.m) { moi = !!+d.m; return dit('tour'); }
     if (d.a === 'ret') return retour(); if (d.a === 'tout') return porteLot(k);
     if (d.a === 'rend') { E.packs = E.packs.filter(i => i !== k.id); habille(); sauve(); tabMedi(); vibre(12); return cta(); }
-    if (d.a === 'ach') { const f = document.createElement('div'); f.className = 'feu'; f.innerHTML = `<div role="dialog" aria-label="${k.nom}"><h2>${k.nom}</h2><p>Ici s’ouvrira la fenêtre du Play Store. En mode test, rien n’est payé.</p><div class="px"><span>${k.ids.length} pièces, un seul paiement</span><span>${k.prix}</span></div><button class="bt or" data-a="ok">Faire comme si</button><button class="bt nu" data-a="non">Non merci</button></div>`; el.appendChild(f); mesure('pack_voir', k.id); }
+    if (d.a === 'ach') { const f = document.createElement('div'); f.className = 'feu'; f.innerHTML = `<div role="dialog" aria-label="${k.nom}"><h2>${k.nom}</h2><p>C’est un essai : rien n’est payé. Plus tard, la fenêtre du Play Store s’ouvrira ici.</p><div class="px"><span>${k.ids.length} pièces, un seul paiement</span><span>${k.prix}</span></div><button class="bt or" data-a="ok">Faire comme si</button><button class="bt nu" data-a="non">Non merci</button></div>`; el.appendChild(f); mesure('pack_voir', k.id); }
     if (d.a === 'non') $('.feu', el).remove(); if (d.a === 'ok') { if (!aLot(k)) E.packs.push(k.id); sauve(); mesure('pack_essai', k.id); va('deballe', {id: k.id}); }
   };
   cta(); dit('entre');
@@ -31620,7 +31623,7 @@ function profHabille() {
 /* un badge en grand, tous les badges : par-dessus la page */
 ECR.badge = (el, o) => { el.className += ' vit9'; const [k, i] = o.b.split(':'); if (!FAM(k) || !SEUILS[+i]) return ferme(); enGrand(el, k, +i, retour); };
 ECR.tousPass = el => { const L = gagnes(moiP()); el.innerHTML = `<div class="tps"><div class="haut" style="position:sticky;top:0">${rond('fer', 'x', 'Fermer')}</div><h1>${L.length} badge${L.length > 1 ? 's' : ''}</h1>${FAMS.map(f => { const l = L.filter(b => b[0] === f.k).reverse(); return l.length ? `<h3 style="color:${f.c}">${f.nom}</h3><div class="gr_">${l.map(b => `<button data-b="${b[0]}:${b[1]}">${pass(b[0], b[1])}</button>`).join('')}</div>` : ''; }).join('')}</div>`; el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) return retour(); va('badge', {b: b.dataset.b}); }; };
-/* ═══════ LES BRANCHEMENTS DANS L'APPLI (mode test) ═══════ */
+/* ═══════ LES BRANCHEMENTS DANS L'APPLI ═══════ */
 /* ton Médi en petit, partout où l'appli dessinait un Médi habillé : à plat (choix de Lucas), d'un seul tenant */
 let _uq = 0;
 function platSVG(st, size) {
@@ -31628,9 +31631,7 @@ function platSVG(st, size) {
   new Set([...s.matchAll(/ id="([^"]+)"/g)].map(m => m[1])).forEach(i => { s = s.split(`id="${i}"`).join(`id="${q}${i}"`).split(`url(#${i})`).join(`url(#${q}${i})`).split(`href="#${i}"`).join(`href="#${q}${i}"`); });
   return `<svg class="medi mp" width="${size}" height="${Math.round(size * 1.12)}" viewBox="-40 -80 290 330" aria-hidden="true">${s}</svg>`;
 }
-{ const o = mpSVG; mpSVG = function (st, size, op) { return st && 'dec' in st ? platSVG(st, size) : o(st, size, op); }; }
-// ce que voient les autres (leur appli n'a pas forcément les nouvelles pièces) : le même Médi, avec les pièces d'avant
-window.tmVieux = st => { const n = enLeg(st), o = Object.assign({}, n); delete o.leg; delete o.dec; o.aura = 0; if (st.leg || !['or', 'neon'].includes(o.mat)) o.mat = ''; if (o.eye === 'etoile') o.eye = 'et'; if (!['cl', 'ri', 'clin', 'ro', 'pl', 'et'].includes(o.eye)) o.eye = 'cl'; return o; };
+{ const o = mpSVG; mpSVG = function (st, size, op) { if (st && 'dec' in st) try { return platSVG(st, size); } catch (e) {} return o(st, size, op); }; }   // une pièce inconnue (l'appli d'un ami plus récente) : l'ancien dessin
 
 /* ── l'onglet Profil : le coffre (première fois), puis ton Médi ; un point quand quelque chose t'attend ── */
 function tabMedi() {
@@ -32841,7 +32842,7 @@ natOn('partage', prcNat);
 { const _si = gmsShareIn; gmsShareIn = async function () { await _si.apply(this, arguments); if (natif()) { prcNat(); invNat(); } }; }
 /* ═══════ Le carnet synchronisé (11/12, point 2 de docs/SUPABASE-SUITE.md) ═══════
    Connecté, tout le carnet est sauvegardé sur le compte à chaque changement et arrive en temps réel sur les autres téléphones.
-   Mode test seulement tant que Lucas n'a pas essayé (sbOn exige IS_TEST).
+   Pour tout le monde depuis le 17/12.
    - Sur le serveur, table `carnet` (supabase/migrations/20261211120000_carnet.sql) : une ligne par fiche (genre 'fiche') ou par
      préférence de SY_KEYS (genre 'reglage', contenu {v}) ; `maj` = l'heure du changement sur le téléphone ; le plus récent gagne.
    - Les prises audio / vidéo restent sur le téléphone : la fiche garde seulement leur référence.
@@ -33078,14 +33079,14 @@ function syDelAsk() {
   let m = $('sy-del'); if (m) m.remove();
   m = document.createElement('div'); m.id = 'sy-del'; m.className = 'on'; m.setAttribute('role', 'alertdialog'); m.setAttribute('aria-modal', 'true');
   m.addEventListener('click', e => { if (e.target === m) m.remove(); });
-  m.innerHTML = `<div class="sh-box fh-askb">${mediSVG('curieuse', {size: 60, anim: 'still'})}<p class="bulle">Tu supprimes ton compte ? Ton carnet part du serveur, sans retour. Tes fiches restent sur ce téléphone.</p>
+  m.innerHTML = `<div class="sh-box fh-askb">${mediSVG('curieuse', {size: 60, anim: 'still'})}<p class="bulle">Tu supprimes ton compte ? Ton carnet et tes prises partagées partent du serveur, sans retour. Tes fiches restent sur ce téléphone.</p>
     <div class="fh-btns"><button type="button" class="mp-btn dk" onclick="$('sy-del').remove()">Garder</button><button type="button" class="mp-btn fh-go" onclick="syDelGo()">Supprimer</button></div></div>`;
   document.body.appendChild(m); const b = m.querySelector('.mp-btn.dk'); if (b) b.focus();
 }
 async function syDelGo() {
   const m = $('sy-del'); if (m) m.remove();
   if (!navigator.onLine) { toast('Il faut internet pour supprimer ton compte.', true); return; }
-  try { await sbFresh(); await sbFetch('/rest/v1/rpc/supprimer_mon_compte', {method: 'POST', auth: 1, body: {}}); }
+  try { await sbFresh(); await kzDelAll(); await sbFetch('/rest/v1/rpc/supprimer_mon_compte', {method: 'POST', auth: 1, body: {}}); }
   catch (e) { toast('Je n’arrive pas à supprimer ton compte. Réessaie dans un instant.', true); return; }
   sbForget(); toast('Ton compte est supprimé. Tes fiches restent sur ce téléphone.');
   if ($('pf-set')) { dpClose($('pf-set')); setTimeout(pfSettings, 280); }
@@ -34079,7 +34080,7 @@ function koBTog(key) { const l = koBMine(); let sh = koBShown(l).map(koBKey);
 const koMyBio = () => txtCut(pfGet().bio || '', 120);
 const koMyBadges = () => koBShown(koBMine()).map(b => ({k: b.k, n: b.n}));
 async function koProfSync(force) {   // ma carte chez nous suit ce téléphone (phrase, Médi, badges montrés)
-  if (!koReady()) return; const b = {p_pseudo: null, p_bio: koMyBio(), p_medi: koSt(typeof tmVieux === 'function' ? tmVieux(mpMe()) : mpMe()), p_badges: koMyBadges()}, h = JSON.stringify(b);
+  if (!koReady()) return; const b = {p_pseudo: null, p_bio: koMyBio(), p_medi: koSt(mpMe()), p_badges: koMyBadges()}, h = JSON.stringify(b);
   if (!force && LS.get('gms_ko_ph', '') === h) return;
   try { await koRpc('profil_enregistrer', b); LS.set('gms_ko_ph', h); } catch (e) {}
 }
@@ -34113,7 +34114,7 @@ function koPseudoAsk(then) { KO.then = then || null;
   setTimeout(() => { const i = $('ko-psi'); if (i) i.focus(); }, 350); }
 function koPsIn(i) { const v = i.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '_').replace(/[^a-z0-9._]/g, ''); if (v !== i.value) i.value = v; const b = $('ko-psb'); if (b) b.disabled = !koPs(v); }
 async function koPsGo() { const i = $('ko-psi'), b = $('ko-psb'), v = i && i.value; if (!koPs(v) || !b || b.disabled) return; b.disabled = true;
-  try { const r = await koRpc('profil_enregistrer', {p_pseudo: v, p_bio: koMyBio(), p_medi: koSt(typeof tmVieux === 'function' ? tmVieux(mpMe()) : mpMe()), p_badges: koMyBadges()});
+  try { const r = await koRpc('profil_enregistrer', {p_pseudo: v, p_bio: koMyBio(), p_medi: koSt(mpMe()), p_badges: koMyBadges()});
     KO.me = {pseudo: koPs(r && r.pseudo) || v}; const P = pfGet(); P.n = KO.me.pseudo; LS.set('gms_prof', P); koSave(); mes('pseudo_choisi');
     dpClose($('ko-ps')); toast('C’est noté, ' + KO.me.pseudo + '.'); const t = KO.then; KO.then = null; KO.t = 0; koLoad(1); try { if (curView === 'plus') renderPlus(); } catch (e) {} if (t) t();
   } catch (e) { b.disabled = false; koErr(e); } }
@@ -34189,7 +34190,7 @@ function koVisAsk(id) { if (!koNeed(() => koVisAsk(id))) return; const v = koVis
 async function koVisSet(id, v) { const s = sheets.find(x => x.id === id); if (!s || koVisOf(s) === v) return;
   if (v === 'prv') delete s.vis; else s.vis = v; s.updatedAt = Date.now(); await DB.put('sheets', s); mes('fiche_vis', v);
   document.querySelectorAll('[data-kv="' + id + '"]').forEach(x => { const t = document.createElement('div'); t.innerHTML = koPP(id); x.replaceWith(t.firstChild); }); if ($('ko-pub')) koPubFill();
-  toast(v === 'pub' ? 'Tout le monde peut la voir. Tes prises restent sur ton téléphone.' : v === 'ami' ? 'Tes amis la voient sur ton profil.' : 'Elle est de nouveau privée.'); }
+  toast(v === 'pub' ? 'Tout le monde peut la voir, sans tes prises.' : v === 'ami' ? 'Tes amis la voient sur ton profil.' : 'Elle est de nouveau privée.'); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-kv]'); if (!b) return; e.stopPropagation(); e.preventDefault(); koVisAsk(b.dataset.kv); }, true);
 { const _h = flrHead; flrHead = function (s) { const x = _h.apply(this, arguments); try { const t = document.querySelector('#flr-head .flr-ht'); if (t && koOn() && s && s.id && sheets.some(z => z.id === s.id) && !t.querySelector('[data-kv]')) t.insertAdjacentHTML('beforeend', koPP(s.id)); } catch (e) {} return x; }; }
 /* ce qui part : la fiche sans ses prises, sans sa photo de pochette */
@@ -34319,7 +34320,7 @@ setTimeout(koBoot, 1800);
    Le rythme enregistré des parties suit une fiche partagée. La fiche d'un ami s'ouvre dans la vraie vue de lecture (invitée :
    elle vit dans « sheets » le temps de la lecture avec _ko, jamais écrite : DB.put la refuse, cofAll l'ignore). Préfixe kz. ═══ */
 const KZ = {tk: [], st: LS.get('gms_kz_st', null), mine: LS.get('gms_kz_mine', []), de: {}, blobs: new Map(), run: Promise.resolve(), t: 0};
-const kzOn = () => koOn() && IS_TEST;
+const kzOn = () => koOn() && OUVERT.prises;   // pour tout le monde depuis le 22/12 (39-8)
 const KZ_V = {prv: ['lock', 'Privée', 'Sur ton téléphone seulement'], ami: ['ami', 'Amis', 'Tes amis l’ont sur ton profil']};
 const KZ_ID = /^[A-Za-z0-9_-]{1,80}$/, KZ_PATH = /^[0-9a-f-]{36}\/[A-Za-z0-9_-]{1,80}$/;
 const kzD = m => m.b ? m.b - (m.a || 0) : (m.dur || 0);
@@ -34337,12 +34338,19 @@ const kzUrl = p => SB_URL + '/storage/v1/object/' + p;
 async function kzPutFile(id, blob, genre) { const h = await kzHead(), t = /^(audio|video)\//.test(blob.type || '') ? blob.type.split(';')[0] : genre === 'video' ? 'video/mp4' : 'audio/webm';
   const r = await fetch(kzUrl('prises/' + sbUser().id + '/' + id), {method: 'POST', headers: Object.assign(h, {'Content-Type': t, 'x-upsert': 'true'}), body: blob}); if (!r.ok) throw Object.assign(new Error('envoi ' + r.status), {status: r.status}); }
 async function kzDelFile(id) { const h = await kzHead(); await fetch(kzUrl('prises/' + sbUser().id + '/' + id), {method: 'DELETE', headers: h}); }
+// supprimer son compte : la base efface les lignes, pas les fichiers ; ils partent d'ici, avant (même chose dans supprimer-compte.html)
+async function kzDelAll() { const u = sbUser().id, J = {'Content-Type': 'application/json'};
+  for (let k = 0; k < 20; k++) { const r = await fetch(kzUrl('list/prises'), {method: 'POST', headers: Object.assign(await kzHead(), J), body: JSON.stringify({prefix: u + '/', limit: 200})}); if (!r.ok) throw new Error('liste ' + r.status);
+    const l = (await r.json()).map(f => u + '/' + f.name); if (!l.length) return; const d = await fetch(kzUrl('prises'), {method: 'DELETE', headers: Object.assign(await kzHead(), J), body: JSON.stringify({prefixes: l})}); if (!d.ok) throw new Error('retrait ' + d.status); }
+  throw new Error('trop de fichiers'); }
 async function kzGetBlob(path) { if (!KZ_PATH.test(path)) return null; if (KZ.blobs.has(path)) return KZ.blobs.get(path);
   const r = await fetch(kzUrl('authenticated/prises/' + path), {headers: await kzHead()}); if (!r.ok) return null; const b = await r.blob();
   KZ.blobs.set(path, b); if (KZ.blobs.size > 8) KZ.blobs.delete(KZ.blobs.keys().next().value); return b; }
 
 /* ── ce qui doit être en ligne : mes prises « Amis », et le rythme enregistré des parties de mes fiches partagées ── */
-function kzRy() { const out = []; (sheets || []).forEach(s => { if (s._ko || koVisOf(s) === 'prv') return; (s.parts || []).forEach((p, k) => { const r = p.rec; if (!r || !KZ_ID.test(r.mediaId || '')) return; const a = +r.start || 0, b = +r.end || +r.dur || 0;
+// s.vk : la fiche a été partagée en sachant que le rythme enregistré part avec elle (avant le 22/12 au soir, Médi disait le contraire)
+{ const _s = koVisSet; koVisSet = function (id, v) { const s = sheets.find(x => x.id === id); if (s && kzOn() && v !== 'prv') s.vk = 1; return _s.apply(this, arguments); }; }
+function kzRy() { const out = []; (sheets || []).forEach(s => { if (s._ko || koVisOf(s) === 'prv') return; (s.parts || []).forEach((p, k) => { const r = p.rec; if (!r || !KZ_ID.test(r.mediaId || '') || !(s.vk || KZ.mine.includes(r.mediaId))) return; const a = +r.start || 0, b = +r.end || +r.dur || 0;
     if (b - a > 0) out.push({id: r.mediaId, fiche: s.id, partie: k, nom: txtCut(p.name || '', 80), titre: txtCut(s.title || '', 200), genre: 'audio', duree: +(b - a).toFixed(2), debut: a, fin: b}); }); }); return out; }
 function kzWant() { const out = new Map();
   cofAll().forEach(({s, m}) => { if (kzIs(m) && KZ_ID.test(m.mediaId || '') && kzD(m) > 0 && !out.has(m.mediaId)) out.set(m.mediaId, {id: m.mediaId, fiche: cofIsBox(s) ? '' : s.id, partie: null, nom: txtCut(m.name || '', 80), titre: txtCut(cofIsBox(s) ? (m.song && m.song.t || '') : s.title || '', 200), genre: m.kind === 'video' ? 'video' : 'audio', duree: +kzD(m).toFixed(2), debut: +m.a || 0, fin: +m.b || 0}); });

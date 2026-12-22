@@ -5,7 +5,7 @@
    Le rythme enregistré des parties suit une fiche partagée. La fiche d'un ami s'ouvre dans la vraie vue de lecture (invitée :
    elle vit dans « sheets » le temps de la lecture avec _ko, jamais écrite : DB.put la refuse, cofAll l'ignore). Préfixe kz. ═══ */
 const KZ = {tk: [], st: LS.get('gms_kz_st', null), mine: LS.get('gms_kz_mine', []), de: {}, blobs: new Map(), run: Promise.resolve(), t: 0};
-const kzOn = () => koOn() && IS_TEST;
+const kzOn = () => koOn() && OUVERT.prises;   // pour tout le monde depuis le 22/12 (39-8)
 const KZ_V = {prv: ['lock', 'Privée', 'Sur ton téléphone seulement'], ami: ['ami', 'Amis', 'Tes amis l’ont sur ton profil']};
 const KZ_ID = /^[A-Za-z0-9_-]{1,80}$/, KZ_PATH = /^[0-9a-f-]{36}\/[A-Za-z0-9_-]{1,80}$/;
 const kzD = m => m.b ? m.b - (m.a || 0) : (m.dur || 0);
@@ -23,12 +23,19 @@ const kzUrl = p => SB_URL + '/storage/v1/object/' + p;
 async function kzPutFile(id, blob, genre) { const h = await kzHead(), t = /^(audio|video)\//.test(blob.type || '') ? blob.type.split(';')[0] : genre === 'video' ? 'video/mp4' : 'audio/webm';
   const r = await fetch(kzUrl('prises/' + sbUser().id + '/' + id), {method: 'POST', headers: Object.assign(h, {'Content-Type': t, 'x-upsert': 'true'}), body: blob}); if (!r.ok) throw Object.assign(new Error('envoi ' + r.status), {status: r.status}); }
 async function kzDelFile(id) { const h = await kzHead(); await fetch(kzUrl('prises/' + sbUser().id + '/' + id), {method: 'DELETE', headers: h}); }
+// supprimer son compte : la base efface les lignes, pas les fichiers ; ils partent d'ici, avant (même chose dans supprimer-compte.html)
+async function kzDelAll() { const u = sbUser().id, J = {'Content-Type': 'application/json'};
+  for (let k = 0; k < 20; k++) { const r = await fetch(kzUrl('list/prises'), {method: 'POST', headers: Object.assign(await kzHead(), J), body: JSON.stringify({prefix: u + '/', limit: 200})}); if (!r.ok) throw new Error('liste ' + r.status);
+    const l = (await r.json()).map(f => u + '/' + f.name); if (!l.length) return; const d = await fetch(kzUrl('prises'), {method: 'DELETE', headers: Object.assign(await kzHead(), J), body: JSON.stringify({prefixes: l})}); if (!d.ok) throw new Error('retrait ' + d.status); }
+  throw new Error('trop de fichiers'); }
 async function kzGetBlob(path) { if (!KZ_PATH.test(path)) return null; if (KZ.blobs.has(path)) return KZ.blobs.get(path);
   const r = await fetch(kzUrl('authenticated/prises/' + path), {headers: await kzHead()}); if (!r.ok) return null; const b = await r.blob();
   KZ.blobs.set(path, b); if (KZ.blobs.size > 8) KZ.blobs.delete(KZ.blobs.keys().next().value); return b; }
 
 /* ── ce qui doit être en ligne : mes prises « Amis », et le rythme enregistré des parties de mes fiches partagées ── */
-function kzRy() { const out = []; (sheets || []).forEach(s => { if (s._ko || koVisOf(s) === 'prv') return; (s.parts || []).forEach((p, k) => { const r = p.rec; if (!r || !KZ_ID.test(r.mediaId || '')) return; const a = +r.start || 0, b = +r.end || +r.dur || 0;
+// s.vk : la fiche a été partagée en sachant que le rythme enregistré part avec elle (avant le 22/12 au soir, Médi disait le contraire)
+{ const _s = koVisSet; koVisSet = function (id, v) { const s = sheets.find(x => x.id === id); if (s && kzOn() && v !== 'prv') s.vk = 1; return _s.apply(this, arguments); }; }
+function kzRy() { const out = []; (sheets || []).forEach(s => { if (s._ko || koVisOf(s) === 'prv') return; (s.parts || []).forEach((p, k) => { const r = p.rec; if (!r || !KZ_ID.test(r.mediaId || '') || !(s.vk || KZ.mine.includes(r.mediaId))) return; const a = +r.start || 0, b = +r.end || +r.dur || 0;
     if (b - a > 0) out.push({id: r.mediaId, fiche: s.id, partie: k, nom: txtCut(p.name || '', 80), titre: txtCut(s.title || '', 200), genre: 'audio', duree: +(b - a).toFixed(2), debut: a, fin: b}); }); }); return out; }
 function kzWant() { const out = new Map();
   cofAll().forEach(({s, m}) => { if (kzIs(m) && KZ_ID.test(m.mediaId || '') && kzD(m) > 0 && !out.has(m.mediaId)) out.set(m.mediaId, {id: m.mediaId, fiche: cofIsBox(s) ? '' : s.id, partie: null, nom: txtCut(m.name || '', 80), titre: txtCut(cofIsBox(s) ? (m.song && m.song.t || '') : s.title || '', 200), genre: m.kind === 'video' ? 'video' : 'audio', duree: +kzD(m).toFixed(2), debut: +m.a || 0, fin: +m.b || 0}); });
