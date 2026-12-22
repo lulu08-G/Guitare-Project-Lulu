@@ -9,7 +9,8 @@
    11/12 : les fiches que l'agent du ZBook dépose sur le serveur (deposer_fiche_medi → table fiches_medi_a_juger) arrivent ici en
    temps réel, rangées par lot ; leurs jugements partent sur le serveur (juger_fiche_medi). Période de test (11/12) : sans compte,
    en mode test seulement (migration 20261211140000_a_juger_ouvert.sql, à refermer avant les stores : docs/AVANT-SORTIE.md).
-   22/12 : le lot du jour (100 fiches faites par recherche, vidéos non regardées) = docs/labo/fiches-22-12.json, jugements sur le téléphone.
+   22/12 : les lots du jour (fiches faites par recherche, vidéos non regardées) = docs/labo/fiches-22-12.json, jugements sur le téléphone ;
+   les accords lus dans une source (confiance ≥ 0,8) sont rangés à part de ceux à comparer au tuto.
    PIL.src = 'serveur' (les dépôts), 'lot' (22/12) ou 'fichier' (le pilote du 10/12, jugements sur le téléphone). Clé d'un tuto : pilK. */
 const PIL = {d: null, fd: null, ld: null, sd: null, src: 'fichier', st: '', sJ: {}, pend: {}, err: '', fix: -1, tk: 0};
 const PIL_GR = [['vert', 'Fiches sûres'], ['orange', 'À vérifier'], ['a_part', 'Leçons de rythme'], ['rouge', 'Pas de fiche']];
@@ -24,6 +25,7 @@ const pilK = t => t._id ? 'd' + t._id : t.video;
 // 15/12 : la fiche a-t-elle un rythme (des cases remplies) ? Ces fiches-là demandent l'oreille de Lucas, les autres se lisent
 const pilRhOk = r => !!(r && Array.isArray(r.cells) && r.cells.some(c => c));
 const pilRh = t => !!(t.fiche && (t.fiche.parts || []).some(p => pilRhOk(p.rhythm) || (p.rhs || []).some(x => pilRhOk(x.r))));
+const pilSur = t => +(t.confiance || {}).accords >= .8;
 const pilT = t => (t.fiche && t.fiche.title) || t.titre_video || t.video || 'Fiche n° ' + t._id;
 async function pilLoad() {
   if (!PIL.ld) try { const r = await fetch('docs/labo/fiches-22-12.json', {cache: 'no-cache'}); const d = r.ok && await r.json(); if (d && Array.isArray(d.tutos)) PIL.ld = {tutos: d.tutos.map(t => Object.assign(t, {_lot: (t.themes || []).slice(0, 2).join(', ')}))}; } catch (e) {}
@@ -66,7 +68,7 @@ function pilSrvSave(k) {
 function pilCardHTML() {
   const J = LS.get('gms_pilote_juge', {}), n = Object.values(J).filter(j => j && j.jugement).length;
   const sd = PIL.sd && PIL.sd.tutos.length, sn = sd ? Object.values(PIL.sJ).filter(j => j && j.jugement).length : 0;
-  return `<button type="button" class="lsn-card" onclick="labGo('pil')"><span class="lsn-ci">${PIL_IC}</span><span class="lsn-cc"><small>100 nouvelles le 22/12</small><b>Fiches de Médi</b><small>${sd ? `${sd} dépôt${sd > 1 ? 's' : ''} de l’agent${sn ? ` · ${sn} jugé${sn > 1 ? 's' : ''}` : ''}` : `20 tutos à juger${n ? ` · ${n} jugé${n > 1 ? 's' : ''}` : ''}`}</small></span></button>`;
+  return `<button type="button" class="lsn-card" onclick="labGo('pil')"><span class="lsn-ci">${PIL_IC}</span><span class="lsn-cc"><small>Les lots du 22/12</small><b>Fiches de Médi</b><small>${sd ? `${sd} dépôt${sd > 1 ? 's' : ''} de l’agent${sn ? ` · ${sn} jugé${sn > 1 ? 's' : ''}` : ''}` : `20 tutos à juger${n ? ` · ${n} jugé${n > 1 ? 's' : ''}` : ''}`}</small></span></button>`;
 }
 async function pilShow(h) {
   const tk = ++PIL.tk;
@@ -84,14 +86,16 @@ async function pilShow(h) {
 function pilGroups(T) {
   const J = pilJ(), I = T.map((t, i) => i), dn = i => !!(J[pilK(T[i])] || {}).jugement;
   return [['Avec rythme', 'À écouter : ouvre le tuto si tu as un doute.', I.filter(i => !dn(i) && pilRh(T[i]))],
-    ['Accords seulement', 'À lire : pas besoin de la vidéo si tu connais le morceau.', I.filter(i => !dn(i) && T[i].fiche && !pilRh(T[i]))],
+    ...(pilLot() ? [['Accords plutôt sûrs', 'À lire : pas besoin de la vidéo si tu connais le morceau.', I.filter(i => !dn(i) && T[i].fiche && !pilRh(T[i]) && pilSur(T[i]))],
+      ['Accords à comparer au tuto', 'La grille habituelle du morceau, ou une source moins claire.', I.filter(i => !dn(i) && T[i].fiche && !pilRh(T[i]) && !pilSur(T[i]))]]
+      : [['Accords seulement', 'À lire : pas besoin de la vidéo si tu connais le morceau.', I.filter(i => !dn(i) && T[i].fiche && !pilRh(T[i]))]]),
     ['Sans fiche', '', I.filter(i => !dn(i) && !T[i].fiche)],
     ['Déjà jugées', '', I.filter(dn)]];
 }
 // le suivant à juger, dans le même tas d'abord
 function pilNext(i) {
   const T = PIL.d.tutos; if (!pilTas()) return i + 1 < T.length ? i + 1 : -1;
-  const G = pilGroups(T).slice(0, 3), g = G.find(x => x[2].includes(i)), L = (g ? g[2] : []).concat(...G.map(x => x[2]));
+  const G = pilGroups(T).slice(0, -1), g = G.find(x => x[2].includes(i)), L = (g ? g[2] : []).concat(...G.map(x => x[2]));
   return L.find(k => k !== i) ?? -1;
 }
 function pilListHTML() {
@@ -108,7 +112,7 @@ function pilListHTML() {
     ? pilGroups(T).map(([l, s, L]) => L.length ? `<h2 class="pil-h">${l}<span>${L.length}</span></h2>${s ? `<p class="pil-gs">${s}</p>` : ''}${L.map(i => row(T[i], i)).join('')}` : '').join('')
       || '<p class="pil-sub">Rien de déposé pour l’instant. Les fiches de l’agent apparaîtront ici dès qu’il les envoie.</p>'
     : PIL_GR.map(([v, l]) => { const L = T.map((t, i) => [t, i]).filter(([t]) => t.verdict === v); return L.length ? `<h2 class="pil-h">${l}<span>${L.length}</span></h2>${L.map(([t, i]) => row(t, i)).join('')}` : ''; }).join('');
-  return `<div class="pil" id="pil-list"><div class="rp-top"><div><small>Le labo · ${pilSrv() ? 'en direct du serveur' : pilLot() ? 'le lot du 22/12' : 'pilote du 10/12'}</small><h1>Fiches de Médi</h1></div></div>
+  return `<div class="pil" id="pil-list"><div class="rp-top"><div><small>Le labo · ${pilSrv() ? 'en direct du serveur' : pilLot() ? 'les lots du 22/12' : 'pilote du 10/12'}</small><h1>Fiches de Médi</h1></div></div>
     ${tabs}${why ? `<p class="pil-sub pil-why">${why}</p>` : ''}
     <p class="pil-sub">${pilSrv() ? `Un toucher par fiche suffit. Commence par celles qui ont un rythme ; les autres se lisent sans la vidéo. Ton jugement part tout de suite sur le serveur.` : pilLot() ? `Fiches faites avec des recherches : les vidéos existent, mais personne ne les a regardées. Tes jugements restent sur ce téléphone : à la fin, « Exporter mes jugements ».` : `Des agents ont regardé ${T.length} tutos courts et tiré une fiche par tuto. Juge chaque résultat : rien ne part dans l’appli avant toi.`}</p>
     <div class="pil-cnt"><span><b>${n}</b> jugé${n > 1 ? 's' : ''} sur ${T.length}</span><span class="pil-bar"><i style="width:${T.length ? Math.round(n / T.length * 100) : 0}%"></i></span></div>
