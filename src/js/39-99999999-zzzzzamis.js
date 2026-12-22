@@ -1,10 +1,10 @@
 /* ═══ Le Hub, les badges « pass de scène », les amis, les profils publics, Privée / Amis / Publique (22/12, choix de Lucas)
    Maquette réelle : https://claude.ai/artifact/JpYYemQguL9LJtUtFkFaRN. Serveur : supabase/migrations/20261222120000_amis.sql.
    Pour tout le monde : l'onglet « Hub » (logo aux deux Médi, prises en rangée, outils dans la ligne du titre) et les badges.
-   En mode test seulement, tant que Lucas n'a pas essayé (koOn) : pseudo, amis, profils, fiches partagées, signaler, bloquer.
+   Pour tout le monde aussi depuis le 22/12 soir (koOn) : pseudo, amis, profils, fiches partagées, signaler, bloquer.
    Une fiche partagée part SANS ses prises. Rien d'inventé : sans serveur ou sans compte, la partie amis explique quoi faire. ═══ */
 const KO = {me: LS.get('gms_ko_me', null), amis: LS.get('gms_ko_amis', []), pub: LS.get('gms_ko_pub', {}), q: LS.get('gms_ko_q', {}), t: 0, lien: {}, tm: {}};
-const koOn = () => sbOn() && IS_TEST;
+const koOn = () => sbOn();   // 22/12 soir (Lucas : « go tout mettre en prod ») : pour tout le monde
 const koIn = () => koOn() && !!sbUser();
 const koReady = () => koIn() && !!(KO.me && KO.me.pseudo);
 async function koRpc(fn, body) { if (!(await sbFresh())) throw Object.assign(new Error('pas connecté'), {status: 401}); return sbFetch('/rest/v1/rpc/' + fn, {method: 'POST', auth: 1, body: body || {}}); }
@@ -293,7 +293,7 @@ function koHub() {
   VIEW_TITLE.cof = 'Hub'; COF_BOX.title = 'Hub';
   const b = $('tb-train'); if (b) { const sv = b.querySelectorAll('svg'), sp = b.querySelector('span'); if (sp) sp.textContent = 'Hub'; if (sv[0]) sv[0].innerHTML = KO_HUB(0); if (sv[1]) sv[1].innerHTML = KO_HUB(1); }
   const n = $('nl-train'); if (n) { const sv = n.querySelector('svg'); if (sv) sv.innerHTML = KO_HUB(0); if (n.lastChild && n.lastChild.nodeType === 3) n.lastChild.textContent = 'Hub'; }
-  const t = document.querySelector('.nav-tools'); if (t && !t.querySelector('.ko-top')) t.insertAdjacentHTML('beforeend', `<span class="ko-top"><button type="button" class="ko-tl" onclick="go('tuner')">${FH_TUN}Accordeur</button><button type="button" class="ko-tl" onclick="cofMetro()">${FH_MET()}Métronome</button></span>`);
+  const t = document.querySelector('.nav-tools'); if (t && !t.querySelector('.ko-top')) t.insertAdjacentHTML('beforeend', `<span class="ko-top">${fhTools()}</span>`);   // le même haut que Mes fiches
 }
 { const _pb = pbTab; pbTab = function () { _pb.apply(this, arguments); try { koHub(); } catch (e) {} }; }
 try { koHub(); } catch (e) {}
