@@ -3,10 +3,10 @@
 Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil, les tubes français et anglophones depuis 1990, et surtout le viral (TikTok, Insta, séries, films) et le rap. Les listes d'avant (`catalogue-200.md`) y sont en grande partie reprises.
 
 **Où on en est**
-- **Fiche au Labo** (335) : faite le 22/12, à juger dans Labo › Fiches de Médi › « 22/12 » (les « Accords plutôt sûrs » d’abord, puis « Accords à comparer au tuto »).
+- **Fiche au Labo** (379) : faite le 22/12, à juger dans Labo › Fiches de Médi › « 22/12 » (les « Accords plutôt sûrs » d’abord, puis « Accords à comparer au tuto »).
 - **Fiche de l'agent, au Labo** ou **dans l'appli** : déjà faite avant (repérée par le titre et l'artiste).
 - **Tuto trouvé** (51) : la vidéo existe, les accords ne sont pas encore sûrs ; c'est la suite la plus rapide à faire.
-- Rien d'écrit (1630) : **tuto pas encore cherché**. Le tri « aucun tuto sur internet » n'est donc fait que pour les morceaux marqués ; il se fera au moment de faire la fiche (environ 100 recherches par heure).
+- Rien d'écrit (1586) : **tuto pas encore cherché**. Le tri « aucun tuto sur internet » n'est donc fait que pour les morceaux marqués ; il se fera au moment de faire la fiche (environ 100 recherches par heure).
 
 **Ce qui est sûr, ce qui ne l'est pas**
 - **Tops officiels, depuis 1990** (Wikipédia) : États-Unis, le top 10 de l'année au Billboard, complet ; Angleterre, le top 10 des ventes de l'année (1990-2012, 2015-2017, 2019-2025, il manque 2013, 2014 et 2018) ; France, les dix meilleures ventes de l'année en 1998-2006, 2009-2011, 2016, sinon les numéros 1 de l'année ; Belgique, côté francophone (Ultratop), les meilleures ventes en 2002-2008, sinon les numéros 1 (1995-2001, 2009-2010). « *top France 2004* » à côté d'un morceau = il y était.
@@ -190,7 +190,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 171. Sweet Dreams — Eurythmics · **fiche au Labo** · [tuto](https://youtu.be/EYZ1dVBCQwc)
 172. Wicked Game — Chris Isaak · **fiche au Labo** · [tuto](https://youtu.be/e7S9qk6dOXU)
 173. Don't Stop Believin' — Journey · **fiche au Labo** · [tuto](https://youtu.be/zH2FEcOlI8I)
-174. Forever Young — Alphaville
+174. Forever Young — Alphaville · **fiche au Labo** · [tuto](https://youtu.be/8RIH6ACpCCk)
 175. Rocket Man — Elton John · **fiche au Labo** · [tuto](https://youtu.be/mOWLlpg7dnw)
 176. My Kind of Love — Emeli Sandé
 177. Dancing On My Own — Calum Scott
@@ -201,7 +201,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 182. Bloody Mary — Lady Gaga
 183. Zou bisou bisou — Gillian Hills
 184. I Will Survive — Gloria Gaynor · **fiche au Labo** · [tuto](https://youtu.be/PZ67p-Q1LE4)
-185. Dance Me to the End of Love — Leonard Cohen
+185. Dance Me to the End of Love — Leonard Cohen · **fiche au Labo** · [tuto](https://youtu.be/Q2vV0loBKhY)
 186. House of the Rising Sun — The Animals · **fiche au Labo** · [tuto](https://youtu.be/IQtgO_tOYGc)
 
 ## Films (80)
@@ -256,7 +256,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 235. Girl, You'll Be a Woman Soon — Urge Overkill · **fiche au Labo** · [tuto](https://youtu.be/uc2OUaGYmSo)
 236. You Never Can Tell — Chuck Berry · **fiche au Labo** · [tuto](https://youtu.be/75AffyTRxAw)
 237. Stuck in the Middle with You — Stealers Wheel · **fiche au Labo** · [tuto](https://youtu.be/zxgnqB7Dr5g)
-238. The Hanging Tree — Jennifer Lawrence
+238. The Hanging Tree — Jennifer Lawrence · **fiche au Labo** · [tuto](https://youtu.be/7llR_OeCG2Q)
 239. Cups (When I'm Gone) — Anna Kendrick
 240. Lost Stars — Adam Levine
 241. Tell Me If You Wanna Go Home — Keira Knightley
@@ -442,7 +442,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 413. Wonderful Christmastime — Paul McCartney
 414. Driving Home for Christmas — Chris Rea
 415. Do They Know It's Christmas? — Band Aid · *top Angleterre 2004*
-416. Fairytale of New York — The Pogues
+416. Fairytale of New York — The Pogues · **fiche au Labo** · [tuto](https://youtu.be/s-9Hh3aoTFU)
 417. Blue Christmas — Elvis Presley · **fiche au Labo** · [tuto](https://youtu.be/rzRtcQVe4Dc)
 418. It's Beginning to Look a Lot Like Christmas — Michael Bublé
 419. The Christmas Song — Nat King Cole
@@ -651,14 +651,14 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 616. Numb/Encore — JAY-Z & Linkin Park
 617. Young Forever — JAY-Z
 618. Gold Digger — Kanye West · *top États-Unis 2005*
-619. Heartless — Kanye West · *top États-Unis 2009*
+619. Heartless — Kanye West · **fiche au Labo** · [tuto](https://youtu.be/GdeAK7fauxQ) · *top États-Unis 2009*
 620. Runaway — Kanye West
 621. Bound 2 — Kanye West
 622. 21 Questions — 50 Cent
 623. Hotline Bling — Drake
 624. God's Plan — Drake · *top États-Unis 2018*
 625. Passionfruit — Drake
-626. Hold On, We're Going Home — Drake
+626. Hold On, We're Going Home — Drake · **fiche au Labo** · [tuto](https://youtu.be/AeUt93qbt7E)
 627. Marvins Room — Drake
 628. One Dance — Drake · *top États-Unis 2016, Angleterre 2016*
 629. Pursuit of Happiness — Kid Cudi
@@ -696,7 +696,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 661. Same Love — Macklemore
 662. Stereo Hearts — Gym Class Heroes · **fiche au Labo** · [tuto](https://youtu.be/WDdyHlrNksc)
 663. Cupid's Chokehold — Gym Class Heroes
-664. Billionaire — Travie McCoy & Bruno Mars
+664. Billionaire — Travie McCoy & Bruno Mars · **fiche au Labo** · [tuto](https://youtu.be/AoQukbMw7DM)
 665. Starlight — Dave
 666. Sprinter — Dave & Central Cee · *top Angleterre 2023*
 667. Blinded by Your Grace, Pt. 2 — Stormzy
@@ -792,7 +792,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 755. Et dans 150 ans — Raphael
 756. Ne partons pas fâchés — Raphael
 757. Toi + Moi — Grégoire · **fiche au Labo** · [tuto](https://youtu.be/5UvM2kTuOuE) · *top Belgique 2009*
-758. Ta main — Grégoire
+758. Ta main — Grégoire · **fiche au Labo** · [tuto](https://youtu.be/N6dauZnYveU)
 759. Manhattan-Kaboul — Renaud & Axelle Red · *top France 2002*
 760. Mistral gagnant — Renaud · **fiche de l’agent, au Labo**
 761. Dès que le vent soufflera — Renaud · **dans l’appli**
@@ -883,7 +883,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 844. Lambé An Dro — Matmatah
 845. Emma — Matmatah
 846. L'apologie — Matmatah
-847. Je dis aime — -M-
+847. Je dis aime — -M- · **fiche au Labo** · [tuto](https://youtu.be/mr21ib2MF1I)
 848. Qui de nous deux — -M-
 849. Onde sensuelle — -M-
 850. Mama Sam — -M-
@@ -903,7 +903,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 864. Madame rêve — Alain Bashung
 865. Gaby oh Gaby — Alain Bashung
 866. Vertige de l'amour — Alain Bashung
-867. Jeune et con — Saez
+867. Jeune et con — Saez · **fiche au Labo** · [tuto](https://youtu.be/wuqYE6bhD6c)
 868. J'veux qu'on baise sur ma tombe — Saez
 869. Pilule — Saez
 870. Fils de joie — Stromae
@@ -966,7 +966,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 925. Man on the Moon — R.E.M.
 926. Smells Like Teen Spirit — Nirvana · **fiche de l’agent, au Labo** · *top France 1992*
 927. Come as You Are — Nirvana · **fiche de l’agent, au Labo**
-928. Lithium — Nirvana
+928. Lithium — Nirvana · **fiche au Labo** · [tuto](https://youtu.be/K9am0rFexPY)
 929. Heart-Shaped Box — Nirvana
 930. All Apologies — Nirvana · **fiche au Labo** · [tuto](https://youtu.be/o4nw852-ltc)
 931. About a Girl — Nirvana · **fiche au Labo** · [tuto](https://youtu.be/gXnhf8HfGMg)
@@ -982,7 +982,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 941. One — U2 · **fiche au Labo** · [tuto](https://youtu.be/x7EV8OxUJNk)
 942. With or Without You — U2 · **fiche au Labo** · [tuto](https://youtu.be/4ZCbL3hx-ek)
 943. Under the Bridge — Red Hot Chili Peppers · *top États-Unis 1992*
-944. Scar Tissue — Red Hot Chili Peppers
+944. Scar Tissue — Red Hot Chili Peppers · **fiche au Labo** · [tuto](https://youtu.be/lpOWglaH6XI)
 945. Otherside — Red Hot Chili Peppers · **fiche au Labo** · [tuto](https://youtu.be/aKBFaCDoRc0)
 946. Californication — Red Hot Chili Peppers · **fiche au Labo** · [tuto](https://youtu.be/QeZnOpFfGxI)
 947. Soul to Squeeze — Red Hot Chili Peppers
@@ -1010,7 +1010,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 969. Lemon Tree — Fool's Garden · **fiche au Labo** · [tuto](https://youtu.be/iYls8dYyOMA)
 970. You Oughta Know — Alanis Morissette
 971. Ironic — Alanis Morissette · **fiche au Labo** · [tuto](https://youtu.be/AexWF804Qf4)
-972. Hand in My Pocket — Alanis Morissette
+972. Hand in My Pocket — Alanis Morissette · **fiche au Labo** · [tuto](https://youtu.be/uPNpVeXwmSM)
 973. Angels — Robbie Williams · **fiche au Labo** · [tuto](https://youtu.be/iTRw9kKfexQ)
 974. Millennium — Robbie Williams
 975. No Regrets — Robbie Williams
@@ -1029,7 +1029,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 988. Semi-Charmed Life — Third Eye Blind · **fiche au Labo** · [tuto](https://youtu.be/Gap4HTL_t9M)
 989. Everlong — Foo Fighters
 990. Learn to Fly — Foo Fighters · **fiche au Labo** · [tuto](https://youtu.be/5yANz6iG8Bo)
-991. My Hero — Foo Fighters
+991. My Hero — Foo Fighters · **fiche au Labo** · [tuto](https://youtu.be/ptNdfba6fgU)
 992. Times Like These — Foo Fighters · **fiche au Labo** · [tuto](https://youtu.be/S5Phsj30g68)
 993. Enter Sandman — Metallica
 994. The Unforgiven — Metallica
@@ -1057,7 +1057,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 1016. Sweet Child O' Mine — Guns N' Roses · **fiche de l’agent, au Labo**
 1017. Thank You — Dido · **fiche au Labo** · [tuto](https://youtu.be/3qKAowMdwrU) · *top États-Unis 2001*
 1018. Livin' la Vida Loca — Ricky Martin · *top États-Unis 1999, Angleterre 1999*
-1019. Smooth — Santana & Rob Thomas · *top États-Unis 2000*
+1019. Smooth — Santana & Rob Thomas · **fiche au Labo** · [tuto](https://youtu.be/4IMhDUpT7ew) · *top États-Unis 2000*
 1020. Give Me One Reason — Tracy Chapman · **fiche au Labo** · [tuto](https://youtu.be/KrAU1TaplJg) · *top États-Unis 1996*
 1021. Baby Can I Hold You — Tracy Chapman · **fiche au Labo** · [tuto](https://youtu.be/taKOFX2akn8)
 1022. Talkin' 'bout a Revolution — Tracy Chapman · **fiche au Labo** · [tuto](https://youtu.be/T7SqngMUCR8)
@@ -1104,7 +1104,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 1061. Halo — Beyoncé · **fiche au Labo** · [tuto](https://youtu.be/7x4Ui3AYhTg)
 1062. If I Were a Boy — Beyoncé · **fiche au Labo** · [tuto](https://youtu.be/ujLRjUk0lQw)
 1063. Irreplaceable — Beyoncé · **fiche au Labo** · [tuto](https://youtu.be/dwkuzuF4tRY) · *top États-Unis 2007*
-1064. Crazy — Gnarls Barkley · *top États-Unis 2006, Angleterre 2006, Belgique 2006*
+1064. Crazy — Gnarls Barkley · **fiche au Labo** · [tuto](https://youtu.be/iRFUap5fVao) · *top États-Unis 2006, Angleterre 2006, Belgique 2006*
 1065. Rehab — Amy Winehouse
 1066. Back to Black — Amy Winehouse · **fiche au Labo** · [tuto](https://youtu.be/DCxALJ3BiU8)
 1067. Valerie — Amy Winehouse & Mark Ronson · **fiche au Labo** · [tuto](https://youtu.be/_DronpaLOwQ) · *top Angleterre 2007*
@@ -1112,7 +1112,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 1069. Complicated — Avril Lavigne · **fiche au Labo** · [tuto](https://youtu.be/LqGz2j3slgc)
 1070. Sk8er Boi — Avril Lavigne
 1071. I'm with You — Avril Lavigne
-1072. My Happy Ending — Avril Lavigne
+1072. My Happy Ending — Avril Lavigne · **fiche au Labo** · [tuto](https://youtu.be/RbFhZYCfq0Q)
 1073. When You're Gone — Avril Lavigne · **fiche au Labo** · [tuto](https://youtu.be/LucvN8MEyDk)
 1074. Drops of Jupiter — Train · *top États-Unis 2001*
 1075. Hey, Soul Sister — Train · **fiche de l’agent, au Labo** · *top États-Unis 2010*
@@ -1129,7 +1129,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 1086. Chop Suey! — System of a Down
 1087. Aerials — System of a Down
 1088. Toxicity — System of a Down
-1089. Lonely Day — System of a Down
+1089. Lonely Day — System of a Down · **fiche au Labo** · [tuto](https://youtu.be/y0oBTs5hfqc)
 1090. Teenage Dirtbag — Wheatus · *top Angleterre 2001*
 1091. Stacy's Mom — Fountains of Wayne · **fiche au Labo** · [tuto](https://youtu.be/G9X6DoZvY2Q)
 1092. The Middle — Jimmy Eat World · **fiche au Labo** · [tuto](https://youtu.be/Ro72bnxSmow)
@@ -1201,7 +1201,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 1156. Treasure — Bruno Mars
 1157. The A Team — Ed Sheeran · **fiche au Labo** · [tuto](https://youtu.be/z4m50ErUgZQ) · *top Angleterre 2011*
 1158. Lego House — Ed Sheeran
-1159. Give Me Love — Ed Sheeran
+1159. Give Me Love — Ed Sheeran · **fiche au Labo** · [tuto](https://youtu.be/Z2sIffsatOk)
 1160. Thinking Out Loud — Ed Sheeran · **dans l’appli** · *top États-Unis 2015*
 1161. Photograph — Ed Sheeran · **fiche de l’agent, au Labo**
 1162. Perfect — Ed Sheeran · **fiche de l’agent, au Labo** · *top Angleterre 2017, France 2017 et 2018, États-Unis 2018*
@@ -1215,13 +1215,13 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 1170. Radioactive — Imagine Dragons · **fiche au Labo** · [tuto](https://youtu.be/aaJPbOfFYW4) · *top États-Unis 2013*
 1171. Demons — Imagine Dragons · **fiche au Labo** · [tuto](https://youtu.be/pSGlB13c_DU)
 1172. Believer — Imagine Dragons · *top États-Unis 2017*
-1173. Thunder — Imagine Dragons
-1174. Bad Liar — Imagine Dragons
-1175. It's Time — Imagine Dragons
+1173. Thunder — Imagine Dragons · **fiche au Labo** · [tuto](https://youtu.be/0AzS6I05qDk)
+1174. Bad Liar — Imagine Dragons · **fiche au Labo** · [tuto](https://youtu.be/Z3rsb9DIv5w)
+1175. It's Time — Imagine Dragons · **fiche au Labo** · [tuto](https://youtu.be/d20H2psbcbA)
 1176. Counting Stars — OneRepublic · **fiche au Labo** · [tuto](https://youtu.be/Eg5-6PtIaCc) · *top États-Unis 2014*
 1177. Secrets — OneRepublic
 1178. Good Life — OneRepublic
-1179. I Lived — OneRepublic
+1179. I Lived — OneRepublic · **fiche au Labo** · [tuto](https://youtu.be/Q-NXr5J_JJc)
 1180. Love Runs Out — OneRepublic
 1181. Pompeii — Bastille · **fiche au Labo** · [tuto](https://youtu.be/ma1_5hZroSQ)
 1182. Paradise — Coldplay · **fiche au Labo** · [tuto](https://youtu.be/McGXc9euZyA)
@@ -1237,7 +1237,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 1192. Blame It on Me — George Ezra
 1193. Stay with Me — Sam Smith · **fiche au Labo** · [tuto](https://youtu.be/6Kuon7l5vEY) · *top États-Unis 2014*
 1194. I'm Not the Only One — Sam Smith · **fiche au Labo** · [tuto](https://youtu.be/SaOMQT1Sgq0)
-1195. Too Good at Goodbyes — Sam Smith
+1195. Too Good at Goodbyes — Sam Smith · **fiche au Labo** · [tuto](https://youtu.be/aip9BPFpNIQ)
 1196. Lay Me Down — Sam Smith
 1197. All of Me — John Legend · **fiche de l’agent, au Labo** · *top États-Unis 2014*
 1198. Love Me like You Do — Ellie Goulding · *top Angleterre 2015*
@@ -1246,7 +1246,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 1201. Chandelier — Sia · *top France 2014*
 1202. Elastic Heart — Sia
 1203. Cheap Thrills — Sia · **fiche au Labo** · [tuto](https://youtu.be/Ngds0_nk2hk) · *top Angleterre 2016*
-1204. Unstoppable — Sia
+1204. Unstoppable — Sia · **fiche au Labo** · [tuto](https://youtu.be/kv_gpxSv1S8)
 1205. Titanium — David Guetta & Sia · *top Angleterre 2012*
 1206. Wake Me Up — Avicii · **fiche au Labo** · [tuto](https://youtu.be/Y_-NIJe3d3Q) · *top France 2013*
 1207. Hey Brother — Avicii · **fiche au Labo** · [tuto](https://youtu.be/5qgOHHAawC0)
@@ -1271,10 +1271,10 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 1226. Domino — Jessie J · *top Angleterre 2012*
 1227. Skyscraper — Demi Lovato
 1228. Stitches — Shawn Mendes
-1229. Treat You Better — Shawn Mendes
-1230. Mercy — Shawn Mendes
+1229. Treat You Better — Shawn Mendes · **fiche au Labo** · [tuto](https://youtu.be/9dH40e5oee4)
+1230. Mercy — Shawn Mendes · **fiche au Labo** · [tuto](https://youtu.be/RE2SvXPeHGA)
 1231. There's Nothing Holdin' Me Back — Shawn Mendes
-1232. In My Blood — Shawn Mendes
+1232. In My Blood — Shawn Mendes · **fiche au Labo** · [tuto](https://youtu.be/JJjDUOqqjlY)
 1233. Señorita — Shawn Mendes & Camila Cabello · [tuto trouvé](https://youtu.be/m3dHVk7C0RE) · *top Angleterre 2019*
 1234. Havana — Camila Cabello · **fiche au Labo** · [tuto](https://youtu.be/WPMoKWC-Myg) · *top États-Unis 2018, France 2018*
 1235. Love Yourself — Justin Bieber · **fiche au Labo** · [tuto](https://youtu.be/BFqDCO8N7Zg) · *top États-Unis 2016, Angleterre 2016*
@@ -1289,7 +1289,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 1244. Night Changes — One Direction
 1245. Drag Me Down — One Direction · *top France 2015*
 1246. Say You Won't Let Go — James Arthur · **fiche au Labo** · [tuto](https://youtu.be/CHcAb9d7u0c)
-1247. Impossible — James Arthur · *top Angleterre 2012*
+1247. Impossible — James Arthur · **fiche au Labo** · [tuto](https://youtu.be/2fmcBJ-XbhE) · *top Angleterre 2012*
 1248. Lost on You — LP · [tuto trouvé](https://youtu.be/VgBoogGVvRs)
 1249. Human — Rag'n'Bone Man · *top Angleterre 2017*
 1250. Issues — Julia Michaels
@@ -1310,8 +1310,8 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 1265. Happy — Pharrell Williams · **fiche de l’agent, au Labo** · *top France 2013 et 2014, États-Unis 2014*
 1266. Get Lucky — Daft Punk · **fiche de l’agent, au Labo** · *top France 2013*
 1267. Moves Like Jagger — Maroon 5 · *top États-Unis 2011, Angleterre 2011*
-1268. Payphone — Maroon 5 · *top États-Unis 2012, Angleterre 2012*
-1269. Sugar — Maroon 5 · *top États-Unis 2015*
+1268. Payphone — Maroon 5 · **fiche au Labo** · [tuto](https://youtu.be/N2-8oos5m0M) · *top États-Unis 2012, Angleterre 2012*
+1269. Sugar — Maroon 5 · **fiche au Labo** · [tuto](https://youtu.be/4vmKdZbb-Oc) · *top États-Unis 2015*
 1270. Girls Like You — Maroon 5 · *top États-Unis 2018*
 1271. Memories — Maroon 5 · **fiche au Labo** · [tuto](https://youtu.be/a9D1Zs3q1VU) · *top États-Unis 2020*
 1272. Maps — Maroon 5
@@ -1330,13 +1330,13 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 1285. Save Your Tears — The Weeknd · **fiche au Labo** · [tuto](https://youtu.be/eXpY4iptLJQ) · *top États-Unis 2021, Angleterre 2021*
 1286. Closer — The Chainsmokers · **fiche au Labo** · [tuto](https://youtu.be/AfHvNo2oIqs) · *top États-Unis 2016 et 2017, Angleterre 2016*
 1287. Don't Let Me Down — The Chainsmokers · *top États-Unis 2016*
-1288. Something Just Like This — The Chainsmokers & Coldplay · *top États-Unis 2017, Angleterre 2017*
+1288. Something Just Like This — The Chainsmokers & Coldplay · **fiche au Labo** · [tuto](https://youtu.be/i6JfhVgaPeA) · *top États-Unis 2017, Angleterre 2017*
 1289. Faded — Alan Walker · **fiche au Labo** · [tuto](https://youtu.be/JSGk8vE8AEQ)
 1290. Cheerleader — OMI · *top Angleterre 2015, France 2015*
-1291. Rude — MAGIC! · *top États-Unis 2014*
+1291. Rude — MAGIC! · **fiche au Labo** · [tuto](https://youtu.be/0pjKoo2jHXs) · *top États-Unis 2014*
 1292. Ain't It Fun — Paramore
 1293. Still Into You — Paramore
-1294. The Only Exception — Paramore
+1294. The Only Exception — Paramore · **fiche au Labo** · [tuto](https://youtu.be/XuYw5tK96P4)
 1295. Misery Business — Paramore
 1296. Bruises — Lewis Capaldi
 1297. Before You Go — Lewis Capaldi · *top Angleterre 2020*
@@ -1370,7 +1370,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 1325. Take Me Home — Jess Glynne
 1326. These Days — Rudimental
 1327. Lush Life — Zara Larsson · *top Angleterre 2016*
-1328. 7 Years — Lukas Graham · *top Angleterre 2016*
+1328. 7 Years — Lukas Graham · **fiche au Labo** · [tuto](https://youtu.be/aDf4OxvyF0I) · *top Angleterre 2016*
 1329. Love Someone — Lukas Graham
 1330. Send My Love — Adele
 
@@ -1408,7 +1408,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 1361. Pointless — Lewis Capaldi
 1362. Bones — Imagine Dragons
 1363. Sharks — Imagine Dragons
-1364. Eyes Closed — Ed Sheeran
+1364. Eyes Closed — Ed Sheeran · **fiche au Labo** · [tuto](https://youtu.be/Cl4soXstop4)
 1365. Celestial — Ed Sheeran
 1366. Sapphire — Ed Sheeran
 1367. Visiting Hours — Ed Sheeran
@@ -1507,9 +1507,9 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 1458. Sympathy for the Devil — The Rolling Stones · **fiche au Labo** · [tuto](https://youtu.be/IOBog40REKM)
 1459. Start Me Up — The Rolling Stones
 1460. We Will Rock You — Queen
-1461. Crazy Little Thing Called Love — Queen
+1461. Crazy Little Thing Called Love — Queen · **fiche au Labo** · [tuto](https://youtu.be/OPVb-dTENiI)
 1462. Love of My Life — Queen
-1463. I Want to Break Free — Queen
+1463. I Want to Break Free — Queen · **fiche au Labo** · [tuto](https://youtu.be/piQpskDa6Uc)
 1464. Another One Bites the Dust — Queen
 1465. London Calling — The Clash
 1466. Rock the Casbah — The Clash
@@ -1556,12 +1556,12 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 
 ## Love songs (43)
 1507. Can't Help Falling in Love — Elvis Presley · **fiche de l’agent, au Labo**
-1508. Your Song — Elton John
+1508. Your Song — Elton John · **fiche au Labo** · [tuto](https://youtu.be/yF5n_wRgfIg)
 1509. Tiny Dancer — Elton John
 1510. Candle in the Wind — Elton John · **fiche de l’agent, au Labo**
 1511. Crazy Love — Van Morrison
 1512. Into the Mystic — Van Morrison
-1513. Just the Two of Us — Bill Withers
+1513. Just the Two of Us — Bill Withers · **fiche au Labo** · [tuto](https://youtu.be/6i8RNCbI05c)
 1514. At Last — Etta James
 1515. Fly Me to the Moon — Frank Sinatra · **fiche au Labo** · [tuto](https://youtu.be/sGAx9dSRuu4)
 1516. L-O-V-E — Nat King Cole
@@ -1591,10 +1591,10 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 1540. Flightless Bird, American Mouth — Iron & Wine
 1541. Sea of Love — Cat Power
 1542. Turning Page — Sleeping at Last
-1543. You Are the Reason — Calum Scott
-1544. Kiss Me — Ed Sheeran
+1543. You Are the Reason — Calum Scott · **fiche au Labo** · [tuto](https://youtu.be/S6TL5XeAO9c)
+1544. Kiss Me — Ed Sheeran · **fiche au Labo** · [tuto](https://youtu.be/PaYvZA0jPf0)
 1545. Tenerife Sea — Ed Sheeran
-1546. Dandelions — Ruth B.
+1546. Dandelions — Ruth B. · **fiche au Labo** · [tuto](https://youtu.be/iPjJu7P7qrE)
 1547. Fallingforyou — The 1975
 1548. About You — The 1975
 1549. Robbers — The 1975
@@ -1959,7 +1959,7 @@ Demande de Lucas : tout ce qu'on a envie de jouer dans les thèmes de l'accueil,
 1904. Miracle — Cascada · *top France 2007*
 1905. Et s'il n'en restait qu'une (je serais celle-là) — Celine Dion · *top France 2007*
 1906. Beautiful Liar — Beyoncé & Shakira · *top France 2007*
-1907. On s'attache — Christophe Maé · *top France 2007*
+1907. On s'attache — Christophe Maé · **fiche au Labo** · [tuto](https://youtu.be/qOc-NZyk9qo) · *top France 2007*
 1908. Double je — Christophe Willem · **fiche de l’agent, au Labo** · *top France 2007, Belgique 2007*
 1909. De temps en temps — Grégory Lemarchal · *top France 2007, Belgique 2007*
 1910. 4 Mots sur un piano — Patrick Fiori, Jean-Jacques Goldman & Christine Ricol · *top France 2007*
