@@ -8548,13 +8548,13 @@ body.csh-cof .nav-tools .csh-btn{display:none!important}
 .ko-hr .ko-ivp{margin:-12px 0 0}
 .ko-h2{font-size:14.5px!important;margin:18px 0 10px!important}
 body.csh-cof #nav-title{white-space:nowrap}
-@media(max-width:374px){body.csh-cof #nav-title{font-size:18px}.ko-tl{font-size:12px!important;padding:0 8px 0 4px!important}}
+
 .ko-top{gap:6px}
-.ko-tl{min-height:44px;padding:0;border:0;background:none;color:var(--cream);font:700 12.5px var(--sans);display:inline-flex;align-items:center;gap:4px;cursor:pointer;position:relative;padding:0 11px 0 6px;z-index:0}
-.ko-tl::before{content:"";position:absolute;inset:4px 0;border-radius:18px;background:var(--card);z-index:-1}
-.ko-tl .acc-w{width:24px;height:24px;background:none;display:grid;place-items:center}
-.ko-tl .acc-w svg{width:22px;height:22px}
-.ko-tl .cof-met{width:20px;height:20px}
+
+
+
+
+
 .hb-b,.hb-f{transform-box:view-box;transform-origin:12px 12px}
 #tabbar .ic-f .flo1{stroke:var(--gold);stroke-width:1.9;fill:none}
 #tabbar .ic-f .dim{opacity:.5}
@@ -8563,8 +8563,8 @@ body.csh-cof #nav-title{white-space:nowrap}
 #tb-train.on .hb-f{animation:hbHop .5s .3s cubic-bezier(.3,1.3,.5,1) both}
 @keyframes hbOut{0%{transform:translate(6px,1.5px) rotate(14deg)}100%{transform:none}}
 @keyframes hbHop{0%,100%{transform:none}45%{transform:translateY(-2.5px)}}
-.ko-tls{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:0 16px 4px;scrollbar-width:none}
-.ko-tls::-webkit-scrollbar{display:none}
+
+
 .ko-tile{flex:none;width:96px;min-height:104px;border:0;border-radius:16px;background:var(--card);color:var(--cream);padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
 .ko-tile:active{transform:scale(.96)}
 .ko-tile b{font:800 12.5px var(--display);max-width:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
@@ -8611,6 +8611,12 @@ button.ko-bc{cursor:pointer;min-height:44px}
 .ko-mb{flex:1 1 100%;display:flex}.ko-mb .pf-bdg{position:static;margin:0;transform:none}.ko-me{flex-wrap:wrap}
 .ko-my b{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ko-my .amq-col,.ko-my [class^=amq]{display:none}
 #ko-kb>.mp-btn{background:var(--gold);color:var(--ink);opacity:1}
+/* 22/12 soir (Lucas) : le haut du Hub au même format que Mes fiches et Découvrir ; partout « Accordeur » et « Métronome » écrits, les logos seuls sur les petits écrans */
+.fh-tx{display:none;font:700 12px var(--sans);color:var(--cream);white-space:nowrap}
+@media(min-width:380px){.fh-tools{gap:6px}.fh-t{width:auto;padding:0 10px 0 6px;gap:3px}.fh-t .fh-tx{display:inline}.fh-t .acc-w{width:26px;height:26px}.fh-t .acc-w svg{width:22px;height:22px}.fh-t .cof-met{width:20px;height:20px}}
+@media(max-width:899px){body.csh-cof nav{background:var(--bg);height:auto;padding:14px 14px 14px;backdrop-filter:none}
+  body.csh-cof #nav-title{font-family:var(--serif);font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1}
+  body.csh-cof .nav-tools .ko-top{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -9300,7 +9306,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '4031b40c';
+const GM_VER = '3628d4e8';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 function erApp() {
@@ -25726,7 +25732,7 @@ function pbTab() {
      (comme la feuille Partager de la fiche). */
 const FH_TUN = `<span class="acc-w"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="acc-arc" d="M4 17.5 A8 8 0 0 1 20 17.5"/><path class="acc-tk" d="M12 3.6v2.6"/><g class="acc-n"><path transform="translate(7.3 9.4) scale(.047)" d="${FS_BODY}"/></g></svg></span>`;
 const FH_MET = () => COF_MET();
-const fhTools = () => `<span class="fh-tools"><button type="button" class="fh-t" onclick="go('tuner')" aria-label="Accordeur" title="Accordeur">${FH_TUN}</button><button type="button" class="fh-t" onclick="typeof cofMetro==='function'?cofMetro():go('metro')" aria-label="Métronome" title="Métronome">${FH_MET()}</button></span>`;
+const fhTools = () => `<span class="fh-tools"><button type="button" class="fh-t" onclick="go('tuner')" aria-label="Accordeur" title="Accordeur">${FH_TUN}<span class="fh-tx">Accordeur</span></button><button type="button" class="fh-t" onclick="typeof cofMetro==='function'?cofMetro():go('metro')" aria-label="Métronome" title="Métronome">${FH_MET()}<span class="fh-tx">Métronome</span></button></span>`;
 const FH_X = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>';
 
 /* ── la liste : la croix, la pochette ── */
@@ -33707,7 +33713,7 @@ function koHub() {
   VIEW_TITLE.cof = 'Hub'; COF_BOX.title = 'Hub';
   const b = $('tb-train'); if (b) { const sv = b.querySelectorAll('svg'), sp = b.querySelector('span'); if (sp) sp.textContent = 'Hub'; if (sv[0]) sv[0].innerHTML = KO_HUB(0); if (sv[1]) sv[1].innerHTML = KO_HUB(1); }
   const n = $('nl-train'); if (n) { const sv = n.querySelector('svg'); if (sv) sv.innerHTML = KO_HUB(0); if (n.lastChild && n.lastChild.nodeType === 3) n.lastChild.textContent = 'Hub'; }
-  const t = document.querySelector('.nav-tools'); if (t && !t.querySelector('.ko-top')) t.insertAdjacentHTML('beforeend', `<span class="ko-top"><button type="button" class="ko-tl" onclick="go('tuner')">${FH_TUN}Accordeur</button><button type="button" class="ko-tl" onclick="cofMetro()">${FH_MET()}Métronome</button></span>`);
+  const t = document.querySelector('.nav-tools'); if (t && !t.querySelector('.ko-top')) t.insertAdjacentHTML('beforeend', `<span class="ko-top">${fhTools()}</span>`);   // le même haut que Mes fiches
 }
 { const _pb = pbTab; pbTab = function () { _pb.apply(this, arguments); try { koHub(); } catch (e) {} }; }
 try { koHub(); } catch (e) {}

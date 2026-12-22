@@ -293,7 +293,7 @@ function koHub() {
   VIEW_TITLE.cof = 'Hub'; COF_BOX.title = 'Hub';
   const b = $('tb-train'); if (b) { const sv = b.querySelectorAll('svg'), sp = b.querySelector('span'); if (sp) sp.textContent = 'Hub'; if (sv[0]) sv[0].innerHTML = KO_HUB(0); if (sv[1]) sv[1].innerHTML = KO_HUB(1); }
   const n = $('nl-train'); if (n) { const sv = n.querySelector('svg'); if (sv) sv.innerHTML = KO_HUB(0); if (n.lastChild && n.lastChild.nodeType === 3) n.lastChild.textContent = 'Hub'; }
-  const t = document.querySelector('.nav-tools'); if (t && !t.querySelector('.ko-top')) t.insertAdjacentHTML('beforeend', `<span class="ko-top"><button type="button" class="ko-tl" onclick="go('tuner')">${FH_TUN}Accordeur</button><button type="button" class="ko-tl" onclick="cofMetro()">${FH_MET()}Métronome</button></span>`);
+  const t = document.querySelector('.nav-tools'); if (t && !t.querySelector('.ko-top')) t.insertAdjacentHTML('beforeend', `<span class="ko-top">${fhTools()}</span>`);   // le même haut que Mes fiches
 }
 { const _pb = pbTab; pbTab = function () { _pb.apply(this, arguments); try { koHub(); } catch (e) {} }; }
 try { koHub(); } catch (e) {}
