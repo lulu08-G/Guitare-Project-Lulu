@@ -9410,7 +9410,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '5096aa21';
+const GM_VER = '559d2d03';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 // nos essais : un serveur local, ou l'émulateur de GitHub. L'appli Android aussi s'appelle « localhost » : elle, elle envoie (22/12)
@@ -21846,7 +21846,7 @@ function dfVal(k) {
   const s = dfSt();
   if (k === 'jours') return Math.max(dfStreak(), s.best || 0);
   if (k === 'fiches') return sheets.filter(x => !x._ko && !dfFromCat(x)).length;
-  if (k === 'prises') return sheets.reduce((a, x) => a + (x.media || []).length + (x.parts || []).reduce((b, p) => b + (p.rec ? 1 : 0) + (p.recAlt || []).length, 0), 0);
+  if (k === 'prises') return sheets.reduce((a, x) => a + (x.media || []).length + (x.parts || []).reduce((b, p) => b + (p.rec && !p.rec.de ? 1 : 0) + (p.recAlt || []).length, 0), 0);
   if (k === 'ajout') return sheets.filter(x => !x._ko && dfFromCat(x)).length;
   if (k === 'aime') return (LS.get('gms_likes', []) || []).length;
   if (k === 'acc') return s.acc || 0;
