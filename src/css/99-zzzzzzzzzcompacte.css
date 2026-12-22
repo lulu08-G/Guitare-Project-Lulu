@@ -11,13 +11,9 @@ body.beta #v-sheet.flr.cpt .ap2-sw .flr-tg{background:none!important;box-shadow:
 body.beta #v-sheet.flr.cpt .pv-body{padding:0!important}
 body.beta #v-sheet.flr.cpt .chords-row{flex-wrap:wrap!important;gap:6px 4px!important;margin:0!important;padding:0!important;justify-content:flex-start!important}
 body.beta #v-sheet.flr.cpt .chord-cell{flex:0 0 calc((100% - 16px) / 5)!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;gap:0!important}
+body.beta #v-sheet.flr.cpt .chord-cell.rf{flex-basis:calc((100% - 16px) / 5 * 2 + 4px)!important}
 body.beta #v-sheet.flr.cpt .chord-cell .cn{font-size:15px!important;line-height:18px!important;margin:0!important;white-space:nowrap}
-body.beta #v-sheet.flr.cpt .flr-way{margin:6px 0 0!important}
-body.beta #v-sheet.flr.cpt .flr-way.has{--hh:50px}
-body.beta #v-sheet.flr.cpt .flr-way.nofr .flr-ab{padding-top:16px}
-body.beta #v-sheet.flr.cpt .flr-way.nofr .cl{font-size:11.5px}
-body.beta #v-sheet.flr.cpt .flr-ab .band{min-height:26px;border-radius:8px;padding:2px 3px}
-body.beta #v-sheet.flr.cpt .flr-ab .ar{height:17px;width:11px}
+body.beta #v-sheet.flr.cpt .flr-way{margin:6px 0 0!important}   /* le lecteur et les flèches gardent leur vraie taille (22/12, Lucas) */
 body.beta #v-sheet.flr.cpt .flr-pn{margin:0!important;padding:0!important}
 body.beta #v-sheet.flr.cpt .flr-nb{min-height:0;margin:6px 0 0;padding:0;border:0;gap:6px}
 body.beta #v-sheet.flr.cpt .flr-lun{width:18px;height:19px}

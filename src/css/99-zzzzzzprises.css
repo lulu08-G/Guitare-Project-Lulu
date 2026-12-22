@@ -1,4 +1,5 @@
 /* prises partagées (22/12, mode test) */
+#ko-log,#ko-ps,#ko-rules{z-index:980}   /* la connexion et le pseudo : toujours devant (prise ouverte, « Qui l’entend ? »…) */
 #kz-vis{z-index:960}   /* au-dessus de la prise ouverte (.fp-pop, 951) */
 .kz-q{margin:6px 2px 14px;display:flex;flex-direction:column;gap:7px;font:500 13px var(--sans);color:var(--cream3)}
 .kz-q b{color:var(--cream);font-weight:700}

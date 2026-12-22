@@ -14,6 +14,14 @@ function ap2C(p) {
   const L = (p.chords || []).filter(rfIs); if (L.length < 2) return L[0] || null;
   return Object.assign({}, L[0], {arpN: [].concat(...L.map(ap2Pad))});
 }
+// un ancien arpège (p.way = 'arp' : un motif joué sur chaque accord) se lit comme les nouveaux : une mesure par accord (22/12, Lucas)
+function ap2Old(p) {
+  if (!p || p.arpm || pWay(p) !== 'arp') return null;
+  const a = p.arp, L = p.chords || [], mes = a.mes || '4/4', spm = rfSpm({mes});
+  if (!L.length || !RF_SIG[mes] || a.steps.length !== spm || L.some(ch => rfIs(ch) || !(ch.frets || []).some(f => f >= 0))) return null;
+  return {rf: 1, mes, noms: L.map(ch => ch.name || ''), arpN: [].concat(...L.map(ch => a.steps.map((r, i) => arpStepNotes(r, ch, a.bass, i).map(o => ({s: o.si, f: o.fret})))))};
+}
+{ const _m = rfaMeasures; rfaMeasures = function (c) { return c && c.noms ? c.noms.map(n => ({n, has: true})) : _m.apply(this, arguments); }; }
 function ap2Merge(p) {
   const L = (p.chords || []).filter(rfIs); if (L.length < 2) return;
   L[0].arpN = [].concat(...L.map(ap2Pad)); p.chords = p.chords.filter(c => !rfIs(c) || c === L[0]);
@@ -75,7 +83,7 @@ function ap2Mini(c, w) {
 function ap2Read() {
   if (!cur) return;
   (cur.parts || []).forEach((p, i) => {
-    const c = ap2C(p), b = document.getElementById('pvb-' + i); if (!c || !rfHas(c) || !b || b.querySelector('.ap2')) return;
+    const c = ap2C(p) || ap2Old(p), b = document.getElementById('pvb-' + i); if (!c || !rfHas(c) || !b || b.querySelector('.ap2')) return;
     const row = b.querySelector('.chords-row'); if (row) row.style.display = 'none';
     const hd = b.querySelector('.pv-hdr'); if (hd && !hd.querySelector('.ap2-sw')) hd.insertAdjacentHTML('beforeend', ap2TgHTML(i));
     const nM = Math.ceil(c.arpN.length / rfSpm(c));
@@ -136,7 +144,7 @@ function ap2Tg(i) {
 function ap2Tout(c) {
   const spm = rfSpm(c), nM = Math.max(1, Math.ceil(c.arpN.length / spm)), W = 330, MW = (W - AP2_G) / 2, g = 9.5; let h = '';
   for (let m = 0; m < nM; m += 2) {
-    const q = Object.assign({}, c, {arpN: c.arpN.slice(m * spm, (m + 2) * spm), sp: (c.sp || []).filter(k => k >= m * spm && k < (m + 2) * spm).map(k => k - m * spm)});
+    const q = Object.assign({}, c, {arpN: c.arpN.slice(m * spm, (m + 2) * spm), noms: c.noms && c.noms.slice(m, m + 2), sp: (c.sp || []).filter(k => k >= m * spm && k < (m + 2) * spm).map(k => k - m * spm)});
     const w = m + 1 >= nM ? AP2_G + MW : W, y0 = rfaMeasures(q).some(x => x && x.n) ? 8 : 20, H = 34 + 5 * g + 22 - y0;
     h += ap2SVG(q, MW, {gy: g, pk: .74, lt: true, ct: true}).replace(/viewBox="[^"]*" width="[^"]*" height="[^"]*"/, `viewBox="0 ${y0} ${w} ${H}" style="width:${(w / W * 100).toFixed(2)}%"`);
   }
