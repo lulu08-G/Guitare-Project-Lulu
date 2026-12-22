@@ -6753,7 +6753,6 @@ html.ap2-lock,html.ap2-lock body{overflow:hidden!important;overscroll-behavior:n
 .ap2.in{animation:ap2In .35s cubic-bezier(.3,1.3,.5,1)}
 @keyframes ap2In{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ap2.in{animation:none}}
-.ap2-all .ap2-row{padding:2px 0}
 /* l'interrupteur verrouillé côté Accords : Accords pâle, comme Arpège pâle de l'autre côté */
 .arb-sw.lockac .ap{opacity:1}.arb-sw.lockac .ac{opacity:.4}
 /* 14/12 (Lucas) : repères (noms des cordes, compte) et schéma d'un accord */
@@ -8070,28 +8069,16 @@ body.kz-guest #v-sheet{padding-bottom:110px}
 .cgu p{margin:0 0 10px;font-size:14.5px;line-height:1.55}
 .dp-ov.cgu-ov{z-index:2500}
 .cgu-n .ko-lk,#bv .sb-note .ko-lk{font-size:inherit;padding:12px 2px;margin:-12px -2px}
-/* 22/12 nuit : la fiche compacte (39-99999999-zzzzzzzzzcompacte.js) */
-.cpt-b{flex:none;width:44px;height:44px;padding:0;border:0;background:none;display:inline-grid;place-items:center;cursor:pointer;vertical-align:middle;-webkit-tap-highlight-color:transparent}
-.cpt-b svg{display:block;overflow:visible}
-.cpt-b path.h,.cpt-b path.l{fill:none;stroke:var(--cream2);stroke-width:2.4;stroke-linecap:round;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
-.cpt-b .b{fill:var(--gold)}.cpt-b .e{fill:var(--ink)}
-.cpt-b .m{transform-box:view-box;transform-origin:15px 15px;transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
-.cpt-b.on .h{transform:translateY(5.5px)}.cpt-b.on .l{transform:translateY(-5.5px)}
-.cpt-b.on .m{transform:scale(1.22,.5)}
-.cpt-b:active .m{transform:scale(1.1,.78)}.cpt-b.on:active .m{transform:scale(1.3,.4)}
-.cpt-b:focus-visible{outline:2px solid var(--cream);outline-offset:-2px;border-radius:14px}
-.flr-ht .ko-pp{vertical-align:middle}
-.flr-head .cpt-b{margin:2px 0 -8px}
-.kz-gbar .cpt-b{margin:0 -4px}.kz-gbar .cpt-b:last-child{margin:0 -6px 0 0}
-#v-sheet.cpt-in .pv-block{animation:cptIn .34s cubic-bezier(.3,1.2,.5,1) both}
-#v-sheet.cpt-in .pv-block:nth-child(2){animation-delay:.04s}#v-sheet.cpt-in .pv-block:nth-child(3){animation-delay:.08s}#v-sheet.cpt-in .pv-block:nth-child(n+4){animation-delay:.12s}
-@keyframes cptIn{from{opacity:.3;transform:scaleY(1.06)}to{opacity:1;transform:none}}
+/* 22/12 nuit (Lucas) : la fiche compacte, la seule façon d'afficher une fiche en lecture (classe `cpt` sur #v-sheet) */
 
 body.beta #v-sheet.flr.cpt #sv-parts{gap:8px!important;margin-top:8px}
 body.beta #v-sheet.flr.cpt .pv-block{padding:9px 12px 10px!important;margin:0!important;border-radius:16px!important}
 body.beta #v-sheet.flr.cpt .pv-hdr{min-height:0!important;margin:0 0 3px!important;padding:0!important}
 body.beta #v-sheet.flr.cpt .pv-name{font-size:12.5px!important;line-height:16px!important}
-body.beta #v-sheet.flr.cpt .ap2-sw{display:none!important}
+/* le petit Médi de l'arpège (entier ↔ loupe) : à droite du nom ; dans la loupe, la vue d'ensemble passe dessous */
+body.beta #v-sheet.flr.cpt .ap2-sw.flr-way{margin:-8px -8px -18px auto!important;position:relative;z-index:2}
+body.beta #v-sheet.flr.cpt .ap2-sw.flr-way[data-m=snd]{margin-bottom:0!important}
+body.beta #v-sheet.flr.cpt .ap2-sw .flr-tg{background:none!important;box-shadow:none}
 body.beta #v-sheet.flr.cpt .pv-body{padding:0!important}
 body.beta #v-sheet.flr.cpt .chords-row{flex-wrap:wrap!important;gap:6px 4px!important;margin:0!important;padding:0!important;justify-content:flex-start!important}
 body.beta #v-sheet.flr.cpt .chord-cell{flex:0 0 calc((100% - 16px) / 5)!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;gap:0!important}
@@ -8106,9 +8093,8 @@ body.beta #v-sheet.flr.cpt .flr-pn{margin:0!important;padding:0!important}
 body.beta #v-sheet.flr.cpt .flr-nb{min-height:0;margin:6px 0 0;padding:0;border:0;gap:6px}
 body.beta #v-sheet.flr.cpt .flr-lun{width:18px;height:19px}
 body.beta #v-sheet.flr.cpt .flr-nbb{background:none;padding:2px 0;font-size:12.5px;line-height:17px}
-.cpt-ap{max-width:440px;display:flex!important;flex-direction:column;gap:5px}
-.cpt-ap svg{display:block;height:auto}
-@media(prefers-reduced-motion:reduce){#v-sheet.cpt-in .pv-block{animation:none}.cpt-b *{transition:none!important}}
+.ap2-all{max-width:440px;display:flex!important;flex-direction:column;gap:5px}
+.ap2-all svg{display:block;height:auto}
 @media(min-width:900px){body.beta #v-sheet.flr.cpt .chord-cell{flex-basis:76px!important}body.beta #v-sheet.flr.cpt .flr-way{max-width:440px}}
 </style>
 </head>
@@ -8188,7 +8174,7 @@ body.beta #v-sheet.flr.cpt .flr-nbb{background:none;padding:2px 0;font-size:12.5
 </div>
 
 <!-- ══ SHEET VIEW (mode jeu) ══ -->
-<div class="view" id="v-sheet">
+<div class="view cpt" id="v-sheet">
   <div class="sv-wrap">
     <div class="sv-head">
       <button type="button" class="sv-back" onclick="svExit()" aria-label="Quitter le mode jeu, retour aux fiches"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg><span>Fiches</span></button>
@@ -9450,7 +9436,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '63e6dbb8';
+const GM_VER = 'e89a4cd9';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 // nos essais : un serveur local, ou l'émulateur de GitHub. L'appli Android aussi s'appelle « localhost » : elle, elle envoie (22/12)
@@ -28083,7 +28069,8 @@ function ap2Mini(c, w) {
   return s + '</svg>';
 }
 
-/* ── 1. La fiche (lecture) : L1 = la vue d'ensemble + le cadre orange qui se glisse, et dessous l'endroit en grand ── */
+/* ── 1. La fiche (lecture) : tout l'arpège, serré (22/12) ; le petit Médi à droite du nom passe à la loupe L1
+   (la vue d'ensemble + le cadre orange qui se glisse, et dessous l'endroit en grand) et revient ── */
 function ap2Read() {
   if (!cur) return;
   (cur.parts || []).forEach((p, i) => {
@@ -28091,9 +28078,8 @@ function ap2Read() {
     const row = b.querySelector('.chords-row'); if (row) row.style.display = 'none';
     const hd = b.querySelector('.pv-hdr'); if (hd && !hd.querySelector('.ap2-sw')) hd.insertAdjacentHTML('beforeend', ap2TgHTML(i));
     const nM = Math.ceil(c.arpN.length / rfSpm(c));
-    if (AP2.all[ap2K(i)]) {
-      (row || b.lastElementChild).insertAdjacentHTML('afterend', `<div class="ap2 ap2-all in" role="group" aria-label="Tout l’arpège : ${nM} mesures"></div>`);
-      const box = b.querySelector('.ap2'); box.innerHTML = ap2Rows(c, box.clientWidth || 318) + `<div class="ap2-lg"><span>${nM} mesures · ${esc(c.mes || '4/4')}</span></div>`;
+    if (ap2All(i)) {
+      (row || b.lastElementChild).insertAdjacentHTML('afterend', `<div class="ap2 ap2-all in" role="group" aria-label="Tout l’arpège : ${nM} mesures">${ap2Tout(c)}</div>`);
       return;
     }
     const html = `<div class="ap2 in" role="group" aria-label="L’arpège : ${nM} mesures">
@@ -28129,22 +28115,33 @@ function ap2Wire(box, c) {
 
 const AP2 = {all: {}};   // l'affichage choisi, par fiche et par partie
 const ap2K = i => (cur && cur.id) + ':' + i;
+const ap2All = i => AP2.all[ap2K(i)] !== false;   // l'arpège entier d'abord
 const AP2_IZ = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.4 12.4L17 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const AP2_IL = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="2.5" width="17" height="15" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6.5h10M5 9h10M5 12h10M5 14.5h10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>';
 function ap2TgHTML(i) {
-  const all = !!AP2.all[ap2K(i)];
+  const all = ap2All(i);
   return `<div class="flr-way ap2-sw" data-m="${all ? 'arw' : 'snd'}"><button type="button" class="flr-tg" onclick="ap2Tg(${i})" aria-label="${all ? 'Voir l’arpège en grand' : 'Voir tout l’arpège'}">
     <span class="car"><span class="hc c1">${AP2_IZ}</span><span class="hc c2">${AP2_IL}</span></span><span class="mk">${flrMi(24, 'mkm')}</span></button></div>`;
 }
 function ap2Tg(i) {
   const b = document.getElementById('pvb-' + i), w = b && b.querySelector('.ap2-sw'); if (!w) return;
-  AP2.all[ap2K(i)] = !AP2.all[ap2K(i)]; w.dataset.m = AP2.all[ap2K(i)] ? 'arw' : 'snd'; w.classList.add('ready');
+  AP2.all[ap2K(i)] = !ap2All(i); w.dataset.m = ap2All(i) ? 'arw' : 'snd'; w.classList.add('ready');
   const bt = w.querySelector('.flr-tg'), mk = bt.querySelector('.mk');
-  bt.setAttribute('aria-label', AP2.all[ap2K(i)] ? 'Voir l’arpège en grand' : 'Voir tout l’arpège');
+  bt.setAttribute('aria-label', ap2All(i) ? 'Voir l’arpège en grand' : 'Voir tout l’arpège');
   mk.classList.remove('hop'); void mk.offsetWidth; mk.classList.add('hop');
   setTimeout(() => { const o = b.querySelector('.ap2'); if (o) o.remove(); ap2Read(); }, 280);
 }
-// tout l'arpège, deux mesures par ligne (comme dans Modifier)
+// la fiche : tout l'arpège serré, deux mesures par ligne, les accords au-dessus et le compte dessous
+function ap2Tout(c) {
+  const spm = rfSpm(c), nM = Math.max(1, Math.ceil(c.arpN.length / spm)), W = 330, MW = (W - AP2_G) / 2, g = 9.5; let h = '';
+  for (let m = 0; m < nM; m += 2) {
+    const q = Object.assign({}, c, {arpN: c.arpN.slice(m * spm, (m + 2) * spm), sp: (c.sp || []).filter(k => k >= m * spm && k < (m + 2) * spm).map(k => k - m * spm)});
+    const w = m + 1 >= nM ? AP2_G + MW : W, y0 = rfaMeasures(q).some(x => x && x.n) ? 8 : 20, H = 34 + 5 * g + 22 - y0;
+    h += ap2SVG(q, MW, {gy: g, pk: .74, lt: true, ct: true}).replace(/viewBox="[^"]*" width="[^"]*" height="[^"]*"/, `viewBox="0 ${y0} ${w} ${H}" style="width:${(w / W * 100).toFixed(2)}%"`);
+  }
+  return h;
+}
+// Modifier : tout l'arpège, deux mesures par ligne
 function ap2Rows(c, W, tap) {
   const spm = rfSpm(c), nM = Math.max(1, Math.ceil(c.arpN.length / spm)), MW = (W - AP2_G) / 2; let rows = '';
   for (let m = 0; m < nM; m += 2) {
@@ -34524,7 +34521,7 @@ async function kzGuest(s, qui, bar, dock) {
 { const _b = koBlock; koBlock = async function (n, on) { const r = await _b.apply(this, arguments); if (on && cur && cur._ko === n) { KZ.back = null; history.back(); } return r; }; }
 async function kzMedi(k) { const x = CATALOG[k]; if (!x) return;
   const s = catSheet(x); s.links = [];   // ses tutos sont déjà sur la page du morceau
-  const ok = await kzGuest(s, 'medi', `<div class="dvv-au kz-gbar">${dvvAv('medi', 40)}<span class="dvv-aut"><b>${esc(dvvName('medi'))} <span class="dvv-off">Officiel</span></b><small>Préparée par Médi, à vérifier à l’oreille</small></span>${cptBtn()}</div>`,
+  const ok = await kzGuest(s, 'medi', `<div class="dvv-au kz-gbar">${dvvAv('medi', 40)}<span class="dvv-aut"><b>${esc(dvvName('medi'))} <span class="dvv-off">Officiel</span></b><small>Préparée par Médi, à vérifier à l’oreille</small></span></div>`,
     dvvDock(`id="ds-like" onclick="dsLike(${k})"`, `id="ds-add" onclick="dsAdd(${k})"`, '').replace('dvv-dock', 'dvv-dock kz-gdock'));
   if (ok) dsVerSync(k); }
 function kzGuestDress() { if (!cur || !cur._ko) return; const v = $('v-sheet'); if (!v) return;
@@ -34542,7 +34539,7 @@ async function koFiche(n, fi) {
   l.forEach(t => { const mid = 'ko:' + t.path; if (t.partie != null) { const p = (s.parts || [])[t.partie]; if (p && !t.v) p.rec = {mediaId: mid, start: t.a, end: t.b || t.a + t.d, dur: t.b || t.a + t.d, at: t.le}; }
     else s.media.push({id: 'k' + t.id, mediaId: mid, kind: t.v ? 'video' : 'audio', name: t.nom, at: t.le, dur: t.b || t.d, a: t.a, b: t.b}); });
   const u = KO.cur && KO.cur.n === n ? KO.cur : koU((KO.amis.find(a => a.pseudo === n)) || {pseudo: n});
-  const ok = await kzGuest(s, n, `<div class="dvv-au kz-gbar" role="link" tabindex="0" onclick="if(!event.target.closest('button'))koProf('${n}')">${dvvAv(u, 40)}<span class="dvv-aut"><b>${esc(n)}</b><small>${l.length ? 'avec ses prises' : 'sans ses prises'}</small></span>${koBtn(u, true)}${cptBtn()}<button type="button" class="ko-fm" onclick="koMore('${n}',${fi})" aria-label="Signaler ou bloquer">${koIc('dots', 20)}</button></div>`,
+  const ok = await kzGuest(s, n, `<div class="dvv-au kz-gbar" role="link" tabindex="0" onclick="if(!event.target.closest('button'))koProf('${n}')">${dvvAv(u, 40)}<span class="dvv-aut"><b>${esc(n)}</b><small>${l.length ? 'avec ses prises' : 'sans ses prises'}</small></span>${koBtn(u, true)}<button type="button" class="ko-fm" onclick="koMore('${n}',${fi})" aria-label="Signaler ou bloquer">${koIc('dots', 20)}</button></div>`,
     `<div class="ds-act dvv-dock ko-dock kz-gdock"><button type="button" class="ds-add" id="ko-add" onclick="koAdd()">${DVV_CARNET}Ajouter à mon carnet</button></div>`);
   if (ok) mes('fiche_ami_ouverte'); }
 { const _f = koFlush; koFlush = async function () { const r = await _f.apply(this, arguments); kzSoon(); return r; }; }
@@ -34626,33 +34623,6 @@ const cguLien = t => `${t} <button type="button" class="ko-lk" onclick="cguOpen(
 { const _l = bvLogin; bvLogin = function () { const r = _l.apply(this, arguments), b = document.querySelector('#bv .bv-s-salut:not(.out) .bv-bot .sb-btns'); if (b && !b.querySelector('.cgu-n')) { b.insertAdjacentHTML('beforeend', `<p class="sb-note cgu-n">${cguLien('En continuant, tu acceptes les')}.</p>`); bvPlace(); } return r; }; }
 // le pseudo : les règles du partage, et les conditions
 { const _p = koPseudoAsk; koPseudoAsk = function () { const r = _p.apply(this, arguments), t = document.querySelector('#ko-ps .ko-tn'); if (t) t.innerHTML = t.innerHTML.replace(/\.\s*$/, '') + ` et ${cguLien('les')}.`; return r; }; }
-/* ═══ 22/12 nuit (Lucas) : LA FICHE COMPACTE. Un petit bouton, sans prendre de place : à droite de « Privée » sur ta fiche, entre « Ami » et ⋯
-   sur celle d'un ami, à droite de Médi sur la sienne. Médi est le bouton : entre deux barres, il s'aplatit (compacte) ou se relève (en grand).
-   Compacte = la même fiche, tout serré pour tenir sur un écran : chaque accord, chaque rythme et l'arpège entier restent lisibles.
-   Seulement des styles (classe `cpt` sur #v-sheet, 99-zzzzzzzzzcompacte.css) ; l'arpège est redessiné en entier (cptArp). Choix gardé : gms_compacte. ═══ */
-const cptOn = () => LS.get('gms_compacte', false) === true;
-const cptLab = on => on ? 'Fiche compacte : toucher pour la voir en grand' : 'Fiche en grand : toucher pour la voir compacte';
-function cptBtn() { const on = cptOn();
-  return `<button type="button" class="cpt-b${on ? ' on' : ''}" onclick="event.stopPropagation();cptTg()" aria-label="${cptLab(on)}"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path class="h" d="M8 3h14"/><path class="l" d="M8 27h14"/><g class="m"><g transform="translate(5.6 4.6) scale(.094)"><g transform="rotate(-14 100 110)"><path class="b" d="${MEDI_BODY}"/><rect class="e" x="70" y="64" width="21" height="42" rx="10"/><rect class="e" x="123" y="64" width="21" height="42" rx="10"/></g></g></g></svg></button>`; }
-function cptTg() {
-  const on = !cptOn(), v = $('v-sheet'); LS.set('gms_compacte', on); mes('fiche_compacte', on ? 'oui' : 'non');
-  document.querySelectorAll('.cpt-b').forEach(b => { b.classList.toggle('on', on); b.classList.add('go'); b.setAttribute('aria-label', cptLab(on)); });
-  if (!v) return; v.classList.toggle('cpt', on); v.classList.remove('cpt-in'); void v.offsetWidth; v.classList.add('cpt-in');
-  v.querySelectorAll('.pv-block .ap2').forEach(e => e.remove()); ap2Read();   // l'arpège se redessine
-  v.querySelectorAll('.flr-way[data-i]').forEach(w => flrPaint(+w.dataset.i)); flrNoteFit(v);   // la bille du lecteur suit la nouvelle taille
-}
-/* l'arpège compact : tout, deux mesures par ligne, les accords au-dessus */
-function cptArp() {
-  (cur.parts || []).forEach((p, i) => { const c = ap2C(p), b = $('pvb-' + i); if (!c || !rfHas(c) || !b || b.querySelector('.ap2')) return;
-    const row = b.querySelector('.chords-row'), spm = rfSpm(c), nM = Math.max(1, Math.ceil(c.arpN.length / spm)), W = 330, MW = (W - AP2_G) / 2; if (row) row.style.display = 'none'; let h = '';
-    for (let m = 0; m < nM; m += 2) { const q = Object.assign({}, c, {arpN: c.arpN.slice(m * spm, (m + 2) * spm), sp: (c.sp || []).filter(k => k >= m * spm && k < (m + 2) * spm).map(k => k - m * spm)}), w = m + 1 >= nM ? AP2_G + MW : W, g = 9.5;
-      const nom = rfaMeasures(q).some(x => x && x.n), y0 = nom ? 8 : 20, H = 34 + 5 * g + 6 - y0;
-      h += ap2SVG(q, MW, {gy: g, pk: .74, lt: true}).replace(/viewBox="[^"]*" width="[^"]*" height="[^"]*"/, `viewBox="0 ${y0} ${w} ${H}" style="width:${(w / W * 100).toFixed(2)}%"`); }
-    (row || b.querySelector('.pv-body')).insertAdjacentHTML(row ? 'afterend' : 'afterbegin', `<div class="ap2 cpt-ap" role="img" aria-label="Tout l’arpège : ${nM} mesures">${h}</div>`); });
-}
-{ const _r = ap2Read; ap2Read = function () { const v = $('v-sheet'); if (cur && v && v.classList.contains('cpt') && v.classList.contains('flr')) return cptArp(); return _r.apply(this, arguments); }; }
-{ const _v = viewSheet; viewSheet = function () { const v = $('v-sheet'); if (v) { v.classList.toggle('cpt', cptOn()); v.classList.remove('cpt-in'); } return _v.apply(this, arguments); }; }
-{ const _h = flrHead; flrHead = function (s) { const r = _h.apply(this, arguments); try { const t = document.querySelector('#flr-head .flr-ht'); if (t && s && !s._ko && (s.parts || []).length && !t.querySelector('.cpt-b')) t.insertAdjacentHTML('beforeend', cptBtn()); } catch (e) {} return r; }; }
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });

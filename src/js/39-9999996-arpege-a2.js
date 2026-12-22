@@ -70,7 +70,8 @@ function ap2Mini(c, w) {
   return s + '</svg>';
 }
 
-/* ── 1. La fiche (lecture) : L1 = la vue d'ensemble + le cadre orange qui se glisse, et dessous l'endroit en grand ── */
+/* ── 1. La fiche (lecture) : tout l'arpège, serré (22/12) ; le petit Médi à droite du nom passe à la loupe L1
+   (la vue d'ensemble + le cadre orange qui se glisse, et dessous l'endroit en grand) et revient ── */
 function ap2Read() {
   if (!cur) return;
   (cur.parts || []).forEach((p, i) => {
@@ -78,9 +79,8 @@ function ap2Read() {
     const row = b.querySelector('.chords-row'); if (row) row.style.display = 'none';
     const hd = b.querySelector('.pv-hdr'); if (hd && !hd.querySelector('.ap2-sw')) hd.insertAdjacentHTML('beforeend', ap2TgHTML(i));
     const nM = Math.ceil(c.arpN.length / rfSpm(c));
-    if (AP2.all[ap2K(i)]) {
-      (row || b.lastElementChild).insertAdjacentHTML('afterend', `<div class="ap2 ap2-all in" role="group" aria-label="Tout l’arpège : ${nM} mesures"></div>`);
-      const box = b.querySelector('.ap2'); box.innerHTML = ap2Rows(c, box.clientWidth || 318) + `<div class="ap2-lg"><span>${nM} mesures · ${esc(c.mes || '4/4')}</span></div>`;
+    if (ap2All(i)) {
+      (row || b.lastElementChild).insertAdjacentHTML('afterend', `<div class="ap2 ap2-all in" role="group" aria-label="Tout l’arpège : ${nM} mesures">${ap2Tout(c)}</div>`);
       return;
     }
     const html = `<div class="ap2 in" role="group" aria-label="L’arpège : ${nM} mesures">
@@ -116,22 +116,33 @@ function ap2Wire(box, c) {
 
 const AP2 = {all: {}};   // l'affichage choisi, par fiche et par partie
 const ap2K = i => (cur && cur.id) + ':' + i;
+const ap2All = i => AP2.all[ap2K(i)] !== false;   // l'arpège entier d'abord
 const AP2_IZ = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.4 12.4L17 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const AP2_IL = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="2.5" width="17" height="15" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6.5h10M5 9h10M5 12h10M5 14.5h10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>';
 function ap2TgHTML(i) {
-  const all = !!AP2.all[ap2K(i)];
+  const all = ap2All(i);
   return `<div class="flr-way ap2-sw" data-m="${all ? 'arw' : 'snd'}"><button type="button" class="flr-tg" onclick="ap2Tg(${i})" aria-label="${all ? 'Voir l’arpège en grand' : 'Voir tout l’arpège'}">
     <span class="car"><span class="hc c1">${AP2_IZ}</span><span class="hc c2">${AP2_IL}</span></span><span class="mk">${flrMi(24, 'mkm')}</span></button></div>`;
 }
 function ap2Tg(i) {
   const b = document.getElementById('pvb-' + i), w = b && b.querySelector('.ap2-sw'); if (!w) return;
-  AP2.all[ap2K(i)] = !AP2.all[ap2K(i)]; w.dataset.m = AP2.all[ap2K(i)] ? 'arw' : 'snd'; w.classList.add('ready');
+  AP2.all[ap2K(i)] = !ap2All(i); w.dataset.m = ap2All(i) ? 'arw' : 'snd'; w.classList.add('ready');
   const bt = w.querySelector('.flr-tg'), mk = bt.querySelector('.mk');
-  bt.setAttribute('aria-label', AP2.all[ap2K(i)] ? 'Voir l’arpège en grand' : 'Voir tout l’arpège');
+  bt.setAttribute('aria-label', ap2All(i) ? 'Voir l’arpège en grand' : 'Voir tout l’arpège');
   mk.classList.remove('hop'); void mk.offsetWidth; mk.classList.add('hop');
   setTimeout(() => { const o = b.querySelector('.ap2'); if (o) o.remove(); ap2Read(); }, 280);
 }
-// tout l'arpège, deux mesures par ligne (comme dans Modifier)
+// la fiche : tout l'arpège serré, deux mesures par ligne, les accords au-dessus et le compte dessous
+function ap2Tout(c) {
+  const spm = rfSpm(c), nM = Math.max(1, Math.ceil(c.arpN.length / spm)), W = 330, MW = (W - AP2_G) / 2, g = 9.5; let h = '';
+  for (let m = 0; m < nM; m += 2) {
+    const q = Object.assign({}, c, {arpN: c.arpN.slice(m * spm, (m + 2) * spm), sp: (c.sp || []).filter(k => k >= m * spm && k < (m + 2) * spm).map(k => k - m * spm)});
+    const w = m + 1 >= nM ? AP2_G + MW : W, y0 = rfaMeasures(q).some(x => x && x.n) ? 8 : 20, H = 34 + 5 * g + 22 - y0;
+    h += ap2SVG(q, MW, {gy: g, pk: .74, lt: true, ct: true}).replace(/viewBox="[^"]*" width="[^"]*" height="[^"]*"/, `viewBox="0 ${y0} ${w} ${H}" style="width:${(w / W * 100).toFixed(2)}%"`);
+  }
+  return h;
+}
+// Modifier : tout l'arpège, deux mesures par ligne
 function ap2Rows(c, W, tap) {
   const spm = rfSpm(c), nM = Math.max(1, Math.ceil(c.arpN.length / spm)), MW = (W - AP2_G) / 2; let rows = '';
   for (let m = 0; m < nM; m += 2) {

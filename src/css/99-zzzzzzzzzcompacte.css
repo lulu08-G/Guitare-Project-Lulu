@@ -1,25 +1,13 @@
-/* 22/12 nuit : la fiche compacte (39-99999999-zzzzzzzzzcompacte.js) */
-.cpt-b{flex:none;width:44px;height:44px;padding:0;border:0;background:none;display:inline-grid;place-items:center;cursor:pointer;vertical-align:middle;-webkit-tap-highlight-color:transparent}
-.cpt-b svg{display:block;overflow:visible}
-.cpt-b path.h,.cpt-b path.l{fill:none;stroke:var(--cream2);stroke-width:2.4;stroke-linecap:round;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
-.cpt-b .b{fill:var(--gold)}.cpt-b .e{fill:var(--ink)}
-.cpt-b .m{transform-box:view-box;transform-origin:15px 15px;transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
-.cpt-b.on .h{transform:translateY(5.5px)}.cpt-b.on .l{transform:translateY(-5.5px)}
-.cpt-b.on .m{transform:scale(1.22,.5)}
-.cpt-b:active .m{transform:scale(1.1,.78)}.cpt-b.on:active .m{transform:scale(1.3,.4)}
-.cpt-b:focus-visible{outline:2px solid var(--cream);outline-offset:-2px;border-radius:14px}
-.flr-ht .ko-pp{vertical-align:middle}
-.flr-head .cpt-b{margin:2px 0 -8px}
-.kz-gbar .cpt-b{margin:0 -4px}.kz-gbar .cpt-b:last-child{margin:0 -6px 0 0}
-#v-sheet.cpt-in .pv-block{animation:cptIn .34s cubic-bezier(.3,1.2,.5,1) both}
-#v-sheet.cpt-in .pv-block:nth-child(2){animation-delay:.04s}#v-sheet.cpt-in .pv-block:nth-child(3){animation-delay:.08s}#v-sheet.cpt-in .pv-block:nth-child(n+4){animation-delay:.12s}
-@keyframes cptIn{from{opacity:.3;transform:scaleY(1.06)}to{opacity:1;transform:none}}
+/* 22/12 nuit (Lucas) : la fiche compacte, la seule façon d'afficher une fiche en lecture (classe `cpt` sur #v-sheet) */
 
 body.beta #v-sheet.flr.cpt #sv-parts{gap:8px!important;margin-top:8px}
 body.beta #v-sheet.flr.cpt .pv-block{padding:9px 12px 10px!important;margin:0!important;border-radius:16px!important}
 body.beta #v-sheet.flr.cpt .pv-hdr{min-height:0!important;margin:0 0 3px!important;padding:0!important}
 body.beta #v-sheet.flr.cpt .pv-name{font-size:12.5px!important;line-height:16px!important}
-body.beta #v-sheet.flr.cpt .ap2-sw{display:none!important}
+/* le petit Médi de l'arpège (entier ↔ loupe) : à droite du nom ; dans la loupe, la vue d'ensemble passe dessous */
+body.beta #v-sheet.flr.cpt .ap2-sw.flr-way{margin:-8px -8px -18px auto!important;position:relative;z-index:2}
+body.beta #v-sheet.flr.cpt .ap2-sw.flr-way[data-m=snd]{margin-bottom:0!important}
+body.beta #v-sheet.flr.cpt .ap2-sw .flr-tg{background:none!important;box-shadow:none}
 body.beta #v-sheet.flr.cpt .pv-body{padding:0!important}
 body.beta #v-sheet.flr.cpt .chords-row{flex-wrap:wrap!important;gap:6px 4px!important;margin:0!important;padding:0!important;justify-content:flex-start!important}
 body.beta #v-sheet.flr.cpt .chord-cell{flex:0 0 calc((100% - 16px) / 5)!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;gap:0!important}
@@ -34,7 +22,6 @@ body.beta #v-sheet.flr.cpt .flr-pn{margin:0!important;padding:0!important}
 body.beta #v-sheet.flr.cpt .flr-nb{min-height:0;margin:6px 0 0;padding:0;border:0;gap:6px}
 body.beta #v-sheet.flr.cpt .flr-lun{width:18px;height:19px}
 body.beta #v-sheet.flr.cpt .flr-nbb{background:none;padding:2px 0;font-size:12.5px;line-height:17px}
-.cpt-ap{max-width:440px;display:flex!important;flex-direction:column;gap:5px}
-.cpt-ap svg{display:block;height:auto}
-@media(prefers-reduced-motion:reduce){#v-sheet.cpt-in .pv-block{animation:none}.cpt-b *{transition:none!important}}
+.ap2-all{max-width:440px;display:flex!important;flex-direction:column;gap:5px}
+.ap2-all svg{display:block;height:auto}
 @media(min-width:900px){body.beta #v-sheet.flr.cpt .chord-cell{flex-basis:76px!important}body.beta #v-sheet.flr.cpt .flr-way{max-width:440px}}
