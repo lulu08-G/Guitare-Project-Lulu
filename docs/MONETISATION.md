@@ -93,3 +93,8 @@ Extraits de moteur de recherche seulement (Légifrance, INC et Google n'ont pas 
 ## Risque au Play Store (22/12)
 - **Pochettes** : la règle de Google cite les pochettes d'album parmi les contenus qui demandent une autorisation ; Apple ne les permet que pour promouvoir le morceau, à côté de son badge. C'est le point le plus risqué. Aucune vraie pochette dans les captures de la fiche du store.
 - **Prises des amis** (hébergées chez nous) : rester en mode test tant que la SACEM n'a pas répondu.
+
+## Suite (Lucas, 22/12, idées pas encore tranchées)
+- **À vie** : Lucas penche pour le garder avec une condition écrite. Proposition : « tant que l'appli existe », six mois de préavis, puis remboursement au prorata du temps (prix étalé sur trois ans : acheté depuis un an = deux tiers rendus, depuis trois ans = rien). Pas au prorata des bénéfices. Repères : le préavis sans durée raisonnable est présumé abusif (R. 212-2), garder l'argent de ce qu'on n'a pas fourni est interdit (R. 212-1). À faire relire.
+- **SACEM** : Lucas veut leur montrer la version complète, avec les prises entre amis **et** les prises dans les fiches publiques (ce second cas n'est pas codé). Fermé à tout le monde jusqu'à leur réponse.
+- **Jamais cacher une fonction pendant l'examen de Google pour la rallumer ensuite** (règle « Deceptive Behavior » : pas de fonction cachée, pas de contournement de l'examen). Une fonction autorisée plus tard arrive par une mise à jour normale. Un réglage à distance ne sert qu'à couper.
