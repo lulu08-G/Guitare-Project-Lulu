@@ -5,7 +5,7 @@
 const LAB_Q = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
 // 04/12 (Lucas) : tout ce qui était derrière ?beta est l'appli de tout le monde.
 // ?beta ne garde que le mode test (IS_TEST, retenu sur l'appareil, ?beta=0 le coupe) : le Labo (le micro de débug s'y allume), ?test.
-const IS_TEST = (() => { try { if (LAB_Q.has('beta')) LS.set('gms_beta', LAB_Q.get('beta') !== '0'); } catch (e) {} const b = LS.get('gms_beta', null); return b === null ? natif() : !!b; })();   // 15/12 : l'APK de test est en mode test d'entrée (connexion, Labo) ; à retirer avant l'AAB du Play Store (docs/AVANT-AAB.md)
+const IS_TEST = (() => { try { if (LAB_Q.has('beta')) LS.set('gms_beta', LAB_Q.get('beta') !== '0'); } catch (e) {} return !!LS.get('gms_beta', false); })();   // 22/12 (Lucas) : plus de mode test d'office dans l'APK ; pour le remettre : LS.get('gms_beta', natif())
 const LAB_OPEN = LAB_Q.has('beta') && LAB_Q.get('beta') !== '0';
 const LAB_QS = [['utile', 'Utile ?'], ['fun', 'Fun ?'], ['compris', 'Compris sans aide ?'], ['encombrant', 'Encombrant ?'], ['marche', 'Ça marche ?']];
 const TCHIK_SVG = cls => `<svg class="mt-pal ${cls || ''}" viewBox="0 0 200 200" aria-hidden="true"><g class="pv"><ellipse cx="100" cy="34" rx="70" ry="12" fill="#ffe7a3"/><ellipse cx="100" cy="50" rx="70" ry="12" fill="#ffd166"/><rect x="96" y="50" width="8" height="40" fill="#ffd166"/><circle cx="100" cy="140" r="58" fill="#ffd166"/><rect x="76" y="122" width="14" height="28" rx="7" fill="#1a0d02"/><rect x="110" y="122" width="14" height="28" rx="7" fill="#1a0d02"/></g></svg>`;
