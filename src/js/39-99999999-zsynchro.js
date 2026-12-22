@@ -8,7 +8,7 @@
    - 1re connexion sur ce téléphone (gms_sync_uid ≠ le compte) : fusion, rien n'est perdu (les fiches identiques, comme les fiches
      de l'équipe ajoutées sur chaque téléphone, ne sont pas doublées ; les préférences sont réunies).
    - Temps réel : un WebSocket Realtime (sans SDK) prévient qu'une ligne a changé, le téléphone va alors chercher les lignes. ═══════ */
-const SY_KEYS = ['gms_prof', 'gms_groups', 'gms_likes', 'gms_medi', 'gms_perso', 'gms_df', 'gms_coffre', 'gms_lefty', 'gms_mm', 'gms_mm2'];
+const SY_KEYS = ['gms_prof', 'gms_groups', 'gms_likes', 'gms_medi', 'gms_perso', 'gms_mondes', 'gms_df', 'gms_coffre', 'gms_lefty', 'gms_mm', 'gms_mm2'];
 const SY = {busy: false, merging: false, quiet: 0, ft: 0, err: 0};
 const syQ = () => LS.get('gms_sync_q', {});        // 'genre:id' → {genre, id, contenu, maj, supprime}
 const syMaj = () => LS.get('gms_sync_maj', {});    // 'genre:id' → maj de la version que ce téléphone a
@@ -85,7 +85,8 @@ async function syApply(rows, merge) {
         }
         fic = true; seen.add(r.id);
       } else if (r.genre === 'reglage' && SY_KEYS.includes(r.id)) {
-        if (r.supprime || !r.contenu) localStorage.removeItem(r.id);
+        if (r.id === 'gms_mondes' && TM_PRET && r.contenu && !r.supprime) tmRecu(r.contenu.v);   // les mondes de Médi (mode test) : on réunit, rien de gagné ne se perd
+        else if (r.supprime || !r.contenu) localStorage.removeItem(r.id);
         else LS.set(r.id, merge ? syFuse(LS.get(r.id, null), r.contenu.v) : r.contenu.v);
       }
       M[k] = r.maj; delete Q[k];

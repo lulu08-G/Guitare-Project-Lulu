@@ -1,0 +1,46 @@
+/* ═══════ « Médi, ses mondes » (22/12, mode test) : ce qui vit dans la page de l'appli.
+   Les écrans plein cadre ont leurs styles dans src/html/40-tmm-css.html (ombre). ═══════ */
+#tmm{position:fixed;inset:0;z-index:960;outline:0}#tmm[hidden],#tmm-reg[hidden]{display:none}
+@media(min-width:700px){#tmm{background:rgba(6,5,8,.82)}}
+body.tm-on{overflow:hidden}
+
+/* ── l'onglet Profil : ton Médi, ou le coffre qui appelle (le 1, en petit) ── */
+#tb-plus,#nl-plus{position:relative}
+#tabbar button.tm-tab>svg,#tabbar button.tm-tab.on>svg,.nav-link.tm-tab>svg{display:none!important}
+.tm-tabm{display:block;position:relative;flex:none;width:24px;height:24px;margin:0 auto;pointer-events:none}
+#tabbar .tm-tabm>.medi,#nl-plus .tm-tabm>.medi{position:absolute;left:-1px;top:-4px;width:26px;height:29.6px;overflow:visible}
+#tabbar button.tm-tab.on .tm-tabm{animation:tbPop .32s var(--ease-out)}
+#nl-plus .tm-tabm{margin:0}
+.tprf-pt{position:absolute;top:6px;left:calc(50% + 12px);width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--bg);pointer-events:none}
+#tabbar button.tmm-cof,.nav-link.tmm-cof{color:var(--gold);font-weight:700}
+.tm-tabm>.sg9{position:absolute;left:50%;bottom:-2px;width:36px;height:36px;margin-left:-18px;overflow:visible;stroke:none;transform-origin:50% 92%}#nl-plus .tm-tabm>.sg9{width:30px;height:30px;margin-left:-15px}
+#tb-plus:active .sg9{scale:.92}
+.sg9 .so{fill:#000;opacity:.35}.sg9 .sc9{fill:var(--gold)}.sg9 .sd9{fill:#d96a12}.sg9 .sw{fill:#ffa14f}.sg9 .sx,.sg9 .sy{fill:none;stroke:var(--cream);stroke-linecap:round}.sg9 .sx{stroke-width:2.6}.sg9 .sy{stroke-width:3.4;opacity:0}.sg9 .sn{fill:#121014}.sg9 .se{fill:var(--cream)}
+.sg9 g,.sg9 path{transform-box:view-box}.sg9 .sb{transform-origin:24px 43px;animation:s3b 3.6s ease-in-out infinite}.sg9 .sv{transform-origin:24px 25px;animation:s3v 3.6s cubic-bezier(.3,1.2,.5,1) infinite}.sg9 .sy{transform-box:fill-box;transform-origin:center;animation:s3y 3.6s ease-in-out infinite}
+@keyframes s3v{0%,10%,82%,100%{transform:none}20%,72%{transform:translateY(-11px) rotate(-5deg)}87%{transform:translateY(-2px)}}
+@keyframes s3y{0%,14%,78%,100%{opacity:0;transform:none}20%{opacity:1;transform:none}28%,40%{opacity:1;transform:translateX(-4.5px)}48%,62%{opacity:1;transform:translateX(4.5px)}66%{opacity:1;transform:translateX(4.5px) scaleY(.12)}70%{opacity:1;transform:none}}
+@keyframes s3b{0%,80%,96%,100%{transform:none}84%{transform:scale(1.07,.9)}89%{transform:scale(.97,1.05)}}
+
+/* ── la bulle qui montre le coffre ── */
+#tmm-mot{position:fixed;z-index:330;left:14px;right:14px;bottom:calc(82px + env(safe-area-inset-bottom));display:flex;align-items:center;background:var(--bulle);color:var(--bulle-ink);border-radius:22px 22px 14px 22px;box-shadow:0 10px 26px rgba(0,0,0,.45);animation:tmmMot .42s cubic-bezier(.3,1.3,.5,1)}
+#tmm-mot::after{content:'';position:absolute;right:calc(10vw - 24px);bottom:-8px;width:18px;height:18px;border-radius:5px;background:var(--bulle);transform:rotate(45deg)}
+#tmm-mot button{border:0;background:none;color:inherit;cursor:pointer;position:relative;z-index:1}#tmm-mot .go{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 0 8px 12px;text-align:left;font:600 15px/1.35 var(--sans)}#tmm-mot .go svg{flex:none}
+#tmm-mot .non{flex:none;width:48px;height:56px;display:grid;place-items:center;opacity:.75}#tmm-mot .non svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+@keyframes tmmMot{from{opacity:0;transform:translateY(16px)}}
+
+/* ── le Profil : le décor derrière toute la page, ses couleurs dans les cartes, les textes et la barre ── */
+#tmm-fond{position:fixed;left:var(--tmm-g,0px);right:0;top:0;height:100vh;z-index:0;pointer-events:none;overflow:hidden}
+#tmm-reg{position:fixed;z-index:340;left:var(--tmm-g,0px);right:0;bottom:0;height:0}#tmm-tete{display:block}
+body.tmm-prof{background:var(--tmm-fd)}
+body.tmm-prof #v-plus{animation:none;position:relative;--bg:var(--fd);--bg2:var(--fd);--card:var(--pn);--card2:var(--p2);--card3:var(--tr);--border:var(--tr);--border2:var(--tr);--bulle:var(--pn);--bulle-ink:var(--cream);--cream2:#e8e2ec;--cream3:#d6cfda;--gold:var(--ac);--gold3:var(--ac)}
+body.tmm-prof #v-plus>.wrap{position:relative;z-index:1}
+body.tmm-prof #tabbar,body.tmm-prof nav{background:var(--tmm-ba);backdrop-filter:none;-webkit-backdrop-filter:none;border-color:transparent}
+body.tmm-prof .tprf-pt{box-shadow:0 0 0 2px var(--tmm-ba)}
+body.tmm-prof #plus-body{padding-top:0}
+.tmm-vide{display:none!important}
+.pf-chips.tmm-deux{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.tmm-deux .pf-chip{position:relative;justify-content:center;height:52px;border-radius:26px;background:var(--card2);color:var(--cream);font:800 16px var(--display)}.tmm-deux .pf-chip:active{transform:scale(.97)}
+.tmm-deux .pf-chip i{font:800 13px/22px var(--sans);min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ff8a2a;color:var(--ink);text-align:center}.tmm-deux .pf-chip i.pt9{min-width:12px;width:12px;height:12px;padding:0}
+body.tmm-prof #plus-body .ko-me{margin:-8px 0 0}
+body.tmm-arr{overflow:hidden}body.tmm-arr #plus-body>:not(#tmm-tete){visibility:hidden}
+@media(prefers-reduced-motion:reduce){.sg9 *,#tmm-mot{animation:none!important}.sg9 .sv{transform:translateY(-11px) rotate(-5deg)}.sg9 .sy{opacity:1}}

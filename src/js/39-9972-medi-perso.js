@@ -17,8 +17,9 @@ const mpStar = (x, y, r) => { let p = ''; for (let i = 0; i < 10; i++) { const a
 let MP_UID = 0;
 // « Ton Médi » (10/12) : les nouvelles pièces se branchent ici (fichiers 39-99999997, mode test seulement) ; vide hors du mode test : le dessin reste celui d’avant
 const MP_PLUS = {hat: {}, out: {}, acc: {}, eye: {}, dos: {}, libre: {}, cacheYeux: {}, aura: {}};
-function mpSVG(st, size, o = {}) {
-  const id = 'mp' + (MP_UID++), c = st.col, c2 = st.col2 || '#121014';
+// les morceaux d'un Médi (dos, tenue, accessoire, chapeau, yeux, motif), avant la mise en couleur : sert à mpSVG et aux mondes de Médi (39-99999998-tmm)
+function mpParts(st) {
+  const c = st.col, c2 = st.col2 || '#121014';
   const out = mpDark(c) ? `stroke="#f6f1ea" stroke-opacity=".35" stroke-width="5"` : '';
   let mot = '';
   if (st.mot === 'ray') for (let y = 30; y < 220; y += 34) mot += `<rect x="0" y="${y}" width="200" height="14" fill="${c2}" opacity=".55"/>`;
@@ -68,6 +69,10 @@ function mpSVG(st, size, o = {}) {
   ['hat', 'out', 'acc'].forEach(k => { const f = MP_PLUS.dos[k + ':' + st[k]]; if (f) back += f(st, ink); });
   if (st.out === 'cape') back += `<path d="M34 92Q2 160 2 238Q40 228 66 242Q100 228 134 242Q160 228 198 238Q198 160 166 92Z" fill="#c8243a"/><path d="M52 104Q26 170 28 230Q100 218 172 230Q174 170 148 104Z" fill="#9e1a2d"/>`;
   if (st.acc === 'guit') back += `<g transform="rotate(32 100 110)"><rect x="92" y="-86" width="16" height="176" rx="4" fill="#5a3a1e"/>${[-60, -36, -12, 12, 36].map(y => `<path d="M92 ${y}h16" stroke="#d9d4dc" stroke-width="2"/>`).join('')}<path d="M86 -82L90 -110H110L114 -82Z" fill="#2a1a0e"/>${[0, 1, 2].map(i => `<circle cx="84" cy="${-104 + i * 9}" r="3.5" fill="#d9d4dc"/><circle cx="116" cy="${-104 + i * 9}" r="3.5" fill="#d9d4dc"/>`).join('')}<path d="M100 66C64 66 50 92 56 118C60 134 44 144 42 170C40 214 70 238 100 238C130 238 160 214 158 170C156 144 140 134 144 118C150 92 136 66 100 66Z" fill="#d1782f" stroke="#8a4a1a" stroke-width="6"/><circle cx="100" cy="150" r="18" fill="#2a1a0e"/><rect x="80" y="196" width="40" height="9" rx="3" fill="#2a1a0e"/>${[94, 98, 102, 106].map(x => `<path d="M${x} -82V200" stroke="#f6f1ea" stroke-opacity=".6" stroke-width="1.4"/>`).join('')}</g>`;
+  return {back, O, A, H, E, mot, ink, out};
+}
+function mpSVG(st, size, o = {}) {
+  const id = 'mp' + (MP_UID++), c = st.col, {back, O, A, H, E, mot, out} = mpParts(st);
   let fill = c, defs = '', extra = '', stroke2 = out;
   const M = st.mat;
   if (M === 'or') { defs += `<linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c2"/><stop offset=".45" stop-color="#ffcf4a"/><stop offset=".7" stop-color="#d9962a"/><stop offset="1" stop-color="#ffe08a"/></linearGradient>`; fill = `url(#g${id})`; stroke2 = ''; }
@@ -108,7 +113,7 @@ const MP_PRE = [
 ];
 // les couleurs spéciales, à gagner avec les défis (MP_MATS[i] = [nom, valeur, aperçu CSS])
 const MP_MATS = [['Doré', 'or', 'linear-gradient(135deg,#fff3c2,#ffcf4a 45%,#d9962a 70%,#ffe08a)'], ['Holographique', 'holo', 'linear-gradient(135deg,#ff9fd8,#9fe8ff 35%,#fff39a 65%,#c3a8ff)'], ['Néon', 'neon', 'radial-gradient(circle,#1b1730 52%,#7fe0c0 56%,#1b1730 70%)'], ['Nuit étoilée', 'nuit', 'radial-gradient(circle at 30% 30%,#fff7d6 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,#fff7d6 0 2px,transparent 3px),#1c2346']];
-// « Ton Médi » (10/12) : en mode test, ton Médi vient de gms_perso (TME, 39-99999998) ; sinon gms_medi comme avant
+// « Médi, ses mondes » (22/12) : en mode test, ton Médi vient de gms_mondes (TME, 39-99999998-tmm) ; sinon gms_medi comme avant
 function mpGet() { return typeof TM_PRET !== 'undefined' && TM_PRET ? (TME.premier ? null : TME.medi) : LS.get('gms_medi', null); }
 function mpMe(o) {
   if (typeof TM_PRET !== 'undefined' && TM_PRET) return Object.assign({}, TM_ST0, mpGet() || MP_PRE[3], o || {});
