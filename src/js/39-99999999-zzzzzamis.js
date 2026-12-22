@@ -280,8 +280,9 @@ function koCof() {
   const full = document.createElement('div'); full.id = 'ko-kall'; ['.cv-bar', '.cc1-flt', '#cc1-list'].forEach(q => { const e = body.querySelector(q); if (e) full.appendChild(e); });
   const kp = document.createElement('div'); kp.id = 'ko-kp';
   const more = all.length > 3 ? `<button type="button" class="ko-all" onclick="koAllTakes()">Tout voir · ${all.length}${dsIc('rt', 13)}</button>` : '';
-  kp.innerHTML = `<h3 class="ko-h">Mes prises<span class="sp"></span>${more}</h3><div class="ko-kr">${all.slice(0, 8).map(o => `<button type="button" class="ko-kt" onclick="cofTake('${o.s.id}','${o.m.id}',this)"><span class="fp-th au poch c${fpPochC(o.m)}">${fpPochSVG(o.m)}<span class="fp-du">${cc1Dur(o.m)}</span></span><b>${esc(o.m.name || (o.m.kind === 'video' ? 'Ma vidéo' : 'Mon audio'))}</b></button>`).join('') || '<p class="pf-empty">Ta première prise arrivera ici.</p>'}</div>`;
+  kp.innerHTML = `<h3 class="ko-h">Mes prises<span class="sp"></span>${more}</h3><div class="ko-kr">${all.slice(0, 8).map(o => `<button type="button" class="ko-kt" onclick="cofTake('${o.s.id}','${o.m.id}',this)"><span class="fp-th${o.m.kind === 'video' ? '' : ' au poch c' + fpPochC(o.m)}" data-mid="${o.m.mediaId}" data-k="${o.m.kind}">${o.m.kind === 'video' ? `<video muted playsinline preload="metadata"></video><span class="fp-cam">${fpI('cam')}</span>` : fpPochSVG(o.m)}<span class="fp-du">${cc1Dur(o.m)}</span></span><b>${esc(o.m.name || (o.m.kind === 'video' ? 'Ma vidéo' : 'Mon audio'))}</b></button>`).join('') || '<p class="pf-empty">Ta première prise arrivera ici.</p>'}</div>`;
   full.style.display = 'none'; kp.appendChild(full); rec.after(kp);
+  cofHydrate(kp.querySelector('.ko-kr'));   // l'image d'une vidéo, l'onde d'un audio (comme la liste complète)
   if (koOn()) { const ks = document.createElement('div'); ks.id = 'ko-ks'; kp.after(ks); KO.find = null; koKFill(); koLoad(); }
 }
 { const _r = cofRender; cofRender = function () { const x = _r.apply(this, arguments); try { koCof(); } catch (e) { console.error(e); } return x; }; }
