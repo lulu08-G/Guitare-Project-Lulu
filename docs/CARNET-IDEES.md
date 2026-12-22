@@ -65,13 +65,15 @@ Idées sorties des discussions avec Lucas (03-04/12/2026). Rien n'est décidé i
 ## Le nom (11/12)
 - Choix de Lucas : **« Médi : carnet de guitare »** (M majuscule, é, espace deux-points espace). Recherches web : aucune appli de guitare ni mascotte de ce nom ; « Medi » seul est encombré (santé, medi GmbH, Medi1), donc toujours avec « guitare » ou « médiator ». Base des marques de l'INPI non vérifiée par l'agent (site fermé aux robots) : à faire par Lucas, classes 9 et 41, avant toute pub payante.
 
-## Voix off « Le barré » (11/12, en attente de la voix)
-Vidéo : `wtf-2-le-barre.mp4` (1re version, 9 s, sans crêpes), à étirer vers ~20 s. Voix off calme de prof un peu blasé ; Médi répond en bulles. Voix : ElevenLabs (connecteur ajouté par Lucas, connexion à finir ; offre gratuite = test seulement, pas de pub publiée) ou la voix de Lucas au téléphone. Les fichiers de la vidéo sont dans le scratchpad de la session du 08-11/12 (perdus avec elle) : la refaire si besoin.
-1. Médi arrive sur le Fa — « Bon, Médi. Aujourd'hui, on attaque le barré. » — bulle « Facile. »
-2. bzzz — « Non. Tout l'index, bien à plat. »
-3. BZZZZ, gros yeux — « Pas plus fort… plus à plat. »
-4. BZZZZZZ, colère — « Médi. Respire. »
-5. il saute en l'air — « Non, non, on ne saute pas sur le manche… »
-6. le cratère — « …Bon. Tu as cassé le manche. »
-7. la corde sonne, joie — « Attends… ça sonne ? Bravo ! » — bulle « Normal. »
-8. page tournée : Bm — « Accord suivant : si mineur. Encore un barré. » — bulle « … » puis il fond
+## Les sketchs avec voix (22/12)
+- **Voix choisie par Lucas : Rémi** (ElevenLabs « Rémi Doré - Natural Narrator », `siSFVAngYKo0NHsyejNa`, modèle `eleven_v4`, connecteur branché ; environ 400 crédits par sketch, 10 000 par mois en gratuit). **Offre gratuite = essais seulement : prendre une offre payante avant de publier** (conditions à vérifier sur leur site).
+- Recette : le prof calme et pince-sans-rire en voix off, Médi répond en bulles et n'écoute rien, l'erreur grossit jusqu'à la catastrophe, une dernière phrase sèche. La voix d'abord, puis l'animation faite à son rythme : **jamais d'image figée** (retour de Lucas : « c'est plus assez animé »). Les phrases du prof écrites sur une bande de papier (beaucoup regardent sans le son).
+- Faits : Le barré, L'accordage (6 cordes, puis 0), Le métronome (« en retard »), Le morceau oublié (les accords s'envolent de sa tête, puis on les écrit). Pas de slogan dans l'image : le nom de l'appli va dans la légende et le profil.
+
+### Autres vidéos proposées (à trancher par Lucas)
+1. **« 10 secondes pour ne plus oublier »** : écran réel de l'appli, on filme un riff, il est dans la fiche. Montre le produit.
+2. **« Des flèches ou 10 secondes de son ? »** : le même rythme lu en flèches, puis écouté.
+3. **« Médi a tort »** : Médi affirme une bêtise de guitariste, le prof corrige en une phrase vraie.
+4. **Lucas et sa guitare** : « j'oubliais tous mes morceaux, alors j'ai fabriqué une appli », les coulisses pour de vrai.
+5. **« Envoie ton mur »** : un vrai commentaire (jamais inventé) devient le sketch suivant.
+6. **Le mur en 20 secondes** : un vrai conseil par vidéo (changer d'accord, barré qui frise, gratter souple).
