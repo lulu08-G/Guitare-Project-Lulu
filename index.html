@@ -2362,16 +2362,16 @@ body.mj-on{overflow:hidden}
 .tn-auto .sw i{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:11px;background:var(--cream3);transition:transform .2s var(--ease-out),background .2s}
 .tn-auto.on .sw{background:var(--gold)}.tn-auto.on .sw i{transform:translateX(12px);background:var(--ink)}
 .tn-tun{font-size:13px;color:var(--cream3)}.tn-tun b{color:var(--cream);font-weight:600;margin-left:4px}
-.tn-stage{position:relative;width:350px;max-width:100%;aspect-ratio:350/270}
-.tn-arc{position:absolute;inset:0 0 auto 0;width:100%;height:auto}
+.tn-stage{position:relative;width:350px;max-width:100%;aspect-ratio:350/236}
+.tn-arc{position:absolute;inset:0 0 auto 0;width:100%;height:auto;overflow:visible;pointer-events:none}
 .tn-arc text{fill:var(--cream3);font:600 13px var(--sans)}
-#tn-dot{transform-box:view-box;transform-origin:175px 185px;transform:rotate(0);will-change:transform}
+#tn-dot{transform-box:view-box;transform-origin:175px 190px;transform:rotate(0);will-change:transform}
 #tn-dot circle{fill:var(--gold)}
 #tn-ring{transform-box:fill-box;transform-origin:50% 50%;opacity:0}
 #tn-ring.go{animation:tnRing .7s ease-out}
 @keyframes tnRing{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.2);opacity:0}}
-.tn-medi{position:absolute;left:30%;top:34%;width:40%;display:flex;justify-content:center;transform-origin:50% 100%;will-change:transform}
-.tn-medi .medi{width:100%;height:auto;max-width:140px}
+.tn-medi{position:absolute;left:29%;top:30%;width:42%;display:flex;justify-content:center;transform-origin:60.5% 88.4%;will-change:transform}
+.tn-medi .medi{width:100%;height:auto}
 .tn-note{min-height:84px;display:flex;align-items:baseline;justify-content:center;gap:10px}
 .tn-n{font:800 80px/1 var(--display);letter-spacing:-.04em;color:var(--cream)}
 .tn-n.ok{color:var(--gold)}.tn-n.off{color:var(--cream4);font-size:56px}
@@ -8307,21 +8307,22 @@ button.ko-bc{cursor:pointer;min-height:44px}
       <button type="button" class="tn-auto" id="tn-auto" aria-pressed="true" onclick="tnAutoToggle()">Auto<span class="sw" aria-hidden="true"><i></i></span></button>
     </div>
     <div class="tn-stage">
-      <svg class="tn-arc" viewBox="0 0 350 200" aria-hidden="true">
-        <path d="M35 185 A150 150 0 0 1 315 185" fill="none" stroke="var(--card)" stroke-width="22" stroke-linecap="round"/>
-        <path id="tn-zone" d="M156 36 A150 150 0 0 1 194 36" fill="none" stroke="var(--bulle)" stroke-width="22"/>
-        <path d="M175 22 L175 52" stroke="var(--gold)" stroke-width="4" stroke-linecap="round"/>
-        <path d="M100 55 L108 69 M250 55 L242 69 M48 112 L62 119 M302 112 L288 119" stroke="var(--card3)" stroke-width="3" stroke-linecap="round"/>
-        <path id="tn-fill" d="M35 185 A150 150 0 0 1 315 185" pathLength="100" fill="none" stroke="var(--gold)" stroke-width="22" stroke-linecap="round"/>
+      <svg class="tn-arc" viewBox="0 0 350 236" aria-hidden="true">
+        <!-- un seul cercle (centre 175 190, rayon 150) pour l'arc, la zone juste, les repères et la bille -->
+        <path d="M42.6 119.6 A150 150 0 0 1 307.4 119.6" fill="none" stroke="var(--card)" stroke-width="28" stroke-linecap="round"/>
+        <path id="tn-zone" d="M155.9 41.2 A150 150 0 0 1 194.1 41.2" fill="none" stroke="var(--bulle)" stroke-width="28"/>
+        <path d="M175.0 20.0 L175.0 14.0 M175.0 60.0 L175.0 66.0" stroke="var(--gold)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M98.9 87.1 L103.6 93.5 M134.9 68.4 L137.4 76.0 M215.1 68.4 L212.6 76.0 M251.1 87.1 L246.4 93.5" stroke="var(--card3)" stroke-width="3" stroke-linecap="round"/>
+        <path id="tn-fill" d="M42.6 119.6 A150 150 0 0 1 307.4 119.6" pathLength="100" fill="none" stroke="var(--gold)" stroke-width="28" stroke-linecap="round"/>
         <circle class="tn-wave" cx="175" cy="150" r="70" fill="none" stroke="var(--gold)" stroke-width="6"/>
         <circle class="tn-wave w2" cx="175" cy="150" r="70" fill="none" stroke="var(--gold)" stroke-width="3"/>
-        <path class="tn-sp" d="M64 70 l6 -14 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 Z" fill="var(--bulle-ink)"/>
-        <path class="tn-sp s2" d="M280 62 l5 -11 l5 11 l11 5 l-11 5 l-5 11 l-5 -11 l-11 -5 Z" fill="var(--gold)"/>
-        <circle class="tn-sp s3" cx="304" cy="128" r="6" fill="var(--bulle-ink)"/>
-        <circle class="tn-sp s4" cx="46" cy="134" r="5" fill="var(--gold)"/>
-        <circle id="tn-ring" cx="175" cy="35" r="14" fill="none" stroke="var(--gold)" stroke-width="3"/>
-        <g id="tn-dot"><circle cx="175" cy="35" r="11"/></g>
-        <text x="28" y="160">trop bas</text><text x="322" y="160" text-anchor="end">trop haut</text>
+        <path class="tn-sp" d="M46 42 l6 -14 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 Z" fill="var(--bulle-ink)"/>
+        <path class="tn-sp s2" d="M288 44 l5 -11 l5 11 l11 5 l-11 5 l-5 11 l-5 -11 l-11 -5 Z" fill="var(--gold)"/>
+        <circle class="tn-sp s3" cx="332" cy="94" r="6" fill="var(--bulle-ink)"/>
+        <circle class="tn-sp s4" cx="20" cy="98" r="5" fill="var(--gold)"/>
+        <circle id="tn-ring" cx="175" cy="40" r="14" fill="none" stroke="var(--gold)" stroke-width="3"/>
+        <g id="tn-dot"><circle cx="175" cy="40" r="11"/></g>
+        <text x="22" y="156">trop bas</text><text x="328" y="156" text-anchor="end">trop haut</text>
       </svg>
       <div class="tn-medi" id="tn-medi"></div>
     </div>
@@ -9373,7 +9374,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '8ab56ec6';
+const GM_VER = 'a54bdceb';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 function erApp() {
@@ -10877,7 +10878,7 @@ function tnGlide(now) {
 function tnPoint(cents) {   // aiguille et Médi penchent ensemble ; la zone claire du cadran (±7,3°) = ±10 cents
   const n = Math.abs(cents), a = Math.sign(cents) * (n <= 50 ? n * .73 : 36.5 + (Math.min(n, 300) - 50) / 250 * 20);
   const d = $('tn-dot'); if (d) d.style.transform = `rotate(${a.toFixed(2)}deg)`;
-  const m = $('tn-medi'); if (m) m.style.transform = `rotate(${(a * .45).toFixed(2)}deg)`;
+  const m = $('tn-medi'); if (m) m.style.transform = `rotate(${(a * .6).toFixed(2)}deg)`;
 }
 // 02/12 nuit, comme Guitar Tuna : après ~2 s sans note, l'affichage se vide et « juste » doit être regagné
 // (sinon une corde rejouée à −12 restait « juste » sur la lancée de la précédente)

@@ -207,16 +207,16 @@ body.mj-on{overflow:hidden}
 .tn-auto .sw i{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:11px;background:var(--cream3);transition:transform .2s var(--ease-out),background .2s}
 .tn-auto.on .sw{background:var(--gold)}.tn-auto.on .sw i{transform:translateX(12px);background:var(--ink)}
 .tn-tun{font-size:13px;color:var(--cream3)}.tn-tun b{color:var(--cream);font-weight:600;margin-left:4px}
-.tn-stage{position:relative;width:350px;max-width:100%;aspect-ratio:350/270}
-.tn-arc{position:absolute;inset:0 0 auto 0;width:100%;height:auto}
+.tn-stage{position:relative;width:350px;max-width:100%;aspect-ratio:350/236}
+.tn-arc{position:absolute;inset:0 0 auto 0;width:100%;height:auto;overflow:visible;pointer-events:none}
 .tn-arc text{fill:var(--cream3);font:600 13px var(--sans)}
-#tn-dot{transform-box:view-box;transform-origin:175px 185px;transform:rotate(0);will-change:transform}
+#tn-dot{transform-box:view-box;transform-origin:175px 190px;transform:rotate(0);will-change:transform}
 #tn-dot circle{fill:var(--gold)}
 #tn-ring{transform-box:fill-box;transform-origin:50% 50%;opacity:0}
 #tn-ring.go{animation:tnRing .7s ease-out}
 @keyframes tnRing{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.2);opacity:0}}
-.tn-medi{position:absolute;left:30%;top:34%;width:40%;display:flex;justify-content:center;transform-origin:50% 100%;will-change:transform}
-.tn-medi .medi{width:100%;height:auto;max-width:140px}
+.tn-medi{position:absolute;left:29%;top:30%;width:42%;display:flex;justify-content:center;transform-origin:60.5% 88.4%;will-change:transform}
+.tn-medi .medi{width:100%;height:auto}
 .tn-note{min-height:84px;display:flex;align-items:baseline;justify-content:center;gap:10px}
 .tn-n{font:800 80px/1 var(--display);letter-spacing:-.04em;color:var(--cream)}
 .tn-n.ok{color:var(--gold)}.tn-n.off{color:var(--cream4);font-size:56px}

@@ -347,7 +347,7 @@ function tnGlide(now) {
 function tnPoint(cents) {   // aiguille et Médi penchent ensemble ; la zone claire du cadran (±7,3°) = ±10 cents
   const n = Math.abs(cents), a = Math.sign(cents) * (n <= 50 ? n * .73 : 36.5 + (Math.min(n, 300) - 50) / 250 * 20);
   const d = $('tn-dot'); if (d) d.style.transform = `rotate(${a.toFixed(2)}deg)`;
-  const m = $('tn-medi'); if (m) m.style.transform = `rotate(${(a * .45).toFixed(2)}deg)`;
+  const m = $('tn-medi'); if (m) m.style.transform = `rotate(${(a * .6).toFixed(2)}deg)`;
 }
 // 02/12 nuit, comme Guitar Tuna : après ~2 s sans note, l'affichage se vide et « juste » doit être regagné
 // (sinon une corde rejouée à −12 restait « juste » sur la lancée de la précédente)
