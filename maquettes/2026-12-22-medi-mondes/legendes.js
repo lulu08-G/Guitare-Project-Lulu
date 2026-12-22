@@ -68,7 +68,9 @@ L('vitrail', {n: 'Le Vitrail', mot: 'À jouer quand le soleil se couche.', col: 
   dev: () => `<g clip-path="url(#lcb)"><path class="l-refl" d="M-90 230L30 -20H78L-42 230Z" fill="#fff" opacity=".5"/></g>`});
 }
 /* ce que devient Médi quand il porte une légende */
-const enLeg = st => st.leg && LEG[st.leg] ? Object.assign({}, st, {mat: 'L_' + st.leg, col: LEG[st.leg].col, mot: '', hat: '', out: '', acc: '', aura: 0}) : st;
+/* un seul corps à la fois : une légende recouvre tout, une matière recouvre la couleur et le motif. Rien n'est effacé, ça attend dessous. */
+const COLMAT = {neon: '#ff8a2a', verre: '#8fc8ff'};
+const enLeg = st => st.leg && LEG[st.leg] ? Object.assign({}, st, {mat: 'L_' + st.leg, col: LEG[st.leg].col, mot: '', hat: '', out: '', acc: '', aura: 0}) : st.mat && MATS[st.mat] ? Object.assign({}, st, {mot: '', col: COLMAT[st.mat] || '#8fc8ff'}) : st;
 const LDEF = `<defs><clipPath id="lcb"><path d="${MP_BODY}"/></clipPath><clipPath id="lho"><path d="M52 122Q100 108 148 122Q152 168 100 208Q48 168 52 122Z"/></clipPath></defs>`;
 const legDos = st => st.leg && LEG[st.leg] ? `<g transform="${ROT}">${LEG[st.leg].dos()}</g>` : '';
 const legDev = st => st.leg && LEG[st.leg] ? `${LDEF}<g transform="${ROT}">${LEG[st.leg].dev()}</g>` : '';
