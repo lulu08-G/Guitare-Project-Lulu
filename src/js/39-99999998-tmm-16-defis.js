@@ -21,17 +21,16 @@ function defis(el, o) {
     if (d.p) { vibre(12); montre(PAR[d.p]); } });
 }
 
-/* ── un palier : la corde est tendue, on la gratte, et le cadeau arrive ── */
+/* ── un palier : la même boîte que la tournée, on la touche trois fois, et le cadeau arrive ── */
 function palier(el, o) {
   const p = PAR[o.id], f = p.fam ? FAM(p.fam) : {c: '#ffd84a'}, D = defi(p); el.className += ' cad plr'; el.style.setProperty('--f', f.c); let fait = false;
-  el.innerHTML = `<div class="sc"></div><div class="voile" style="height:60%"></div><div class="haut">${rond('ret', 'ret', 'Retour')}</div><div class="nom omb"><b>${p.fin ? 'Tout est fini.' : D[0]}</b><i>Gratte la corde.</i></div><button class="cdg" aria-label="Gratter la corde"><svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path class="om_" d="M-10 66H410"/><path class="cc" d="M-10 60H410"/><path class="cb" d="M-10 57H410"/></svg></button><div class="fin"></div>`;
-  const m = new Monde($('.sc', el), Object.assign({}, E.st, {eye: E.st.leg ? E.st.eye : 'ro'}), {sol: .7, k: innerHeight < 700 ? .86 : 1.02}), N = $('.nom', el), C_ = $$('.cdg path', el);
-  const vibreC = (A, ms) => { const t0 = performance.now(), pas = t => { const u = (t - t0) / ms, a = u >= 1 ? 0 : A * Math.pow(1 - u, 2) * Math.sin((t - t0) * .055); C_.forEach((q, i) => { const y = [66, 60, 57][i], k = i ? 1 : .6; q.setAttribute('d', `M-10 ${y}Q100 ${(y + a * k).toFixed(1)} 200 ${(y + a * .5 * k).toFixed(1)}T410 ${y}`); }); if (u < 1 && el.isConnected) requestAnimationFrame(pas); }; requestAnimationFrame(pas); };
-  if (!CALME) setTimeout(() => el.isConnected && !fait && vibreC(12, 700), 700);
-  const tire = async () => { if (fait) return; fait = true; E.att = E.att.filter(i => i !== p.id); sauve(); son('defi'); mesure('medi_palier', p.id); vibre(60); vibreC(60, 1100); el.classList.add('joue'); m.geste('hop'); await pause(430); if (!el.isConnected) return;
+  el.innerHTML = `<div class="sc"></div><div class="voile" style="height:60%"></div><div class="haut">${rond('ret', 'ret', 'Retour')}</div><div class="nom omb"><b>${p.fin ? 'Tout est fini.' : D[0]}</b><i>Touche-la.</i></div>${boiteA(p.fin || p.k === 'leg')}<div class="fin"></div>`;
+  const m = new Monde($('.sc', el), Object.assign({}, E.st, {eye: E.st.leg ? E.st.eye : 'ro'}), {sol: .47, k: .72}), N = $('.nom', el), G0 = $('.grb', el);
+  // la boîte partie, Médi revient en grand avec son cadeau
+  const tire = async () => { if (!touche(G0, N, m)) return; fait = true; E.att = E.att.filter(i => i !== p.id); sauve(); son('defi'); mesure('medi_palier', p.id); await pause(CALME ? 10 : 420); if (!el.isConnected) return; G0.classList.add('parti'); m.o.k = innerHeight < 700 ? .86 : 1.02; m.sol(.7); await pause(CALME ? 10 : 260); if (!el.isConnected) return;
     const S = $('.sc', el), st = poser(E.st, p); if (['dec', 'leg'].includes(p.k) && !CALME) { S.classList.add('irs'); await pause(330); m.set(st, {net: 1}); await pause(120); } else m.set(st); m.geste('saut'); vibre(30); if (p.k === 'leg') setTimeout(() => m.el.isConnected && m.pouvoir(), 500);
-    el.classList.add('lib'); N.innerHTML = `<b>${p.n}</b><i>${p.mot}</i>`; const F = $('.fin', el); await pause(620); if (!el.isConnected) return; F.innerHTML = '<button class="bt or" data-a="mettre">Le garder sur lui</button><button class="bt so" data-a="plus">Plus tard</button>'; F.classList.add('on'); };
-  el.addEventListener('click', e => { const a = (e.target.closest('[data-a]') || {dataset: {}}).dataset.a, ret = () => fait ? (E.att.length ? va('palier', {id: E.att[0], chez: o.chez}) : o.chez ? ferme() : va('defis', {id: p.id})) : retour(); if (a === 'mettre') { E.st = poser(E.st, p); sauve(); return ret(); } if (a) return ret(); if (e.target.closest('.cdg,.sc')) tire(); });
+    N.innerHTML = `<b>${p.n}</b><i>${p.mot}</i>`; const F = $('.fin', el); await pause(620); if (!el.isConnected) return; F.innerHTML = '<button class="bt or" data-a="mettre">Le garder sur lui</button><button class="bt so" data-a="plus">Plus tard</button>'; F.classList.add('on'); };
+  el.addEventListener('click', e => { const a = (e.target.closest('[data-a]') || {dataset: {}}).dataset.a, ret = () => fait ? (E.att.length ? va('palier', {id: E.att[0], chez: o.chez}) : o.chez ? ferme() : va('defis', {id: p.id})) : retour(); if (a === 'mettre') { E.st = poser(E.st, p); sauve(); return ret(); } if (a) return ret(); if (e.target.closest('.grb')) tire(); });
 }
 
 Object.assign(ECR, {defis, palier});

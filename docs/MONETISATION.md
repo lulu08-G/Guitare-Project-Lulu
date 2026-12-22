@@ -82,3 +82,14 @@ Même lien ; copie `maquettes/2026-12-17-medi-plus-tour2.html`. Validé : L1, A1
 - **A3 = A3-1, la bulle de Médi** (pas la ligne fine) : dans Mes fiches quand il reste 2 places (8 sur 10), dans les prises d'une fiche dès la 3e (5 gratuites) ; elle dit qu'on pourra continuer gratuitement avec une petite pub.
 - **L3 (11e fiche) et Q2 (6e prise)** : « Essayer 7 jours » reste le bouton orange ; « Regarder une courte vidéo » lance la pub dans le même cadre ; Q2 a en plus « Remplacer une ancienne prise » (gratuit, « Annuler »).
 - **La pub se ferme quand on veut** : « Fermer » dès le début, et une pub fermée avant la fin donne quand même la place (fiche ou prise). À vérifier avec AdMob : une pub « récompensée » ne paie la récompense qu'à la fin ; on donne la place de notre côté quoi qu'il arrive.
+
+## Si l'appli s'arrête un jour (question de Lucas, 22/12)
+Extraits de moteur de recherche seulement (Légifrance, INC et Google n'ont pas pu être ouverts) : **à faire relire par un professionnel avant de vendre**.
+- Garantie légale de conformité : deux ans pour un achat en une fois ; mises à jour pendant la durée à laquelle l'acheteur peut « légitimement s'attendre » (art. L224-25-12 à L224-25-26 du Code de la consommation). Aucune décision trouvée sur les achats « à vie ».
+- Conseil : pas d'offre à vie à la sortie. Plus tard, si oui : écrire avant l'achat « tant que l'appli existe », et n'y mettre que ce qui vit sur le téléphone (jamais l'hébergement des prises).
+- Fin propre : arrêter les ventes, prévenir, laisser finir ou rembourser les abonnements, rembourser les achats à vie récents, dernière version où tout est débloqué sans serveur, sauvegarde et PDF.
+- Revente : Google transfère l'appli, ses utilisateurs et ses abonnements vers un autre compte ; les anciennes commandes restent sur l'ancien compte.
+
+## Risque au Play Store (22/12)
+- **Pochettes** : la règle de Google cite les pochettes d'album parmi les contenus qui demandent une autorisation ; Apple ne les permet que pour promouvoir le morceau, à côté de son badge. C'est le point le plus risqué. Aucune vraie pochette dans les captures de la fiche du store.
+- **Prises des amis** (hébergées chez nous) : rester en mode test tant que la SACEM n'a pas répondu.

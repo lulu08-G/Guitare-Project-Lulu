@@ -61,14 +61,22 @@ function tournee(el, o) {
     if (b.dataset.i) { b.classList.remove('non'); void b.offsetWidth; b.classList.add('non'); vibre(10); } };
 }
 
+/* la boîte à toucher, la même pour la tournée et pour les défis : vrai au troisième toucher */
+const boiteA = grand => `<button class="grb" aria-label="Ouvrir la boîte"><span class="lu"></span>${boite({grand})}</button>`;
+function touche(G0, N, m) {
+  const n = G0._n = (G0._n || 0) + 1; if (n > 3) return false;
+  vibre(12 + n * 8); G0.classList.remove('t1', 't2', 't3'); void G0.offsetWidth; G0.classList.add('t' + n); m.geste('hop');
+  if (n < 3) $('i', N).textContent = n === 1 ? 'Encore.' : 'Ça vient…';
+  return n === 3;
+}
 /* ── ouvrir une boîte : trois touchers. Grande boîte : trois pièces, on en choisit une ── */
 function cadeau(el, o) {
-  const grand = o.t === 'grand', L = suivante(grand ? 3 : 1), rentre = () => o.chez ? ferme() : va('tournee'); el.className += ' cad'; let n = 0, fini = false, choix = null;
+  const grand = o.t === 'grand', L = suivante(grand ? 3 : 1), rentre = () => o.chez ? ferme() : va('tournee'); el.className += ' cad'; let choix = null;
   if (!L.length) { if (o.i) E.t.pris[o.i] = 'rien'; sauve(); dire('Tu as déjà tout ce que je mets dans mes boîtes. Chapeau.'); return rentre(); }
-  el.innerHTML = `<div class="sc"></div><div class="voile" style="height:70%"></div><div class="haut">${rond('ret', 'ret', 'Retour')}</div><div class="nom omb"><b>${o.nom || (grand ? 'La grande boîte' : 'Une boîte')}</b><i>Touche-la.</i></div><button class="grb" aria-label="Ouvrir la boîte"><span class="lu"></span>${boite({grand})}</button><div class="trio"></div><div class="fin"></div>`;
+  el.innerHTML = `<div class="sc"></div><div class="voile" style="height:70%"></div><div class="haut">${rond('ret', 'ret', 'Retour')}</div><div class="nom omb"><b>${o.nom || (grand ? 'La grande boîte' : 'Une boîte')}</b><i>Touche-la.</i></div>${boiteA(grand)}<div class="trio"></div><div class="fin"></div>`;
   const m = new Monde($('.sc', el), Object.assign({}, E.st, {eye: 'ro'}), {sol: .47, k: .72}), G0 = $('.grb', el), N = $('.nom', el), dit = (a, b) => N.innerHTML = `<b>${a}</b><i>${b || ''}</i>`;
   const prend = p => { E.inv[p.id] = 1; if (o.i) E.t.pris[o.i] = p.id; sauve(); son('cadeau'); mesure('medi_boite', p.id); m.set(poser(E.st, p), {geste: 'saut'}); vibre(30); const F = $('.fin', el); F.innerHTML = '<button class="bt or" data-a="mettre">Le garder sur lui</button><button class="bt so" data-a="plus">Plus tard</button>'; F.classList.add('on'); choix = p; };
-  G0.onclick = async () => { if (fini) return; n++; vibre(12 + n * 8); G0.classList.remove('t1', 't2', 't3'); void G0.offsetWidth; G0.classList.add('t' + n); m.geste('hop'); if (n < 3) return dit(N.querySelector('b').textContent, n === 1 ? 'Encore.' : 'Ça vient…'); fini = true; await pause(CALME ? 10 : 420); if (!el.isConnected) return; G0.classList.add('parti'); m.set(Object.assign({}, E.st, {eye: 'etoile'}), {geste: 'saut'});
+  G0.onclick = async () => { if (!touche(G0, N, m)) return; await pause(CALME ? 10 : 420); if (!el.isConnected) return; G0.classList.add('parti'); m.set(Object.assign({}, E.st, {eye: 'etoile'}), {geste: 'saut'});
     const T0 = $('.trio', el); T0.className = 'trio on n' + L.length; T0.innerHTML = L.map((p, i) => `<button class="pz" data-p="${p.id}" style="--i:${i}" aria-label="${p.n}">${vignette(p, E.st)}</button>`).join('');
     if (!grand) { dit(L[0].n, L[0].mot); await pause(900); if (el.isConnected) prend(L[0]); } else dit('Choisis-en une', 'Les deux autres reviendront dans une prochaine boîte.'); };
   el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;

@@ -48,7 +48,7 @@ function derives() {
     partages: E.npar, aimes: (LS.get('gms_likes', []) || []).length
   };
 }
-/* un compteur monte : les paliers passés attendent qu'on gratte leur corde, et Médi avance d'une étape (une par jour au plus) */
+/* un compteur monte : les paliers passés attendent dans leur boîte, et Médi avance d'une étape (une par jour au plus) */
 function monte(k, n, muet) {
   const f = FAM(k), a = E.cpt[k], fini = toutFini(); if (!(n > a)) return []; E.cpt[k] = n;
   const L = SEUILS.map((s, i) => a < s && n >= s ? f.p[i] : 0).filter(Boolean); if (!fini && toutFini()) L.push('leg:rappel');
