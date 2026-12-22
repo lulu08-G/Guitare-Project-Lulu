@@ -11,10 +11,10 @@ const des=rd(R+'src/js/39-99999997-tm-dessins.js');
 const b64=f=>fs.readFileSync(R+'fonts/'+f).toString('base64');
 const fonts=`@font-face{font-family:'Bricolage Grotesque';font-weight:600 800;src:url(data:font/woff2;base64,${b64('bricolage-latin.woff2')}) format('woff2')}@font-face{font-family:'Inter';font-weight:400 800;src:url(data:font/woff2;base64,${b64('inter-latin.woff2')}) format('woff2')}`;
 const cap=fs.existsSync(H+'captures.json')?rd(H+'captures.json'):'{}';
-const js=['art.js','pieces.js','humeurs.js','mondes.js','cadeaux-art.js','legendes.js','catalogue.js','scene.js','debuts.js','persos.js','packs.js','tournee.js','vitrine.js','salle.js','dans-app.js','app.js'].filter(f=>fs.existsSync(H+f)).map(f=>`<script>\n${rd(H+f)}\n</script>`).join('\n');
+const js=['art.js','pieces.js','humeurs.js','mondes.js','mondes2.js','cadeaux-art.js','legendes.js','catalogue.js','scene.js','debuts.js','persos.js','packs.js','defis.js','tournee.js','vitrine.js','salle.js','dans-app.js','app.js'].filter(f=>fs.existsSync(H+f)).map(f=>`<script>\n${rd(H+f)}\n</script>`).join('\n');
 const html=`<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Médi, ses mondes</title>
-<meta name="claude:search" content="Maquette jouable pour téléphone : choisir et habiller son Médi, un petit médiator de guitare à deux yeux. Trois façons de le choisir, trois pages de personnalisation, douze packs avec leur décor, leurs pièces et leurs humeurs animées. Style dessin animé sombre, un accent orange ; éditeur d'avatar, garde-robe, boutique de cosmétiques.">
+<meta name="claude:search" content="Maquette jouable pour téléphone : choisir et habiller son Médi, un petit médiator de guitare à deux yeux. Neuf Médis gratuits au premier choix, un flight-case pour l'habiller, six défis à neuf paliers qui débloquent décors, auras et légendes. Style dessin animé sombre, un accent orange ; éditeur d'avatar, garde-robe, boutique de cosmétiques.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#121014">
 <style>${fonts}\n${rd(H+'style.css')}</style></head><body>
 <div id="tel"><div id="app"></div></div>

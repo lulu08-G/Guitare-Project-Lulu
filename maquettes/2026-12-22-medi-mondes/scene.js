@@ -14,7 +14,11 @@ const VOLE = {
   etoiles: {n: 26, c: ['#fff', '#9fe8ff'], r: [1.5, 4], vx: [-3, 3], vy: [-2, 2], f: 'etoile', a: .9},
   pixels: {n: 26, c: ['#5fe8ff', '#ff4fd0', '#ffe14a'], r: [2.5, 5], vx: [0, 0], vy: [-46, -16], f: 'carre', a: .85},
   neige: {n: 70, c: ['#fff'], r: [1.2, 3.4], vx: [-14, 8], vy: [24, 60], f: 'rond', osc: 14, a: .9},
-  copeaux: {n: 18, c: ['#f2c98a', '#ffe0b0'], r: [4, 7], vx: [-10, 10], vy: [14, 34], f: 'copeau', a: .9}
+  copeaux: {n: 18, c: ['#f2c98a', '#ffe0b0'], r: [4, 7], vx: [-10, 10], vy: [14, 34], f: 'copeau', a: .9},
+  petales: {n: 26, c: ['#ffc4e0', '#ff9ec8', '#fff0f6'], r: [4, 7], vx: [-26, 6], vy: [18, 42], f: 'petale', osc: 12, a: .95},
+  feuilles: {n: 9, c: ['#7ac86a', '#b8d85a', '#ffc85a'], r: [5, 8], vx: [-24, 8], vy: [14, 30], f: 'feuille', osc: 14, a: .9},
+  spores: {n: 34, c: ['#a8ffe0', '#ffd0f0', '#fff3b0'], r: [1.4, 3.4], vx: [-8, 8], vy: [-20, -5], f: 'rond', lueur: 1, osc: 10, a: .95},
+  bulles: {n: 22, c: ['#e8ffff'], r: [3, 10], vx: [-5, 5], vy: [-52, -20], f: 'bulle', osc: 8, a: .8}
 };
 const AURAS = {
   etincelles: {n: 14, c: ['#ffd84a', '#fff'], r: [5, 12], vx: [-3, 3], vy: [-8, 2], f: 'etoile', a: 1},
@@ -29,10 +33,27 @@ const AURAS = {
   meteores: {n: 8, c: ['#fff', '#9fe8ff', '#ffc2f0'], r: [22, 40], vx: [-150, -90], vy: [70, 110], f: 'filante', a: 1},
   pixels: {n: 26, c: ['#5fe8ff', '#ff4fd0', '#ffe14a', '#4be08c'], r: [4, 8], vx: [0, 0], vy: [-60, -24], f: 'carre', a: 1},
   copeaux: {n: 22, c: ['#f2c98a', '#ffe0b0', '#d99a5a'], r: [6, 11], vx: [-16, 16], vy: [16, 40], f: 'copeau', a: 1},
-  flocons: {n: 24, c: ['#fff', '#d8ecff'], r: [5, 10], vx: [-10, 10], vy: [16, 38], f: 'flocon', osc: 10, a: 1}
+  flocons: {n: 24, c: ['#fff', '#d8ecff'], r: [5, 10], vx: [-10, 10], vy: [16, 38], f: 'flocon', osc: 10, a: 1},
+  accords: {n: 11, nv: 7, c: ['#ff8a2a', '#ffd84a', '#7fe0c0', '#b9a7ff', '#f6f1ea'], r: [15, 23], vx: [-7, 7], vy: [-26, -9], f: 'lettre', osc: 7, a: 1},
+  coeurs: {n: 16, c: ['#ff5f8f', '#ff8fc4', '#ffc2dc'], r: [6, 12], vx: [-8, 8], vy: [-46, -18], f: 'coeur', osc: 9, a: 1},
+  avions: {n: 8, c: ['#ffffff', '#ffe2c6', '#cfe8ff'], r: [13, 19], vx: [34, 62], vy: [-26, -8], f: 'avion', osc: 10, a: 1},
+  disques: {n: 10, c: ['#ff8a2a', '#5fe0ff', '#ff8fc4', '#ffd84a'], r: [10, 16], vx: [-9, 9], vy: [-16, 10], f: 'disque', a: 1},
+  petales: {n: 24, c: ['#ffc4e0', '#ff9ec8', '#fff0f6'], r: [7, 11], vx: [-26, 14], vy: [18, 42], f: 'petale', osc: 14, a: 1},
+  feuilles: {n: 18, c: ['#ff8a2a', '#e8574a', '#ffc24a', '#b8743a'], r: [9, 14], vx: [-22, 22], vy: [18, 44], f: 'feuille', osc: 14, a: 1},
+  papillons: {n: 9, c: ['#5fd8ff', '#ffb84a', '#c89aff', '#ff8fc4'], r: [10, 15], vx: [-18, 18], vy: [-14, 12], f: 'papillon', osc: 16, a: 1},
+  lanternes: {n: 10, c: ['#ffb84a', '#ff8a4a', '#ffd98a'], r: [11, 17], vx: [-5, 5], vy: [-26, -9], f: 'lanterne', osc: 6, a: 1}
 };
+const _lett = ['Am', 'C', 'G', 'Em', 'D', 'F', 'E', 'A', 'Dm', 'B7'];
 const long = c => c.length === 4 ? '#' + [...c.slice(1)].map(a => a + a).join('') : c;
 const FORME = {
+  lettre: (x, r, p, t) => { x.rotate(Math.sin(t * 1.4 + p.a * 5) * .16); x.font = `800 ${r}px "Bricolage Grotesque",Inter,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; const m = _lett[Math.floor(p.a * 9.7) % 10]; x.lineWidth = r * .26; x.lineJoin = 'round'; x.strokeStyle = '#1a1024'; x.strokeText(m, 0, 0); x.fillText(m, 0, 0); },
+  coeur: (x, r, p, t) => { x.rotate(Math.sin(t * 2 + p.a * 5) * .22); const k = r * (1 + .1 * Math.sin(t * 6 + p.a)); x.beginPath(); x.moveTo(0, k); x.bezierCurveTo(-k * 1.5, 0, -k * .9, -k * 1.1, 0, -k * .35); x.bezierCurveTo(k * .9, -k * 1.1, k * 1.5, 0, 0, k); x.fill(); x.globalAlpha *= .55; x.fillStyle = '#fff'; x.beginPath(); x.ellipse(-k * .46, -k * .34, k * .2, k * .13, -.7, 0, 7); x.fill(); },
+  avion: (x, r, p, t) => { x.rotate(-.34 + Math.sin(t * 1.8 + p.a * 5) * .14); x.beginPath(); x.moveTo(r * 1.15, 0); x.lineTo(-r * .95, -r * .66); x.lineTo(-r * .5, 0); x.fill(); x.fillStyle = '#8fa4c8'; x.beginPath(); x.moveTo(r * 1.15, 0); x.lineTo(-r * .5, 0); x.lineTo(-r * .46, r * .58); x.fill(); x.fillStyle = p.c; x.beginPath(); x.moveTo(r * 1.15, 0); x.lineTo(-r * .3, r * .1); x.lineTo(-r * .72, r * .62); x.fill(); },
+  disque: (x, r, p, t) => { x.rotate(p.a); x.scale(1, .55 + .45 * Math.abs(Math.sin(t * .9 + p.a * 4))); const c = p.c; x.fillStyle = '#17131f'; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill(); x.strokeStyle = '#6a6278'; x.lineWidth = 1; [.86, .7, .54].forEach(k => { x.beginPath(); x.arc(0, 0, r * k, t * 3, t * 3 + 4.6); x.stroke(); }); x.fillStyle = c; x.beginPath(); x.arc(0, 0, r * .38, 0, 7); x.fill(); x.fillStyle = '#17131f'; x.beginPath(); x.arc(0, 0, r * .08, 0, 7); x.fill(); },
+  petale: (x, r, p, t) => { x.rotate(p.a + t * p.w * .5); x.scale(1, .5 + .5 * Math.abs(Math.cos(t * 1.6 + p.a * 5))); x.beginPath(); x.moveTo(0, r); x.bezierCurveTo(-r * 1.1, r * .2, -r * .8, -r, -r * .14, -r * .9); x.lineTo(0, -r * .62); x.lineTo(r * .14, -r * .9); x.bezierCurveTo(r * .8, -r, r * 1.1, r * .2, 0, r); x.fill(); },
+  feuille: (x, r, p, t) => { x.rotate(p.a + Math.sin(t * 1.6 + p.a * 5) * .8); x.scale(1, .55 + .45 * Math.abs(Math.cos(t * 1.1 + p.a * 3))); x.beginPath(); x.moveTo(-r, 0); x.quadraticCurveTo(-r * .1, -r * .95, r, 0); x.quadraticCurveTo(-r * .1, r * .95, -r, 0); x.fill(); x.strokeStyle = 'rgba(60,24,12,.5)'; x.lineWidth = r * .13; x.beginPath(); x.moveTo(-r * 1.35, 0); x.lineTo(r * .7, 0); x.stroke(); },
+  papillon: (x, r, p, t) => { x.rotate(Math.sin(t * .9 + p.a * 5) * .5); const b = .25 + .75 * Math.abs(Math.sin(t * 7 + p.a * 9)), c = p.c; [-1, 1].forEach(s => { x.save(); x.scale(s * b, 1); x.fillStyle = c; x.beginPath(); x.moveTo(0, 0); x.bezierCurveTo(r * .3, -r * 1.2, r * 1.3, -r * 1.1, r * 1.05, -r * .2); x.quadraticCurveTo(r * .9, r * .1, 0, r * .06); x.bezierCurveTo(r * .9, r * .1, r * .95, r * .95, r * .4, r * .9); x.quadraticCurveTo(r * .1, r * .8, 0, 0); x.fill(); x.fillStyle = '#fff'; x.globalAlpha *= .7; x.beginPath(); x.arc(r * .72, -r * .5, r * .16, 0, 7); x.fill(); x.restore(); }); x.strokeStyle = '#1a1024'; x.lineWidth = r * .16; x.beginPath(); x.moveTo(0, -r * .5); x.lineTo(0, r * .6); x.stroke(); },
+  lanterne: (x, r, p, t) => { x.rotate(Math.sin(t * 1.2 + p.a * 5) * .12); const g = x.createLinearGradient(0, -r, 0, r); g.addColorStop(0, p.c); g.addColorStop(1, '#fff3c0'); x.fillStyle = g; x.beginPath(); x.moveTo(-r * .5, r * .8); x.lineTo(-r * .72, -r * .5); x.quadraticCurveTo(0, -r * 1.3, r * .72, -r * .5); x.lineTo(r * .5, r * .8); x.fill(); x.fillStyle = '#a8431a'; x.fillRect(-r * .52, r * .74, r * 1.04, r * .16); },
   rond: (x, r) => { x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill(); },
   carre: (x, r) => x.fillRect(-r / 2, -r / 2, r, r),
   losange: (x, r) => { x.beginPath(); x.moveTo(0, -r); x.lineTo(r * .7, 0); x.lineTo(0, r); x.lineTo(-r * .7, 0); x.fill(); },
@@ -94,7 +115,7 @@ class Monde {
     if (o.geste) this.geste(o.geste);
   }
   geste(g) { const e = this.q('.md-med'); e.classList.remove('g-saut', 'g-hop', 'g-entre', 'g-tour'); void e.offsetWidth; e.classList.add('g-' + g); }
-  pouvoir() { const l = LEG[this.st.leg]; if (!l) return this.geste('saut'); this.geste('hop'); const e = this.el; e.classList.remove('pouv'); void e.offsetWidth; e.dataset.l = l.id; e.classList.add('pouv'); clearTimeout(this._p); const A = {phenix: 'flammes', etoiles: 'meteores', dragon: 'braises', foudre: 'etincelles', kintsugi: 'poussiere', automate: 'copeaux', vitrail: 'confettis', revenant: 'lucioles'}; this.da = AURAS[A[l.id]]; this.ga = null; this._p = setTimeout(() => { e.classList.remove('pouv'); this.da = AURAS[this.st.aura]; this.ga = null; }, 2200); }
+  pouvoir() { const l = LEG[this.st.leg]; if (!l) return this.geste('saut'); this.geste('hop'); const e = this.el; e.classList.remove('pouv'); void e.offsetWidth; e.dataset.l = l.id; e.classList.add('pouv'); clearTimeout(this._p); const A = {phenix: 'flammes', etoiles: 'meteores', dragon: 'braises', foudre: 'etincelles', kintsugi: 'poussiere', automate: 'copeaux', vitrail: 'confettis', revenant: 'lucioles', rappel: 'confettis'}; this.da = AURAS[A[l.id]]; this.ga = null; this._p = setTimeout(() => { e.classList.remove('pouv'); this.da = AURAS[this.st.aura]; this.ga = null; }, 2200); }
   sol(v) { this.el.classList.add('bouge'); this.o.sol = v; this.mesure(); clearTimeout(this._b); this._b = setTimeout(() => this.el.classList.remove('bouge'), 460); }
   camera(x, y, z) { this.cam = {x, y, z}; }
   pas(t, dt) {
@@ -136,4 +157,4 @@ const _av = {};
 function auraVig(k) { if (_av[k]) return _av[k]; const c = document.createElement('canvas'); c.width = c.height = 200; const x = c.getContext('2d'), d = AURAS[k];
   if (!d) return _av[k] = uri(svgAura({aura: k}, 200).replace('</svg>', `<path d="${MP_BODY}" fill="#3a3640" transform="${ROT}"/></svg>`));
   const p = new Path2D(MP_BODY); x.save(); x.translate(100, 108); x.scale(.52, .52); x.rotate(-14 * Math.PI / 180); x.translate(-100, -110); x.fillStyle = '#3a3640'; x.fill(p); x.restore();
-  const z = {m: 1, x: 100, y: 100, w: 84, h: 82}; for (let i = 0; i < Math.min(d.arr ? 26 : 16, d.n); i++) { const g = grain(d, z); g.vie = 2; g.t = 1; g.r *= d.arr ? .8 : 1.25; dessineGrains(x, d, [g], i, 0, z, 1); } return _av[k] = c.toDataURL(); }
+  const z = {m: 1, x: 100, y: 100, w: 84, h: 82}; for (let i = 0; i < Math.min(d.nv || (d.arr ? 26 : 16), d.n); i++) { const g = grain(d, z); g.vie = 2; g.t = 1; g.r *= d.arr ? .8 : 1.25; dessineGrains(x, d, [g], i, 0, z, 1); } return _av[k] = c.toDataURL(); }

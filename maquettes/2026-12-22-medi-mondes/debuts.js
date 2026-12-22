@@ -6,13 +6,11 @@ const rond = (a, k, l) => `<button class="rd" data-a="${a}" aria-label="${l}">${
 const pause = ms => new Promise(r => setTimeout(r, CALME ? Math.min(ms, 60) : ms));
 const melange = L => { L = L.slice(); for (let i = L.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [L[i], L[j]] = [L[j], L[i]]; } return L; };
 const vibre = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
-function adopte(k, st) { E = JSON.parse(E0); Object.assign(E, {packs: [k.id], inv: {}, ecl: 0, t: {n: 1, j: 0, pris: {}, gr: {}}, vu: 0}); E.st = Object.assign({}, st || k.st); sauve(); va('ouvre', {pack: k.id, st: st || k.st, depart: 1}); }
+function adopte(k) { E = JSON.parse(E0); Object.assign(E, {packs: [], inv: {}, ecl: 0, cpt: {fiches: 0, prises: 0, rythmes: 0, partages: 0, aimes: 0, jours: 1}, t: {n: 1, j: 0, pris: {}}, vu: 0}); E.st = Object.assign({}, k.st); sauve(); va('ouvre', {pack: k.id, st: k.st, depart: 1}); }
 
-/* Trois mondes : on glisse d'un monde à l'autre, chacun vit chez lui */
-let _ordre = melange(PACKS.map(p => p.id).filter(i => !PAYANTS.includes(i)));
+/* Trois mondes : on glisse d'un monde à l'autre, chacun vit chez lui. Tout ce qu'ils portent est gratuit. */
 function deb1(el) {
-  el.className += ' d1'; let i = 1, pos = 1, L = trois(['camp', 'toits', 'plage']);
-  function trois(id) { return id.map(PACK); }
+  el.className += ' d1'; let i = 1, pos = 1, tir = 0, L = SKINS.slice(0, 3);
   el.innerHTML = `<div class="rideau">${[0, 1, 2].map(() => '<div class="p"><div></div></div>').join('')}<div class="voile"></div></div><div class="haut">${rond('ret', 'ret', 'Retour')}<span class="pl"></span></div><div class="qui omb"></div>`;
   const P = $$('.p', el), Q = $('.qui', el); let M = P.map((p, j) => new Monde(p.firstChild, L[j].st, {sol: .6, k: 1.06}));
   const place = () => P.forEach((p, j) => { const d = j - pos, w = el.clientWidth; p.style.transform = `translate3d(${d * w}px,0,0)`; p.style.visibility = Math.abs(d) < 1 ? '' : 'hidden'; M[j].actif = Math.abs(d) < 1; M[j].glis = -d * w; });
@@ -24,7 +22,7 @@ function deb1(el) {
   el.addEventListener('pointerup', fin); el.addEventListener('pointercancel', fin);
   el.onclick = async e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.j) return vers(+b.dataset.j); const a = b.dataset.a;
     if (a === 'ret') return va('accueil'); if (a === 'lui') return adopte(L[i]);
-    if (a === 'autres') { b.disabled = true; const vus = L.map(k => k.id); _ordre = _ordre.filter(k => !vus.includes(k)).concat(vus); const R = $('.rideau', el); R.classList.remove('iris'); void R.offsetWidth; R.classList.add('iris'); Q.style.opacity = 0; await pause(370); L = trois(_ordre.slice(0, 3)); _ordre = _ordre.slice(3).concat(_ordre.slice(0, 3)); i = 1; pos = 1; M.forEach((m, j) => m.set(L[j].st, {net: 1})); place(); await pause(260); Q.style.opacity = ''; dit(); M[1].geste('saut'); } };
+    if (a === 'autres') { b.disabled = true; const R = $('.rideau', el); R.classList.remove('iris'); void R.offsetWidth; R.classList.add('iris'); Q.style.opacity = 0; await pause(370); tir = (tir + 1) % 3; L = SKINS.slice(tir * 3, tir * 3 + 3); i = 1; pos = 1; M.forEach((m, j) => m.set(L[j].st, {net: 1})); place(); await pause(260); Q.style.opacity = ''; dit(); M[1].geste('saut'); } };
   place(); dit();
 }
 
