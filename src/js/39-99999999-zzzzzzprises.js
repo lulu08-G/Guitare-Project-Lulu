@@ -154,7 +154,7 @@ async function kzGuest(s, qui, bar, dock) {
 { const _b = koBlock; koBlock = async function (n, on) { const r = await _b.apply(this, arguments); if (on && cur && cur._ko === n) { KZ.back = null; history.back(); } return r; }; }
 async function kzMedi(k) { const x = CATALOG[k]; if (!x) return;
   const s = catSheet(x); s.links = [];   // ses tutos sont déjà sur la page du morceau
-  const ok = await kzGuest(s, 'medi', `<div class="dvv-au kz-gbar">${dvvAv('medi', 40)}<span class="dvv-aut"><b>${esc(dvvName('medi'))} <span class="dvv-off">Officiel</span></b><small>Préparée par Médi, à vérifier à l’oreille</small></span></div>`,
+  const ok = await kzGuest(s, 'medi', `<div class="dvv-au kz-gbar">${dvvAv('medi', 40)}<span class="dvv-aut"><b>${esc(dvvName('medi'))} <span class="dvv-off">Officiel</span></b><small>Préparée par Médi, à vérifier à l’oreille</small></span>${cptBtn()}</div>`,
     dvvDock(`id="ds-like" onclick="dsLike(${k})"`, `id="ds-add" onclick="dsAdd(${k})"`, '').replace('dvv-dock', 'dvv-dock kz-gdock'));
   if (ok) dsVerSync(k); }
 function kzGuestDress() { if (!cur || !cur._ko) return; const v = $('v-sheet'); if (!v) return;
@@ -172,7 +172,7 @@ async function koFiche(n, fi) {
   l.forEach(t => { const mid = 'ko:' + t.path; if (t.partie != null) { const p = (s.parts || [])[t.partie]; if (p && !t.v) p.rec = {mediaId: mid, start: t.a, end: t.b || t.a + t.d, dur: t.b || t.a + t.d, at: t.le}; }
     else s.media.push({id: 'k' + t.id, mediaId: mid, kind: t.v ? 'video' : 'audio', name: t.nom, at: t.le, dur: t.b || t.d, a: t.a, b: t.b}); });
   const u = KO.cur && KO.cur.n === n ? KO.cur : koU((KO.amis.find(a => a.pseudo === n)) || {pseudo: n});
-  const ok = await kzGuest(s, n, `<div class="dvv-au kz-gbar" role="link" tabindex="0" onclick="if(!event.target.closest('button'))koProf('${n}')">${dvvAv(u, 40)}<span class="dvv-aut"><b>${esc(n)}</b><small>${l.length ? 'avec ses prises' : 'sans ses prises'}</small></span>${koBtn(u, true)}<button type="button" class="ko-fm" onclick="koMore('${n}',${fi})" aria-label="Signaler ou bloquer">${koIc('dots', 20)}</button></div>`,
+  const ok = await kzGuest(s, n, `<div class="dvv-au kz-gbar" role="link" tabindex="0" onclick="if(!event.target.closest('button'))koProf('${n}')">${dvvAv(u, 40)}<span class="dvv-aut"><b>${esc(n)}</b><small>${l.length ? 'avec ses prises' : 'sans ses prises'}</small></span>${koBtn(u, true)}${cptBtn()}<button type="button" class="ko-fm" onclick="koMore('${n}',${fi})" aria-label="Signaler ou bloquer">${koIc('dots', 20)}</button></div>`,
     `<div class="ds-act dvv-dock ko-dock kz-gdock"><button type="button" class="ds-add" id="ko-add" onclick="koAdd()">${DVV_CARNET}Ajouter à mon carnet</button></div>`);
   if (ok) mes('fiche_ami_ouverte'); }
 { const _f = koFlush; koFlush = async function () { const r = await _f.apply(this, arguments); kzSoon(); return r; }; }
