@@ -6,7 +6,7 @@ const rond = (a, k, l) => `<button class="rd" data-a="${a}" aria-label="${l}">${
 const pause = ms => new Promise(r => setTimeout(r, CALME ? Math.min(ms, 60) : ms));
 const melange = L => { L = L.slice(); for (let i = L.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [L[i], L[j]] = [L[j], L[i]]; } return L; };
 const vibre = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
-function adopte(k) { E = JSON.parse(E0); Object.assign(E, {packs: [], inv: {}, ecl: 0, cpt: {fiches: 0, prises: 0, rythmes: 0, partages: 0, aimes: 0, jours: 1}, t: {n: 1, j: 0, pris: {}}, vu: 0}); E.st = Object.assign({}, k.st); sauve(); va('ouvre', {pack: k.id, st: k.st, depart: 1}); }
+function adopte(k) { E = JSON.parse(E0); Object.assign(E, {packs: [], inv: Object.fromEntries(k.ids.map(i => [i, 1])), ecl: 0, neuf: 1, cpt: {fiches: 1, prises: 0, rythmes: 0, partages: 0, aimes: 0, jours: 1}, t: {n: 1, j: 0, pris: {}}, vu: 0}); E.st = Object.assign({}, k.st); sauve(); k.id === 'melo' ? va('coffres') : va('ouvre', {pack: k.id, st: k.st, depart: 1}); }
 
 /* Trois mondes : on glisse d'un monde à l'autre, chacun vit chez lui. Tout ce qu'ils portent est gratuit. */
 function deb1(el) {

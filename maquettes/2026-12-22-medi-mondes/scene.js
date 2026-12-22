@@ -21,6 +21,9 @@ const VOLE = {
   bulles: {n: 22, c: ['#e8ffff'], r: [3, 10], vx: [-5, 5], vy: [-52, -20], f: 'bulle', osc: 8, a: .8}
 };
 const AURAS = {
+  pissenlits: {n: 20, c: ['#ffffff', '#fff6d8'], r: [7, 12], vx: [6, 24], vy: [-24, 2], f: 'graine', osc: 14, a: .95},
+  veilleuse: {n: 16, c: ['#ffe9a8', '#cfd8ff', '#ffffff'], r: [3, 6], vx: [-4, 4], vy: [-14, -3], f: 'rond', osc: 9, lueur: 1, a: .95},
+  ampoules: {n: 14, c: ['#ffd27a', '#ffb84a', '#fff0c8'], r: [6, 10], vx: [-3, 3], vy: [-9, 5], f: 'rond', osc: 6, lueur: 1, a: .95},
   etincelles: {n: 14, c: ['#ffd84a', '#fff'], r: [5, 12], vx: [-3, 3], vy: [-8, 2], f: 'etoile', a: 1},
   lucioles: {n: 16, c: ['#d8ff5a'], r: [2.5, 4], vx: [-14, 14], vy: [-12, 12], f: 'rond', lueur: 1, osc: 10, a: 1},
   poussiere: {n: 34, c: ['#ffd98a', '#fff3d0'], r: [1.4, 3.6], vx: [-5, 5], vy: [-16, -4], f: 'rond', lueur: 1, a: .95},
@@ -46,6 +49,7 @@ const AURAS = {
 const _lett = ['Am', 'C', 'G', 'Em', 'D', 'F', 'E', 'A', 'Dm', 'B7'];
 const long = c => c.length === 4 ? '#' + [...c.slice(1)].map(a => a + a).join('') : c;
 const FORME = {
+  graine: (x, r, p, t) => { x.rotate(Math.sin(t * 1.1 + p.a * 5) * .35); x.lineWidth = Math.max(1, r * .13); x.beginPath(); for (let i = -3; i <= 3; i++) { x.moveTo(0, 0); x.lineTo(Math.sin(i * .42) * r * 1.05, -Math.cos(i * .42) * r * 1.05); } x.moveTo(0, 0); x.lineTo(0, r * .9); x.stroke(); for (let i = -3; i <= 3; i++) { x.beginPath(); x.arc(Math.sin(i * .42) * r * 1.05, -Math.cos(i * .42) * r * 1.05, r * .13, 0, 7); x.fill(); } x.fillStyle = '#b98a4a'; x.beginPath(); x.ellipse(0, r * 1.02, r * .13, r * .3, 0, 0, 7); x.fill(); },
   lettre: (x, r, p, t) => { x.rotate(Math.sin(t * 1.4 + p.a * 5) * .16); x.font = `800 ${r}px "Bricolage Grotesque",Inter,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; const m = _lett[Math.floor(p.a * 9.7) % 10]; x.lineWidth = r * .26; x.lineJoin = 'round'; x.strokeStyle = '#1a1024'; x.strokeText(m, 0, 0); x.fillText(m, 0, 0); },
   coeur: (x, r, p, t) => { x.rotate(Math.sin(t * 2 + p.a * 5) * .22); const k = r * (1 + .1 * Math.sin(t * 6 + p.a)); x.beginPath(); x.moveTo(0, k); x.bezierCurveTo(-k * 1.5, 0, -k * .9, -k * 1.1, 0, -k * .35); x.bezierCurveTo(k * .9, -k * 1.1, k * 1.5, 0, 0, k); x.fill(); x.globalAlpha *= .55; x.fillStyle = '#fff'; x.beginPath(); x.ellipse(-k * .46, -k * .34, k * .2, k * .13, -.7, 0, 7); x.fill(); },
   avion: (x, r, p, t) => { x.rotate(-.34 + Math.sin(t * 1.8 + p.a * 5) * .14); x.beginPath(); x.moveTo(r * 1.15, 0); x.lineTo(-r * .95, -r * .66); x.lineTo(-r * .5, 0); x.fill(); x.fillStyle = '#8fa4c8'; x.beginPath(); x.moveTo(r * 1.15, 0); x.lineTo(-r * .5, 0); x.lineTo(-r * .46, r * .58); x.fill(); x.fillStyle = p.c; x.beginPath(); x.moveTo(r * 1.15, 0); x.lineTo(-r * .3, r * .1); x.lineTo(-r * .72, r * .62); x.fill(); },

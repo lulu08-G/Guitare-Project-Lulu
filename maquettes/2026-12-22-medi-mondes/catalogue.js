@@ -84,8 +84,9 @@ PACKS.forEach(k => {
 const PACK = id => PACKS.find(p => p.id === id);
 const ROUTE = {libre: 'Libre', exploit: 'Défi', cadeau: 'Boîte', pack: 'Pack'};
 
+P('aura', 'pissenlits', 'Pissenlits', 'cadeau', {mot: 'Souffle. Fais un vœu.'}); P('aura', 'veilleuse', 'Veilleuse', 'cadeau', {mot: 'Pour jouer sans réveiller personne.'}); P('aura', 'ampoules', 'Ampoules de loge', 'cadeau', {mot: 'Celles qui font le tour du miroir.'});
 /* ── la répartition : tout ce qui n'est nommé ici ni vendu est dans les boîtes ── */
-const LIBRES = 'col:#ff8a2a col:#b9a7ff col:#7fe0c0 col:#8fc8ff col:#ffb877 col:#f6f1ea col:#ffd84a mat:ecaille mot:ray mot:pois mot:etl mot:demi mot:vag eye:cl eye:ri eye:ro eye:clin eye:dodo eye:malin hat:bonnet hat:casq hat:audio hat:beret hat:bob out:ech out:marin out:sangle out:noeud acc:ronde acc:fleur acc:harmo acc:badge dec:base dec:loge dec:chambre dec:parc dec:cuisine dec:bus dec:balcon aura:notes'.split(' ');
+const LIBRES = 'col:#ff8a2a col:#b9a7ff col:#7fe0c0 col:#8fc8ff col:#ffb877 col:#f6f1ea col:#ffd84a mat:ecaille mot:ray mot:pois mot:etl mot:demi mot:vag eye:cl eye:ri eye:ro eye:clin eye:dodo eye:malin hat:bonnet hat:casq hat:audio hat:beret hat:bob out:ech out:marin out:sangle out:noeud acc:ronde acc:fleur acc:harmo acc:badge dec:base aura:notes'.split(' ');
 const PAYANTS = ['volcan', 'stade', 'orbite', 'ouest', 'arcade'];           // les autres mondes se débloquent en jouant
 PIECES.forEach(p => { if (p.rien || p.k === 'leg' || p.leg || COFFRET(p.pack)) return; p.r = LIBRES.includes(p.id) ? 'libre' : PAYANTS.includes(p.pack) ? 'pack' : 'cadeau'; });
 FAMS.forEach(f => { f.p = f.p.split(' '); f.p.forEach((i, n) => { const p = PAR[i]; if (!p) return console.error('palier inconnu', i); [p, p.k === 'leg' && PAR['dec:l_' + p.v]].filter(Boolean).forEach(q => Object.assign(q, {r: 'exploit', fam: f.k, s: SEUILS[n]})); }); });
