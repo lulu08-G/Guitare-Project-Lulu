@@ -122,3 +122,13 @@ https://claude.ai/artifact/Bu4buVWn9QSmjSSfQnfvsn (copie `maquettes/9-tous-tes-c
 
 ## N. À faire par Lucas pendant l'essai de l'APK (noté le 19/12)
 - **Filmer un vrai exemple de « Partage-la à Médi »** (en même temps que l'essai de l'APK et des comptes Google) : enregistrer son écran en partageant une vraie vidéo vers Médi. Ensuite, refaire la page « Tu as trouvé ta vidéo ? Partage-la à Médi » de « Créer une fiche avec un tuto » (`crPreRender`, `39-9958`, `99-zzztuto-partage.css`) avec cet exemple réel à la place de l'animation dessinée. Aussi dans le tableau à feux https://claude.ai/artifact/Wvzk84U9snvmuSjaV6GDGb (étape 5).
+
+
+## D5. Prises partagées avec ses amis (22/12, mode test)
+
+Avant de l'ouvrir à tout le monde :
+- essayer avec deux vrais comptes sur l'APK (envoi, écoute, vidéo, retour en privé, suppression du compte) ;
+- retirer `video_test` de `reglages_publics` et brancher `private.medi_plus` sur la facturation ;
+- mettre à jour les trois textes (confidentialité de l'appli, `confidentialite.html`, `docs/DECLARATION-DONNEES.md`) : l'audio et la vidéo passés en « Amis » sont alors envoyés et gardés chez nous ;
+- relire le forfait et les prix de Supabase (`docs/HEBERGEMENT.md`), et compresser la vidéo avant l'envoi (480p) : aujourd'hui le fichier part tel quel ;
+- signalement d'une prise : l'écran de modération n'existe pas encore ; avis juridique avant tout partage « public ».

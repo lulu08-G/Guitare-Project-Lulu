@@ -1,0 +1,26 @@
+/* prises partagées (22/12, mode test) */
+.kz-q{margin:6px 2px 14px;display:flex;flex-direction:column;gap:7px;font:500 13px var(--sans);color:var(--cream3)}
+.kz-q b{color:var(--cream);font-weight:700}
+.kz-q i{display:block;height:6px;border-radius:3px;background:var(--card2,#28252c);overflow:hidden}
+.kz-q u{display:block;height:100%;border-radius:3px;background:var(--gold);transition:width .5s}
+.kz-pp.kz-go{pointer-events:none}.kz-pp.kz-go .k{animation:kzTurn 1.1s linear infinite}.kz-pp.kz-go .ko-ch{display:none}
+@keyframes kzTurn{to{transform:rotate(360deg)}}
+.l1c-nm .kz-pp{align-self:flex-start;margin:4px 0 -2px -4px}
+.kz-sg{position:absolute;left:6px;top:6px;z-index:2;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--ink);--ko-bg:var(--gold);display:grid;place-items:center;font-style:normal;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.ko-fi .fp-th{flex:none;width:56px;height:56px;border-radius:12px}
+.ko-fi .fp-th .fp-pc{transform:translate(-13px,-2px)}
+.ko-fi .fp-th .kz-sg{display:none}
+.kz-my .kz-pp{margin:0}
+.kz-gm{flex:none!important;position:relative;width:44px!important;height:44px;display:block!important}
+.kz-gm svg.flr-mi{position:absolute;left:5px;top:5px}
+.kz-gm i{position:absolute;right:1px;bottom:3px;width:17px;height:17px;border-radius:50%;background:var(--cream);color:var(--ink);display:grid;place-items:center}
+.kz-ln{margin-right:46px}
+.kz-sig{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:6px}
+.kz-ry{margin:4px 0 14px}.kz-ry .ko-h{margin-top:14px}
+@media(prefers-reduced-motion:reduce){.kz-pp.kz-go .k{animation:none}}
+
+body.kz-guest #v-sheet .flr-edit,body.kz-guest #v-sheet .sv-btns>*:not(.kz-keep),body.kz-guest #v-sheet [data-kv],body.kz-guest .l1c-top,body.kz-guest .l1c-nm .fp-nm svg,body.kz-guest .l1c-tp,body.kz-guest #v-sheet .fp-add,body.kz-guest #v-sheet .fp-po-add{display:none!important}
+body.kz-guest .l1c-nm .fp-nm{pointer-events:none}
+body.kz-guest #v-sheet{padding-bottom:96px}
+.kz-gdock{position:fixed!important;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;margin:0!important;padding:0!important;background:none!important}
+.kz-gbar{margin:6px 16px 10px}
