@@ -8613,10 +8613,13 @@ button.ko-bc{cursor:pointer;min-height:44px}
 #ko-kb>.mp-btn{background:var(--gold);color:var(--ink);opacity:1}
 /* 22/12 soir (Lucas) : le haut du Hub au même format que Mes fiches et Découvrir ; partout « Accordeur » et « Métronome » écrits, les logos seuls sur les petits écrans */
 .fh-tx{display:none;font:700 12px var(--sans);color:var(--cream);white-space:nowrap}
-@media(min-width:380px){.fh-tools{gap:6px}.fh-t{width:auto;padding:0 10px 0 6px;gap:3px}.fh-t .fh-tx{display:inline}.fh-t .acc-w{width:26px;height:26px}.fh-t .acc-w svg{width:22px;height:22px}.fh-t .cof-met{width:20px;height:20px}}
+@media(min-width:350px){.fh-tools{gap:6px}.fh-t{width:auto;padding:0 10px 0 6px;gap:3px}.fh-t .fh-tx{display:inline}.fh-t .acc-w{width:26px;height:26px}.fh-t .acc-w svg{width:22px;height:22px}.fh-t .cof-met{width:20px;height:20px}}
 @media(max-width:899px){body.csh-cof nav{background:var(--bg);height:auto;padding:14px 14px 14px;backdrop-filter:none}
   body.csh-cof #nav-title{font-family:var(--serif);font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1}
   body.csh-cof .nav-tools .ko-top{margin-left:auto}}
+/* téléphones courants de 350 à 389 px (Galaxy 360, iPhone 375) : les noms restent, en plus serré */
+@media(min-width:350px) and (max-width:389px){.fh-tools{gap:4px}.fh-t{padding:0 8px 0 3px;gap:1px}.fh-t .fh-tx{font-size:11px;letter-spacing:-.01em}.fh-t .acc-w{width:22px;height:22px}.fh-t .acc-w svg{width:20px;height:20px}.fh-t .cof-met{width:18px;height:18px}
+  .hm-top h1,body.csh-cof #nav-title{font-size:23px!important}.hm-top{gap:4px}}
 </style>
 </head>
 <body>
@@ -9306,7 +9309,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '3628d4e8';
+const GM_VER = 'ac9ab4d1';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 function erApp() {
