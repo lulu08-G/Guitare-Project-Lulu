@@ -5,11 +5,12 @@
    UNE SEULE FONCTION sur plusieurs fichiers 39-99999998-tmm-01 à -20 (assemblés à la suite) : elle s'ouvre ici, elle se ferme à la fin de
    tmm-20 ; ses noms courts ne touchent pas ceux de l'appli. Ses écrans vivent dans une ombre (styles : src/html/40-tmm-css.html).
      02-09 dessins · 10 catalogue (258 pièces, une route chacune) · 11 état et vrais compteurs · 12 le monde vivant · 13 méli-mélo ·
-     14 coffres · 15 flight-case · 16 défis · 17 tournée · 18 légendes · 19 profil · 20 branchements.
-   RIEN N'EST VENDU : les pièces des packs sont cachées (TM_VENTE faux, aucun prix ici). Aucun faux compteur. */
+     14 coffres · 15 flight-case · 16 défis · 17 tournée · 18 légendes · 18b vitrine et packs · 19 profil · 20 branchements.
+   LES PACKS (tmm-18b, la vitrine) : ACHATS D'ESSAI, rien n'est payé (TM_VENTE = le mode test, écrit sur la fenêtre d'achat).
+   Avant d'ouvrir à tous : la vraie facturation du Play Store, et E.packs remplacé par ce que le serveur a vérifié. Aucun faux compteur. */
 var TME = null, TM_PRET = false, TM_APRES_LOOK = [];
 var TM_ST0 = {col: '#7fe0c0', col2: '#3fa36b', mot: '', eye: 'cl', hat: '', out: '', acc: '', mat: '', aura: 0, dec: ''};
-var TM_VENTE = false;
+var TM_VENTE = IS_TEST;
 (function () {
 if (!IS_TEST) return;
 
@@ -26,7 +27,7 @@ const RAC = ombre_(HOTE); RAC.appendChild(Object.assign(document.createElement('
 document.body.appendChild(HOTE);
 
 /* ── les écrans : une pile. va() avance (ou revient si l'écran est déjà dessous), retour() recule, ferme() rend l'appli ── */
-const ECR = {}, PASSE = new Set(['melo', 'coffres', 'cadeau', 'palier']);   // les écrans d'un seul moment : on n'y revient pas
+const ECR = {}, PASSE = new Set(['melo', 'coffres', 'cadeau', 'palier', 'deballe']);   // les écrans d'un seul moment : on n'y revient pas
 let PILE = [];
 function dessine() {
   const h = PILE[PILE.length - 1], a = RAC.getElementById('app'); TOUS.forEach(m => { if (RAC.contains(m.el)) TOUS.delete(m); });
@@ -39,7 +40,7 @@ function va(n, o) {
   if (!ouvert) { HOTE.hidden = false; document.body.classList.add('tm-on', 'dp-lock'); taire(); profPause(); }
   dessine();
 }
-function retour() { PILE.pop(); if (PILE.length) dessine(); else ferme(); }
+function retour() { const f = RAC.querySelector('.feu'); if (f) return f.remove(); PILE.pop(); if (PILE.length) dessine(); else ferme(); }
 function ferme(p) {
   PILE = []; HOTE.hidden = true; RAC.getElementById('app').innerHTML = ''; RAC.querySelectorAll('.file').forEach(f => f.remove());
   document.body.classList.remove('tm-on'); if (!document.querySelector('.dp-ov')) document.body.classList.remove('dp-lock');

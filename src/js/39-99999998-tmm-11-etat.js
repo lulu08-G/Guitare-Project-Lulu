@@ -1,5 +1,5 @@
 /* ═══════ L'ÉTAT, ET LES VRAIS COMPTEURS ═══════
-   gms_mondes : {premier : pas encore de Médi ; bienv : les trois coffres attendent ; st : ce qu'il porte ; inv : les pièces gagnées ;
+   gms_mondes : {premier : pas encore de Médi ; bienv : les trois coffres attendent ; st : ce qu'il porte ; inv : les pièces gagnées ; packs : les packs pris à la vitrine (achats d'essai) ;
      ecl : éclats de La Foudre ; cpt : les six compteurs (ils ne baissent jamais) ; att : paliers à ouvrir ;
      t : la tournée {n, j : étapes gagnées, vj : étapes déjà montrées, jour : dernière étape, pris : ce que chaque boîte a donné} ;
      pb : badges montrés ; npar : vidéos partagées à Médi ; joue : dernier jour joué ; graines : fiches d'exemple, jamais comptées} */
@@ -13,6 +13,7 @@ function propreE(o) {
   const e = neufE(), s = o.st, t = o.t && typeof o.t === 'object' ? o.t : {};
   e.premier = !!o.premier; e.bienv = o.bienv ? 1 : 0; e.migre = o.migre ? 1 : 0; e.vu = o.vu ? 1 : 0; e.npar = ent(o.npar); e.ecl = ent(o.ecl, 3);
   if (o.inv && typeof o.inv === 'object') Object.keys(o.inv).forEach(i => { if (PAR[i] && o.inv[i]) e.inv[i] = 1; });
+  if (Array.isArray(o.packs)) e.packs = o.packs.filter((i, k, a) => (COFFRET(i) || PAYANTS.includes(i)) && a.indexOf(i) === k);
   FAMS.forEach(f => { e.cpt[f.k] = ent(o.cpt[f.k]); });
   if (Array.isArray(o.att)) e.att = o.att.filter((i, k, a) => PAR[i] && a.indexOf(i) === k).slice(0, 60);
   const jr = v => /^\d{4}-\d\d-\d\d$/.test(v || '') ? v : '';

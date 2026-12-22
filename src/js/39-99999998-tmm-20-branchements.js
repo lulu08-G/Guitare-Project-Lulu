@@ -83,7 +83,7 @@ window.tmInit = function () {
 /* une sauvegarde restaurée, ou le même compte sur un autre téléphone : on réunit, rien de gagné ne se perd */
 function reunit(o, look) {
   const s = propreE(o); if (!s) return; const a = E.t.n * 100 + E.t.j, b = s.t.n * 100 + s.t.j;
-  Object.assign(E.inv, s.inv); FAMS.forEach(f => { E.cpt[f.k] = Math.max(E.cpt[f.k], s.cpt[f.k]); }); E.ecl = Math.max(E.ecl, s.ecl); E.npar = Math.max(E.npar, s.npar); if (s.joue > E.joue) E.joue = s.joue; if (b > a) E.t = s.t;
+  Object.assign(E.inv, s.inv); E.packs = [...new Set(E.packs.concat(s.packs))]; FAMS.forEach(f => { E.cpt[f.k] = Math.max(E.cpt[f.k], s.cpt[f.k]); }); E.ecl = Math.max(E.ecl, s.ecl); E.npar = Math.max(E.npar, s.npar); if (s.joue > E.joue) E.joue = s.joue; if (b > a) E.t = s.t;
   if (s.graines) E.graines = [...new Set((E.graines || []).concat(s.graines))]; if (!s.premier && (E.premier || look)) { E.st = s.st; E.pb = s.pb; E.bienv = s.bienv; E.premier = false; } E.vu = E.vu || s.vu;
   E.att = E.att.filter(i => look ? s.att.includes(i) || !aMoi(PAR[i]) : true); habille(); ecris(); tabMedi(); if (curView === 'plus' && !PILE.length && !PROF.arr) renderPlus();
 }

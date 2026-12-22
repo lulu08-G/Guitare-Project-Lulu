@@ -96,6 +96,6 @@ LIBRES.forEach(i => { if (!PAR[i]) console.error('pièce inconnue', i); });
 
 const toutFini = () => paliersFaits() >= FAMS.length * 9;
 const aMoi = p => p.r === 'libre' || !!E.inv[p.id] || (p.r === 'pack' && E.packs.includes(p.pack)) || (!!p.fam && E.cpt[p.fam] >= p.s) || (!!p.eclat && E.ecl >= 3) || (!!p.fin && toutFini());
-/* les pièces d'un tiroir ; ce qui sera vendu un jour ne se montre pas tant que rien n'est en vente (TM_VENTE) */
+/* les pièces d'un tiroir ; celles des packs ne se montrent que si la vitrine est ouverte (TM_VENTE) */
 const de = k => PIECES.filter(p => p.k === k && (TM_VENTE || p.r !== 'pack' || aMoi(p)));
 const pid = (k, v) => k + ':' + v;

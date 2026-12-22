@@ -41,7 +41,7 @@ Sources : [Ultimate Guitar (App Store)](https://apps.apple.com/app/apple-store/i
 - **Prix** : 3,99 €/mois (Lucas). Ajouter **l'année** (ex. 24,99 €, « 2 mois offerts » se calcule, pas de faux rabais) et **à vie** (achat unique, ex. 59,99 € ?). Essai gratuit 7 jours (Google le gère).
 - **Seuils (V1, Lucas 15/12)** : 10 fiches, 5 prises par fiche. Le cœur de l'appli = « mes fiches avec MA prise » : bloquer à 3 fiches empêche de s'attacher. On bloque quand la personne tient à son carnet.
 - **Pubs** : seulement « récompensées » (on choisit de la regarder, bouton à côté de « Médi+ »), jamais de pub qui s'impose, jamais pendant qu'on joue. Elles rapportent peu (quelques centimes par vue) : leur vrai rôle est de laisser passer sans payer.
-- **Packs de Médi** (déjà dans « Ton Médi », 1,99 € / 4,99 €) : inclus dans Médi+ ; restent achetables seuls.
+- **Packs de Médi** (22/12 : la vitrine, 5 mondes à 1,99 € et 3 costumes à 0,99 €, prix d'exemple, achats d'essai en mode test) : inclus dans Médi+ ; restent achetables seuls.
 
 ## 2. Règles des stores (ce qui oblige)
 - Tout ce qui est numérique (abonnement, fiches en plus, packs) = **facturation Google Play** obligatoire (15 % pour les abonnements). Pas de lien vers un paiement extérieur pour ça.

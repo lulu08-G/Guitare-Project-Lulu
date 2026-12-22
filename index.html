@@ -9059,6 +9059,31 @@ h1,h2,h3,b.d{font-family:var(--display);font-weight:800;letter-spacing:-.02em;li
 .te9 .idt h1.lg9{font-size:32px;overflow-wrap:anywhere}.te9 .haut .bt.pt{background:rgba(18,16,20,.62)}.te9 .haut{transition:opacity .2s}.te9.arr .haut{opacity:0;visibility:hidden}
 .rg9 .rgp{position:fixed;left:var(--tmm-g,0px)!important;max-width:720px;margin:0 auto}
 .vit9{background:none}
+/* ── la vitrine, un pack, son arrivée (tmm-18b) ── */
+.ouv .nom{position:absolute;z-index:4;left:20px;right:20px;top:calc(60px + var(--sh));text-align:center;pointer-events:none}.ouv .nom b{display:block;font:800 34px/1.05 var(--display);animation:pose .42s var(--reb)}.ouv .nom i{font:600 15px/1.3 Inter;color:#f1ebe3;font-style:normal;display:block;margin-top:6px;animation:mont .4s .08s both}@keyframes pose{from{scale:1.6;opacity:0}}
+.ouv .tombe{position:absolute;z-index:3;width:190px;height:190px;left:50%;top:0;margin-left:-95px;pointer-events:none}
+.ouv .rg{position:absolute;z-index:4;left:14px;right:14px;bottom:calc(104px + var(--sb));display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.ouv .rg>span{aspect-ratio:1;border-radius:12px;background:rgba(18,16,20,.55);padding:3px;overflow:hidden;position:relative}.ouv .rg>span>*{opacity:0;scale:.3;transition:.35s var(--reb)}.ouv .rg>span.on{background:rgba(18,16,20,.8)}.ouv .rg>span.on>*{opacity:1;scale:1}
+.ouv .fin{position:absolute;z-index:4;left:20px;right:20px;bottom:calc(26px + var(--sb));display:flex;gap:10px;opacity:0;pointer-events:none;transition:.3s}.ouv .fin.on{opacity:1;pointer-events:auto}.ouv .fin .or{flex:1}
+.pk .b{position:absolute;z-index:4;left:0;right:0;bottom:calc(18px + var(--sb))}.pk h1{font-size:44px;padding:0 20px}.pk .b>p{padding:6px 20px 0;font-size:16px;color:#f1ebe3;min-height:50px;text-wrap:pretty}
+.pk .pi{display:flex;gap:7px;overflow-x:auto;padding:8px 18px 14px;scrollbar-width:none}.pk .pi::-webkit-scrollbar{display:none}.pk .pi .tu{flex:0 0 74px;height:76px;aspect-ratio:auto;border-radius:20px;background:rgba(40,36,46,.8);padding:2px}.pk .pi .tu.d{padding:0}
+.pk .cta{display:flex;gap:10px;padding:0 18px}.pk .cta .or{flex:1}.pk .nb{padding:10px 20px 0;font:500 13px/1.3 Inter;color:#cfc9d6;text-align:center}
+.sur{display:flex;background:rgba(18,16,20,.62);border-radius:23px;padding:3px}.sur button{min-height:44px;padding:0 14px;border-radius:20px;font:700 14px/1 Inter;color:#cfc9d6;position:relative}.sur button::before{content:'';position:absolute;inset:-4px 0}.sur .on{background:var(--craie);color:#1e1a16}
+.feu{position:absolute;inset:0;z-index:20;background:rgba(8,6,12,.6);display:flex;align-items:flex-end;animation:entre .2s}.feu>div{width:100%;background:var(--s1);border-radius:30px 30px 0 0;padding:24px 20px calc(24px + var(--sb));animation:mfeu .35s var(--doux)}@keyframes mfeu{from{translate:0 100%}}.feu h2{font-size:26px}.feu p{color:#c9c4cf;margin:8px 0 18px}.feu .bt{width:100%;margin-top:8px}.feu .px{display:flex;justify-content:space-between;font:700 18px/1 Inter;padding:14px 0 18px}
+.vit{overflow-y:auto;background:var(--nuit);padding-bottom:calc(30px + var(--sb))}.ban{display:block;width:100%;height:calc(66px + var(--sh));position:relative;z-index:1}.vit .t{padding:18px 20px 16px}.vit .t h1{font-size:38px}.vit .t p{color:#cfc9d4;margin-top:6px;font-size:16px;text-wrap:balance}
+.ran{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:0 14px 30px}.ran.d{grid-template-columns:1fr 1fr}.ran .et{position:absolute;left:6px;right:6px;bottom:14px;height:15px;border-radius:5px;background:#6b4326;box-shadow:inset 0 4px 0 #8f5c36}
+.vi{position:relative;height:216px;border-radius:20px 20px 4px 4px;overflow:hidden;text-align:left;transition:transform .18s;min-width:0}.vi.leg{height:290px}.vi:active{transform:scale(.97)}.vi .tx{position:absolute;left:11px;right:8px;bottom:22px;font:600 13px/1.2 Inter}.vi .tx b{display:block;white-space:nowrap;font:800 clamp(14.500px,4.1vw,17px)/1.05 var(--display);margin-bottom:3px}.vi.leg .tx b{font-size:clamp(19px,5.5vw,23px)}.vi::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(transparent 52%,rgba(8,6,12,.8))}.vi .tx,.vi .tk{z-index:1}
+.tk{position:absolute;right:8px;top:8px;background:var(--craie);color:#1a1420;font:800 14px/1 var(--display);padding:7px 9px;border-radius:10px;transform:rotate(4deg)}
+.vit .pt{color:var(--brume);font-size:13px;padding:16px 20px 0}
+.rg.p3{grid-template-columns:repeat(3,84px)!important;justify-content:center}.pk .cta{display:flex;gap:10px}.pk .cta .or{flex:1}
+.vit .rd{background:var(--s2)}.vi.cof .tx{left:9px;right:4px}.vi.cof .tx b{font-size:clamp(14px,3.9vw,16.5px)}
+.vit h2{font-size:23px;padding:0 20px 11px}.ran.u{grid-template-columns:1fr}.vi.lar{height:200px}.vi.lar .tx b{font-size:25px}
+.vit .ban{height:calc(66px + var(--sh))}.tu .vg,.ouv .rg .vg,.ouv .tombe .vg{display:block;width:100%;height:100%;object-fit:contain;position:relative}.pk .pi .tu{position:relative;overflow:hidden}.pk .pi .tu.on{box-shadow:inset 0 0 0 3px var(--or)}.pk .pi .tu .vg-dec{border-radius:20px;overflow:hidden}
+.pk .b>.nb{padding:10px 20px 0;font:500 13px/1.3 Inter;color:#cfc9d6;min-height:27px}
+.vtp{position:absolute;right:0;bottom:0;width:66px;height:46px;border-radius:14px;overflow:hidden;background:rgba(18,16,20,.8);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;pointer-events:auto}.vtp .ban{position:absolute;left:0;top:0;height:18px}.vtp b{font:700 13px/1 Inter}.vtp:active{transform:scale(.95)}
+.vtz{position:absolute;z-index:6;right:24px;top:calc(var(--cou) - 52px + var(--sh));width:66px;height:46px}.pb .fic:has(+.vtz){right:98px}
+.vtl{grid-column:1/-1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:96px;margin-top:6px;padding:0 16px 13px;border-radius:20px;overflow:hidden;background:var(--s2);text-align:left}.vtl .ban{position:absolute;left:0;top:0;height:36px}.vtl b{font:800 20px/1 var(--display)}.vtl span{font:500 13.500px/1.2 Inter;color:#cfc9d4}.vtl:active{transform:scale(.98)}
+@media(min-width:700px){.vit .vin{max-width:680px;margin:0 auto}.feu{justify-content:center}.feu>div{max-width:480px}.pk .b,.ouv .rg,.ouv .fin{max-width:560px;margin:0 auto}}
+@media(max-height:700px){.ouv .nom{top:calc(24px + var(--sh))}}
 </style></template>
 <script>
 /* ═══════════════════════════════════════════════════════════
@@ -9329,7 +9354,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '9e2b1657';
+const GM_VER = '8731bca7';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 function erApp() {
@@ -29760,11 +29785,12 @@ if (IS_TEST) {
    UNE SEULE FONCTION sur plusieurs fichiers 39-99999998-tmm-01 à -20 (assemblés à la suite) : elle s'ouvre ici, elle se ferme à la fin de
    tmm-20 ; ses noms courts ne touchent pas ceux de l'appli. Ses écrans vivent dans une ombre (styles : src/html/40-tmm-css.html).
      02-09 dessins · 10 catalogue (258 pièces, une route chacune) · 11 état et vrais compteurs · 12 le monde vivant · 13 méli-mélo ·
-     14 coffres · 15 flight-case · 16 défis · 17 tournée · 18 légendes · 19 profil · 20 branchements.
-   RIEN N'EST VENDU : les pièces des packs sont cachées (TM_VENTE faux, aucun prix ici). Aucun faux compteur. */
+     14 coffres · 15 flight-case · 16 défis · 17 tournée · 18 légendes · 18b vitrine et packs · 19 profil · 20 branchements.
+   LES PACKS (tmm-18b, la vitrine) : ACHATS D'ESSAI, rien n'est payé (TM_VENTE = le mode test, écrit sur la fenêtre d'achat).
+   Avant d'ouvrir à tous : la vraie facturation du Play Store, et E.packs remplacé par ce que le serveur a vérifié. Aucun faux compteur. */
 var TME = null, TM_PRET = false, TM_APRES_LOOK = [];
 var TM_ST0 = {col: '#7fe0c0', col2: '#3fa36b', mot: '', eye: 'cl', hat: '', out: '', acc: '', mat: '', aura: 0, dec: ''};
-var TM_VENTE = false;
+var TM_VENTE = IS_TEST;
 (function () {
 if (!IS_TEST) return;
 
@@ -29781,7 +29807,7 @@ const RAC = ombre_(HOTE); RAC.appendChild(Object.assign(document.createElement('
 document.body.appendChild(HOTE);
 
 /* ── les écrans : une pile. va() avance (ou revient si l'écran est déjà dessous), retour() recule, ferme() rend l'appli ── */
-const ECR = {}, PASSE = new Set(['melo', 'coffres', 'cadeau', 'palier']);   // les écrans d'un seul moment : on n'y revient pas
+const ECR = {}, PASSE = new Set(['melo', 'coffres', 'cadeau', 'palier', 'deballe']);   // les écrans d'un seul moment : on n'y revient pas
 let PILE = [];
 function dessine() {
   const h = PILE[PILE.length - 1], a = RAC.getElementById('app'); TOUS.forEach(m => { if (RAC.contains(m.el)) TOUS.delete(m); });
@@ -29794,7 +29820,7 @@ function va(n, o) {
   if (!ouvert) { HOTE.hidden = false; document.body.classList.add('tm-on', 'dp-lock'); taire(); profPause(); }
   dessine();
 }
-function retour() { PILE.pop(); if (PILE.length) dessine(); else ferme(); }
+function retour() { const f = RAC.querySelector('.feu'); if (f) return f.remove(); PILE.pop(); if (PILE.length) dessine(); else ferme(); }
 function ferme(p) {
   PILE = []; HOTE.hidden = true; RAC.getElementById('app').innerHTML = ''; RAC.querySelectorAll('.file').forEach(f => f.remove());
   document.body.classList.remove('tm-on'); if (!document.querySelector('.dp-ov')) document.body.classList.remove('dp-lock');
@@ -30638,11 +30664,11 @@ LIBRES.forEach(i => { if (!PAR[i]) console.error('pièce inconnue', i); });
 
 const toutFini = () => paliersFaits() >= FAMS.length * 9;
 const aMoi = p => p.r === 'libre' || !!E.inv[p.id] || (p.r === 'pack' && E.packs.includes(p.pack)) || (!!p.fam && E.cpt[p.fam] >= p.s) || (!!p.eclat && E.ecl >= 3) || (!!p.fin && toutFini());
-/* les pièces d'un tiroir ; ce qui sera vendu un jour ne se montre pas tant que rien n'est en vente (TM_VENTE) */
+/* les pièces d'un tiroir ; celles des packs ne se montrent que si la vitrine est ouverte (TM_VENTE) */
 const de = k => PIECES.filter(p => p.k === k && (TM_VENTE || p.r !== 'pack' || aMoi(p)));
 const pid = (k, v) => k + ':' + v;
 /* ═══════ L'ÉTAT, ET LES VRAIS COMPTEURS ═══════
-   gms_mondes : {premier : pas encore de Médi ; bienv : les trois coffres attendent ; st : ce qu'il porte ; inv : les pièces gagnées ;
+   gms_mondes : {premier : pas encore de Médi ; bienv : les trois coffres attendent ; st : ce qu'il porte ; inv : les pièces gagnées ; packs : les packs pris à la vitrine (achats d'essai) ;
      ecl : éclats de La Foudre ; cpt : les six compteurs (ils ne baissent jamais) ; att : paliers à ouvrir ;
      t : la tournée {n, j : étapes gagnées, vj : étapes déjà montrées, jour : dernière étape, pris : ce que chaque boîte a donné} ;
      pb : badges montrés ; npar : vidéos partagées à Médi ; joue : dernier jour joué ; graines : fiches d'exemple, jamais comptées} */
@@ -30656,6 +30682,7 @@ function propreE(o) {
   const e = neufE(), s = o.st, t = o.t && typeof o.t === 'object' ? o.t : {};
   e.premier = !!o.premier; e.bienv = o.bienv ? 1 : 0; e.migre = o.migre ? 1 : 0; e.vu = o.vu ? 1 : 0; e.npar = ent(o.npar); e.ecl = ent(o.ecl, 3);
   if (o.inv && typeof o.inv === 'object') Object.keys(o.inv).forEach(i => { if (PAR[i] && o.inv[i]) e.inv[i] = 1; });
+  if (Array.isArray(o.packs)) e.packs = o.packs.filter((i, k, a) => (COFFRET(i) || PAYANTS.includes(i)) && a.indexOf(i) === k);
   FAMS.forEach(f => { e.cpt[f.k] = ent(o.cpt[f.k]); });
   if (Array.isArray(o.att)) e.att = o.att.filter((i, k, a) => PAR[i] && a.indexOf(i) === k).slice(0, 60);
   const jr = v => /^\d{4}-\d\d-\d\d$/.test(v || '') ? v : '';
@@ -30975,7 +31002,7 @@ const etq = p => `<span class="rt r-${p.r}">${PIC()}${ROUTE[p.r]}</span>`;
 const ptR = p => aMoi(p) ? '' : PIC('pt r-' + p.r);
 /* la carte d'une pièce : son nom, sa phrase, comment on l'a */
 function carte(p, ph) { if (!p) return ''; const a = aMoi(p), D = defi(p);
-  return `<h2>${p.n}</h2>${ph || p.mot ? `<p>${ph || p.mot}</p>` : ''}${a ? '' : `<div class="g">${etq(p)}${D ? `<button class="lk df" data-va="${p.eclat ? 'tournee' : 'defis'}" data-id="${p.leg ? 'leg:' + p.leg : p.id}">${D[0]}<b>${mille(D[1])} / ${mille(D[2])}</b></button>` : p.r === 'cadeau' ? `<button class="lk" data-va="tournee">Dans une boîte de ta tournée</button>` : ''}</div>`}`; }
+  return `<h2>${p.n}</h2>${ph || p.mot ? `<p>${ph || p.mot}</p>` : ''}${a ? '' : `<div class="g">${etq(p)}${D ? `<button class="lk df" data-va="${p.eclat ? 'tournee' : 'defis'}" data-id="${p.leg ? 'leg:' + p.leg : p.id}">${D[0]}<b>${mille(D[1])} / ${mille(D[2])}</b></button>` : p.r === 'cadeau' ? `<button class="lk" data-va="tournee">Dans une boîte de ta tournée</button>` : p.r === 'pack' && LOT(p.pack) ? `<button class="lk" data-va="pack" data-id="${p.pack}">${LOT(p.pack).nom} · ${LOT(p.pack).prix}</button>` : ''}</div>`}`; }
 const RANG = ['exploit', 'cadeau', 'pack'];
 const ordre = k => { const L = de(k).filter(p => !(p.rien && (k === 'mat' || k === 'leg'))); return L.filter(aMoi).concat(L.filter(p => !aMoi(p)).sort((a, b) => RANG.indexOf(a.r) - RANG.indexOf(b.r) || (a.s || 2e3) - (b.s || 2e3))); };
 const pleine = k => de(k).filter(p => !p.rien);
@@ -30987,7 +31014,7 @@ const TROU = `<svg class="vg" viewBox="-2 -8 222 232" aria-hidden="true"><g tran
 function persB(el, o) {
   const coin = s => `<svg class="coin" style="${s}" viewBox="0 0 38 38" aria-hidden="true"><path d="M0 27V26A26 26 0 0 1 26 0H38V9H27A18 18 0 0 0 9 27V38H0Z"/><circle cx="31" cy="4.500" r="2"/><circle cx="4.500" cy="31" r="2"/></svg>`;
   if (o && o.ess) { const p = PAR[o.ess], i = TIROIRS.findIndex(t => t[2].some(g => g[0] === p.k)); _tir = i; if (TIROIRS[i][2].length > 1) _sous[TIROIRS[i][0]] = p.k; }
-  el.className += ' pb'; el.innerHTML = `<div class="cou"><div class="sc"></div>${coin('left:0;top:0')}${coin('right:0;top:0;transform:scaleX(-1)')}</div><div class="haut">${rond('ret', 'ret', 'Retour')}<span class="pl"></span>${rond('ann', 'ann', 'Annuler')}${rond('has', 'de', 'Au hasard')}<button class="bt or pt" data-a="fin">Terminé</button></div><div class="fic omb"></div>
+  el.className += ' pb'; el.innerHTML = `<div class="cou"><div class="sc"></div>${coin('left:0;top:0')}${coin('right:0;top:0;transform:scaleX(-1)')}</div><div class="haut">${rond('ret', 'ret', 'Retour')}<span class="pl"></span>${rond('ann', 'ann', 'Annuler')}${rond('has', 'de', 'Au hasard')}<button class="bt or pt" data-a="fin">Terminé</button></div><div class="fic omb"></div>${TM_VENTE ? `<div class="vtz"><button class="vtp" data-va="vitrine">${banne}<b>Vitrine</b></button></div>` : ''}
    <div class="cor"><i class="cha" style="left:56px"></i><i class="cha" style="right:56px"></i><div class="tir">${TIROIRS.map(([id, n, G]) => `<section data-t="${id}"><div class="eti"><span></span></div>${G.length > 1 ? `<div class="sst" role="tablist">${G.map(g => `<button data-s="${g[0]}">${g[1]}</button>`).join('')}</div><p class="rgle"></p>` : ''}<div class="mou"></div></section>`).join('')}</div><div class="poig" role="tablist"><i class="loq"></i>${TIROIRS.map(([id, n], i) => `<button data-i="${i}" role="tab"><span class="vv"></span><b>${n}</b></button>`).join('')}</div></div>`;
   const pt = innerHeight < 700, m = new Monde($('.sc', el), E.st, {sol: pt ? .76 : .7, k: pt ? .7 : .84}), F = $('.fic', el), T = $('.tir', el), W = () => T.children[1].offsetLeft - T.children[0].offsetLeft;
   const P = new Porte(m, (p, ph) => { F.innerHTML = carte(p, ph); marque(); poig(); $('[data-a=ann]', el).disabled = !P.pile.length && !P.ess; });
@@ -30998,7 +31025,7 @@ function persB(el, o) {
     else if (id === 'dec') h = vignette(PAR['dec:' + v.dec], v); else { vide = !n[id]; h = `<img class="vg" src="${garde('p' + id + ':' + (n[id] || VIDE[id]) + (vide ? 'x' : ''), () => svgPiece(id, n[id] || VIDE[id], 220, {creux: vide}))}" alt="">`; }
     q.innerHTML = h; q.classList.toggle('vide', !!vide); }); };
   const place = p => { const k = p.k, a = aMoi(p), v = vignette(p, P.st); if (p.rien || k === 'dec') return v; if (k === 'leg' || k === 'aura' || k === 'eye') return `<span class="${a ? '' : 'gh'}">${v}</span>`; const trou = ['col', 'mat', 'mot'].includes(k) ? TROU : `<img class="vg" src="${garde('p' + p.id + 'x', () => svgPiece(k, p.v, 220, {creux: 1}))}" alt="">`; return `<span class="fo">${trou}</span>${a ? v : `<span class="gh">${v}</span>`}`; };
-  const rempli = (s, force) => { if (s.dataset.ok && !force) return; s.dataset.ok = 1; const t = TIROIRS.find(q => q[0] === s.dataset.t), k = t[2].length > 1 ? _sous[t[0]] : t[2][0][0], g = t[2].find(q => q[0] === k), L = pleine(k); $('.eti span', s).innerHTML = `${g[1]}<i>${L.filter(aMoi).length} / ${L.length}</i>`; if (t[2].length > 1) { $$('.sst button', s).forEach(b => b.classList.toggle('on', b.dataset.s === k)); $('.rgle', s).textContent = g[2] || ''; } $('.mou', s).innerHTML = ordre(k).map(p => `<button class="tro ${k === 'dec' ? 'd' : ''} ${aMoi(p) ? '' : 'non'} r-${p.r}" data-p="${p.id}" aria-label="${p.n}">${place(p)}${ptR(p)}</button>`).join(''); marque(); };
+  const rempli = (s, force) => { if (s.dataset.ok && !force) return; s.dataset.ok = 1; const t = TIROIRS.find(q => q[0] === s.dataset.t), k = t[2].length > 1 ? _sous[t[0]] : t[2][0][0], g = t[2].find(q => q[0] === k), L = pleine(k); $('.eti span', s).innerHTML = `${g[1]}<i>${L.filter(aMoi).length} / ${L.length}</i>`; if (t[2].length > 1) { $$('.sst button', s).forEach(b => b.classList.toggle('on', b.dataset.s === k)); $('.rgle', s).textContent = g[2] || ''; } $('.mou', s).innerHTML = ordre(k).map(p => `<button class="tro ${k === 'dec' ? 'd' : ''} ${aMoi(p) ? '' : 'non'} r-${p.r}" data-p="${p.id}" aria-label="${p.n}">${place(p)}${ptR(p)}</button>`).join('') + (TM_VENTE && L.some(p => p.r === 'pack') ? `<button class="vtl" data-va="vitrine">${banne}<b>La vitrine</b><span>${PAYANTS.length} mondes, ${COFFRETS.length} costumes</span></button>` : ''); marque(); };
   const quitte = () => { if (P.ess) { P.ess = null; m.set(P.st); marque(); poig(); } F.innerHTML = ''; };
   const allume = () => { $$('.poig button', el).forEach((b, i) => { b.classList.toggle('on', i === _tir); b.setAttribute('aria-selected', i === _tir); }); $('.loq', el).style.transform = `translateX(${_tir * 100}%)`; };
   let pret = false; const voit = () => { const i = Math.max(0, Math.min(5, Math.round(T.scrollLeft / W()))); [i, i + 1, i - 1].forEach(j => { const s = T.children[j]; if (s) rempli(s); }); if (i !== _tir && pret) { _tir = i; vibre(8); quitte(); allume(); } };
@@ -31162,6 +31189,59 @@ function salle(el, o) {
 }
 
 ECR.salle = salle;
+/* ═══════ LA VITRINE ET SES PACKS ═══════
+   Un pack = un monde (son décor, son habitant, sept pièces) ou un costume (trois pièces). On voit tout avant, rien au hasard.
+   ACHATS D'ESSAI (mode test) : la fenêtre dit que rien n'est payé, les prix sont des exemples, et un pack se rend pour recommencer.
+   « L'offrir » (dans la maquette) attend les vrais achats : il faut le serveur. */
+const LOT = id => { const k = PACK(id); if (k && PAYANTS.includes(id)) return Object.assign({prix: '1,99 €', genre: 'monde'}, k); const c = COFFRET(id); return c && Object.assign({hab: c.nom, genre: 'costume'}, c); };
+const aLot = k => E.packs.includes(k.id);
+const chez = d => aMoi(PAR['dec:' + d]) ? d : E.st.dec;   // un costume ne donne pas le décor où il pose
+/* tout porter : ses pièces sur ton Médi, qui garde sa couleur ; puis on le voit sur ton Profil */
+function porteLot(k) { E.st = Object.assign({}, E.st, k.st, {leg: '', col: E.st.col, col2: E.st.col2, mat: k.st.mat || '', mot: k.st.mat ? '' : E.st.mot, dec: chez(k.st.dec)}); if (k.genre === 'costume') E.st.eye = aMoi(PAR['eye:' + k.st.eye]) ? k.st.eye : 'cl'; sauve(); tabMedi(); ferme(); if (curView !== 'plus') go('plus'); }
+const banne = (() => { let s = ''; for (let i = 0; i < 9; i++) s += `<path d="M${i * 48} 0H${i * 48 + 48}V46a24 22 0 0 1 -48 0Z" fill="${i % 2 ? '#f6f1ea' : '#ff8a2a'}"/>`; return `<svg class="ban" viewBox="0 0 432 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52H432V72H0Z" fill="#000" opacity=".22"/>${s}<path d="M0 0H432V9H0Z" fill="#000" opacity=".16"/></svg>`; })();
+
+ECR.vitrine = function (el) {
+  el.className += ' vit'; const c = (id, cl) => { const k = LOT(id); return `<button class="vi ${cl}" data-id="${k.id}">${affiche(k.st, {sol: cl === 'cof' ? .78 : cl === 'lar' ? .93 : .72, k: cl === 'cof' ? 1.02 : cl === 'lar' ? .8 : 1})}<span class="tx omb"><b>${k.nom}</b><span>${k.ids.length} pièces</span></span><span class="tk">${aLot(k) ? 'À toi' : k.prix}</span></button>`; };
+  el.innerHTML = `<div class="haut" style="position:fixed">${rond('ret', 'ret', 'Retour')}</div>${banne}<div class="vin"><div class="t"><h1>La vitrine</h1><p>Ce que tu vois est ce qu’il y a dedans.</p></div><h2>Les costumes</h2><div class="ran">${COFFRETS.map(k => c(k.id, 'cof')).join('')}<i class="et"></i></div><h2>Les mondes</h2><div class="ran d">${PAYANTS.slice(0, 2).map(i => c(i, 'leg')).join('')}<i class="et"></i></div><div class="ran d">${PAYANTS.slice(2, 4).map(i => c(i, 'leg')).join('')}<i class="et"></i></div><div class="ran u">${c(PAYANTS[4], 'lar')}<i class="et"></i></div><p class="pt">Mode test : prix d’exemple, rien n’est payé. Les légendes et les autres mondes ne s’achètent pas, ils se débloquent en jouant.</p></div>`;
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) return retour(); va('pack', {id: b.dataset.id}); };
+};
+
+/* un pack : on touche chaque pièce, on l'essaie sur son habitant ou sur ton Médi */
+ECR.pack = function (el, o) {
+  const k = LOT(o.id); el.className += ' pk'; let moi = false, seul = null;
+  el.innerHTML = `<div class="sc"></div><div class="voile" style="height:60%"></div><div class="haut">${rond('ret', 'ret', 'Retour')}<span class="pl"></span><div class="sur"><button data-m="0" class="on">Sur ${k.hab}</button><button data-m="1">Sur le tien</button></div></div><div class="b"><h1 class="omb">${k.nom}</h1><p class="omb"></p><div class="pi">${k.ids.map(i => `<button class="tu ${i[0] === 'd' ? 'd' : ''}" data-p="${i}" aria-label="${PAR[i].n}">${vignette(PAR[i], k.st)}</button>`).join('')}</div><div class="cta"></div><p class="nb"></p></div>`;
+  const m = new Monde($('.sc', el), k.st, {sol: innerHeight < 700 ? .5 : .56, k: 1.1 * (innerHeight < 700 ? .86 : 1)}), Tx = $('.b>p', el);
+  const st = () => { const base = moi ? Object.assign({}, E.st) : null; if (!seul) return moi ? Object.assign(base, k.st, {leg: '', col: E.st.col, mat: k.st.mat || E.st.mat, mot: E.st.mot}) : k.st; const p = PAR[seul], s = moi ? base : Object.assign({}, ST0, {col: k.st.col, dec: k.st.dec}); return poser(s, p); };
+  const dit = g => { m.set(st(), {geste: g}); Tx.innerHTML = seul ? `<b style="font-weight:700">${PAR[seul].n}.</b> ${PAR[seul].mot}` : k.genre === 'monde' ? `${k.hab}. ${k.mot}` : k.mot; $$('.pi .tu', el).forEach(b => b.classList.toggle('on', b.dataset.p === seul)); $$('.sur button', el).forEach(b => b.classList.toggle('on', !!+b.dataset.m === moi)); };
+  const cta = () => { const a = aLot(k); $('.cta', el).innerHTML = a ? '<button class="bt or" data-a="tout">Tout porter</button><button class="bt so" data-a="rend">Le rendre</button>' : `<button class="bt or" data-a="ach">Le prendre · ${k.prix}</button>`; $('.nb', el).textContent = a ? 'C’est à toi. Le rendre : en mode test seulement.' : 'Prix d’exemple. Un seul paiement, à toi pour toujours.'; };
+  el.onclick = e => {
+    const b = e.target.closest('button'); if (!b) { if (e.target.classList.contains('feu')) return e.target.remove(); if (e.target.closest('.sc')) m.pouvoir(); return; } const d = b.dataset;
+    if (d.p) { seul = seul === d.p ? null : d.p; vibre(12); return dit(seul ? GESTE[PAR[seul].k] : 'saut'); } if (d.m) { moi = !!+d.m; return dit('tour'); }
+    if (d.a === 'ret') return retour(); if (d.a === 'tout') return porteLot(k);
+    if (d.a === 'rend') { E.packs = E.packs.filter(i => i !== k.id); habille(); sauve(); tabMedi(); vibre(12); return cta(); }
+    if (d.a === 'ach') { const f = document.createElement('div'); f.className = 'feu'; f.innerHTML = `<div role="dialog" aria-label="${k.nom}"><h2>${k.nom}</h2><p>Ici s’ouvrira la fenêtre du Play Store. En mode test, rien n’est payé.</p><div class="px"><span>${k.ids.length} pièces, un seul paiement</span><span>${k.prix}</span></div><button class="bt or" data-a="ok">Faire comme si</button><button class="bt nu" data-a="non">Non merci</button></div>`; el.appendChild(f); mesure('pack_voir', k.id); }
+    if (d.a === 'non') $('.feu', el).remove(); if (d.a === 'ok') { if (!aLot(k)) E.packs.push(k.id); sauve(); mesure('pack_essai', k.id); va('deballe', {id: k.id}); }
+  };
+  cta(); dit('entre');
+};
+
+/* le pack arrive : le décor se lève, puis chaque pièce tombe sur Médi */
+ECR.deballe = function (el, o) {
+  const k = LOT(o.id), fin = k.st; el.className += ' ouv';
+  el.innerHTML = `<div class="sc"></div><div class="voile"></div><div class="nom omb"></div><div class="rg p${k.ids.length}">${k.ids.map(i => `<span data-p="${i}">${vignette(PAR[i], fin)}</span>`).join('')}</div><div class="fin"></div>`;
+  let st = Object.assign({}, ST0, {col: E.st.col, eye: 'ro', dec: 'loge'}), vite = false; const m = new Monde($('.sc', el), st, {sol: .62, k: 1.12}), N = $('.nom', el);
+  const nom = (a, b) => { N.innerHTML = `<b>${a}</b>${b ? `<i>${b}</i>` : ''}`; }, att = ms => pause(vite ? 30 : ms); el.addEventListener('pointerdown', e => { if (!e.target.closest('button')) vite = true; });   // un toucher : on passe
+  (async () => {
+    nom(k.nom, k.ids.length + ' pièces rien qu’à toi.'); m.geste('entre'); await att(1300);
+    const O = ['dec', 'mat', 'mot', 'out', 'acc', 'hat', 'eye', 'aura'].map(c => k.ids.find(i => i.startsWith(c + ':'))).filter(Boolean);
+    for (const i of O) { if (!el.isConnected) return; const p = PAR[i];
+      if (!vite && !CALME && ['hat', 'out', 'acc'].includes(p.k)) { const t = document.createElement('div'); t.className = 'tombe'; t.innerHTML = vignette(p, st); el.appendChild(t); const y = {hat: .36, out: .68, acc: .6}[p.k] * m.m + m.solY - m.m * .853 - 95; await t.animate([{transform: 'translateY(-240px) rotate(-30deg) scale(1.1)'}, {transform: `translateY(${y}px) rotate(0) scale(1)`}], {duration: 330, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards'}).finished.catch(() => 0); t.remove(); if (!el.isConnected) return; }
+      st = Object.assign({}, st, {[p.k]: p.v}); m.set(st, {geste: p.k === 'eye' || p.k === 'hat' ? 'hop' : GESTE[p.k]}); vibre(22); const c = $(`.rg [data-p="${i}"]`, el); if (c) c.classList.add('on'); nom(p.n, p.mot); await att(p.k === 'dec' ? 1500 : 1050); }
+    if (!el.isConnected) return; m.set(fin, {geste: 'saut'}); nom(k.nom, 'Tout est dans ta collection.');
+    const F = $('.fin', el); F.innerHTML = '<button class="bt or" data-a="por">Tout porter</button><button class="bt so" data-a="hab">Choisir</button>'; F.classList.add('on');
+  })();
+  el.onclick = e => { const a = (e.target.closest('[data-a]') || {dataset: {}}).dataset.a; if (a === 'hab') va('persB'); if (a === 'por') porteLot(k); };
+};
 /* ═══════ LE DÉCOR DE BASE : un fond tout simple, éclairé, qui prend la couleur de ton Médi. Tout le monde commence là. ═══════ */
 const teinte = (st, k = .6) => mix(enLeg(st).col || '#ff8a2a', '#1a1424', k);
 
@@ -31374,7 +31454,7 @@ window.tmInit = function () {
 /* une sauvegarde restaurée, ou le même compte sur un autre téléphone : on réunit, rien de gagné ne se perd */
 function reunit(o, look) {
   const s = propreE(o); if (!s) return; const a = E.t.n * 100 + E.t.j, b = s.t.n * 100 + s.t.j;
-  Object.assign(E.inv, s.inv); FAMS.forEach(f => { E.cpt[f.k] = Math.max(E.cpt[f.k], s.cpt[f.k]); }); E.ecl = Math.max(E.ecl, s.ecl); E.npar = Math.max(E.npar, s.npar); if (s.joue > E.joue) E.joue = s.joue; if (b > a) E.t = s.t;
+  Object.assign(E.inv, s.inv); E.packs = [...new Set(E.packs.concat(s.packs))]; FAMS.forEach(f => { E.cpt[f.k] = Math.max(E.cpt[f.k], s.cpt[f.k]); }); E.ecl = Math.max(E.ecl, s.ecl); E.npar = Math.max(E.npar, s.npar); if (s.joue > E.joue) E.joue = s.joue; if (b > a) E.t = s.t;
   if (s.graines) E.graines = [...new Set((E.graines || []).concat(s.graines))]; if (!s.premier && (E.premier || look)) { E.st = s.st; E.pb = s.pb; E.bienv = s.bienv; E.premier = false; } E.vu = E.vu || s.vu;
   E.att = E.att.filter(i => look ? s.att.includes(i) || !aMoi(PAR[i]) : true); habille(); ecris(); tabMedi(); if (curView === 'plus' && !PILE.length && !PROF.arr) renderPlus();
 }
