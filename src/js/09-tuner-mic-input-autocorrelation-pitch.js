@@ -88,16 +88,17 @@ function tnTrack(buf, sr, now) {
   // une corde aiguë jouée après une grave encore forte ne fait pas monter le volume : on l'entend au spectre, quand de
   // nouvelles harmoniques apparaissent en ~0,15 s
   const S = tnF.sp; S.push(A); if (S.length > 4) S.shift();
-  if (!calm && now - tnF.onsetT > 450 && S.length === 4 && tnRise(A, S[0]) > TN_RISE) { tnF.bg = S[0]; tnF.soft = now; tnF.onsetT = now - 100; tnF.pk = rms; tnF.votes = []; tnF.ons = tnF.ons.filter(t => now - t < 2500).concat(now); }
+  if (!calm && now - tnF.onsetT > 450 && S.length === 4 && tnRise(A, S[0]) > TN_RISE) { tnF.bg = S[0]; tnF.soft = now; tnF.onsetT = now - 100; tnF.pk0 = tnF.pk; tnF.pk = rms; tnF.votes = []; tnF.ons = tnF.ons.filter(t => now - t < 2500).concat(now); }
   const dt = now - tnF.onsetT; tnF.last = A;
   if (dt < 90) return 'wait';   // le claquement du médiator
   // fin de note (main qui étouffe, caisse qui résonne) : plus rien à apprendre
   if (dt > 600 && rms < .1 * tnF.pk) return 'wait';
   // 1. la corde
   if (!calm && (dt < TN_WIN || !tnF.fl || now - tnF.okAt > 250)) {
-    let f = yinPitch(buf, sr);
-    if (f && tnQ < .2) {
-      f = tnFold(A, dt < 1200 ? tnF.bg : null, f, tnF.fl);
+    let f = yinPitch(buf, sr); if (tnQ >= .2) f = null;
+    if (f) f = tnFold(A, dt < 1200 ? tnF.bg : null, f, tnF.fl);
+    if (tnF.fl && tnF.bg && dt < 1200 && (!f ? !tnF.soft || rms > TA_LV * tnF.pk0 : Math.abs(f / tnF.fl - 1) < .03)) f = tnAutre(A, tnF.bg, tnF.fl, dt < TA_BT, !f && tnF.soft) || f;
+    if (f) {
       const g = tnFine(A, f, .012); if (g) f = g.f;
       const v = tnF.votes; v.push(f); if (v.length > 6) v.shift();
       const same = v.filter(x => Math.abs(x / f - 1) < .02).length, far = !tnF.fl || Math.abs(f / tnF.fl - 1) > .025;
@@ -172,11 +173,40 @@ function tnFold(A, bg, f, fl) {
   const near = x => Math.abs(1200 * Math.log2(x / closestString(x).freq)) < 80, own = fl && Math.abs(f / fl - 1) < .03;
   for (const k of [4, 3, 2]) {
     if (f * k > 420 || near(f) && !near(f * k)) continue;
-    if (own && !(H[2 * k - 1] > .027 * H[k - 1])) continue;   // une seule harmonique qui gonfle : la corde qui « bat », pas une autre corde
+    if (own && !(H[2 * k - 1] > Math.max(.027 * H[k - 1], ...H.filter((v, i) => (i + 1) % k)))) continue;   // une seule harmonique qui gonfle : la corde qui « bat », pas une autre corde
     const seuil = fl && Math.abs(f * k / fl - 1) < .03 ? .6 : own ? TS_OWN : TS_S;
-    if (H.reduce((s, v, i) => (i + 1) % k ? s : s + v, 0) > seuil * all) return f * k;
+    // (la corde suivie, plus le « boum » de la caisse une octave dessous : le boum ne compte pas)
+    const bm = seuil === .6 && f > TA_B0 && f < TA_B1 ? H[0] : 0;
+    if (H.reduce((s, v, i) => (i + 1) % k ? s : s + v, 0) > seuil * (all - bm)) return f * k;
   }
   return f;
+}
+// Le La joué pendant que le Mi grave sonne encore fort (ou l'inverse) : YIN reste sur l'ancienne corde. On retire donc
+// du son ce qui sonnait avant le coup, puis les harmoniques de l'ancienne corde : si ce qui reste est une vraie corde
+// (au moins trois harmoniques), c'est elle qu'on vient de jouer.
+const TA_MIN = .4, TA_BT = 350, TA_LV = .2, TA_EXP = .6, TA_N = 3, TA_B0 = 88, TA_B1 = 118;
+function tnAutre(A, bg, fl, boum, sur) {
+  const df = tnS.df, n = A.length; if (!bg || bg.length !== n) return 0;
+  const D = new Float32Array(n), lo = Math.floor(70 / df); let all = 0, res = 0;
+  for (let i = lo; i < n; i++) { D[i] = Math.max(0, A[i] - TS_BG * bg[i]); all += D[i] * D[i]; }
+  for (let h = 1; ; h++) { const p = fl * h / df, w = 13 / df; if (p - w >= n) break; for (let i = Math.max(0, Math.floor(p - w)); i <= p + w && i < n; i++) D[i] = 0; }
+  if (boum) for (let i = Math.floor(TA_B0 / df); i <= TA_B1 / df; i++) D[i] = 0;   // le « boum » de la caisse (~100 Hz) n'est pas une corde
+  let mx = 0; for (let i = lo; i < n; i++) { res += D[i] * D[i]; if (D[i] > mx) mx = D[i]; }
+  if (!all || res < TA_MIN * all) return 0;
+  const vieux = closestString(fl).si; let best = 0, bf = 0;
+  for (const t of tunerTargets()) {
+    if (t.si === vieux) continue;
+    for (let c = -150; c <= 150; c += 10) {
+      const f = t.freq * Math.pow(2, c / 1200); let e = 0, k = 0;
+      for (let h = 1; h <= 8; h++) {
+        const p = f * h / df, w = Math.max(6 / df, p * .004); if (p + w >= n) break;
+        let a = 0; for (let i = Math.floor(p - w); i <= p + w; i++) { e += D[i] * D[i]; if (D[i] > a) a = D[i]; }
+        if (a > mx * .1 && h < 7) k++;
+      }
+      if (k >= TA_N && e > best) { best = e; bf = f; }
+    }
+  }
+  return best > (sur ? .8 : TA_EXP) * res ? bf : 0;
 }
 // mesure fine autour de f : chaque harmonique donne son avis (sommet interpolé / rang), pondéré ; les avis isolés sont
 // écartés. e = part du son expliquée par cette corde.
@@ -322,11 +352,12 @@ function tnPoint(cents) {   // aiguille et Médi penchent ensemble ; la zone cla
 // 02/12 nuit, comme Guitar Tuna : après ~2 s sans note, l'affichage se vide et « juste » doit être regagné
 // (sinon une corde rejouée à −12 restait « juste » sur la lancée de la précédente)
 function tnIdle(now) {
-  if (!tn.shown || now - tn.lastT < 2000) return;
-  tn.shown = false; tn.ok = -1; tn.okT = 0; tn.outT = 0;
-  tnNote('');
-  tn.goal = 0;
+  const n = $('tn-note'), dt = now - tn.lastT;
+  if (tn.shown && dt > 2000) { tn.shown = false; tn.ok = -1; tn.okT = 0; if (n) n.classList.add('old'); tnZone(false); }
+  // (22/12, Lucas : « une fois accordé, on ne sait plus où on en est ») la dernière mesure reste, pâle, avec l'aiguille
+  else if (!tn.shown && tn.noteH && dt > 9000) { tnNote(''); tn.goal = 0; }
 }
+function tnZone(ok) { const z = $('tn-zone'); if (z) z.classList.toggle('ok', ok); }
 // (le texte n'est réécrit que s'il change)
 function tnNote(h) { const n = $('tn-note'); if (n && tn.noteH !== h) { tn.noteH = h; n.innerHTML = h; } }
 function renderTunerReading(freq) {
@@ -392,17 +423,25 @@ function renderTunerReading(freq) {
   // ±TN_IN pendant TN_OKMS ; elle y reste ensuite jusqu'à ±TN_OUT, en montrant toujours de quel côté on est.
   if (!tn.done) tn.done = new Set();
   if (tn.okS !== str.si) { tn.okS = str.si; tn.okT = 0; tn.badT = 0; tn.ok = -1; tn.fastT = now + 250; }
-  if (tn.pos == null || !tn.shown) { tn.pos = tn.pos || 0; tn.vel = 0; tn.fastT = now + 250; }
+  if (tn.pos == null || !tn.shown) { tn.pos = tn.pos || 0; tn.vel = 0; tn.fastT = now + 250; const n = $('tn-note'); if (n) n.classList.remove('old'); }
   tn.goal = goal; tn.shown = true;
   const shown = Math.round(tn.pos), wasOk = tn.ok === str.si, arrive = Math.abs(goal) <= (wasOk ? TN_OUT : TN_IN) || Math.abs(goal - tn.pos) < 3;
   if (Math.abs(tn.pos) <= (wasOk ? TN_OUT : TN_IN) && arrive) { if (!tn.okT) tn.okT = now; if (now - tn.okT >= TN_OKMS) tn.ok = str.si; }
   else { tn.okT = 0; if (Math.abs(tn.pos) > TN_OUT) tn.ok = -1; }
   const inTune = tn.ok === str.si, num = (shown > 0 ? '+' : shown < 0 ? '−' : '') + Math.abs(shown);
-  tnNote(`<span class="tn-n${inTune ? ' ok' : ''}">${name}</span><span class="tn-s">${sub}<b class="${inTune ? '' : 'c'}">${inTune ? `juste <i class="tn-c">${num}</i>` : num}</b></span>`);
-  // une corde est fêtée UNE fois ; à nouveau seulement si elle est repartie nettement fausse (plus de 20 cents
-  // pendant 0,5 s : on l'a désaccordée), pas à chaque coup de médiator ni en changeant de corde.
+  // le chiffre garde sa place et sa taille : « juste » s'ajoute à côté, il ne le remplace pas
+  tnNote(`<span class="tn-n${inTune ? ' ok' : ''}">${name}</span><span class="tn-s">${sub ? `<span>${sub}</span>` : ''}<b class="c">${num}</b>${inTune ? '<i>juste</i>' : ''}</span>`);
+  tnZone(inTune);
+  // Une corde est fêtée la première fois, puis à nouveau quand on la VÉRIFIE (22/12, demande de Lucas) : elle redevient
+  // juste, ou on la rejoue après plus de 2,5 s sans coup. Jamais deux fois en moins de 4 s (« plusieurs bravos »).
   if (inTune) {
-    if (!tn.done.has(str.si)) { tn.done.add(str.si); tnJuste(str.si); }
+    const w = tn.winS === str.si ? now - tn.winAt : 1e9, o = tnF.ons[tnF.ons.length - 1] || 0;
+    const verif = !wasOk || (!tnF.soft && tnF.ons.length === 1 && o > tn.winAt && now - o > 350);
+    if (!tn.done.has(str.si) || (verif && w > 4000)) { tn.done.add(str.si); tn.winS = str.si; tn.winAt = now; tnJuste(str.si); }
+    else if (w > 2200 && !tn.helpK) {   // la fête est passée : où en est-on ?
+      tn.pile = Math.abs(shown) <= (tn.pile ? 5 : 3);
+      tnSay(tn.pile ? 'Juste, pile dessus.' : `C’est juste, un poil trop ${shown > 0 ? 'haut' : 'bas'}.`, 'contente', 'breathe');
+    }
   } else {
     if (Math.abs(shown) > 20) { if (!tn.badT) tn.badT = now; if (now - tn.badT > 500 && tn.done.has(str.si)) { tn.done.delete(str.si); tn.tuned.delete(str.si); renderTunerStrings(); } } else tn.badT = 0;
     if (tn.vel && Math.abs(tn.goal - tn.pos) > 6) return;   // l'aiguille est en route : le conseil attend qu'elle arrive
