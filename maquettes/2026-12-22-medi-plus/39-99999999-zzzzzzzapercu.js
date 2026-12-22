@@ -29,10 +29,10 @@ async function apSet(o) {   // le carnet et l'abonnement de la scène
   document.querySelectorAll('.dp-ov').forEach(x => x.remove()); document.body.classList.remove('dp-lock'); plsHide(); try { shvClose(); } catch (e) {} try { fpPopClose(); } catch (e) {} try { createAskClose(true); } catch (e) {} const sp = $('sh-pop'); if (sp) sp.classList.remove('on');
   for (let i = 0; i < 5; i++) if (document.body.classList.contains('tm-on')) { gmBack(true); await new Promise(r => setTimeout(r, 60)); }
   document.querySelectorAll('.ap-nt').forEach(x => x.remove());
-  Object.assign(PLS, {plan: 'free', form: 'an', bf: 0, bp: {}, non: {}, carte: '', go: null, rem: null, offre: 0, jr: 7, back: null, kind: null}, o.pls || {});
+  Object.assign(PLS, {plan: 'free', form: 'an', bf: 0, bp: {}, non: {}, carte: '', go: null, rem: null, offre: 0, neuf: 0, cad: 0, jr: 7, back: null, kind: null}, o.pls || {});
   for (const s of await DB.all('sheets')) await DB.del('sheets', s.id);
   const L = AP.pool.slice(0, o.n || 6).map(clone); const now = Date.now(); L.forEach((s, i) => { s.updatedAt = s.createdAt = now - i * 864e5; });
-  L[0].media = AP_P.slice(0, o.p || 0).map((q, i) => ({id: 'ap-' + i, mediaId: 'ap-m' + i, name: q[0], kind: 'audio', at: now - q[2] * 864e5 - 36e5, dur: q[1]}));
+  SB.s = null; L[0].media = AP_P.slice(0, o.p || 0).map((q, i) => ({id: 'ap-' + i, mediaId: 'ap-m' + i, name: q[0], kind: 'audio', at: now - q[2] * 864e5 - 36e5, dur: q[1]}));
   sheets.length = 0; for (const s of L) { sheets.push(s); await DB.put('sheets', s); }
   draft = null; cur = null; try { tmTest.cpt('fiches', 0); } catch (e) {}
 }
@@ -40,14 +40,16 @@ const AP_S = [
   ['Toujours là, sans insister', [
     ['Une pastille dans ton Profil', 'En haut, à côté de la molette', async () => { await apSet({n: 6}); go('plus'); }, 'Touche « Médi+ » en haut'],
     ['Une carte en haut des Réglages', 'Où tu en es, et la page Médi+', async () => { await apSet({n: 6}); go('plus'); setTimeout(pfSettings, 500); }, 'Touche la carte'],
-    ['La vitrine de Médi', 'Les 8 packs : à l’unité, ou compris', async () => { await apSet({n: 6}); go('plus'); setTimeout(() => tmTest.va('vitrine'), 500); }, 'Touche le bandeau, ou un pack']]],
+    ['La vitrine de Médi', 'Les 8 packs : à l’unité, ou avec Médi+ à vie', async () => { await apSet({n: 6}); go('plus'); setTimeout(() => tmTest.va('vitrine'), 500); }, 'Touche le bandeau, ou un pack']]],
   ['Quand le carnet se remplit', [
     ['Il reste 2 places', 'Mes fiches, à 8, 9 et 10 fiches', async () => { await apSet({n: 8}); go('home'); }, 'Touche la bulle de Médi'],
     ['La 11e fiche', 'Au moment où tu touches Créer', async () => { await apSet({n: 10}); go('home'); }, 'Touche « Créer »'],
+    ['La 11e fiche, dès le premier jour', 'À décider : un cadeau de bienvenue', async () => { await apSet({n: 10, pls: {neuf: 1}}); go('home'); }, 'Touche « Créer »', 1],
     ['La 3e prise d’une fiche', 'Au-dessus de Mes prises', async () => { await apSet({n: 6, p: 3}); apFiche(); }, 'Touche la bulle de Médi'],
     ['La 6e prise d’une fiche', 'Dans Modifier, quand tu enregistres', async () => { await apSet({n: 6, p: 5}); apEdit(); }, 'Enregistrer, puis Audio']]],
   ['Quand tu touches une option réservée', [
-    ['Partager ta vidéo', 'Le son amélioré, et sans ma signature', async () => { await apSet({n: 6, p: 3}); cur = sheets[0]; viewSheet(cur.id); setTimeout(() => shvOpen(), 500); }, 'Touche « Son » ou « Médi »']]],
+    ['Partager ta vidéo', 'Le son amélioré, et sans ma signature', async () => { await apSet({n: 6, p: 3}); cur = sheets[0]; viewSheet(cur.id); setTimeout(() => shvOpen(), 500); }, 'Touche « Son » ou « Médi »'],
+    ['Montrer une vidéo à tes amis', 'Le son est gratuit, la vidéo est dans Médi+', apVid, 'Touche « Privée », puis « Amis »', 1]]],
   ['Un mot de Médi, une fois', [
     ['7 jours joués', 'Une carte dans Mes fiches', async () => { await apSet({n: 6, pls: {carte: 'r1'}}); go('home'); }, 'Voir, ou la croix'],
     ['30 jours joués', 'Une offre dans ton Profil', async () => { await apSet({n: 7, pls: {carte: 'r5'}}); go('plus'); setTimeout(() => scrollTo({top: 330, behavior: 'smooth'}), 900); }, 'Descends un peu']]],
@@ -63,14 +65,37 @@ function apPlan() {
   plsHide(); let o = $('ap'); if (o) return o.classList.add('on');
   o = document.createElement('div'); o.id = 'ap'; let i = 0;
   o.innerHTML = `<div class="ap-b"><header>${plsMedi(76, 'contente', 'jump')}<h1>Où et quand on voit ${PLS_N}</h1><p>C’est ta vraie appli. Touche un moment, essaie-le, puis reviens ici avec « Plan ».</p></header>
-    ${AP_S.map(([t, L], g) => `<section><h2>${t}</h2><div class="ap-l">${L.map((x, k) => `<button type="button" onclick="apGo(${g},${k})"><i>${++i}</i><span><b>${x[0]}</b><small>${x[1]}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`).join('')}</div></section>`).join('')}
-    <section><h2>Où on ne le voit jamais</h2><p>À l’ouverture de l’appli, dans Découvrir, le Hub, l’accordeur et le métronome, et pendant que tu joues ou que tu t’enregistres. Une proposition par semaine au plus, et rien du tout les trois premiers jours.</p></section>
-    <section><h2>Ce qui a changé depuis que tu as validé</h2><ul><li>« Toute la loge » est devenu « les 8 packs de la vitrine compris ». Les légendes et les récompenses des défis se gagnent en jouant, elles ne s’achètent pas.</li><li>Le compteur « 8 sur 10 » à côté du titre n’a plus de place : il est dans la bulle.</li><li>La pastille est posée dans le nouveau Profil.</li></ul></section>
-    <section><h2>Simulé ici</h2><p>La fenêtre de Google, la pub (5 secondes), le micro et la caméra, tous les prix, la connexion. Les morceaux et les prises sont des exemples, les pochettes sont celles de Médi.</p></section></div>`;
+    ${AP_S.map(([t, L], g) => `<section><h2>${t}</h2><div class="ap-l">${L.map((x, k) => `<button type="button" onclick="apGo(${g},${k})"><i>${++i}</i><span><b>${x[0]}${x[4] ? '<em>Nouveau</em>' : ''}</b><small>${x[1]}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`).join('')}</div></section>`).join('')}
+    <section><h2>Où on ne le voit jamais</h2><p>À l’ouverture de l’appli, dans Découvrir, le Hub, l’accordeur et le métronome, et pendant que tu joues ou que tu t’enregistres. Une proposition par semaine au plus, et rien les trois premiers jours, sauf si tu touches à ta 11e fiche.</p></section>
+    <section><h2>Ce qui a changé ce soir</h2><ul><li>Les 8 packs de la vitrine sont compris avec Médi+ à vie seulement.</li><li>Nouvelle ligne : ce que tu montres à tes amis. Gratuit : 30 min de son. Médi+ : 3 h de son et 30 min de vidéo, 2 min par vidéo.</li><li>2,99 € par mois, 24,99 € par an. À 30 jours joués : la 1re année à 19,99 €.</li><li>Le bouton « Partager » de la vidéo ne bloque plus l’aperçu.</li></ul></section><section><h2>Et depuis le 17 décembre</h2><ul><li>« Toute la loge » est devenu « les 8 packs de la vitrine ». Les légendes et les récompenses des défis se gagnent en jouant, elles ne s’achètent pas.</li><li>Le compteur « 8 sur 10 » à côté du titre n’a plus de place : il est dans la bulle.</li><li>La pastille est posée dans le nouveau Profil.</li></ul></section>
+    <section><h2>Simulé ici</h2><p>La fenêtre de Google, la pub (5 secondes), le micro et la caméra, tous les prix, la connexion, tes amis, et le menu Partager du téléphone. Les morceaux et les prises sont des exemples, les pochettes sont celles de Médi.</p></section></div>`;
   document.body.appendChild(o); requestAnimationFrame(() => o.classList.add('on'));
 }
 async function apGo(g, k) {
   const x = AP_S[g][1][k]; $('ap').classList.remove('on'); let p = $('ap-p'); if (!p) { p = document.createElement('button'); p.type = 'button'; p.id = 'ap-p'; p.onclick = apPlan; document.body.appendChild(p); }
   p.innerHTML = `<b>Plan</b><span>${x[3]}</span>`; await x[2]();
 }
+const AP_VID = '';
+/* une vidéo dans les prises, et un compte d'exemple, pour « Qui voit cette vidéo ? » */
+sbFresh = async () => false;
+async function apVid() {
+  await apSet({n: 6, p: 3}); SB.s = {user: {id: '00000000-0000-4000-8000-000000000000', email: ''}}; KO.me = {pseudo: 'lulu'}; apKz();
+  if (!await DB.get('media', 'ap-vid')) { const b = atob(AP_VID), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); await DB.put('media', {id: 'ap-vid', blob: new Blob([u], {type: 'video/webm'}), type: 'video/webm'}); }
+  const s = sheets[0]; s.media.push({id: 'ap-v', mediaId: 'ap-vid', name: 'Ma version', kind: 'video', at: Date.now() - 36e5, dur: 6}); await DB.put('sheets', s);
+  viewSheet(s.id); setTimeout(() => { const b = document.querySelector('#fp-perso [onclick*="ap-v\'"]'); if (b) b.click(); }, 900);
+}
+function apKz() { KZ.st = plsOn() ? {max_audio: 10800, max_video: 1800, max_video_prise: 120} : {max_audio: 1800, max_video: 0, max_video_prise: 120}; }
+kzSync = async () => { apKz(); cofAll().forEach(o => { if (kzIs(o.m) && !KZ.mine.includes(o.m.mediaId)) KZ.mine.push(o.m.mediaId); }); return {}; };
+{ const _m = plsMaj; plsMaj = function () { apKz(); return _m.apply(this, arguments); }; }
+/* le menu Partager du téléphone est bloqué dans un aperçu : on montre la fin du geste, sans fabriquer la vidéo pour de vrai */
+function apEnvoi(nom) { document.querySelectorAll('.ap-sh').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'pls-st ap-sh'; d.innerHTML = `<div><span class="sim">Fenêtre simulée : c’est ton téléphone qui l’affiche</span><h4>Partager</h4><p>${esc(nom)}</p><p>Ici, tu choisis où l’envoyer : un message, Instagram, tes fichiers…</p><button type="button" onclick="this.closest('.ap-sh').remove()">Fermer</button></div>`; d.onclick = e => { if (e.target === d) d.remove(); }; document.body.appendChild(d); }
+shSend = async (b, n) => { apEnvoi(n); return true; };
+gmSave = (b, n) => { apEnvoi(n); return true; };
+gmPrint = () => apEnvoi('Ta fiche en PDF');
+shvShare = async function () {
+  if (SHV.busy || !SHV.A) return; shvStop(); ex2Close(); SHV.busy = true; const pg = $('ex2-prog');
+  pg.innerHTML = `${mediSVG('concentree', {size: 56, anim: 'breathe'})}<div><b>Je fabrique ta vidéo…</b><div class="ex2-pb"><i id="shv-bi"></i></div><small>Elle est fabriquée dans ton téléphone.</small></div>`; pg.classList.add('on');
+  for (let i = 1; i <= 24; i++) { await new Promise(r => setTimeout(r, 100)); const b = $('shv-bi'); if (b) b.style.width = Math.round(i / 24 * 100) + '%'; }
+  SHV.busy = false; pg.classList.remove('on'); pg.innerHTML = ''; if (SHV.A) apEnvoi(shFile(cur, 'mp4'));
+};
 setTimeout(apPlan, 300);

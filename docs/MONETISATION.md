@@ -93,3 +93,32 @@ Extraits de moteur de recherche seulement (Légifrance, INC et Google n'ont pas 
 ## Risque au Play Store (22/12)
 - **Pochettes** : la règle de Google cite les pochettes d'album parmi les contenus qui demandent une autorisation ; Apple ne les permet que pour promouvoir le morceau, à côté de son badge. C'est le point le plus risqué. Aucune vraie pochette dans les captures de la fiche du store.
 - **Prises des amis** (hébergées chez nous) : rester en mode test tant que la SACEM n'a pas répondu.
+
+## Choix de Lucas (22/12 soir), maquette réelle « Où et quand »
+Même lien https://claude.ai/artifact/KDegeHKq5vW2HhWnTG32JN ; sources inactives `maquettes/2026-12-22-medi-plus/`. **Remplace les prix et le tableau du §1.**
+- Endroits et moments validés (points 1 à 8 et ce qui l'était déjà).
+- **Prix : 2,99 €/mois, 24,99 €/an** (30 % de moins que douze mois), à vie 59,99 €, 1re année à 19,99 € proposée à 30 jours joués (pas forcément de suite : l'appli ne punit jamais un jour manqué).
+- **Les 8 packs de la vitrine : compris avec « À vie » seulement** ; à l'unité pour tous les autres.
+- **Partage entre amis** : gratuit 30 min de son ; Médi+ 3 h de son et 30 min de vidéo, 2 min par vidéo (limites déjà écrites sur le serveur). C'est ce « 2 » que Lucas avait en tête (« 2 heures de vidéo »).
+- À la fin de Médi+ : les vidéos en ligne repassent en privé (proposition, à coder).
+- « À vie » + hébergement : un paiement unique pour un coût qui dure. Écrire « tant que l'appli existe » avant l'achat (voir « Si l'appli s'arrête un jour »).
+
+Ce qui arrive vraiment (calcul : prix affiché, moins 20 % de TVA incluse, moins 15 % du store ; à vérifier avec le statut de Lucas) : mois 2,12 €, année 17,70 € (1re année à 19,99 € : 14,16 €), à vie 42,49 €, pack monde 1,41 €, pack costume 0,70 €.
+
+## Qui va payer, et que compter dans les 10 fiches (réflexion du 22/12, à valider par Lucas)
+**Aucun chiffre à nous : pas encore d'utilisateurs.** Repères du marché (RevenueCat, lus dans des résultats de recherche) : 82 % des essais gratuits commencent le jour de l'installation (rapport 2025) ; une appli gratuite avec option payante convertit environ 2 % des gens en 35 jours, une appli fermée environ 10 %. Ce sont des moyennes de toutes sortes d'applis, pas des carnets de guitare.
+
+| Qui | Ce qu'il fait | Le risque |
+|---|---|---|
+| Le collectionneur | Ajoute 10 fiches toutes faites le premier soir | Un mur ce soir-là : il n'a rien à lui, il part. Mais c'est aussi le jour où l'envie est la plus forte. |
+| Le créateur | Écrit ses fiches, environ une par semaine | S'il est le seul à compter, il lui faut plus de deux mois pour voir Médi+. |
+| Celui qui s'enregistre | Refait ses prises | C'est la 6e prise qui lui parle, pas la 11e fiche. |
+
+- **Ne compter que les fiches créées** : presque personne n'arriverait à 10, et la bibliothèque serait gratuite sans fin. Écarté.
+- **Deux compteurs** (10 créées + 10 ajoutées) : trop compliqué à expliquer. Écarté.
+- **Conseil : toutes les fiches comptent, mais rien ne bloque les 3 premiers jours.** À la 11e fiche, Médi dit bravo, « Continuer » est gratuit, et l'essai est proposé dessous sans insister. Ce qui est ajouté reste. Après 3 jours, la règle normale : une petite pub ou Médi+. Moment 6 de la maquette.
+- La faille acceptée : quelqu'un peut remplir son carnet en 3 jours. Il restera les prises, la vidéo, le son et les fiches suivantes.
+- **À coder avec** : les seuils (10 fiches, 5 prises, 3 jours) lus dans `reglages_publics`, pour les changer sans mise à jour de l'appli.
+- **Pour trancher sur du vrai** : `fiche_gardee` (créée) et `fiche_ajoutee` (équipe ou ami, ajoutée le 22/12) sont comptées avec la taille du carnet et le nombre de jours depuis l'installation. À relire après les 12 testeurs : combien arrivent à 10, quand, et avec quelles fiches.
+
+Sources : [RevenueCat 2025](https://revenuecat.com/state-of-subscription-apps-2025), [RevenueCat, repères 2026](https://www.revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026), [RevenueCat, construire l'offre gratuite](https://www.revenuecat.com/blog/growth/freemium-tier-design).

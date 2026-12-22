@@ -3,6 +3,7 @@
    3, 4, 5 prises puis la 6e), une option réservée de la vidéo, 7 et 30 jours joués, la fin de l'essai. Achat, pub et prix simulés. */
 var PLS = {plan: 'free', form: 'an', bf: 0, bp: {}, non: {}, carte: '', go: null, tm: 0};
 const PLS_F = 10, PLS_P = 5;
+function plsVie() { return !!(PLS && PLS.plan === 'vie'); }   // les 8 packs de la vitrine : avec « À vie » seulement
 function plsOn() { return !!(PLS && ['essai', 'abo', 'vie'].includes(PLS.plan)); }
 const plsPrises = s => ((s && s.media) || []).filter(m => m.kind === 'video' || m.kind === 'audio').length;
 const plsMaxF = () => PLS_F + PLS.bf, plsMaxP = s => PLS_P + (PLS.bp[s && s.id] || 0);
@@ -53,35 +54,43 @@ function plsRemp() {
 function plsRempSel(b) { document.querySelectorAll('.pls-rm').forEach(x => x.classList.toggle('on', x === b)); PLS.rsel = b.dataset.m; $('pls-rg').disabled = false; }
 function plsRempGo() { PLS.rem = {s: PLS.s.id, m: PLS.rsel}; const m = PLS.s.media.find(x => x.id === PLS.rsel); plsSuite(`« ${m.name} » laissera sa place à la nouvelle.`); }
 
+/* ── la 11e fiche dans les 3 premiers jours : cadeau de bienvenue, on ne refroidit personne (proposition du 22/12) ── */
+function plsCadeau(go) {
+  PLS.go = go; PLS.kind = 'f'; const j = new Date(Date.now() + 2 * 864e5).toLocaleDateString('fr-FR', {weekday: 'long'});
+  plsShow(plsSay('contente', `<b>${sheets.length} fiches dès le premier jour, tu démarres fort !</b> Jusqu’à ${j}, ajoute tout ce que tu veux : c’est mon cadeau de bienvenue.`)
+    + plsBt('or', 'PLS.cad=1;plsSuite()', 'Continuer', 'Gratuit, et tout ce que tu ajoutes reste à toi') + plsBt('cr', 'PLS.cad=1;plsP2(1)', 'Essayer Médi+ 7 jours', 'Pour un carnet sans fin après aussi'), 'bas');
+}
+
 /* ── la page Médi+ (P2) ── */
-const PLS_FM = [['an', 'À l’année', '2,50 € par mois', '29,99 €', 1], ['mois', 'Au mois', 'Sans engagement', '3,99 €', 1], ['vie', 'À vie', 'Une fois, pour toujours', '59,99 €', 0]];
+const PLS_FM = [['an', 'À l’année', '2,08 € par mois', '24,99 €', 1], ['mois', 'Au mois', 'Sans engagement', '2,99 €', 1], ['vie', 'À vie', 'Une fois, avec les 8 packs', '59,99 €', 0]];
 function plsP2(back) {
+  if (PLS.plan === 'essai' || PLS.plan === 'abo') PLS.form = 'vie';
   PLS.back = back ? PLS.kind : (back === 0 ? PLS.back : null); const v = PLS.form === 'vie', o = PLS.offre;
-  const L = [['Fiches', '10', 'Sans fin'], ['Prises par fiche', '5', 'Sans fin'], ['Tes vidéos', 'Avec ma signature', 'À toi'], ['Son amélioré', 'Non', 'Oui'], ['Packs de la vitrine', 'À l’unité', 'Les 8 compris']];
+  const L = [['Fiches', '10', 'Sans fin'], ['Prises par fiche', '5', 'Sans fin'], ['Tes vidéos', 'Avec ma signature', 'À toi'], ['Son amélioré', 'Non', 'Oui'], ['Partage entre amis', '30 min de son', '3 h de son, 30 min de vidéo'], ['Packs de la vitrine', 'À l’unité', v ? 'Les 8 compris' : 'Les 8, à vie']], deja = PLS.plan === 'essai' || PLS.plan === 'abo';
   const y = document.querySelector('#pls.p2 .pls-b'), st = y ? y.scrollTop : 0;
   plsShow(`<button type="button" class="pls-xx" onclick="plsP2X()" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <h2>Ce qui change avec ${plsNom(32)}</h2>
     <table class="pls-t"><tr><th></th><th>Gratuit</th><th class="o">Médi+</th></tr>${L.map(l => `<tr><td>${l[0]}</td><td>${l[1]}</td><td><b>${l[2]}</b></td></tr>`).join('')}</table>
-    <div class="pls-fm" role="radiogroup" aria-label="Formule">${PLS_FM.map(([k, n, s, p, t]) => `<button type="button" role="radio" aria-checked="${k === PLS.form}" onclick="PLS.form='${k}';plsP2(0)"><i></i><span class="t"><b>${n}${t ? '<em>7 jours offerts</em>' : ''}</b><small>${o && k === 'an' ? 'La 1re année, puis 29,99 €' : s}</small></span><span class="p">${o && k === 'an' ? '19,99 €' : p}</span></button>`).join('')}</div>
+    <div class="pls-fm" role="radiogroup" aria-label="Formule">${PLS_FM.filter(x => !deja || x[0] === 'vie').map(([k, n, s, p, t]) => `<button type="button" role="radio" aria-checked="${k === PLS.form}" onclick="PLS.form='${k}';plsP2(0)"><i></i><span class="t"><b>${n}${t ? '<em>7 jours offerts</em>' : ''}</b><small>${o && k === 'an' ? 'La 1re année, puis 24,99 €' : s}</small></span><span class="p">${o && k === 'an' ? '19,99 €' : p}</span></button>`).join('')}</div>
     ${plsBt('or', 'plsStore()', v ? 'Acheter à vie · 59,99 €' : 'Essayer 7 jours gratuits')}
-    <p class="pls-sm">${v ? 'Achat unique, rien à renouveler.' : 'Rien à payer pendant l’essai. Je te préviens 2 jours avant la fin. Tu arrêtes quand tu veux dans Google Play.'} Prix d’exemple.</p>
-    <p class="pls-lk"><button type="button" onclick="toast('Rien à restaurer sur ce compte (simulé).')">Restaurer mes achats</button><button type="button" onclick="toast('Les conditions s’ouvriront ici.')">Conditions</button></p>`, 'plein p2');
+    <p class="pls-sm">${v ? (deja ? 'Achat unique. Pense à arrêter ton abonnement dans Google Play juste après.' : 'Achat unique, rien à renouveler.') : 'Rien à payer pendant l’essai. Je te préviens 2 jours avant la fin. Tu arrêtes quand tu veux dans Google Play.'} Prix d’exemple.</p>
+    <p class="pls-lk"><button type="button" onclick="toast('Rien à restaurer sur ce compte (simulé).')">Restaurer mes achats</button><button type="button" onclick="cguOpen()">Conditions</button></p>`, 'plein p2');
   if (st) document.querySelector('#pls .pls-b').scrollTop = st;
 }
-function plsP2X() { if (PLS.back) plsPlein(PLS.back, PLS.go); else plsHide(); }
+function plsP2X() { if (PLS.back && PLS.neuf) plsCadeau(PLS.go); else if (PLS.back) plsPlein(PLS.back, PLS.go); else plsHide(); }
 function plsStore() {
   const f = PLS_FM.find(x => x[0] === PLS.form), v = f[0] === 'vie', px = PLS.offre && f[0] === 'an' ? '19,99 € la 1re année' : f[3] + {an: ' par an', mois: ' par mois', vie: ''}[f[0]];
   document.querySelector('#pls').insertAdjacentHTML('beforeend', `<div class="pls-st"><div><span class="sim">Fenêtre simulée : c’est Google qui l’affiche</span><h4>Médi+ · ${f[1]}</h4><p>Médi : carnet de guitare</p><p><b>${v ? px : '7 jours gratuits, puis ' + px}</b></p><button type="button" onclick="plsAchat()">${v ? 'Acheter' : 'Commencer l’essai gratuit'}</button><button type="button" class="n" onclick="this.closest('.pls-st').remove()">Annuler</button></div></div>`);
 }
 function plsAchat() {
   PLS.plan = PLS.form === 'vie' ? 'vie' : 'essai'; PLS.jr = 7; PLS.carte = ''; plsMaj();
-  plsShow(`<div class="pls-bv">${plsMedi(148, 'contente', 'jump')}<h2>Bienvenue dans ${PLS_N}</h2><div class="bulle">Ton carnet n’a plus de dernière page.${PLS.plan === 'essai' ? ' Je te préviens 2 jours avant la fin de l’essai.' : ''}</div>${plsBt('or', 'plsBvOk()', PLS.go ? (PLS.kind === 'f' ? 'Créer ma fiche' : 'Enregistrer ma prise') : 'On y va')}</div>`, 'plein bv');
+  plsShow(`<div class="pls-bv">${plsMedi(148, 'contente', 'jump')}<h2>Bienvenue dans ${PLS_N}</h2><div class="bulle">Ton carnet n’a plus de dernière page.${PLS.plan === 'vie' ? ' Et les 8 packs de la vitrine sont à toi.' : ''}${PLS.plan === 'essai' ? ' Je te préviens 2 jours avant la fin de l’essai.' : ''}</div>${plsBt('or', 'plsBvOk()', PLS.go ? (PLS.kind === 'f' ? 'Créer ma fiche' : 'Enregistrer ma prise') : 'On y va')}</div>`, 'plein bv');
 }
 function plsBvOk() { if (PLS.go) return plsSuite(); plsHide(); }
 
 /* ── Mon abonnement (G1, G2, G3) : la carte en tête des Réglages (A2) y mène ── */
 function plsG() {
-  const j = PLS.jr || 7, d = new Date(Date.now() + j * 864e5).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'}), n = sheets.length, m = plsMaxF(), c = PLS.form === 'mois' ? ['au mois', '3,99 € par mois'] : ['à l’année', '29,99 € par an'];
+  const j = PLS.jr || 7, d = new Date(Date.now() + j * 864e5).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'}), n = sheets.length, m = plsMaxF(), c = PLS.form === 'mois' ? ['au mois', '2,99 € par mois'] : ['à l’année', '24,99 € par an'];
   const an = new Date(); an.setFullYear(an.getFullYear() + (PLS.form === 'mois' ? 0 : 1)); if (PLS.form === 'mois') an.setMonth(an.getMonth() + 1);
   const cpt = '<p class="pls-sm">Ton Médi+ suit ton compte : connecte-toi pour le retrouver sur un autre téléphone.</p>';
   dpOpen('pls-g', `<h2>Mon abonnement</h2>` + (PLS.plan === 'essai' ? `<div class="pls-cd">${plsMedi(54, 'contente')}<span><b>Essai gratuit</b><small>Encore ${j} jour${j > 1 ? 's' : ''}, jusqu’au ${d}</small></span></div><div class="pls-cd"><span><b>Ensuite</b><small>Médi+ ${c[0]}, ${c[1]}, à partir du ${d}. Si tu arrêtes avant, tu ne paies rien.</small></span></div>${plsBt('gr', 'plsPlay()', 'Gérer ou arrêter dans Google Play')}${cpt}`
@@ -93,8 +102,8 @@ function plsPlay() { toast('Google Play s’ouvre ici, sur ton abonnement (simul
 /* ── une option réservée (R2, R3) : une petite bulle, pas la grande page ── */
 function plsRes(k) {
   PLS.go = null; PLS.kind = null;
-  plsShow(plsSay('curieuse', k === 'snd' ? 'Le son amélioré, <b>c’est dans Médi+.</b> Écoute-le d’abord sur ta prise, c’est cadeau.' : 'Ta vidéo sans ma signature, <b>c’est dans Médi+.</b> Avec, elle part tout de suite et c’est gratuit.')
-    + (k === 'snd' ? plsBt('cr', 'plsEcoute()', 'Écouter 10 secondes') : '') + plsBt('or', 'plsP2()', 'Essayer 7 jours offerts') + plsBt('nu', 'plsHide()', k === 'snd' ? 'Plus tard' : 'Garder la signature'), 'bas res');
+  plsShow(plsSay('curieuse', k === 'snd' ? 'Le son amélioré, <b>c’est dans Médi+.</b> Écoute-le d’abord sur ta prise, c’est cadeau.' : k === 'net' ? 'Montrer une vidéo à tes amis, <b>c’est dans Médi+</b> : 30 minutes, 2 minutes par vidéo. Un audio, lui, se partage gratuitement.' : k === 'netq' ? 'Tes 30 minutes en ligne sont prises. <b>Avec Médi+, tu as 3 heures.</b> Ou repasse une prise en privé, ça libère sa place.' : 'Ta vidéo sans ma signature, <b>c’est dans Médi+.</b> Avec, elle part tout de suite et c’est gratuit.')
+    + (k === 'snd' ? plsBt('cr', 'plsEcoute()', 'Écouter 10 secondes') : '') + plsBt('or', 'plsP2()', 'Essayer 7 jours offerts') + plsBt('nu', 'plsHide()', k === 'me' ? 'Garder la signature' : 'Plus tard'), 'bas res');
 }
 async function plsEcoute() {
   plsHide(); const A = SHV.A; if (!A || !A.buf) return; shvStop(); EX2.snd = 'lab';
@@ -104,8 +113,13 @@ async function plsEcoute() {
 { const _o = ex2Opt; ex2Opt = function (k, v) { if (!plsOn() && ((k === 'snd' && v === 'lab') || (k === 'me' && v === 'off'))) return plsRes(k); return _o.apply(this, arguments); }; }
 { const _t = ex2Tool; ex2Tool = function (k) { const r = _t.apply(this, arguments); if (!plsOn() && EX2.open === k) document.querySelectorAll(k === 'snd' ? '#ex2-sh [data-o="lab"]' : k === 'me' ? '#ex2-sh [data-o="off"]' : '#ex2-none').forEach(b => b.classList.add('pls-lk1')); return r; }; }
 
+/* ── une prise passée en « Amis » : la vidéo, ou plus de 30 minutes de son ── */
+{ const _s = kzSet; kzSet = async function (id, v) { const o = v === 'ami' && !plsOn() && kzFind(id); if (o && o.m.kind === 'video') return plsRes('net'); if (o && kzUsed('audio') + kzD(o.m) > 1800) return plsRes('netq'); return _s.apply(this, arguments); }; }
+
+{ const _a = kzAsk; kzAsk = function (id) { const r = _a.apply(this, arguments), o = !plsOn() && kzFind(id), v = $('kz-vis'); if (o && v && o.m.kind === 'video') { const q = v.querySelector('.kz-q'), b = v.querySelectorAll('.ko-vr b')[1]; if (q) q.remove(); if (b) b.classList.add('pls-lk1'); } return r; }; }
+
 /* ── les portes : tout ce qui ajoute une fiche ou une prise passe ici, AVANT de commencer ── */
-const plsPorteF = go => { if (plsOn() || sheets.length < plsMaxF()) return false; plsPlein('f', go); return true; };
+const plsPorteF = go => { if (plsOn() || sheets.length < plsMaxF() || (PLS.neuf && PLS.cad)) return false; if (PLS.neuf) plsCadeau(go); else plsPlein('f', go); return true; };
 const plsPorteP = go => { if (plsOn() || !cur || cofIsBox(cur) || plsPrises(cur) < plsMaxP(cur)) return false; PLS.s = cur; plsPlein('p', () => { if (curView === 'ed') crEditEnter(); go(); }); return true; };
 { const _c = createAsk; createAsk = function (e) { const m = $('create-ask'); if (!(m && m.classList.contains('on')) && plsPorteF(() => _c())) { if (e) e.stopPropagation(); return; } return _c.apply(this, arguments); }; }
 ['nfAsk', 'dsAdd', 'koAdd'].forEach(n => { const _o = window[n]; if (typeof _o === 'function') window[n] = function () { const a = arguments; if (n === 'dsAdd' && document.querySelector('#ds-add .o1-sp, .o1-sp')) return _o.apply(this, a); if (plsPorteF(() => _o.apply(null, a))) return; return _o.apply(this, a); }; });
@@ -127,7 +141,7 @@ function plsHome() {
   const g = $('home-grid'); if (!g) return; document.querySelectorAll('.pls-hm').forEach(x => x.remove()); const h = document.createElement('div'); h.className = 'pls-hm'; const n = sheets.length, mx = plsMaxF(), r = mx - n;
   if (PLS.carte === 'r1') h.innerHTML = plsCarte('<b>7 jours joués !</b> Si l’appli te plaît, Médi+ la fait vivre.', 'plsP2()', 'Voir');
   else if (PLS.carte === 'r4') h.innerHTML = plsCarte('<b>Ton essai finit dans 2 jours.</b> Rien à faire pour continuer. Pour arrêter, c’est ici.', 'plsG()', 'Gérer');
-  else if (!plsOn() && PLS.plan !== 'fini' && n >= 8 && PLS.non.f !== n) h.innerHTML = plsBulle('f', n, mx, r > 0 ? `Il te reste <b>${r} place${r > 1 ? 's' : ''} gratuite${r > 1 ? 's' : ''}</b>. Ensuite, une petite pub t’en donnera une de plus.` : `<b>${n} fiches, bravo !</b> Pour la suivante : une petite pub, ou Médi+.`);
+  else if (!plsOn() && !PLS.neuf && PLS.plan !== 'fini' && n >= 8 && PLS.non.f !== n) h.innerHTML = plsBulle('f', n, mx, r > 0 ? `Il te reste <b>${r} place${r > 1 ? 's' : ''} gratuite${r > 1 ? 's' : ''}</b>. Ensuite, une petite pub t’en donnera une de plus.` : `<b>${n} fiches, bravo !</b> Pour la suivante : une petite pub, ou Médi+.`);
   if (h.innerHTML) g.before(h);
 }
 const plsCarte = (t, fn, b) => `<div class="pls-bl r">${plsMedi(48, 'contente')}<span class="t">${t}</span><button type="button" class="v" onclick="${fn}">${b}</button><button type="button" class="x" onclick="PLS.carte='';this.closest('.pls-bl').remove()" aria-label="Fermer">×</button></div>`;
@@ -143,7 +157,7 @@ function plsProfil() {
   if (!b) { b = document.createElement('a'); b.className = 'pls-pa'; b.setAttribute('role', 'button'); b.tabIndex = 0; b.setAttribute('aria-label', 'Médi+'); b.style.cssText = 'display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 8px;margin-right:8px;border-radius:99px;background:rgba(18,16,20,.62);color:#f6f1ea;font:800 16px var(--display);cursor:pointer'; b.onclick = e => { e.stopPropagation(); plsOn() ? plsG() : plsP2(); }; g.before(b); }
   b.innerHTML = `<style>.pls-pa .mb{fill:#ff8a2a}.pls-pa .me{fill:#121014}.pls-pa .pls-r{fill:#1b1a22}.pls-pa .pls-c{fill:#f6f1ea}.pls-pa .pls-x{stroke:#ff8a2a;stroke-width:9;stroke-linecap:round;fill:none}</style>${plsMedi(26)}<span>Médi<span style="color:#ff8a2a">+</span></span>`;
   document.querySelectorAll('.pls-r5').forEach(x => x.remove());
-  if (PLS.carte === 'r5') { const c = document.querySelector('#plus-body .pf-chips'); if (c) c.insertAdjacentHTML('beforebegin', `<div class="pls-r5">${plsMedi(66, 'contente', 'jump')}<p><b>30 jours joués, bravo.</b><small>Pour fêter ça : ta 1re année de Médi+ à 19,99 € au lieu de 29,99 €.</small></p>${plsBt('or', 'PLS.offre=1;PLS.form=&quot;an&quot;;plsP2()', 'Voir l’offre')}${plsBt('nu', "PLS.carte='';this.closest('.pls-r5').remove()", 'Plus tard')}</div>`); }
+  if (PLS.carte === 'r5') { const c = document.querySelector('#plus-body .pf-chips'); if (c) c.insertAdjacentHTML('beforebegin', `<div class="pls-r5">${plsMedi(66, 'contente', 'jump')}<p><b>30 jours joués, bravo.</b><small>Pour fêter ça : ta 1re année de Médi+ à 19,99 € au lieu de 24,99 €.</small></p>${plsBt('or', 'PLS.offre=1;PLS.form=&quot;an&quot;;plsP2()', 'Voir l’offre')}${plsBt('nu', "PLS.carte='';this.closest('.pls-r5').remove()", 'Plus tard')}</div>`); }
 }
 { const _r = renderPlus; renderPlus = function () { const r = _r.apply(this, arguments); setTimeout(plsProfil, 30); return r; }; }
 { const _g = go; go = function () { const r = _g.apply(this, arguments); setTimeout(plsProfil, 60); return r; }; }
@@ -155,5 +169,5 @@ function plsMaj() { try { if (curView === 'home') renderHome(); else if (curView
 
 /* ── la fin de Médi+ (F1, F2) ── */
 function plsFin() {
-  plsShow(plsSay('neutre', `Ton Médi+ s’est arrêté. <b>Tes ${sheets.length} fiches et toutes tes prises restent à toi</b>, rien n’est effacé. Ton Médi garde aussi ce qu’il porte.`) + plsBt('cr', 'plsHide()', 'D’accord') + plsBt('nu', 'plsP2()', 'Revenir à Médi+'), 'bas');
+  plsShow(plsSay('neutre', `Ton Médi+ s’est arrêté. <b>Tes ${sheets.length} fiches et toutes tes prises restent à toi</b>, rien n’est effacé. Les vidéos que tu montrais à tes amis repassent en privé.`) + plsBt('cr', 'plsHide()', 'D’accord') + plsBt('nu', 'plsP2()', 'Revenir à Médi+'), 'bas');
 }

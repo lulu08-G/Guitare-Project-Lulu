@@ -7931,7 +7931,7 @@ body:has(#gd){overflow:hidden}
 @keyframes koPeek{from{transform:translateY(46px)}to{transform:none}}
 @keyframes koLook{0%,100%{transform:none}25%,45%{transform:translateX(-7px)}60%,80%{transform:translateX(7px)}}
 @media (prefers-reduced-motion:reduce){.ko-vm,.ko-ve{animation:none}}
-.ko-sheet .dp-in{max-height:60vh}
+.ko-sheet .dp-in{max-height:60vh}.ko-sheet:not(#ko-ps) .dp-in{top:auto;max-height:82vh}   /* 22/12 : une feuille se pose en bas (elle collait en haut) ; le pseudo reste en haut, au-dessus du clavier */
 #ko-ks .ko-h:first-child{margin-top:18px}
 #ko-kp .ko-h{margin-top:26px}
 .ko-h .sp{flex:1}
@@ -7998,7 +7998,7 @@ button.pf-bdg{border:0;background:none;padding:0;cursor:pointer;align-items:cent
 .ko-bl>span{flex:1;display:flex;justify-content:flex-end;gap:2px;min-width:0;overflow:hidden}
 .ko-bl>i{border-color:transparent;background:var(--bg);flex:none}
 .ko-bh{font:500 13.5px/1.4 var(--sans);color:var(--cream3);margin:-4px 0 12px}
-.ko-bsh .dp-in{max-height:82vh}
+.ko-bsh .dp-in{max-height:82vh;top:auto}
 .ko-bg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;padding-bottom:20px}
 .ko-bc{border:0;background:none;padding:6px 0;color:var(--cream);display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:14px;text-align:center}
 button.ko-bc{cursor:pointer;min-height:44px}
@@ -8029,6 +8029,7 @@ button.ko-bc{cursor:pointer;min-height:44px}
 @media(min-width:350px) and (max-width:389px){.fh-tools{gap:4px}.fh-t{padding:0 8px 0 3px;gap:1px}.fh-t .fh-tx{font-size:11px;letter-spacing:-.01em}.fh-t .acc-w{width:22px;height:22px}.fh-t .acc-w svg{width:20px;height:20px}.fh-t .cof-met{width:18px;height:18px}
   .hm-top h1,body.csh-cof #nav-title{font-size:23px!important}.hm-top{gap:4px}}
 /* prises partagées (22/12, mode test) */
+#kz-vis{z-index:960}   /* au-dessus de la prise ouverte (.fp-pop, 951) */
 .kz-q{margin:6px 2px 14px;display:flex;flex-direction:column;gap:7px;font:500 13px var(--sans);color:var(--cream3)}
 .kz-q b{color:var(--cream);font-weight:700}
 .kz-q i{display:block;height:6px;border-radius:3px;background:var(--card2,#28252c);overflow:hidden}
@@ -8065,6 +8066,11 @@ body.kz-guest #v-sheet{padding-bottom:96px}
 .txt-gros .fh-t .acc-w{width:32px;height:32px}
 .txt-gros .fh-t .acc-w svg{width:26px;height:26px}
 .txt-gros .fh-t .cof-met{width:24px;height:24px}
+/* 22/12 : conditions d'utilisation (39-99999999-zzzzzzzzconditions.js) */
+.cgu h3{font:700 16.5px/1.3 var(--display);color:var(--cream);margin:20px 0 6px}
+.cgu p{margin:0 0 10px;font-size:14.5px;line-height:1.55}
+.dp-ov.cgu-ov{z-index:2500}
+.cgu-n .ko-lk,#bv .sb-note .ko-lk{font-size:inherit;padding:12px 2px;margin:-12px -2px}
 </style>
 </head>
 <body>
@@ -9405,7 +9411,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '2d448ec0';
+const GM_VER = 'fa85ae2f';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 // nos essais : un serveur local, ou l'émulateur de GitHub. L'appli Android aussi s'appelle « localhost » : elle, elle envoie (22/12)
@@ -33565,6 +33571,7 @@ const R1_IC = {
   video: R1_SVG('<rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/>'),
   note: R1_SVG('<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>'),
   rap: R1_SVG('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>'),
+  cgu: R1_SVG('<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A1.5 1.5 0 0 1 6 19V4.5a1 1 0 0 1 1-1z"/><path d="M9.5 11h5M9.5 14.5h5"/>'),
   lic: R1_SVG('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'),
   medi: R1_SVG('<path d="M12 3c4.5 0 8 2.6 8 6.5 0 4.6-4.2 9.6-8 11.5C8.2 19.1 4 14.1 4 9.5 4 5.6 7.5 3 12 3z"/><circle cx="9.5" cy="10" r=".6" fill="currentColor"/><circle cx="14.5" cy="10" r=".6" fill="currentColor"/>')
 };
@@ -33574,7 +33581,7 @@ const R1_MAP = [
   [/sons de l/, 'son', 'sons'], [/^Les vibrations/, 'son', 'vib'], [/décompte/, 'son', 'dec'], [/Sentir le temps/, 'son', 'temps'], [/Calibrer/, 'son', 'ecout'],
   [/^Sauvegarder/, 'carnet'], [/^Restaurer/, 'carnet'], [/qualité de mes vidéos/, 'carnet', 'video'], [/^Accords/, 'carnet'], [/place de mes prises/i, 'carnet'],
   [/^Accordeur|^Métronome/, null],
-  [/Noter l/, 'appli', 'note'], [/^Confidentialité/, 'appli'], [/^Licences/, 'appli'],
+  [/Noter l/, 'appli', 'note'], [/^Confidentialité/, 'appli'], [/^Conditions/, 'appli', 'cgu'], [/^Licences/, 'appli'],
   [/Labo|Test/i, 'test']
 ];
 const R1_G = [['medi', 'Médi'], ['son', 'Son et toucher'], ['carnet', 'Mon carnet'], ['appli', 'L’appli'], ['test', 'Tests']];
@@ -33603,6 +33610,8 @@ function r1Arrange() {
   });
   const lic = document.createElement('button'); lic.type = 'button'; lic.className = 'mo-row'; lic.setAttribute('onclick', 'r1Licences()');
   lic.innerHTML = `<span class="mo-t"><b>Licences et merci</b><small>Sons, polices, pochettes</small></span>`; rows.push(lic);
+  const cgu = document.createElement('button'); cgu.type = 'button'; cgu.className = 'mo-row'; cgu.setAttribute('onclick', 'cguOpen()');   // 22/12
+  cgu.innerHTML = `<span class="mo-t"><b>Conditions d’utilisation</b><small>Ce que tu peux partager, et nos engagements</small></span>`; rows.splice(rows.length - 1, 0, cgu);
   const by = {}; R1_G.forEach(([k]) => by[k] = []);
   rows.forEach(x => {
     const t = (x.querySelector('b') || x).textContent.trim();
@@ -33629,7 +33638,7 @@ function r1Arrange() {
    la liste ci-dessous + l'écran, la version, le type d'appareil, la semaine d'installation et le nombre de jours depuis
    (pour voir si les gens reviennent sans les suivre un par un). Envoi par lots, en arrière-plan, vers la table Supabase
    « mesures » (mesure_envoyer). Se coupe dans Confidentialité (gms_nomes). Ajouter une mesure : mes('nom', 'détail', nombre).
-   Noms : tuto_cherche (yt | tt | ig), tuto_lien, tuto_sans (Créer avec un tuto, 39-9958), ouverture, vue, accueil_fin, fiche_ouverte, fiche_gardee (neuve | modif), fiche_supprimee, prise (audio | video),
+   Noms : tuto_cherche (yt | tt | ig), tuto_lien, tuto_sans (Créer avec un tuto, 39-9958), ouverture, vue, accueil_fin, fiche_ouverte, fiche_gardee (neuve | modif), fiche_supprimee, fiche_ajoutee (equipe | ami, nombre = taille du carnet ; 22/12, pour régler la part gratuite), prise (audio | video),
    partage_recu (youtube | tiktok | instagram | fichier | lien), partage_choix (dans | nouvelle | vide), envoi (png | mp4…),
    pdf, sauvegarde. ═══ */
 const MES = {q: [], t: 0, vue: ''};
@@ -33665,6 +33674,7 @@ function mesTog(b) { const off = !mesOff(); LS.set('gms_nomes', off); if (off) M
 /* les points de mesure : on enveloppe ce qui existe, rien ne change pour la personne */
 { const _g = go; go = function (v) { const r = _g.apply(this, arguments); try { if (typeof v === 'string' && v !== MES.vue) { MES.vue = v; mes('vue', v); } } catch (e) {} return r; }; }
 { const _s = saveSheet; saveSheet = async function () { let neuve = false; try { neuve = !!draft && !sheets.some(s => s.id === draft.id); } catch (e) {} const n0 = sheets.length, r = await _s.apply(this, arguments); try { if (neuve ? sheets.length > n0 : true) mes('fiche_gardee', neuve ? 'neuve' : 'modif', sheets.length); } catch (e) {} return r; }; }
+[['dsAdd', 'equipe']].forEach(([f, d]) => { const _a = window[f]; if (typeof _a === 'function') window[f] = async function () { const n0 = sheets.length, r = await _a.apply(this, arguments); if (sheets.length > n0) mes('fiche_ajoutee', d, sheets.length); return r; }; });
 { const _d = delSheet; delSheet = async function () { const n0 = sheets.length, r = await _d.apply(this, arguments); if (sheets.length < n0) mes('fiche_supprimee', '', sheets.length); return r; }; }
 { const _v = viewSheet; viewSheet = async function () { mes('fiche_ouverte'); return _v.apply(this, arguments); }; }
 { const _p = DB.put; DB.put = function (st, o) { try { if (st === 'media' && o && !MES.rest) mes('prise', /^video/.test(o.type || '') ? 'video' : 'audio'); } catch (e) {} return _p.apply(this, arguments); }; }
@@ -34189,7 +34199,7 @@ async function koFiche(n, fi) {
   const box = o.querySelector('.ko-paper'), pg = box && box.firstElementChild; if (pg) { const w = pg.offsetWidth; pg.style.zoom = w ? Math.min(1, box.clientWidth / w) : 1; }
 }
 async function koAdd() { const src = KO.sheet; if (!src) return; const s = sheetClean(src), now = Date.now(); s.id = uid(); s.createdAt = now; s.updatedAt = now; s.media = []; s.de = koPs(KO.from);
-  sheets.push(s); await DB.put('sheets', s); mes('fiche_ami_ajoutee'); const b = $('ko-add'); if (b) { b.disabled = true; b.innerHTML = DVV_OK + 'Dans ton carnet'; }
+  sheets.push(s); await DB.put('sheets', s); mes('fiche_ajoutee', 'ami', sheets.length); const b = $('ko-add'); if (b) { b.disabled = true; b.innerHTML = DVV_OK + 'Dans ton carnet'; }
   toast('Elle est dans ton carnet. Change ce que tu veux, la sienne ne bouge pas.', false, async () => { sheets = sheets.filter(z => z.id !== s.id); await DB.del('sheets', s.id); const b2 = $('ko-add'); if (b2) { b2.disabled = false; b2.innerHTML = DVV_CARNET + 'Ajouter à mon carnet'; } }); }
 
 /* ── Privée / Amis / Publique : la pastille sous le titre de la fiche (elle ouvre trois lignes expliquées) ── */
@@ -34526,6 +34536,32 @@ async function invNat() {
   if (a) { LS.set('gms_ko_inv', a); koInvGo(); }
 }
 natOn('ami', invNat);
+/* ═══ Les conditions d'utilisation (22/12, demande de Lucas) : le même texte que conditions.html (page publique pour le Play Store).
+   Si l'un change, changer l'autre, et la date. Ouvertes depuis la connexion, le pseudo et Réglages › L'appli. ═══ */
+const CGU_DATE = '22 décembre 2026';
+const CGU = [
+  ['L’appli', ['Médi est gratuite et marche aussi sans compte. On l’améliore souvent : une fonction peut changer ou disparaître.', 'On fait de notre mieux pour qu’elle marche bien, sans pouvoir promettre qu’elle ne tombera jamais en panne. Pense à sauvegarder tes fiches (Réglages › Mon carnet). Rien dans cette page ne t’enlève les droits que la loi te donne.']],
+  ['Ton compte', ['Tu as au moins 15 ans, ou l’accord d’un parent. L’adresse e-mail est la tienne, et ton pseudo ne fait pas croire que tu es quelqu’un d’autre.', 'Tu peux supprimer ton compte quand tu veux : Réglages › Mon compte.']],
+  ['Ce que tu crées est à toi', ['Tes fiches, tes prises et tes textes t’appartiennent. Tu nous autorises seulement à les garder, à les copier sur tes appareils et à les montrer aux personnes que tu as choisies, pour faire marcher l’appli.', 'Cette autorisation s’arrête quand tu repasses une fiche ou une prise en privé, ou quand tu la supprimes. Quelqu’un qui a déjà ajouté ta fiche à son carnet garde sa copie.']],
+  ['Ce que tu peux partager', ['Ta façon de jouer un morceau : tes accords, ton rythme, tes notes, tes prises à toi. Une chanson garde ses auteurs : la jouer ne te donne pas de droits sur elle.', 'Ne partage pas : les paroles d’une chanson, l’enregistrement d’un artiste, une partition ou une tablature recopiée d’un livre ou d’un site ; rien d’insultant, de haineux, de violent, de sexuel ou d’interdit par la loi ; rien sur la vie privée de quelqu’un ; pas de publicité ni de messages en masse.']],
+  ['Signaler, bloquer, retirer', ['Sur chaque profil et chaque fiche d’un autre guitariste, « Signaler » nous prévient et « Bloquer » le fait disparaître pour toi.', 'Une personne lit les signalements, pas un robot. On peut retirer une fiche ou une prise, ou fermer un compte si c’est grave ou si ça se répète. Si ça t’arrive, on te dit pourquoi, et tu peux nous demander de revoir la décision.', 'Tu es l’auteur ou l’ayant droit de quelque chose qui n’a rien à faire ici ? Écris-nous : on le retire vite.']],
+  ['À ne pas faire', ['Forcer l’accès au compte de quelqu’un, aspirer les fiches des autres avec un programme, ou chercher à casser le service.']],
+  ['Les accords et les tutos', ['Une fiche peut contenir des erreurs, même les nôtres : ton oreille a le dernier mot.', 'Les vidéos de YouTube, TikTok et Instagram, et les pochettes d’Apple Music, viennent de ces services et suivent leurs règles. Médi n’est ni leur filiale ni leur partenaire.']],
+  ['Les achats', ['Aujourd’hui, rien n’est à payer dans Médi. Si une offre payante arrive, son prix, sa durée et la façon de l’arrêter seront écrits avant tout achat.']],
+  ['Si quelque chose change', ['Un changement important de ces conditions est annoncé dans l’appli avant de s’appliquer. Si l’appli devait s’arrêter un jour, on te préviendrait assez tôt pour sauvegarder ton carnet.', 'Ces conditions suivent le droit français. Si tu vis dans un autre pays, tu gardes la protection de ses lois.']],
+  ['Nous écrire', ['À l’adresse de contact affichée sur la page de l’appli dans le Play Store. Tes données : voir la page Confidentialité.']]
+];
+function cguOpen() {
+  const o = dpOpen('cgu', `<h2 class="ko-t2">Conditions d’utilisation</h2><div class="ko-rl cgu"><p>En créant un compte ou en choisissant un pseudo, tu acceptes ces conditions.</p>${CGU.map(([t, l]) => `<h3>${t}</h3>${l.map(x => `<p>${x}</p>`).join('')}`).join('')}<p class="ko-tn">Mise à jour : ${CGU_DATE}.</p></div>`, 'cgu-ov');
+  return o;
+}
+const cguLien = t => `${t} <button type="button" class="ko-lk" onclick="cguOpen()">conditions d’utilisation</button>`;
+// la ligne sous les boutons de connexion (réglages, Hub, accueil)
+{ const _b = sbBtnsHTML; sbBtnsHTML = function () { return _b.apply(this, arguments).replace(/<\/p><\/div>$/, `</p><p class="sb-note cgu-n">${cguLien('En continuant, tu acceptes les')}.</p></div>`); }; }
+{ const _h = bvHCompte; bvHCompte = function () { return _h.apply(this, arguments).replace('Tes prises restent sur ce téléphone.</p>', `Tes prises restent sur ce téléphone. ${cguLien('En créant un compte, tu acceptes les')}.</p>`); }; }
+{ const _l = bvLogin; bvLogin = function () { const r = _l.apply(this, arguments), b = document.querySelector('#bv .bv-s-salut:not(.out) .bv-bot .sb-btns'); if (b && !b.querySelector('.cgu-n')) { b.insertAdjacentHTML('beforeend', `<p class="sb-note cgu-n">${cguLien('En continuant, tu acceptes les')}.</p>`); bvPlace(); } return r; }; }
+// le pseudo : les règles du partage, et les conditions
+{ const _p = koPseudoAsk; koPseudoAsk = function () { const r = _p.apply(this, arguments), t = document.querySelector('#ko-ps .ko-tn'); if (t) t.innerHTML = t.innerHTML.replace(/\.\s*$/, '') + ` et ${cguLien('les')}.`; return r; }; }
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });

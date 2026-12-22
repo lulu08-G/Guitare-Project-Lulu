@@ -15,6 +15,7 @@ const R1_IC = {
   video: R1_SVG('<rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/>'),
   note: R1_SVG('<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>'),
   rap: R1_SVG('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>'),
+  cgu: R1_SVG('<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A1.5 1.5 0 0 1 6 19V4.5a1 1 0 0 1 1-1z"/><path d="M9.5 11h5M9.5 14.5h5"/>'),
   lic: R1_SVG('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'),
   medi: R1_SVG('<path d="M12 3c4.5 0 8 2.6 8 6.5 0 4.6-4.2 9.6-8 11.5C8.2 19.1 4 14.1 4 9.5 4 5.6 7.5 3 12 3z"/><circle cx="9.5" cy="10" r=".6" fill="currentColor"/><circle cx="14.5" cy="10" r=".6" fill="currentColor"/>')
 };
@@ -24,7 +25,7 @@ const R1_MAP = [
   [/sons de l/, 'son', 'sons'], [/^Les vibrations/, 'son', 'vib'], [/décompte/, 'son', 'dec'], [/Sentir le temps/, 'son', 'temps'], [/Calibrer/, 'son', 'ecout'],
   [/^Sauvegarder/, 'carnet'], [/^Restaurer/, 'carnet'], [/qualité de mes vidéos/, 'carnet', 'video'], [/^Accords/, 'carnet'], [/place de mes prises/i, 'carnet'],
   [/^Accordeur|^Métronome/, null],
-  [/Noter l/, 'appli', 'note'], [/^Confidentialité/, 'appli'], [/^Licences/, 'appli'],
+  [/Noter l/, 'appli', 'note'], [/^Confidentialité/, 'appli'], [/^Conditions/, 'appli', 'cgu'], [/^Licences/, 'appli'],
   [/Labo|Test/i, 'test']
 ];
 const R1_G = [['medi', 'Médi'], ['son', 'Son et toucher'], ['carnet', 'Mon carnet'], ['appli', 'L’appli'], ['test', 'Tests']];
@@ -53,6 +54,8 @@ function r1Arrange() {
   });
   const lic = document.createElement('button'); lic.type = 'button'; lic.className = 'mo-row'; lic.setAttribute('onclick', 'r1Licences()');
   lic.innerHTML = `<span class="mo-t"><b>Licences et merci</b><small>Sons, polices, pochettes</small></span>`; rows.push(lic);
+  const cgu = document.createElement('button'); cgu.type = 'button'; cgu.className = 'mo-row'; cgu.setAttribute('onclick', 'cguOpen()');   // 22/12
+  cgu.innerHTML = `<span class="mo-t"><b>Conditions d’utilisation</b><small>Ce que tu peux partager, et nos engagements</small></span>`; rows.splice(rows.length - 1, 0, cgu);
   const by = {}; R1_G.forEach(([k]) => by[k] = []);
   rows.forEach(x => {
     const t = (x.querySelector('b') || x).textContent.trim();

@@ -83,7 +83,7 @@
 @keyframes koPeek{from{transform:translateY(46px)}to{transform:none}}
 @keyframes koLook{0%,100%{transform:none}25%,45%{transform:translateX(-7px)}60%,80%{transform:translateX(7px)}}
 @media (prefers-reduced-motion:reduce){.ko-vm,.ko-ve{animation:none}}
-.ko-sheet .dp-in{max-height:60vh}
+.ko-sheet .dp-in{max-height:60vh}.ko-sheet:not(#ko-ps) .dp-in{top:auto;max-height:82vh}   /* 22/12 : une feuille se pose en bas (elle collait en haut) ; le pseudo reste en haut, au-dessus du clavier */
 #ko-ks .ko-h:first-child{margin-top:18px}
 #ko-kp .ko-h{margin-top:26px}
 .ko-h .sp{flex:1}
@@ -150,7 +150,7 @@ button.pf-bdg{border:0;background:none;padding:0;cursor:pointer;align-items:cent
 .ko-bl>span{flex:1;display:flex;justify-content:flex-end;gap:2px;min-width:0;overflow:hidden}
 .ko-bl>i{border-color:transparent;background:var(--bg);flex:none}
 .ko-bh{font:500 13.5px/1.4 var(--sans);color:var(--cream3);margin:-4px 0 12px}
-.ko-bsh .dp-in{max-height:82vh}
+.ko-bsh .dp-in{max-height:82vh;top:auto}
 .ko-bg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;padding-bottom:20px}
 .ko-bc{border:0;background:none;padding:6px 0;color:var(--cream);display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:14px;text-align:center}
 button.ko-bc{cursor:pointer;min-height:44px}

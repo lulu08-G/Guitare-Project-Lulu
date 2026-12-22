@@ -18,7 +18,7 @@ Une prise privée ne part jamais : seules les prises « Amis » ou « Publique �
 | | Gratuit | Médi+ |
 |---|---|---|
 | Audio en ligne | 30 min en tout, 5 min par prise | 3 h en tout, 10 min par prise |
-| Vidéo en ligne | rien au lancement | 3 vidéos de 60 s |
+| Vidéo en ligne | non | 30 min en tout, 2 min par vidéo (choix du 22/12, écrit sur le serveur) |
 
 30 min d'audio = 7,5 Mo par personne au pire.
 
@@ -45,7 +45,7 @@ Lecture : **l'audio ne coûte presque rien**. Ce qui coûte, c'est la vidéo (10
 | Signalements en attente | plus de 24 h | plus de 48 h | couper le partage public (Amis seulement) le temps de rattraper |
 | Demande d'un ayant droit | une seule | | retirer tout de suite, répondre, noter |
 
-Seuil de rentabilité du serveur : environ **8 abonnés Médi+** paient l'offre Pro.
+Seuil de rentabilité du serveur (22/12, prix à 2,99 € et 24,99 €, TVA et part du store retirées : 2,12 € par mois au mois, 1,48 € à l'année) : environ **12 abonnés au mois, ou 17 à l'année**, paient l'offre Pro. Le tableau ci-dessus comptait 3,40 € : diviser sa colonne « Médi+ » par deux environ.
 
 ## Ce qu'il faut avoir avant d'ouvrir (minimum)
 
