@@ -7,7 +7,11 @@ const ONG = {   // les icônes de la vraie barre
   hub: ['Hub', `<g transform="translate(8 11) rotate(-16) scale(.7) translate(-12 -12)"><path class="fl dim" d="${PICK_}"/></g><g transform="translate(15 13) rotate(8) scale(.8) translate(-12 -12)"><path class="fl bgf" d="${PICK_}"/><path class="ik" d="M10.200 9v2.600M14.200 9v2.600" stroke-width="2.700"/></g>`],
   pro: ['Profil', `<g transform="rotate(-14 12 12)"><path class="fl" d="${PICK_}"/><path class="ik" d="M10.200 9v2.600M14.200 9v2.600" stroke-width="2.400"/></g>`]
 };
-const barre = (on, coffre_) => `<nav class="tbb">${Object.keys(ONG).map(k => `<button data-n="${k}" class="${k === on ? 'on' : ''}">${k === 'cre' ? '<span class="cre"><i></i><i></i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span>' : k === 'pro' && coffre_ ? `<svg class="sgn" viewBox="0 0 24 24" aria-hidden="true">${C4_ICO}</svg>` : `<svg viewBox="0 0 24 24" aria-hidden="true">${ONG[k][1]}</svg>`}<span>${ONG[k][0]}</span></button>`).join('')}</nav>`;
+/* le coffre qui appelle, dans l'onglet Profil : le même que ceux de l'écran suivant (C4), plein, posé sur la barre. Trois façons d'appeler.
+   1 : il s'entrouvre et une étoile saute ; 2 : il toque ; 3 : quelqu'un regarde dehors. */
+const signe = v => { const B = 'M5 25h38v12.500a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6z', L = 'M5 25v-5.500a9 9 0 0 1 9-9h20a9 9 0 0 1 9 9V25z', oe = 'M19.500 31.500v5M28.500 31.500v5';
+  return `<svg class="sg9 s${v}" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="so" cx="24" cy="44" rx="19" ry="2.600"/><g class="sb"><path class="sn" d="M7 ${v === 3 ? 14 : 19}h34v14H7z"/>${v === 3 ? '<path class="sy" d="M19 17.500v5M29 17.500v5"/>' : ''}<path class="sc9" d="${B}"/><path class="sd9" d="M5 25h38v3H5z"/>${v === 3 ? '<path class="se" d="M24 40.500c-1.700 0-4.300-3.300-4.300-5.500 0-1.700 1.900-2.600 4.300-2.600s4.300.9 4.300 2.600c0 2.200-2.600 5.500-4.300 5.500z"/>' : `<path class="so9" d="${oe}"/>`}<g class="sv"><path class="sw" d="${L}"/><path class="sx" d="M5 24.800h38"/></g></g>${v === 1 ? '<path class="st9" d="M33 4l2.200 5 5.300.6-4 3.600 1.200 5.300L33 15.800l-4.700 2.700 1.200-5.300-4-3.600 5.300-.6z"/>' : ''}${v === 2 ? '<path class="sq" d="M2 14l-3.500-3M1 20h-4.500M46 14l3.500-3M47 20h4.500"/>' : ''}</svg>`; };
+const barre = (on, coffre_) => `<nav class="tbb">${Object.keys(ONG).map(k => `<button data-n="${k}" class="${k === on ? 'on' : ''}">${k === 'cre' ? '<span class="cre"><i></i><i></i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></span>' : k === 'pro' && coffre_ ? signe(coffre_) : `<svg viewBox="0 0 24 24" aria-hidden="true">${ONG[k][1]}</svg>`}<span>${k === 'pro' && coffre_ ? 'Ouvre-moi' : ONG[k][0]}</span></button>`).join('')}</nav>`;
 const mediOr = eye => `<span class="mor">${plat(Object.assign({}, ST0, {col: "#ff8a2a", eye}))}</span>`;
 function onglet(el, n, ici) { if (n === ici) return; const v = $('.mot_', el); if (v) v.remove(); const b = document.createElement('div'); b.className = 'mot_'; b.innerHTML = `${mediOr('clin')}<p>« ${ONG[n][0]} » est dans l’appli, pas dans cette maquette.</p>`; el.appendChild(b); setTimeout(() => b.classList.add('off'), 2400); }
 
@@ -30,10 +34,11 @@ function coffre(k) {
 }
 
 /* 1. la première fiche est gardée : le coffre fait signe dans la barre */
-function depart(el) {
+function depart(el, o) {
   el.className += ' dep'; const [a, b, c] = TI.ww;
-  el.innerHTML = `<div class="haut">${rond('ret', 'ret', 'Retour')}</div><h1>Mes fiches</h1><div class="fi_"><span class="cv">${affiche(Object.assign({}, ST0, {dec: 'camp'}), {vide: 1})}</span><span class="ft"><b>${a}</b><small>${b}</small><span class="ac">${c.split(' ').map(x => `<i>${x}</i>`).join('')}</span></span></div><div class="mot_ fx">${mediOr('ri')}<p>Ta première fiche est gardée. Un cadeau t’attend dans ton profil.</p></div>${barre('fic', 1)}`;
-  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) return va('accueil'); if (b.dataset.n === 'pro') { vibre(20); return va('deb5'); } onglet(el, b.dataset.n, 'fic'); };
+  const v = o && +o.id || 3, ord = [[3, 'On regarde dehors'], [1, 'Il s’entrouvre'], [2, 'Il toque']];
+  el.innerHTML = `<div class="haut">${rond('ret', 'ret', 'Retour')}</div><h1>Mes fiches</h1><div class="fi_"><span class="cv">${affiche(Object.assign({}, ST0, {dec: 'camp'}), {vide: 1})}</span><span class="ft"><b>${a}</b><small>${b}</small><span class="ac">${c.split(' ').map(x => `<i>${x}</i>`).join('')}</span></span></div><div class="esv"><p>Le coffre, en bas à droite : trois façons d’appeler.</p><div>${ord.map(([n, t], i) => `<button data-v="${n}" class="${n === v ? 'on' : ''}">${i + 1}. ${t}</button>`).join('')}</div></div><button class="mot_ fx qpt">${mediOr('ri')}<p>Ta première fiche est gardée. Un cadeau t’attend, juste là.</p></button>${barre('fic', v)}`;
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) return va('accueil'); if (b.dataset.v) { vibre(10); return va('depart', {id: b.dataset.v}, 1); } if (b.dataset.n === 'pro' || b.classList.contains('qpt')) { vibre(20); return va('deb5'); } onglet(el, b.dataset.n, 'fic'); };
 }
 
 /* 2. les coffres : on en choisit un, il saute, son monde prend tout l'écran */
