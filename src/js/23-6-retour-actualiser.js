@@ -68,7 +68,7 @@ addEventListener('popstate', e => {
 /* ── l'éditeur : a-t-on changé quelque chose ? ── */
 const edSnapOf = () => JSON.stringify([draft, ($('f-title') || {}).value || '', ($('f-artist') || {}).value || '']);
 function edDirty() { return !!(draft && edSnap != null && curView === 'ed' && edSnapOf() !== edSnap); }
-function edClean() { edSnap = null; try { sessionStorage.removeItem('gms_ed'); } catch (e) {} }
+function edClean() { edSnap = null; edKeep.s = ''; try { sessionStorage.removeItem('gms_ed'); localStorage.removeItem('gms_brouillon'); } catch (e) {} }
 // Médi propose de garder la fiche avant de quitter
 function edLeaveAsk(then) {
   edLeaveClose();
@@ -95,18 +95,29 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && $('ed-leave')) edLe
 function navStash() {
   try {
     sessionStorage.setItem('gms_scroll', String(Math.round(scrollY)));
-    if (curView === 'ed' && draft && edSnap != null) sessionStorage.setItem('gms_ed', JSON.stringify({draft, title: $('f-title').value, artist: $('f-artist').value, h: $('ed-title').textContent, snap: edSnap}));
+    if (curView === 'ed' && draft && edSnap != null) sessionStorage.setItem('gms_ed', edPack());
     else sessionStorage.removeItem('gms_ed');
   } catch (e) {}
+  edKeep();
 }
+const edPack = () => JSON.stringify({draft, title: $('f-title').value, artist: $('f-artist').value, h: $('ed-title').textContent, snap: edSnap});
+/* 22/12 : sessionStorage disparaît quand Android ferme l'appli (on part voir un tuto, elle est restée derrière) : la fiche en cours
+   est aussi gardée sur le téléphone, dès qu'on y a changé quelque chose, jusqu'à « Terminé » ou « Quitter sans garder ».
+   Pas pour les copies de test du Labo (draft._lab). */
+function edKeep() {
+  try { if (edDirty() && !draft._lab) { const s = edPack(); if (s !== edKeep.s) { localStorage.setItem('gms_brouillon', s); edKeep.s = s; } } } catch (e) {}
+}
+setInterval(() => { if (!document.hidden && curView === 'ed') edKeep(); }, 5000);
 addEventListener('pagehide', navStash);
 addEventListener('visibilitychange', () => { if (document.hidden) navStash(); });
 function navRestore() {
   let st = null, y = 0;
   try { st = JSON.parse(sessionStorage.getItem('gms_nav') || 'null'); y = +sessionStorage.getItem('gms_scroll') || 0; } catch (e) {}
+  let perdu = null; try { perdu = localStorage.getItem('gms_brouillon'); } catch (e) {}
   NAV.pop = true;
   try {
-    if (st && st.v === 'sheet' && sheets.some(s => s.id === st.id)) viewSheet(st.id);
+    if (!st && perdu && edRestore(perdu)) { y = 0; setTimeout(() => toast('J’ai gardé ta fiche en cours. Tu peux continuer.'), 900); }
+    else if (st && st.v === 'sheet' && sheets.some(s => s.id === st.id)) viewSheet(st.id);
     else if (st && st.v === 'ed' && edRestore()) y = 0;
     else if (st && NAV_KEEP.includes(st.v) && st.v !== 'ed' && $('v-' + st.v)) go(st.v);
     else { go('disc'); y = 0; }
@@ -114,10 +125,10 @@ function navRestore() {
   // une marche « accueil » sous l'écran ouvert : même ouverte directement sur une fiche ou sur Créer, l'appli ne se ferme pas au premier retour
   try { history.replaceState({v: 'home', id: null, base: 1}, ''); if (curView !== 'home') history.pushState(navState(curView), ''); } catch (e) {}
   if (y > 0) setTimeout(() => scrollTo(0, y), 120);
-  return !!(st && st.v !== 'disc' && curView === st.v);
+  return curView === 'ed' || !!(st && st.v !== 'disc' && curView === st.v);
 }
-function edRestore() {
-  let d = null; try { d = JSON.parse(sessionStorage.getItem('gms_ed') || 'null'); } catch (e) {}
+function edRestore(s) {
+  let d = null; try { d = JSON.parse(s || sessionStorage.getItem('gms_ed') || 'null'); } catch (e) {}
   if (!d || !d.draft) return false;
   draft = d.draft;
   openEditor(d.h || 'Nouvelle fiche');

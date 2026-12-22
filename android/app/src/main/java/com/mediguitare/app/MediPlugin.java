@@ -19,6 +19,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.ActivityInfo;
 import android.database.ContentObserver;
 import android.media.AudioDeviceCallback;
 import android.media.AudioDeviceInfo;
@@ -83,6 +84,9 @@ import java.util.regex.Pattern;
  *                   (path = la vidéo ou le son, copié dans le cache) ; événement « partage » si l'appli était déjà ouverte ;
  *                   fichier({nom, b64, debut}) écrit un fichier à envoyer, morceau par morceau, puis envoyer({nom, type, titre})
  *                   ouvre le menu Partager du téléphone ; imprimer({nom}) ouvre l'impression (PDF) de la page.
+ *  - 22/12 : ami() rend {ami} quand l'appli s'ouvre par medi://ami/<pseudo> ; événement « ami » si elle était déjà ouverte ;
+ *                   tourne({libre}) laisse l'écran se coucher (filmer, vidéo en plein écran), sinon l'appli reste debout ;
+ *                   reglages() ouvre les réglages de l'appli dans le téléphone (micro ou caméra refusés).
  */
 @CapacitorPlugin(name = "Medi", permissions = { @Permission(alias = "notif", strings = { "android.permission.POST_NOTIFICATIONS" }) })
 public class MediPlugin extends Plugin {
@@ -299,6 +303,8 @@ public class MediPlugin extends Plugin {
         lireIntent(i);
         lirePartage(i);
         if (recu != null) notifyListeners("partage", new JSObject());
+        lireAmi(i);
+        if (ami != null) notifyListeners("ami", new JSObject());
         if (tape != null) { JSObject o = new JSObject(); o.put("fiche", tape); tape = null; notifyListeners("rappel", o); }
     }
 
@@ -331,6 +337,43 @@ public class MediPlugin extends Plugin {
                 .build();
             ShortcutManagerCompat.pushDynamicShortcut(c, sc);
         } catch (Exception e) {}
+    }
+
+    /* ── 22/12 : l'ami derrière un lien medi://ami/<pseudo>, l'orientation, les réglages de l'appli ── */
+    private String ami = null;   // pas encore lu par l'appli
+
+    private void lireAmi(Intent i) {
+        Uri u = i != null && Intent.ACTION_VIEW.equals(i.getAction()) ? i.getData() : null;
+        if (u == null || !"medi".equals(u.getScheme()) || !"ami".equals(u.getHost())) return;
+        ami = u.getLastPathSegment();
+        i.setAction(Intent.ACTION_MAIN);   // lu une seule fois
+        i.setData(null);
+    }
+
+    @PluginMethod
+    public void ami(PluginCall call) {
+        if (getActivity() != null) lireAmi(getActivity().getIntent());
+        JSObject o = new JSObject();
+        if (ami != null) { o.put("ami", ami); ami = null; }
+        call.resolve(o);
+    }
+
+    @PluginMethod
+    public void tourne(PluginCall call) {
+        final boolean libre = Boolean.TRUE.equals(call.getBoolean("libre", false));
+        if (getActivity() != null) getActivity().runOnUiThread(() -> getActivity().setRequestedOrientation(
+            libre ? ActivityInfo.SCREEN_ORIENTATION_USER : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT));
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void reglages(PluginCall call) {
+        try {
+            Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getContext().getPackageName(), null));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(i);
+            call.resolve();
+        } catch (Exception e) { call.reject("reglages"); }
     }
 
     private void lirePartage(Intent i) {

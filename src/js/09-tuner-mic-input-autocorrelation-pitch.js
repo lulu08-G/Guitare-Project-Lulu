@@ -20,7 +20,7 @@ async function startTuner() {
   let stream;
   try {
     stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
-  } catch (e) { tnStarting = false; tnMedi('curieuse', 'tilt'); tnSay('Je n’ai pas accès au micro. Autorise-le pour cette appli, puis reviens ici : j’écouterai tout seul.'); return; }
+  } catch (e) { tnStarting = false; tnMedi('curieuse', 'tilt'); tnSay(micOccupe(e) ? 'Le micro est déjà pris. Ferme l’autre appli, puis reviens ici.' : 'Je n’ai pas accès au micro. Donne-moi l’accès, puis reviens ici\u00a0: j’écouterai tout seul.' + (natif() ? '<button type="button" class="tn-regl" onclick="micReglages()">Ouvrir les réglages</button>' : '')); return; }
   tnStarting = false;
   if (curView !== 'tuner' || document.hidden) { stream.getTracks().forEach(t => t.stop()); return; }   // on a quitté la page pendant la demande
   tunerStream = stream;
@@ -41,8 +41,7 @@ function stopTuner() {
   tunerStream = null; tunerAnalyser = null; tnHear(-1, 0);
 }
 // appli en arrière-plan : on coupe le micro ; au retour sur l'accordeur, on réécoute
-// (le téléphone relâche l’écran allumé quand on quitte l’appli : on le redemande au retour)
-document.addEventListener('visibilitychange', () => { if (document.hidden) stopTuner(); else if (curView === 'tuner') { startTuner(); wakeOn(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopTuner(); else if (curView === 'tuner') startTuner(); });
 function tunerLoop(ts) {
   tunerRAF = requestAnimationFrame(tunerLoop);
   tnGlide(performance.now());         // l'aiguille avance à chaque image, même entre deux lectures

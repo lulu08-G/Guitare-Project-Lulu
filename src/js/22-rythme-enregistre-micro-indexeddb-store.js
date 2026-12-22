@@ -110,7 +110,7 @@ async function rcStart() {
   if (!window.MediaRecorder || !navigator.mediaDevices) { toast('Enregistrement audio non supporté ici', true); if (me.inline) { rcClose(); edBar(); } return; }
   let stream;
   try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}}); }
-  catch (e) { toast('Micro refusé ou indisponible', true); if (me.inline) { rcClose(); edBar(); } return; }
+  catch (e) { micRefus(e); if (me.inline) { rcClose(); edBar(); } return; }
   if (rc !== me) { stream.getTracks().forEach(t => t.stop()); return; }
   me.stream = stream; me.chunks = [];
   try { // jauge de niveau du micro (pas relié aux haut-parleurs)
@@ -219,7 +219,7 @@ async function rcSave() {
   let mediaId = R.mediaId;
   if (R.isNew) {
     mediaId = uid();
-    await DB.put('media', {id: mediaId, blob: R.blob, type: R.blob.type});
+    if (!await mediaPut({id: mediaId, blob: R.blob, type: R.blob.type})) return;
     recBuf[mediaId] = R.buf;
     if (p.rec) {
       const sv = ctx === 'draft' ? sheets.find(x => x.id === draft.id) : null;   // éditeur : l'ancienne prise ne part que si la fiche enregistrée ne la référence pas

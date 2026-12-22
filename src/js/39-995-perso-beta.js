@@ -552,11 +552,11 @@ async function fpRecAudio(kind, el, part) {
   // rien ne part tout seul (Lucas, 28/11) : on attend qu'on touche le médiator
   const R = FP.R = {kind, part, stage: 'ready'};
   R.go = new Promise(r => { R.start = r; });
-  R.mic = navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}}).then(s => { R.stream = s; if (R.dead) fpStreamStop(R); return s; }, () => null);
+  R.mic = navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}}).then(s => { R.stream = s; if (R.dead) fpStreamStop(R); return s; }, e => { R.err = e; return null; });
   await R.go;
   if (FP.R !== R) return;
   R.stage = 'count'; pop.classList.add('go'); const b = pop.querySelector('.fp-stop'); if (b) b.setAttribute('aria-label', 'Arrêter');
-  if (!await R.mic) { if (FP.R === R) { FP.R = null; fpPopClose(); } toast('Micro refusé ou indisponible', true); return; }
+  if (!await R.mic) { if (FP.R === R) { FP.R = null; fpPopClose(); } micRefus(R.err); return; }
   if (FP.R !== R) { fpStreamStop(R); return; }
   if (!await fpCount(pop.querySelector('.fp-cnt'), R)) { fpStreamStop(R); return; }
   fpRecBegin(R, pop);
@@ -639,9 +639,10 @@ function fpAgain() {
   if (kind === 'video') fpCamOpen(); else fpRecAudio(kind, a && a.isConnected ? a : (kind === 'rh' ? document.querySelector(`#pvb-${part} .fp-add, #pvb-${part} .fp-rh0 .fp-recm`) : $('fp-recb')), part);
 }
 async function fpKeep() {
-  const R = FP.R; if (!R || !R.blob || !cur) return;
+  const R = FP.R; if (!R || !R.blob || !cur || R.garde) return;
   const mediaId = uid();
-  await DB.put('media', {id: mediaId, blob: R.blob, type: R.blob.type});
+  R.garde = true;   // deux touchers sur Garder : une seule prise
+  if (!await mediaPut({id: mediaId, blob: R.blob, type: R.blob.type})) { R.garde = false; return; }   // rien n'est perdu : la fenêtre reste ouverte
   if (R.kind === 'rh') {
     const p = cur.parts[R.part]; if (!p) return;
     recBuf[mediaId] = R.buf;
@@ -671,11 +672,11 @@ async function fpCamOpen() {
   document.body.appendChild(ov);
   if (v1) { ov.classList.add('v1'); fpDockOn(null, null); fpShield(ov.querySelector('.fp-shield')); fpCamDrag(ov.querySelector('video')); }
   const R = FP.R = {kind: 'video', cam: true, stage: 'ready'};
-  if (!await fpCamStream(R)) { fpCamClose(); fpCamFile(); }
+  if (!await fpCamStream(R)) { const e = R.err; fpCamClose(); if (natif()) micRefus(e, true); else fpCamFile(); }
 }
 async function fpCamStream(R) {
   try { R.stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: FP.face}, audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}})   /* le son brut de la guitare : les réglages « voix » du téléphone l'abîment */; }
-  catch (e) { toast('Caméra refusée ou indisponible', true); return false; }
+  catch (e) { R.err = e; if (!natif()) toast('Caméra refusée ou indisponible', true); return false; }
   if (FP.R !== R) { fpStreamStop(R); return false; }
   const v = document.querySelector('#fp-cam video'); if (v) { v.srcObject = R.stream; v.classList.toggle('mir', FP.face === 'user'); }
   return true;

@@ -68,7 +68,8 @@ const DB = {
   _s(store, mode) { return DB.db.transaction(store, mode).objectStore(store); },
   get(store, key) { return new Promise((res, rej) => { const r = DB._s(store,'readonly').get(key); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
   all(store)      { return new Promise((res, rej) => { const r = DB._s(store,'readonly').getAll(); r.onsuccess = () => res(r.result || []); r.onerror = () => rej(r.error); }); },
-  put(store, v)   { return new Promise((res, rej) => { const r = DB._s(store,'readwrite').put(v); r.onsuccess = () => res(v); r.onerror = () => rej(r.error); }); },
+  // 22/12 : « gardé » seulement quand le téléphone a fini d'écrire (oncomplete) : téléphone plein, l'écriture s'annule après onsuccess
+  put(store, v)   { return new Promise((res, rej) => { const t = DB.db.transaction(store, 'readwrite'), r = t.objectStore(store).put(v); t.oncomplete = () => res(v); t.onabort = t.onerror = () => rej(t.error || r.error || new Error('stockage')); }); },
   del(store, key) { return new Promise((res, rej) => { const r = DB._s(store,'readwrite').delete(key); r.onsuccess = () => res(); r.onerror = () => rej(r.error); }); },
 };
 

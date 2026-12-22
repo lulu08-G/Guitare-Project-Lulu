@@ -4,6 +4,8 @@
 const GM_VER = '__GM_VER__';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
+// nos essais : un serveur local, ou l'émulateur de GitHub. L'appli Android aussi s'appelle « localhost » : elle, elle envoie (22/12)
+const erEssai = () => natif() ? /sdk_gphone|Android SDK built for|Emulator/i.test(navigator.userAgent) : /^(localhost|127\.)/.test(location.hostname);
 function erApp() {
   try { if (natif()) return 'android'; } catch (e) {}
   const u = navigator.userAgent, b = /Edg\//.test(u) ? 'edge' : /Firefox\//.test(u) ? 'firefox' : /Chrome\//.test(u) ? 'chrome' : /Safari\//.test(u) ? 'safari' : 'autre';
@@ -20,7 +22,7 @@ function erNote(msg, pile) {
 }
 async function erEnvoi() {
   if (typeof SB_URL === 'undefined' || !SB_URL || !navigator.onLine || location.protocol === 'file:') return;
-  if (/^(localhost|127\.)/.test(location.hostname)) return;   // pas nos essais
+  if (erEssai()) return;
   while (ER.file.length) {
     const b = ER.file.shift();
     try { await fetch(SB_URL + '/rest/v1/rpc/erreur_envoyer', {method: 'POST', headers: {apikey: SB_KEY, 'Content-Type': 'application/json'}, body: JSON.stringify(b), keepalive: true}); } catch (e) { return; }

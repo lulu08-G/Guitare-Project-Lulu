@@ -17,7 +17,7 @@ function go(v) {
   $('v-' + v).classList.add('on');
   { const el = $('v-' + v); el.classList.add('enter'); clearTimeout(el._et); el._et = setTimeout(() => el.classList.remove('enter'), 750); }
   document.body.classList.toggle('playing', v === 'sheet'); // mode jeu : navigation masquée
-  v === 'sheet' || v === 'tuner' ? wakeOn() : wakeOff();   // 02/12 : l’écran reste allumé aussi pendant l’accordage
+  setTimeout(wakeSync, 0);   // l'écran reste allumé ou non selon la page (27-sheet-view)
   const t = $('toast'); if (t && Date.now() - (t._ts || 0) > 500) { t.classList.remove('show'); clearTimeout(t._t); }   // un toast ne suit pas à l'écran suivant
   navMark(v);
   window.scrollTo(0,0);

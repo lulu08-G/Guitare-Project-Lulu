@@ -216,9 +216,25 @@ function searchOriginal() {
   window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(t), '_blank', 'noopener');
   toast('Colle ici le lien de la bonne version');
 }
-let wl = null; // écran allumé pendant le jeu
-async function wakeOn() { try { if (navigator.wakeLock && !wl) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; }); } } catch (e) {} }
-function wakeOff() { try { if (wl) wl.release(); } catch (e) {} wl = null; }
+/* L'écran reste allumé (22/12, une seule règle pour toute l'appli) : une fiche, Créer, l'accordeur, le métronome qui joue, et
+   toute prise en cours, où qu'elle soit lancée (l'écran qui s'éteint arrête la prise). Le téléphone relâche le verrou dès qu'on
+   quitte l'appli : on le redemande au retour. Le contrôle toutes les 2 s attrape les débuts et les fins de prise. */
+let wl = null, wlAsk = false;
+function wakeWant() {
+  if (document.hidden) return false;
+  if (curView === 'sheet' || curView === 'ed' || curView === 'tuner' || MET1.play) return true;
+  return !!(FP.R && FP.R.stage !== 'after') || !!(rc && rc.stage === 'rec');
+}
+async function wakeSync() {
+  if (!navigator.wakeLock || wlAsk) return;
+  if (!wakeWant()) { const l = wl; wl = null; if (l) try { await l.release(); } catch (e) {} return; }
+  if (wl) return;
+  wlAsk = true;
+  try { const l = wl = await navigator.wakeLock.request('screen'); l.addEventListener('release', () => { if (wl === l) wl = null; }); } catch (e) {}   // refusé (batterie faible) : on réessaie au prochain contrôle
+  wlAsk = false;
+}
+document.addEventListener('visibilitychange', () => { wakeSync(); });
+setInterval(() => { if (!document.hidden) wakeSync(); }, 2000);
 document.addEventListener('keydown', e => {
   if (!$('v-sheet').classList.contains('on') || (rc && rc.stage !== 'rec') || e.ctrlKey || e.metaKey) return;
   const t = e.target, tag = t && t.tagName;
@@ -370,7 +386,7 @@ function svRecChoose(step) {
 function svRecClose() { if (svFull) svFullStop(false); $('m-media').classList.add('hide'); }
 async function svMediaAdd(blob, kind, name) {
   const mediaId = uid();
-  await DB.put('media', {id: mediaId, blob, type: blob.type});
+  if (!await mediaPut({id: mediaId, blob, type: blob.type})) return;
   cur.media = cur.media || [];
   cur.media.push({id: uid(), mediaId, name, kind});
   cur.updatedAt = Date.now(); await DB.put('sheets', clone(cur));
@@ -384,7 +400,7 @@ async function svAddVideo(inp) {
 async function svFullStart() {
   if (!window.MediaRecorder) { toast('Enregistrement audio non disponible ici', true); return; }
   let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({audio: true}); } catch (e) { toast('Micro refusé ou indisponible', true); return; }
+  try { stream = await navigator.mediaDevices.getUserMedia({audio: true}); } catch (e) { micRefus(e); return; }
   stopPlay();
   const chunks = [], r = new MediaRecorder(stream), t0 = Date.now();
   svFull = {r, stream, chunks, keep: false};

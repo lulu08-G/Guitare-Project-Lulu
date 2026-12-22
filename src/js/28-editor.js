@@ -254,7 +254,7 @@ function rmMedia(id) {
 async function addMediaFile(inp, forceKind) {
   const f = inp.files[0]; if (!f) return;
   const mediaId = uid();
-  await DB.put('media', {id:mediaId, blob:f, type:f.type});
+  if (!await mediaPut({id:mediaId, blob:f, type:f.type})) return;
   draft.media = draft.media || [];
   draft.media.push({id:uid(), mediaId, name:f.name, kind: forceKind || (f.type.startsWith('video') ? 'video' : 'audio')});
   inp.value = '';
@@ -274,7 +274,7 @@ async function toggleRec() {
       stream.getTracks().forEach(t => t.stop());
       const blob = new Blob(mrChunks, {type: mr.mimeType || 'audio/webm'});
       const mediaId = uid();
-      await DB.put('media', {id:mediaId, blob, type:blob.type});
+      if (!await mediaPut({id:mediaId, blob, type:blob.type})) return;
       draft.media = draft.media || [];
       const n = draft.media.filter(m => m.kind === 'audio').length + 1;
       draft.media.push({id:uid(), mediaId, name:`Prise ${n}`, kind:'audio'});

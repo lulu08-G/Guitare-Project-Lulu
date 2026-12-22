@@ -25,7 +25,7 @@ async function impFile(f, where) {
   if (where === 'cof') { stopPlay(); if (!cofIsBox(cur)) COF.cur0 = cur; cur = COF_BOX; COF.rec = true; }
   if (!cur) return;
   const dur = await impDur(f), mediaId = uid();
-  await DB.put('media', {id: mediaId, blob: f, type: f.type || (kind === 'video' ? 'video/mp4' : 'audio/mp4')});
+  if (!await mediaPut({id: mediaId, blob: f, type: f.type || (kind === 'video' ? 'video/mp4' : 'audio/mp4')})) return;
   cur.media = cur.media || [];
   cur.media.push({id: uid(), mediaId, name: (f.name || '').replace(/\.[^.]+$/, '').slice(0, 40) || (kind === 'video' ? 'Ma vidéo' : 'Mon audio'), kind, at: Date.now(), dur: +dur.toFixed(1)});
   if (typeof FP !== 'undefined') FP.all = false;

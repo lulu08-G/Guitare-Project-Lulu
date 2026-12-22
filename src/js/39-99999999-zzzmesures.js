@@ -27,7 +27,7 @@ function mes(nom, detail, n) {
 function mesEnvoi() {
   clearTimeout(MES.t); MES.t = 0;
   if (!MES.q.length || mesOff()) { MES.q = []; return; }
-  if (!SB_URL || !navigator.onLine || location.protocol === 'file:' || /^(localhost|127\.)/.test(location.hostname)) { MES.q = []; return; }
+  if (!SB_URL || !navigator.onLine || location.protocol === 'file:' || erEssai()) { MES.q = []; return; }
   const lot = MES.q.splice(0, 60);
   try { fetch(SB_URL + '/rest/v1/rpc/mesure_envoyer', {method: 'POST', headers: {apikey: SB_KEY, 'Content-Type': 'application/json'}, body: JSON.stringify({lot}), keepalive: true}).catch(() => {}); } catch (e) {}
   if (MES.q.length) MES.t = setTimeout(mesEnvoi, 2000);

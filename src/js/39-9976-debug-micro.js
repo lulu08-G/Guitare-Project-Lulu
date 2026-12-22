@@ -4,11 +4,13 @@
    si on veut qu'un agent passe tout de suite), avec le contexte : l'écran, la fiche ouverte, les derniers écrans,
    les dernières erreurs. La clé GitHub reste sur le téléphone (gms_dbg_tok), elle ne part que vers api.github.com.
    Les agents traitent les notes ouvertes, répondent dessous et les ferment (étiquette « traité ») : voir docs/AGENT-RETOURS.md. */
+// 22/12 (Lucas ne s'en sert plus) : éteint partout ; dans le Labo (mode test), une ligne l'allume (gms_dbg)
+const DBG_ON = IS_TEST && LS.get('gms_dbg', false) === true;
 const DBG_REPO = 'lulu08-G/Guitare-Project-Lulu';
 const DBG = {wait: [], rec: null, on: false, txt: '', live: '', now: false, err: [], nav: []};
 // les dernières erreurs et les derniers écrans, pour que l'agent n'ait rien à chercher
 (function dbgWatch() {
-  if (!IS_TEST) return;
+  if (!DBG_ON) return;
   const push = m => { DBG.err.push(new Date().toTimeString().slice(0, 8) + ' ' + String(m).slice(0, 300)); if (DBG.err.length > 8) DBG.err.shift(); };
   addEventListener('error', e => push((e.message || 'erreur') + (e.filename ? ` (${String(e.filename).split('/').pop()}:${e.lineno})` : '')));
   addEventListener('unhandledrejection', e => push('promesse : ' + (e.reason && (e.reason.message || e.reason))));
@@ -21,7 +23,7 @@ const dbgOut = () => { try { return JSON.parse(localStorage.getItem('gms_dbg_out
 const dbgOutSet = l => { try { localStorage.setItem('gms_dbg_out', JSON.stringify(l)); } catch (e) {} };
 
 (function dbgInit() {
-  if (!IS_TEST) return;
+  if (!DBG_ON) return;
   const b = document.createElement('button'); b.type = 'button'; b.id = 'dbg-fab'; b.setAttribute('aria-label', 'Signaler quelque chose (micro)'); b.innerHTML = DBG_MIC;
   // on peut le glisser de haut en bas pour qu'il ne cache rien
   let y0 = null, t0 = 0, moved = false;

@@ -38,8 +38,9 @@ const URL = 'file://' + path.resolve(__dirname, '../index.html');
     await p.evaluate(() => fhClose());
     // sauvegarde complète puis restauration dans une app vierge
     const [dl] = await Promise.all([p.waitForEvent('download'), p.evaluate(() => backupAll())]);
-    const file = path.join(os.tmpdir(), 'gms-test-sauvegarde.json'); await dl.saveAs(file);
-    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const file = path.join(os.tmpdir(), 'gms-test-sauvegarde.medi'); await dl.saveAs(file);
+    const raw = fs.readFileSync(file), t = raw.subarray(0, 40).toString('latin1').match(/^MEDI4 (\d+)\n/);
+    const data = t ? JSON.parse(raw.subarray(t[0].length, t[0].length + +t[1]).toString('utf8')) : {sheets: []};
     if (data.kind !== 'backup' || data.sheets.length !== n0) fail(`${n} : sauvegarde incomplète`);
     const p2 = await (await b.newContext({viewport: {width: w, height: h}})).newPage();
     p2.on('pageerror', e => fail(`${n} (restauration) : ${e.message}`));

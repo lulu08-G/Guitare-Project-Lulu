@@ -1,0 +1,11 @@
+/* 22/12 : l'appli dans la vraie vie (39-99999999-zzzzzzzsolide.js) */
+#nt-ask{z-index:2100}   /* au-dessus de l'accueil : un ami invité arrive souvent pour la première fois */
+#nt-ask .fh-go{background:var(--gold);color:var(--ink)}   /* le rouge est pour supprimer ou abandonner, pas ici */
+.tn-regl{display:block;min-height:44px;margin:10px auto 2px;padding:0 18px;border:0;border-radius:99px;background:var(--gold);color:var(--ink);font:700 14px var(--sans);cursor:pointer}
+/* texte agrandi : les logos seuls, comme sur les petits écrans */
+.txt-gros .fh-tools{gap:8px}
+.txt-gros .fh-t{width:44px;padding:0}
+.txt-gros .fh-t .fh-tx{display:none}
+.txt-gros .fh-t .acc-w{width:32px;height:32px}
+.txt-gros .fh-t .acc-w svg{width:26px;height:26px}
+.txt-gros .fh-t .cof-met{width:24px;height:24px}

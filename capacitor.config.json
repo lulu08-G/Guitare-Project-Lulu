@@ -2,5 +2,7 @@
   "appId": "com.mediguitare.app",
   "appName": "Médi",
   "webDir": "www",
-  "android": { "allowMixedContent": false }
+  "backgroundColor": "#121014",
+  "android": { "allowMixedContent": false },
+  "plugins": { "SystemBars": { "style": "DARK" } }
 }

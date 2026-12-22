@@ -4,7 +4,7 @@
    Les réponses restent sur l'appareil (gms_labo) ; « Envoyer mes réponses » les partage en texte. */
 const LAB_Q = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
 // 04/12 (Lucas) : tout ce qui était derrière ?beta est l'appli de tout le monde.
-// ?beta ne garde que le mode test (IS_TEST, retenu sur l'appareil, ?beta=0 le coupe) : le Labo, le micro de débug, ?test.
+// ?beta ne garde que le mode test (IS_TEST, retenu sur l'appareil, ?beta=0 le coupe) : le Labo (le micro de débug s'y allume), ?test.
 const IS_TEST = (() => { try { if (LAB_Q.has('beta')) LS.set('gms_beta', LAB_Q.get('beta') !== '0'); } catch (e) {} const b = LS.get('gms_beta', null); return b === null ? natif() : !!b; })();   // 15/12 : l'APK de test est en mode test d'entrée (connexion, Labo) ; à retirer avant l'AAB du Play Store (docs/AVANT-AAB.md)
 const LAB_OPEN = LAB_Q.has('beta') && LAB_Q.get('beta') !== '0';
 const LAB_QS = [['utile', 'Utile ?'], ['fun', 'Fun ?'], ['compris', 'Compris sans aide ?'], ['encombrant', 'Encombrant ?'], ['marche', 'Ça marche ?']];
@@ -61,7 +61,8 @@ function labHomeHTML() {
     ${mediBulle('curieuse', 'Ici on essaie des idées. Fais chaque test, puis dis ce que tu en penses : sans pitié !', {size: 56, cls: 'lab-medi-b'})}
     <div class="lab-cards">${lsnCardHTML()}${mnCardHTML()}
       <button type="button" class="lsn-card done" onclick="go('ent')"><span class="lsn-ci">${LAB_OLD_IC}</span><span class="lsn-cc"><small>Les anciennes pages</small><b>L’ancien S’entraîner</b><small>Métronome, mini-jeux, les déclics</small></span><i aria-hidden="true">›</i></button></div>
-    <div class="lab-foot"><button type="button" class="btn btn-primary" onclick="labExport()">Envoyer mes réponses</button></div>`;
+    <div class="lab-foot"><button type="button" class="btn btn-primary" onclick="labExport()">Envoyer mes réponses</button>
+      <button type="button" class="btn btn-ghost" onclick="LS.set('gms_dbg',!DBG_ON);location.reload()">${DBG_ON ? 'Cacher' : 'Afficher'} le micro de débug</button></div>`;
 }
 function labRender() {
   const h = $('lab-body'); if (!h) return;

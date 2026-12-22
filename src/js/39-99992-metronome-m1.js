@@ -18,8 +18,8 @@ function m1Pat() {
 const m1Beat = k => k % m1Cfg().sub === 0;   // un temps (grand rond) ou un « et » (petit)
 const m1Lbl = k => MET1.sig === '6/8' ? String(k + 1) : m1Beat(k) ? String(k / 2 + 1) : 'et';
 const M1_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M7.5 4.8l12 7.2-12 7.2z"/><g class="ps"><rect x="6" y="5" width="4.4" height="14" rx="1.6"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.6"/></g></svg>';
-const m1Boum = z => `<svg class="m1-boum" width="${z}" height="${z}" viewBox="0 0 200 200" aria-hidden="true"><rect x="24" y="56" width="152" height="128" rx="30" class="bd"/><ellipse cx="100" cy="58" rx="76" ry="22" class="tp"/><rect x="70" y="96" width="18" height="36" rx="9" class="ey"/><rect x="112" y="96" width="18" height="36" rx="9" class="ey"/></svg>`;
-const m1Basile = z => `<svg class="m1-basile" width="${Math.round(z * .64)}" height="${z}" viewBox="20 0 160 250" aria-hidden="true"><circle cx="52" cy="62" r="11" class="ea"/><circle cx="148" cy="62" r="11" class="ea"/><rect x="52" y="30" width="96" height="210" rx="48" class="bd"/><rect x="74" y="92" width="18" height="36" rx="9" class="ey"/><rect x="108" y="92" width="18" height="36" rx="9" class="ey"/></svg>`;
+const m1Boum = z => `<svg class="m1-boum" width="${z}" height="${z}" viewBox="0 0 200 200" aria-hidden="true"><rect x="24" y="56" width="152" height="128" rx="30" class="m1c"/><ellipse cx="100" cy="58" rx="76" ry="22" class="tp"/><rect x="70" y="96" width="18" height="36" rx="9" class="ey"/><rect x="112" y="96" width="18" height="36" rx="9" class="ey"/></svg>`;
+const m1Basile = z => `<svg class="m1-basile" width="${Math.round(z * .64)}" height="${z}" viewBox="20 0 160 250" aria-hidden="true"><circle cx="52" cy="62" r="11" class="ea"/><circle cx="148" cy="62" r="11" class="ea"/><rect x="52" y="30" width="96" height="210" rx="48" class="m1c"/><rect x="74" y="92" width="18" height="36" rx="9" class="ey"/><rect x="108" y="92" width="18" height="36" rx="9" class="ey"/></svg>`;
 
 function m1HTML() {
   const c = m1Cfg(), p = m1Pat(), K = [...Array(c.n).keys()];

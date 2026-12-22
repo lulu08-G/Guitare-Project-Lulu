@@ -144,4 +144,4 @@ async function prcNat() {
   prcOpen(sh);
 }
 natOn('partage', prcNat);
-{ const _si = gmsShareIn; gmsShareIn = async function () { await _si.apply(this, arguments); if (natif()) prcNat(); }; }
+{ const _si = gmsShareIn; gmsShareIn = async function () { await _si.apply(this, arguments); if (natif()) { prcNat(); invNat(); } }; }

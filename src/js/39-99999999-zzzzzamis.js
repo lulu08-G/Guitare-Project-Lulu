@@ -307,7 +307,10 @@ async function koSong(sk) { if (!koReady() || !sk) return; let l; try { l = awai
   l.forEach(r => { const f = koFC(r), n = koPs(r.pseudo); if (f && n && !DVV.vers.some(v => v.kind === 'ko' && v.fid === f.id && v.who.n === n)) DVV.vers.push({kind: 'ko', who: {n, st: koSt(r.medi)}, fid: f.id, ti: 'La version de ' + n, sub: f.artiste, ch: f.ch, lk: 0, pr: 0}); });
   const so = document.querySelector('#ds-song .dvv-soon'); if (so) so.remove(); dvvList(); }
 function koBoot() {
-  try { const a = koPs((new URLSearchParams(location.search).get('ami') || '').toLowerCase()); if (a) { LS.set('gms_ko_inv', a); history.replaceState(null, '', location.pathname); } } catch (e) {}
+  try { const q = new URLSearchParams(location.search), a = koPs((q.get('ami') || '').toLowerCase()); if (a) { LS.set('gms_ko_inv', a); history.replaceState(null, '', location.pathname); if (!q.has('ici')) invAppli(a); } } catch (e) {}
+  koInvGo();
+}
+function koInvGo() {   // l'ami derrière un lien d'invitation : son profil, dès qu'on est connecté
   if (!koOn()) return; koLoad(2).then(() => { const a = LS.get('gms_ko_inv', ''); if (a) { LS.set('gms_ko_inv', ''); koProf(a); } });
 }
 setTimeout(koBoot, 1800);

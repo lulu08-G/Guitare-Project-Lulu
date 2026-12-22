@@ -31,16 +31,7 @@ function crHint() {
   const n = draft ? draft.parts.reduce((a, p) => a + p.chords.length, 0) : 0;
   h.innerHTML = n ? '' : `<div class="cr-said">${mediSVG('curieuse', {size: 40})}<p>Écris le titre, puis touche « + Accord » pour noter les accords dans l’ordre où tu les joues.</p></div>`;
 }
-// l'écran ne se met pas en veille pendant qu'on note (Lucas, 29/11)
-async function crWake() {
-  const want = typeof curView !== 'undefined' && curView === 'ed' && !document.hidden;
-  try {
-    if (want && !CR.lock && navigator.wakeLock) { CR.lock = await navigator.wakeLock.request('screen'); CR.lock.addEventListener('release', () => { CR.lock = null; }); }
-    else if (!want && CR.lock) { const l = CR.lock; CR.lock = null; await l.release(); }
-  } catch (e) { CR.lock = null; }
-}
-document.addEventListener('visibilitychange', crWake);
-{ const _go = go; go = function (...a) { const r = _go.apply(this, a); try { crWake(); if (a[0] !== 'ed') crTutoOff(); else { crHint(); crTutRender(); } } catch (e) {} return r; }; }
+{ const _go = go; go = function (...a) { const r = _go.apply(this, a); try { if (a[0] !== 'ed') crTutoOff(); else { crHint(); crTutRender(); } } catch (e) {} return r; }; }
 { const _rp = renderParts; renderParts = function (...a) { const r = _rp.apply(this, a); try { if (curView === 'ed') { crHint(); crTutRender(); } } catch (e) {} return r; }; }
 { const _ns = newSheet; newSheet = function (...a) { CR.tuto = false; CR.vid = null; crTutoRender(); return _ns.apply(this, a); }; }
 

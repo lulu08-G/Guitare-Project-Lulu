@@ -5885,8 +5885,8 @@ body.no-prof .prn .flr-lun{display:none}
 .m1-cl:active{transform:scale(.92)}
 .m1-row.off .m1-who{opacity:.5}
 .m1-call{flex:1;min-height:44px;padding:0 12px;border:1.5px dashed var(--card3);border-radius:10px;background:none;color:var(--cream2);font:600 12.5px var(--sans);text-align:left;cursor:pointer}
-.m1-boum .bd{fill:var(--m1-boum)}.m1-boum .tp{fill:var(--m1-boum2)}
-.m1-basile .bd{fill:var(--basile)}.m1-basile .ea{fill:#2f9e8a}
+.m1-boum .m1c{fill:var(--m1-boum)}.m1-boum .tp{fill:var(--m1-boum2)}
+.m1-basile .m1c{fill:var(--basile)}.m1-basile .ea{fill:#2f9e8a}
 .m1-boum .ey,.m1-basile .ey{fill:var(--ink)}
 /* lancer */
 .m1-gol{display:flex;justify-content:center;margin-top:18px}
@@ -8054,6 +8054,17 @@ body.kz-guest .l1c-nm .fp-nm{pointer-events:none}
 body.kz-guest #v-sheet{padding-bottom:96px}
 .kz-gdock{position:fixed!important;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;margin:0!important;padding:0!important;background:none!important}
 .kz-gbar{margin:6px 16px 10px}
+/* 22/12 : l'appli dans la vraie vie (39-99999999-zzzzzzzsolide.js) */
+#nt-ask{z-index:2100}   /* au-dessus de l'accueil : un ami invité arrive souvent pour la première fois */
+#nt-ask .fh-go{background:var(--gold);color:var(--ink)}   /* le rouge est pour supprimer ou abandonner, pas ici */
+.tn-regl{display:block;min-height:44px;margin:10px auto 2px;padding:0 18px;border:0;border-radius:99px;background:var(--gold);color:var(--ink);font:700 14px var(--sans);cursor:pointer}
+/* texte agrandi : les logos seuls, comme sur les petits écrans */
+.txt-gros .fh-tools{gap:8px}
+.txt-gros .fh-t{width:44px;padding:0}
+.txt-gros .fh-t .fh-tx{display:none}
+.txt-gros .fh-t .acc-w{width:32px;height:32px}
+.txt-gros .fh-t .acc-w svg{width:26px;height:26px}
+.txt-gros .fh-t .cof-met{width:24px;height:24px}
 </style>
 </head>
 <body>
@@ -8103,7 +8114,7 @@ body.kz-guest #v-sheet{padding-bottom:96px}
           <button onclick="closeHomeMenu();backupAll()">Sauvegarder toutes mes fiches</button>
           <button onclick="closeHomeMenu();document.getElementById('json-in').click()">Restaurer ou importer un fichier</button>
         </div>
-        <input type="file" id="json-in" accept="application/json" style="display:none" onchange="importJSON(this)">
+        <input type="file" id="json-in" style="display:none" onchange="importJSON(this)">
       </div>
     </div>
     <div class="search-bar">
@@ -9195,7 +9206,8 @@ const DB = {
   _s(store, mode) { return DB.db.transaction(store, mode).objectStore(store); },
   get(store, key) { return new Promise((res, rej) => { const r = DB._s(store,'readonly').get(key); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
   all(store)      { return new Promise((res, rej) => { const r = DB._s(store,'readonly').getAll(); r.onsuccess = () => res(r.result || []); r.onerror = () => rej(r.error); }); },
-  put(store, v)   { return new Promise((res, rej) => { const r = DB._s(store,'readwrite').put(v); r.onsuccess = () => res(v); r.onerror = () => rej(r.error); }); },
+  // 22/12 : « gardé » seulement quand le téléphone a fini d'écrire (oncomplete) : téléphone plein, l'écriture s'annule après onsuccess
+  put(store, v)   { return new Promise((res, rej) => { const t = DB.db.transaction(store, 'readwrite'), r = t.objectStore(store).put(v); t.oncomplete = () => res(v); t.onabort = t.onerror = () => rej(t.error || r.error || new Error('stockage')); }); },
   del(store, key) { return new Promise((res, rej) => { const r = DB._s(store,'readwrite').delete(key); r.onsuccess = () => res(); r.onerror = () => rej(r.error); }); },
 };
 
@@ -9393,9 +9405,11 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '3cf9fb98';
+const GM_VER = '2d448ec0';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
+// nos essais : un serveur local, ou l'émulateur de GitHub. L'appli Android aussi s'appelle « localhost » : elle, elle envoie (22/12)
+const erEssai = () => natif() ? /sdk_gphone|Android SDK built for|Emulator/i.test(navigator.userAgent) : /^(localhost|127\.)/.test(location.hostname);
 function erApp() {
   try { if (natif()) return 'android'; } catch (e) {}
   const u = navigator.userAgent, b = /Edg\//.test(u) ? 'edge' : /Firefox\//.test(u) ? 'firefox' : /Chrome\//.test(u) ? 'chrome' : /Safari\//.test(u) ? 'safari' : 'autre';
@@ -9412,7 +9426,7 @@ function erNote(msg, pile) {
 }
 async function erEnvoi() {
   if (typeof SB_URL === 'undefined' || !SB_URL || !navigator.onLine || location.protocol === 'file:') return;
-  if (/^(localhost|127\.)/.test(location.hostname)) return;   // pas nos essais
+  if (erEssai()) return;
   while (ER.file.length) {
     const b = ER.file.shift();
     try { await fetch(SB_URL + '/rest/v1/rpc/erreur_envoyer', {method: 'POST', headers: {apikey: SB_KEY, 'Content-Type': 'application/json'}, body: JSON.stringify(b), keepalive: true}); } catch (e) { return; }
@@ -10570,7 +10584,7 @@ async function startTuner() {
   let stream;
   try {
     stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
-  } catch (e) { tnStarting = false; tnMedi('curieuse', 'tilt'); tnSay('Je n’ai pas accès au micro. Autorise-le pour cette appli, puis reviens ici : j’écouterai tout seul.'); return; }
+  } catch (e) { tnStarting = false; tnMedi('curieuse', 'tilt'); tnSay(micOccupe(e) ? 'Le micro est déjà pris. Ferme l’autre appli, puis reviens ici.' : 'Je n’ai pas accès au micro. Donne-moi l’accès, puis reviens ici\u00a0: j’écouterai tout seul.' + (natif() ? '<button type="button" class="tn-regl" onclick="micReglages()">Ouvrir les réglages</button>' : '')); return; }
   tnStarting = false;
   if (curView !== 'tuner' || document.hidden) { stream.getTracks().forEach(t => t.stop()); return; }   // on a quitté la page pendant la demande
   tunerStream = stream;
@@ -10591,8 +10605,7 @@ function stopTuner() {
   tunerStream = null; tunerAnalyser = null; tnHear(-1, 0);
 }
 // appli en arrière-plan : on coupe le micro ; au retour sur l'accordeur, on réécoute
-// (le téléphone relâche l’écran allumé quand on quitte l’appli : on le redemande au retour)
-document.addEventListener('visibilitychange', () => { if (document.hidden) stopTuner(); else if (curView === 'tuner') { startTuner(); wakeOn(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopTuner(); else if (curView === 'tuner') startTuner(); });
 function tunerLoop(ts) {
   tunerRAF = requestAnimationFrame(tunerLoop);
   tnGlide(performance.now());         // l'aiguille avance à chaque image, même entre deux lectures
@@ -14553,7 +14566,7 @@ async function rcStart() {
   if (!window.MediaRecorder || !navigator.mediaDevices) { toast('Enregistrement audio non supporté ici', true); if (me.inline) { rcClose(); edBar(); } return; }
   let stream;
   try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}}); }
-  catch (e) { toast('Micro refusé ou indisponible', true); if (me.inline) { rcClose(); edBar(); } return; }
+  catch (e) { micRefus(e); if (me.inline) { rcClose(); edBar(); } return; }
   if (rc !== me) { stream.getTracks().forEach(t => t.stop()); return; }
   me.stream = stream; me.chunks = [];
   try { // jauge de niveau du micro (pas relié aux haut-parleurs)
@@ -14662,7 +14675,7 @@ async function rcSave() {
   let mediaId = R.mediaId;
   if (R.isNew) {
     mediaId = uid();
-    await DB.put('media', {id: mediaId, blob: R.blob, type: R.blob.type});
+    if (!await mediaPut({id: mediaId, blob: R.blob, type: R.blob.type})) return;
     recBuf[mediaId] = R.buf;
     if (p.rec) {
       const sv = ctx === 'draft' ? sheets.find(x => x.id === draft.id) : null;   // éditeur : l'ancienne prise ne part que si la fiche enregistrée ne la référence pas
@@ -14753,7 +14766,7 @@ addEventListener('popstate', e => {
 /* ── l'éditeur : a-t-on changé quelque chose ? ── */
 const edSnapOf = () => JSON.stringify([draft, ($('f-title') || {}).value || '', ($('f-artist') || {}).value || '']);
 function edDirty() { return !!(draft && edSnap != null && curView === 'ed' && edSnapOf() !== edSnap); }
-function edClean() { edSnap = null; try { sessionStorage.removeItem('gms_ed'); } catch (e) {} }
+function edClean() { edSnap = null; edKeep.s = ''; try { sessionStorage.removeItem('gms_ed'); localStorage.removeItem('gms_brouillon'); } catch (e) {} }
 // Médi propose de garder la fiche avant de quitter
 function edLeaveAsk(then) {
   edLeaveClose();
@@ -14780,18 +14793,29 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && $('ed-leave')) edLe
 function navStash() {
   try {
     sessionStorage.setItem('gms_scroll', String(Math.round(scrollY)));
-    if (curView === 'ed' && draft && edSnap != null) sessionStorage.setItem('gms_ed', JSON.stringify({draft, title: $('f-title').value, artist: $('f-artist').value, h: $('ed-title').textContent, snap: edSnap}));
+    if (curView === 'ed' && draft && edSnap != null) sessionStorage.setItem('gms_ed', edPack());
     else sessionStorage.removeItem('gms_ed');
   } catch (e) {}
+  edKeep();
 }
+const edPack = () => JSON.stringify({draft, title: $('f-title').value, artist: $('f-artist').value, h: $('ed-title').textContent, snap: edSnap});
+/* 22/12 : sessionStorage disparaît quand Android ferme l'appli (on part voir un tuto, elle est restée derrière) : la fiche en cours
+   est aussi gardée sur le téléphone, dès qu'on y a changé quelque chose, jusqu'à « Terminé » ou « Quitter sans garder ».
+   Pas pour les copies de test du Labo (draft._lab). */
+function edKeep() {
+  try { if (edDirty() && !draft._lab) { const s = edPack(); if (s !== edKeep.s) { localStorage.setItem('gms_brouillon', s); edKeep.s = s; } } } catch (e) {}
+}
+setInterval(() => { if (!document.hidden && curView === 'ed') edKeep(); }, 5000);
 addEventListener('pagehide', navStash);
 addEventListener('visibilitychange', () => { if (document.hidden) navStash(); });
 function navRestore() {
   let st = null, y = 0;
   try { st = JSON.parse(sessionStorage.getItem('gms_nav') || 'null'); y = +sessionStorage.getItem('gms_scroll') || 0; } catch (e) {}
+  let perdu = null; try { perdu = localStorage.getItem('gms_brouillon'); } catch (e) {}
   NAV.pop = true;
   try {
-    if (st && st.v === 'sheet' && sheets.some(s => s.id === st.id)) viewSheet(st.id);
+    if (!st && perdu && edRestore(perdu)) { y = 0; setTimeout(() => toast('J’ai gardé ta fiche en cours. Tu peux continuer.'), 900); }
+    else if (st && st.v === 'sheet' && sheets.some(s => s.id === st.id)) viewSheet(st.id);
     else if (st && st.v === 'ed' && edRestore()) y = 0;
     else if (st && NAV_KEEP.includes(st.v) && st.v !== 'ed' && $('v-' + st.v)) go(st.v);
     else { go('disc'); y = 0; }
@@ -14799,10 +14823,10 @@ function navRestore() {
   // une marche « accueil » sous l'écran ouvert : même ouverte directement sur une fiche ou sur Créer, l'appli ne se ferme pas au premier retour
   try { history.replaceState({v: 'home', id: null, base: 1}, ''); if (curView !== 'home') history.pushState(navState(curView), ''); } catch (e) {}
   if (y > 0) setTimeout(() => scrollTo(0, y), 120);
-  return !!(st && st.v !== 'disc' && curView === st.v);
+  return curView === 'ed' || !!(st && st.v !== 'disc' && curView === st.v);
 }
-function edRestore() {
-  let d = null; try { d = JSON.parse(sessionStorage.getItem('gms_ed') || 'null'); } catch (e) {}
+function edRestore(s) {
+  let d = null; try { d = JSON.parse(s || sessionStorage.getItem('gms_ed') || 'null'); } catch (e) {}
   if (!d || !d.draft) return false;
   draft = d.draft;
   openEditor(d.h || 'Nouvelle fiche');
@@ -14829,7 +14853,7 @@ function go(v) {
   $('v-' + v).classList.add('on');
   { const el = $('v-' + v); el.classList.add('enter'); clearTimeout(el._et); el._et = setTimeout(() => el.classList.remove('enter'), 750); }
   document.body.classList.toggle('playing', v === 'sheet'); // mode jeu : navigation masquée
-  v === 'sheet' || v === 'tuner' ? wakeOn() : wakeOff();   // 02/12 : l’écran reste allumé aussi pendant l’accordage
+  setTimeout(wakeSync, 0);   // l'écran reste allumé ou non selon la page (27-sheet-view)
   const t = $('toast'); if (t && Date.now() - (t._ts || 0) > 500) { t.classList.remove('show'); clearTimeout(t._t); }   // un toast ne suit pas à l'écran suivant
   navMark(v);
   window.scrollTo(0,0);
@@ -15695,9 +15719,25 @@ function searchOriginal() {
   window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(t), '_blank', 'noopener');
   toast('Colle ici le lien de la bonne version');
 }
-let wl = null; // écran allumé pendant le jeu
-async function wakeOn() { try { if (navigator.wakeLock && !wl) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; }); } } catch (e) {} }
-function wakeOff() { try { if (wl) wl.release(); } catch (e) {} wl = null; }
+/* L'écran reste allumé (22/12, une seule règle pour toute l'appli) : une fiche, Créer, l'accordeur, le métronome qui joue, et
+   toute prise en cours, où qu'elle soit lancée (l'écran qui s'éteint arrête la prise). Le téléphone relâche le verrou dès qu'on
+   quitte l'appli : on le redemande au retour. Le contrôle toutes les 2 s attrape les débuts et les fins de prise. */
+let wl = null, wlAsk = false;
+function wakeWant() {
+  if (document.hidden) return false;
+  if (curView === 'sheet' || curView === 'ed' || curView === 'tuner' || MET1.play) return true;
+  return !!(FP.R && FP.R.stage !== 'after') || !!(rc && rc.stage === 'rec');
+}
+async function wakeSync() {
+  if (!navigator.wakeLock || wlAsk) return;
+  if (!wakeWant()) { const l = wl; wl = null; if (l) try { await l.release(); } catch (e) {} return; }
+  if (wl) return;
+  wlAsk = true;
+  try { const l = wl = await navigator.wakeLock.request('screen'); l.addEventListener('release', () => { if (wl === l) wl = null; }); } catch (e) {}   // refusé (batterie faible) : on réessaie au prochain contrôle
+  wlAsk = false;
+}
+document.addEventListener('visibilitychange', () => { wakeSync(); });
+setInterval(() => { if (!document.hidden) wakeSync(); }, 2000);
 document.addEventListener('keydown', e => {
   if (!$('v-sheet').classList.contains('on') || (rc && rc.stage !== 'rec') || e.ctrlKey || e.metaKey) return;
   const t = e.target, tag = t && t.tagName;
@@ -15849,7 +15889,7 @@ function svRecChoose(step) {
 function svRecClose() { if (svFull) svFullStop(false); $('m-media').classList.add('hide'); }
 async function svMediaAdd(blob, kind, name) {
   const mediaId = uid();
-  await DB.put('media', {id: mediaId, blob, type: blob.type});
+  if (!await mediaPut({id: mediaId, blob, type: blob.type})) return;
   cur.media = cur.media || [];
   cur.media.push({id: uid(), mediaId, name, kind});
   cur.updatedAt = Date.now(); await DB.put('sheets', clone(cur));
@@ -15863,7 +15903,7 @@ async function svAddVideo(inp) {
 async function svFullStart() {
   if (!window.MediaRecorder) { toast('Enregistrement audio non disponible ici', true); return; }
   let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({audio: true}); } catch (e) { toast('Micro refusé ou indisponible', true); return; }
+  try { stream = await navigator.mediaDevices.getUserMedia({audio: true}); } catch (e) { micRefus(e); return; }
   stopPlay();
   const chunks = [], r = new MediaRecorder(stream), t0 = Date.now();
   svFull = {r, stream, chunks, keep: false};
@@ -16225,7 +16265,7 @@ function rmMedia(id) {
 async function addMediaFile(inp, forceKind) {
   const f = inp.files[0]; if (!f) return;
   const mediaId = uid();
-  await DB.put('media', {id:mediaId, blob:f, type:f.type});
+  if (!await mediaPut({id:mediaId, blob:f, type:f.type})) return;
   draft.media = draft.media || [];
   draft.media.push({id:uid(), mediaId, name:f.name, kind: forceKind || (f.type.startsWith('video') ? 'video' : 'audio')});
   inp.value = '';
@@ -16245,7 +16285,7 @@ async function toggleRec() {
       stream.getTracks().forEach(t => t.stop());
       const blob = new Blob(mrChunks, {type: mr.mimeType || 'audio/webm'});
       const mediaId = uid();
-      await DB.put('media', {id:mediaId, blob, type:blob.type});
+      if (!await mediaPut({id:mediaId, blob, type:blob.type})) return;
       draft.media = draft.media || [];
       const n = draft.media.filter(m => m.kind === 'audio').length + 1;
       draft.media.push({id:uid(), mediaId, name:`Prise ${n}`, kind:'audio'});
@@ -17550,47 +17590,77 @@ function sheetClean(s) {
   s.media = (Array.isArray(s.media) ? s.media : []).filter(obj);
   return s;
 }
-function importJSON(inp) {
+async function importJSON(inp) {
   const f = inp.files[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = async () => {
-    try {
-      const d = JSON.parse(r.result);
-      if (d && d.kind === 'backup' && Array.isArray(d.sheets)) { await restoreBackup(d); return; }
-      const list = Array.isArray(d) ? d : d.sheets;
-      if (!Array.isArray(list)) throw 0;
-      let n = 0;
-      for (const raw of list) {
-        const s = sheetClean({...newSheet_(), ...(raw && typeof raw === 'object' ? raw : {}), id: uid(), updatedAt: Date.now()}); if (!s) continue;
-        s.media = []; s.tabImage = null; (s.parts||[]).forEach(p => { delete p.rec; delete p.recAlt; });
-        if (titleTaken(s.title)) s.title = uniqueTitle(s.title);
-        if (!s.parts || !s.parts.length) s.parts = [newPart('')];
-        sheets.push(s); await DB.put('sheets', s); n++;
-      }
-      renderHome(); toast(`${n} fiche${n > 1 ? 's' : ''} importée${n > 1 ? 's' : ''}`);
-    } catch (e) { toast('Fichier illisible', true); }
-  };
-  r.readAsText(f); inp.value = '';
+  inp.value = '';
+  try {
+    const d = await readBackup(f) || JSON.parse(await f.text());
+    if (d && d.kind === 'backup' && Array.isArray(d.sheets)) { await restoreBackup(d); return; }
+    const list = Array.isArray(d) ? d : d.sheets;
+    if (!Array.isArray(list)) throw 0;
+    let n = 0;
+    for (const raw of list) {
+      const s = sheetClean({...newSheet_(), ...(raw && typeof raw === 'object' ? raw : {}), id: uid(), updatedAt: Date.now()}); if (!s) continue;
+      s.media = []; s.tabImage = null; (s.parts||[]).forEach(p => { delete p.rec; delete p.recAlt; });
+      if (titleTaken(s.title)) s.title = uniqueTitle(s.title);
+      if (!s.parts || !s.parts.length) s.parts = [newPart('')];
+      sheets.push(s); await DB.put('sheets', s); n++;
+    }
+    renderHome(); toast(`${n} fiche${n > 1 ? 's' : ''} importée${n > 1 ? 's' : ''}`);
+  } catch (e) { toast(e && e.name === 'QuotaExceededError' ? 'Ton téléphone est plein : je n’ai pas pu tout remettre.' : 'Fichier illisible', true); }
 }
 
 /* Sauvegarde complète : toutes les fiches + leurs médias (prises, images, audios) dans un seul fichier.
-   La restauration remplace une fiche du même identifiant et ajoute les autres. */
-const blobToData = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(b); });
+   La restauration remplace une fiche du même identifiant et ajoute les autres.
+   22/12 : fichier « .medi » = « MEDI4 <taille> », puis les fiches en JSON, puis les prises telles quelles, bout à bout. Avant, tout
+   passait dans un seul texte en base64 : au-delà d'environ 20 minutes de vidéo, le téléphone refusait. Les prises ne passent plus en
+   mémoire, à l'aller comme au retour. Les anciennes sauvegardes .json se restaurent toujours. Les prises libres du Hub
+   (gms_coffre) en font partie. */
 async function backupAll() {
   try {
-    const media = [];
-    for (const m of await DB.all('media')) media.push({id: m.id, type: m.type || (m.blob && m.blob.type) || '', data: m.blob ? await blobToData(m.blob) : null});
-    const data = {app: 'gms', v: 3, kind: 'backup', at: new Date().toISOString(), sheets: sheets.map(clone), media};
+    const M = (await DB.all('media')).filter(m => m.blob);
+    const data = {app: 'gms', v: 4, kind: 'backup', at: new Date().toISOString(), sheets: sheets.map(clone), coffre: COF_BOX.media,
+      media: M.map(m => ({id: m.id, type: m.type || m.blob.type || '', size: m.blob.size}))};
     if (TM_PRET && TME) data.perso = TME;   // « Ton Médi » (mode test) : les pièces gagnées suivent la sauvegarde
+    const tete = new Blob([JSON.stringify(data)]), poids = M.reduce((n, m) => n + m.blob.size, 0);
+    if (poids > 3e7) toast('Je prépare ta sauvegarde. Reste là un instant.');
     const d = new Date();
-    await gmSave(new Blob([JSON.stringify(data)], {type: 'application/json'}), `guitare-sauvegarde-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`);
+    const ok = await gmSave(new Blob([`MEDI4 ${tete.size}\n`, tete, ...M.map(m => m.blob)], {type: 'application/octet-stream'}), `medi-sauvegarde-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.medi`);
+    if (ok === false) throw new Error('envoi');
     LS.set('gms_backup_at', Date.now()); LS.set('gms_backup_n', sheets.length);
-    toast(`Sauvegarde prête : ${sheets.length} fiche${sheets.length > 1 ? 's' : ''}`); renderHome();
-  } catch (e) { toast('La sauvegarde a échoué', true); }
+    toast(`Sauvegarde prête : ${sheets.length} fiche${sheets.length > 1 ? 's' : ''}${M.length ? `, ${M.length} prise${M.length > 1 ? 's' : ''}` : ''}`); renderHome();
+  } catch (e) { toast('La sauvegarde n’a pas pu se faire. Vérifie qu’il reste de la place sur ton téléphone.', true); }
+}
+// un fichier « .medi » : l'en-tête, et chaque prise comme un morceau du fichier (rien n'est chargé en mémoire) ; null si ce n'en est pas un
+async function readBackup(f) {
+  const m = (await f.slice(0, 40).text()).match(/^MEDI4 (\d{1,12})\n/); if (!m) return null;
+  let at = m[0].length + +m[1];
+  const d = JSON.parse(await f.slice(m[0].length, at).text());
+  d.perdu = 0;
+  d.media = (Array.isArray(d.media) ? d.media : []).map(x => {
+    const n = Math.max(0, Math.floor(+(x && x.size) || 0)), o = {id: x && x.id, type: txtCut(x && x.type, 80)};
+    if (at + n > f.size) d.perdu++; else o.blob = f.slice(at, at + n, o.type);   // fichier coupé en route : on remet ce qui est entier
+    at += n; return o;
+  }).filter(o => o.blob);
+  return d;
 }
 async function restoreBackup(d) {
   const ids = new Set(sheets.map(s => s.id));
-  for (const m of Array.isArray(d.media) ? d.media : []) if (m && typeof m.id === 'string' && typeof m.data === 'string' && m.data.startsWith('data:')) { const blob = await (await fetch(m.data)).blob(); await DB.put('media', {id: m.id, blob, type: m.type || blob.type}); }
+  for (const m of Array.isArray(d.media) ? d.media : []) {
+    if (!m || typeof m.id !== 'string') continue;
+    const blob = m.blob || (typeof m.data === 'string' && m.data.startsWith('data:') ? await (await fetch(m.data)).blob() : null);
+    if (blob) await DB.put('media', {id: m.id, blob, type: m.type || blob.type});
+  }
+  if (Array.isArray(d.coffre)) {   // les prises libres du Hub : on ajoute celles qui manquent
+    const id = x => typeof x === 'string' && /^[\w-]{1,80}$/.test(x);
+    for (const m of d.coffre) if (m && id(m.id) && id(m.mediaId) && !COF_BOX.media.some(x => x.id === m.id)) {
+      const o = {id: m.id, mediaId: m.mediaId, name: txtCut(m.name, 40), kind: m.kind === 'video' ? 'video' : 'audio', at: +m.at || 0, dur: +m.dur || 0};
+      for (const k of ['a', 'b', 'tt']) if (m[k] != null) o[k] = +m[k] || 0;
+      if (m.song && m.song.t) o.song = {t: txtCut(m.song.t, 200), a: txtCut(m.song.a, 200)};
+      COF_BOX.media.push(o);
+    }
+    cofSave();
+  }
   let add = 0, upd = 0;
   for (const raw of d.sheets) {
     if (!raw || !raw.id) continue;
@@ -17599,7 +17669,7 @@ async function restoreBackup(d) {
     await DB.put('sheets', s);
   }
   if (d.perso && typeof tmRestaure === 'function') { try { tmRestaure(d.perso); } catch (e) {} }
-  renderHome(); toast(`Sauvegarde restaurée : ${add} ajoutée${add > 1 ? 's' : ''}, ${upd} mise${upd > 1 ? 's' : ''} à jour`);
+  renderHome(); toast(`Sauvegarde restaurée : ${add} ajoutée${add > 1 ? 's' : ''}, ${upd} mise${upd > 1 ? 's' : ''} à jour${d.perdu ? `. Il manque ${d.perdu} prise${d.perdu > 1 ? 's' : ''} : le fichier est incomplet` : ''}`);
 }
 // rappel discret dans Fiches : jamais sauvegardé, ou plus de 14 jours et des fiches ont changé
 // demande au navigateur de ne pas effacer les données de l'app quand il manque de place
@@ -17640,7 +17710,7 @@ function animRangee(title, chords) {
    Les réponses restent sur l'appareil (gms_labo) ; « Envoyer mes réponses » les partage en texte. */
 const LAB_Q = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
 // 04/12 (Lucas) : tout ce qui était derrière ?beta est l'appli de tout le monde.
-// ?beta ne garde que le mode test (IS_TEST, retenu sur l'appareil, ?beta=0 le coupe) : le Labo, le micro de débug, ?test.
+// ?beta ne garde que le mode test (IS_TEST, retenu sur l'appareil, ?beta=0 le coupe) : le Labo (le micro de débug s'y allume), ?test.
 const IS_TEST = (() => { try { if (LAB_Q.has('beta')) LS.set('gms_beta', LAB_Q.get('beta') !== '0'); } catch (e) {} const b = LS.get('gms_beta', null); return b === null ? natif() : !!b; })();   // 15/12 : l'APK de test est en mode test d'entrée (connexion, Labo) ; à retirer avant l'AAB du Play Store (docs/AVANT-AAB.md)
 const LAB_OPEN = LAB_Q.has('beta') && LAB_Q.get('beta') !== '0';
 const LAB_QS = [['utile', 'Utile ?'], ['fun', 'Fun ?'], ['compris', 'Compris sans aide ?'], ['encombrant', 'Encombrant ?'], ['marche', 'Ça marche ?']];
@@ -17697,7 +17767,8 @@ function labHomeHTML() {
     ${mediBulle('curieuse', 'Ici on essaie des idées. Fais chaque test, puis dis ce que tu en penses : sans pitié !', {size: 56, cls: 'lab-medi-b'})}
     <div class="lab-cards">${lsnCardHTML()}${mnCardHTML()}
       <button type="button" class="lsn-card done" onclick="go('ent')"><span class="lsn-ci">${LAB_OLD_IC}</span><span class="lsn-cc"><small>Les anciennes pages</small><b>L’ancien S’entraîner</b><small>Métronome, mini-jeux, les déclics</small></span><i aria-hidden="true">›</i></button></div>
-    <div class="lab-foot"><button type="button" class="btn btn-primary" onclick="labExport()">Envoyer mes réponses</button></div>`;
+    <div class="lab-foot"><button type="button" class="btn btn-primary" onclick="labExport()">Envoyer mes réponses</button>
+      <button type="button" class="btn btn-ghost" onclick="LS.set('gms_dbg',!DBG_ON);location.reload()">${DBG_ON ? 'Cacher' : 'Afficher'} le micro de débug</button></div>`;
 }
 function labRender() {
   const h = $('lab-body'); if (!h) return;
@@ -20072,11 +20143,11 @@ async function fpRecAudio(kind, el, part) {
   // rien ne part tout seul (Lucas, 28/11) : on attend qu'on touche le médiator
   const R = FP.R = {kind, part, stage: 'ready'};
   R.go = new Promise(r => { R.start = r; });
-  R.mic = navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}}).then(s => { R.stream = s; if (R.dead) fpStreamStop(R); return s; }, () => null);
+  R.mic = navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}}).then(s => { R.stream = s; if (R.dead) fpStreamStop(R); return s; }, e => { R.err = e; return null; });
   await R.go;
   if (FP.R !== R) return;
   R.stage = 'count'; pop.classList.add('go'); const b = pop.querySelector('.fp-stop'); if (b) b.setAttribute('aria-label', 'Arrêter');
-  if (!await R.mic) { if (FP.R === R) { FP.R = null; fpPopClose(); } toast('Micro refusé ou indisponible', true); return; }
+  if (!await R.mic) { if (FP.R === R) { FP.R = null; fpPopClose(); } micRefus(R.err); return; }
   if (FP.R !== R) { fpStreamStop(R); return; }
   if (!await fpCount(pop.querySelector('.fp-cnt'), R)) { fpStreamStop(R); return; }
   fpRecBegin(R, pop);
@@ -20159,9 +20230,10 @@ function fpAgain() {
   if (kind === 'video') fpCamOpen(); else fpRecAudio(kind, a && a.isConnected ? a : (kind === 'rh' ? document.querySelector(`#pvb-${part} .fp-add, #pvb-${part} .fp-rh0 .fp-recm`) : $('fp-recb')), part);
 }
 async function fpKeep() {
-  const R = FP.R; if (!R || !R.blob || !cur) return;
+  const R = FP.R; if (!R || !R.blob || !cur || R.garde) return;
   const mediaId = uid();
-  await DB.put('media', {id: mediaId, blob: R.blob, type: R.blob.type});
+  R.garde = true;   // deux touchers sur Garder : une seule prise
+  if (!await mediaPut({id: mediaId, blob: R.blob, type: R.blob.type})) { R.garde = false; return; }   // rien n'est perdu : la fenêtre reste ouverte
   if (R.kind === 'rh') {
     const p = cur.parts[R.part]; if (!p) return;
     recBuf[mediaId] = R.buf;
@@ -20191,11 +20263,11 @@ async function fpCamOpen() {
   document.body.appendChild(ov);
   if (v1) { ov.classList.add('v1'); fpDockOn(null, null); fpShield(ov.querySelector('.fp-shield')); fpCamDrag(ov.querySelector('video')); }
   const R = FP.R = {kind: 'video', cam: true, stage: 'ready'};
-  if (!await fpCamStream(R)) { fpCamClose(); fpCamFile(); }
+  if (!await fpCamStream(R)) { const e = R.err; fpCamClose(); if (natif()) micRefus(e, true); else fpCamFile(); }
 }
 async function fpCamStream(R) {
   try { R.stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: FP.face}, audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}})   /* le son brut de la guitare : les réglages « voix » du téléphone l'abîment */; }
-  catch (e) { toast('Caméra refusée ou indisponible', true); return false; }
+  catch (e) { R.err = e; if (!natif()) toast('Caméra refusée ou indisponible', true); return false; }
   if (FP.R !== R) { fpStreamStop(R); return false; }
   const v = document.querySelector('#fp-cam video'); if (v) { v.srcObject = R.stream; v.classList.toggle('mir', FP.face === 'user'); }
   return true;
@@ -20660,16 +20732,7 @@ function crHint() {
   const n = draft ? draft.parts.reduce((a, p) => a + p.chords.length, 0) : 0;
   h.innerHTML = n ? '' : `<div class="cr-said">${mediSVG('curieuse', {size: 40})}<p>Écris le titre, puis touche « + Accord » pour noter les accords dans l’ordre où tu les joues.</p></div>`;
 }
-// l'écran ne se met pas en veille pendant qu'on note (Lucas, 29/11)
-async function crWake() {
-  const want = typeof curView !== 'undefined' && curView === 'ed' && !document.hidden;
-  try {
-    if (want && !CR.lock && navigator.wakeLock) { CR.lock = await navigator.wakeLock.request('screen'); CR.lock.addEventListener('release', () => { CR.lock = null; }); }
-    else if (!want && CR.lock) { const l = CR.lock; CR.lock = null; await l.release(); }
-  } catch (e) { CR.lock = null; }
-}
-document.addEventListener('visibilitychange', crWake);
-{ const _go = go; go = function (...a) { const r = _go.apply(this, a); try { crWake(); if (a[0] !== 'ed') crTutoOff(); else { crHint(); crTutRender(); } } catch (e) {} return r; }; }
+{ const _go = go; go = function (...a) { const r = _go.apply(this, a); try { if (a[0] !== 'ed') crTutoOff(); else { crHint(); crTutRender(); } } catch (e) {} return r; }; }
 { const _rp = renderParts; renderParts = function (...a) { const r = _rp.apply(this, a); try { if (curView === 'ed') { crHint(); crTutRender(); } } catch (e) {} return r; }; }
 { const _ns = newSheet; newSheet = function (...a) { CR.tuto = false; CR.vid = null; crTutoRender(); return _ns.apply(this, a); }; }
 
@@ -22581,11 +22644,13 @@ function moWatch(s) {
    si on veut qu'un agent passe tout de suite), avec le contexte : l'écran, la fiche ouverte, les derniers écrans,
    les dernières erreurs. La clé GitHub reste sur le téléphone (gms_dbg_tok), elle ne part que vers api.github.com.
    Les agents traitent les notes ouvertes, répondent dessous et les ferment (étiquette « traité ») : voir docs/AGENT-RETOURS.md. */
+// 22/12 (Lucas ne s'en sert plus) : éteint partout ; dans le Labo (mode test), une ligne l'allume (gms_dbg)
+const DBG_ON = IS_TEST && LS.get('gms_dbg', false) === true;
 const DBG_REPO = 'lulu08-G/Guitare-Project-Lulu';
 const DBG = {wait: [], rec: null, on: false, txt: '', live: '', now: false, err: [], nav: []};
 // les dernières erreurs et les derniers écrans, pour que l'agent n'ait rien à chercher
 (function dbgWatch() {
-  if (!IS_TEST) return;
+  if (!DBG_ON) return;
   const push = m => { DBG.err.push(new Date().toTimeString().slice(0, 8) + ' ' + String(m).slice(0, 300)); if (DBG.err.length > 8) DBG.err.shift(); };
   addEventListener('error', e => push((e.message || 'erreur') + (e.filename ? ` (${String(e.filename).split('/').pop()}:${e.lineno})` : '')));
   addEventListener('unhandledrejection', e => push('promesse : ' + (e.reason && (e.reason.message || e.reason))));
@@ -22598,7 +22663,7 @@ const dbgOut = () => { try { return JSON.parse(localStorage.getItem('gms_dbg_out
 const dbgOutSet = l => { try { localStorage.setItem('gms_dbg_out', JSON.stringify(l)); } catch (e) {} };
 
 (function dbgInit() {
-  if (!IS_TEST) return;
+  if (!DBG_ON) return;
   const b = document.createElement('button'); b.type = 'button'; b.id = 'dbg-fab'; b.setAttribute('aria-label', 'Signaler quelque chose (micro)'); b.innerHTML = DBG_MIC;
   // on peut le glisser de haut en bas pour qu'il ne cache rien
   let y0 = null, t0 = 0, moved = false;
@@ -25629,8 +25694,8 @@ function m1Pat() {
 const m1Beat = k => k % m1Cfg().sub === 0;   // un temps (grand rond) ou un « et » (petit)
 const m1Lbl = k => MET1.sig === '6/8' ? String(k + 1) : m1Beat(k) ? String(k / 2 + 1) : 'et';
 const M1_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M7.5 4.8l12 7.2-12 7.2z"/><g class="ps"><rect x="6" y="5" width="4.4" height="14" rx="1.6"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.6"/></g></svg>';
-const m1Boum = z => `<svg class="m1-boum" width="${z}" height="${z}" viewBox="0 0 200 200" aria-hidden="true"><rect x="24" y="56" width="152" height="128" rx="30" class="bd"/><ellipse cx="100" cy="58" rx="76" ry="22" class="tp"/><rect x="70" y="96" width="18" height="36" rx="9" class="ey"/><rect x="112" y="96" width="18" height="36" rx="9" class="ey"/></svg>`;
-const m1Basile = z => `<svg class="m1-basile" width="${Math.round(z * .64)}" height="${z}" viewBox="20 0 160 250" aria-hidden="true"><circle cx="52" cy="62" r="11" class="ea"/><circle cx="148" cy="62" r="11" class="ea"/><rect x="52" y="30" width="96" height="210" rx="48" class="bd"/><rect x="74" y="92" width="18" height="36" rx="9" class="ey"/><rect x="108" y="92" width="18" height="36" rx="9" class="ey"/></svg>`;
+const m1Boum = z => `<svg class="m1-boum" width="${z}" height="${z}" viewBox="0 0 200 200" aria-hidden="true"><rect x="24" y="56" width="152" height="128" rx="30" class="m1c"/><ellipse cx="100" cy="58" rx="76" ry="22" class="tp"/><rect x="70" y="96" width="18" height="36" rx="9" class="ey"/><rect x="112" y="96" width="18" height="36" rx="9" class="ey"/></svg>`;
+const m1Basile = z => `<svg class="m1-basile" width="${Math.round(z * .64)}" height="${z}" viewBox="20 0 160 250" aria-hidden="true"><circle cx="52" cy="62" r="11" class="ea"/><circle cx="148" cy="62" r="11" class="ea"/><rect x="52" y="30" width="96" height="210" rx="48" class="m1c"/><rect x="74" y="92" width="18" height="36" rx="9" class="ey"/><rect x="108" y="92" width="18" height="36" rx="9" class="ey"/></svg>`;
 
 function m1HTML() {
   const c = m1Cfg(), p = m1Pat(), K = [...Array(c.n).keys()];
@@ -31840,7 +31905,7 @@ function prcList() {
 async function prcPut(s, name, sh = PRC.sh) {
   if (sh.file) {
     const mediaId = uid();
-    await DB.put('media', {id: mediaId, blob: sh.file, type: sh.file.type || (sh.kind === 'audio' ? 'audio/mp4' : 'video/mp4')});
+    if (!await mediaPut({id: mediaId, blob: sh.file, type: sh.file.type || (sh.kind === 'audio' ? 'audio/mp4' : 'video/mp4')})) throw new Error('stockage plein');   // la fenêtre reste ouverte
     s.media = s.media || [];
     s.media.push({id: uid(), mediaId, name: name || '', kind: sh.kind, at: Date.now(), dur: +(sh.dur || 0).toFixed(1)});
     return mediaId;
@@ -32531,7 +32596,7 @@ async function impFile(f, where) {
   if (where === 'cof') { stopPlay(); if (!cofIsBox(cur)) COF.cur0 = cur; cur = COF_BOX; COF.rec = true; }
   if (!cur) return;
   const dur = await impDur(f), mediaId = uid();
-  await DB.put('media', {id: mediaId, blob: f, type: f.type || (kind === 'video' ? 'video/mp4' : 'audio/mp4')});
+  if (!await mediaPut({id: mediaId, blob: f, type: f.type || (kind === 'video' ? 'video/mp4' : 'audio/mp4')})) return;
   cur.media = cur.media || [];
   cur.media.push({id: uid(), mediaId, name: (f.name || '').replace(/\.[^.]+$/, '').slice(0, 40) || (kind === 'video' ? 'Ma vidéo' : 'Mon audio'), kind, at: Date.now(), dur: +dur.toFixed(1)});
   if (typeof FP !== 'undefined') FP.all = false;
@@ -32775,7 +32840,7 @@ async function prcNat() {
   prcOpen(sh);
 }
 natOn('partage', prcNat);
-{ const _si = gmsShareIn; gmsShareIn = async function () { await _si.apply(this, arguments); if (natif()) prcNat(); }; }
+{ const _si = gmsShareIn; gmsShareIn = async function () { await _si.apply(this, arguments); if (natif()) { prcNat(); invNat(); } }; }
 /* ═══════ Le carnet synchronisé (11/12, point 2 de docs/SUPABASE-SUITE.md) ═══════
    Connecté, tout le carnet est sauvegardé sur le compte à chaque changement et arrive en temps réel sur les autres téléphones.
    Mode test seulement tant que Lucas n'a pas essayé (sbOn exige IS_TEST).
@@ -33588,7 +33653,7 @@ function mes(nom, detail, n) {
 function mesEnvoi() {
   clearTimeout(MES.t); MES.t = 0;
   if (!MES.q.length || mesOff()) { MES.q = []; return; }
-  if (!SB_URL || !navigator.onLine || location.protocol === 'file:' || /^(localhost|127\.)/.test(location.hostname)) { MES.q = []; return; }
+  if (!SB_URL || !navigator.onLine || location.protocol === 'file:' || erEssai()) { MES.q = []; return; }
   const lot = MES.q.splice(0, 60);
   try { fetch(SB_URL + '/rest/v1/rpc/mesure_envoyer', {method: 'POST', headers: {apikey: SB_KEY, 'Content-Type': 'application/json'}, body: JSON.stringify({lot}), keepalive: true}).catch(() => {}); } catch (e) {}
   if (MES.q.length) MES.t = setTimeout(mesEnvoi, 2000);
@@ -34251,7 +34316,10 @@ async function koSong(sk) { if (!koReady() || !sk) return; let l; try { l = awai
   l.forEach(r => { const f = koFC(r), n = koPs(r.pseudo); if (f && n && !DVV.vers.some(v => v.kind === 'ko' && v.fid === f.id && v.who.n === n)) DVV.vers.push({kind: 'ko', who: {n, st: koSt(r.medi)}, fid: f.id, ti: 'La version de ' + n, sub: f.artiste, ch: f.ch, lk: 0, pr: 0}); });
   const so = document.querySelector('#ds-song .dvv-soon'); if (so) so.remove(); dvvList(); }
 function koBoot() {
-  try { const a = koPs((new URLSearchParams(location.search).get('ami') || '').toLowerCase()); if (a) { LS.set('gms_ko_inv', a); history.replaceState(null, '', location.pathname); } } catch (e) {}
+  try { const q = new URLSearchParams(location.search), a = koPs((q.get('ami') || '').toLowerCase()); if (a) { LS.set('gms_ko_inv', a); history.replaceState(null, '', location.pathname); if (!q.has('ici')) invAppli(a); } } catch (e) {}
+  koInvGo();
+}
+function koInvGo() {   // l'ami derrière un lien d'invitation : son profil, dès qu'on est connecté
   if (!koOn()) return; koLoad(2).then(() => { const a = LS.get('gms_ko_inv', ''); if (a) { LS.set('gms_ko_inv', ''); koProf(a); } });
 }
 setTimeout(koBoot, 1800);
@@ -34404,6 +34472,60 @@ function kzGuestDress() { if (!cur || !cur._ko) return; const v = $('v-sheet'); 
     if (v) v.insertAdjacentHTML('beforeend', `<div class="ds-act dvv-dock ko-dock kz-gdock"><button type="button" class="ds-add" id="ko-add" onclick="koAdd()">${DVV_CARNET}Ajouter à mon carnet</button></div>`);
   }; }
 { const _f = koFlush; koFlush = async function () { const r = await _f.apply(this, arguments); kzSoon(); return r; }; }
+/* ═══ 22/12 : l'appli dans la vraie vie (tour de l'APK, « corrige les 8 défauts » de Lucas).
+   Ici : ce qui sert à plusieurs écrans. Le reste est à sa place : écran allumé (27-sheet-view, wakeSync), fiche en cours gardée
+   (23-6, edKeep), écriture vraiment finie (01-debut, DB.put), sauvegarde sans limite (37), mesures et bugs (01-erreurs, erEssai). ═══ */
+
+/* une prise dans la mémoire du téléphone : false si ça n'a pas marché (plein le plus souvent), Médi le dit et rien ne se ferme */
+async function mediaPut(o) {
+  try { await DB.put('media', o); return true; }
+  catch (e) { console.warn('media', e); toast('Pas encore gardée : ton téléphone est plein. Fais un peu de place, puis réessaie.', true); return false; }
+}
+
+/* ── micro ou caméra refusés : Médi explique, et ouvre les réglages du téléphone (appli Android) ── */
+const micOccupe = e => !!e && /NotReadable|TrackStart|AbortError/.test(e.name || '');   // autorisé, mais une autre appli s'en sert
+function micReglages() { natCall('reglages'); }
+function micRefus(e, cam) {
+  const q = cam ? 'la caméra' : 'le micro';
+  if (micOccupe(e)) { toast(`${cam ? 'La caméra est prise' : 'Le micro est pris'} par une autre appli. Ferme-la, puis réessaie.`, true); return; }
+  if (!natif()) { toast(cam ? 'Caméra refusée ou indisponible' : 'Micro refusé ou indisponible', true); return; }
+  natAsk(`Je n’ai pas accès ${cam ? 'à la caméra ou au micro' : 'au micro'}. Dans les réglages, touche «\u00a0Autorisations\u00a0», puis autorise ${q}${cam ? ' et le micro' : ''}.`, ['Ouvrir les réglages', micReglages], ['Plus tard', () => {}]);
+}
+
+/* ── l'appli Android reste debout (l'accordeur et le métronome ne tiennent pas couchés), sauf pour filmer et pour une vidéo en plein écran ── */
+{ let libre = false;
+  const tourne = () => { const l = !!$('fp-cam') || !!document.fullscreenElement; if (l !== libre) { libre = l; natCall('tourne', {libre: l}); } };
+  if (natif()) { new MutationObserver(tourne).observe(document.body, {childList: true}); document.addEventListener('fullscreenchange', tourne); }
+}
+
+/* ── texte agrandi dans le téléphone : les noms « Accordeur » et « Métronome » ne tiennent plus, on garde les logos (comme sur les petits écrans).
+   La taille du texte ne se lit nulle part : on compare un mot à l'écran avec le même mot dessiné (canvas, jamais agrandi). ── */
+function txtGros() {
+  const s = document.createElement('span'); s.textContent = 'Accordeur Métronome';
+  s.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;font:700 20px sans-serif;letter-spacing:0';
+  document.body.appendChild(s); const w = s.getBoundingClientRect().width; s.remove();
+  const c = document.createElement('canvas').getContext('2d'); c.font = '700 20px sans-serif';
+  const z = w / c.measureText('Accordeur Métronome').width;
+  document.documentElement.classList.toggle('txt-gros', z > 1.03 && innerWidth / z < 390);
+}
+try { txtGros(); } catch (e) {}
+addEventListener('resize', txtGros);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) txtGros(); });
+
+/* ── le lien d'invitation d'un ami (…?ami=pseudo) ouvre l'appli Android si elle est là.
+   Un lien de site ne peut pas l'ouvrir tout seul tant que le site n'est pas relié à l'appli (fichier assetlinks.json à la racine
+   d'un domaine à nous, avec la clé de signature du Play Store) : la page le propose, et Chrome passe par medi://ami/<pseudo>
+   (AndroidManifest.xml, MediPlugin.ami). Appli absente : on revient ici, sans reposer la question (&ici=1). ── */
+function invAppli(a) {
+  if (natif() || !/Android/i.test(navigator.userAgent)) return;
+  const ici = encodeURIComponent(KO_URL + '?ami=' + a + '&ici=1');
+  natAsk(`<b>${esc(a)}</b> t’invite sur Médi. Tu as déjà l’appli ?`, ['Ouvrir l’appli', () => { location.href = `intent://ami/${a}#Intent;scheme=medi;package=com.mediguitare.app;S.browser_fallback_url=${ici};end`; }], ['Rester ici', () => {}]);
+}
+async function invNat() {
+  const r = await natCall('ami'), a = koPs(String((r && r.ami) || '').toLowerCase());
+  if (a) { LS.set('gms_ko_inv', a); koInvGo(); }
+}
+natOn('ami', invNat);
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });

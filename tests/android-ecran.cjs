@@ -28,5 +28,15 @@ const shot = n => { fs.writeFileSync(`ecran-${n}.png`, execSync('adb exec-out sc
   await ev(`go('cof')`); await wait(2000);
   await ev(`cofPick(document.getElementById('cc1-sw'))`); await wait(2000); shot('3-choix');
   await ev(`document.querySelector('#fp-pop .imp-row').click()`); await wait(5000); shot('4-importer');
+  // 22/12 : l'accordeur, téléphone couché (l'appli reste debout), texte agrandi, puis l'invitation d'un ami (medi://ami/…)
+  try {
+    sh('adb shell input keyevent 4'); await wait(1500);
+    await ev(`fpPopClose();go('tuner')`);
+    sh('adb shell settings put system accelerometer_rotation 0'); sh('adb shell settings put system user_rotation 1'); await wait(3000); shot('5-accordeur-couche');
+    sh('adb shell settings put system user_rotation 0'); await ev(`go('disc')`);
+    sh('adb shell settings put system font_scale 1.3'); await wait(5000); shot('6-texte-agrandi');
+    sh('adb shell settings put system font_scale 1.0'); await wait(3000);
+    sh(`adb shell am start -a android.intent.action.VIEW -d medi://ami/zoe ${APP}`); await wait(4000); shot('7-invitation');
+  } catch (e) { console.error('captures 5 à 7 :', e.message); }
   ws.close(); process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });

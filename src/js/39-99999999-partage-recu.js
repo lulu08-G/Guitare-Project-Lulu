@@ -163,7 +163,7 @@ function prcList() {
 async function prcPut(s, name, sh = PRC.sh) {
   if (sh.file) {
     const mediaId = uid();
-    await DB.put('media', {id: mediaId, blob: sh.file, type: sh.file.type || (sh.kind === 'audio' ? 'audio/mp4' : 'video/mp4')});
+    if (!await mediaPut({id: mediaId, blob: sh.file, type: sh.file.type || (sh.kind === 'audio' ? 'audio/mp4' : 'video/mp4')})) throw new Error('stockage plein');   // la fenêtre reste ouverte
     s.media = s.media || [];
     s.media.push({id: uid(), mediaId, name: name || '', kind: sh.kind, at: Date.now(), dur: +(sh.dur || 0).toFixed(1)});
     return mediaId;
