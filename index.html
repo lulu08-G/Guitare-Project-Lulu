@@ -7098,10 +7098,8 @@ body.tmm-prof #tabbar,body.tmm-prof nav{background:var(--tmm-ba);backdrop-filter
 body.tmm-prof .tprf-pt{box-shadow:0 0 0 2px var(--tmm-ba)}
 body.tmm-prof #plus-body{padding-top:0}
 .tmm-vide{display:none!important}
-.pf-chips.tmm-deux{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
-.tmm-deux .pf-chip{position:relative;justify-content:center;height:52px;border-radius:26px;background:var(--card2);color:var(--cream);font:800 16px var(--display)}.tmm-deux .pf-chip:active{transform:scale(.97)}
-.tmm-deux .pf-chip i{font:800 13px/22px var(--sans);min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ff8a2a;color:var(--ink);text-align:center}.tmm-deux .pf-chip i.pt9{min-width:12px;width:12px;height:12px;padding:0}
-body.tmm-prof #plus-body .ko-me{margin:-8px 0 0}
+.pf-chips.tmm-trio{display:block;margin:0}#tmm-trio{display:block}
+body.tmm-prof #plus-body .ko-me{margin:-6px 0 0}
 body.tmm-arr{overflow:hidden}body.tmm-arr #plus-body>:not(#tmm-tete){visibility:hidden}
 @media(prefers-reduced-motion:reduce){.sg9 *,#tmm-mot{animation:none!important}.sg9 .sv{transform:translateY(-11px) rotate(-5deg)}.sg9 .sy{opacity:1}}
 /* ═══════ RECEVOIR UNE VIDÉO PARTAGÉE (10/12, B + F1) : Médi l'attrape, le titre du morceau, trois choix ═══════ */
@@ -7870,13 +7868,16 @@ body:has(#gd){overflow:hidden}
 .ko-dim{color:var(--cream3)!important}
 .ko-h{font:800 16px var(--display);color:var(--cream);margin:22px 0 10px;display:flex;align-items:center;gap:8px}
 .ko-go{cursor:pointer}
-.ko-me{display:flex;gap:10px;margin:10px 0 0}
-.ko-mf{flex:1;min-width:0;min-height:52px;border:0;border-radius:16px;background:var(--card);color:var(--cream);display:flex;align-items:center;gap:8px;padding:0 12px;cursor:pointer}
-.ko-mf b{flex:1;text-align:left;font:800 14.5px var(--display);white-space:nowrap}
+.ko-me{margin:10px 0 0;border-radius:20px;background:var(--card);overflow:hidden}
+.pf-chips+.ko-me{margin-top:-12px}
+.ko-mf{width:100%;min-height:60px;border:0;background:none;color:var(--cream);display:flex;align-items:center;gap:12px;padding:8px 16px 8px 12px;cursor:pointer;text-align:left}
+.ko-mf:active{background:var(--card2)}
+.ko-mi{flex:none;width:44px;display:flex;justify-content:center;color:var(--gold)}
+.ko-hu .bgf{fill:var(--card)}
+.ko-mt{flex:1;min-width:0}.ko-mt b{display:block;font:800 15.5px/1.2 var(--display)}.ko-mt small{display:block;margin-top:2px;font:500 12.5px/1.25 var(--sans);color:var(--cream3)}
+.ko-mf>svg:last-child{flex:none;color:var(--cream3)}
 .ko-stk{display:flex}
 .ko-stk .dvv-av+.dvv-av{margin-left:-11px}
-.ko-mp{flex:1.25}
-.ko-mp>svg:first-child{color:var(--gold);flex:none}
 .ko-n{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--gold);color:var(--ink);font:800 12.5px/22px var(--sans);font-style:normal;text-align:center;flex:none}
 .ko-t1{font:800 26px/1.1 var(--display);color:var(--cream);margin:4px 48px 16px 0}
 .ko-t2{font:800 20px var(--display);color:var(--cream);margin:0 48px 12px 0}
@@ -8012,7 +8013,7 @@ button.ko-bc{cursor:pointer;min-height:44px}
 .ko-fiche .dvv-vh{position:relative;padding-right:48px}.ko-fm{position:absolute;right:0;top:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--cream3);display:grid;place-items:center;cursor:pointer}
 .ko-paper{margin:14px 0 96px;border-radius:14px;overflow:hidden;background:#fff}.ko-paper .pg.pf2.ck1-pg2{width:192mm;min-height:0;height:auto;padding:5mm;overflow:visible;margin:0;box-shadow:none}
 .ko-dock .ds-add{flex:1}.ko-dock .ds-add:disabled{opacity:.8}
-.ko-mb{flex:1 1 100%;display:flex}.ko-mb .pf-bdg{position:static;margin:0;transform:none}.ko-me{flex-wrap:wrap}
+.ko-mb{display:flex;padding:12px 12px 0}.ko-mb .pf-bdg{position:static;margin:0;transform:none}
 .ko-my b{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ko-my .amq-col,.ko-my [class^=amq]{display:none}
 #ko-kb>.mp-btn{background:var(--gold);color:var(--ink);opacity:1}
 /* 22/12 soir (Lucas) : le haut du Hub au même format que Mes fiches et Découvrir ; partout « Accordeur » et « Métronome » écrits, les logos seuls sur les petits écrans */
@@ -9084,6 +9085,11 @@ h1,h2,h3,b.d{font-family:var(--display);font-weight:800;letter-spacing:-.02em;li
 .vtl{grid-column:1/-1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:96px;margin-top:6px;padding:0 16px 13px;border-radius:20px;overflow:hidden;background:var(--s2);text-align:left}.vtl .ban{position:absolute;left:0;top:0;height:36px}.vtl b{font:800 20px/1 var(--display)}.vtl span{font:500 13.500px/1.2 Inter;color:#cfc9d4}.vtl:active{transform:scale(.98)}
 @media(min-width:700px){.vit .vin{max-width:680px;margin:0 auto}.feu{justify-content:center}.feu>div{max-width:480px}.pk .b,.ouv .rg,.ouv .fin{max-width:560px;margin:0 auto}}
 @media(max-height:700px){.ouv .nom{top:calc(24px + var(--sh))}}
+/* ── les trois portes du Profil ── */
+.tri9{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}.tri9 button{min-width:0;padding:12px 4px 13px;border-radius:20px;background:var(--pn,var(--s1));text-align:center;transition:transform .16s}.tri9 button:active{transform:scale(.96)}
+.tri9 b{display:block;font:800 clamp(14px,4vw,16px)/1.1 var(--display);white-space:nowrap}.tri9 small{display:block;margin-top:4px;font:500 12.500px/1.2 Inter;color:#d6cfda;white-space:nowrap}.tri9 .on{color:var(--ac,var(--or));font-weight:700}
+.im9{display:flow-root;position:relative;height:62px;margin-bottom:9px}.im9.defis .psv{width:43px;margin:0 auto;transform:rotate(-7deg)}.im9.tournee img{display:block;width:66px;height:66px;margin:-4px auto 0}
+.im9.vitrine{width:76px;margin:0 auto 9px;border-radius:12px 12px 4px 4px;background:rgba(10,8,14,.45);overflow:hidden}.im9 .ban{position:absolute;left:0;top:0;width:100%;height:21px}.im9.vitrine img{position:absolute;left:7px;top:7px;width:62px;height:62px;object-fit:contain}.im9 i{position:absolute;left:0;right:0;bottom:0;height:6px;background:#6b4326;box-shadow:inset 0 2px 0 #8f5c36}
 </style></template>
 <script>
 /* ═══════════════════════════════════════════════════════════
@@ -9354,7 +9360,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '8731bca7';
+const GM_VER = '0ac6c689';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 function erApp() {
@@ -31291,7 +31297,7 @@ function pluie(c) {
 /* ═══════ LE PROFIL, DANS L'APPLI ═══════
    Trois ombres : le fond (le décor, fixe, derrière toute la page), la tête (nom, chiffres, phrase, badges), et le tiroir « Arranger ».
    Le reste (Épinglées, amis, Mes fiches, Mes prises) est celui de l'appli : seules ses couleurs viennent du décor. */
-const PROF = {m: null, P: null, arr: false, fond: null, tete: null, reg: null, H: 0, sol: .4, pt: false};
+const PROF = {m: null, P: null, arr: false, fond: null, tete: null, reg: null, trio: null, H: 0, sol: .4, pt: false};
 let ARRIVE = false;
 const hote_ = (id, html) => { const h = document.createElement('div'); h.id = id; const r = ombre_(h); r.appendChild(Object.assign(document.createElement('div'), {className: 'rac9', innerHTML: html})); h.q = s => r.querySelector(s); h.r = r; return h; };
 const moiP = () => ({cpt: E.cpt});
@@ -31301,6 +31307,7 @@ function profMonte() {
   if (PROF.fond) return; const V = document.getElementById('v-plus');
   PROF.fond = hote_('tmm-fond', '<div class="fnd9 prf"><div class="sc"></div><div class="nap"></div><canvas class="plu"></canvas></div>'); PROF.fond.setAttribute('aria-hidden', 'true');
   PROF.tete = hote_('tmm-tete', `<div class="te9"><div class="haut"><button class="bt so pt" data-a="arr">Arranger</button><span class="pl"></span><button class="rd" data-a="reg" aria-label="Réglages">${dsIc('gear', 22)}</button></div><div class="esp"></div><header class="idt"></header></div>`);
+  PROF.trio = hote_('tmm-trio', '<div class="tri9"></div>'); PROF.trio.r.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { vibre(12); va(b.dataset.v); } });
   PROF.reg = hote_('tmm-reg', '<div class="rg9"><div class="rgp"></div></div>'); PROF.reg.hidden = true;
   V.insertBefore(PROF.fond, V.firstChild); document.body.appendChild(PROF.reg); profTaille();
   PROF.m = new Monde(PROF.fond.q('.sc'), E.st, {sol: PROF.sol, k: profK(PROF.sol, PROF.pt ? .74 : .78)}); PROF.P = pluie(PROF.fond.q('.plu'));
@@ -31357,12 +31364,18 @@ function profCoche() {
   const c = enLeg(E.st).dec, L = montres(moiP(), 5).map(b => b.join(':')), r = PROF.reg.r; $$('[data-d]', r).forEach(b => b.classList.toggle('on', b.dataset.d === 'dec:' + c)); $$('[data-t]', r).forEach(b => b.classList.toggle('on', L.includes(b.dataset.t)));
   const e = r.querySelector('.rgp em'); if (e) e.textContent = L.length + ' sur 5'; const o = r.querySelector('.rnp .on'); if (o && !PROF._vu) { PROF._vu = 1; o.parentNode.scrollLeft = o.offsetLeft - 120; }
 }
-/* la page de l'appli, avec la nouvelle tête : le décor derrière, Épinglées en premier, puis Mes défis et Ma tournée */
+/* trois portes de la même famille : un dessin, un nom, où on en est */
+function profTrio() {
+  const g = E.att.length, b = boitePrete(), n = paliersFaits(), a = Math.min(10, Math.floor(E.t.j / 3) + 1), mi = E.packs.length, haut = gagnes(moiP())[0] || ['fiches', 0];
+  const t = (v, img, nom, et, on) => `<button data-v="${v}"><span class="im9 ${v}">${img}</span><b>${nom}</b><small${on ? ' class="on"' : ''}>${et}</small></button>`;
+  PROF.trio.q('.tri9').innerHTML = t('defis', pass(haut[0], haut[1]), 'Mes défis', g ? `${g} à ouvrir` : `${n} sur ${FAMS.length * 9}`, g) + t('tournee', boiteImg('or', {}), 'Ma tournée', b ? 'Une boîte !' : `Arrêt ${a} sur 10`, b)
+    + (TM_VENTE ? t('vitrine', `${banne}<img src="${garde('phat:tricorne', () => svgPiece('hat', 'tricorne', 220))}" alt=""><i></i>`, 'La vitrine', mi ? `${mi} pack${mi > 1 ? 's' : ''} à toi` : `${PAYANTS.length + COFFRETS.length} packs`) : '');
+}
+/* la page de l'appli, avec la nouvelle tête : le décor derrière, Épinglées en premier, puis Mes défis, Ma tournée et La vitrine */
 function profHabille() {
   const body = document.getElementById('plus-body'), cov = body.querySelector('.pf-cover'), ch = body.querySelector('.pf-chips'), ep = body.querySelector('.pfe'); if (!cov || !ch) return;
   profMonte(); cov.innerHTML = ''; cov.className = 'pf-cover tmm-vide'; body.insertBefore(PROF.tete, body.firstChild); if (ep) PROF.tete.after(ep);
-  const g = E.att.length, t = boitePrete() ? 1 : 0; ch.className = 'pf-chips tmm-deux'; ch.innerHTML = `<button type="button" class="pf-chip" data-v="defis">Mes défis${g ? `<i aria-label="${g} à ouvrir">${g}</i>` : ''}</button><button type="button" class="pf-chip" data-v="tournee">Ma tournée${t ? '<i class="pt9" aria-label="Une boîte t’attend"></i>' : ''}</button>`;
-  ch.onclick = e => { const b = e.target.closest('button'); if (b) va(b.dataset.v); };
+  ch.className = 'pf-chips tmm-trio'; ch.innerHTML = ''; ch.appendChild(PROF.trio); profTrio();
   if (PROF.arr) arrange(false); profTaille(); profId(); PROF.m.set(E.st, {net: 1}); profCouleurs(); profPlace(); setTimeout(() => { if (curView === 'plus') profPlace(); }, 60);
   if (ARRIVE) { ARRIVE = false; PROF.m.geste('entre'); setTimeout(() => dire('Te voilà chez toi. Le décor, la phrase, les badges : tout se change dans Arranger.', 'Arranger', () => arrange(true)), 500); }
 }
@@ -33980,7 +33993,7 @@ function koMine() {
   const ch = pb.querySelector('.pf-chips'); if (!ch || !koOn()) return;
   let r = pb.querySelector('.ko-me'); if (!r) { r = document.createElement('div'); r.className = 'ko-me'; ch.after(r); }
   const fr = koFr(), inc = koInc();
-  r.innerHTML = (cv ? '' : `<div class="ko-mb">${koBStrip(l, koBShown(l), '@me')}</div>`) + `<button type="button" class="ko-mf" onclick="koList()"><span class="ko-stk">${fr.slice(0, 3).map(u => dvvAv(u, 28)).join('')}</span><b>${koReady() ? koPl(fr.length, 'ami') : 'Mes amis'}</b>${inc.length ? `<i class="ko-n">${inc.length}</i>` : ''}</button><button type="button" class="ko-mf ko-mp" onclick="koPubOpen()">${koIc('eye', 20)}<b>Mon profil public</b>${dsIc('rt', 14)}</button>`;
+  r.innerHTML = (cv ? '' : `<div class="ko-mb">${koBStrip(l, koBShown(l), '@me')}</div>`) + `<button type="button" class="ko-mf" onclick="koList()"><span class="ko-mi">${fr.length ? `<span class="ko-stk">${fr.slice(0, 2).map(u => dvvAv(u, 28)).join('')}</span>` : `<svg class="ds-i ko-hu" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">${KO_HUB(0)}</svg>`}</span><span class="ko-mt"><b>Mes amis</b><small>${koReady() ? (fr.length ? koPl(fr.length, 'ami') : 'Cherche un pseudo, ou envoie ton lien') : koIn() ? 'Choisis ton pseudo' : 'Connecte-toi pour les retrouver'}</small></span>${inc.length ? `<i class="ko-n" aria-label="${koPl(inc.length, 'demande')}">${inc.length}</i>` : ''}${dsIc('rt', 14)}</button><button type="button" class="ko-mf" onclick="koPubOpen()"><span class="ko-mi">${koIc('eye', 24)}</span><span class="ko-mt"><b>Mon profil public</b><small>Ce que les autres voient de toi</small></span>${dsIc('rt', 14)}</button>`;
 }
 { const _p = pfRender; pfRender = function () { const x = _p.apply(this, arguments); try { koMine(); koLoad(); } catch (e) { console.error(e); } return x; }; }
 function koRow(u, right, sub) { return `<div class="ko-u" role="button" tabindex="0" onclick="if(!event.target.closest('button'))koProf('${u.n}')">${dvvAv(u, 44)}<span class="ko-ut"><b>${esc(u.n)}</b><small>${sub || koPl(u.nf, 'fiche')}</small></span>${right}</div>`; }

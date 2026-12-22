@@ -38,9 +38,7 @@ body.tmm-prof #tabbar,body.tmm-prof nav{background:var(--tmm-ba);backdrop-filter
 body.tmm-prof .tprf-pt{box-shadow:0 0 0 2px var(--tmm-ba)}
 body.tmm-prof #plus-body{padding-top:0}
 .tmm-vide{display:none!important}
-.pf-chips.tmm-deux{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
-.tmm-deux .pf-chip{position:relative;justify-content:center;height:52px;border-radius:26px;background:var(--card2);color:var(--cream);font:800 16px var(--display)}.tmm-deux .pf-chip:active{transform:scale(.97)}
-.tmm-deux .pf-chip i{font:800 13px/22px var(--sans);min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ff8a2a;color:var(--ink);text-align:center}.tmm-deux .pf-chip i.pt9{min-width:12px;width:12px;height:12px;padding:0}
-body.tmm-prof #plus-body .ko-me{margin:-8px 0 0}
+.pf-chips.tmm-trio{display:block;margin:0}#tmm-trio{display:block}
+body.tmm-prof #plus-body .ko-me{margin:-6px 0 0}
 body.tmm-arr{overflow:hidden}body.tmm-arr #plus-body>:not(#tmm-tete){visibility:hidden}
 @media(prefers-reduced-motion:reduce){.sg9 *,#tmm-mot{animation:none!important}.sg9 .sv{transform:translateY(-11px) rotate(-5deg)}.sg9 .sy{opacity:1}}
