@@ -122,26 +122,50 @@ async function kzListen(i, el) { const o = KZ.tk[i]; if (!o) return; const t = o
   a.src = url; a.addEventListener('loadedmetadata', () => { fpPlace(); l1cPaint(); }, {once: true}); fpPlInit(a, t.a, t.b); if (FP.pl) FP.pl.loop = true; if (!t.b) a.loop = true; FP.adj = false; mes('prise_ami_ecoutee', t.v ? 'video' : 'audio');
   try { const buf = await recBuffer(mid); if ($('fp-pop') === pop && buf) { const c = pop.querySelector('.flr-cols'); if (c) c.innerHTML = flrCols(fpPeaks(buf, t.a, Math.min(t.b || buf.duration, buf.duration), FLR_N)); } } catch (e) {}
   fpPlace(); l1cPaint(); }
-function kzGuestOff(back) { const g = sheets.find(s => s._ko); document.body.classList.remove('kz-guest'); document.querySelectorAll('.kz-gbar,.kz-gdock').forEach(e => e.remove()); if (!g) return; sheets = sheets.filter(s => !s._ko); if (cur && cur._ko) cur = null; if (back) setTimeout(() => koProf(g._ko), 60); }
-{ const _g = go; go = function (v) { if (v !== 'sheet' && sheets.some(s => s._ko)) kzGuestOff(true); return _g.apply(this, arguments); }; }
+// 22/12 (Lucas : « on doit avoir le même format ») : la fiche d'un ami, d'un inconnu ou de Médi s'ouvre dans MA vue de lecture, pour tout le monde
+function kzGuestOff(back) { const g = sheets.find(s => s._ko), b = KZ.back; document.body.classList.remove('kz-guest'); document.querySelectorAll('.kz-gbar,.kz-gdock').forEach(e => e.remove()); if (!g) return; { const e = $('fp-tutos'); if (e) e.style.display = ''; }
+  KZ.back = null; sheets = sheets.filter(s => !s._ko); if (cur && cur._ko) cur = null; if (back && b) setTimeout(b, 60); }
+// une autre fiche prend sa place : le retour du téléphone mène à l'écran d'avant, pas à une fiche qui n'est plus là
+function kzGuestSwap() { if (!sheets.some(s => s._ko)) return; kzGuestOff(); try { history.replaceState({v: KZ.from || 'disc', id: null}, ''); } catch (e) {} }
+{ const _g = go; go = function (v) { if (v !== 'sheet' && sheets.some(s => s._ko)) kzGuestOff(NAV.pop); return _g.apply(this, arguments); }; }
+{ const _v = viewSheet; viewSheet = async function (id) { const g = sheets.find(s => s._ko), sw = g && g.id !== id; if (sw) kzGuestSwap(); const r = await _v.apply(this, arguments); if ((sw || KZ.sw) && cur && cur.id === id) { KZ.sw = 0; navPush('sheet'); } return r; }; }
+// sur PC, la liste reste à côté : une fiche seulement regardée n'y est pas
+{ const _r = renderHome; renderHome = function () { const all = sheets; if (!all.some(s => s._ko)) return _r.apply(this, arguments); sheets = all.filter(s => !s._ko); try { return _r.apply(this, arguments); } finally { sheets = all; } }; }
+function kzDockFit() { const d = document.querySelector('.kz-gdock'), v = $('v-sheet'); if (d && v) d.style.left = innerWidth < 900 ? '' : Math.round(v.getBoundingClientRect().left) + 'px'; }
+addEventListener('resize', kzDockFit);
+{ const _x = svExit; svExit = function () { if (cur && cur._ko) { stopPlay(); history.back(); return; } return _x.apply(this, arguments); }; }
+{ const _m = moSong; moSong = function (s) { KZ.song = s; return _m.apply(this, arguments); }; }
+// s : la fiche, qui : le pseudo ou « medi », bar : qui l'a écrite, dock : le bas de l'écran
+async function kzGuest(s, qui, bar, dock) {
+  const on = id => { const o = $(id); return o && !o.classList.contains('off'); }, song = on('ds-song') && KZ.song, prof = on('ko-prof') && KO.cur && KO.cur.n;
+  if (sheets.some(x => x._ko)) { kzGuestSwap(); KZ.sw = 1; } else KZ.from = curView;
+  KZ.back = song || prof ? () => { if (song) moSong(song); if (prof) koProf(prof); } : null;
+  s.id = 'ko_' + uid(); s._ko = qui; sheets.push(s); document.querySelectorAll('.dp-ov').forEach(o => dpClose(o)); document.body.classList.add('kz-guest');
+  await viewSheet(s.id); if (!cur || cur.id !== s.id) { kzGuestOff(); return false; } kzGuestDress(); window.scrollTo(0, 0);
+  const hd = $('flr-head'), v = $('v-sheet'); if (hd) hd.insertAdjacentHTML('afterend', bar); if (v) v.insertAdjacentHTML('beforeend', dock); kzDockFit(); return true; }
+// bloquer quelqu'un ferme sa fiche
+{ const _b = koBlock; koBlock = async function (n, on) { const r = await _b.apply(this, arguments); if (on && cur && cur._ko === n) { KZ.back = null; history.back(); } return r; }; }
+async function kzMedi(k) { const x = CATALOG[k]; if (!x) return;
+  const s = catSheet(x); s.links = [];   // ses tutos sont déjà sur la page du morceau
+  const ok = await kzGuest(s, 'medi', `<div class="dvv-au kz-gbar">${dvvAv('medi', 40)}<span class="dvv-aut"><b>${esc(dvvName('medi'))} <span class="dvv-off">Officiel</span></b><small>Préparée par Médi, à vérifier à l’oreille</small></span></div>`,
+    dvvDock(`id="ds-like" onclick="dsLike(${k})"`, `id="ds-add" onclick="dsAdd(${k})"`, '').replace('dvv-dock', 'dvv-dock kz-gdock'));
+  if (ok) dsVerSync(k); }
 function kzGuestDress() { if (!cur || !cur._ko) return; const v = $('v-sheet'); if (!v) return;
   v.querySelectorAll('#flr-head *').forEach(e => e.childNodes.forEach(x => { if (x.nodeType === 3 && /^\s*\d+(re|e) fiche · /.test(x.textContent)) x.textContent = x.textContent.replace(/^\s*\d+(re|e) fiche · /, ''); }));
   v.querySelectorAll('.fp-sh b').forEach(e => { if (e.textContent.trim() === 'Mes prises') e.textContent = 'Ses prises'; });
-  const sec = v.querySelector('.fp-sec'); if (sec) sec.style.display = (cur.media || []).length ? '' : 'none'; }
+  const sec = v.querySelector('.fp-sec'); if (sec) sec.style.display = (cur.media || []).length ? '' : 'none';
+  const tu = $('fp-tutos'); if (tu) tu.style.display = (cur.links || []).length ? '' : 'none'; }
 { const _p = fpPerso; fpPerso = function () { const r = _p.apply(this, arguments); try { kzGuestDress(); } catch (e) {} return r; }; }
-{ const _k = koFiche; koFiche = async function (n, fi) { if (!kzOn()) return _k.apply(this, arguments);
-    const id = KO_REG[fi]; n = koPs(n); if (!id || !koNeed(() => koFiche(n, fi))) return;
-    let c, l; try { c = await koRpc('fiche_voir', {p_pseudo: n, p_id: id}); l = (await kzDe(n)).filter(t => t.fiche === id); } catch (e) { return koErr(e); }
-    const s = c && sheetClean(c); if (!s) { toast('Cette fiche n’est plus partagée.', true); return; }
-    kzGuestOff(); s.media = []; delete s.vis; (s.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); if (s.song) { delete s.song.ph; delete s.song.artD; }
-    KO.sheet = JSON.parse(JSON.stringify(s)); KO.from = n;
-    s.id = 'ko_' + uid(); s._ko = n;
-    l.forEach(t => { const mid = 'ko:' + t.path; if (t.partie != null) { const p = (s.parts || [])[t.partie]; if (p && !t.v) p.rec = {mediaId: mid, start: t.a, end: t.b || t.a + t.d, dur: t.b || t.a + t.d, at: t.le}; }
-      else s.media.push({id: 'k' + t.id, mediaId: mid, kind: t.v ? 'video' : 'audio', name: t.nom, at: t.le, dur: t.b || t.d, a: t.a, b: t.b}); });
-    const u = KO.cur && KO.cur.n === n ? KO.cur : koU((KO.amis.find(a => a.pseudo === n)) || {pseudo: n});
-    sheets.push(s); ['ko-prof', 'ko-list', 'ko-fiche'].forEach(x => { const o = $(x); if (o) dpClose(o); }); document.body.classList.add('kz-guest');
-    await viewSheet(s.id); if (!cur || cur.id !== s.id) { kzGuestOff(); return; } mes('fiche_ami_ouverte'); kzGuestDress();
-    const hd = $('flr-head'), v = $('v-sheet'); if (hd) hd.insertAdjacentHTML('afterend', `<div class="dvv-au kz-gbar" role="link" tabindex="0" onclick="if(!event.target.closest('button'))history.back()">${dvvAv(u, 40)}<span class="dvv-aut"><b>${esc(n)}</b><small>sa fiche, comme elle se joue chez lui</small></span>${koBtn(u, true)}</div>`);
-    if (v) v.insertAdjacentHTML('beforeend', `<div class="ds-act dvv-dock ko-dock kz-gdock"><button type="button" class="ds-add" id="ko-add" onclick="koAdd()">${DVV_CARNET}Ajouter à mon carnet</button></div>`);
-  }; }
+async function koFiche(n, fi) {
+  const id = KO_REG[fi]; n = koPs(n); if (!id || !n || !koNeed(() => koFiche(n, fi))) return;
+  let c, l; try { c = await koRpc('fiche_voir', {p_pseudo: n, p_id: id}); l = kzOn() ? (await kzDe(n)).filter(t => t.fiche === id) : []; } catch (e) { return koErr(e); }
+  const s = c && sheetClean(c); if (!s) { toast('Cette fiche n’est plus partagée.', true); return; }
+  s.media = []; delete s.vis; (s.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); if (s.song) { delete s.song.ph; delete s.song.artD; }
+  KO.sheet = JSON.parse(JSON.stringify(s)); KO.from = n;
+  l.forEach(t => { const mid = 'ko:' + t.path; if (t.partie != null) { const p = (s.parts || [])[t.partie]; if (p && !t.v) p.rec = {mediaId: mid, start: t.a, end: t.b || t.a + t.d, dur: t.b || t.a + t.d, at: t.le}; }
+    else s.media.push({id: 'k' + t.id, mediaId: mid, kind: t.v ? 'video' : 'audio', name: t.nom, at: t.le, dur: t.b || t.d, a: t.a, b: t.b}); });
+  const u = KO.cur && KO.cur.n === n ? KO.cur : koU((KO.amis.find(a => a.pseudo === n)) || {pseudo: n});
+  const ok = await kzGuest(s, n, `<div class="dvv-au kz-gbar" role="link" tabindex="0" onclick="if(!event.target.closest('button'))koProf('${n}')">${dvvAv(u, 40)}<span class="dvv-aut"><b>${esc(n)}</b><small>${l.length ? 'avec ses prises' : 'sans ses prises'}</small></span>${koBtn(u, true)}<button type="button" class="ko-fm" onclick="koMore('${n}',${fi})" aria-label="Signaler ou bloquer">${koIc('dots', 20)}</button></div>`,
+    `<div class="ds-act dvv-dock ko-dock kz-gdock"><button type="button" class="ds-add" id="ko-add" onclick="koAdd()">${DVV_CARNET}Ajouter à mon carnet</button></div>`);
+  if (ok) mes('fiche_ami_ouverte'); }
 { const _f = koFlush; koFlush = async function () { const r = await _f.apply(this, arguments); kzSoon(); return r; }; }

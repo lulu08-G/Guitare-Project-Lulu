@@ -40,7 +40,7 @@ function koBdg(b, z = 56) {   // le pass de scène (style 11), sans fond
 
 /* ── les badges : que des choses comptées pour de vrai sur ce téléphone ── */
 const koCount = () => { let d = 0, p = 0; try { d = (dfSt().days || []).length; } catch (e) {} try { p = cofAll().length; } catch (e) {}
-  return {jours: d, fiches: sheets.length, prises: p, accords: new Set(sheets.flatMap(s => dvvChords(s))).size, partages: +LS.get('gms_npart', 0) || 0}; };
+  const S = sheets.filter(s => !s._ko); return {jours: d, fiches: S.length, prises: p, accords: new Set(S.flatMap(s => dvvChords(s))).size, partages: +LS.get('gms_npart', 0) || 0}; };
 function koBMine() { const c = koCount(), out = []; KO_BK.forEach(K => K.ns.forEach((v, t) => { if (c[K.k] >= v) out.push({k: K.k, n: v, t}); })); return out.sort((a, b) => b.t - a.t); }
 const koBKey = b => b.k + ':' + b.n;
 function koBShown(l) {   // les 5 montrés : ceux choisis, sinon le plus haut de chaque famille
@@ -163,22 +163,7 @@ async function koBlock(n, on) { try { await koRpc('bloquer', {p_pseudo: n, p_oui
 async function koBlocked() { let l = []; try { l = await koRpc('blocages_liste'); } catch (e) { return koErr(e); } l = (Array.isArray(l) ? l : []).map(koPs).filter(Boolean);
   dpOpen('ko-blk', `<h2 class="ko-t2">Personnes bloquées</h2>${l.length ? l.map(n => `<div class="ko-u"><span class="ko-ut"><b>${n}</b></span><button type="button" class="ko-btn fr sm" onclick="koBlock('${n}',0)">Débloquer</button></div>`).join('') : '<p class="pf-empty">Personne.</p>'}`, 'ko-sheet'); }
 
-/* ── la fiche de quelqu'un : en lecture (le rendu du PDF), puis « Ajouter à mon carnet » ── */
-async function koFiche(n, fi) {
-  const id = KO_REG[fi]; if (!id || !koNeed(() => koFiche(n, fi))) return;
-  dpOpen('ko-fiche', `<div class="ko-wait">${mediSVG('neutre', {size: 56, anim: 1})}</div>`, 'mp-full ko-fiche');
-  let c; try { c = await koRpc('fiche_voir', {p_pseudo: n, p_id: id}); } catch (e) { dpClose($('ko-fiche')); return koErr(e); }
-  const s = c && sheetClean(c), o = $('ko-fiche'); if (!o) return;
-  if (!s) { o.querySelector('.dp-b').innerHTML = `<div class="ko-say ko-sayc">${mediSVG('neutre', {size: 40})}<p>Cette fiche n’est plus partagée.</p></div>`; return; }
-  s.media = []; delete s.vis; (s.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); if (s.song) { delete s.song.ph; delete s.song.artD; } KO.sheet = s; KO.from = n;
-  const u = KO.cur && KO.cur.n === n ? KO.cur : koU((KO.amis.find(a => a.pseudo === n)) || {pseudo: n});
-  let paper = ''; try { printOpts = printOpts || {}; const keep = Object.assign({}, printOpts); Object.assign(printOpts, {mode: 1, num: true, style: 'fiche', fmt: 'a4', toc: false, theme: 'app', tips: false, rh: true, notes: true, size: 'compacte'}); paper = pSongHTML(s, 0); Object.keys(printOpts).forEach(k => delete printOpts[k]); Object.assign(printOpts, keep); } catch (e) { paper = ''; }
-  o.querySelector('.dp-b').innerHTML = `<div class="dvv-vh">${dsPoch(s.title, 64, 12)}<span class="dvv-vht"><b>${esc(s.title || 'Sans titre')}</b><small>${esc(s.artist || '')}</small></span><button type="button" class="ko-fm" onclick="koMore('${n}',${fi})" aria-label="Signaler ou bloquer">${koIc('dots', 20)}</button></div>
-    <div class="dvv-au ko-go" role="link" tabindex="0" onclick="if(!event.target.closest('button')){dpClose($('ko-fiche'));koProf('${n}')}">${dvvAv(u, 40)}<span class="dvv-aut"><b>${esc(n)}</b><small>sa fiche, sans ses prises</small></span>${koBtn(u, true)}</div>
-    <div class="ko-paper"><div class="pg pf-app pf2 ck1-pg2">${paper}</div></div>
-    <div class="ds-act dvv-dock ko-dock"><button type="button" class="ds-add" id="ko-add" onclick="koAdd()">${DVV_CARNET}Ajouter à mon carnet</button></div>`;
-  const box = o.querySelector('.ko-paper'), pg = box && box.firstElementChild; if (pg) { const w = pg.offsetWidth; pg.style.zoom = w ? Math.min(1, box.clientWidth / w) : 1; }
-}
+/* ── la fiche de quelqu'un s'ouvre dans la même vue de lecture que les miennes : koFiche, dans 39-99999999-zzzzzzprises.js ── */
 async function koAdd() { const src = KO.sheet; if (!src) return; const s = sheetClean(src), now = Date.now(); s.id = uid(); s.createdAt = now; s.updatedAt = now; s.media = []; s.de = koPs(KO.from);
   sheets.push(s); await DB.put('sheets', s); mes('fiche_ami_ajoutee'); const b = $('ko-add'); if (b) { b.disabled = true; b.innerHTML = DVV_OK + 'Dans ton carnet'; }
   toast('Elle est dans ton carnet. Change ce que tu veux, la sienne ne bouge pas.', false, async () => { sheets = sheets.filter(z => z.id !== s.id); await DB.del('sheets', s.id); const b2 = $('ko-add'); if (b2) { b2.disabled = false; b2.innerHTML = DVV_CARNET + 'Ajouter à mon carnet'; } }); }

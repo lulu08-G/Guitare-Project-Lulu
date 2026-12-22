@@ -33,7 +33,7 @@ addEventListener('pagehide', () => { if (_sv) ecris(); }); document.addEventList
 
 /* il lui faut encore son Médi (ou ses coffres) */
 const aChoisir = () => E.premier || !!E.bienv;
-const maFiche = s => !!s && !(E.graines || []).includes(s.id);
+const maFiche = s => !!s && !s._ko && !(E.graines || []).includes(s.id);
 const cadeauLa = () => aChoisir() && (E.bienv || sheets.some(maFiche));   // le coffre fait signe dès la première fiche gardée
 
 /* ── les six gestes, comptés pour de vrai sur ce téléphone ── */

@@ -31,7 +31,7 @@ fsGroupsRender = function () {
 
 /* ── Plusieurs fiches d'un même morceau ── */
 const vbKey = s => moKey(String(s.title || '').replace(/\s*\(\d+\)$/, ''), s.artist);
-const vbSame = s => { const k = vbKey(s); return sheets.filter(x => vbKey(x) === k).sort((a, b) => (a.created || a.createdAt || 0) - (b.created || b.createdAt || 0)); };
+const vbSame = s => { const k = vbKey(s); return s._ko ? [s] : sheets.filter(x => !x._ko && vbKey(x) === k).sort((a, b) => (a.created || a.createdAt || 0) - (b.created || b.createdAt || 0)); };
 const vbName = (s, L) => s.vname || (k => `${k + 1}${k ? 'e' : 're'} fiche`)(Math.max(0, (L || vbSame(s)).findIndex(x => x.id === s.id)));
 // dans la fiche : seulement son nom, devant « artiste · capo… » (on change de fiche depuis Mes fiches)
 { const _h = flrHead; flrHead = function (s) {

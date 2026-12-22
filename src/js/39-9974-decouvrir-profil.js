@@ -13,7 +13,7 @@ const DS_I = {search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"
 const dsIc = (n, s = 18) => `<svg class="ds-i" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${DS_I[n]}</svg>`;
 const dsQ = s => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 const dsLikes = () => LS.get('gms_likes', []) || [];
-const dsMine = x => sheets.find(z => (z.title || '').trim().toLowerCase() === x.t.toLowerCase());
+const dsMine = x => sheets.find(z => !z._ko && (z.title || '').trim().toLowerCase() === x.t.toLowerCase());
 const dsKnown = () => { const k = new Set(sheets.flatMap(s => (s.parts || []).flatMap(p => (p.chords || []).map(c => c.name)))); return k.size ? k : new Set(['G', 'C', 'D', 'Em']); };
 
 /* ── l'accueil ── */
@@ -48,7 +48,7 @@ async function dsAdd(k) {
   if (mine) { dsGoSheet(mine.id); return; }
   const sh = await catAdd(x); sh.fromCat = true; await DB.put('sheets', sh);
   // la fiche file dans l'onglet Fiches
-  const src = document.querySelector('#ds-ver .ds-part'), tab = document.querySelector(innerWidth < 900 ? '#tb-fiches' : '#nl-fiches');
+  const src = document.querySelector('body.kz-guest #v-sheet .pv-body'), tab = document.querySelector(innerWidth < 900 ? '#tb-fiches' : '#nl-fiches');
   if (src && tab && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const a = src.getBoundingClientRect(), b = tab.getBoundingClientRect(), f = document.createElement('div');
     f.className = 'ds-fly'; f.innerHTML = dsPoch(x.t, 56, 12, true); f.style.left = (a.left + a.width / 2 - 28) + 'px'; f.style.top = (a.top + 10) + 'px'; document.body.appendChild(f);

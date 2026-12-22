@@ -217,7 +217,7 @@ const MO = {n: 0, t: null, seq: 0, off: false};
 const moArts = () => LS.get('gms_mo_art', {}) || {};
 function moArtSave(k, u) { if (!k || !u) return; const m = moArts(); if (m[k] === u) return; m[k] = u; const ks = Object.keys(m); if (ks.length > 400) delete m[ks[0]]; LS.set('gms_mo_art', m); }
 const moCat = k => CATALOG.findIndex(x => moKey(x.t, x.a) === k);
-const moMine = k => sheets.filter(s => (s.song && s.song.k === k) || moKey(s.title, s.artist) === k);
+const moMine = k => sheets.filter(s => !s._ko && ((s.song && s.song.k === k) || moKey(s.title, s.artist) === k));
 
 /* ── la vague 1 des fiches de l'équipe, rangées dans l'ordre des recherches (bêta seulement) ── */
 {

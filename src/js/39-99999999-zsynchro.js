@@ -144,12 +144,12 @@ async function syMerge() {
     const prints = new Map(); R.filter(r => !r.supprime && r.contenu).forEach(r => { const p = syEmpr(r.contenu); if (p && !prints.has(p)) prints.set(p, r.id); });
     const names = new Set(R.filter(r => !r.supprime && r.contenu).map(r => syTA(r.contenu)));
     const dead = new Set(R.filter(r => r.supprime && r.contenu && r.contenu.pr).map(r => r.contenu.pr));
-    LS.set('gms_sync_pr', Object.fromEntries(sheets.map(s => [s.id, syPrint(s)])));
+    LS.set('gms_sync_pr', Object.fromEntries(sheets.filter(s => !s._ko).map(s => [s.id, syPrint(s)])));
     LS.set('gms_sync_q', {}); LS.set('gms_sync_maj', {}); LS.set('gms_sync_at', '');
     const M = {}, Q = {};
     SY.quiet++;
     try {
-      for (const s of [...sheets]) {
+      for (const s of sheets.filter(s => !s._ko)) {   // une fiche seulement regardée (un ami, Médi) n'est pas à moi
         const r = byId.get(s.id), t = +s.updatedAt || +s.createdAt || 1;
         if (!r) {
           const twin = prints.get(syEmpr(s));

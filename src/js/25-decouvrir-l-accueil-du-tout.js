@@ -13,13 +13,13 @@ const CATALOG = [
 const catLinks = x => { const q = encodeURIComponent(x.t + ' ' + x.a);
   return [{id:uid(), url:'https://www.youtube.com/results?search_query=' + q + '+tuto+guitare', title:'Tutos guitare : ' + x.t},
           {id:uid(), url:'https://www.google.com/search?q=' + q + '+accords+guitare', title:'Autres grilles d’accords : ' + x.t}]; };
-const catFind = x => sheets.find(z => z.title.trim().toLowerCase() === x.t.toLowerCase());
-async function catAdd(x) {
+const catFind = x => sheets.find(z => !z._ko && z.title.trim().toLowerCase() === x.t.toLowerCase());
+const catSheet = x => {   // la fiche de Médi, pas encore dans le carnet
   const sh = newSheet_(); sh.title = x.t; sh.artist = x.a; sh.capo = x.capo; sh.bpm = x.bpm; sh.difficulty = x.d; sh.color = 'gold';
   sh.blocks = {capo: x.capo > 0, tempo:true, diff:true, coffre:true}; sh.memo = x.m + CAT_NOTE; sh.links = catLinks(x);
-  const pt = newPart(''); pt.chords = x.ch.map(newChord); pt.rhythm = rhFromPat(x.pat); sh.parts = [pt];
-  sheets.push(sh); await DB.put('sheets', sh); return sh;
-}
+  const pt = newPart(''); pt.chords = x.ch.map(newChord); pt.rhythm = rhFromPat(x.pat); sh.parts = [pt]; return sh;
+};
+async function catAdd(x) { const sh = catSheet(x); sheets.push(sh); await DB.put('sheets', sh); return sh; }
 async function catOpen(k) {   // ouvre la fiche prête ; l'ajoute d'abord à mes fiches si elle n'y est pas
   const x = CATALOG[k]; if (!x) return;
   let sh = catFind(x);

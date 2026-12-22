@@ -21,6 +21,6 @@
 
 body.kz-guest #v-sheet .flr-edit,body.kz-guest #v-sheet .sv-btns>*:not(.kz-keep),body.kz-guest #v-sheet [data-kv],body.kz-guest .l1c-top,body.kz-guest .l1c-nm .fp-nm svg,body.kz-guest .l1c-tp,body.kz-guest #v-sheet .fp-add,body.kz-guest #v-sheet .fp-po-add{display:none!important}
 body.kz-guest .l1c-nm .fp-nm{pointer-events:none}
-body.kz-guest #v-sheet{padding-bottom:96px}
-.kz-gdock{position:fixed!important;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;margin:0!important;padding:0!important;background:none!important}
-.kz-gbar{margin:6px 16px 10px}
+body.kz-guest #v-sheet{padding-bottom:110px}
+.kz-gdock{position:fixed!important;left:0;right:0;bottom:0;z-index:40;margin:0!important;padding:12px 16px calc(14px + env(safe-area-inset-bottom))!important;background:var(--card)!important;border-radius:22px 22px 0 0}
+.kz-gbar{margin:6px 0 10px}

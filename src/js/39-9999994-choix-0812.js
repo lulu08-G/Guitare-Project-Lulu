@@ -30,7 +30,7 @@ let O1K = null;
 // la bulle de Médi ne couvre pas le bandeau du bas d'une version
 { const _t = toast; toast = function () {
   _t.apply(this, arguments);
-  const el = $('toast'), d = [...document.querySelectorAll('.dvv-ver .dvv-dock')].pop();
+  const el = $('toast'), d = [...document.querySelectorAll('.dvv-ver .dvv-dock, .kz-gdock')].pop();
   if (!el) return;
   const r = d && d.getBoundingClientRect();
   el.style.bottom = r && r.height && r.top < innerHeight ? Math.round(innerHeight - r.top + 10) + 'px' : '';
