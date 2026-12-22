@@ -13,7 +13,7 @@ function plsNote(s) { if (!s || s._ko || plsMien(s)) return; const g = plsSig(s)
 function plsAMoi(s) { const n = plsA() + (sheets.some(x => x.id === s.id && x.mien) ? 0 : 1); if (plsOn() || n <= plsMaxF()) return; PLS.bf = n - PLS_F; PLS.don = 1; setTimeout(() => plsOffre(s.title), 1500); }
 function plsOffre(t) {
   PLS.kind = null; PLS.go = null;
-  plsShow(plsSay('contente', `<b>${esc(t || 'Celle-là')}, c’est ta ${plsA()}e fiche à toi !</b> Elle est gardée, je te l’offre. Pour les suivantes, il y a Médi+.`) + plsBt('or', 'plsP2()', 'Essayer 7 jours offerts', 'Puis un carnet sans fin. Rien à payer avant.') + plsBt('cr', 'plsHide()', 'Continuer', 'Rien ne change pour ce que tu as déjà'), 'bas');
+  plsShow(plsSay('contente', `<b>${esc(t || 'Celle-là')}, c’est ta ${plsA()}e fiche à toi !</b> Elle est gardée, je te l’offre. Pour les suivantes, tu choisis.`) + plsBt('or', 'plsP2()', 'Essayer 7 jours offerts', 'Puis un carnet sans fin. Rien à payer avant.') + plsBt('cr', 'plsHide()', 'Continuer gratuitement', 'Une petite pub à chaque nouvelle fiche à toi'), 'bas');
 }
 function plsVie() { return !!(PLS && PLS.plan === 'vie'); }   // les 8 packs de la vitrine : avec « À vie » seulement
 function plsOn() { return !!(PLS && ['essai', 'abo', 'vie'].includes(PLS.plan)); }
@@ -45,7 +45,7 @@ function plsPlein(kind, go) {
     + (F ? '' : plsBt('gr', 'plsRemp()', 'Remplacer une ancienne prise', 'Gratuit, la nouvelle prend sa place'))
     + plsBt('nu', 'plsTard()', 'Plus tard'), 'bas');
 }
-function plsTard() { plsHide(); PLS.go = null; toast('Pas de souci, ton carnet est là quand tu veux.'); }
+function plsTard() { plsHide(); PLS.go = null; toast('Pas de souci. Une petite pub suffira quand tu voudras continuer.'); }
 function plsSuite(m) { const g = PLS.go; PLS.go = null; plsHide(); if (g) setTimeout(g, 60); if (m) toast(m); }
 // la pub : seulement si on l'a demandée, fermable tout de suite, et elle donne la place dans tous les cas
 function plsAd() {
@@ -71,7 +71,7 @@ const PLS_FM = [['an', 'À l’année', '2,08 € par mois', '24,99 €', 1], 
 function plsP2(back) {
   if (PLS.plan === 'essai' || PLS.plan === 'abo') PLS.form = 'vie';
   PLS.back = back ? PLS.kind : (back === 0 ? PLS.back : null); const v = PLS.form === 'vie', o = PLS.offre;
-  const L = [['Fiches à toi', '10', 'Sans fin'], ['Prises par fiche', '5', 'Sans fin'], ['Tes vidéos', 'Avec ma signature', 'À toi'], ['Son amélioré', 'Non', 'Oui'], ['Partage entre amis', '30 min de son', '3 h de son, 30 min de vidéo'], ['Packs de la vitrine', 'À l’unité', v ? 'Les 8 compris' : 'Les 8, à vie']], deja = PLS.plan === 'essai' || PLS.plan === 'abo';
+  const L = [['Fiches à toi', '10, puis une pub chacune', 'Sans fin, sans pub'], ['Prises par fiche', '5, puis une pub chacune', 'Sans fin, sans pub'], ['Tes vidéos', 'Avec ma signature', 'À toi'], ['Son amélioré', 'Non', 'Oui'], ['Partage entre amis', '30 min de son', '3 h de son, 30 min de vidéo'], ['Packs de la vitrine', 'À l’unité', v ? 'Les 8 compris' : 'Les 8, à vie']], deja = PLS.plan === 'essai' || PLS.plan === 'abo';
   const y = document.querySelector('#pls.p2 .pls-b'), st = y ? y.scrollTop : 0;
   plsShow(`<button type="button" class="pls-xx" onclick="plsP2X()" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <h2>Ce qui change avec ${plsNom(32)}</h2>
@@ -178,5 +178,5 @@ function plsMaj() { try { if (curView === 'home') renderHome(); else if (curView
 
 /* ── la fin de Médi+ (F1, F2) ── */
 function plsFin() {
-  plsShow(plsSay('neutre', `Ton Médi+ s’est arrêté. <b>Tes ${sheets.length} fiches et toutes tes prises restent à toi</b>, rien n’est effacé. Les vidéos que tu montrais à tes amis repassent en privé.`) + plsBt('cr', 'plsHide()', 'D’accord') + plsBt('nu', 'plsP2()', 'Revenir à Médi+'), 'bas');
+  plsShow(plsSay('neutre', `Ton Médi+ s’est arrêté. <b>Tes ${sheets.length} fiches et toutes tes prises restent à toi</b>, rien n’est effacé. Tu continues gratuitement, avec une petite pub à chaque nouvelle fiche à toi. Les vidéos montrées à tes amis repassent en privé.`) + plsBt('cr', 'plsHide()', 'D’accord') + plsBt('nu', 'plsP2()', 'Revenir à Médi+'), 'bas');
 }
