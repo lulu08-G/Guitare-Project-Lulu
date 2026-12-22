@@ -39,7 +39,7 @@ function kzRy() { const out = []; (sheets || []).forEach(s => { if (s._ko || koV
     if (b - a > 0) out.push({id: r.mediaId, fiche: s.id, partie: k, nom: txtCut(p.name || '', 80), titre: txtCut(s.title || '', 200), genre: 'audio', duree: +(b - a).toFixed(2), debut: a, fin: b}); }); }); return out; }
 function kzWant() { const out = new Map();
   cofAll().forEach(({s, m}) => { if (kzIs(m) && KZ_ID.test(m.mediaId || '') && kzD(m) > 0 && !out.has(m.mediaId)) out.set(m.mediaId, {id: m.mediaId, fiche: cofIsBox(s) ? '' : s.id, partie: null, nom: txtCut(m.name || '', 80), titre: txtCut(cofIsBox(s) ? (m.song && m.song.t || '') : s.title || '', 200), genre: m.kind === 'video' ? 'video' : 'audio', duree: +kzD(m).toFixed(2), debut: +m.a || 0, fin: +m.b || 0}); });
-  kzRy().forEach(w => { if (!out.has(w.id)) out.set(w.id, w); }); return out; }
+  kzRy().forEach(w => { if (!out.has(w.id)) out.set(w.id, w); }); LS.get('gms_kz_non', []).forEach(id => { const o = cofAll().find(z => z.m.mediaId === id); if (!(o && kzIs(o.m))) out.delete(id); }); return out; }
 const kzArg = w => ({p_id: w.id, p_fiche: w.fiche || '', p_partie: w.partie, p_nom: w.nom, p_titre: w.titre, p_genre: w.genre, p_duree: w.duree, p_debut: w.debut, p_fin: w.fin});
 const kzSame = (w, r) => (w.fiche || '') === (r.fiche || '') && w.partie === (r.partie == null ? null : +r.partie) && w.nom === r.nom && w.titre === r.titre && Math.abs(w.duree - r.duree) < .05 && Math.abs(w.debut - r.debut) < .05 && Math.abs(w.fin - r.fin) < .05;
 /* le serveur est mis d'accord avec ce téléphone. Ne retire du serveur que ce que CE téléphone a envoyé (KZ.mine). Rend {id du son : erreur}. */
@@ -54,11 +54,14 @@ async function kzSyncGo() { const err = {}; if (!kzOn() || !koReady() || navigat
         try { await koRpc('prise_partager', kzArg(w)); } catch (e) { try { await kzDelFile(id); } catch (x) {} throw e; }
         if (!KZ.mine.includes(id)) KZ.mine.push(id); ch = 1; }
       else if (!kzSame(w, r)) { await koRpc('prise_partager', kzArg(w)); ch = 1; }
-    } catch (e) { err[id] = String(e && e.message || 'erreur'); } }
+    } catch (e) { err[id] = String(e && e.message || 'erreur'); if (/retiree/.test(err[id])) await kzNon(id); } }
   for (const id of srv.keys()) if (!want.has(id) && KZ.mine.includes(id)) { try { await kzDelFile(id); await koRpc('prise_retirer', {p_id: id}); KZ.mine = KZ.mine.filter(x => x !== id); ch = 1; } catch (e) {} }
   if (ch) { try { st = await koRpc('prises_miennes'); } catch (e) {} }
   KZ.st = st && typeof st === 'object' ? {max_audio: +st.max_audio || 1800, max_video: +st.max_video || 0, max_video_prise: +st.max_video_prise || 120} : KZ.st;
   LS.set('gms_kz_st', KZ.st); LS.set('gms_kz_mine', KZ.mine); return err; }
+// 23/12 : une prise retirée par l'équipe (tableau.html) redevient privée ici et ne repart plus
+async function kzNon(id) { LS.set('gms_kz_non', [...new Set([...LS.get('gms_kz_non', []), id])].slice(-200)); KZ.mine = KZ.mine.filter(x => x !== id);
+  for (const o of cofAll()) if (o.m.mediaId === id && o.m.vis) { delete o.m.vis; await kzKeep(o); } }
 function kzSoon() { if (!kzOn()) return; clearTimeout(KZ.t); KZ.t = setTimeout(() => { if (kzWant().size || KZ.mine.length) kzSync(); }, 4000); }
 window.addEventListener('online', kzSoon);
 setTimeout(() => { if (kzOn() && koIn()) kzSync(); }, 6000);
@@ -79,7 +82,7 @@ async function kzSet(id, v) { const o = kzFind(id); if (!o || (kzIs(o.m) ? 'ami'
   if (v === 'ami') { o.m.vis = 'ami'; kzSwap(id, 'Envoi…'); } else delete o.m.vis;
   await kzKeep(o); const err = (await kzSync())[o.m.mediaId];
   if (v === 'ami' && (err || !KZ.mine.includes(o.m.mediaId))) { delete o.m.vis; await kzKeep(o); kzSwap(id); kzSigns();
-    toast(/quota_plein/.test(err) ? 'Ta place en ligne est prise. Repasse une prise en privé d’abord.' : /video_plus/.test(err) ? 'La vidéo en ligne, c’est avec Médi+.' : /video_longue/.test(err) ? 'Une vidéo en ligne dure deux minutes au plus. Rogne-la d’abord.' : /prise_lourde/.test(err) ? 'Cette prise est trop lourde pour partir en ligne.' : 'Elle n’est pas partie. Réessaie plus tard.', true); return; }
+    toast(/retiree/.test(err) ? 'Cette prise a été retirée du partage. Elle reste sur ton téléphone.' : /quota_plein/.test(err) ? 'Ta place en ligne est prise. Repasse une prise en privé d’abord.' : /video_plus/.test(err) ? 'La vidéo en ligne, c’est avec Médi+.' : /video_longue/.test(err) ? 'Une vidéo en ligne dure deux minutes au plus. Rogne-la d’abord.' : /prise_lourde/.test(err) ? 'Cette prise est trop lourde pour partir en ligne.' : 'Elle n’est pas partie. Réessaie plus tard.', true); return; }
   mes('prise_vis', v); kzSwap(id); kzSigns(); if ($('ko-pub')) koPubFill();
   toast(v === 'ami' ? 'Tes amis l’ont maintenant sur ton profil.' : 'Elle est de nouveau privée. Plus personne ne l’a.'); if (v === 'ami') son('pret'); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-kz]'); if (!b) return; e.stopPropagation(); e.preventDefault(); if (!b.classList.contains('kz-go')) kzAsk(b.dataset.kz); }, true);
