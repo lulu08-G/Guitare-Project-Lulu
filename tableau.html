@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://vbdubsywwosarrudbsgp.supabase.co">
+<title>Tableau de bord · Médi</title>
+<link rel="icon" href="icons/favicon-32.png">
+<!-- 23/12 : le tableau de bord de Lucas. La page est publique mais vide : tout vient de tableau_bord() et signalements_a_traiter(),
+     que le serveur ne donne qu'aux comptes de private.admins (supabase/migrations/20261223100000_tableau_de_bord.sql). Rien de ce qui
+     vient du serveur n'est posé en HTML : seulement en texte (el()). -->
+<style>
+@font-face{font-family:'Bricolage Grotesque';font-weight:600 800;font-display:swap;src:url(fonts/bricolage-latin.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:400 800;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2')}
+:root{color-scheme:dark;--nuit:#121014;--card:#1d1b21;--card3:#28252c;--craie:#f6f1ea;--brume:#a19ca8;--orange:#ff8a2a;--bulle:#2e1f12;--bulletxt:#ffe2c6;--display:'Bricolage Grotesque',Inter,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--nuit);color:var(--craie);font:15px/1.45 Inter,system-ui,sans-serif;padding:20px 16px 60px}
+main{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0}
+h1{font-size:26px} h2{font-size:20px} h3{font-size:16px}
+p{margin:0;color:var(--brume)}
+.haut{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.haut svg{flex:none}.haut div{flex:1;min-width:0}
+button{font:600 15px Inter,sans-serif;min-height:44px;border:0;border-radius:22px;padding:0 18px;background:var(--card3);color:var(--craie);cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button.or{background:var(--orange);color:var(--nuit)} button.cr{background:var(--craie);color:var(--nuit)}
+button.tx{background:none;color:var(--brume);padding:0 8px}
+button:focus-visible,summary:focus-visible,.b:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+section{margin-bottom:28px}
+section>h2{margin-bottom:12px}
+section>.g+.c{margin-top:12px}
+@media(max-width:430px){h1{font-size:21px}}
+.c{background:var(--card);border-radius:20px;padding:18px;min-width:0}
+.g{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.tu{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:900px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.tu{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.t small{display:block;color:var(--brume);font-size:13px}
+.t b{display:block;font:700 30px/1.1 var(--display);margin:4px 0 2px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.bar button[aria-pressed=true]{background:var(--craie);color:var(--nuit)}
+.sg{display:flex;flex-direction:column;gap:10px}
+.sg .l{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.sg blockquote{margin:0;background:var(--card3);border-radius:14px;padding:10px 14px;overflow-wrap:anywhere;white-space:pre-wrap;max-height:260px;overflow:auto}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:7px 0}
+.r span{overflow-wrap:anywhere}.r b{font-variant-numeric:tabular-nums;font-weight:600}
+.r i{grid-column:1/-1;height:8px;background:var(--card3);border-radius:4px;overflow:hidden}
+.r i u{display:block;height:100%;background:var(--orange);border-radius:0 4px 4px 0}
+.gr{position:relative;margin-top:14px}
+.gr .p{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid var(--card3)}
+.gr .b{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;min-width:0;border-radius:4px}
+.gr .b u{display:block;width:100%;max-width:24px;background:var(--orange);border-radius:4px 4px 0 0}
+.gr .b:hover u,.gr .b:focus u{background:var(--bulletxt)}
+.gr .x{display:flex;justify-content:space-between;color:var(--brume);font-size:12px;margin-top:6px}
+.gr .m{position:absolute;top:-2px;left:0;color:var(--brume);font-size:12px}
+#tip{position:fixed;z-index:9;background:var(--card3);border-radius:12px;padding:8px 12px;pointer-events:none;font-size:13px;color:var(--brume);box-shadow:0 6px 20px #0008}
+#tip b{display:block;color:var(--craie);font-size:16px}
+details{border-top:1px solid var(--card3)} details:first-of-type{border-top:0}
+summary{cursor:pointer;padding:12px 0;min-height:44px;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+summary::-webkit-details-marker{display:none}
+summary b{overflow-wrap:anywhere;font-weight:600} summary small{color:var(--brume);grid-column:1/-1;font-size:13px}
+.et{font-size:12px;font-weight:700;border-radius:8px;padding:3px 8px;background:var(--card3);color:var(--brume);align-self:start;white-space:nowrap}
+.et.on{background:var(--bulle);color:var(--bulletxt)}
+pre{margin:0 0 14px;background:var(--nuit);border-radius:12px;padding:12px;overflow:auto;font-size:12px;color:var(--brume);white-space:pre-wrap;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums} th,td{text-align:right;padding:5px 6px;border-top:1px solid var(--card3)} th:first-child,td:first-child{text-align:left} th{color:var(--brume);font-weight:500}
+.tab{overflow:auto;max-height:320px;margin-bottom:12px}
+.medi{display:flex;gap:12px;align-items:center}.medi svg{flex:none}
+.bulle{background:var(--bulle);color:var(--bulletxt);border-radius:16px;padding:10px 14px}
+#porte{max-width:440px;margin:8vh auto 0}
+label{display:block;font-size:14px;color:var(--brume);margin-bottom:6px}
+input{width:100%;height:48px;border-radius:12px;border:1.5px solid var(--card3);background:var(--nuit);color:var(--craie);font:inherit;padding:0 14px;margin-bottom:14px}
+.err{color:var(--orange);font-size:14px;min-height:20px;margin:0 0 8px}
+#porte button{width:100%}
+.code{font:700 28px var(--display);letter-spacing:.08em;margin:10px 0 14px}
+[hidden]{display:none!important}
+.att{opacity:.5}
+</style>
+</head>
+<body>
+<main>
+  <div class="haut">
+    <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(14 50 50)"><path d="M50 8C27 8 12 20 12 38c0 24 22 46 38 56 16-10 38-32 38-56C88 20 73 8 50 8z" fill="#ff8a2a"/><ellipse cx="38" cy="40" rx="6" ry="9" fill="#121014"/><ellipse cx="62" cy="40" rx="6" ry="9" fill="#121014"/></g></svg>
+    <div><h1>Tableau de bord</h1><p id="quand"></p></div>
+    <button id="maj" hidden>Actualiser</button>
+  </div>
+
+  <div id="porte" class="c" hidden>
+    <div id="p1"><label for="mail">L’adresse e-mail de ton compte Médi</label><input id="mail" type="email" autocomplete="email" inputmode="email">
+      <div class="err" id="e1" role="alert"></div><button class="cr" id="b1">Recevoir mon code</button></div>
+    <div id="p2" hidden><label for="code">Le code à 6 chiffres reçu par e-mail</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+      <div class="err" id="e2" role="alert"></div><button class="cr" id="b2">Entrer</button><button class="tx" id="b2r">Changer d’adresse</button></div>
+    <div id="p3" hidden><h2>Ce compte n’est pas encore autorisé</h2><p style="margin-top:8px">Donne ce code à Claude, il l’autorise. Puis touche « Réessayer ».</p><div class="code" id="uid"></div>
+      <button class="cr" id="b3">Réessayer</button><button class="tx" id="b3r">Prendre un autre compte</button></div>
+    <div id="p4" hidden><p id="p4t" style="margin-bottom:14px"></p><button class="cr" id="b4">Réessayer</button></div>
+  </div>
+
+  <div id="tout" hidden></div>
+</main>
+<div id="tip" hidden></div>
+<script>
+const SB = 'https://vbdubsywwosarrudbsgp.supabase.co', KEY = 'sb_publishable_lY0Z9claSTV5dtktKVXnVA__euSTI78';   // clé publique du projet (la même que l'appli)
+const $ = id => document.getElementById(id);
+// tout texte passe par ici : jamais de HTML venu du serveur
+function el(t, c, ...kids) { const e = document.createElement(t); if (c) e.className = c; kids.flat().forEach(k => { if (k != null && k !== false) e.append(k); }); return e; }
+const nb = n => Number(n || 0).toLocaleString('fr-FR'), S = n => n > 1 ? 's' : '';
+const jour = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'});
+const heure = d => new Date(d).toLocaleString('fr-FR', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+const octets = n => n >= 1e9 ? (n / 1e9).toFixed(1).replace('.', ',') + ' Go' : n >= 1e6 ? Math.round(n / 1e6) + ' Mo' : Math.round((n || 0) / 1e3) + ' Ko';
+
+/* ── la session : celle de l'appli si tu y es connecté dans ce navigateur (même adresse de site), sinon une à part ── */
+const LSS = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+let cle = LSS('gms_session') && !LSS('gms_tableau') ? 'gms_session' : 'gms_tableau', ses = LSS(cle), mail = '', nj = 30, met = 'o', D = null, R = null;
+function garde(j) { ses = {access_token: j.access_token, refresh_token: j.refresh_token, exp: Date.now() + (+j.expires_in || 3600) * 1000, user: j.user || (ses && ses.user) || null}; localStorage.setItem(cle, JSON.stringify(ses)); }
+async function api(path, body, tok) {
+  const h = {apikey: KEY, 'Content-Type': 'application/json'}; if (tok) h.Authorization = 'Bearer ' + tok;
+  const r = await fetch(SB + path, {method: 'POST', headers: h, body: JSON.stringify(body || {})}), t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+  if (!r.ok) throw Object.assign(new Error((j && (j.msg || j.message || j.error_description)) || 'erreur'), {code: r.status}); return j;
+}
+async function jeton() {
+  const l = LSS(cle); if (l && l.access_token) ses = l;   // l'appli a pu renouveler la session entre-temps
+  if (ses.exp - Date.now() < 60e3) garde(await api('/auth/v1/token?grant_type=refresh_token', {refresh_token: ses.refresh_token}));
+  return ses.access_token;
+}
+const rpc = async (f, a) => api('/rest/v1/rpc/' + f, a, await jeton());
+
+function porte(n, txt) { $('tout').hidden = $('maj').hidden = true; $('porte').hidden = false; ['p1', 'p2', 'p3', 'p4'].forEach((p, i) => { $(p).hidden = i + 1 !== n; }); if (txt) $('p4t').textContent = txt;
+  if (n === 3) $('uid').textContent = String(ses && ses.user && ses.user.id || '').slice(0, 8); const i = $('p' + n).querySelector('input'); if (i) i.focus(); }
+async function charge() {
+  if (!ses) return porte(1);
+  $('tout').classList.add('att'); $('maj').disabled = true;
+  try { [D, R] = await Promise.all([rpc('tableau_bord', {p_jours: nj}), rpc('signalements_a_traiter')]); $('porte').hidden = true; $('tout').hidden = $('maj').hidden = false; dessine(); }
+  catch (e) { if (/interdit/.test(e.message)) porte(3); else if (e.code === 400 || e.code === 401) { ses = null; cle = 'gms_tableau'; localStorage.removeItem('gms_tableau'); porte(1); } else porte(4, 'Le serveur ne répond pas. Vérifie ta connexion.'); }
+  $('tout').classList.remove('att'); $('maj').disabled = false;
+}
+
+/* ── les morceaux de la page ── */
+const sec = (t, ...k) => el('section', '', el('h2', '', t), k);
+const vide = t => el('p', '', t);
+function tuile(t, v, sous) { return el('div', 'c t', el('small', '', t), el('b', '', v), el('small', '', sous || '')); }
+const contre = (x, y) => D.depuis && new Date(D.depuis) > new Date(D.du) - D.jours * 864e5 ? '' : `avant : ${nb(y)}`;
+function barres(titre, l, sous) {   // [[nom, nombre, note]]
+  const M = Math.max(1, ...l.map(x => x[1])), c = el('div', 'c', el('h3', '', titre), sous ? el('p', '', sous) : null);
+  if (!l.length || !l.some(x => x[1])) { c.append(vide('Rien pour l’instant.')); return c; }
+  l.forEach(([n, v, note]) => { const u = el('u'); u.style.width = (v / M * 100) + '%'; const i = el('i', '', u); i.setAttribute('aria-hidden', 'true'); c.append(el('div', 'r', el('span', '', n), el('b', '', nb(v) + (note ? ' · ' + note : '')), i)); }); return c;
+}
+const det = nom => (D.details || []).filter(x => x[0] === nom).map(x => [x[1], x[2]]);
+const N = nom => (D.noms && D.noms[nom] || [0, 0]);
+const nomme = (l, M) => l.map(([k, v]) => [M[k] || k, v]);
+const MET = {o: 'Ouvertures', f: 'Fiches créées', p: 'Prises', c: 'Comptes'};
+const VUES = {home: 'Mes fiches', disc: 'Découvrir', ed: 'Créer / Modifier', sheet: 'Une fiche', cof: 'Hub', plus: 'Profil', tuner: 'Accordeur', metro: 'Métronome', m1: 'Métronome', lib: 'Accords', ent: 'S’entraîner', labo: 'Labo', privacy: 'Confidentialité'};
+const RAISON = {droits: 'Ce n’est pas à cette personne', contenu: 'Un contenu choquant', personne: 'Un faux compte', autre: 'Autre chose'};
+
+function graphe() {
+  const s = D.serie || [], M = Math.max(1, ...s.map(x => x[met])), p = el('div', 'p'), g = el('div', 'gr', p);
+  s.forEach((x, i) => { const u = el('u'), b = el('div', 'b', u); u.style.height = (x[met] / M * 100) + '%'; b.tabIndex = i === s.length - 1 ? 0 : -1; b.setAttribute('role', 'img'); b.setAttribute('aria-label', `${jour(x.j)} : ${nb(x[met])}`);
+    const on = () => { const r = b.getBoundingClientRect(), t = $('tip'); t.replaceChildren(el('b', '', nb(x[met])), jour(x.j)); t.hidden = false; const w = t.offsetWidth; t.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; t.style.top = Math.max(8, r.top - t.offsetHeight - 6) + 'px'; }, off = () => { $('tip').hidden = true; };
+    b.onpointerenter = b.onfocus = b.onclick = on; b.onpointerleave = b.onblur = off;
+    b.onkeydown = e => { const n = e.key === 'ArrowLeft' ? b.previousElementSibling : e.key === 'ArrowRight' ? b.nextElementSibling : null; if (n) { e.preventDefault(); b.tabIndex = -1; n.tabIndex = 0; n.focus(); } };
+    p.append(b); });
+  g.append(el('div', 'm', 'max ' + nb(Math.max(0, ...s.map(x => x[met])))), el('div', 'x', el('span', '', s[0] ? jour(s[0].j) : ''), el('span', '', s.length ? jour(s[s.length - 1].j) : '')));
+  return g;
+}
+function choix(o, v, f) { return el('div', 'bar', Object.keys(o).map(k => { const b = el('button', '', o[k]); b.setAttribute('aria-pressed', String(k) === String(v)); b.onclick = () => f(k); return b; })); }
+
+function signal(s) {
+  const f = s.fiche_vue, p = s.prise_vue, qui = s.pseudo || 'compte supprimé', quoi = !s.fiche ? 'son profil' : p ? (p.genre === 'video' ? 'sa vidéo' : 'sa prise') : s.fiche.startsWith('prise:') ? 'une prise' : 'sa fiche';
+  const c = el('div', 'c sg', el('h3', '', `${qui}, ${quoi}`), el('p', '', `${RAISON[s.raison] || s.raison} · ${s.par_combien} personne${S(s.par_combien)} · ${heure(s.le)}`));
+  if (s.detail) c.append(el('blockquote', '', s.detail));
+  if (f) c.append(el('blockquote', '', [`${f.titre || 'Sans titre'}${f.artiste ? ' · ' + f.artiste : ''} (${f.vis === 'pub' ? 'publique' : 'pour ses amis'})`, (f.accords || []).join(' · '), ...(f.parties || []).map(x => [x.nom, x.note, x.paroles].filter(Boolean).join(' : ')), f.note].filter(Boolean).join('\n')));
+  else if (p) c.append(el('blockquote', '', `${p.nom || 'Prise'}${p.titre ? ' · ' + p.titre : ''} · ${Math.round(p.duree)} s\nOn ne peut pas l’écouter d’ici : elle est réservée à ses amis.`));
+  else if (s.fiche) c.append(el('p', '', 'Elle n’est déjà plus en ligne.'));
+  else c.append(el('blockquote', '', `${s.bio || 'Pas de phrase sur son profil.'}\n${s.nb_fiches} fiche${S(s.nb_fiches)} et ${s.nb_prises} prise${S(s.nb_prises)} partagées`));
+  const go = async (b, oui) => { c.querySelectorAll('button').forEach(x => { x.disabled = true; }); try { await rpc('signalement_traiter', {p_id: s.id, p_retirer: oui}); await charge(); } catch (e) { c.append(el('p', 'err', 'Ça n’a pas marché. Réessaie.')); c.querySelectorAll('button').forEach(x => { x.disabled = false; }); } };
+  const r = el('button', 'or', s.fiche ? 'Retirer' : 'Tout retirer'), l = el('button', '', 'Laisser');
+  let sur = !!s.fiche; r.onclick = () => { if (!sur) { sur = true; r.textContent = 'Oui, tout retirer'; return; } go(r, true); }; l.onclick = () => go(l, false);
+  c.append(el('div', 'l', r, l)); return c;
+}
+function bug(e) {
+  const la = (e.versions || []).includes(D.version), d = el('details', '', el('summary', '', el('b', '', e.message), el('span', 'et' + (la ? ' on' : ''), la ? 'dernière version' : 'ancienne version'),
+    el('small', '', `${nb(e.fois)} fois · dernier ${heure(e.dernier)} · ${(e.appareils || []).join(', ')} · écran ${(e.ou || []).map(x => VUES[x] || x).join(', ')}`)));
+  d.append(el('pre', '', `Depuis le ${heure(e.premier)}\nVersions : ${(e.versions || []).join(', ')}\n\n${e.pile || 'Pas de détail.'}`)); return d;
+}
+function tableJours() {
+  const t = el('table', '', el('tr', '', ['Jour', ...Object.values(MET)].map(x => el('th', '', x)))); (D.serie || []).slice().reverse().forEach(x => t.append(el('tr', '', el('td', '', jour(x.j)), Object.keys(MET).map(k => el('td', '', nb(x[k]))))));
+  return el('details', '', el('summary', '', el('b', '', 'Voir les chiffres jour par jour')), el('div', 'tab', t));
+}
+
+function dessine() {
+  const T = $('tout'), C = D.comptes || {}, K = D.commu || {}, y = scrollY;
+  $('quand').textContent = 'À jour à ' + new Date(D.fait).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
+  const L = R.liste || [], Q = R.retires || [];
+  const etapes = [['salut', 'Médi se présente'], ['tuto', 'Partager un tuto'], ['rythme', 'Son rythme'], ['biblio', 'Sa bibliothèque'], ['compte', 'Le compte']], E = Object.fromEntries(det('accueil_etape')), e0 = E.salut || 0;
+  const pct = v => e0 ? Math.round(v / e0 * 100) + ' %' : '';
+  const age = Object.fromEntries(D.age || []), tl = Object.fromEntries(D.taille || []);
+  const rien = !D.noms || !Object.keys(D.noms).length;
+  T.replaceChildren(
+    sec('À traiter' + (L.length ? ' · ' + L.length : ''), L.length ? el('div', 'g g2', L.map(signal)) : el('div', 'c medi', el('div', 'bulle', 'Aucun signalement. Tout est calme.')),
+      Q.length ? el('div', 'c', el('details', '', el('summary', '', el('b', '', `Déjà retiré · ${Q.length}`)), Q.map(q => { const b = el('button', '', 'Autoriser de nouveau'); b.onclick = async () => { b.disabled = true; try { await rpc('retire_annuler', {p_id: q.id}); await charge(); } catch (e) { b.disabled = false; } };
+        return el('div', 'r', el('span', '', `${q.titre || (q.genre === 'prise' ? 'Une prise' : 'Une fiche')} · ${q.pseudo || 'compte supprimé'} · ${heure(q.le)}`), b); }))) : null),
+    choix({7: '7 jours', 30: '30 jours', 90: '90 jours'}, nj, k => { nj = +k; charge(); }),
+    sec('En bref', el('div', 'tu',
+      tuile('Ouvertures', nb(N('ouverture')[0]), contre(...N('ouverture'))),
+      tuile('Fiches créées', nb((D.neuves || [0])[0]), contre(...(D.neuves || [0, 0]))),
+      tuile('Prises gardées', nb(N('prise')[0]), contre(...N('prise'))),
+      tuile('Nouveaux comptes', nb(C.nouveaux), `${nb(C.total)} en tout`),
+      tuile('Comptes actifs', nb(C.actifs7), `ces 7 jours · ${nb(C.actifs30)} sur 30 jours`),
+      tuile('10 fiches ou plus', nb(C.dix), 'comptes concernés par Médi+'),
+      tuile('Bugs différents', nb((D.erreurs || []).length), `${nb((D.erreurs || []).filter(e => (e.versions || []).includes(D.version)).length)} dans la dernière version`),
+      tuile('Partages reçus', nb(N('partage_recu')[0]), contre(...N('partage_recu'))))),
+    sec('Jour par jour', el('div', 'c', choix(MET, met, k => { met = k; dessine(); }), graphe(), tableJours())),
+    sec('Bugs', el('div', 'c', (D.erreurs || []).length ? D.erreurs.map(bug) : vide('Aucun bug remonté sur la période.'))),
+    sec('Les gens', el('div', 'g g2',
+      barres('L’accueil, étape par étape', etapes.map(([k, t]) => [t, E[k] || 0, pct(E[k] || 0)]), `${nb(N('accueil_passe')[0])} l’ont passé, ${nb(N('accueil_fin')[0])} sont arrivés au bout.`),
+      barres('Ils reviennent ?', [['Le jour de l’installation', age[0] || 0], ['Dans la première semaine', age[1] || 0], ['Entre 7 et 30 jours après', age[2] || 0], ['Plus de 30 jours après', age[3] || 0]], 'Les ouvertures, selon l’âge de l’installation.'),
+      barres('La taille des carnets', [['Vide', tl[0] || 0], ['1 à 4 fiches', tl[1] || 0], ['5 à 9 fiches', tl[2] || 0], ['10 à 19 fiches', tl[3] || 0], ['20 fiches et plus', tl[4] || 0]], 'Comptée à chaque ouverture, pas par personne.'),
+      barres('Avec quoi ils ouvrent', (D.appareils || []).map(([a, v]) => [a === 'android' ? 'Appli Android' : a, v])))),
+    sec('Ce qui sert', el('div', 'g g2',
+      barres('Les écrans', nomme(det('vue'), VUES).slice(0, 10)),
+      barres('Les gestes', [['Fiche ouverte', 'fiche_ouverte'], ['Fiche prise à Médi ou à quelqu’un', 'fiche_ajoutee'], ['Fiche supprimée', 'fiche_supprimee'], ['Vidéo partagée à Médi', 'partage_recu'], ['Tuto cherché', 'tuto_cherche'], ['Image ou vidéo envoyée', 'envoi'], ['PDF', 'pdf'], ['Sauvegarde', 'sauvegarde'], ['Prise d’un ami écoutée', 'prise_ami_ecoutee']].map(([t, k]) => [t, N(k)[0]])),
+      barres('D’où viennent les vidéos partagées', nomme(det('partage_recu'), {youtube: 'YouTube', tiktok: 'TikTok', instagram: 'Instagram', fichier: 'Un fichier du téléphone', lien: 'Un autre lien'})),
+      barres('Où ils cherchent un tuto', nomme(det('tuto_cherche'), {yt: 'YouTube', tt: 'TikTok', ig: 'Instagram'})))),
+    sec('Partage entre gens', el('div', 'tu',
+      tuile('Fiches publiques', nb(K.pub), `${nb(K.ami)} pour les amis`), tuile('Amitiés', nb(K.amities), `${nb(C.pseudos)} pseudo${S(C.pseudos)} · ${nb(K.blocages)} blocage${S(K.blocages)}`),
+      tuile('Sons en ligne', nb((K.audio || [0])[0]), `${nb((K.audio || [0, 0])[1])} min`), tuile('Vidéos en ligne', nb((K.video || [0])[0]), `${nb((K.video || [0, 0])[1])} min`),
+      tuile('Place des fichiers', octets((D.place || {}).fichiers), 'sur le serveur'), tuile('Place des données', octets((D.place || {}).base), 'fiches, comptes, mesures'))),
+    sec('L’argent', el('div', 'c', vide(D.plus ? `${nb(D.plus)} compte${S(D.plus)} Médi+.` : 'Rien à afficher : rien n’est encore en vente. Les abonnés et les achats viendront ici avec le Play Store.'))),
+    el('p', '', `${rien ? 'Pas encore de mesures sur la période. ' : ''}Les mesures sont anonymes : on compte des ouvertures, pas des personnes. Le mode test n’est pas compté${D.test ? ` (${nb(D.test)} mesures de côté)` : ''}.`));
+  scrollTo(0, y);
+}
+
+$('maj').onclick = charge; $('b3').onclick = charge; $('b4').onclick = charge;
+$('b1').onclick = async () => { mail = $('mail').value.trim(); $('e1').textContent = ''; if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { $('e1').textContent = 'Cette adresse ne semble pas complète.'; return; }
+  $('b1').disabled = true; try { await api('/auth/v1/otp', {email: mail, create_user: false}); porte(2); } catch (e) { $('e1').textContent = e.code === 429 ? 'Trop d’essais : attends une minute.' : 'Aucun compte Médi avec cette adresse. Crée-le d’abord dans l’appli.'; } $('b1').disabled = false; };
+$('b2').onclick = async () => { const c = $('code').value.replace(/\D/g, ''); $('e2').textContent = ''; if (c.length !== 6) { $('e2').textContent = 'Le code a 6 chiffres.'; return; }
+  $('b2').disabled = true; try { cle = 'gms_tableau'; garde(await api('/auth/v1/verify', {type: 'email', email: mail, token: c})); await charge(); } catch (e) { $('e2').textContent = 'Ce code ne marche pas (ou il a expiré).'; } $('b2').disabled = false; };
+$('b2r').onclick = () => porte(1); $('b3r').onclick = () => { ses = null; cle = 'gms_tableau'; localStorage.removeItem('gms_tableau'); porte(1); };
+$('mail').onkeydown = e => { if (e.key === 'Enter') $('b1').click(); }; $('code').onkeydown = e => { if (e.key === 'Enter') $('b2').click(); };
+addEventListener('scroll', () => { $('tip').hidden = true; }, {passive: true});
+charge();
+</script>
+</body>
+</html>

@@ -191,7 +191,9 @@ async function koFlush() {
     try { if (v === 'prv') { if (KO.pub[id]) await koRpc('fiche_partager', {p_id: id, p_vis: 'prv', p_contenu: null}); delete KO.pub[id]; }
       else { const c = koStrip(s); if (JSON.stringify(c).length > 380000) { toast('Cette fiche est trop lourde pour être partagée.', true); delete s.vis; await DB.put('sheets', s); } else { await koRpc('fiche_partager', {p_id: id, p_vis: v, p_contenu: c}); KO.pub[id] = v; } }
       delete KO.q[id];
-    } catch (e) { if (e && e.status >= 400 && e.status < 500 && e.status !== 401 && e.status !== 408 && e.status !== 429) delete KO.q[id]; else break; } }
+    } catch (e) { if (/retiree/.test(String(e && e.message)) && s) {   // 23/12 : retirée par l'équipe (tableau.html) : elle redevient privée ici, rien n'est perdu
+        delete s.vis; delete KO.pub[id]; delete KO.q[id]; await DB.put('sheets', s); delete KO.q[id]; toast('« ' + txtCut(s.title || 'Cette fiche', 40) + ' » a été retirée du partage. Elle reste dans ton carnet.', true); continue; }
+      if (e && e.status >= 400 && e.status < 500 && e.status !== 401 && e.status !== 408 && e.status !== 429) delete KO.q[id]; else break; } }
   KO.fl = false; koSave();
 }
 { const _put = DB.put, _del = DB.del;
