@@ -8610,6 +8610,7 @@ button.ko-bc{cursor:pointer;min-height:44px}
 .ko-dock .ds-add{flex:1}.ko-dock .ds-add:disabled{opacity:.8}
 .ko-mb{flex:1 1 100%;display:flex}.ko-mb .pf-bdg{position:static;margin:0;transform:none}.ko-me{flex-wrap:wrap}
 .ko-my b{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ko-my .amq-col,.ko-my [class^=amq]{display:none}
+#ko-kb>.mp-btn{background:var(--gold);color:var(--ink);opacity:1}
 </style>
 </head>
 <body>
@@ -9299,7 +9300,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '32654b4c';
+const GM_VER = '4031b40c';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 function erApp() {
@@ -33414,10 +33415,10 @@ try { NAVX.unshift(['#gd', () => gdEnd('passe')]); } catch (e) {}
 /* ═══ Le Hub, les badges « pass de scène », les amis, les profils publics, Privée / Amis / Publique (22/12, choix de Lucas)
    Maquette réelle : https://claude.ai/artifact/JpYYemQguL9LJtUtFkFaRN. Serveur : supabase/migrations/20261222120000_amis.sql.
    Pour tout le monde : l'onglet « Hub » (logo aux deux Médi, prises en rangée, outils dans la ligne du titre) et les badges.
-   En mode test seulement, tant que Lucas n'a pas essayé (koOn) : pseudo, amis, profils, fiches partagées, signaler, bloquer.
+   Pour tout le monde aussi depuis le 22/12 soir (koOn) : pseudo, amis, profils, fiches partagées, signaler, bloquer.
    Une fiche partagée part SANS ses prises. Rien d'inventé : sans serveur ou sans compte, la partie amis explique quoi faire. ═══ */
 const KO = {me: LS.get('gms_ko_me', null), amis: LS.get('gms_ko_amis', []), pub: LS.get('gms_ko_pub', {}), q: LS.get('gms_ko_q', {}), t: 0, lien: {}, tm: {}};
-const koOn = () => sbOn() && IS_TEST;
+const koOn = () => sbOn();   // 22/12 soir (Lucas : « go tout mettre en prod ») : pour tout le monde
 const koIn = () => koOn() && !!sbUser();
 const koReady = () => koIn() && !!(KO.me && KO.me.pseudo);
 async function koRpc(fn, body) { if (!(await sbFresh())) throw Object.assign(new Error('pas connecté'), {status: 401}); return sbFetch('/rest/v1/rpc/' + fn, {method: 'POST', auth: 1, body: body || {}}); }

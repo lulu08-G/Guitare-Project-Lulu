@@ -167,3 +167,4 @@ button.ko-bc{cursor:pointer;min-height:44px}
 .ko-dock .ds-add{flex:1}.ko-dock .ds-add:disabled{opacity:.8}
 .ko-mb{flex:1 1 100%;display:flex}.ko-mb .pf-bdg{position:static;margin:0;transform:none}.ko-me{flex-wrap:wrap}
 .ko-my b{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ko-my .amq-col,.ko-my [class^=amq]{display:none}
+#ko-kb>.mp-btn{background:var(--gold);color:var(--ink);opacity:1}
