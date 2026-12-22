@@ -115,7 +115,7 @@ function mpMe(o) {
   const m = mpGet() || MP_PRE[3]; return Object.assign({}, m, {aura: typeof dfAura === 'function' ? dfAura() : 0}, o || {});
 }
 // ton Médi dans un rond (petites têtes : jamais animé)
-const mpAvatar = (st, s) => `<span class="mp-av" style="width:${s}px;height:${s}px">${mpSVG(st || mpMe(), s * 1.3, {style: 'transform:translateY(-4%)'})}</span>`;
+const mpAvatar = (st, s) => `<span class="mp-av" style="width:${s}px;height:${s}px">${mpSVG(st || mpMe(), s * 1.04)}</span>`;   // 22/12 : sans fond, Médi en entier
 
 /* ── les grandes bulles plein écran (même famille que celle des tutos) : retour = fermer, glisser vers le bas = fermer ── */
 function dpOpen(id, html, cls) {

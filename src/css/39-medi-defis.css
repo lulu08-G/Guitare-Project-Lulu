@@ -39,7 +39,8 @@ body.dp-lock{overflow:hidden}
 .mp-btn:focus-visible,.mp-link:focus-visible,.mp-sw:focus-visible,.mp-o:focus-visible,.mp-tabs button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
 
 /* ── ton Médi : dessin, petite tête, aura ── */
-.mp-av{border-radius:50%;background:var(--card3);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+/* 22/12 (Lucas) : plus de rond gris derrière Médi, il est posé tel quel */
+.mp-av{display:inline-flex;align-items:center;justify-content:center;flex:none}
 .mp-av svg{flex:none}
 .au-spin{transform-box:view-box;transform-origin:100px 112px;animation:auSpin 5s linear 2}
 .au-tw{transform-box:fill-box;transform-origin:50% 50%;animation:auTw 1.4s ease-in-out 4}
