@@ -29,7 +29,7 @@ function dfVal(k) {
   const s = dfSt();
   if (k === 'jours') return Math.max(dfStreak(), s.best || 0);
   if (k === 'fiches') return sheets.filter(x => !x._ko && !dfFromCat(x)).length;
-  if (k === 'prises') return sheets.reduce((a, x) => a + (x.media || []).length + (x.parts || []).reduce((b, p) => b + (p.rec ? 1 : 0) + (p.recAlt || []).length, 0), 0);
+  if (k === 'prises') return sheets.reduce((a, x) => a + (x.media || []).length + (x.parts || []).reduce((b, p) => b + (p.rec && !p.rec.de ? 1 : 0) + (p.recAlt || []).length, 0), 0);
   if (k === 'ajout') return sheets.filter(x => !x._ko && dfFromCat(x)).length;
   if (k === 'aime') return (LS.get('gms_likes', []) || []).length;
   if (k === 'acc') return s.acc || 0;

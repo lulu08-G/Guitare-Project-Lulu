@@ -28,7 +28,7 @@ async function kzGetBlob(path) { if (!KZ_PATH.test(path)) return null; if (KZ.bl
   KZ.blobs.set(path, b); if (KZ.blobs.size > 8) KZ.blobs.delete(KZ.blobs.keys().next().value); return b; }
 
 /* ── ce qui doit être en ligne : mes prises « Amis », et le rythme enregistré des parties de mes fiches partagées ── */
-function kzRy() { const out = []; (sheets || []).forEach(s => { if (s._ko || koVisOf(s) === 'prv') return; (s.parts || []).forEach((p, k) => { const r = p.rec; if (!r || !KZ_ID.test(r.mediaId || '')) return; const a = +r.start || 0, b = +r.end || +r.dur || 0;
+function kzRy() { const out = []; (sheets || []).forEach(s => { if (s._ko || koVisOf(s) === 'prv') return; (s.parts || []).forEach((p, k) => { const r = p.rec; if (!r || r.de || !KZ_ID.test(r.mediaId || '')) return; const a = +r.start || 0, b = +r.end || +r.dur || 0;
     if (b - a > 0) out.push({id: r.mediaId, fiche: s.id, partie: k, nom: txtCut(p.name || '', 80), titre: txtCut(s.title || '', 200), genre: 'audio', duree: +(b - a).toFixed(2), debut: a, fin: b}); }); }); return out; }
 function kzWant() { const out = new Map();
   cofAll().forEach(({s, m}) => { if (kzIs(m) && KZ_ID.test(m.mediaId || '') && kzD(m) > 0 && !out.has(m.mediaId)) out.set(m.mediaId, {id: m.mediaId, fiche: cofIsBox(s) ? '' : s.id, partie: null, nom: txtCut(m.name || '', 80), titre: txtCut(cofIsBox(s) ? (m.song && m.song.t || '') : s.title || '', 200), genre: m.kind === 'video' ? 'video' : 'audio', duree: +kzD(m).toFixed(2), debut: +m.a || 0, fin: +m.b || 0}); });
@@ -160,7 +160,7 @@ async function koFiche(n, fi) {
   const id = KO_REG[fi]; n = koPs(n); if (!id || !n || !koNeed(() => koFiche(n, fi))) return;
   let c, l; try { c = await koRpc('fiche_voir', {p_pseudo: n, p_id: id}); l = kzOn() ? (await kzDe(n)).filter(t => t.fiche === id) : []; } catch (e) { return koErr(e); }
   const s = c && sheetClean(c); if (!s) { toast('Cette fiche n’est plus partagée.', true); return; }
-  s.media = []; delete s.vis; (s.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); if (s.song) { delete s.song.ph; delete s.song.artD; }
+  s.media = []; delete s.vis; (s.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); if (s.song) { delete s.song.ph; if (!MO_AP.test(s.song.artD || '')) delete s.song.artD; }
   KO.sheet = JSON.parse(JSON.stringify(s)); KO.from = n;
   l.forEach(t => { const mid = 'ko:' + t.path; if (t.partie != null) { const p = (s.parts || [])[t.partie]; if (p && !t.v) p.rec = {mediaId: mid, start: t.a, end: t.b || t.a + t.d, dur: t.b || t.a + t.d, at: t.le}; }
     else s.media.push({id: 'k' + t.id, mediaId: mid, kind: t.v ? 'video' : 'audio', name: t.nom, at: t.le, dur: t.b || t.d, a: t.a, b: t.b}); });
