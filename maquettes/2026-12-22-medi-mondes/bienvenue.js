@@ -36,9 +36,9 @@ function coffre(k) {
 /* 1. la première fiche est gardée : le coffre fait signe dans la barre */
 function depart(el, o) {
   el.className += ' dep'; const [a, b, c] = TI.ww;
-  const v = o && +o.id || 3, ord = [[3, 'On regarde dehors'], [1, 'Il s’entrouvre'], [2, 'Il toque']];
-  el.innerHTML = `<div class="haut">${rond('ret', 'ret', 'Retour')}</div><h1>Mes fiches</h1><div class="fi_"><span class="cv">${affiche(Object.assign({}, ST0, {dec: 'camp'}), {vide: 1})}</span><span class="ft"><b>${a}</b><small>${b}</small><span class="ac">${c.split(' ').map(x => `<i>${x}</i>`).join('')}</span></span></div><div class="esv"><p>Le coffre, en bas à droite : trois façons d’appeler.</p><div>${ord.map(([n, t], i) => `<button data-v="${n}" class="${n === v ? 'on' : ''}">${i + 1}. ${t}</button>`).join('')}</div></div><button class="mot_ fx qpt">${mediOr('ri')}<p>Ta première fiche est gardée. Un cadeau t’attend, juste là.</p></button>${barre('fic', v)}`;
-  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) return va('accueil'); if (b.dataset.v) { vibre(10); return va('depart', {id: b.dataset.v}, 1); } if (b.dataset.n === 'pro' || b.classList.contains('qpt')) { vibre(20); return va('deb5'); } onglet(el, b.dataset.n, 'fic'); };
+  const v = 3;
+  el.innerHTML = `<div class="haut">${rond('ret', 'ret', 'Retour')}</div><h1>Mes fiches</h1><div class="fi_"><span class="cv">${affiche(Object.assign({}, ST0, {dec: 'camp'}), {vide: 1})}</span><span class="ft"><b>${a}</b><small>${b}</small><span class="ac">${c.split(' ').map(x => `<i>${x}</i>`).join('')}</span></span></div><button class="mot_ fx qpt">${mediOr('ri')}<p>Ta première fiche est gardée. Un cadeau t’attend, juste là.</p></button>${barre('fic', v)}`;
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a) return va('accueil'); if (b.dataset.n === 'pro' || b.classList.contains('qpt')) { vibre(20); return va('deb5'); } onglet(el, b.dataset.n, 'fic'); };
 }
 
 /* 2. les coffres : on en choisit un, il saute, son monde prend tout l'écran */
