@@ -14,12 +14,14 @@ function ap2C(p) {
   const L = (p.chords || []).filter(rfIs); if (L.length < 2) return L[0] || null;
   return Object.assign({}, L[0], {arpN: [].concat(...L.map(ap2Pad))});
 }
-// un ancien arpège (p.way = 'arp' : un motif joué sur chaque accord) se lit comme les nouveaux : une mesure par accord (22/12, Lucas)
+// un ancien arpège (p.way = 'arp' : un motif joué sur chaque accord) se lit comme les nouveaux : une mesure par accord (22/12, Lucas),
+// ou plusieurs si le motif est plus long (23/12) : le nom de l'accord sur la première
 function ap2Old(p) {
   if (!p || p.arpm || pWay(p) !== 'arp') return null;
   const a = p.arp, L = p.chords || [], mes = a.mes || '4/4', spm = rfSpm({mes});
-  if (!L.length || !RF_SIG[mes] || a.steps.length !== spm || L.some(ch => rfIs(ch) || !(ch.frets || []).some(f => f >= 0))) return null;
-  return {rf: 1, mes, noms: L.map(ch => ch.name || ''), arpN: [].concat(...L.map(ch => a.steps.map((r, i) => arpStepNotes(r, ch, a.bass, i).map(o => ({s: o.si, f: o.fret})))))};
+  if (!L.length || !RF_SIG[mes] || L.some(ch => rfIs(ch) || !(ch.frets || []).some(f => f >= 0))) return null;
+  const nm = Math.ceil(a.steps.length / spm), st = Array.from({length: nm * spm}, (_, i) => a.steps[i] || null);
+  return {rf: 1, mes, noms: [].concat(...L.map(ch => Array.from({length: nm}, (_, m) => m ? '' : ch.name || ''))), arpN: [].concat(...L.map(ch => st.map((r, i) => r ? arpStepNotes(r, ch, a.bass, i).map(o => ({s: o.si, f: o.fret})) : [])))};
 }
 { const _m = rfaMeasures; rfaMeasures = function (c) { return c && c.noms ? c.noms.map(n => ({n, has: true})) : _m.apply(this, arguments); }; }
 function ap2Merge(p) {
@@ -78,8 +80,8 @@ function ap2Mini(c, w) {
   return s + '</svg>';
 }
 
-/* ── 1. La fiche (lecture) : tout l'arpège, serré (22/12) ; le petit Médi à droite du nom passe à la loupe L1
-   (la vue d'ensemble + le cadre orange qui se glisse, et dessous l'endroit en grand) et revient ── */
+/* ── 1. La fiche (lecture) : la loupe L1 d'abord (la vue d'ensemble + le cadre orange qui se glisse, et dessous l'endroit en grand) ;
+   le petit Médi à droite du nom montre tout l'arpège, serré (22/12), et revient ── */
 function ap2Read() {
   if (!cur) return;
   (cur.parts || []).forEach((p, i) => {
@@ -124,7 +126,7 @@ function ap2Wire(box, c) {
 
 const AP2 = {all: {}};   // l'affichage choisi, par fiche et par partie
 const ap2K = i => (cur && cur.id) + ':' + i;
-const ap2All = i => AP2.all[ap2K(i)] !== false;   // l'arpège entier d'abord
+const ap2All = i => !!AP2.all[ap2K(i)];   // la loupe d'abord (23/12, Lucas)
 const AP2_IZ = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.4 12.4L17 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const AP2_IL = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="2.5" width="17" height="15" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6.5h10M5 9h10M5 12h10M5 14.5h10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>';
 function ap2TgHTML(i) {
