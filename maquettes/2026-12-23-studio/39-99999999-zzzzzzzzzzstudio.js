@@ -103,7 +103,7 @@ function mxScene(host, o = {}) {
     fit() {
       const W = host.clientWidth, H = host.clientHeight; if (!W || !H) return; S.W = W; S.H = H; const hz = o.hz || MX_HZ, s = Math.max(W / 400, H * (1 - hz) / 236, H * hz / 432);
       host.querySelectorAll('.mx-dec img').forEach(i => { i.style.cssText = `width:${480 * s}px;left:${W / 2 - 240 * s}px;top:${H * hz - 432 * s}px`; });
-      S.u = o.u || Math.min(MX.T.length > 1 || o.tap ? 138 : 190, W * .46, H * (MX.T.length > 1 ? .28 : .42)); MX.T.forEach((t, i) => S.put(i)); const a = host.querySelector('.mx-add'); if (a) { const far = x => Math.min(...MX.T.map(t => Math.hypot(S.x(t) / W - x, (t.vol - .3) * .3))), x = [.86, .14, .7, .5, .3].reduce((a, b) => far(b) > far(a) + .02 ? b : a); S.pose(a, x * W, .3); }
+      S.u = o.u || Math.min(MX.T.length > 1 || o.tap ? 138 : 190, W * .46, H * (MX.T.length > 1 ? .28 : .42)); MX.T.forEach((t, i) => S.put(i)); const a = host.querySelector('.mx-add'); if (a) { const far = x => Math.min(...MX.T.map(t => Math.hypot(S.x(t) / W - x, (t.vol - .3) * .3))), x = [.86, .14, .7, .5, .3].reduce((a, b) => far(b) > far(a) + .02 ? b : a); const plein = MX.T.length > 2; a.classList.toggle('ql', plein); S.pose(a, (plein ? (x < .3 ? .1 : x > .8 ? .9 : x) : x) * W, plein ? 0 : .3); }
     },
     x: t => S.W * (.5 + t.pan / 1.8 * .8), y: v => { const a = S.H * ((o.hz || MX_HZ) + .1); return a + v * (S.H - (o.tap ? 44 : S.H * .05) - a); },
     pose(e, x, v) { const k = .62 + v * .62, w = S.u * k; e.style.width = w + 'px'; e.style.transform = `translate(${x - w / 2}px,${S.y(v)}px) translateY(-100%)`; e.style.zIndex = Math.round(v * 100) + 1; },
