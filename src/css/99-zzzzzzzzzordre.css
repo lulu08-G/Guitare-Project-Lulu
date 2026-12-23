@@ -1,0 +1,8 @@
+/* 23/12 : changer l'ordre des accords au doigt (Créer / Modifier) */
+#parts-ed .ed-ct[data-cid]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#parts-ed .ed-ct.ord-src{opacity:.22}
+#v-ed .part-card.ord-h{position:fixed;left:0;top:0;z-index:900;margin:0;padding:0;border:0;background:none;box-shadow:none;pointer-events:none;width:auto;animation:none}
+#v-ed .part-card.ord-h .ord-gh{background:var(--card2);box-shadow:0 14px 30px rgba(0,0,0,.6);transform:rotate(-4deg) scale(1.06);box-sizing:border-box}
+.ord-h .ed-ctx{display:none}
+body.ord-on{cursor:grabbing}
+body.ord-on #parts-ed .ed-ctx{opacity:0;pointer-events:none}
