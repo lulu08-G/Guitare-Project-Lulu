@@ -9486,7 +9486,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = 'b249156f';
+const GM_VER = 'cb8006bf';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 // nos essais : un serveur local, ou l'émulateur de GitHub. L'appli Android aussi s'appelle « localhost » : elle, elle envoie (22/12)
@@ -28158,24 +28158,26 @@ function ap2Read() {
   (cur.parts || []).forEach((p, i) => {
     const b = document.getElementById('pvb-' + i); if (!b || b.querySelector('.ap2')) return;
     const row = b.querySelector('.chords-row'), c = ap2C(p) || ap2Old(p) || ap2Tiles(p);
-    if (c && rfHas(c)) { if (row) row.style.display = 'none'; ap2Box(row || b.lastElementChild, c, i); }
+    let n = 0;   // une seule mesure : elle est déjà en grand, pas de bouton
+    if (c && rfHas(c)) { n = ap2NM(c); if (row) row.style.display = 'none'; ap2Box(row || b.lastElementChild, c, i); }
     else {   // des accords et une tuile « Arpège » dans la même partie : la loupe à la place de la tuile, les accords restent
       if (p.arpm || !row) return;
       const L = [...row.querySelectorAll('.chord-cell')].map((el, j) => [el, p.chords[j]]).filter(([, x]) => rfIs(x) && rfHas(x)); if (!L.length) return;
-      L.forEach(([el, x]) => { el.style.display = 'none'; ap2Box(el, Object.assign({}, x, {titre: ap2Nom(x)}), i); });
+      L.forEach(([el, x]) => { n = Math.max(n, ap2NM(x)); el.style.display = 'none'; ap2Box(el, Object.assign({}, x, {titre: ap2Nom(x)}), i); });
     }
-    const hd = b.querySelector('.pv-hdr'); if (hd && !hd.querySelector('.ap2-sw')) hd.insertAdjacentHTML('beforeend', ap2TgHTML(i));
+    const hd = b.querySelector('.pv-hdr'); if (hd && n > 1 && !hd.querySelector('.ap2-sw')) hd.insertAdjacentHTML('beforeend', ap2TgHTML(i));
   });
 }
+const ap2NM = c => Math.ceil(c.arpN.length / rfSpm(c));
 function ap2Box(after, c, i) {   // la loupe, ou l'arpège entier, juste après un élément
   const nM = Math.ceil(c.arpN.length / rfSpm(c)), mm = `${nM} mesure${nM > 1 ? 's' : ''}`, lg = `<span>${c.titre ? esc(c.titre) + ' · ' : ''}${mm} · ${esc(c.mes || '4/4')}</span>`;
-  if (ap2All(i)) {
+  if (ap2All(i) && nM > 1) {
     after.insertAdjacentHTML('afterend', `<div class="ap2 ap2-all in" role="group" aria-label="Tout l’arpège : ${mm}"></div>`);
     const box = after.nextElementSibling; box.innerHTML = ap2Rows(c, box.clientWidth || 318) + `<div class="ap2-lg">${lg}</div>`;
     return;
   }
   after.insertAdjacentHTML('afterend', `<div class="ap2 in" role="group" aria-label="L’arpège : ${mm}">
-      ${nM > 2 ? `<div class="ap2-mini" aria-label="Tout l’arpège : glisse le cadre"><div class="win"></div></div>` : ''}
+      ${nM > 1 ? `<div class="ap2-mini" aria-label="Tout l’arpège : glisse le cadre"><div class="win"></div></div>` : ''}
       <div class="ap2-zw"><div class="ap2-lt" aria-hidden="true">${AP2_LT.map((t, r) => `<span style="top:${34 + r * 14}px">${t}</span>`).join('')}</div><div class="ap2-z" tabindex="0" aria-label="L’arpège en grand : fais défiler"></div></div>
       <div class="ap2-lg">${lg}<span class="pos"></span></div></div>`);
   ap2Wire(after.nextElementSibling, c);
@@ -28185,11 +28187,11 @@ function ap2Wire(box, c) {
   const nM = Math.ceil(c.arpN.length / rfSpm(c));
   const paint = () => {
     const w = z.clientWidth; if (!w) return;
-    const MW = Math.round(nM > 1 ? w / 2 : w);
+    const MW = Math.round(nM > 2 ? w / 2 : w);   // 24/12 (Lucas) : sur deux mesures, la loupe en montre une à la fois (avant : les deux, donc rien ne changeait)
     if (z._w !== w) { z._w = w; z.innerHTML = `<div class="ap2-in" style="width:${nM * MW}px">${ap2SVG(c, MW, {ct: true})}${Array.from({length: nM}, (_, m) => `<i style="left:${m * MW}px"></i>`).join('')}</div>`; if (mi) { const o = mi.querySelector('svg'); if (o) o.remove(); mi.insertAdjacentHTML('afterbegin', ap2Mini(c, mi.clientWidth)); } }
     const TW = nM * MW, a = Math.round(z.scrollLeft / MW) + 1;
     if (win) { win.style.width = Math.min(mi.clientWidth, w / TW * mi.clientWidth) + 'px'; win.style.left = (z.scrollLeft / TW * mi.clientWidth) + 'px'; }
-    if (pos) pos.textContent = nM > 2 ? `mesures ${a} et ${Math.min(nM, a + 1)}` : '';
+    if (pos) pos.textContent = nM > 2 ? `mesures ${a} et ${Math.min(nM, a + 1)}` : nM > 1 ? `mesure ${a} sur 2` : '';
   };
   z.addEventListener('scroll', paint, {passive: true});
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(paint).observe(z);
