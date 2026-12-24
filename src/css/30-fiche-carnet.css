@@ -49,8 +49,8 @@ body.beta .fs-live.on{background:var(--gold);color:var(--ink)}
 /* « Simplifier » à la place de « modifier » */
 .fs-simp{margin-left:auto;height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--border2);background:none;color:var(--cream2);font:600 13px var(--sans);cursor:pointer;white-space:nowrap}
 .fs-simp.on{border-color:var(--gold);color:var(--gold)}
-#v-sheet.fb.solo .pv-hdr:has(.fs-simp){display:flex;justify-content:flex-end}
-body.beta #v-sheet.fb.solo .pv-hdr:not(:has(.fs-simp,.pv-take)){display:none}
+#v-sheet.fb.solo .pv-hdr:has(.fs-simp,.ap2-sw){display:flex;justify-content:flex-end}
+body.beta #v-sheet.fb.solo .pv-hdr:not(:has(.fs-simp,.pv-take,.ap2-sw)){display:none}
 #v-sheet .chord-cell.simp .cn{color:var(--gold)}
 /* l'affichage statique, comme le PDF (les couleurs du thème sombre du PDF) */
 .fs-stat{--p-blk:#2c2930;--p-lk:#4a2e17;--p-ink:var(--cream);--p-mist:var(--cream3);--p-line:rgba(255,255,255,.12);--p-acc:var(--gold);margin-top:16px;overflow-x:auto;scrollbar-width:none}

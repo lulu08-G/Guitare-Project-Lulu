@@ -16,12 +16,28 @@ function ap2C(p) {
 }
 // un ancien arpège (p.way = 'arp' : un motif joué sur chaque accord) se lit comme les nouveaux : une mesure par accord (22/12, Lucas),
 // ou plusieurs si le motif est plus long (23/12) : le nom de l'accord sur la première
+// (24/12 : un accord sans doigté = une mesure vide à son nom ; une tuile d'arpège au milieu = ses propres mesures)
 function ap2Old(p) {
   if (!p || p.arpm || pWay(p) !== 'arp') return null;
   const a = p.arp, L = p.chords || [], mes = a.mes || '4/4', spm = rfSpm({mes});
-  if (!L.length || !RF_SIG[mes] || L.some(ch => rfIs(ch) || !(ch.frets || []).some(f => f >= 0))) return null;
-  const nm = Math.ceil(a.steps.length / spm), st = Array.from({length: nm * spm}, (_, i) => a.steps[i] || null);
-  return {rf: 1, mes, noms: [].concat(...L.map(ch => Array.from({length: nm}, (_, m) => m ? '' : ch.name || ''))), arpN: [].concat(...L.map(ch => st.map((r, i) => r ? arpStepNotes(r, ch, a.bass, i).map(o => ({s: o.si, f: o.fret})) : [])))};
+  if (!RF_SIG[mes] || !L.some(ch => rfHas(ch) || (ch.frets || []).some(f => f >= 0))) return null;
+  const nm = Math.ceil(a.steps.length / spm), st = Array.from({length: nm * spm}, (_, i) => a.steps[i] || null), o = {rf: 1, mes, noms: [], arpN: [], sp: []};
+  L.forEach(ch => {
+    const k0 = o.arpN.length; let N;
+    if (rfIs(ch)) { if (!rfHas(ch)) return; N = ch.arpN.slice(); while (N.length % spm) N.push([]); (ch.sp || []).forEach(k => o.sp.push(k0 + k)); }
+    else N = st.map((r, i) => r && (ch.frets || []).some(f => f >= 0) ? arpStepNotes(r, ch, a.bass, i).map(x => ({s: x.si, f: x.fret})) : []);
+    const M = rfIs(ch) ? rfaMeasures(ch) : null;
+    for (let m = 0; m < N.length / spm; m++) o.noms.push(M ? (m ? '' : ap2Nom(ch)) || (M[m] && M[m].n) || '' : m ? '' : ch.name || '');
+    o.arpN = o.arpN.concat(N);
+  });
+  return o;
+}
+const ap2Nom = c => c.name && c.name !== 'Arpège' ? c.name : '';
+// 24/12 : une partie faite seulement de tuiles « Arpège » (posées depuis « + Accord ») se lit aussi comme un arpège
+function ap2Tiles(p) {
+  const L = p && !p.arpm && pWay(p) !== 'arp' && p.chords || []; if (!L.length || !L.every(rfIs)) return null;
+  const c = ap2C(Object.assign({}, p, {arpm: 1})), t = [...new Set(L.map(ap2Nom).filter(Boolean))].join(' · ');
+  return c && Object.assign({}, c, {titre: t});
 }
 { const _m = rfaMeasures; rfaMeasures = function (c) { return c && c.noms ? c.noms.map(n => ({n, has: true})) : _m.apply(this, arguments); }; }
 function ap2Merge(p) {
@@ -85,7 +101,7 @@ function ap2Mini(c, w) {
 function ap2Read() {
   if (!cur) return;
   (cur.parts || []).forEach((p, i) => {
-    const c = ap2C(p) || ap2Old(p), b = document.getElementById('pvb-' + i); if (!c || !rfHas(c) || !b || b.querySelector('.ap2')) return;
+    const c = ap2C(p) || ap2Old(p) || ap2Tiles(p), b = document.getElementById('pvb-' + i); if (!c || !rfHas(c) || !b || b.querySelector('.ap2')) return;
     const row = b.querySelector('.chords-row'); if (row) row.style.display = 'none';
     const hd = b.querySelector('.pv-hdr'); if (hd && !hd.querySelector('.ap2-sw')) hd.insertAdjacentHTML('beforeend', ap2TgHTML(i));
     const nM = Math.ceil(c.arpN.length / rfSpm(c));
@@ -96,7 +112,7 @@ function ap2Read() {
     const html = `<div class="ap2 in" role="group" aria-label="L’arpège : ${nM} mesures">
       ${nM > 2 ? `<div class="ap2-mini" aria-label="Tout l’arpège : glisse le cadre"><div class="win"></div></div>` : ''}
       <div class="ap2-zw"><div class="ap2-lt" aria-hidden="true">${AP2_LT.map((t, r) => `<span style="top:${34 + r * 14}px">${t}</span>`).join('')}</div><div class="ap2-z" tabindex="0" aria-label="L’arpège en grand : fais défiler"></div></div>
-      <div class="ap2-lg"><span>${nM} mesures · ${esc(c.mes || '4/4')}</span><span class="pos"></span></div></div>`;
+      <div class="ap2-lg"><span>${c.titre ? esc(c.titre) + ' · ' : ''}${nM} mesure${nM > 1 ? 's' : ''} · ${esc(c.mes || '4/4')}</span><span class="pos"></span></div></div>`;
     (row || b.lastElementChild).insertAdjacentHTML('afterend', html);
     ap2Wire(b.querySelector('.ap2'), c);
   });
