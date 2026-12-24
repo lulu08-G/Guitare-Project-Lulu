@@ -50,6 +50,8 @@ html.ap2-lock,html.ap2-lock body{overflow:hidden!important;overscroll-behavior:n
 .ap2.in{animation:ap2In .35s cubic-bezier(.3,1.3,.5,1)}
 @keyframes ap2In{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ap2.in{animation:none}}
+.ap2-all .ap2-row{padding:2px 0}
+.chords-row>.ap2{flex:0 0 100%;grid-column:1/-1;justify-self:stretch;min-width:0}   /* une tuile « Arpège » parmi des accords : sur toute la ligne */
 /* l'interrupteur verrouillé côté Accords : Accords pâle, comme Arpège pâle de l'autre côté */
 .arb-sw.lockac .ap{opacity:1}.arb-sw.lockac .ac{opacity:.4}
 /* 14/12 (Lucas) : repères (noms des cordes, compte) et schéma d'un accord */

@@ -97,25 +97,34 @@ function ap2Mini(c, w) {
 }
 
 /* ── 1. La fiche (lecture) : la loupe L1 d'abord (la vue d'ensemble + le cadre orange qui se glisse, et dessous l'endroit en grand) ;
-   le petit Médi à droite du nom montre tout l'arpège, serré (22/12), et revient ── */
+   le petit Médi à droite du nom montre tout l'arpège, deux mesures par ligne, et revient.
+   24/12 (Lucas : « remets l'ancien ») : le dessin d'avant la fiche compacte, qui ne change que les espacements autour ── */
 function ap2Read() {
   if (!cur) return;
   (cur.parts || []).forEach((p, i) => {
-    const c = ap2C(p) || ap2Old(p) || ap2Tiles(p), b = document.getElementById('pvb-' + i); if (!c || !rfHas(c) || !b || b.querySelector('.ap2')) return;
-    const row = b.querySelector('.chords-row'); if (row) row.style.display = 'none';
-    const hd = b.querySelector('.pv-hdr'); if (hd && !hd.querySelector('.ap2-sw')) hd.insertAdjacentHTML('beforeend', ap2TgHTML(i));
-    const nM = Math.ceil(c.arpN.length / rfSpm(c));
-    if (ap2All(i)) {
-      (row || b.lastElementChild).insertAdjacentHTML('afterend', `<div class="ap2 ap2-all in" role="group" aria-label="Tout l’arpège : ${nM} mesures">${ap2Tout(c)}</div>`);
-      return;
+    const b = document.getElementById('pvb-' + i); if (!b || b.querySelector('.ap2')) return;
+    const row = b.querySelector('.chords-row'), c = ap2C(p) || ap2Old(p) || ap2Tiles(p);
+    if (c && rfHas(c)) { if (row) row.style.display = 'none'; ap2Box(row || b.lastElementChild, c, i); }
+    else {   // des accords et une tuile « Arpège » dans la même partie : la loupe à la place de la tuile, les accords restent
+      if (p.arpm || !row) return;
+      const L = [...row.querySelectorAll('.chord-cell')].map((el, j) => [el, p.chords[j]]).filter(([, x]) => rfIs(x) && rfHas(x)); if (!L.length) return;
+      L.forEach(([el, x]) => { el.style.display = 'none'; ap2Box(el, Object.assign({}, x, {titre: ap2Nom(x)}), i); });
     }
-    const html = `<div class="ap2 in" role="group" aria-label="L’arpège : ${nM} mesures">
+    const hd = b.querySelector('.pv-hdr'); if (hd && !hd.querySelector('.ap2-sw')) hd.insertAdjacentHTML('beforeend', ap2TgHTML(i));
+  });
+}
+function ap2Box(after, c, i) {   // la loupe, ou l'arpège entier, juste après un élément
+  const nM = Math.ceil(c.arpN.length / rfSpm(c)), mm = `${nM} mesure${nM > 1 ? 's' : ''}`, lg = `<span>${c.titre ? esc(c.titre) + ' · ' : ''}${mm} · ${esc(c.mes || '4/4')}</span>`;
+  if (ap2All(i)) {
+    after.insertAdjacentHTML('afterend', `<div class="ap2 ap2-all in" role="group" aria-label="Tout l’arpège : ${mm}"></div>`);
+    const box = after.nextElementSibling; box.innerHTML = ap2Rows(c, box.clientWidth || 318) + `<div class="ap2-lg">${lg}</div>`;
+    return;
+  }
+  after.insertAdjacentHTML('afterend', `<div class="ap2 in" role="group" aria-label="L’arpège : ${mm}">
       ${nM > 2 ? `<div class="ap2-mini" aria-label="Tout l’arpège : glisse le cadre"><div class="win"></div></div>` : ''}
       <div class="ap2-zw"><div class="ap2-lt" aria-hidden="true">${AP2_LT.map((t, r) => `<span style="top:${34 + r * 14}px">${t}</span>`).join('')}</div><div class="ap2-z" tabindex="0" aria-label="L’arpège en grand : fais défiler"></div></div>
-      <div class="ap2-lg"><span>${c.titre ? esc(c.titre) + ' · ' : ''}${nM} mesure${nM > 1 ? 's' : ''} · ${esc(c.mes || '4/4')}</span><span class="pos"></span></div></div>`;
-    (row || b.lastElementChild).insertAdjacentHTML('afterend', html);
-    ap2Wire(b.querySelector('.ap2'), c);
-  });
+      <div class="ap2-lg">${lg}<span class="pos"></span></div></div>`);
+  ap2Wire(after.nextElementSibling, c);
 }
 function ap2Wire(box, c) {
   const z = box.querySelector('.ap2-z'), mi = box.querySelector('.ap2-mini'), win = mi && mi.querySelector('.win'), pos = box.querySelector('.pos');
@@ -156,23 +165,13 @@ function ap2Tg(i) {
   const bt = w.querySelector('.flr-tg'), mk = bt.querySelector('.mk');
   bt.setAttribute('aria-label', ap2All(i) ? 'Voir l’arpège en grand' : 'Voir tout l’arpège');
   mk.classList.remove('hop'); void mk.offsetWidth; mk.classList.add('hop');
-  setTimeout(() => { const o = b.querySelector('.ap2'); if (o) o.remove(); ap2Read(); }, 280);
+  setTimeout(() => { b.querySelectorAll('.ap2').forEach(o => o.remove()); ap2Read(); }, 280);
 }
-// la fiche : tout l'arpège serré, deux mesures par ligne, les accords au-dessus et le compte dessous
-function ap2Tout(c) {
-  const spm = rfSpm(c), nM = Math.max(1, Math.ceil(c.arpN.length / spm)), W = 330, MW = (W - AP2_G) / 2, g = 9.5; let h = '';
-  for (let m = 0; m < nM; m += 2) {
-    const q = Object.assign({}, c, {arpN: c.arpN.slice(m * spm, (m + 2) * spm), noms: c.noms && c.noms.slice(m, m + 2), sp: (c.sp || []).filter(k => k >= m * spm && k < (m + 2) * spm).map(k => k - m * spm)});
-    const w = m + 1 >= nM ? AP2_G + MW : W, y0 = rfaMeasures(q).some(x => x && x.n) ? 8 : 20, H = 34 + 5 * g + 22 - y0;
-    h += ap2SVG(q, MW, {gy: g, pk: .74, lt: true, ct: true}).replace(/viewBox="[^"]*" width="[^"]*" height="[^"]*"/, `viewBox="0 ${y0} ${w} ${H}" style="width:${(w / W * 100).toFixed(2)}%"`);
-  }
-  return h;
-}
-// Modifier : tout l'arpège, deux mesures par ligne
+// tout l'arpège, deux mesures par ligne (la fiche et Modifier)
 function ap2Rows(c, W, tap) {
   const spm = rfSpm(c), nM = Math.max(1, Math.ceil(c.arpN.length / spm)), MW = (W - AP2_G) / 2; let rows = '';
   for (let m = 0; m < nM; m += 2) {
-    const part = Object.assign({}, c, {arpN: c.arpN.slice(m * spm, (m + 2) * spm), sp: (c.sp || []).filter(k => k >= m * spm && k < (m + 2) * spm).map(k => k - m * spm)}), one = m + 1 >= nM;
+    const part = Object.assign({}, c, {arpN: c.arpN.slice(m * spm, (m + 2) * spm), noms: c.noms && c.noms.slice(m, m + 2), sp: (c.sp || []).filter(k => k >= m * spm && k < (m + 2) * spm).map(k => k - m * spm)}), one = m + 1 >= nM;
     // 14/12 (Lucas) : la dernière mesure seule prend la moitié de la ligne (même taille que les autres, calée à gauche)
     const sv = ap2SVG(part, MW, {gy: 12, pk: .86, lt: true, ct: true}).replace('<svg ', `<svg style="width:${one ? ((AP2_G + MW) / W * 100).toFixed(2) : 100}%" `);
     rows += tap ? `<button type="button" class="ap2-row" data-m="${m}" aria-label="Mesures ${m + 1}${m + 1 < nM ? ' et ' + (m + 2) : ''} : changer les notes">${sv}</button>` : `<div class="ap2-row">${sv}</div>`;

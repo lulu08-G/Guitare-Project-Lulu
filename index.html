@@ -6753,6 +6753,8 @@ html.ap2-lock,html.ap2-lock body{overflow:hidden!important;overscroll-behavior:n
 .ap2.in{animation:ap2In .35s cubic-bezier(.3,1.3,.5,1)}
 @keyframes ap2In{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ap2.in{animation:none}}
+.ap2-all .ap2-row{padding:2px 0}
+.chords-row>.ap2{flex:0 0 100%;grid-column:1/-1;justify-self:stretch;min-width:0}   /* une tuile « Arpège » parmi des accords : sur toute la ligne */
 /* l'interrupteur verrouillé côté Accords : Accords pâle, comme Arpège pâle de l'autre côté */
 .arb-sw.lockac .ap{opacity:1}.arb-sw.lockac .ac{opacity:.4}
 /* 14/12 (Lucas) : repères (noms des cordes, compte) et schéma d'un accord */
@@ -8118,28 +8120,23 @@ body.kz-guest #v-sheet{padding-bottom:110px}
 .cgu p{margin:0 0 10px;font-size:14.5px;line-height:1.55}
 .dp-ov.cgu-ov{z-index:2500}
 .cgu-n .ko-lk,#bv .sb-note .ko-lk{font-size:inherit;padding:12px 2px;margin:-12px -2px}
-/* 22/12 nuit (Lucas) : la fiche compacte, la seule façon d'afficher une fiche en lecture (classe `cpt` sur #v-sheet) */
+/* 22/12 nuit (Lucas) : la fiche compacte, la seule façon d'afficher une fiche en lecture (classe `cpt` sur #v-sheet).
+   Que des espacements ; rien ici ne touche à l'arpège (24/12, Lucas) : ni son interrupteur, ni sa loupe, ni sa tuile */
 
 body.beta #v-sheet.flr.cpt #sv-parts{gap:8px!important;margin-top:8px}
 body.beta #v-sheet.flr.cpt .pv-block{padding:9px 12px 10px!important;margin:0!important;border-radius:16px!important}
-body.beta #v-sheet.flr.cpt .pv-hdr{min-height:0!important;margin:0 0 3px!important;padding:0!important}
+body.beta #v-sheet.flr.cpt .pv-hdr:not(:has(.ap2-sw)){min-height:0!important;margin:0 0 3px!important;padding:0!important}
 body.beta #v-sheet.flr.cpt .pv-name{font-size:12.5px!important;line-height:16px!important}
-/* le petit Médi de l'arpège (entier ↔ loupe) : à droite du nom ; dans la loupe, la vue d'ensemble passe dessous */
-body.beta #v-sheet.flr.cpt .ap2-sw.flr-way{margin:-3px -6px -22px auto!important;position:relative;z-index:2}
-body.beta #v-sheet.flr.cpt .ap2-sw.flr-way[data-m=snd]{margin-bottom:5px!important}
 body.beta #v-sheet.flr.cpt .pv-body{padding:0!important}
 body.beta #v-sheet.flr.cpt .chords-row{flex-wrap:wrap!important;gap:6px 4px!important;margin:0!important;padding:0!important;justify-content:flex-start!important}
-body.beta #v-sheet.flr.cpt .chord-cell{flex:0 0 calc((100% - 16px) / 5)!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;gap:0!important}
-body.beta #v-sheet.flr.cpt .chord-cell.rf{flex-basis:calc((100% - 16px) / 5 * 2 + 4px)!important}
-body.beta #v-sheet.flr.cpt .chord-cell .cn{font-size:15px!important;line-height:18px!important;margin:0!important;white-space:nowrap}
-body.beta #v-sheet.flr.cpt .flr-way{margin:6px 0 0!important}   /* le lecteur et les flèches gardent leur vraie taille (22/12, Lucas) */
+body.beta #v-sheet.flr.cpt .chord-cell:not(.rf){flex:0 0 calc((100% - 16px) / 5)!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;gap:0!important}
+body.beta #v-sheet.flr.cpt .chord-cell:not(.rf) .cn{font-size:15px!important;line-height:18px!important;margin:0!important;white-space:nowrap}
+body.beta #v-sheet.flr.cpt .flr-way:not(.ap2-sw){margin:6px 0 0!important}   /* le lecteur et les flèches gardent leur vraie taille (22/12, Lucas) */
 body.beta #v-sheet.flr.cpt .flr-pn{margin:0!important;padding:0!important}
 body.beta #v-sheet.flr.cpt .flr-nb{min-height:0;margin:6px 0 0;padding:0;border:0;gap:6px}
 body.beta #v-sheet.flr.cpt .flr-lun{width:18px;height:19px}
 body.beta #v-sheet.flr.cpt .flr-nbb{background:none;padding:2px 0;font-size:12.5px;line-height:17px}
-.ap2-all{max-width:440px;display:flex!important;flex-direction:column;gap:5px}
-.ap2-all svg{display:block;height:auto}
-@media(min-width:900px){body.beta #v-sheet.flr.cpt .chord-cell{flex-basis:76px!important}body.beta #v-sheet.flr.cpt .flr-way{max-width:440px}}
+@media(min-width:900px){body.beta #v-sheet.flr.cpt .chord-cell:not(.rf){flex-basis:76px!important}body.beta #v-sheet.flr.cpt .flr-way:not(.ap2-sw){max-width:440px}}
 /* 23/12 : changer l'ordre des accords au doigt (Créer / Modifier) */
 #parts-ed .ed-ct[data-cid]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #parts-ed .ed-ct.ord-src{opacity:.22}
@@ -9489,7 +9486,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = 'a4f77653';
+const GM_VER = 'b249156f';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 // nos essais : un serveur local, ou l'émulateur de GitHub. L'appli Android aussi s'appelle « localhost » : elle, elle envoie (22/12)
@@ -28154,25 +28151,34 @@ function ap2Mini(c, w) {
 }
 
 /* ── 1. La fiche (lecture) : la loupe L1 d'abord (la vue d'ensemble + le cadre orange qui se glisse, et dessous l'endroit en grand) ;
-   le petit Médi à droite du nom montre tout l'arpège, serré (22/12), et revient ── */
+   le petit Médi à droite du nom montre tout l'arpège, deux mesures par ligne, et revient.
+   24/12 (Lucas : « remets l'ancien ») : le dessin d'avant la fiche compacte, qui ne change que les espacements autour ── */
 function ap2Read() {
   if (!cur) return;
   (cur.parts || []).forEach((p, i) => {
-    const c = ap2C(p) || ap2Old(p) || ap2Tiles(p), b = document.getElementById('pvb-' + i); if (!c || !rfHas(c) || !b || b.querySelector('.ap2')) return;
-    const row = b.querySelector('.chords-row'); if (row) row.style.display = 'none';
-    const hd = b.querySelector('.pv-hdr'); if (hd && !hd.querySelector('.ap2-sw')) hd.insertAdjacentHTML('beforeend', ap2TgHTML(i));
-    const nM = Math.ceil(c.arpN.length / rfSpm(c));
-    if (ap2All(i)) {
-      (row || b.lastElementChild).insertAdjacentHTML('afterend', `<div class="ap2 ap2-all in" role="group" aria-label="Tout l’arpège : ${nM} mesures">${ap2Tout(c)}</div>`);
-      return;
+    const b = document.getElementById('pvb-' + i); if (!b || b.querySelector('.ap2')) return;
+    const row = b.querySelector('.chords-row'), c = ap2C(p) || ap2Old(p) || ap2Tiles(p);
+    if (c && rfHas(c)) { if (row) row.style.display = 'none'; ap2Box(row || b.lastElementChild, c, i); }
+    else {   // des accords et une tuile « Arpège » dans la même partie : la loupe à la place de la tuile, les accords restent
+      if (p.arpm || !row) return;
+      const L = [...row.querySelectorAll('.chord-cell')].map((el, j) => [el, p.chords[j]]).filter(([, x]) => rfIs(x) && rfHas(x)); if (!L.length) return;
+      L.forEach(([el, x]) => { el.style.display = 'none'; ap2Box(el, Object.assign({}, x, {titre: ap2Nom(x)}), i); });
     }
-    const html = `<div class="ap2 in" role="group" aria-label="L’arpège : ${nM} mesures">
+    const hd = b.querySelector('.pv-hdr'); if (hd && !hd.querySelector('.ap2-sw')) hd.insertAdjacentHTML('beforeend', ap2TgHTML(i));
+  });
+}
+function ap2Box(after, c, i) {   // la loupe, ou l'arpège entier, juste après un élément
+  const nM = Math.ceil(c.arpN.length / rfSpm(c)), mm = `${nM} mesure${nM > 1 ? 's' : ''}`, lg = `<span>${c.titre ? esc(c.titre) + ' · ' : ''}${mm} · ${esc(c.mes || '4/4')}</span>`;
+  if (ap2All(i)) {
+    after.insertAdjacentHTML('afterend', `<div class="ap2 ap2-all in" role="group" aria-label="Tout l’arpège : ${mm}"></div>`);
+    const box = after.nextElementSibling; box.innerHTML = ap2Rows(c, box.clientWidth || 318) + `<div class="ap2-lg">${lg}</div>`;
+    return;
+  }
+  after.insertAdjacentHTML('afterend', `<div class="ap2 in" role="group" aria-label="L’arpège : ${mm}">
       ${nM > 2 ? `<div class="ap2-mini" aria-label="Tout l’arpège : glisse le cadre"><div class="win"></div></div>` : ''}
       <div class="ap2-zw"><div class="ap2-lt" aria-hidden="true">${AP2_LT.map((t, r) => `<span style="top:${34 + r * 14}px">${t}</span>`).join('')}</div><div class="ap2-z" tabindex="0" aria-label="L’arpège en grand : fais défiler"></div></div>
-      <div class="ap2-lg"><span>${c.titre ? esc(c.titre) + ' · ' : ''}${nM} mesure${nM > 1 ? 's' : ''} · ${esc(c.mes || '4/4')}</span><span class="pos"></span></div></div>`;
-    (row || b.lastElementChild).insertAdjacentHTML('afterend', html);
-    ap2Wire(b.querySelector('.ap2'), c);
-  });
+      <div class="ap2-lg">${lg}<span class="pos"></span></div></div>`);
+  ap2Wire(after.nextElementSibling, c);
 }
 function ap2Wire(box, c) {
   const z = box.querySelector('.ap2-z'), mi = box.querySelector('.ap2-mini'), win = mi && mi.querySelector('.win'), pos = box.querySelector('.pos');
@@ -28213,23 +28219,13 @@ function ap2Tg(i) {
   const bt = w.querySelector('.flr-tg'), mk = bt.querySelector('.mk');
   bt.setAttribute('aria-label', ap2All(i) ? 'Voir l’arpège en grand' : 'Voir tout l’arpège');
   mk.classList.remove('hop'); void mk.offsetWidth; mk.classList.add('hop');
-  setTimeout(() => { const o = b.querySelector('.ap2'); if (o) o.remove(); ap2Read(); }, 280);
+  setTimeout(() => { b.querySelectorAll('.ap2').forEach(o => o.remove()); ap2Read(); }, 280);
 }
-// la fiche : tout l'arpège serré, deux mesures par ligne, les accords au-dessus et le compte dessous
-function ap2Tout(c) {
-  const spm = rfSpm(c), nM = Math.max(1, Math.ceil(c.arpN.length / spm)), W = 330, MW = (W - AP2_G) / 2, g = 9.5; let h = '';
-  for (let m = 0; m < nM; m += 2) {
-    const q = Object.assign({}, c, {arpN: c.arpN.slice(m * spm, (m + 2) * spm), noms: c.noms && c.noms.slice(m, m + 2), sp: (c.sp || []).filter(k => k >= m * spm && k < (m + 2) * spm).map(k => k - m * spm)});
-    const w = m + 1 >= nM ? AP2_G + MW : W, y0 = rfaMeasures(q).some(x => x && x.n) ? 8 : 20, H = 34 + 5 * g + 22 - y0;
-    h += ap2SVG(q, MW, {gy: g, pk: .74, lt: true, ct: true}).replace(/viewBox="[^"]*" width="[^"]*" height="[^"]*"/, `viewBox="0 ${y0} ${w} ${H}" style="width:${(w / W * 100).toFixed(2)}%"`);
-  }
-  return h;
-}
-// Modifier : tout l'arpège, deux mesures par ligne
+// tout l'arpège, deux mesures par ligne (la fiche et Modifier)
 function ap2Rows(c, W, tap) {
   const spm = rfSpm(c), nM = Math.max(1, Math.ceil(c.arpN.length / spm)), MW = (W - AP2_G) / 2; let rows = '';
   for (let m = 0; m < nM; m += 2) {
-    const part = Object.assign({}, c, {arpN: c.arpN.slice(m * spm, (m + 2) * spm), sp: (c.sp || []).filter(k => k >= m * spm && k < (m + 2) * spm).map(k => k - m * spm)}), one = m + 1 >= nM;
+    const part = Object.assign({}, c, {arpN: c.arpN.slice(m * spm, (m + 2) * spm), noms: c.noms && c.noms.slice(m, m + 2), sp: (c.sp || []).filter(k => k >= m * spm && k < (m + 2) * spm).map(k => k - m * spm)}), one = m + 1 >= nM;
     // 14/12 (Lucas) : la dernière mesure seule prend la moitié de la ligne (même taille que les autres, calée à gauche)
     const sv = ap2SVG(part, MW, {gy: 12, pk: .86, lt: true, ct: true}).replace('<svg ', `<svg style="width:${one ? ((AP2_G + MW) / W * 100).toFixed(2) : 100}%" `);
     rows += tap ? `<button type="button" class="ap2-row" data-m="${m}" aria-label="Mesures ${m + 1}${m + 1 < nM ? ' et ' + (m + 2) : ''} : changer les notes">${sv}</button>` : `<div class="ap2-row">${sv}</div>`;
