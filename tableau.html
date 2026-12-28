@@ -164,7 +164,7 @@ function choix(o, v, f) { return el('div', 'bar', Object.keys(o).map(k => { cons
 
 function signal(s) {
   const f = s.fiche_vue, p = s.prise_vue, qui = s.pseudo || 'compte supprimé', quoi = !s.fiche ? 'son profil' : p ? (p.genre === 'video' ? 'sa vidéo' : 'sa prise') : s.fiche.startsWith('prise:') ? 'une prise' : 'sa fiche';
-  const c = el('div', 'c sg', el('h3', '', `${qui}, ${quoi}`), el('p', '', `${RAISON[s.raison] || s.raison} · ${s.par_combien} personne${S(s.par_combien)} · ${heure(s.le)}`));
+  const c = el('div', 'c sg', el('h3', '', `${qui}, ${quoi}`), el('p', '', `${RAISON[s.raison] || s.raison} · ${s.par_combien} personne${S(s.par_combien)} · ${heure(s.le)}${s.fiche && !s.fiche.startsWith('prise:') && s.par_combien >= 3 ? ' · cachée à tout le monde en attendant' : ''}`));
   if (s.detail) c.append(el('blockquote', '', s.detail));
   if (f) c.append(el('blockquote', '', [`${f.titre || 'Sans titre'}${f.artiste ? ' · ' + f.artiste : ''} (${f.vis === 'pub' ? 'publique' : 'pour ses amis'})`, (f.accords || []).join(' · '), ...(f.parties || []).map(x => [x.nom, x.note, x.paroles].filter(Boolean).join(' : ')), f.note].filter(Boolean).join('\n')));
   else if (p) c.append(el('blockquote', '', `${p.nom || 'Prise'}${p.titre ? ' · ' + p.titre : ''} · ${Math.round(p.duree)} s\nOn ne peut pas l’écouter d’ici : elle est réservée à ses amis.`));

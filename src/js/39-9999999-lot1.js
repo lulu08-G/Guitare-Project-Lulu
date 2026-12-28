@@ -92,15 +92,15 @@ NAVX.unshift(['#v-home .vb-lm', () => { const m = document.querySelector('#v-hom
 { const _r = renderHome; renderHome = function () { const r = _r.apply(this, arguments); try { vbHome(); } catch (e) { console.error(e); } return r; }; }
 { const _f = fsFilters; fsFilters = function () { const r = _f.apply(this, arguments); const fv = document.querySelector('#home-filters .filt[data-f="fav"]'); if (fv) fv.innerHTML = `${fsGIcon('favs')}Favoris · ${sheets.filter(s => s.favorite).length}`; return r; }; }
 
-/* ── Découvrir : Médi + pastille cœur + le nombre de J'aime sur chaque version (les tiens seulement, tant qu'il n'y a pas les comptes) ── */
+/* ── Découvrir : Médi + pastille cœur + le nombre de J'aime sur chaque version (Médi : le tien ; les autres guitaristes : comptés pour de vrai sur le serveur, 28/12) ── */
 const LT_HP = 'M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0110 6.3a3.6 3.6 0 016.5 2.1C16.5 13.1 10 17 10 17z';
-const ltLike = (n, i) => `<span class="lt-lk${n ? ' on' : ''}${i ? ' tap' : ''}"${i ? ` role="button" tabindex="0" aria-pressed="${!!n}" onclick="event.stopPropagation();ltTap(${i})" onkeydown="if(event.key==='Enter'){event.stopPropagation();ltTap(${i})}"` : ''} aria-label="${n} J’aime${n ? ', dont le tien' : ''}${i ? ' : toucher pour aimer' : ''}">${mediSVG('contente', {size: 20, anim: 'still'})}<i><svg width="9" height="9" viewBox="0 0 20 20" aria-hidden="true"><path d="${LT_HP}"/></svg></i><b>${n}</b></span>`;
+const ltLike = (n, i, on = !!n) => `<span class="lt-lk${on ? ' on' : ''}${i ? ' tap' : ''}"${i ? ` role="button" tabindex="0" aria-pressed="${on}" onclick="event.stopPropagation();ltTap(${i})" onkeydown="if(event.key==='Enter'){event.stopPropagation();ltTap(${i})}"` : ''} aria-label="${n} J’aime${on ? ', dont le tien' : ''}${i ? ' : toucher pour aimer' : ''}">${mediSVG('contente', {size: 20, anim: 'still'})}<i><svg width="9" height="9" viewBox="0 0 20 20" aria-hidden="true"><path d="${LT_HP}"/></svg></i><b>${dvvFmt(n)}</b></span>`;
 // toucher Médi sur une version (Lucas, 09/12) : on l'aime tout de suite, sans ouvrir la version (celle de Médi ; la tienne ne s'aime pas)
-function ltTap(i) { const v = DVV_REG.get(i); if (!v || v.kind !== 'medi') return; dsLike(v.k); setTimeout(() => document.querySelectorAll('.lt-lk.on.tap').forEach(e => { const m = /ltTap\((\d+)\)/.exec(e.getAttribute('onclick') || ''), w = m && DVV_REG.get(+m[1]); if (!w || w.k !== v.k) return; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); }), 30); } // 11/12 : seule la version aimée saute, plus toutes les autres
+function ltTap(i) { const v = DVV_REG.get(i); if (v && v.kind === 'ko') return koLike(v.who.n, v.fid, !v.liked, v.lk || 0); if (!v || v.kind !== 'medi') return; dsLike(v.k); setTimeout(() => document.querySelectorAll('.lt-lk.on.tap').forEach(e => { const m = /ltTap\((\d+)\)/.exec(e.getAttribute('onclick') || ''), w = m && DVV_REG.get(+m[1]); if (!w || w.k !== v.k) return; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); }), 30); } // 11/12 : seule la version aimée saute, plus toutes les autres
 { const _c = dvvCard; dvvCard = function (v) {
   let h = _c.apply(this, arguments);
   if (v.kind === 'test') return h;
-  const m = /dvvOpen\((\d+)\)/.exec(h), lk = ltLike(v.liked || v.lk ? 1 : 0, v.kind === 'medi' && m ? +m[1] : 0);
+  const m = /dvvOpen\((\d+)\)/.exec(h), lk = v.kind === 'medi' ? ltLike(v.liked || v.lk ? 1 : 0, m ? +m[1] : 0) : ltLike(v.lk || 0, v.kind === 'ko' && m ? +m[1] : 0, !!v.liked);
   h = h.replace(/<span class="on">[\s\S]*?<\/svg><\/span>/, '');
   return h.includes('class="dvv-st"') ? h.replace(/<\/span><\/button>$/, `${lk}</span></button>`) : h.replace(/<\/button>$/, `<span class="dvv-st">${lk}</span></button>`);
 }; }

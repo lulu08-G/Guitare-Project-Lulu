@@ -76,7 +76,7 @@ async function koLoad(force) {
   if (!koIn() || KO.busy || (!force && Date.now() - KO.t < 30e3)) return; KO.busy = true;
   try {
     if (!KO.me || force === 2) { const me = await koRpc('profil_moi'); if (me && koPs(me.pseudo)) { KO.me = {pseudo: me.pseudo}; const P = pfGet(); if (P.n !== me.pseudo) { P.n = me.pseudo; LS.set('gms_prof', P); }
-      const on = {}; (Array.isArray(me.fiches) ? me.fiches : []).forEach(f => { on[f.id] = f.vis; }); KO.pub = on; } else KO.me = null; }
+      const on = {}, nj = {}; (Array.isArray(me.fiches) ? me.fiches : []).forEach(f => { on[f.id] = f.vis; if (+f.nj > 0) nj[f.id] = +f.nj; }); KO.pub = on; KO.nj = nj; } else KO.me = null; }
     if (KO.me) { const l = await koRpc('amis_liste'); KO.amis = Array.isArray(l) ? l : []; KO.t = Date.now(); KO.lien = {}; koProfSync(); koFlush(); }
     koSave();
   } catch (e) { if (e && e.status === 404) KO.off = true; }
@@ -158,7 +158,7 @@ function koMore(n, fid) {
 }
 function koSig(n, fi) { const R = [['droits', 'Ce n’est pas à cette personne', 'Une fiche copiée, des paroles, quelque chose qui t’appartient'], ['contenu', 'Un contenu choquant', 'Insultes, haine, images ou mots qui n’ont rien à faire ici'], ['personne', 'Un faux compte', 'Il se fait passer pour quelqu’un, ou il embête les gens'], ['autre', 'Autre chose', 'Dis-le-nous, on regarde']];
   dpOpen('ko-sig', `<h2 class="ko-t2">Qu’est-ce qui ne va pas ?</h2>${R.map(r => `<button type="button" class="ko-row" onclick="koSigGo('${n}',${fi},'${r[0]}')"><span><b>${r[1]}</b><small>${r[2]}</small></span>${dsIc('rt', 14)}</button>`).join('')}`, 'ko-sheet'); }
-async function koSigGo(n, fi, r) { dpClose($('ko-sig')); try { await koRpc('signaler', {p_pseudo: n, p_fiche: fi >= 0 ? KO_REG[fi] || '' : '', p_raison: r, p_detail: ''}); mes('signalement', r); toast('Merci. On regarde ça, et on retire si besoin.'); } catch (e) { koErr(e); } }
+async function koSigGo(n, fi, r) { dpClose($('ko-sig')); try { await koRpc('signaler', {p_pseudo: n, p_fiche: fi >= 0 ? KO_REG[fi] || '' : '', p_raison: r, p_detail: ''}); mes('signalement', r); koHide(n, fi >= 0 ? KO_REG[fi] : ''); toast(fi >= 0 ? 'Merci. Tu ne la verras plus, et on regarde ça.' : 'Merci. On regarde ça, et on retire si besoin.'); } catch (e) { koErr(e); } }
 async function koBlock(n, on) { try { await koRpc('bloquer', {p_pseudo: n, p_oui: !!on}); if (on) { mes('blocage'); ['ko-fiche', 'ko-prof'].forEach(id => { const o = $(id); if (o) dpClose(o); }); toast(n + ' et toi, vous ne vous verrez plus.'); } else { toast(n + ' est débloqué.'); koBlocked(); } KO.t = 0; koLoad(1); } catch (e) { koErr(e); } }
 async function koBlocked() { let l = []; try { l = await koRpc('blocages_liste'); } catch (e) { return koErr(e); } l = (Array.isArray(l) ? l : []).map(koPs).filter(Boolean);
   dpOpen('ko-blk', `<h2 class="ko-t2">Personnes bloquées</h2>${l.length ? l.map(n => `<div class="ko-u"><span class="ko-ut"><b>${n}</b></span><button type="button" class="ko-btn fr sm" onclick="koBlock('${n}',0)">Débloquer</button></div>`).join('') : '<p class="pf-empty">Personne.</p>'}`, 'ko-sheet'); }
@@ -201,7 +201,7 @@ async function koFlush() {
   DB.del = function (store, key) { const r = _del.apply(DB, arguments); try { if (store === 'sheets' && key && KO.pub[key]) koQueue(key); } catch (e) {} return r; }; }
 window.addEventListener('online', () => { koFlush(); });
 /* déconnexion : plus rien des amis sur ce téléphone ; un autre compte repart de zéro */
-{ const _f = sbForget; sbForget = function () { KO.me = null; KO.amis = []; KO.pub = {}; KO.q = {}; KO.t = 0; KO.lien = {}; koSave(); LS.set('gms_ko_ph', ''); return _f.apply(this, arguments); }; }
+{ const _f = sbForget; sbForget = function () { KO.me = null; KO.amis = []; KO.nj = {}; KO.pub = {}; KO.q = {}; KO.t = 0; KO.lien = {}; koSave(); LS.set('gms_ko_ph', ''); return _f.apply(this, arguments); }; }
 
 /* ── mon Profil : mes badges, mes amis, mon profil public ── */
 function koMine() {
@@ -289,14 +289,29 @@ try { koHub(); } catch (e) {}
 /* ── Découvrir : les versions publiques des autres sur la page d'un morceau ; l'ami derrière un lien d'invitation ── */
 { const _o = dvvOpen; dvvOpen = function (i) { const v = DVV_REG.get(i); if (v && v.kind === 'ko') return koFiche(v.who.n, koReg(v.fid)); return _o.apply(this, arguments); }; }
 { const _s = dvvSong; dvvSong = function (s) { const re = KO.re; KO.re = 0; if (!re) KO.vc = null; const x = _s.apply(this, arguments); if (!re) try { koSong(s.k || moKey(s.t, s.a), s); } catch (e) {} return x; }; }
-{ const _v = dvvVersions; dvvVersions = function (sk) { const l = _v.apply(this, arguments); return KO.vc && KO.vc.sk === sk ? l.concat(KO.vc.l) : l; }; }
+{ const _v = dvvVersions; dvvVersions = function (sk) { const l = _v.apply(this, arguments); l.forEach(v => { if (v.kind === 'me' && KO.nj && KO.nj[v.id]) v.lk = KO.nj[v.id]; }); return KO.vc && KO.vc.sk === sk ? l.concat(KO.vc.l) : l; }; }
 // 23/12 (Lucas) : tes amis en haut (après Médi et ta version), avant les inconnus
 const koEst = v => v.kind === 'ko' && koFr().some(u => u.n === v.who.n);
 { const _t = dvvSorted; dvvSorted = function () { const l = _t.apply(this, arguments); if (DVV.mode !== 'lk') return l; const h = v => v.kind === 'medi' ? 0 : v.kind === 'me' ? 1 : koEst(v) ? 2 : 3; return l.slice().sort((a, b) => h(a) - h(b)); }; }
 { const _c = dvvCard; dvvCard = function (v) { const h = _c.apply(this, arguments); return koEst(v) ? h.replace('</b></span>', '</b><span class="dvv-moi">dans tes amis</span></span>') : h; }; }
+// 28/12 : aimer la version de quelqu'un (compté chez nous, un J'aime par compte) ; elle change partout où elle est affichée
+const koLkEl = e => { e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); };
+function koLkPaint(n, id, on, nj, pop) {
+  if (KO.vc) KO.vc.l.forEach(v => { if (v.fid === id && v.who.n === n) { v.liked = on; v.lk = nj; } });
+  document.querySelectorAll('.dvv-vc').forEach(c => { const m = /dvvOpen\((\d+)\)/.exec(c.getAttribute('onclick') || ''), v = m && DVV_REG.get(+m[1]); if (!v || v.kind !== 'ko' || v.fid !== id || v.who.n !== n) return; v.liked = on; v.lk = nj;
+    const a = c.querySelector('.lt-lk'); if (a) { a.outerHTML = ltLike(nj, +m[1], on); const b = c.querySelector('.lt-lk'); if (pop && on) koLkEl(b); } });
+  const d = $('ko-like'); if (d && d.dataset.k === n + ' ' + id) { d.classList.toggle('on', on); d.setAttribute('aria-pressed', on); d.dataset.nj = nj; d.setAttribute('aria-label', `J’aime, ${nj} en tout`); if (pop && on) koLkEl(d); }
+}
+async function koLike(n, id, on, nj) {
+  if (!koNeed(() => koLike(n, id, on, nj)) || KO.lkb === n + id) return; KO.lkb = n + id; koLkPaint(n, id, on, Math.max(0, nj + (on ? 1 : -1)), true); if (on) son('aime');
+  try { const r = await koRpc('fiche_aimer', {p_pseudo: n, p_id: id, p_oui: on}); if (!r) { koLkPaint(n, id, false, 0); toast('Cette fiche n’est plus partagée.', true); } else koLkPaint(n, id, r.aime === true, Math.max(0, +r.nj || 0)); if (r && on) mes('aime', 'autre'); }
+  catch (e) { koLkPaint(n, id, !on, nj); koErr(e); } KO.lkb = ''; }
+// 28/12 : ce que tu signales disparaît tout de suite pour toi (le serveur fait pareil ; à 3 comptes, pour tout le monde)
+function koHide(n, id) { if (!id || String(id).startsWith('prise:')) return; if (KO.vc) KO.vc.l = KO.vc.l.filter(v => !(v.fid === id && v.who.n === n));
+  if (KO.cur && KO.cur.n === n) KO.cur = null; KO.t = 0; koLoad(1); if (cur && cur._ko === n && KO.gid === id) history.back(); }
 async function koSong(sk, s) { if (!koReady() || !sk) return; let l; try { l = await koRpc('fiches_du_morceau', {p_cle: sk}); } catch (e) { return; }
   const ov = $('ds-song'); if (DVV.sk !== sk || !ov || ov.classList.contains('off') || !Array.isArray(l) || !l.length) return;
-  const n0 = []; l.forEach(r => { const f = koFC(r), n = koPs(r.pseudo); if (f && n && !n0.some(v => v.fid === f.id && v.who.n === n)) n0.push({kind: 'ko', who: {n, st: koSt(r.medi)}, fid: f.id, ti: 'La version de ' + n, sub: f.artiste, ch: f.ch, lk: 0, pr: 0}); });
+  const n0 = []; l.forEach(r => { const f = koFC(r), n = koPs(r.pseudo); if (f && n && !n0.some(v => v.fid === f.id && v.who.n === n)) n0.push({kind: 'ko', who: {n, st: koSt(r.medi)}, fid: f.id, ti: 'La version de ' + n, sub: f.artiste, ch: f.ch, lk: Math.max(0, +r.nj || 0), liked: r.aime === true, pr: 0}); });
   if (!n0.length) return; KO.vc = {sk, l: n0};
   // un morceau que ni Médi ni toi n'avez : la page disait « Personne ne l'a encore écrite » et ces versions ne s'affichaient pas (corrigé le 23/12)
   KO.re = 1; try { ov.querySelectorAll('.dvs-dock').forEach(e => e.remove()); dvvSong({...s, k: sk}); } finally { KO.re = 0; }

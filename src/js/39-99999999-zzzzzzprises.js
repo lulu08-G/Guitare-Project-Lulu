@@ -169,13 +169,14 @@ function kzGuestDress() { if (!cur || !cur._ko) return; const v = $('v-sheet'); 
 async function koFiche(n, fi) {
   const id = KO_REG[fi]; n = koPs(n); if (!id || !n || !koNeed(() => koFiche(n, fi))) return;
   let c, l; try { c = await koRpc('fiche_voir', {p_pseudo: n, p_id: id}); l = kzOn() ? (await kzDe(n)).filter(t => t.fiche === id) : []; } catch (e) { return koErr(e); }
-  const s = c && sheetClean(c); if (!s) { toast('Cette fiche n’est plus partagée.', true); return; }
-  s.media = []; delete s.vis; (s.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); if (s.song) { delete s.song.ph; if (!MO_AP.test(s.song.artD || '')) delete s.song.artD; }
-  KO.sheet = JSON.parse(JSON.stringify(s)); KO.from = n;
+  const aim = !!c && c._aime === true, nj = Math.max(0, +(c && c._nj) || 0), s = c && sheetClean(c); if (!s) { toast('Cette fiche n’est plus partagée.', true); return; }
+  s.media = []; delete s.vis; delete s._nj; delete s._aime; (s.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); if (s.song) { delete s.song.ph; if (!MO_AP.test(s.song.artD || '')) delete s.song.artD; }
+  KO.sheet = JSON.parse(JSON.stringify(s)); KO.from = n; KO.gid = id;
   l.forEach(t => { const mid = 'ko:' + t.path; if (t.partie != null) { const p = (s.parts || [])[t.partie]; if (p && !t.v) p.rec = {mediaId: mid, start: t.a, end: t.b || t.a + t.d, dur: t.b || t.a + t.d, at: t.le}; }
     else s.media.push({id: 'k' + t.id, mediaId: mid, kind: t.v ? 'video' : 'audio', name: t.nom, at: t.le, dur: t.b || t.d, a: t.a, b: t.b}); });
   const u = KO.cur && KO.cur.n === n ? KO.cur : koU((KO.amis.find(a => a.pseudo === n)) || {pseudo: n});
   const ok = await kzGuest(s, n, `<div class="dvv-au kz-gbar" role="link" tabindex="0" onclick="if(!event.target.closest('button'))koProf('${n}')">${dvvAv(u, 40)}<span class="dvv-aut"><b>${esc(n)}</b><small>${l.length ? 'avec ses prises' : 'sans ses prises'}</small></span>${koBtn(u, true)}<button type="button" class="ko-fm" onclick="koMore('${n}',${fi})" aria-label="Signaler ou bloquer">${koIc('dots', 20)}</button></div>`,
-    `<div class="ds-act dvv-dock ko-dock kz-gdock"><button type="button" class="ds-add" id="ko-add" onclick="koAdd()">${DVV_CARNET}Ajouter à mon carnet</button></div>`);
+    dvvDock(`id="ko-like" data-k="${esc(n + ' ' + id)}" data-nj="${nj}" onclick="koLike('${n}',KO_REG[${fi}],!this.classList.contains('on'),+this.dataset.nj)"`, 'id="ko-add" onclick="koAdd()"', `${DVV_CARNET}Ajouter à mon carnet`).replace('dvv-dock', 'dvv-dock ko-dock kz-gdock'));
+  if (ok) koLkPaint(n, id, aim, nj);
   if (ok) mes('fiche_ami_ouverte'); }
 { const _f = koFlush; koFlush = async function () { const r = await _f.apply(this, arguments); kzSoon(); return r; }; }

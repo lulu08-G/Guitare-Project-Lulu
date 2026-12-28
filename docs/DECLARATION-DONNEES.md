@@ -60,7 +60,7 @@ Pour **tous** : « Collectées » oui, « **Partagées** » **non** (personne d'
 
 ## Amis et profils publics (22/12, ouverts à tous)
 
-À ajouter à la déclaration : **pseudo** (identifiant choisi), **contenu créé par l'utilisateur** visible des autres (phrase du profil, fiches passées en « Amis » ou « Publique », prises passées en « Amis »), **liste d'amis**, blocages et signalements. Collectés, pas partagés avec des tiers, supprimés avec le compte. Les stores exigent pour ce contenu : Signaler, Bloquer (faits), une modération qui répond, des conditions d'utilisation.
+À ajouter à la déclaration : **pseudo** (identifiant choisi), **contenu créé par l'utilisateur** visible des autres (phrase du profil, fiches passées en « Amis » ou « Publique », prises passées en « Amis »), **liste d’amis**, J’aime sur les fiches des autres (28/12 : « Interactions avec l’appli », lié au compte), blocages et signalements. Collectés, pas partagés avec des tiers, supprimés avec le compte. Les stores exigent pour ce contenu : Signaler, Bloquer (faits), une modération qui répond, des conditions d'utilisation.
 
 ## Ce qui n'est pas à déclarer, et pourquoi
 

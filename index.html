@@ -8518,7 +8518,7 @@ body.ord-on #parts-ed .ed-ctx{opacity:0;pointer-events:none}
     <h2>Ce qui reste sur ton appareil</h2>
     <p>Tes fiches, tes enregistrements, tes photos et tes réglages sont rangés dans le stockage de ton navigateur ou de l’app. Tes prises (audio, vidéo) restent sur ton appareil, sauf celles que tu choisis de partager. Si tu effaces les données ou désinstalles l’app sans compte, elles disparaissent : pense à « Sauvegarder toutes mes fiches » (Profil › Réglages).</p>
     <h2>Si tu crées un compte</h2>
-    <p>Ton adresse e-mail (ou ton compte Google : adresse e-mail et nom) sert seulement à te connecter. Tes fiches (avec la photo de pochette si tu en as choisi une) et tes réglages sont alors copiés sur notre serveur (Supabase, en Europe) pour les retrouver sur tes autres appareils ; tes prises privées n’y vont pas. Une prise que tu passes en « Amis » (le son, ou la vidéo) est copiée sur ce serveur : seuls toi et tes amis pouvez l’écouter, et elle en est retirée quand tu la repasses en privé. Si tu choisis un pseudo, les autres guitaristes voient ton pseudo, ta phrase, ton Médi et tes badges ; une fiche que tu passes en « Amis » ou « Publique » est copiée sur le serveur sans ta photo de pochette ni tes prises, à part le rythme enregistré de ses parties, que seuls tes amis entendent, et tu peux la repasser en privé quand tu veux. Tes amis, tes blocages et tes signalements y sont gardés aussi. « Supprimer mon compte » (Réglages › Mon compte) efface tout ce qui est sur le serveur.</p>
+    <p>Ton adresse e-mail (ou ton compte Google : adresse e-mail et nom) sert seulement à te connecter. Tes fiches (avec la photo de pochette si tu en as choisi une) et tes réglages sont alors copiés sur notre serveur (Supabase, en Europe) pour les retrouver sur tes autres appareils ; tes prises privées n’y vont pas. Une prise que tu passes en « Amis » (le son, ou la vidéo) est copiée sur ce serveur : seuls toi et tes amis pouvez l’écouter, et elle en est retirée quand tu la repasses en privé. Si tu choisis un pseudo, les autres guitaristes voient ton pseudo, ta phrase, ton Médi et tes badges ; une fiche que tu passes en « Amis » ou « Publique » est copiée sur le serveur sans ta photo de pochette ni tes prises, à part le rythme enregistré de ses parties, que seuls tes amis entendent, et tu peux la repasser en privé quand tu veux. Tes amis, tes J’aime, tes blocages et tes signalements y sont gardés aussi. « Supprimer mon compte » (Réglages › Mon compte) efface tout ce qui est sur le serveur.</p>
     <p>Si tu prends Médi+, notre serveur garde avec ton compte la formule choisie et sa date de fin, rien d’autre : le paiement et ta carte restent chez Google Play.</p>
     <h2>Le micro et la caméra</h2>
     <p>L’app les demande seulement quand tu lances l’accordeur ou que tu t’enregistres. Le son de l’accordeur est analysé sur ton appareil et n’est envoyé nulle part.</p>
@@ -9486,7 +9486,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = 'cb8006bf';
+const GM_VER = 'eb09b570';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 // nos essais : un serveur local, ou l'émulateur de GitHub. L'appli Android aussi s'appelle « localhost » : elle, elle envoie (22/12)
@@ -28771,15 +28771,15 @@ NAVX.unshift(['#v-home .vb-lm', () => { const m = document.querySelector('#v-hom
 { const _r = renderHome; renderHome = function () { const r = _r.apply(this, arguments); try { vbHome(); } catch (e) { console.error(e); } return r; }; }
 { const _f = fsFilters; fsFilters = function () { const r = _f.apply(this, arguments); const fv = document.querySelector('#home-filters .filt[data-f="fav"]'); if (fv) fv.innerHTML = `${fsGIcon('favs')}Favoris · ${sheets.filter(s => s.favorite).length}`; return r; }; }
 
-/* ── Découvrir : Médi + pastille cœur + le nombre de J'aime sur chaque version (les tiens seulement, tant qu'il n'y a pas les comptes) ── */
+/* ── Découvrir : Médi + pastille cœur + le nombre de J'aime sur chaque version (Médi : le tien ; les autres guitaristes : comptés pour de vrai sur le serveur, 28/12) ── */
 const LT_HP = 'M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0110 6.3a3.6 3.6 0 016.5 2.1C16.5 13.1 10 17 10 17z';
-const ltLike = (n, i) => `<span class="lt-lk${n ? ' on' : ''}${i ? ' tap' : ''}"${i ? ` role="button" tabindex="0" aria-pressed="${!!n}" onclick="event.stopPropagation();ltTap(${i})" onkeydown="if(event.key==='Enter'){event.stopPropagation();ltTap(${i})}"` : ''} aria-label="${n} J’aime${n ? ', dont le tien' : ''}${i ? ' : toucher pour aimer' : ''}">${mediSVG('contente', {size: 20, anim: 'still'})}<i><svg width="9" height="9" viewBox="0 0 20 20" aria-hidden="true"><path d="${LT_HP}"/></svg></i><b>${n}</b></span>`;
+const ltLike = (n, i, on = !!n) => `<span class="lt-lk${on ? ' on' : ''}${i ? ' tap' : ''}"${i ? ` role="button" tabindex="0" aria-pressed="${on}" onclick="event.stopPropagation();ltTap(${i})" onkeydown="if(event.key==='Enter'){event.stopPropagation();ltTap(${i})}"` : ''} aria-label="${n} J’aime${on ? ', dont le tien' : ''}${i ? ' : toucher pour aimer' : ''}">${mediSVG('contente', {size: 20, anim: 'still'})}<i><svg width="9" height="9" viewBox="0 0 20 20" aria-hidden="true"><path d="${LT_HP}"/></svg></i><b>${dvvFmt(n)}</b></span>`;
 // toucher Médi sur une version (Lucas, 09/12) : on l'aime tout de suite, sans ouvrir la version (celle de Médi ; la tienne ne s'aime pas)
-function ltTap(i) { const v = DVV_REG.get(i); if (!v || v.kind !== 'medi') return; dsLike(v.k); setTimeout(() => document.querySelectorAll('.lt-lk.on.tap').forEach(e => { const m = /ltTap\((\d+)\)/.exec(e.getAttribute('onclick') || ''), w = m && DVV_REG.get(+m[1]); if (!w || w.k !== v.k) return; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); }), 30); } // 11/12 : seule la version aimée saute, plus toutes les autres
+function ltTap(i) { const v = DVV_REG.get(i); if (v && v.kind === 'ko') return koLike(v.who.n, v.fid, !v.liked, v.lk || 0); if (!v || v.kind !== 'medi') return; dsLike(v.k); setTimeout(() => document.querySelectorAll('.lt-lk.on.tap').forEach(e => { const m = /ltTap\((\d+)\)/.exec(e.getAttribute('onclick') || ''), w = m && DVV_REG.get(+m[1]); if (!w || w.k !== v.k) return; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); }), 30); } // 11/12 : seule la version aimée saute, plus toutes les autres
 { const _c = dvvCard; dvvCard = function (v) {
   let h = _c.apply(this, arguments);
   if (v.kind === 'test') return h;
-  const m = /dvvOpen\((\d+)\)/.exec(h), lk = ltLike(v.liked || v.lk ? 1 : 0, v.kind === 'medi' && m ? +m[1] : 0);
+  const m = /dvvOpen\((\d+)\)/.exec(h), lk = v.kind === 'medi' ? ltLike(v.liked || v.lk ? 1 : 0, m ? +m[1] : 0) : ltLike(v.lk || 0, v.kind === 'ko' && m ? +m[1] : 0, !!v.liked);
   h = h.replace(/<span class="on">[\s\S]*?<\/svg><\/span>/, '');
   return h.includes('class="dvv-st"') ? h.replace(/<\/span><\/button>$/, `${lk}</span></button>`) : h.replace(/<\/button>$/, `<span class="dvv-st">${lk}</span></button>`);
 }; }
@@ -34208,7 +34208,7 @@ async function koLoad(force) {
   if (!koIn() || KO.busy || (!force && Date.now() - KO.t < 30e3)) return; KO.busy = true;
   try {
     if (!KO.me || force === 2) { const me = await koRpc('profil_moi'); if (me && koPs(me.pseudo)) { KO.me = {pseudo: me.pseudo}; const P = pfGet(); if (P.n !== me.pseudo) { P.n = me.pseudo; LS.set('gms_prof', P); }
-      const on = {}; (Array.isArray(me.fiches) ? me.fiches : []).forEach(f => { on[f.id] = f.vis; }); KO.pub = on; } else KO.me = null; }
+      const on = {}, nj = {}; (Array.isArray(me.fiches) ? me.fiches : []).forEach(f => { on[f.id] = f.vis; if (+f.nj > 0) nj[f.id] = +f.nj; }); KO.pub = on; KO.nj = nj; } else KO.me = null; }
     if (KO.me) { const l = await koRpc('amis_liste'); KO.amis = Array.isArray(l) ? l : []; KO.t = Date.now(); KO.lien = {}; koProfSync(); koFlush(); }
     koSave();
   } catch (e) { if (e && e.status === 404) KO.off = true; }
@@ -34290,7 +34290,7 @@ function koMore(n, fid) {
 }
 function koSig(n, fi) { const R = [['droits', 'Ce n’est pas à cette personne', 'Une fiche copiée, des paroles, quelque chose qui t’appartient'], ['contenu', 'Un contenu choquant', 'Insultes, haine, images ou mots qui n’ont rien à faire ici'], ['personne', 'Un faux compte', 'Il se fait passer pour quelqu’un, ou il embête les gens'], ['autre', 'Autre chose', 'Dis-le-nous, on regarde']];
   dpOpen('ko-sig', `<h2 class="ko-t2">Qu’est-ce qui ne va pas ?</h2>${R.map(r => `<button type="button" class="ko-row" onclick="koSigGo('${n}',${fi},'${r[0]}')"><span><b>${r[1]}</b><small>${r[2]}</small></span>${dsIc('rt', 14)}</button>`).join('')}`, 'ko-sheet'); }
-async function koSigGo(n, fi, r) { dpClose($('ko-sig')); try { await koRpc('signaler', {p_pseudo: n, p_fiche: fi >= 0 ? KO_REG[fi] || '' : '', p_raison: r, p_detail: ''}); mes('signalement', r); toast('Merci. On regarde ça, et on retire si besoin.'); } catch (e) { koErr(e); } }
+async function koSigGo(n, fi, r) { dpClose($('ko-sig')); try { await koRpc('signaler', {p_pseudo: n, p_fiche: fi >= 0 ? KO_REG[fi] || '' : '', p_raison: r, p_detail: ''}); mes('signalement', r); koHide(n, fi >= 0 ? KO_REG[fi] : ''); toast(fi >= 0 ? 'Merci. Tu ne la verras plus, et on regarde ça.' : 'Merci. On regarde ça, et on retire si besoin.'); } catch (e) { koErr(e); } }
 async function koBlock(n, on) { try { await koRpc('bloquer', {p_pseudo: n, p_oui: !!on}); if (on) { mes('blocage'); ['ko-fiche', 'ko-prof'].forEach(id => { const o = $(id); if (o) dpClose(o); }); toast(n + ' et toi, vous ne vous verrez plus.'); } else { toast(n + ' est débloqué.'); koBlocked(); } KO.t = 0; koLoad(1); } catch (e) { koErr(e); } }
 async function koBlocked() { let l = []; try { l = await koRpc('blocages_liste'); } catch (e) { return koErr(e); } l = (Array.isArray(l) ? l : []).map(koPs).filter(Boolean);
   dpOpen('ko-blk', `<h2 class="ko-t2">Personnes bloquées</h2>${l.length ? l.map(n => `<div class="ko-u"><span class="ko-ut"><b>${n}</b></span><button type="button" class="ko-btn fr sm" onclick="koBlock('${n}',0)">Débloquer</button></div>`).join('') : '<p class="pf-empty">Personne.</p>'}`, 'ko-sheet'); }
@@ -34333,7 +34333,7 @@ async function koFlush() {
   DB.del = function (store, key) { const r = _del.apply(DB, arguments); try { if (store === 'sheets' && key && KO.pub[key]) koQueue(key); } catch (e) {} return r; }; }
 window.addEventListener('online', () => { koFlush(); });
 /* déconnexion : plus rien des amis sur ce téléphone ; un autre compte repart de zéro */
-{ const _f = sbForget; sbForget = function () { KO.me = null; KO.amis = []; KO.pub = {}; KO.q = {}; KO.t = 0; KO.lien = {}; koSave(); LS.set('gms_ko_ph', ''); return _f.apply(this, arguments); }; }
+{ const _f = sbForget; sbForget = function () { KO.me = null; KO.amis = []; KO.nj = {}; KO.pub = {}; KO.q = {}; KO.t = 0; KO.lien = {}; koSave(); LS.set('gms_ko_ph', ''); return _f.apply(this, arguments); }; }
 
 /* ── mon Profil : mes badges, mes amis, mon profil public ── */
 function koMine() {
@@ -34421,14 +34421,29 @@ try { koHub(); } catch (e) {}
 /* ── Découvrir : les versions publiques des autres sur la page d'un morceau ; l'ami derrière un lien d'invitation ── */
 { const _o = dvvOpen; dvvOpen = function (i) { const v = DVV_REG.get(i); if (v && v.kind === 'ko') return koFiche(v.who.n, koReg(v.fid)); return _o.apply(this, arguments); }; }
 { const _s = dvvSong; dvvSong = function (s) { const re = KO.re; KO.re = 0; if (!re) KO.vc = null; const x = _s.apply(this, arguments); if (!re) try { koSong(s.k || moKey(s.t, s.a), s); } catch (e) {} return x; }; }
-{ const _v = dvvVersions; dvvVersions = function (sk) { const l = _v.apply(this, arguments); return KO.vc && KO.vc.sk === sk ? l.concat(KO.vc.l) : l; }; }
+{ const _v = dvvVersions; dvvVersions = function (sk) { const l = _v.apply(this, arguments); l.forEach(v => { if (v.kind === 'me' && KO.nj && KO.nj[v.id]) v.lk = KO.nj[v.id]; }); return KO.vc && KO.vc.sk === sk ? l.concat(KO.vc.l) : l; }; }
 // 23/12 (Lucas) : tes amis en haut (après Médi et ta version), avant les inconnus
 const koEst = v => v.kind === 'ko' && koFr().some(u => u.n === v.who.n);
 { const _t = dvvSorted; dvvSorted = function () { const l = _t.apply(this, arguments); if (DVV.mode !== 'lk') return l; const h = v => v.kind === 'medi' ? 0 : v.kind === 'me' ? 1 : koEst(v) ? 2 : 3; return l.slice().sort((a, b) => h(a) - h(b)); }; }
 { const _c = dvvCard; dvvCard = function (v) { const h = _c.apply(this, arguments); return koEst(v) ? h.replace('</b></span>', '</b><span class="dvv-moi">dans tes amis</span></span>') : h; }; }
+// 28/12 : aimer la version de quelqu'un (compté chez nous, un J'aime par compte) ; elle change partout où elle est affichée
+const koLkEl = e => { e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); };
+function koLkPaint(n, id, on, nj, pop) {
+  if (KO.vc) KO.vc.l.forEach(v => { if (v.fid === id && v.who.n === n) { v.liked = on; v.lk = nj; } });
+  document.querySelectorAll('.dvv-vc').forEach(c => { const m = /dvvOpen\((\d+)\)/.exec(c.getAttribute('onclick') || ''), v = m && DVV_REG.get(+m[1]); if (!v || v.kind !== 'ko' || v.fid !== id || v.who.n !== n) return; v.liked = on; v.lk = nj;
+    const a = c.querySelector('.lt-lk'); if (a) { a.outerHTML = ltLike(nj, +m[1], on); const b = c.querySelector('.lt-lk'); if (pop && on) koLkEl(b); } });
+  const d = $('ko-like'); if (d && d.dataset.k === n + ' ' + id) { d.classList.toggle('on', on); d.setAttribute('aria-pressed', on); d.dataset.nj = nj; d.setAttribute('aria-label', `J’aime, ${nj} en tout`); if (pop && on) koLkEl(d); }
+}
+async function koLike(n, id, on, nj) {
+  if (!koNeed(() => koLike(n, id, on, nj)) || KO.lkb === n + id) return; KO.lkb = n + id; koLkPaint(n, id, on, Math.max(0, nj + (on ? 1 : -1)), true); if (on) son('aime');
+  try { const r = await koRpc('fiche_aimer', {p_pseudo: n, p_id: id, p_oui: on}); if (!r) { koLkPaint(n, id, false, 0); toast('Cette fiche n’est plus partagée.', true); } else koLkPaint(n, id, r.aime === true, Math.max(0, +r.nj || 0)); if (r && on) mes('aime', 'autre'); }
+  catch (e) { koLkPaint(n, id, !on, nj); koErr(e); } KO.lkb = ''; }
+// 28/12 : ce que tu signales disparaît tout de suite pour toi (le serveur fait pareil ; à 3 comptes, pour tout le monde)
+function koHide(n, id) { if (!id || String(id).startsWith('prise:')) return; if (KO.vc) KO.vc.l = KO.vc.l.filter(v => !(v.fid === id && v.who.n === n));
+  if (KO.cur && KO.cur.n === n) KO.cur = null; KO.t = 0; koLoad(1); if (cur && cur._ko === n && KO.gid === id) history.back(); }
 async function koSong(sk, s) { if (!koReady() || !sk) return; let l; try { l = await koRpc('fiches_du_morceau', {p_cle: sk}); } catch (e) { return; }
   const ov = $('ds-song'); if (DVV.sk !== sk || !ov || ov.classList.contains('off') || !Array.isArray(l) || !l.length) return;
-  const n0 = []; l.forEach(r => { const f = koFC(r), n = koPs(r.pseudo); if (f && n && !n0.some(v => v.fid === f.id && v.who.n === n)) n0.push({kind: 'ko', who: {n, st: koSt(r.medi)}, fid: f.id, ti: 'La version de ' + n, sub: f.artiste, ch: f.ch, lk: 0, pr: 0}); });
+  const n0 = []; l.forEach(r => { const f = koFC(r), n = koPs(r.pseudo); if (f && n && !n0.some(v => v.fid === f.id && v.who.n === n)) n0.push({kind: 'ko', who: {n, st: koSt(r.medi)}, fid: f.id, ti: 'La version de ' + n, sub: f.artiste, ch: f.ch, lk: Math.max(0, +r.nj || 0), liked: r.aime === true, pr: 0}); });
   if (!n0.length) return; KO.vc = {sk, l: n0};
   // un morceau que ni Médi ni toi n'avez : la page disait « Personne ne l'a encore écrite » et ces versions ne s'affichaient pas (corrigé le 23/12)
   KO.re = 1; try { ov.querySelectorAll('.dvs-dock').forEach(e => e.remove()); dvvSong({...s, k: sk}); } finally { KO.re = 0; }
@@ -34853,14 +34868,15 @@ function kzGuestDress() { if (!cur || !cur._ko) return; const v = $('v-sheet'); 
 async function koFiche(n, fi) {
   const id = KO_REG[fi]; n = koPs(n); if (!id || !n || !koNeed(() => koFiche(n, fi))) return;
   let c, l; try { c = await koRpc('fiche_voir', {p_pseudo: n, p_id: id}); l = kzOn() ? (await kzDe(n)).filter(t => t.fiche === id) : []; } catch (e) { return koErr(e); }
-  const s = c && sheetClean(c); if (!s) { toast('Cette fiche n’est plus partagée.', true); return; }
-  s.media = []; delete s.vis; (s.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); if (s.song) { delete s.song.ph; if (!MO_AP.test(s.song.artD || '')) delete s.song.artD; }
-  KO.sheet = JSON.parse(JSON.stringify(s)); KO.from = n;
+  const aim = !!c && c._aime === true, nj = Math.max(0, +(c && c._nj) || 0), s = c && sheetClean(c); if (!s) { toast('Cette fiche n’est plus partagée.', true); return; }
+  s.media = []; delete s.vis; delete s._nj; delete s._aime; (s.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); if (s.song) { delete s.song.ph; if (!MO_AP.test(s.song.artD || '')) delete s.song.artD; }
+  KO.sheet = JSON.parse(JSON.stringify(s)); KO.from = n; KO.gid = id;
   l.forEach(t => { const mid = 'ko:' + t.path; if (t.partie != null) { const p = (s.parts || [])[t.partie]; if (p && !t.v) p.rec = {mediaId: mid, start: t.a, end: t.b || t.a + t.d, dur: t.b || t.a + t.d, at: t.le}; }
     else s.media.push({id: 'k' + t.id, mediaId: mid, kind: t.v ? 'video' : 'audio', name: t.nom, at: t.le, dur: t.b || t.d, a: t.a, b: t.b}); });
   const u = KO.cur && KO.cur.n === n ? KO.cur : koU((KO.amis.find(a => a.pseudo === n)) || {pseudo: n});
   const ok = await kzGuest(s, n, `<div class="dvv-au kz-gbar" role="link" tabindex="0" onclick="if(!event.target.closest('button'))koProf('${n}')">${dvvAv(u, 40)}<span class="dvv-aut"><b>${esc(n)}</b><small>${l.length ? 'avec ses prises' : 'sans ses prises'}</small></span>${koBtn(u, true)}<button type="button" class="ko-fm" onclick="koMore('${n}',${fi})" aria-label="Signaler ou bloquer">${koIc('dots', 20)}</button></div>`,
-    `<div class="ds-act dvv-dock ko-dock kz-gdock"><button type="button" class="ds-add" id="ko-add" onclick="koAdd()">${DVV_CARNET}Ajouter à mon carnet</button></div>`);
+    dvvDock(`id="ko-like" data-k="${esc(n + ' ' + id)}" data-nj="${nj}" onclick="koLike('${n}',KO_REG[${fi}],!this.classList.contains('on'),+this.dataset.nj)"`, 'id="ko-add" onclick="koAdd()"', `${DVV_CARNET}Ajouter à mon carnet`).replace('dvv-dock', 'dvv-dock ko-dock kz-gdock'));
+  if (ok) koLkPaint(n, id, aim, nj);
   if (ok) mes('fiche_ami_ouverte'); }
 { const _f = koFlush; koFlush = async function () { const r = await _f.apply(this, arguments); kzSoon(); return r; }; }
 /* ═══ 22/12 : l'appli dans la vraie vie (tour de l'APK, « corrige les 8 défauts » de Lucas).
