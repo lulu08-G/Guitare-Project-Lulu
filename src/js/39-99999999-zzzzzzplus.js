@@ -87,7 +87,7 @@ function plsP2(back) {
   if (back !== 0) mes('plus_page', PLS.kind || PLS.carte || curView);
   if (PLS.plan === 'essai' || PLS.plan === 'abo') PLS.form = 'vie';
   PLS.back = back ? PLS.kind : (back === 0 ? PLS.back : null); PLS.offre = plsJours() >= 30 && !PLS.a; const v = PLS.form === 'vie', o = PLS.offre;
-  const L = [['Fiches à toi', '10, puis une pub chacune', 'Sans fin, sans pub'], ['Prises par fiche', '5, puis une pub chacune', 'Sans fin, sans pub'], ['Tes vidéos', 'Avec ma signature', 'À toi'], ['Son amélioré', 'Non', 'Oui'], ['Partage entre amis', '30 min de son', '3 h de son, 30 min de vidéo'], ['Packs de la vitrine', 'À l’unité', v ? 'Les 8 compris' : 'Les 8, à vie']], deja = PLS.plan === 'essai' || PLS.plan === 'abo';
+  const L = [['Fiches à toi', '10, puis une pub chacune', 'Sans fin, sans pub'], ['Prises par fiche', '5, puis une pub chacune', 'Sans fin, sans pub'], ['Tes vidéos', 'Avec ma signature', 'À toi'], ['Son amélioré', 'Non', 'Oui'], ['Studio', '2 pistes', 'Sans limite de sons, 4 vidéos'], ['Partage entre amis', '30 min de son', '3 h de son, 30 min de vidéo'], ['Packs de la vitrine', 'À l’unité', v ? 'Les 8 compris' : 'Les 8, à vie']], deja = PLS.plan === 'essai' || PLS.plan === 'abo';
   const y = document.querySelector('#pls.p2 .pls-b'), st = y ? y.scrollTop : 0;
   plsShow(`<button type="button" class="pls-xx" onclick="plsP2X()" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <h2>Ce qui change avec ${plsNom(32)}</h2>

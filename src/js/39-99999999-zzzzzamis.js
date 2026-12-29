@@ -164,7 +164,7 @@ async function koBlocked() { let l = []; try { l = await koRpc('blocages_liste')
   dpOpen('ko-blk', `<h2 class="ko-t2">Personnes bloquées</h2>${l.length ? l.map(n => `<div class="ko-u"><span class="ko-ut"><b>${n}</b></span><button type="button" class="ko-btn fr sm" onclick="koBlock('${n}',0)">Débloquer</button></div>`).join('') : '<p class="pf-empty">Personne.</p>'}`, 'ko-sheet'); }
 
 /* ── la fiche de quelqu'un s'ouvre dans la même vue de lecture que les miennes : koFiche, dans 39-99999999-zzzzzzprises.js ── */
-async function koAdd() { const src = KO.sheet; if (!src) return; const s = sheetClean(src), now = Date.now(); s.id = uid(); s.createdAt = now; s.updatedAt = now; s.media = []; s.de = koPs(KO.from);
+async function koAdd() { const src = KO.sheet; if (!src) return; const s = sheetClean(src), now = Date.now(); s.id = uid(); s.createdAt = now; s.updatedAt = now; s.media = []; delete s.stu; s.de = koPs(KO.from);
   sheets.push(s); await DB.put('sheets', s); mes('fiche_ajoutee', 'ami', sheets.length); const b = $('ko-add'); if (b) { b.disabled = true; b.innerHTML = DVV_OK + 'Dans ton carnet'; }
   toast('Elle est dans ton carnet. Change ce que tu veux, la sienne ne bouge pas.', false, async () => { sheets = sheets.filter(z => z.id !== s.id); await DB.del('sheets', s.id); const b2 = $('ko-add'); if (b2) { b2.disabled = false; b2.innerHTML = DVV_CARNET + 'Ajouter à mon carnet'; } }); }
 
@@ -182,7 +182,7 @@ async function koVisSet(id, v) { const s = sheets.find(x => x.id === id); if (!s
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-kv]'); if (!b) return; e.stopPropagation(); e.preventDefault(); koVisAsk(b.dataset.kv); }, true);
 { const _h = flrHead; flrHead = function (s) { const x = _h.apply(this, arguments); try { const t = document.querySelector('#flr-head .flr-ht'); if (t && koOn() && s && s.id && sheets.some(z => z.id === s.id) && !t.querySelector('[data-kv]')) t.insertAdjacentHTML('beforeend', koPP(s.id)); } catch (e) {} return x; }; }
 /* ce qui part : la fiche sans ses prises, sans sa photo de pochette */
-function koStrip(s) { const c = JSON.parse(JSON.stringify(s)); delete c.media; delete c.xcal; delete c.vis; delete c.afinir; delete c.de; if (c.song) { const d = c.song.artD || '', ph = !!c.song.ph || (d.startsWith('data:') && !moCvPick(c.song).ap); delete c.song.ph; if (d && !MO_AP.test(d)) delete c.song.artD; if (ph) c._ph = 1; }   // la pochette d'Apple choisie part, sa photo à lui jamais (_ph : il en avait une)
+function koStrip(s) { const c = JSON.parse(JSON.stringify(s)); delete c.media; delete c.stu; delete c.xcal; delete c.vis; delete c.afinir; delete c.de; if (c.song) { const d = c.song.artD || '', ph = !!c.song.ph || (d.startsWith('data:') && !moCvPick(c.song).ap); delete c.song.ph; if (d && !MO_AP.test(d)) delete c.song.artD; if (ph) c._ph = 1; }   // la pochette d'Apple choisie part, sa photo à lui jamais (_ph : il en avait une)
   (c.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); c._acc = dvvChords(s).slice(0, 12); c._cle = moKey(s.title || '', s.artist || ''); return c; }
 function koQueue(id) { if (!koOn()) return; KO.q[id] = 1; LS.set('gms_ko_q', KO.q); clearTimeout(KO.ft); KO.ft = setTimeout(koFlush, 1500); }
 async function koFlush() {

@@ -141,7 +141,7 @@ function nfGo(copy) {
 function nfPrep(c, s) { c.title = uniqueTitle(vbBase(s)); delete c.vname; c.createdAt = c.updatedAt = Date.now(); return c; }
 async function nfCopy() {
   const s = sheets.find(x => x.id === (draft && draft.id)) || cur; if (!s) return;
-  const c = nfPrep(clone(s), s); c.id = uid(); c.media = []; c.favorite = false; c.groups = [];
+  const c = nfPrep(clone(s), s); c.id = uid(); c.media = []; delete c.stu; c.favorite = false; c.groups = [];
   (c.parts || []).forEach(p => { delete p.rec; p.id = uid(); (p.chords || []).forEach(ch => ch.id = uid()); });
   sheets.push(c); await DB.put('sheets', c);
   edClean(); rcCleanup(); stopPlay(); edBarReset();

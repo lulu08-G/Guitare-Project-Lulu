@@ -1,7 +1,7 @@
 /* ═══════ JSON EXPORT / IMPORT ═══════ */
 function exportSel() {
   const list = sheets.filter(s => selIds.has(s.id)).map(s => {
-    const c = clone(s); delete c.media; delete c.tabImage; (c.parts||[]).forEach(p => { delete p.rec; delete p.recAlt; }); return c; // media blobs stay local
+    const c = clone(s); delete c.media; delete c.stu; delete c.tabImage; (c.parts||[]).forEach(p => { delete p.rec; delete p.recAlt; }); return c; // media blobs stay local
   });
   const blob = new Blob([JSON.stringify({app:'gms', v:2, sheets:list}, null, 2)], {type:'application/json'});
   gmSave(blob, `cahier-guitare-${list.length}-fiches.json`);
@@ -31,7 +31,7 @@ async function importJSON(inp) {
     let n = 0;
     for (const raw of list) {
       const s = sheetClean({...newSheet_(), ...(raw && typeof raw === 'object' ? raw : {}), id: uid(), updatedAt: Date.now()}); if (!s) continue;
-      s.media = []; s.tabImage = null; (s.parts||[]).forEach(p => { delete p.rec; delete p.recAlt; });
+      s.media = []; delete s.stu; s.tabImage = null; (s.parts||[]).forEach(p => { delete p.rec; delete p.recAlt; });
       if (titleTaken(s.title)) s.title = uniqueTitle(s.title);
       if (!s.parts || !s.parts.length) s.parts = [newPart('')];
       sheets.push(s); await DB.put('sheets', s); n++;

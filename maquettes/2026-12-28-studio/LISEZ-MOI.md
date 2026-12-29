@@ -1,4 +1,6 @@
-# Le studio, version finale (28/12) : maquette réelle, rien dans l'appli
+# Le studio, version finale (28/12)
+
+**Codé dans l'appli le 29/12** (`src/js/39-99999999-zzzzzzzzzzstudio.js`) : la suite de cette page est l'état de la maquette, les fichiers de ce dossier ne servent plus qu'à l'aperçu.
 
 Aperçu : https://claude.ai/artifact/LbSUSCNdqSEMYQeWfCn384 . Remplace la première version du même jour (Lucas : « c'est bien », puis « la version finale et aboutie » : tout pour faire ses montages sans changer de logiciel, mais très sobre et très visible).
 
