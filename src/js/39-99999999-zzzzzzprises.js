@@ -91,7 +91,7 @@ function kzSigns() { if (!kzOn()) return; const on = new Set(cofAll().filter(o =
   document.querySelectorAll('.fp-th[data-mid]').forEach(t => { const s = t.querySelector('.kz-sg'), y = on.has(t.dataset.mid); if (y && !s) t.insertAdjacentHTML('beforeend', `<i class="kz-sg" aria-label="Tes amis l’ont">${koIc('ami', 15)}</i>`); else if (!y && s) s.remove(); }); }
 { const _h = cofHydrate; cofHydrate = function () { const r = _h.apply(this, arguments); try { kzSigns(); } catch (e) {} return r; }; }
 { const _f = fpMediaPop; fpMediaPop = function (id) { const r = _f.apply(this, arguments); try { const o = kzFind(id), nm = document.querySelector('#fp-pop .l1c-nm'); if (o && nm && kzOn() && !nm.querySelector('[data-kz]')) nm.insertAdjacentHTML('beforeend', kzPP(o.m)); setTimeout(kzSigns, 60); } catch (e) {} return r; }; }
-{ const _a = koVisAsk; koVisAsk = function () { const r = _a.apply(this, arguments); const t = kzOn() && document.querySelector('#ko-vis .ko-tn'); if (t) t.textContent = 'Le rythme enregistré de ses parties part avec elle, pour tes amis. Tes autres prises, tu les choisis une par une.'; return r; }; }
+{ const _a = koVisAsk; koVisAsk = function () { const r = _a.apply(this, arguments); const t = kzOn() && document.querySelector('#ko-vis .ko-tn'); if (t) t.textContent = 'Le rythme enregistré de ses parties part avec elle, pour tes amis, et reste dans leur copie s’ils l’ajoutent à leur carnet. Tes autres prises, tu les choisis une par une.'; return r; }; }
 /* mon profil public : mes prises en ligne et la place qu'elles prennent */
 { const _p = koPubFill; koPubFill = function () { const r = _p.apply(this, arguments); const b = $('ko-pubb'); if (!b || !kzOn()) return r;
     const say = b.querySelector('.ko-say p'); if (say) say.textContent = 'Voilà ce que voient les autres. Une prise ne part que si tu la passes en « Amis ».';
@@ -170,7 +170,7 @@ async function koFiche(n, fi) {
   const id = KO_REG[fi]; n = koPs(n); if (!id || !n || !koNeed(() => koFiche(n, fi))) return;
   let c, l; try { c = await koRpc('fiche_voir', {p_pseudo: n, p_id: id}); l = kzOn() ? (await kzDe(n)).filter(t => t.fiche === id) : []; } catch (e) { return koErr(e); }
   const aim = !!c && c._aime === true, nj = Math.max(0, +(c && c._nj) || 0), s = c && sheetClean(c); if (!s) { toast('Cette fiche n’est plus partagée.', true); return; }
-  s.media = []; delete s.vis; delete s._nj; delete s._aime; (s.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); if (s.song) { delete s.song.ph; if (!MO_AP.test(s.song.artD || '')) delete s.song.artD; }
+  s.media = []; delete s.vis; delete s._nj; delete s._aime; (s.parts || []).forEach(p => { delete p.rec; delete p.recAlt; const q = calPropre(p.cal); if (q) p.cal = q; else delete p.cal; }); if (s.song) { delete s.song.ph; if (!MO_AP.test(s.song.artD || '')) delete s.song.artD; }
   KO.sheet = JSON.parse(JSON.stringify(s)); KO.from = n; KO.gid = id;
   l.forEach(t => { const mid = 'ko:' + t.path; if (t.partie != null) { const p = (s.parts || [])[t.partie]; if (p && !t.v) p.rec = {mediaId: mid, start: t.a, end: t.b || t.a + t.d, dur: t.b || t.a + t.d, at: t.le}; }
     else s.media.push({id: 'k' + t.id, mediaId: mid, kind: t.v ? 'video' : 'audio', name: t.nom, at: t.le, dur: t.b || t.d, a: t.a, b: t.b}); });

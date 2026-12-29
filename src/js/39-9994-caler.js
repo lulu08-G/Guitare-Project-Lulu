@@ -34,6 +34,13 @@ function calPts(p) {
   p.cal.pts = p.cal.pts.filter(o => calCh(p, o) && calCh(p, o).name);
   return p.cal.pts;
 }
+// un calage qui vient d'une autre personne (fiche partagée) : seulement des nombres, bornés
+function calPropre(q) {
+  if (!q || !['snd', 'arw'].includes(q.k) || !Array.isArray(q.pts)) return null;
+  const n = (v, h) => Number.isInteger(v) && v >= 0 && v <= h, pts = q.pts.slice(0, 400).filter(o => o && n(o.c, 999) && Number.isFinite(o.x) && o.x >= 0 && o.x <= 1)
+    .map(o => Object.assign({c: o.c, x: o.x}, n(o.a, 9999) ? {a: o.a} : {}, n(o.m, 9999) ? {m: o.m} : {}));
+  return pts.length ? {k: q.k, pts} : null;
+}
 function calRh(p) { const r = rhNorm(JSON.parse(JSON.stringify(p.rhythm || null))); return r && r.cells.length ? r : null; }
 
 function calOpen(i) {

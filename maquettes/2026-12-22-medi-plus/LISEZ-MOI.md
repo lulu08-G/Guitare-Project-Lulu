@@ -2,6 +2,8 @@
 
 **23/12 : Médi+ est dans `src/` (la version de ce dossier est l'ancienne maquette). Reste ici : le message « Tu prends aussi son rythme ? » (`…zzzzzzcopie`), en attente du oui de Lucas.**
 
+**29/12 : le message « Tu prends aussi son rythme ? » est abandonné par Lucas** (toute la fiche vient, sans question ; `koAdd` dans `src/`). Ne pas intégrer `…zzzzzzcopie`.
+
 Aperçu : https://claude.ai/artifact/KDegeHKq5vW2HhWnTG32JN. Endroits et moments validés par Lucas le 22/12 . Règle « à toi » choisie le 22/12. Modèle et prix : `docs/MONETISATION.md`.
 
 - `39-99999999-zzzzzzplus.js` + `99-zzzzzzplus.css` : le module Médi+ (préfixe `pls`, état `PLS`), à copier dans `src/js` et `src/css`.

@@ -8632,7 +8632,7 @@ body.ord-on #parts-ed .ed-ctx{opacity:0;pointer-events:none}
     <h2>Ce qui reste sur ton appareil</h2>
     <p>Tes fiches, tes enregistrements, tes photos et tes réglages sont rangés dans le stockage de ton navigateur ou de l’app. Tes prises (audio, vidéo) restent sur ton appareil, sauf celles que tu choisis de partager. Si tu effaces les données ou désinstalles l’app sans compte, elles disparaissent : pense à « Sauvegarder toutes mes fiches » (Profil › Réglages).</p>
     <h2>Si tu crées un compte</h2>
-    <p>Ton adresse e-mail (ou ton compte Google : adresse e-mail et nom) sert seulement à te connecter. Tes fiches (avec la photo de pochette si tu en as choisi une) et tes réglages sont alors copiés sur notre serveur (Supabase, en Europe) pour les retrouver sur tes autres appareils ; tes prises privées n’y vont pas. Une prise que tu passes en « Amis » (le son, ou la vidéo) est copiée sur ce serveur : seuls toi et tes amis pouvez l’écouter, et elle en est retirée quand tu la repasses en privé. Si tu choisis un pseudo, les autres guitaristes voient ton pseudo, ta phrase, ton Médi et tes badges ; une fiche que tu passes en « Amis » ou « Publique » est copiée sur le serveur sans ta photo de pochette ni tes prises, à part le rythme enregistré de ses parties, que seuls tes amis entendent, et tu peux la repasser en privé quand tu veux. Tes amis, tes J’aime, tes blocages et tes signalements y sont gardés aussi. « Supprimer mon compte » (Réglages › Mon compte) efface tout ce qui est sur le serveur.</p>
+    <p>Ton adresse e-mail (ou ton compte Google : adresse e-mail et nom) sert seulement à te connecter. Tes fiches (avec la photo de pochette si tu en as choisi une) et tes réglages sont alors copiés sur notre serveur (Supabase, en Europe) pour les retrouver sur tes autres appareils ; tes prises privées n’y vont pas. Une prise que tu passes en « Amis » (le son, ou la vidéo) est copiée sur ce serveur : seuls toi et tes amis pouvez l’écouter, et elle en est retirée quand tu la repasses en privé. Si tu choisis un pseudo, les autres guitaristes voient ton pseudo, ta phrase, ton Médi et tes badges ; une fiche que tu passes en « Amis » ou « Publique » est copiée sur le serveur sans ta photo de pochette ni tes prises, à part le rythme enregistré de ses parties, que seuls tes amis entendent, et tu peux la repasser en privé quand tu veux. Un ami qui l’a déjà ajoutée à son carnet garde sa copie, avec ce rythme. Tes amis, tes J’aime, tes blocages et tes signalements y sont gardés aussi. « Supprimer mon compte » (Réglages › Mon compte) efface tout ce qui est sur le serveur.</p>
     <p>Si tu prends Médi+, notre serveur garde avec ton compte la formule choisie et sa date de fin, rien d’autre : le paiement et ta carte restent chez Google Play.</p>
     <h2>Le micro et la caméra</h2>
     <p>L’app les demande seulement quand tu lances l’accordeur ou que tu t’enregistres. Le son de l’accordeur est analysé sur ton appareil et n’est envoyé nulle part.</p>
@@ -9600,7 +9600,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '428068c3';
+const GM_VER = '11862c4d';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 // nos essais : un serveur local, ou l'émulateur de GitHub. L'appli Android aussi s'appelle « localhost » : elle, elle envoie (22/12)
@@ -22040,7 +22040,7 @@ function dfVal(k) {
   const s = dfSt();
   if (k === 'jours') return Math.max(dfStreak(), s.best || 0);
   if (k === 'fiches') return sheets.filter(x => !x._ko && !dfFromCat(x)).length;
-  if (k === 'prises') return sheets.reduce((a, x) => a + (x.media || []).length + (x.parts || []).reduce((b, p) => b + (p.rec && !p.rec.de ? 1 : 0) + (p.recAlt || []).length, 0), 0);
+  if (k === 'prises') return sheets.reduce((a, x) => a + (x.media || []).length + (x.parts || []).reduce((b, p) => b + (p.rec && !p.rec.de ? 1 : 0) + (p.recAlt || []).filter(x => !x.de).length, 0), 0);
   if (k === 'ajout') return sheets.filter(x => !x._ko && dfFromCat(x)).length;
   if (k === 'aime') return (LS.get('gms_likes', []) || []).length;
   if (k === 'acc') return s.acc || 0;
@@ -25069,6 +25069,13 @@ function calPts(p) {
   if (!p.cal || p.cal.k !== k) p.cal = {k, pts: []};
   p.cal.pts = p.cal.pts.filter(o => calCh(p, o) && calCh(p, o).name);
   return p.cal.pts;
+}
+// un calage qui vient d'une autre personne (fiche partagée) : seulement des nombres, bornés
+function calPropre(q) {
+  if (!q || !['snd', 'arw'].includes(q.k) || !Array.isArray(q.pts)) return null;
+  const n = (v, h) => Number.isInteger(v) && v >= 0 && v <= h, pts = q.pts.slice(0, 400).filter(o => o && n(o.c, 999) && Number.isFinite(o.x) && o.x >= 0 && o.x <= 1)
+    .map(o => Object.assign({c: o.c, x: o.x}, n(o.a, 9999) ? {a: o.a} : {}, n(o.m, 9999) ? {m: o.m} : {}));
+  return pts.length ? {k: q.k, pts} : null;
 }
 function calRh(p) { const r = rhNorm(JSON.parse(JSON.stringify(p.rhythm || null))); return r && r.cells.length ? r : null; }
 
@@ -31171,7 +31178,7 @@ function derives() {
   return {
     fiches: sheets.filter(ficheAMoi).length,
     prises: sheets.reduce((a, s) => a + (s.media || []).filter(estPrise).length, 0) + cof,
-    rythmes: sheets.reduce((a, s) => a + (s._ko ? [] : s.parts || []).reduce((b, p) => b + (p.rec && !p.rec.de ? 1 : 0) + (Array.isArray(p.recAlt) ? p.recAlt.length : 0), 0), 0),
+    rythmes: sheets.reduce((a, s) => a + (s._ko ? [] : s.parts || []).reduce((b, p) => b + (p.rec && !p.rec.de ? 1 : 0) + (Array.isArray(p.recAlt) ? p.recAlt.filter(x => x && !x.de).length : 0), 0), 0),
     partages: E.npar, aimes: (LS.get('gms_likes', []) || []).length
   };
 }
@@ -34410,9 +34417,18 @@ async function koBlocked() { let l = []; try { l = await koRpc('blocages_liste')
   dpOpen('ko-blk', `<h2 class="ko-t2">Personnes bloquées</h2>${l.length ? l.map(n => `<div class="ko-u"><span class="ko-ut"><b>${n}</b></span><button type="button" class="ko-btn fr sm" onclick="koBlock('${n}',0)">Débloquer</button></div>`).join('') : '<p class="pf-empty">Personne.</p>'}`, 'ko-sheet'); }
 
 /* ── la fiche de quelqu'un s'ouvre dans la même vue de lecture que les miennes : koFiche, dans 39-99999999-zzzzzzprises.js ── */
-async function koAdd() { const src = KO.sheet; if (!src) return; const s = sheetClean(src), now = Date.now(); s.id = uid(); s.createdAt = now; s.updatedAt = now; s.media = []; delete s.stu; s.de = koPs(KO.from);
-  sheets.push(s); await DB.put('sheets', s); mes('fiche_ajoutee', 'ami', sheets.length); const b = $('ko-add'); if (b) { b.disabled = true; b.innerHTML = DVV_OK + 'Dans ton carnet'; }
-  toast('Elle est dans ton carnet. Change ce que tu veux, la sienne ne bouge pas.', false, async () => { sheets = sheets.filter(z => z.id !== s.id); await DB.del('sheets', s.id); const b2 = $('ko-add'); if (b2) { b2.disabled = false; b2.innerHTML = DVV_CARNET + 'Ajouter à mon carnet'; } }); }
+// « Ajouter à mon carnet » prend toute la fiche, sans question (Lucas, 29/12) : accords, flèches, calage, notes, et entre amis son rythme enregistré.
+// rec.de : ce rythme est à lui, il ne compte pas dans mes défis et ne repart jamais avec ma fiche. Ses autres prises restent chez lui.
+async function koAdd() { const src = KO.sheet, b = $('ko-add'); if (!src || (b && b.disabled)) return; const g = cur && cur._ko === KO.from ? (cur.parts || []).map(p => p.rec) : [], de = koPs(KO.from);
+  const s = sheetClean(src), now = Date.now(), ids = []; let rate = 0; s.id = uid(); s.createdAt = now; s.updatedAt = now; s.media = []; delete s.stu; delete s._ph; s.de = de;
+  if (b) { b.disabled = true; if (g.some(Boolean)) b.innerHTML = DVV_CARNET + 'Je la prends…'; }
+  for (let i = 0; i < s.parts.length; i++) { const p = s.parts[i], t = g[i]; delete p.rec; delete p.recAlt;
+    if (t && String(t.mediaId || '').startsWith('ko:')) { const id = uid(), f = await DB.get('media', t.mediaId).catch(() => null); if (f && f.blob && await mediaPut({id, blob: f.blob, type: f.blob.type})) { ids.push(id); p.rec = {mediaId: id, start: t.start, end: t.end, dur: t.dur, at: t.at, de}; } else rate++; }
+    if (p.cal && p.cal.k === 'snd' && !p.rec) delete p.cal; }
+  const lost = () => ids.forEach(id => DB.del('media', id)), back = () => { const b2 = $('ko-add'); if (b2) { b2.disabled = false; b2.innerHTML = DVV_CARNET + 'Ajouter à mon carnet'; } };
+  sheets.push(s); try { await DB.put('sheets', s); } catch (e) { sheets = sheets.filter(z => z.id !== s.id); lost(); back(); toast('Pas encore ajoutée : ton téléphone est plein. Fais un peu de place, puis réessaie.', true); return; }
+  mes('fiche_ajoutee', 'ami', sheets.length); if (b) b.innerHTML = DVV_OK + 'Dans ton carnet';
+  toast(rate ? 'Elle est dans ton carnet, mais son rythme enregistré n’est pas venu.' : 'Elle est dans ton carnet. Change ce que tu veux, la sienne ne bouge pas.', false, async () => { sheets = sheets.filter(z => z.id !== s.id); await DB.del('sheets', s.id); lost(); back(); }); }
 
 /* ── Privée / Amis / Publique : la pastille sous le titre de la fiche (elle ouvre trois lignes expliquées) ── */
 const KO_V = {prv: ['lock', 'Privée', 'Dans ton carnet seulement'], ami: ['ami', 'Amis', 'Tes amis la voient sur ton profil'], pub: ['globe', 'Publique', 'Tout le monde, et dans Découvrir']};
@@ -34429,7 +34445,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 { const _h = flrHead; flrHead = function (s) { const x = _h.apply(this, arguments); try { const t = document.querySelector('#flr-head .flr-ht'); if (t && koOn() && s && s.id && sheets.some(z => z.id === s.id) && !t.querySelector('[data-kv]')) t.insertAdjacentHTML('beforeend', koPP(s.id)); } catch (e) {} return x; }; }
 /* ce qui part : la fiche sans ses prises, sans sa photo de pochette */
 function koStrip(s) { const c = JSON.parse(JSON.stringify(s)); delete c.media; delete c.stu; delete c.xcal; delete c.vis; delete c.afinir; delete c.de; if (c.song) { const d = c.song.artD || '', ph = !!c.song.ph || (d.startsWith('data:') && !moCvPick(c.song).ap); delete c.song.ph; if (d && !MO_AP.test(d)) delete c.song.artD; if (ph) c._ph = 1; }   // la pochette d'Apple choisie part, sa photo à lui jamais (_ph : il en avait une)
-  (c.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); c._acc = dvvChords(s).slice(0, 12); c._cle = moKey(s.title || '', s.artist || ''); return c; }
+  (c.parts || []).forEach(p => { const q = calPropre(p.cal), my = p.rec && !p.rec.de; delete p.rec; delete p.recAlt; if (q && (q.k === 'arw' || my)) p.cal = q; else delete p.cal; }); c._acc = dvvChords(s).slice(0, 12); c._cle = moKey(s.title || '', s.artist || ''); return c; }
 function koQueue(id) { if (!koOn()) return; KO.q[id] = 1; LS.set('gms_ko_q', KO.q); clearTimeout(KO.ft); KO.ft = setTimeout(koFlush, 1500); }
 async function koFlush() {
   if (!koReady() || KO.fl) return; KO.fl = true;
@@ -34571,7 +34587,7 @@ function koInvGo() {   // l'ami derrière un lien d'invitation : son profil, dè
 }
 setTimeout(koBoot, 1800);
 // 22/12 : avant ce jour, une photo de pochette partait avec la fiche partagée (jamais affichée chez les autres) ; on renvoie ces fiches une fois, sans elle
-setTimeout(() => { try { if (!koOn() || LS.get('gms_ko_ph', 0)) return; if (!koReady()) return; sheets.forEach(s => { if (koVisOf(s) !== 'prv' && s.song && String(s.song.artD || '').startsWith('data:')) koQueue(s.id); }); LS.set('gms_ko_ph', 1); } catch (e) {} }, 6000);
+setTimeout(() => { try { if (!koOn() || LS.get('gms_ko_maj', 0) || !koReady()) return; sheets.forEach(s => { if (!s._ko && koVisOf(s) !== 'prv' && ((s.song && String(s.song.artD || '').startsWith('data:')) || (s.parts || []).some(p => p.cal))) koQueue(s.id); }); LS.set('gms_ko_maj', 1); } catch (e) {} }, 6000);
 /* les partages comptent pour un badge */
 { const _s = shSend; shSend = async function () { const r = await _s.apply(this, arguments); try { if (r !== false) LS.set('gms_npart', (+LS.get('gms_npart', 0) || 0) + 1); } catch (e) {} return r; }; }
 /* ═══════ MÉDI+ (23/12, pour tout le monde ; maquette validée le 22/12) ═══════
@@ -34904,7 +34920,7 @@ function kzSigns() { if (!kzOn()) return; const on = new Set(cofAll().filter(o =
   document.querySelectorAll('.fp-th[data-mid]').forEach(t => { const s = t.querySelector('.kz-sg'), y = on.has(t.dataset.mid); if (y && !s) t.insertAdjacentHTML('beforeend', `<i class="kz-sg" aria-label="Tes amis l’ont">${koIc('ami', 15)}</i>`); else if (!y && s) s.remove(); }); }
 { const _h = cofHydrate; cofHydrate = function () { const r = _h.apply(this, arguments); try { kzSigns(); } catch (e) {} return r; }; }
 { const _f = fpMediaPop; fpMediaPop = function (id) { const r = _f.apply(this, arguments); try { const o = kzFind(id), nm = document.querySelector('#fp-pop .l1c-nm'); if (o && nm && kzOn() && !nm.querySelector('[data-kz]')) nm.insertAdjacentHTML('beforeend', kzPP(o.m)); setTimeout(kzSigns, 60); } catch (e) {} return r; }; }
-{ const _a = koVisAsk; koVisAsk = function () { const r = _a.apply(this, arguments); const t = kzOn() && document.querySelector('#ko-vis .ko-tn'); if (t) t.textContent = 'Le rythme enregistré de ses parties part avec elle, pour tes amis. Tes autres prises, tu les choisis une par une.'; return r; }; }
+{ const _a = koVisAsk; koVisAsk = function () { const r = _a.apply(this, arguments); const t = kzOn() && document.querySelector('#ko-vis .ko-tn'); if (t) t.textContent = 'Le rythme enregistré de ses parties part avec elle, pour tes amis, et reste dans leur copie s’ils l’ajoutent à leur carnet. Tes autres prises, tu les choisis une par une.'; return r; }; }
 /* mon profil public : mes prises en ligne et la place qu'elles prennent */
 { const _p = koPubFill; koPubFill = function () { const r = _p.apply(this, arguments); const b = $('ko-pubb'); if (!b || !kzOn()) return r;
     const say = b.querySelector('.ko-say p'); if (say) say.textContent = 'Voilà ce que voient les autres. Une prise ne part que si tu la passes en « Amis ».';
@@ -34983,7 +34999,7 @@ async function koFiche(n, fi) {
   const id = KO_REG[fi]; n = koPs(n); if (!id || !n || !koNeed(() => koFiche(n, fi))) return;
   let c, l; try { c = await koRpc('fiche_voir', {p_pseudo: n, p_id: id}); l = kzOn() ? (await kzDe(n)).filter(t => t.fiche === id) : []; } catch (e) { return koErr(e); }
   const aim = !!c && c._aime === true, nj = Math.max(0, +(c && c._nj) || 0), s = c && sheetClean(c); if (!s) { toast('Cette fiche n’est plus partagée.', true); return; }
-  s.media = []; delete s.vis; delete s._nj; delete s._aime; (s.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); if (s.song) { delete s.song.ph; if (!MO_AP.test(s.song.artD || '')) delete s.song.artD; }
+  s.media = []; delete s.vis; delete s._nj; delete s._aime; (s.parts || []).forEach(p => { delete p.rec; delete p.recAlt; const q = calPropre(p.cal); if (q) p.cal = q; else delete p.cal; }); if (s.song) { delete s.song.ph; if (!MO_AP.test(s.song.artD || '')) delete s.song.artD; }
   KO.sheet = JSON.parse(JSON.stringify(s)); KO.from = n; KO.gid = id;
   l.forEach(t => { const mid = 'ko:' + t.path; if (t.partie != null) { const p = (s.parts || [])[t.partie]; if (p && !t.v) p.rec = {mediaId: mid, start: t.a, end: t.b || t.a + t.d, dur: t.b || t.a + t.d, at: t.le}; }
     else s.media.push({id: 'k' + t.id, mediaId: mid, kind: t.v ? 'video' : 'audio', name: t.nom, at: t.le, dur: t.b || t.d, a: t.a, b: t.b}); });

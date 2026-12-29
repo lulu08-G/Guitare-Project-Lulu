@@ -164,9 +164,18 @@ async function koBlocked() { let l = []; try { l = await koRpc('blocages_liste')
   dpOpen('ko-blk', `<h2 class="ko-t2">Personnes bloquées</h2>${l.length ? l.map(n => `<div class="ko-u"><span class="ko-ut"><b>${n}</b></span><button type="button" class="ko-btn fr sm" onclick="koBlock('${n}',0)">Débloquer</button></div>`).join('') : '<p class="pf-empty">Personne.</p>'}`, 'ko-sheet'); }
 
 /* ── la fiche de quelqu'un s'ouvre dans la même vue de lecture que les miennes : koFiche, dans 39-99999999-zzzzzzprises.js ── */
-async function koAdd() { const src = KO.sheet; if (!src) return; const s = sheetClean(src), now = Date.now(); s.id = uid(); s.createdAt = now; s.updatedAt = now; s.media = []; delete s.stu; s.de = koPs(KO.from);
-  sheets.push(s); await DB.put('sheets', s); mes('fiche_ajoutee', 'ami', sheets.length); const b = $('ko-add'); if (b) { b.disabled = true; b.innerHTML = DVV_OK + 'Dans ton carnet'; }
-  toast('Elle est dans ton carnet. Change ce que tu veux, la sienne ne bouge pas.', false, async () => { sheets = sheets.filter(z => z.id !== s.id); await DB.del('sheets', s.id); const b2 = $('ko-add'); if (b2) { b2.disabled = false; b2.innerHTML = DVV_CARNET + 'Ajouter à mon carnet'; } }); }
+// « Ajouter à mon carnet » prend toute la fiche, sans question (Lucas, 29/12) : accords, flèches, calage, notes, et entre amis son rythme enregistré.
+// rec.de : ce rythme est à lui, il ne compte pas dans mes défis et ne repart jamais avec ma fiche. Ses autres prises restent chez lui.
+async function koAdd() { const src = KO.sheet, b = $('ko-add'); if (!src || (b && b.disabled)) return; const g = cur && cur._ko === KO.from ? (cur.parts || []).map(p => p.rec) : [], de = koPs(KO.from);
+  const s = sheetClean(src), now = Date.now(), ids = []; let rate = 0; s.id = uid(); s.createdAt = now; s.updatedAt = now; s.media = []; delete s.stu; delete s._ph; s.de = de;
+  if (b) { b.disabled = true; if (g.some(Boolean)) b.innerHTML = DVV_CARNET + 'Je la prends…'; }
+  for (let i = 0; i < s.parts.length; i++) { const p = s.parts[i], t = g[i]; delete p.rec; delete p.recAlt;
+    if (t && String(t.mediaId || '').startsWith('ko:')) { const id = uid(), f = await DB.get('media', t.mediaId).catch(() => null); if (f && f.blob && await mediaPut({id, blob: f.blob, type: f.blob.type})) { ids.push(id); p.rec = {mediaId: id, start: t.start, end: t.end, dur: t.dur, at: t.at, de}; } else rate++; }
+    if (p.cal && p.cal.k === 'snd' && !p.rec) delete p.cal; }
+  const lost = () => ids.forEach(id => DB.del('media', id)), back = () => { const b2 = $('ko-add'); if (b2) { b2.disabled = false; b2.innerHTML = DVV_CARNET + 'Ajouter à mon carnet'; } };
+  sheets.push(s); try { await DB.put('sheets', s); } catch (e) { sheets = sheets.filter(z => z.id !== s.id); lost(); back(); toast('Pas encore ajoutée : ton téléphone est plein. Fais un peu de place, puis réessaie.', true); return; }
+  mes('fiche_ajoutee', 'ami', sheets.length); if (b) b.innerHTML = DVV_OK + 'Dans ton carnet';
+  toast(rate ? 'Elle est dans ton carnet, mais son rythme enregistré n’est pas venu.' : 'Elle est dans ton carnet. Change ce que tu veux, la sienne ne bouge pas.', false, async () => { sheets = sheets.filter(z => z.id !== s.id); await DB.del('sheets', s.id); lost(); back(); }); }
 
 /* ── Privée / Amis / Publique : la pastille sous le titre de la fiche (elle ouvre trois lignes expliquées) ── */
 const KO_V = {prv: ['lock', 'Privée', 'Dans ton carnet seulement'], ami: ['ami', 'Amis', 'Tes amis la voient sur ton profil'], pub: ['globe', 'Publique', 'Tout le monde, et dans Découvrir']};
@@ -183,7 +192,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 { const _h = flrHead; flrHead = function (s) { const x = _h.apply(this, arguments); try { const t = document.querySelector('#flr-head .flr-ht'); if (t && koOn() && s && s.id && sheets.some(z => z.id === s.id) && !t.querySelector('[data-kv]')) t.insertAdjacentHTML('beforeend', koPP(s.id)); } catch (e) {} return x; }; }
 /* ce qui part : la fiche sans ses prises, sans sa photo de pochette */
 function koStrip(s) { const c = JSON.parse(JSON.stringify(s)); delete c.media; delete c.stu; delete c.xcal; delete c.vis; delete c.afinir; delete c.de; if (c.song) { const d = c.song.artD || '', ph = !!c.song.ph || (d.startsWith('data:') && !moCvPick(c.song).ap); delete c.song.ph; if (d && !MO_AP.test(d)) delete c.song.artD; if (ph) c._ph = 1; }   // la pochette d'Apple choisie part, sa photo à lui jamais (_ph : il en avait une)
-  (c.parts || []).forEach(p => { delete p.rec; delete p.recAlt; delete p.cal; }); c._acc = dvvChords(s).slice(0, 12); c._cle = moKey(s.title || '', s.artist || ''); return c; }
+  (c.parts || []).forEach(p => { const q = calPropre(p.cal), my = p.rec && !p.rec.de; delete p.rec; delete p.recAlt; if (q && (q.k === 'arw' || my)) p.cal = q; else delete p.cal; }); c._acc = dvvChords(s).slice(0, 12); c._cle = moKey(s.title || '', s.artist || ''); return c; }
 function koQueue(id) { if (!koOn()) return; KO.q[id] = 1; LS.set('gms_ko_q', KO.q); clearTimeout(KO.ft); KO.ft = setTimeout(koFlush, 1500); }
 async function koFlush() {
   if (!koReady() || KO.fl) return; KO.fl = true;
@@ -325,6 +334,6 @@ function koInvGo() {   // l'ami derrière un lien d'invitation : son profil, dè
 }
 setTimeout(koBoot, 1800);
 // 22/12 : avant ce jour, une photo de pochette partait avec la fiche partagée (jamais affichée chez les autres) ; on renvoie ces fiches une fois, sans elle
-setTimeout(() => { try { if (!koOn() || LS.get('gms_ko_ph', 0)) return; if (!koReady()) return; sheets.forEach(s => { if (koVisOf(s) !== 'prv' && s.song && String(s.song.artD || '').startsWith('data:')) koQueue(s.id); }); LS.set('gms_ko_ph', 1); } catch (e) {} }, 6000);
+setTimeout(() => { try { if (!koOn() || LS.get('gms_ko_maj', 0) || !koReady()) return; sheets.forEach(s => { if (!s._ko && koVisOf(s) !== 'prv' && ((s.song && String(s.song.artD || '').startsWith('data:')) || (s.parts || []).some(p => p.cal))) koQueue(s.id); }); LS.set('gms_ko_maj', 1); } catch (e) {} }, 6000);
 /* les partages comptent pour un badge */
 { const _s = shSend; shSend = async function () { const r = await _s.apply(this, arguments); try { if (r !== false) LS.set('gms_npart', (+LS.get('gms_npart', 0) || 0) + 1); } catch (e) {} return r; }; }
