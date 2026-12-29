@@ -33,6 +33,7 @@ Sources : [Ultimate Guitar (App Store)](https://apps.apple.com/app/apple-store/i
 |---|---|---|
 | Fiches | 10 (choix de Lucas, 15/12) puis **une pub regardée de soi-même = une fiche de plus** | illimitées |
 | Mes prises | 5 par fiche, puis pub = une de plus | illimitées + vidéo longue |
+| Studio (29/12) | 2 pistes, son ou vidéo | autant de sons qu’on veut, 4 vidéos, garder une ambiance |
 | Personnalisation de Médi | les pièces libres + défis + cadeau du jour | toute la loge |
 | Mini-cours de Médi | le 1er de chaque mur ? | tous |
 | Son des prises (amélioré) + export vidéo sans signature ? | — | oui |
