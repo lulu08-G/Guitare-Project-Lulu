@@ -6842,6 +6842,13 @@ html.ap2-lock,html.ap2-lock body{overflow:hidden!important;overscroll-behavior:n
 .ea-pats{display:grid;grid-template-columns:auto auto auto;justify-content:start;gap:6px}
 .ea-pats>span{grid-column:1/-1;width:auto}
 .ea-pats .ea-pt{padding:0 11px;font-size:12.5px;white-space:nowrap}
+/* 31/12 : le petit dessin sous un accord, en grand, au toucher */
+#v-sheet .chord-cell[data-fx]{cursor:pointer}
+.egb-h{display:flex;align-items:baseline;gap:8px;min-height:32px;margin-bottom:6px}.egb-h b{font:800 24px/1.2 var(--display);color:var(--cream)}.egb-h small{font-size:13px;color:var(--cream3)}
+.egb .ap2-row svg{display:block;max-width:100%;height:auto;overflow:visible}.egb .ap2-row+.ap2-row{margin-top:8px}
+.egb-l{display:grid;gap:4px;margin-bottom:10px}.egb-l>span{display:flex;align-items:center;gap:10px;min-height:32px;color:var(--cream)}
+.egb-l svg{width:24px;height:24px;flex:none;color:var(--gold);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.egb-l svg.fill{fill:currentColor;stroke:none}
+.egb-l b{font:700 14px var(--sans)}.egb-l small{font-size:13px;color:var(--cream3)}
 /* ═══════ 09/12, lot 1 : Ranger, fiches d'un même morceau, Mes fiches, bas d'un morceau, J'aime (39-9999999-lot1.js) ═══════ */
 /* Favoris : l'étoile pleine en bas à droite, du même orange que les autres détails */
 .fsg-ic .fv-st{fill:currentColor;stroke:none}
@@ -9614,7 +9621,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = 'fbbbaf73';
+const GM_VER = '5e3da0b7';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 // nos essais : un serveur local, ou l'émulateur de GitHub. L'appli Android aussi s'appelle « localhost » : elle, elle envoie (22/12)
@@ -28808,8 +28815,22 @@ eaMini = function (ch, w = 64) {
   return r; }; }
 { const _v = viewSheet; viewSheet = async function () { const r = await _v.apply(this, arguments);
   try { (cur.parts || []).forEach((p, i) => document.querySelectorAll(`#pvb-${i} .chords-row .chord-cell`).forEach((el, j) => { const c = p.chords[j];
-    if (c && c.emb && c.emb.length && !c.ea && !el.querySelector('.ea-mini')) el.insertAdjacentHTML('beforeend', eaMini(c, 60)); })); } catch (e) {}
+    if (c && c.emb && c.emb.length && !c.ea && !el.querySelector('.ea-mini')) el.insertAdjacentHTML('beforeend', eaMini(c, 60));
+    if (c && egList(c).length && el.querySelector('.ea-mini')) { el.dataset.fx = i + ',' + j; el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', `${c.name || 'Accord'} : voir ${c.ea ? 'l’arpège' : 'les effets'} en grand`); } })); } catch (e) {}
   return r; }; }
+/* 31/12 (Lucas : « quand on clique pour voir l'arpège ») : dans la fiche, toucher un accord qui a un petit dessin l'ouvre en grand,
+   avec le même arpège que partout (cordes, médiators numérotés, compte), une mesure par ligne ; les autres effets sont écrits dans l'ordre */
+function egBig(el) {
+  const [i, j] = el.dataset.fx.split(',').map(Number), ch = cur && cur.parts[i] && cur.parts[i].chords[j]; if (!ch) return;
+  const L = egList(ch), fr = eaFr(ch), e = ch.ea, W = Math.min(innerWidth - 24, 400) - 28 - AP2_G; let arp = '';
+  if (e) for (let k = 0, n = eaSpm(e); k < e.st.length; k += n)
+    arp += `<div class="ap2-row">${ap2SVG({mes: e.mes, arpN: e.st.slice(k, k + n).map(s => s.map(si => ({s: si, f: Math.max(0, fr[si])})))}, W, {gy: 17, pk: 1.25, lt: true, ct: true, names: false})}</div>`;
+  const many = L.length > 1 || !e;
+  fpPopOpen(el, `<div class="egb-h"><b>${esc(ch.name || '?')}</b><small>${e && !many ? egDesc(ch, {t: 'a'}) : 'Dans l’ordre'}</small></div>
+    ${many ? `<div class="egb-l">${L.map(x => `<span>${egIc(x.t)}<b>${EGN2[x.t]}</b><small>${egDesc(ch, x)}</small></span>`).join('')}</div>` : ''}${arp}`, 'egb');
+}
+document.addEventListener('click', e => { const c = e.target.closest && e.target.closest('#v-sheet .chord-cell[data-fx]'); if (c) egBig(c); });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('#v-sheet .chord-cell[data-fx]')) { e.preventDefault(); egBig(e.target); } });
 // 09/12 (Lucas) : les feuilles des effets, de l'arpège sur un accord et de l'arpège d'une partie se baissent au doigt
 NAVX_SW.push(['#eg-sh', () => egClose()], ['#ea-sh', () => eaClose()], ['#rf-sh', () => rfClose()]);
 /* ═══════ 09/12, lot 1 (choix de Lucas sur https://claude.ai/artifact/XXn6jU58ChMFrq4vWgb26m) ═══════

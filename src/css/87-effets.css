@@ -46,3 +46,10 @@
 .ea-pats{display:grid;grid-template-columns:auto auto auto;justify-content:start;gap:6px}
 .ea-pats>span{grid-column:1/-1;width:auto}
 .ea-pats .ea-pt{padding:0 11px;font-size:12.5px;white-space:nowrap}
+/* 31/12 : le petit dessin sous un accord, en grand, au toucher */
+#v-sheet .chord-cell[data-fx]{cursor:pointer}
+.egb-h{display:flex;align-items:baseline;gap:8px;min-height:32px;margin-bottom:6px}.egb-h b{font:800 24px/1.2 var(--display);color:var(--cream)}.egb-h small{font-size:13px;color:var(--cream3)}
+.egb .ap2-row svg{display:block;max-width:100%;height:auto;overflow:visible}.egb .ap2-row+.ap2-row{margin-top:8px}
+.egb-l{display:grid;gap:4px;margin-bottom:10px}.egb-l>span{display:flex;align-items:center;gap:10px;min-height:32px;color:var(--cream)}
+.egb-l svg{width:24px;height:24px;flex:none;color:var(--gold);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.egb-l svg.fill{fill:currentColor;stroke:none}
+.egb-l b{font:700 14px var(--sans)}.egb-l small{font-size:13px;color:var(--cream3)}

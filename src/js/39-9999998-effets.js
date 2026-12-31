@@ -222,7 +222,21 @@ eaMini = function (ch, w = 64) {
   return r; }; }
 { const _v = viewSheet; viewSheet = async function () { const r = await _v.apply(this, arguments);
   try { (cur.parts || []).forEach((p, i) => document.querySelectorAll(`#pvb-${i} .chords-row .chord-cell`).forEach((el, j) => { const c = p.chords[j];
-    if (c && c.emb && c.emb.length && !c.ea && !el.querySelector('.ea-mini')) el.insertAdjacentHTML('beforeend', eaMini(c, 60)); })); } catch (e) {}
+    if (c && c.emb && c.emb.length && !c.ea && !el.querySelector('.ea-mini')) el.insertAdjacentHTML('beforeend', eaMini(c, 60));
+    if (c && egList(c).length && el.querySelector('.ea-mini')) { el.dataset.fx = i + ',' + j; el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', `${c.name || 'Accord'} : voir ${c.ea ? 'l’arpège' : 'les effets'} en grand`); } })); } catch (e) {}
   return r; }; }
+/* 31/12 (Lucas : « quand on clique pour voir l'arpège ») : dans la fiche, toucher un accord qui a un petit dessin l'ouvre en grand,
+   avec le même arpège que partout (cordes, médiators numérotés, compte), une mesure par ligne ; les autres effets sont écrits dans l'ordre */
+function egBig(el) {
+  const [i, j] = el.dataset.fx.split(',').map(Number), ch = cur && cur.parts[i] && cur.parts[i].chords[j]; if (!ch) return;
+  const L = egList(ch), fr = eaFr(ch), e = ch.ea, W = Math.min(innerWidth - 24, 400) - 28 - AP2_G; let arp = '';
+  if (e) for (let k = 0, n = eaSpm(e); k < e.st.length; k += n)
+    arp += `<div class="ap2-row">${ap2SVG({mes: e.mes, arpN: e.st.slice(k, k + n).map(s => s.map(si => ({s: si, f: Math.max(0, fr[si])})))}, W, {gy: 17, pk: 1.25, lt: true, ct: true, names: false})}</div>`;
+  const many = L.length > 1 || !e;
+  fpPopOpen(el, `<div class="egb-h"><b>${esc(ch.name || '?')}</b><small>${e && !many ? egDesc(ch, {t: 'a'}) : 'Dans l’ordre'}</small></div>
+    ${many ? `<div class="egb-l">${L.map(x => `<span>${egIc(x.t)}<b>${EGN2[x.t]}</b><small>${egDesc(ch, x)}</small></span>`).join('')}</div>` : ''}${arp}`, 'egb');
+}
+document.addEventListener('click', e => { const c = e.target.closest && e.target.closest('#v-sheet .chord-cell[data-fx]'); if (c) egBig(c); });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('#v-sheet .chord-cell[data-fx]')) { e.preventDefault(); egBig(e.target); } });
 // 09/12 (Lucas) : les feuilles des effets, de l'arpège sur un accord et de l'arpège d'une partie se baissent au doigt
 NAVX_SW.push(['#eg-sh', () => egClose()], ['#ea-sh', () => eaClose()], ['#rf-sh', () => rfClose()]);
