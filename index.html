@@ -5553,17 +5553,26 @@ body.beta #plus-body .pf-tabs{margin:6px 0 -6px}
 body.no-prof .flr-nb{display:none!important}
 body.no-cours .mcr-fab,body.no-cours .mcr-pop{display:none!important}
 /* 03/12 — le lecteur d'une prise, L1C (bêta) */
-#fp-pop.l1c{padding-top:12px}
-.l1c-top{display:flex;align-items:center;gap:10px;padding-right:46px;margin-bottom:12px}
+#fp-pop.l1c{padding-top:10px}
+.l1c-top{display:flex;align-items:center;margin-bottom:12px}
 .l1c-bb{position:relative;flex:1;min-width:0;display:flex;justify-content:space-between;padding:2px 4px;border-radius:18px;background:var(--bulle);color:var(--bulle-ink)}
 .l1c-bb::before{display:none;content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:0;border-right-color:var(--bulle)}
 .l1c-t{flex:1;min-width:0;max-width:48px;height:44px;border:0;border-radius:14px;background:none;color:var(--bulle-ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .l1c-t svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .l1c-t svg .fi{fill:currentColor;stroke:none}
 .l1c-t:active{background:color-mix(in srgb,var(--bulle-ink) 14%,transparent)}
-.l1c-nm{display:flex;flex-direction:column;gap:2px;margin:0 2px 10px}
-.l1c-nm .fp-nm b{font:800 19px var(--display)}
-.l1c-nm .fp-meta{color:var(--cream3);font-size:12px}
+#fp-pop.l1c .l1c-nm{padding-right:0}
+.l1c-top+.l1c-pl{margin-top:-4px}
+.l1c-nm{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;margin:0 2px 8px}
+.l1c-nm.kz-ln .fp-meta{display:block;overflow:hidden;text-overflow:ellipsis}
+#fp-pop.l1c>.fp-px::after{inset:-7px -7px -4px}
+.l1c-nm>.fp-nm,.l1c-nm>.fp-nmi{grid-column:1/-1;justify-self:start;width:auto;min-height:34px;max-width:calc(100% - 44px)}
+.l1c-nm>.fp-nmi{width:calc(100% - 44px)}
+.l1c-nm .fp-nm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fp-pop.l1c>.fp-px{top:9px;right:10px;width:36px;height:36px;border-radius:18px}
+.l1c-nm .fp-nm b{font:800 21px/1.25 var(--display)}
+.l1c-nm .fp-meta{display:flex;min-width:0;color:var(--cream3);font-size:12.5px;white-space:pre}
+.l1c-nm .fp-meta span{min-width:0;overflow:hidden;text-overflow:ellipsis}.l1c-nm .fp-meta i{flex:none;font-style:normal}
 .l1c-vid{position:relative;margin-bottom:12px}
 .l1c-fs{position:absolute;right:8px;top:8px;width:40px;height:40px;border:0;border-radius:20px;background:rgba(18,16,20,.6);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .l1c-fs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -8088,7 +8097,9 @@ button.pls-cd{cursor:pointer}.pls-a2{display:flex;flex-direction:column;gap:10px
 .kz-q u{display:block;height:100%;border-radius:3px;background:var(--gold);transition:width .5s}
 .kz-pp.kz-go{pointer-events:none}.kz-pp.kz-go .k{animation:kzTurn 1.1s linear infinite}.kz-pp.kz-go .ko-ch{display:none}
 @keyframes kzTurn{to{transform:rotate(360deg)}}
-.l1c-nm .kz-pp{align-self:flex-start;margin:4px 0 -2px -4px}
+.l1c-nm .kz-pp{position:relative;height:32px;min-height:0;padding:0 10px;gap:6px;border-radius:16px;background:var(--card3);font-size:12.5px}
+.l1c-nm .kz-pp::after{content:"";position:absolute;inset:-3px -6px -8px}
+.l1c-nm .kz-pp .k,.l1c-nm .kz-pp.ami .k{width:15px;height:15px;background:none;color:inherit;--ko-bg:var(--card3)}
 .kz-sg{position:absolute;left:6px;top:6px;z-index:2;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--ink);--ko-bg:var(--gold);display:grid;place-items:center;font-style:normal;box-shadow:0 1px 3px rgba(0,0,0,.4)}
 .ko-fi .fp-th{flex:none;width:56px;height:56px;border-radius:12px}
 .ko-fi .fp-th .fp-pc{transform:translate(-13px,-2px)}
@@ -9603,7 +9614,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = 'd95c6356';
+const GM_VER = 'fbbbaf73';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 // nos essais : un serveur local, ou l'émulateur de GitHub. L'appli Android aussi s'appelle « localhost » : elle, elle envoie (22/12)
@@ -24960,8 +24971,9 @@ function rgmHTML() {
 rgmApply();
 /* ═══════ Le lecteur d'une prise (Mes prises), L1C — choix de Lucas 03/12, seulement avec ?beta ═══════
    Maquette : https://claude.ai/artifact/QDf4PKsDfcwEWJEpnnjJy9 (L1c).
-   En haut, les outils dans la bulle orange (logos avec un médiator : Rogner, Partager, Sa fiche, Supprimer ; renommer = le stylo du nom),
-   le nom, la vidéo en grand, puis le lecteur de la fiche (le son en colonnes, la bille-médiator qui saute au tempo,
+   31/12 (Lucas : « le haut en plus propre ») : le nom et la croix sur une ligne, puis le morceau et la pastille Privée / Amis, puis les outils.
+   Les outils dans la bulle orange (logos avec un médiator : Rogner, Partager, Sa fiche, Supprimer ; renommer = le stylo du nom),
+   la vidéo en grand, puis le lecteur de la fiche (le son en colonnes, la bille-médiator qui saute au tempo,
    Médi à droite = ▶), et le tempo en fine ligne, sans fond. Le moteur reste celui de fpMediaPop (FP.pl). */
 const L1C_PK = 'M12 20.2c-.8 0-5.8-5.5-6.2-9.4C5.5 7 8.3 4.4 12 4.4s6.5 2.6 6.2 6.4c-.4 3.9-5.4 9.4-6.2 9.4z';
 const l1cPk = (x, y, s, r = -14) => `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s}) translate(-12 -12)" d="${L1C_PK}"/>`;
@@ -24981,8 +24993,8 @@ const L1C = {id: null, nb: -1};
   const v = m.kind === 'video', d = m.b ? m.b - (m.a || 0) : (m.dur || 0);
   L1C.id = id; L1C.nb = -1;
   const tools = [['cut', 'Rogner', `fpTrimMedia('${id}')`], ['share', 'Partager', `l1cShare('${id}')`], ['sheet', 'Sa fiche', 'l1cSheet()'], ['trash', 'Supprimer', `fpMediaDel('${id}')`]];
-  const html = `<div class="l1c-top"><div class="l1c-bb">${tools.map(([k, n, f]) => `<button type="button" class="l1c-t${k === 'trash' ? ' del' : ''}" onclick="${f}" aria-label="${n}" title="${n}">${l1cIc(k)}</button>`).join('')}</div></div>
-    <div class="l1c-nm">${fpNameHTML(m.name || (v ? 'Ma vidéo' : 'Mon audio'), `'media','${id}'`)}<small class="fp-meta">${[esc(cur.title || ''), fpDate(m.at), d ? fpDur(d) : ''].filter(Boolean).join(' · ')}</small></div>
+  const html = `<div class="l1c-nm">${fpNameHTML(m.name || (v ? 'Ma vidéo' : 'Mon audio'), `'media','${id}'`)}<small class="fp-meta">${cur.title ? `<span>${esc(cur.title)}</span>` : ''}<i>${(cur.title ? ' · ' : '') + [fpDate(m.at), d ? fpDur(d) : ''].filter(Boolean).join(' · ')}</i></small></div>
+    <div class="l1c-top"><div class="l1c-bb">${tools.map(([k, n, f]) => `<button type="button" class="l1c-t${k === 'trash' ? ' del' : ''}" onclick="${f}" aria-label="${n}" title="${n}">${l1cIc(k)}</button>`).join('')}</div></div>
     ${v ? `<div class="fp-vid l1c-vid"><video playsinline preload="metadata"></video><button type="button" class="l1c-fs" onclick="fpFull()" aria-label="Plein écran">${l1cIc('full')}</button></div>` : ''}
     <div class="flr-way has l1c-pl" id="l1c-w" data-m="snd" style="--dz:${(120 / ((cur && cur.bpm) || 90)).toFixed(3)}s">
       <span class="flr-tg fx" aria-hidden="true"><span class="car"><span class="hc c1">${FLR_SON}</span></span><span class="mk">${flrMi(24, 'mkm')}</span></span>
