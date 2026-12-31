@@ -65,9 +65,8 @@ function cmaRender() {
   const nm = cmaName(), any = CMA.touched, edit = CMA.ci >= 0;
   const known = nm && nm !== 'Perso', sub = known ? 'trouvé par Médi' : any ? 'je ne le connais pas' : '';
   o.innerHTML = `<span class="cp-grab" aria-hidden="true"></span>
-    <div class="cma-top">${edit ? '<span></span>' : `<button type="button" class="cma-back" onclick="cmaBack()">${fpI('lt')}Les accords</button>`}${FP_X.replace('fpPopClose()', 'cmaClose()')}</div>
-    <div class="cma-lab">${edit ? 'Modifier l’accord' : 'Créer mon accord'}</div>
-    <div class="cma-nm"><b>${esc(nm || '?')}</b><small>${sub}</small></div>
+    <div class="cma-top">${edit ? '' : `<button type="button" class="cma-back" onclick="cmaBack()" aria-label="Retour aux accords">${fpI('lt')}</button>`}<div class="cma-tt"><div class="cma-lab">${edit ? 'Modifier l’accord' : 'Créer mon accord'}</div>
+      <div class="cma-nm"><b>${esc(nm || '?')}</b><small>${sub}</small></div></div>${fpX('cmaClose()')}</div>
     <div class="cr-said">${mediSVG('curieuse', {size: 34})}<p>${known || !any ? 'Touche les cases où tu poses tes doigts. Je trouve le nom tout seul.' : 'Je ne connais pas celui-là : il s’appellera « Perso ».'}</p></div>
     <div class="cma-b"><div class="cma-step"><button type="button" onclick="cmaBase(-1)" aria-label="Remonter d’une case"${CMA.ch.base <= 1 ? ' disabled' : ''}>${fpI('up')}</button><b>${CMA.ch.base}</b><small>case</small><button type="button" onclick="cmaBase(1)" aria-label="Descendre d’une case">${fpI('dn')}</button></div>
       <div class="cma-board">${cmaBoard()}</div>

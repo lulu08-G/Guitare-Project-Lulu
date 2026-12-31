@@ -30,6 +30,16 @@ const URL = 'file://' + path.resolve(__dirname, '../index.html');
     if (n0 < 3) fail(`${n} : fiches de test manquantes (${n0})`);
     await p.evaluate(() => viewSheet(sheets[0].id)); await p.waitForTimeout(400); await scrollX('fiche');
     await p.evaluate(() => editSheet(sheets[0].id)); await p.waitForTimeout(400); await scrollX('éditeur');
+    // « Modifier l'accord » : un vrai toucher au milieu d'un rond le retire, et la croix ferme (31/12)
+    const pi = await p.evaluate(() => { const i = draft.parts.findIndex(x => x.chords.length); cmaOpen(i, 0); CMA.ch.base = 1; CMA.ch.frets = [3, 3, 3, 3, 3, 3]; cmaRender(); return i; }); await p.waitForTimeout(400);
+    if (pi < 0) fail(`${n} : pas d'accord à modifier dans la fiche de test`);
+    for (let c = 0; c < 6; c++) {
+      const r = await p.evaluate(c => { const b = document.querySelector(`#cma .hit[data-s="${c}"][data-f="3"]`).getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; }, c);
+      await p.mouse.click(...r);
+    }
+    if (await p.evaluate(() => CMA.ch.frets.join()) !== '0,0,0,0,0,0') fail(`${n} : un rond de l'accord ne se retire pas au toucher`);
+    await p.click('#cma .fp-px'); await p.waitForTimeout(450);
+    if (await p.evaluate(() => !!document.getElementById('cma'))) fail(`${n} : la croix de « Modifier l'accord » ne ferme pas`);
     await p.evaluate(() => { go('blocs'); blocOpen('b1'); lvPlay('lv-b-b1-1'); }); await p.waitForTimeout(1200);
     if (!await p.evaluate(() => !!(lv && lv.k === 'b1-1'))) fail(`${n} : la vidéo ne démarre pas`);
     await p.evaluate(() => { lvStop(); printSheet(sheets[0].id); }); await p.waitForTimeout(300);

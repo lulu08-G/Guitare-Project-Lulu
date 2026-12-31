@@ -167,7 +167,7 @@ async function fpSave() { cur.updatedAt = Date.now(); await DB.put('sheets', clo
 
 /* ── l'infobulle (une prise, l'enregistreur) ── */
 // la petite croix en haut à droite de chaque infobulle (Lucas, 28/11 : toucher à côté n'est pas instinctif)
-const FP_X = `<button type="button" class="fp-px" onclick="fpXClose()" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>`;
+const fpX = fn => `<button type="button" class="fp-px" onclick="${fn}" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>`, FP_X = fpX('fpXClose()');
 function fpPopOpen(anchor, html, cls) {
   anchor = anchor || $('fp-perso') || document.body; html += FP_X;
   const old = $('fp-pop'), dock = /\bfp-dock\b/.test(cls || '');
