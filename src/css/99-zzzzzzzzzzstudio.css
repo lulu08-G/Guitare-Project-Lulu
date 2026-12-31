@@ -112,3 +112,14 @@
 /* 29/12, dans l'appli : dans Créer / Modifier, le logo seul à côté d'« Enregistrer » ; l'image garde sa place quand il y a beaucoup de pistes (elles défilent) */
 #cr-mp .tqs-b{width:44px;padding:0;justify-content:center;font-size:0;margin-left:auto}#cr-mp .fp-sh{gap:8px}.tqs-v{min-height:min(200px,24dvh)}.tqs-fl svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media(max-height:700px){.tqs-v{min-height:150px}}
+/* 31/12 : le son de chaque piste (39-…zvoix) */
+.tqs-sv .om{fill:var(--cc);opacity:.42}
+.tqs-s.fk{flex:0 0 92px}.tqs-s.fk .tqs-ic{width:22px;height:22px;stroke-width:1.800}.tqs-s.mm{flex:0 0 108px}
+.tqs-fxs{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:1px 16px;overscroll-behavior-x:contain}.tqs-fxs::-webkit-scrollbar{display:none}.tqs-fxs.k{margin-left:0;padding-left:0}
+.tqs-fxs button{flex:none;height:44px;min-width:44px;padding:0 14px 0 8px;border:0;border-radius:22px;background:var(--card2);color:var(--cream2);font:600 13.500px var(--sans);display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;cursor:pointer}.tqs-fxs.k button{padding:0 13px}
+.tqs-fxs .on{background:var(--cream);color:#121014}.tqs-fxs button:active{transform:scale(.97)}
+.tqs-fxs .tqs-sv{width:34px}.tqs-fxs .on .tqs-sv [stroke="#f6f1ea"]{stroke:#121014}.tqs-fxs .on .tqs-sv [fill="#f6f1ea"]{fill:#121014}.tqs-fxs .on .tqs-sv rect[fill="#121014"]+rect[fill="#f6f1ea"],.tqs-fxs .on .tqs-sv rect[fill="#f6f1ea"][rx="3"]{fill:#f6f1ea}
+.tqs-ton{flex:none;min-width:48px;height:44px;padding:0 8px;border:0;border-radius:14px;background:var(--card2);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer}.tqs-ton small{font:600 11px/1 var(--sans);color:var(--cream3)}.tqs-ton b{font:800 16px/1.050 var(--display)}
+.tqs-fxp{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;padding:0 6px;font:600 13.500px/1 var(--sans);color:var(--cream2)}.tqs-fxp em{height:4px;border-radius:2px;background:var(--card3);overflow:hidden}.tqs-fxp i{display:block;width:3%;height:100%;border-radius:2px;background:var(--gold);transition:width .3s}
+@media(max-width:399px){.tqs-os{gap:0}.tqs-o{padding:0}.tqs-bk{width:34px;margin-right:2px}}
+@media(max-width:379px){.tqs-o{font-size:11.500px}.tqs-bk{width:26px;background:none}.tqs-fxs{margin:0 -12px;padding:1px 12px}.tqs-s.fk{flex-basis:88px}}

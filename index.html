@@ -8280,6 +8280,17 @@ body.ord-on #parts-ed .ed-ctx{opacity:0;pointer-events:none}
 /* 29/12, dans l'appli : dans Créer / Modifier, le logo seul à côté d'« Enregistrer » ; l'image garde sa place quand il y a beaucoup de pistes (elles défilent) */
 #cr-mp .tqs-b{width:44px;padding:0;justify-content:center;font-size:0;margin-left:auto}#cr-mp .fp-sh{gap:8px}.tqs-v{min-height:min(200px,24dvh)}.tqs-fl svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media(max-height:700px){.tqs-v{min-height:150px}}
+/* 31/12 : le son de chaque piste (39-…zvoix) */
+.tqs-sv .om{fill:var(--cc);opacity:.42}
+.tqs-s.fk{flex:0 0 92px}.tqs-s.fk .tqs-ic{width:22px;height:22px;stroke-width:1.800}.tqs-s.mm{flex:0 0 108px}
+.tqs-fxs{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:1px 16px;overscroll-behavior-x:contain}.tqs-fxs::-webkit-scrollbar{display:none}.tqs-fxs.k{margin-left:0;padding-left:0}
+.tqs-fxs button{flex:none;height:44px;min-width:44px;padding:0 14px 0 8px;border:0;border-radius:22px;background:var(--card2);color:var(--cream2);font:600 13.500px var(--sans);display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;cursor:pointer}.tqs-fxs.k button{padding:0 13px}
+.tqs-fxs .on{background:var(--cream);color:#121014}.tqs-fxs button:active{transform:scale(.97)}
+.tqs-fxs .tqs-sv{width:34px}.tqs-fxs .on .tqs-sv [stroke="#f6f1ea"]{stroke:#121014}.tqs-fxs .on .tqs-sv [fill="#f6f1ea"]{fill:#121014}.tqs-fxs .on .tqs-sv rect[fill="#121014"]+rect[fill="#f6f1ea"],.tqs-fxs .on .tqs-sv rect[fill="#f6f1ea"][rx="3"]{fill:#f6f1ea}
+.tqs-ton{flex:none;min-width:48px;height:44px;padding:0 8px;border:0;border-radius:14px;background:var(--card2);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer}.tqs-ton small{font:600 11px/1 var(--sans);color:var(--cream3)}.tqs-ton b{font:800 16px/1.050 var(--display)}
+.tqs-fxp{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;padding:0 6px;font:600 13.500px/1 var(--sans);color:var(--cream2)}.tqs-fxp em{height:4px;border-radius:2px;background:var(--card3);overflow:hidden}.tqs-fxp i{display:block;width:3%;height:100%;border-radius:2px;background:var(--gold);transition:width .3s}
+@media(max-width:399px){.tqs-os{gap:0}.tqs-o{padding:0}.tqs-bk{width:34px;margin-right:2px}}
+@media(max-width:379px){.tqs-o{font-size:11.500px}.tqs-bk{width:26px;background:none}.tqs-fxs{margin:0 -12px;padding:1px 12px}.tqs-s.fk{flex-basis:88px}}
 </style>
 </head>
 <body>
@@ -9621,7 +9632,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '2deacfc7';
+const GM_VER = 'cc70ea29';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 // nos essais : un serveur local, ou l'émulateur de GitHub. L'appli Android aussi s'appelle « localhost » : elle, elle envoie (22/12)
@@ -35212,7 +35223,7 @@ document.addEventListener('click', e => { if (ORD.fin && Date.now() - ORD.fin < 
    Lucas : « il a besoin de tout ce qu'il lui faut pour faire tous ses montages ici, il ne doit pas changer de logiciel, mais très
    sobre, très épuré, très visible ». Règle de l'écran : une seule rangée d'outils, elle change selon ce qu'on touche ; un outil
    ouvert prend la place de la rangée, rien ne bouge au-dessus. Préfixe tqs.
-   Le montage : T = pistes {id, k, n, col, mu, hide, fr, C}, C = morceaux {id, mid, kind, n, la, E, ph, off, len, rate, vol, fi, fo, pan}
+   Le montage : T = pistes {id, k, n, col, fx, mu, hide, fr, C} (fx = le son de cette piste, 39-…zvoix), C = morceaux {id, mid, kind, n, la, E, ph, off, len, rate, vol, fi, fo, pan}
    (on joue la prise mid de la à E, à la vitesse rate, à partir de off, pendant len ; au-delà le son tourne) ; X = textes.
    Gardé : m.mix = la recette de la prise fabriquée (elle se rouvre) ; s.stu = le montage en cours (Hub : gms_tqs_box).
    Limites (Lucas) : gratuit 2 pistes, Médi+ autant de sons qu'on veut et 4 vidéos ; garder une ambiance ou un son nettoyé = Médi+.
@@ -35222,8 +35233,9 @@ const TQS_INS = {
   gtr: tqsGuit('#c9652a', '#7a3a16'), riff: tqsGuit('#f3e6cf', '#b98f5a'),
   voix: '<g class="ins"><path d="M150 172L118 226" stroke="#2a2730" stroke-width="15" stroke-linecap="round"/><path d="M143 184l-9 16" stroke="#ff8a2a" stroke-width="4" stroke-linecap="round"/><circle cx="156" cy="154" r="24" fill="#a19ca8"/><path d="M137 146h38M133 156h45M138 167h36" stroke="#5d5863" stroke-width="3"/></g>',
   autre: '<g class="ins"><rect x="58" y="128" width="96" height="30" rx="9" fill="#a19ca8"/><rect x="58" y="138" width="96" height="10" fill="#5d5863"/><path d="M74 138v10M90 138v10M106 138v10M122 138v10M138 138v10" stroke="#121014" stroke-width="4"/></g>'};
-function tqsMus(k, col) {
-  return `<svg class="tqs-sv" viewBox="-40 -14 290 250" aria-hidden="true"><g transform="rotate(-10 100 214)"><path class="bo" d="${MEDI_BODY}" fill="${col}"/><g class="yo"><rect x="66" y="60" width="21" height="44" rx="10.500" fill="#121014"/><rect x="118" y="60" width="21" height="44" rx="10.500" fill="#121014"/></g><g class="yf" fill="none" stroke="#121014" stroke-width="10" stroke-linecap="round"><path d="M64 90Q76 72 88 90"/><path d="M117 90Q129 72 141 90"/></g><g class="yz" fill="none" stroke="#121014" stroke-width="10" stroke-linecap="round"><path d="M64 80Q76 96 88 80"/><path d="M117 80Q129 96 141 80"/></g></g>${TQS_INS[k] || TQS_INS.autre}</svg>`;
+function tqsMus(k, col, fx) {   // fx : ce qu'il porte quand sa piste a un son à elle (TQV_OB)
+  const O = (fx && TQV_OB[fx] || ['', '']).map(s => s.replace(/\$/g, MEDI_BODY));
+  return `<svg class="tqs-sv" viewBox="-40 -14 290 250" aria-hidden="true" style="--cc:${col}"><g transform="rotate(-10 100 214)">${O[0]}<path class="bo" d="${MEDI_BODY}" fill="${col}"/><g class="yo"><rect x="66" y="60" width="21" height="44" rx="10.500" fill="#121014"/><rect x="118" y="60" width="21" height="44" rx="10.500" fill="#121014"/></g><g class="yf" fill="none" stroke="#121014" stroke-width="10" stroke-linecap="round"><path d="M64 90Q76 72 88 90"/><path d="M117 90Q129 72 141 90"/></g><g class="yz" fill="none" stroke="#121014" stroke-width="10" stroke-linecap="round"><path d="M64 80Q76 96 88 80"/><path d="M117 80Q129 96 141 80"/></g>${O[1]}</g>${k === 'rien' ? '' : TQS_INS[k] || TQS_INS.autre}</svg>`;
 }
 const TQS_COL = ['#ff8a2a', '#b9a7ff', '#7fe0c0', '#ffd166'], TQS_K = ['gtr', 'riff', 'autre', 'autre'], TQS_VMAX = 4;
 const TQS_DO = [['', 'Tel quel'], ['leger', 'Chambre'], ['reseaux', 'Net'], ['salle', 'Scène']];
@@ -35255,16 +35267,22 @@ async function tqsLoad(mid, kind) {
 const tqsGoto = (v, t) => new Promise(r => { let z = 0; const ok = () => { if (!z) { z = 1; v.removeEventListener('seeked', ok); r(); } }; v.addEventListener('seeked', ok); setTimeout(ok, 700); v.currentTime = t; });
 async function tqsDur(v) { if (!isFinite(v.duration)) { await new Promise(r => { v.ondurationchange = () => { if (isFinite(v.duration)) r(); }; setTimeout(r, 1500); v.currentTime = 1e7; }); v.ondurationchange = null; } return isFinite(v.duration) ? v.duration : 0; }   // une vidéo filmée dans l'appli n'écrit pas sa durée
 async function tqsEl(mid) { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline', ''); v.src = await mediaURL(mid); await new Promise(r => { v.onloadeddata = r; v.onerror = r; setTimeout(r, 4000); }); return v; }
-const tqsKey = c => (TQS.net ? 'n' : '') + '|' + TQS.dose + '|' + c.rate;
-async function tqsPrep(c) {
-  const S = TQS.S[c.mid], k = tqsKey(c); if (S.v[k]) return; let b = S.buf, g = 1;
+const tqsKey = (c, t) => (TQS.net ? 'n' : '') + '|' + TQS.dose + '|' + c.rate + '|' + tqvFxK(t);
+function tqsPrep(c, t) { const S = TQS.S[c.mid], k = tqsKey(c, t); S.w = S.w || {}; return S.v[k] ? Promise.resolve() : S.w[k] = S.w[k] || tqsPrep1(c, t, S, k).finally(() => { delete S.w[k]; }); }   // vingt morceaux de la même prise : un seul calcul
+async function tqsPrep1(c, t, S, k) {
+  let b = S.buf, g = 1; const fk = tqvFxK(t), nf = (TQS.net ? 'n' : '') + fk, D = TQS.dose, rate = c.rate; S.F = S.F || {}; S.D = S.D || {};
   if (TQS.net) b = S.clean = S.clean || await tqsClean(S.buf);
-  if (TQS.dose) { const wk = 'w' + TQS.net + TQS.dose; if (!S[wk]) { const mid = TQS.net ? c.mid + '~n' : c.mid; recBuf[mid] = b; const M = await lsnMeasure({mid, a: 0, b: b.duration}, TQS.dose); let w = M.ok ? M.wet : b;
-      if (M.ok && w.duration < b.duration - .1) { const oc = new OfflineAudioContext(2, b.length, b.sampleRate), sr = oc.createBufferSource(), C = lsnChain(oc, LSN_DOSE[TQS.dose], false); sr.buffer = b; C.inp.gain.value = M.g0; sr.connect(C.inp); C.out.connect(oc.destination); sr.start(); w = await oc.startRendering(); }
-      S[wk] = {b: w, g: M.ok ? M.mk / M.dry : 1}; } b = S[wk].b; g = S[wk].g; }
-  if (c.rate !== 1) b = await tqsStretch(b, c.rate); S.v[k] = {b, g};
+  if (fk) { const w = S.F[nf] = S.F[nf] || await tqvSon(b, t, S, fk); b = w.b; g = w.g; }
+  if (D) { const wk = nf + '|' + D; if (!S.D[wk]) { const mid = nf ? c.mid + '~' + nf : c.mid; recBuf[mid] = b; const M = await lsnMeasure({mid, a: 0, b: b.duration}, D); let w = M.ok ? M.wet : b;
+      if (M.ok && w.duration < b.duration - .1) { const oc = new OfflineAudioContext(2, b.length, b.sampleRate), sr = oc.createBufferSource(), C = lsnChain(oc, LSN_DOSE[D], false); sr.buffer = b; C.inp.gain.value = M.g0; sr.connect(C.inp); C.out.connect(oc.destination); sr.start(); w = await oc.startRendering(); }
+      S.D[wk] = {b: w, g: M.ok ? M.mk / M.dry : 1}; if (nf) { delete recBuf[mid]; delete LSN.meas[mid + '|' + D]; } } b = S.D[wk].b; g *= S.D[wk].g; }
+  if (rate !== 1) b = await tqsStretch(b, rate); S.v[k] = {b, g};
 }
-const tqsReady = () => Promise.all(tqsCs().map(tqsPrep));
+async function tqsReady() {
+  await tqvEntend(); await Promise.all(TQS.T.flatMap(t => t.C.map(c => tqsPrep(c, t).catch(e => { if (e !== TQV_OLD) throw e; }))));
+  const K = {}, N = {}; TQS.T.forEach(t => t.C.forEach(c => { (K[c.mid] = K[c.mid] || new Set()).add(tqsKey(c, t)); (N[c.mid] = N[c.mid] || new Set()).add((TQS.net ? 'n' : '') + tqvFxK(t)); }));   // on ne garde que les sons utilisés : le reste se refait
+  Object.keys(TQS.S).forEach(id => { const S = TQS.S[id]; if (!K[id]) return; Object.keys(S.v).forEach(k => { if (!K[id].has(k)) delete S.v[k]; }); Object.keys(S.F || {}).forEach(k => { if (!N[id].has(k)) delete S.F[k]; }); Object.keys(S.D || {}).forEach(k => { if (!N[id].has(k.split('|')[0])) delete S.D[k]; }); });
+}
 const tqsPause = () => new Promise(r => setTimeout(r));
 async function tqsStretch(b, r) {   // plus lent ou plus vite sans changer la note (WSOLA) : on recolle des petits bouts là où l'onde se ressemble
   const n = b.length, m = Math.floor(n / r), W = 2048, H = 1024, Q = 480, out = audio().createBuffer(b.numberOfChannels, m, b.sampleRate), I = Array.from({length: b.numberOfChannels}, (_, i) => b.getChannelData(i)), O = I.map((_, i) => out.getChannelData(i)), d = I[0], w = Float32Array.from({length: W}, (_, i) => .5 - .5 * Math.cos(2 * Math.PI * i / W)); let last = 0;
@@ -35290,7 +35308,7 @@ function tqsMatch(c, r) {
 }
 
 /* ── annuler, rétablir ── */
-const tqsSnap = () => ({T: TQS.T.map(t => ({...t, fr: {...t.fr}, C: t.C.map(c => ({...c}))})), X: TQS.X.map(x => ({...x})), dose: TQS.dose, net: TQS.net, fmt: TQS.fmt, lay: TQS.lay});
+const tqsSnap = () => ({T: TQS.T.map(t => ({...t, fr: {...t.fr}, C: t.C.map(c => ({...c}))})), X: TQS.X.map(x => ({...x})), dose: TQS.dose, net: TQS.net, fmt: TQS.fmt, lay: TQS.lay, cle: TQS.cle});
 function tqsMark() { TQS.H.push(tqsSnap()); if (TQS.H.length > 60) TQS.H.shift(); TQS.R = []; TQS.dirty = true; }
 async function tqsUndo(red) { const a = red ? TQS.R : TQS.H, b = red ? TQS.H : TQS.R; if (!a.length || TQS.busy || TQS.rec) return; b.push(tqsSnap()); Object.assign(TQS, a.pop()); if (TQS.sel && !tqsSelO()) { TQS.sel = null; TQS.pan = ''; } await tqsReady(); tqsVidEls(); TQP.redo(); tqsDraw(); }
 const tqsSelO = () => !TQS.sel ? null : TQS.sel.x ? TQS.X.find(x => x.id === TQS.sel.x) : tqsC(TQS.sel.c);
@@ -35299,7 +35317,7 @@ async function tqsCh(play) { tqsEnd(); await tqsReady(); if (!TQS.s) return; tqs
 /* ── le lecteur du montage ── */
 const tqsVol = c => Math.pow(c.vol, 1.7);
 function tqsNode(ac, t, c, out, at, p) {
-  const w = TQS.S[c.mid].v[tqsKey(c)] || {b: TQS.S[c.mid].buf, g: 1}, R = tqsR(c), s = c.off - p, q = Math.max(0, -s), end = at + s + c.len; if (s + c.len <= .01) return null;
+  const w = TQS.S[c.mid].v[tqsKey(c, t)] || {b: TQS.S[c.mid].buf, g: 1}, R = tqsR(c), s = c.off - p, q = Math.max(0, -s), end = at + s + c.len; if (s + c.len <= .01) return null;
   const src = ac.createBufferSource(), f = ac.createGain(), g0 = ac.createGain(), g = ac.createGain(), pn = ac.createStereoPanner(), st = at + Math.max(0, s), fi = c.fi ? Math.min(2, c.len / 2) : .006, fo = c.fo ? Math.min(2.5, c.len / 2) : .012, T0 = at + s, F = f.gain;
   src.buffer = w.b; g0.gain.value = w.g * (w.b.numberOfChannels > 1 ? 1 : 1.414); g.gain.value = t.mu ? 0 : tqsVol(c); pn.pan.value = c.pan * .8;
   F.setValueAtTime(Math.min(1, q / fi), st); if (q < fi) F.linearRampToValueAtTime(1, T0 + fi); F.setValueAtTime(q > c.len - fo ? Math.max(0, (c.len - q) / fo) : 1, Math.max(st + .001, end - fo)); F.linearRampToValueAtTime(0, Math.max(st + .002, end));
@@ -35354,6 +35372,7 @@ function tqsPic() { const c = tqsQ('.tqs-cv'); if (!c) return; const [W, H] = TQ
 const TQS_SP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="fi" d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="so" d="M15.500 9a4.200 4.200 0 010 6M18 6.500a7.800 7.800 0 010 11"/><path class="si" d="M16 9.500l5 5M21 9.500l-5 5"/></svg>';
 const TQS_PK = (x, y, s, r) => `<path class="md" transform="translate(${x} ${y}) rotate(${r || 14}) scale(${s})" d="M100 214C88 214 20 128 15 78C10 32 48 8 100 8C152 8 190 32 185 78C180 128 112 214 100 214Z"/>`;
 const TQS_I = {   // un trait craie, une seule chose en orange : celle qui bouge
+  ton: '<path d="M4 10v4M8 7.500v9M12 4.500v15"/><path class="or" d="M16 9v6M20 11v2"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0013 0M12 18v3"/>', guit: '<path d="M20.500 3.500l-7.300 7.300M18.500 2.800l2.700 2.700"/><path d="M13.600 10.400c-1.500-1.500-3.600-1.600-4.600-.3-.6.900-1.200 1.300-2.300 1.500-3 .5-4.300 3.600-2 6.700 2.700 3 6.500 2.300 7.100-.8.200-1.100.6-1.700 1.500-2.300 1.400-1 1.700-3.400.3-4.800z"/><circle cx="9.800" cy="14.200" r="1"/>',
   studio: '<path stroke-width="3.400" d="M4 7h7.500M9.500 12.500H20M4 18h9"/>' + TQS_PK(14.700, 2.200, .031), rec: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0013 0M12 18v3"/><circle class="md" cx="12" cy="8" r="1.700"/>', txt: '<path d="M5 7.500V5h14v2.500M12 5v14M9.500 19h5"/><path class="or" d="M18.500 13v6"/>',
   cad: '<path d="M8 4H6a2 2 0 00-2 2v2M16 4h2a2 2 0 012 2v2M8 20H6a2 2 0 01-2-2v-2M16 20h2a2 2 0 002-2v-2"/>' + TQS_PK(8, 7.800, .040), son: '<path d="M5 4v7M5 16v4M12 4v3M12 12v8M19 4v9M19 18v2"/><path class="or" stroke-width="2.600" d="M3 13.500h4M10 9.500h4M17 15.500h4"/>', cut: '<path d="M9 7H6a2 2 0 00-2 2v6a2 2 0 002 2h3M15 7h3a2 2 0 012 2v6a2 2 0 01-2 2h-3"/><path class="or" d="M12 3.500v17"/>',
   vol: '<path class="fi" d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="or" d="M15.500 9a4.200 4.200 0 010 6M18 6.500a7.800 7.800 0 010 11"/>', vit: '<path d="M4.500 17.500a8.500 8.500 0 1115 0"/><path class="or" d="M12 14l4-5"/><circle class="md" cx="12" cy="14" r="1.800"/>', cal: '<path d="M8 6.500h12M8 17.500h7"/><rect x="8" y="4" width="12" height="5" rx="1.500"/><rect x="8" y="15" width="8" height="5" rx="1.500"/><path class="or" d="M4.500 3v18"/>', cop: '<rect x="4" y="4" width="11" height="11" rx="2.500"/><path d="M19 9.500a2 2 0 011 1.700V18a2 2 0 01-2 2h-6.800a2 2 0 01-1.700-1"/><path class="or" d="M9.500 7.200v4.600M7.200 9.500h4.600"/>',
@@ -35393,7 +35412,7 @@ function tqsDraw() {   // la règle, les textes, les pistes, puis la rangée du 
   tqsQ('.tqs-hd small').innerHTML = vis ? `${fpI('cam')}Ça donnera une prise vidéo` : `${fpI('mic')}Ça donnera une prise audio`; tqsQ('.tqs-v').classList.toggle('no', !vis); const sel = TQS.sel || {};
   tqsQ('.tqs-ru .tqs-in').innerHTML = Array.from({length: Math.floor(TQS.len / st + .01) + 1}, (_, i) => `<i style="left:${tqsPct(i * st)}%"${i * st / (VL * TQS.z) > .95 ? ' class="z"' : ''}>${st < 1 ? String((i * st).toFixed(1)).replace('.', ',') : fpDur(i * st)}</i>`).join('');
   h.innerHTML = (TQS.X.length ? `<div class="tqs-t tx"><span class="tqs-m">${tqsI('txt')}</span><div class="tqs-ln"><div class="tqs-in">${TQS.X.map(x => `<div class="tqs-c x${sel.x === x.id ? ' sel' : ''}" data-x="${x.id}" role="button" tabindex="0" aria-label="Texte : ${esc(x.tx)}" style="left:${tqsPct(x.off)}%;width:${tqsPct(x.len)}%"><b>${esc(x.tx.replace(/\n/g, ' '))}</b><i class="tqs-h l"></i><i class="tqs-h r"></i></div>`).join('')}</div></div></div>` : '')
-    + TQS.T.map((t, i) => `<div class="tqs-t${t.mu ? ' mu' : ''}${t.hide ? ' hi' : ''}" data-i="${i}" style="--c:${t.col}"><button type="button" class="tqs-m" onclick="tqsMute(${i})" aria-pressed="${t.mu}" aria-label="${t.mu ? 'Remettre le son de' : 'Couper le son de'} ${esc(t.n)}">${tqsMus(t.k, t.col)}<span>${TQS_SP}</span></button><div class="tqs-ln"><div class="tqs-in">${t.C.map(c => `<div class="tqs-c${c.kind === 'video' ? ' v' : ''}${sel.c === c.id ? ' sel' : ''}" data-c="${c.id}" role="button" tabindex="0" aria-pressed="${sel.c === c.id}" aria-label="${esc(c.n)}" style="left:${tqsPct(c.off)}%;width:${tqsPct(c.len)}%">${tqsClip(c)}</div>`).join('')}${tqsGaps(t)}</div></div></div>`).join('')
+    + TQS.T.map((t, i) => `<div class="tqs-t${t.mu ? ' mu' : ''}${t.hide ? ' hi' : ''}" data-i="${i}" style="--c:${t.col}"><button type="button" class="tqs-m" onclick="tqsMute(${i})" aria-pressed="${t.mu}" aria-label="${t.mu ? 'Remettre le son de' : 'Couper le son de'} ${esc(t.n)}">${tqsMus(t.k, t.col, t.fx && t.fx.k)}<span>${TQS_SP}</span></button><div class="tqs-ln"><div class="tqs-in">${t.C.map(c => `<div class="tqs-c${c.kind === 'video' ? ' v' : ''}${sel.c === c.id ? ' sel' : ''}" data-c="${c.id}" role="button" tabindex="0" aria-pressed="${sel.c === c.id}" aria-label="${esc(c.n)}" style="left:${tqsPct(c.off)}%;width:${tqsPct(c.len)}%">${tqsClip(c)}</div>`).join('')}${tqsGaps(t)}</div></div></div>`).join('')
     + (R && R.st !== 'fin' ? `<div class="tqs-t rec" style="--c:${R.col}"><span class="tqs-m">${tqsMus('voix', R.col)}</span><div class="tqs-ln"><svg preserveAspectRatio="none"><path/></svg><p>${R.st === 'pret' ? 'Touche le rond, je compte 4 temps' : ''}</p></div></div>` : !R && !TQS.busy ? '<button type="button" class="tqs-ad" onclick="tqsMore()"><i aria-hidden="true">+</i>Ajouter une piste</button>' : '');
   tqsQ('.tqs-tl').classList.toggle('ad', !!tqsQ('.tqs-ad')); tqsBar(); tqsVue(); tqsPaint();
 }
@@ -35417,7 +35436,7 @@ function tqsPaint() {
 function tqsGo() { if (!TQS.rec) TQP.on ? TQP.pause() : TQP.play(); }
 
 /* ── la rangée du bas : elle change selon ce qu'on touche ── */
-const TQS_OUT = {rien: [['rec', 'M’enregistrer', 'tqsRecNew()'], ['txt', 'Texte', 'tqsTxt()'], ['cad', 'Cadre', "tqsPan('cad')"], ['son', 'Son', "tqsPan('son')"], ['tmp', 'Tempo', "tqsPan('tmp')"]], c: [['cut', 'Couper', 'tqsCut()'], ['vol', 'Volume', "tqsPan('vol')"], ['vit', 'Vitesse', "tqsPan('vit')"], ['cal', 'Caler', "tqsPan('cal')"], ['cop', 'Copier', 'tqsCopy()'], ['del', 'Retirer', 'tqsDel()']], x: [['ed', 'Modifier', "tqsPan('txt')"], ['cop', 'Copier', 'tqsCopy()'], ['del', 'Retirer', 'tqsDel()']]};
+const TQS_OUT = {rien: [['rec', 'M’enregistrer', 'tqsRecNew()'], ['txt', 'Texte', 'tqsTxt()'], ['cad', 'Cadre', "tqsPan('cad')"], ['son', 'Son', "tqsPan('son')"], ['tmp', 'Tempo', "tqsPan('tmp')"]], c: [['ton', 'Son', "tqsPan('ton')"], ['cut', 'Couper', 'tqsCut()'], ['vol', 'Volume', "tqsPan('vol')"], ['vit', 'Vitesse', "tqsPan('vit')"], ['cal', 'Caler', "tqsPan('cal')"], ['cop', 'Copier', 'tqsCopy()'], ['del', 'Retirer', 'tqsDel()']], x: [['ed', 'Modifier', "tqsPan('txt')"], ['cop', 'Copier', 'tqsCopy()'], ['del', 'Retirer', 'tqsDel()']]};
 function tqsPan(k) { TQS.pan = k; if (k === 'cad') { TQS.sel = null; if (TQP.on) TQP.pause(); const v = tqsNow(TQP.t); TQS.cell = v.length === 1 ? v[0].t.id : null; tqsDraw(); } else { if (!k) TQS.cell = null; tqsBar(); tqsPaint(); } }
 function tqsBar() {
   const h = tqsQ('.tqs-sg'); if (!h) return; const U = tqsQ('.un'), D = tqsQ('.tqs-ib.re'); U.disabled = !TQS.H.length || !!TQS.rec; D.disabled = !TQS.R.length || !!TQS.rec; const w = tqsQ('.tqs-pl'), R = TQS.rec, rb = w.querySelector('.tqs-rb'), rg = R && R.st !== 'fin'; w.classList.toggle('rec', !!rg);
@@ -35428,6 +35447,7 @@ function tqsBar() {
   else if (R) { a = '<p class="cp">Écoute-la. Tu la gardes ?</p>'; b = '<button type="button" class="tqs-bt2" onclick="tqsRecRe()">Refaire</button><button type="button" class="tqs-bt2 cr" onclick="tqsRecOk()">Terminé</button>'; }
   else if (k === 'prop') { a = `<p class="cp md">${flrMi(30, 'mkm')}<span>J’entends la même chose que dans « ${esc(TQS.prop.n)} ». Je les cale ?</span></p>`; b = `<button type="button" class="tqs-bt2" onclick="tqsProp(0)">Non</button><button type="button" class="tqs-bt2 cr" onclick="tqsProp(1)">Oui, avec ce son-là</button>`; }
   else if (k === 'garde') { a = `<p class="cp md">${flrMi(30, 'mkm')}<span>Tu avais déjà « ${esc(TQS.from.name)} ».</span></p>`; b = `<button type="button" class="tqs-bt2" onclick="tqsKeep(1)">La remplacer</button><button type="button" class="tqs-bt2 cr" onclick="tqsKeep(2)">En faire une autre</button>`; }
+  else if ((k === 'ton' || k === 'cle') && o && TQS.sel.c) [a, b] = tqvBar(k, tqsTof(o.id));
   else if (k === 'vol' && o) { a = `${tqsSl('vol', Math.round(o.vol * 100), 0, 200, 'Volume', 100)}<em class="tqs-nb">${Math.round(o.vol * 100)} %</em>${TQS_OK}`; b = `${tqsTg(o.fi, 'Début doux', "tqsTgl('fi')")}${tqsTg(o.fo, 'Fin douce', "tqsTgl('fo')")}${tqsSeg([['', 'G', 'À gauche'], ['', 'Milieu'], ['', 'D', 'À droite']], o.pan < 0 ? 0 : o.pan > 0 ? 2 : 1, 'tqsPn', 'De quel côté').replace('tqs-s"', 'tqs-s lr"')}`; }
   else if (k === 'vit' && o) { a = `<p class="cp">La note ne change pas.</p>${TQS_OK}`; b = tqsSeg(TQS_VIT.map(v => ['', '×' + String(v).replace('.', ',')]), TQS_VIT.indexOf(o.rate), 'tqsVt', 'Vitesse'); }
   else if (k === 'cal' && o) { a = `<button type="button" class="tqs-bt2 cr" onclick="tqsCal()">${flrMi(26, 'mkm')}Médi, cale-la</button>${TQS_OK}`; b = '<button type="button" class="tqs-bt2" onclick="tqsNud(-1)">‹ Un poil plus tôt</button><button type="button" class="tqs-bt2" onclick="tqsNud(1)">Un poil plus tard ›</button>'; }
@@ -35435,17 +35455,17 @@ function tqsBar() {
   else if (k === 'son') { a = tqsSeg(TQS_DO, TQS_DO.findIndex(d => d[0] === TQS.dose), 'tqsDose', 'Où ça joue') + TQS_OK; b = tqsTg(TQS.net, 'Enlever le souffle', 'tqsNet()') + '<p class="cp r">Pour tout le montage</p>'; }
   else if (k === 'tmp') { a = `<div class="tqs-bp"><button type="button" onclick="tqsBpm(-1)" aria-label="Moins vite">−</button><b>${TQS.bpm}</b><button type="button" onclick="tqsBpm(1)" aria-label="Plus vite">+</button></div><p class="cp">Le tempo de la fiche</p>${TQS_OK}`; b = tqsTg(TQS.clic, 'Entendre le clic', 'TQS.clic=!TQS.clic;TQP.bt=Math.ceil(TQP.t/tqsBt());tqsBar()') + tqsTg(TQS.aim, 'Coller aux temps', 'TQS.aim=!TQS.aim;tqsBar()'); }
   else if (k === 'cad') { const F = Object.keys(TQS_FMT), n = tqsNow(TQP.t).length, L = TQS_LAY[n] || [], c = TQS.T.find(t => t.id === TQS.cell); a = tqsSeg(F.map(f => ['', `<span class="tqs-fr ${f}"></span>${TQS_FMT[f][2]}`]), F.indexOf(tqsFmt()), 'tqsFm', 'La forme de la vidéo') + TQS_OK; b = c ? `<span class="tqs-lb">Zoom</span>${tqsSl('zoo', Math.round(c.fr.z * 100), 100, 300, 'Zoom de cette image')}${`<button type="button" class="tqs-an" onclick="tqsHide('${c.id}')">Cacher</button>`}` : (n > 1 ? tqsSeg(L.map(l => ['', tqsLI(n, l), {cote: 'Côte à côte', pile: 'L’une sur l’autre', coin: 'La petite dans un coin', une: 'Une grande, deux petites', quatre: 'En quatre'}[l]]), L.indexOf(tqsLay(n)), 'tqsLy', 'Comment ranger les images') : '<p class="cp"></p>') + (TQS.T.some(t => t.hide) ? '<button type="button" class="tqs-an" onclick="tqsHide()">Remettre l’image</button>' : ''); }
-  if (a) { h.className = 'tqs-sg pan'; h.innerHTML = `<div class="ra">${a}</div><div class="rb2">${b}</div>`; tqsSlB(h); return; }
+  if (a) { h.className = 'tqs-sg pan'; h.innerHTML = `<div class="ra">${a}</div><div class="rb2">${b}</div>`; tqsSlB(h); tqvVoir(); return; }
   const kind = !o ? 'rien' : TQS.sel.x ? 'x' : 'c', l = TQS_OUT[kind].filter(x => V.length || (x[0] !== 'cad' && x[0] !== 'txt') || (x[0] === 'cad' && TQS.T.some(t => t.hide)));
   h.className = 'tqs-sg'; h.innerHTML = `<div class="tqs-os">${o ? `<button type="button" class="tqs-bk" onclick="tqsSel(null)" aria-label="Revenir aux outils du montage">${TQS_BK}</button>` : ''}${l.map(([i, n, f]) => `<button type="button" class="tqs-o" data-o="${i}" onclick="${f}">${i === 'tmp' ? COF_MET() : tqsI(i)}<span>${n}</span></button>`).join('')}</div>`;
 }
 const tqsLI = (n, l) => { const c = tqsCells(n, l, 24, 24, 2); return `<svg class="tqs-li" viewBox="0 0 24 24" aria-hidden="true">${c.map(([x, y, w, h, r]) => `<rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="${h - 2}" rx="2"${r ? ' class="c"' : ''}/>`).join('')}</svg>`; };
-function tqsSlB(h) { h.querySelectorAll('.tqs-sl').forEach(s => { const mn = +s.getAttribute('aria-valuemin'), mx = +s.getAttribute('aria-valuemax'), k = s.dataset.k; let on = 0; const set = v => { v = Math.max(mn, Math.min(mx, v)); if (mn === 0 && Math.abs(v - 100) < 6) v = 100; s.style.setProperty('--x', (v - mn) / (mx - mn)); s.setAttribute('aria-valuenow', Math.round(v)); if (k === 'vol') { const c = tqsSelO(); c.vol = v / 100; h.querySelector('.tqs-nb').textContent = Math.round(v) + ' %'; const n = TQP.N.get(c.id); if (n && !tqsTof(c.id).mu) n.g.gain.setTargetAtTime(tqsVol(c), audio().currentTime, .02); tqsRe(c); } else { const t = TQS.T.find(t => t.id === TQS.cell); if (t) { t.fr.z = v / 100; tqsPic(); } } }, at = e => { const r = s.getBoundingClientRect(); set(mn + (e.clientX - r.left - 12) / (r.width - 24) * (mx - mn)); };
-  s.addEventListener('pointerdown', e => { on = 1; tqsMark(); s.setPointerCapture(e.pointerId); at(e); }); s.addEventListener('pointermove', e => { if (on) at(e); }); const up = () => { if (on) { on = 0; tqsQ('.un').disabled = false; } }; s.addEventListener('pointerup', up); s.addEventListener('pointercancel', up); s.addEventListener('keydown', e => { if (/^Arrow/.test(e.key)) { e.preventDefault(); tqsMark(); set(+s.getAttribute('aria-valuenow') + (/Left|Down/.test(e.key) ? -10 : 10)); } }); }); }
+function tqsSlB(h) { h.querySelectorAll('.tqs-sl').forEach(s => { const mn = +s.getAttribute('aria-valuemin'), mx = +s.getAttribute('aria-valuemax'), k = s.dataset.k; let on = 0, dt = 0; const set = v => { v = Math.max(mn, Math.min(mx, v)); if (mn === 0 && Math.abs(v - 100) < 6) v = 100; s.style.setProperty('--x', (v - mn) / (mx - mn)); s.setAttribute('aria-valuenow', Math.round(v)); if (k === 'vol') { const c = tqsSelO(); c.vol = v / 100; h.querySelector('.tqs-nb').textContent = Math.round(v) + ' %'; const n = TQP.N.get(c.id); if (n && !tqsTof(c.id).mu) n.g.gain.setTargetAtTime(tqsVol(c), audio().currentTime, .02); tqsRe(c); } else if (k === 'dos') { clearTimeout(dt); if (!on) dt = setTimeout(() => tqvDose(Math.round(v)), 300); } else { const t = TQS.T.find(t => t.id === TQS.cell); if (t) { t.fr.z = v / 100; tqsPic(); } } }, at = e => { const r = s.getBoundingClientRect(); set(mn + (e.clientX - r.left - 12) / (r.width - 24) * (mx - mn)); };
+  s.addEventListener('pointerdown', e => { on = 1; tqsMark(); s.setPointerCapture(e.pointerId); at(e); }); s.addEventListener('pointermove', e => { if (on) at(e); }); const up = () => { if (on) { on = 0; tqsQ('.un').disabled = false; if (k === 'dos') tqvDose(+s.getAttribute('aria-valuenow')); } }; s.addEventListener('pointerup', up); s.addEventListener('pointercancel', up); s.addEventListener('keydown', e => { if (/^Arrow/.test(e.key)) { e.preventDefault(); tqsMark(); set(+s.getAttribute('aria-valuenow') + (/Left|Down/.test(e.key) ? -10 : 10)); } }); }); }
 const tqsRe = c => { const n = tqsQ(`[data-c="${c.id}"]`); if (n) n.innerHTML = tqsClip(c); };
 
 /* ── les outils ── */
-function tqsSel(s) { TQS.sel = s; if (!['cad', 'son', 'tmp'].includes(TQS.pan) || s) { if (!(s && s.c && ['vol', 'vit', 'cal'].includes(TQS.pan))) TQS.pan = ''; } document.querySelectorAll('#tqs .tqs-c').forEach(e => { const on = !!s && (e.dataset.c ? e.dataset.c === s.c : e.dataset.x === s.x); e.classList.toggle('sel', on); if (e.dataset.c) e.setAttribute('aria-pressed', on); }); tqsBar(); tqsPaint(); }
+function tqsSel(s) { TQS.sel = s; if (!['cad', 'son', 'tmp'].includes(TQS.pan) || s) { if (!(s && s.c && ['ton', 'cle', 'vol', 'vit', 'cal'].includes(TQS.pan))) TQS.pan = ''; } document.querySelectorAll('#tqs .tqs-c').forEach(e => { const on = !!s && (e.dataset.c ? e.dataset.c === s.c : e.dataset.x === s.x); e.classList.toggle('sel', on); if (e.dataset.c) e.setAttribute('aria-pressed', on); }); tqsBar(); tqsPaint(); }
 function tqsMute(i) { const t = TQS.T[i]; tqsMark(); t.mu = !t.mu; t.C.forEach(c => { const n = TQP.N.get(c.id); if (n) n.g.gain.setTargetAtTime(t.mu ? 0 : tqsVol(c), audio().currentTime, .02); }); vibre('cocher'); const r = tqsQ(`.tqs-t[data-i="${i}"]`), b = r.querySelector('.tqs-m'); r.classList.toggle('mu', t.mu); b.setAttribute('aria-pressed', t.mu); b.setAttribute('aria-label', (t.mu ? 'Remettre le son de ' : 'Couper le son de ') + t.n); tqsBar(); tqsPaint(); }
 function tqsCut() {   // à l'endroit de la barre orange
   const c = tqsSelO(), t = tqsTof(c.id), q = TQP.t - c.off; if (q < .1 || q > c.len - .1) return toast('Mets la barre orange là où tu veux couper.'); tqsMark(); const d = {...c, id: tqsId(), off: c.off + q, len: c.len - q, fi: false}; if (tqsLoop(c)) d.ph = (c.ph + q * c.rate) % (c.E - c.la); else { d.la = c.la + c.ph + q * c.rate; d.ph = 0; } c.len = q; c.fo = false; t.C.push(d); TQS.sel = {c: d.id}; vibre('cocher'); tqsCh();
@@ -35505,18 +35525,18 @@ function tqsPicBind(cv) {   // sur l'image : on déplace un texte ; dans « Cadr
 document.addEventListener('keydown', e => { if (!$('tqs') || TQS.vue || !TQS.s || TQS.busy || $('pls') || /INPUT|TEXTAREA/.test(e.target.tagName) || document.querySelector('#rq-ask.on')) return; const k = e.key.toLowerCase(); if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); tqsUndo(e.shiftKey); } else if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); tqsUndo(1); } else if (k === ' ' && !e.target.closest('button')) { e.preventDefault(); tqsGo(); } else if (TQS.sel && !TQS.rec && (k === 'delete' || k === 'backspace')) tqsDel(); else if (TQS.sel && TQS.sel.c && k === 's') tqsCut(); });
 
 /* ── ouvrir, fermer : on ne perd jamais rien, le montage en cours attend dans la fiche (s.stu) ── */
-const tqsRec = () => ({v: 2, nom: TQS.nom, dose: TQS.dose, net: TQS.net, fmt: TQS.fmt, lay: TQS.lay, bpm: TQS.bpm, T: tqsSnap().T, X: tqsSnap().X});
+const tqsRec = () => ({v: 2, nom: TQS.nom, dose: TQS.dose, net: TQS.net, fmt: TQS.fmt, lay: TQS.lay, bpm: TQS.bpm, cle: TQS.cle, T: tqsSnap().T, X: tqsSnap().X});
 // une recette peut venir d'une sauvegarde ou d'un autre téléphone : on n'en garde que ce qu'on connaît
 function tqsLire(r) {
   const N = (v, d, a, b) => { v = +v; return isFinite(v) ? Math.max(a, Math.min(b, v)) : d; }, I = v => typeof v === 'string' && /^[\w-]{1,80}$/.test(v), A = v => Array.isArray(v) ? v : [], S = (v, n) => String(v == null ? '' : v).slice(0, n); if (!r || typeof r !== 'object') return null;
-  const T = A(r.T).slice(0, 40).filter(t => t && t.fr).map((t, i) => ({id: I(t.id) ? t.id : tqsId(), k: Object.hasOwn(TQS_INS, t.k) ? t.k : 'autre', n: S(t.n, 60), col: TQS_COL.includes(t.col) ? t.col : TQS_COL[i % 4], mu: !!t.mu, hide: !!t.hide, fr: {z: N(t.fr.z, 1, 1, 3), x: N(t.fr.x, 0, -1, 1), y: N(t.fr.y, 0, -1, 1)},
+  const T = A(r.T).slice(0, 40).filter(t => t && t.fr).map((t, i) => ({id: I(t.id) ? t.id : tqsId(), k: Object.hasOwn(TQS_INS, t.k) ? t.k : 'autre', n: S(t.n, 60), col: TQS_COL.includes(t.col) ? t.col : TQS_COL[i % 4], fx: t.fx && Object.hasOwn(TQV_COUL, t.fx.k) ? {k: t.fx.k, d: Math.round(N(t.fx.d, 60, 10, 100))} : null, mu: !!t.mu, hide: !!t.hide, fr: {z: N(t.fr.z, 1, 1, 3), x: N(t.fr.x, 0, -1, 1), y: N(t.fr.y, 0, -1, 1)},
     C: A(t.C).slice(0, 300).filter(c => c && I(c.mid) && +c.E > +c.la && +c.len > 0).map(c => ({id: I(c.id) ? c.id : tqsId(), mid: c.mid, kind: c.kind === 'video' ? 'video' : 'audio', n: S(c.n, 60), la: N(c.la, 0, 0, 36e3), E: N(c.E, 1, 0, 36e3), ph: N(c.ph, 0, 0, 36e3), off: N(c.off, 0, 0, 7200), len: N(c.len, 1, .05, 7200), rate: TQS_VIT.includes(+c.rate) ? +c.rate : 1, vol: N(c.vol, 1, 0, 2), fi: !!c.fi, fo: !!c.fo, pan: N(c.pan, 0, -1, 1)}))})).filter(t => t.C.length);
-  return {nom: S(r.nom, 60) || '', dose: TQS_DO.some(d => d[0] === r.dose) ? r.dose : '', net: !!r.net, fmt: Object.hasOwn(TQS_FMT, r.fmt) ? r.fmt : '', lay: S(r.lay, 8), bpm: N(r.bpm, 90, 40, 240), from: I(r.from) ? r.from : null, T, X: A(r.X).slice(0, 60).filter(Boolean).map(x => ({id: I(x.id) ? x.id : tqsId(), off: N(x.off, 0, 0, 36e3), len: N(x.len, 2, .1, 36e3), tx: S(x.tx, 80), st: TQS_TX.some(k => k[0] === x.st) ? x.st : 'grand', x: N(x.x, .5, 0, 1), y: N(x.y, .2, 0, 1)}))};
+  return {nom: S(r.nom, 60) || '', dose: TQS_DO.some(d => d[0] === r.dose) ? r.dose : '', net: !!r.net, fmt: Object.hasOwn(TQS_FMT, r.fmt) ? r.fmt : '', lay: S(r.lay, 8), bpm: N(r.bpm, 90, 40, 240), cle: r.cle && Object.hasOwn(TQV_G, r.cle.m) ? {r: Math.round(N(r.cle.r, 0, 0, 11)), m: r.cle.m} : null, from: I(r.from) ? r.from : null, T, X: A(r.X).slice(0, 60).filter(Boolean).map(x => ({id: I(x.id) ? x.id : tqsId(), off: N(x.off, 0, 0, 36e3), len: N(x.len, 2, .1, 36e3), tx: S(x.tx, 80), st: TQS_TX.some(k => k[0] === x.st) ? x.st : 'grand', x: N(x.x, .5, 0, 1), y: N(x.y, .2, 0, 1)}))};
 }
 // rend le nombre de morceaux dont la prise n'est pas sur ce téléphone
-async function tqsPutBack(r) { let nb = 0; for (const c of r.T.flatMap(t => t.C)) if (!await tqsLoad(c.mid, c.kind)) { c.mort = 1; nb++; } if (!TQS.s) return nb; Object.assign(TQS, {nom: r.nom && !PR_OLD.test(r.nom) ? r.nom : TQS.nom0, dose: r.dose, net: r.net, fmt: r.fmt, lay: r.lay, bpm: r.bpm, T: r.T.map(t => ({...t, fr: {...t.fr}, C: t.C.filter(c => !c.mort).map(c => ({...c}))})).filter(t => t.C.length), X: r.X.map(x => ({...x}))}); tqsEnd(); await tqsReady(); return nb; }
+async function tqsPutBack(r) { let nb = 0; for (const c of r.T.flatMap(t => t.C)) if (!await tqsLoad(c.mid, c.kind)) { c.mort = 1; nb++; } if (!TQS.s) return nb; Object.assign(TQS, {nom: r.nom && !PR_OLD.test(r.nom) ? r.nom : TQS.nom0, dose: r.dose, net: r.net, fmt: r.fmt, lay: r.lay, bpm: r.bpm, cle: r.cle, T: r.T.map(t => ({...t, fr: {...t.fr}, C: t.C.filter(c => !c.mort).map(c => ({...c}))})).filter(t => t.C.length), X: r.X.map(x => ({...x}))}); tqsEnd(); await tqsReady(); return nb; }
 async function tqsOpen(ms) {   // ms : une prise déjà ouverte ; sinon on choisit d'abord
-  const sh = curView === 'ed' ? draft : cur; if (!sh || sh._ko || $('tqs')) return; if (!window.OfflineAudioContext) return toast('Le studio ne marche pas sur ce navigateur.', true); if ($('fp-pop')) fpPopClose(); stopPlay(); Object.assign(TQS, {s: sh, T: [], X: [], S: {}, V: new Map(), VK: new Map(), mem: new Map(), lourd: 0, sel: null, pan: '', vue: '', dose: '', net: false, fmt: '', lay: '', clic: false, aim: true, nom: prNeuf(sh, {mix: 1}), nom0: prNeuf(sh, {mix: 1}), from: null, dirty: false, rec: null, pk: [], hors: false, len: 2, busy: 0, z: 1, v0: 0, H: [], R: [], bpm: sh.bpm || 90, cell: null, prop: null}); TQP.p = 0; TQP.on = false;
+  const sh = curView === 'ed' ? draft : cur; if (!sh || sh._ko || $('tqs')) return; if (!window.OfflineAudioContext) return toast('Le studio ne marche pas sur ce navigateur.', true); if ($('fp-pop')) fpPopClose(); stopPlay(); Object.assign(TQS, {s: sh, T: [], X: [], S: {}, V: new Map(), VK: new Map(), mem: new Map(), lourd: 0, sel: null, pan: '', vue: '', dose: '', net: false, fmt: '', lay: '', clic: false, aim: true, nom: prNeuf(sh, {mix: 1}), nom0: prNeuf(sh, {mix: 1}), from: null, dirty: false, rec: null, pk: [], hors: false, len: 2, busy: 0, z: 1, v0: 0, H: [], R: [], bpm: sh.bpm || 90, cell: null, prop: null, cle: null, tonA: null, tonS: null, fxW: null, fxSc: null}); TQP.p = 0; TQP.on = false;
   const o = document.createElement('div'); o.id = 'tqs'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Studio'); o.innerHTML = '<div class="tqs-dim" onclick="tqsX()"></div><div class="tqs-box"></div>'; document.body.appendChild(o); document.body.classList.add('dp-lock'); requestAnimationFrame(() => o.classList.add('on')); mes('studio', ms ? 'prise' : 'fiche'); wakeSync();
   if (!ms) return tqsPick(); tqsQ('.tqs-box').innerHTML = '<i class="tqs-gr"></i><p class="tqs-at">Un instant…</p>'; const m = ms[0], r = m.mix && tqsLire(m.mix); if (r && r.T.length) { const nb = await tqsPutBack(r); if (TQS.s !== sh) return; if (TQS.T.length) { TQS.from = m; TQS.nom = m.name; if (m.auto) TQS.nom0 = m.name; tqsMain(); if (nb) toast(TQS_MQ); return; } Object.assign(TQS, {X: [], dose: '', net: false, fmt: '', lay: '', nom: TQS.nom0}); } tqsAdd(ms);
 }
@@ -35527,11 +35547,11 @@ async function tqsSaveS() { const s = TQS.s; if (cofIsBox(s)) { cofSave(); LS.se
 const tqsStu = () => { TQS.s.stu = {...tqsRec(), from: TQS.from && TQS.from.id}; return tqsSaveS(); };
 function tqsClose() {
   if (TQS.dirty && TQS.T.length) { tqsStu().then(ok => { if (ok) toast('Je garde ton montage comme il est. Il t’attend dans « Studio ».'); }); }
-  if (TQS.rec) tqsOff(TQS.rec); TQS.rec = null; TQP.on = false; TQP.cut(); TQS.V.forEach(e => { e.mort = 1; tqsVX(e); }); Object.keys(TQS.S).forEach(id => { const S = TQS.S[id]; delete recBuf[id + '~n']; if (S.el) { tqsVX(S); delete recBuf[id]; } }); if (PLS.rem && PLS.rem.s === TQS.s.id) PLS.rem = null; TQS.mem.clear(); TQS.V = new Map(); TQS.VK = new Map(); TQS.S = {}; TQS.T = []; TQS.X = []; TQS.H = []; TQS.R = []; TQS.s = null; const o = $('tqs'); if (!o) return; o.classList.remove('on'); o.id = 'tqs-out'; document.body.classList.remove('dp-lock'); setTimeout(() => o.remove(), 260); setTimeout(wakeSync, 0);
+  if (TQS.rec) tqsOff(TQS.rec); TQS.rec = null; TQP.on = false; TQP.cut(); TQS.V.forEach(e => { e.mort = 1; tqsVX(e); }); Object.keys(TQS.S).forEach(id => { const S = TQS.S[id]; if (S.el) { tqsVX(S); delete recBuf[id]; } }); if (PLS.rem && PLS.rem.s === TQS.s.id) PLS.rem = null; TQS.mem.clear(); TQS.V = new Map(); TQS.VK = new Map(); TQS.S = {}; TQS.T = []; TQS.X = []; TQS.H = []; TQS.R = []; TQS.s = null; const o = $('tqs'); if (!o) return; o.classList.remove('on'); o.id = 'tqs-out'; document.body.classList.remove('dp-lock'); setTimeout(() => o.remove(), 260); setTimeout(wakeSync, 0);
 }
 function tqsX() { if (TQS.busy) return; if (TQS.vue === 'pick' && TQS.T.length) return tqsMain(); const R = TQS.rec; if (R) { if (R.st === 'fin') return R.t ? tqsRecOk() : undefined; if (R.st !== 'rec') return tqsRecX();
     rqAsk(() => { if (TQS.rec === R && R.st === 'rec') tqsRecX(); }); document.querySelector('#rq-ask .bulle').textContent = 'Tu abandonnes cet enregistrement ? Ton montage, lui, ne bouge pas.'; return; } tqsClose(); }   // une prise qui tourne ne se perd jamais sans demander (règle du 11/12)
-function tqsBk() { const a = $('nt-ask'); if (document.querySelector('#rq-ask.on')) return rqAskClose(); if (a && a.classList.contains('on')) return natAskClose(); if ($('pls')) { if (document.querySelector('#pls.bv')) plsBvOk(); return; } if (!TQS.busy && !TQS.rec && TQS.vue !== 'pick') { if (TQS.pan) return tqsPan(''); if (TQS.sel) return tqsSel(null); } tqsX(); }   // le retour du téléphone : un pas à la fois
+function tqsBk() { const a = $('nt-ask'); if (document.querySelector('#rq-ask.on')) return rqAskClose(); if (a && a.classList.contains('on')) return natAskClose(); if ($('pls')) { if (document.querySelector('#pls.bv')) plsBvOk(); return; } if (!TQS.busy && !TQS.rec && TQS.vue !== 'pick') { if (TQS.pan) return tqsPan(TQS.pan === 'cle' ? 'ton' : ''); if (TQS.sel) return tqsSel(null); } tqsX(); }   // le retour du téléphone : un pas à la fois
 
 /* ── choisir : les prises de la fiche ; « Hors de cette fiche » ouvre le reste ── */
 /* combien de pistes : n en tout, dont v vidéos. Gratuit : 2 ; Médi+ : autant de sons qu'on veut, 4 vidéos (Lucas, 29/12) */
@@ -35542,7 +35562,7 @@ function tqsRes(snd) {   // la petite bulle : elle dit ce qui est réservé, et 
   plsShow(plsSay('curieuse', snd ? 'Garder ce son-là, <b>c’est dans Médi+.</b> Ton montage, lui, tu peux le garder gratuitement avec le son tel quel.' : 'Mélanger deux pistes, c’est gratuit. À partir de trois, <b>c’est dans Médi+</b> : autant de sons que tu veux, et jusqu’à 4 vidéos.')
     + plsBt('or', 'plsP2()', 'Essayer 7 jours offerts') + (snd && TQS.T.length < 3 ? plsBt('cr', 'plsHide();tqsNu()', 'Garder avec le son tel quel') : '') + plsBt('nu', 'plsHide()', 'Plus tard'), 'bas res');
 }
-async function tqsNu() { tqsMark(); TQS.dose = ''; TQS.net = false; await tqsCh(); tqsKeep(); }
+async function tqsNu() { tqsMark(); TQS.dose = ''; TQS.net = false; TQS.T.forEach(t => { t.fx = null; }); await tqsCh(); tqsKeep(); }
 function tqsLourd(ms) {   // tout le son tient en mémoire : on prévient avant qu'un petit téléphone cale
   const n = ms.reduce((a, m) => a + (TQS.S[m.mediaId] ? 0 : +m.dur || 60), 0) + Object.values(TQS.S).reduce((a, s) => a + s.buf.duration * s.buf.numberOfChannels, 0), mx = (navigator.deviceMemory || 4) * 300; if (n > mx && !TQS.lourd) { TQS.lourd = 1; toast('Ça fait beaucoup de son pour ton téléphone. Si ça rame, coupe tes prises avant de les mélanger.'); }
 }
@@ -35551,7 +35571,7 @@ const tqsPo = (o, id) => { const m = o.m, v = m.kind === 'video', k = TQS.pk.ind
 function tqsPick() {
   TQS.vue = 'pick'; TQS.pk = []; TQS.hors = false; const b = tqsQ('.tqs-box'); if (!b) return; const s = TQS.s, l = s.media.filter(m => m.kind === 'video' || m.kind === 'audio').sort((a, c) => (c.at || 0) - (a.at || 0)), first = !TQS.T.length, D = first && s.stu && tqsLire(s.stu);
   b.className = 'tqs-box pk'; b.innerHTML = `<i class="tqs-gr"></i><div class="tqs-hd p"><button type="button" class="tqs-x" onclick="tqsX()" aria-label="${first ? 'Fermer' : 'Revenir au montage'}">${first ? TQS_XI : TQS_BK}</button><h2>${first ? 'Studio' : 'Ajouter une piste'}</h2><button type="button" class="tqs-ok" onclick="tqsPut()" disabled>${first ? 'Commencer' : 'Ajouter'}</button></div>
-    <div class="tqs-sc">${D ? `<button type="button" class="tqs-re" onclick="tqsBack()"><span class="ms">${D.T.map(t => tqsMus(t.k, t.col)).join('')}</span><span><b>Reprendre « ${esc(D.nom)} »</b><small>${D.T.length} piste${D.T.length > 1 ? 's' : ''}, là où tu en étais</small></span>${TQS_BK}</button><p class="tqs-ou">ou commence autre chose</p>` : first ? `<div class="tqs-say">${mediSVG('contente', {size: 40, anim: 'still'})}<p>Choisis ce que tu veux mettre ensemble. Chaque prise aura sa piste.</p></div>` : ''}<div class="tqs-g">${l.map(m => tqsPo({m})).join('')}</div><button type="button" class="tqs-ho" onclick="tqsHors(this)" aria-expanded="false">Hors de cette fiche<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button><div class="tqs-hh"></div></div>`; fpHydrate(b);
+    <div class="tqs-sc">${D ? `<button type="button" class="tqs-re" onclick="tqsBack()"><span class="ms">${D.T.map(t => tqsMus(t.k, t.col, t.fx && t.fx.k)).join('')}</span><span><b>Reprendre « ${esc(D.nom)} »</b><small>${D.T.length} piste${D.T.length > 1 ? 's' : ''}, là où tu en étais</small></span>${TQS_BK}</button><p class="tqs-ou">ou commence autre chose</p>` : first ? `<div class="tqs-say">${mediSVG('contente', {size: 40, anim: 'still'})}<p>Choisis ce que tu veux mettre ensemble. Chaque prise aura sa piste.</p></div>` : ''}<div class="tqs-g">${l.map(m => tqsPo({m})).join('')}</div><button type="button" class="tqs-ho" onclick="tqsHors(this)" aria-expanded="false">Hors de cette fiche<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button><div class="tqs-hh"></div></div>`; fpHydrate(b);
 }
 function tqsHors(b) {
   const on = TQS.hors = !TQS.hors, h = tqsQ('.tqs-hh'); b.setAttribute('aria-expanded', on); if (!on) { h.innerHTML = ''; return; } const l = cofAll().filter(o => o.s !== TQS.s);
@@ -35562,7 +35582,7 @@ function tqsTog(id) { const i = TQS.pk.indexOf(id); if (i >= 0) TQS.pk.splice(i,
 function tqsPut() { const all = cofAll().map(o => o.m).concat(TQS.s.media), ms = TQS.pk.map(id => all.find(m => m.id === id)).filter(Boolean), b = tqsQ('.tqs-ok'); b.disabled = true; b.textContent = 'Un instant…'; tqsAdd(ms); }
 async function tqsMk(m, off) {   // une prise → une piste
   const S = await tqsLoad(m.mediaId, m.kind); if (!S) return null; const i = TQS.T.length, la = Math.min(m.a || 0, S.buf.duration - .2), E = Math.min(m.b || S.buf.duration, S.buf.duration), k = m.k || TQS_K[i] || 'autre', n = m.name || (m.kind === 'video' ? 'Ma vidéo' : 'Mon audio'), c = {id: tqsId(), mid: m.mediaId, kind: m.kind || 'audio', n, la, E, ph: 0, off: off || 0, len: E - la, rate: 1, vol: 1, fi: false, fo: false, pan: 0};
-  await tqsPrep(c); return {id: tqsId(), k, n, col: TQS_COL.find(c => !TQS.T.some(x => x.col === c)) || TQS_COL[i % 4], mu: false, hide: false, fr: {z: 1, x: 0, y: 0}, C: [c]};
+  await tqsPrep(c); return {id: tqsId(), k, n, col: TQS_COL.find(c => !TQS.T.some(x => x.col === c)) || TQS_COL[i % 4], fx: null, mu: false, hide: false, fr: {z: 1, x: 0, y: 0}, C: [c]};
 }
 async function tqsAdd(ms) {
   const s = TQS.s, had = tqsCs(), N = []; tqsLourd(ms); if (had.length) tqsMark(); else if (TQS.nom === TQS.nom0 && s.stu) { s.stu = null; tqsSaveS(); } for (const m of ms) { const t = await tqsMk(m); if (TQS.s !== s) return; if (t) { TQS.T.push(t); N.push(t.C[0]); } }
@@ -35631,10 +35651,10 @@ async function tqsFilm(prog) {   // l'image du studio telle quelle + le son du m
   return new Blob(ch, {type: (rec.mimeType || mime || 'video/webm').split(';')[0]});
 }
 async function tqsKeep(w) {
-  if (TQS.busy || TQS.rec) return; if (!TQS.T.length) return toast('Ton montage est vide. Ajoute une piste.'); if (TQP.on) TQP.pause(); if (!plsOk()) { if (TQS.T.length > 2) return tqsRes(); if (TQS.dose || TQS.net) return tqsRes(1); } TQS.sel = null; TQS.pan = ''; if (TQS.from && !w) { TQS.pan = 'garde'; return tqsDraw(); }
+  if (TQS.busy || TQS.rec) return; if (!TQS.T.length) return toast('Ton montage est vide. Ajoute une piste.'); if (TQP.on) TQP.pause(); if (!plsOk()) { if (TQS.T.length > 2) return tqsRes(); if (TQS.dose || TQS.net || TQS.T.some(t => t.fx)) return tqsRes(1); } TQS.sel = null; TQS.pan = ''; if (TQS.from && !w) { TQS.pan = 'garde'; return tqsDraw(); }
   if (w !== 1 && !plsOk() && !cofIsBox(TQS.s) && !(PLS.rem && PLS.rem.s === TQS.s.id) && plsPrises(TQS.s) >= plsMaxP(TQS.s)) { tqsDraw(); PLS.s = TQS.s; return plsPlein('p', () => tqsKeep(w || 2)); }   // la 6e prise d'une fiche : la même porte que partout
   TQS.busy = 1; tqsDraw(); const v = tqsVis().length > 0, s = TQS.s, box = tqsQ('.tqs-box'), h = tqsQ('.tqs-sg'); box.classList.add('fab'); h.className = 'tqs-sg pan'; h.innerHTML = `<div class="ra"><p class="cp" role="status">${v ? 'Je fabrique ta vidéo, on la regarde ensemble' : 'Je rassemble tes pistes…'}</p></div><div class="rb2"><div class="tqs-g2"><i></i></div>${v ? '<button type="button" class="tqs-an" onclick="TQS.busy=0">Annuler</button>' : ''}</div>`; const pg = tqsQ('.tqs-g2 i'); let blob;
-  try { blob = v ? await tqsFilm(p => { pg.style.width = p * 100 + '%'; }) : await tqsSon(); } catch (e) { const no = !TQS.busy; if (!no) console.warn('studio', e); TQS.busy = 0; if (!$('tqs')) return; box.classList.remove('fab'); TQP.p = 0; tqsDraw(); if (TQS.coupe) { TQS.coupe = 0; toast('Je me suis arrêté quand tu es parti. Reste avec moi le temps de la vidéo.'); } else if (!no) toast('Je n’ai pas réussi à le fabriquer. Réessaie.', true); return; }
+  try { await tqsReady(); blob = v ? await tqsFilm(p => { pg.style.width = p * 100 + '%'; }) : await tqsSon(); } catch (e) { const no = !TQS.busy; if (!no) console.warn('studio', e); TQS.busy = 0; if (!$('tqs')) return; box.classList.remove('fab'); TQP.p = 0; tqsDraw(); if (TQS.coupe) { TQS.coupe = 0; toast('Je me suis arrêté quand tu es parti. Reste avec moi le temps de la vidéo.'); } else if (!no) toast('Je n’ai pas réussi à le fabriquer. Réessaie.', true); return; }
   const id = 'tqs' + uid(); for (const [k, b] of TQS.mem) { recBuf[k] = recBuf[k] || TQS.S[k] && TQS.S[k].buf; try { await DB.put('media', {id: k, blob: b, type: b.type}); TQS.mem.delete(k); } catch (e) {} } if (!await mediaPut({id, blob, type: blob.type})) { TQS.busy = 0; box.classList.remove('fab'); tqsDraw(); return; }
   const F = w === 1 ? TQS.from : null, m = {id: F ? F.id : uid(), kind: v ? 'video' : 'audio', name: TQS.nom.trim() || TQS.nom0, auto: !TQS.nom.trim() || TQS.nom.trim() === TQS.nom0 ? 1 : 0, mediaId: id, at: Date.now(), a: 0, b: TQS.len, dur: TQS.len, mix: tqsRec()}; if (F && F.vis) m.vis = F.vis; if (F) { s.media[s.media.indexOf(F)] = m; tqsTiens(F.mediaId); } else { s.media.push(m); const q = PLS.rem; if (q && q.s === s.id) { PLS.rem = null; const o = s.media.find(x => x.id === q.m); if (o) { s.media.splice(s.media.indexOf(o), 1); tqsTiens(o.mediaId); } } } s.stu = null; await tqsSaveS(); mes('studio_garde', m.kind, TQS.T.length);
   TQS.busy = 0; TQS.dirty = false; tqsClose(); FP.f = 'all'; if (curView === 'cof') cofRender(); else if (curView === 'ed') crMpRender(); else if ($('fp-perso')) fpPerso(); try { son('garde'); } catch (e) {} const c = document.querySelector(`#fp-perso [onclick*="${m.id}"], #cr-mp [onclick*="${m.id}"], #cof-body [onclick*="${m.id}"]`); if (c) { c.classList.add('tqs-new'); c.scrollIntoView({block: 'center', behavior: 'smooth'}); } toast(F ? 'Ton montage est à jour.' : `Ta nouvelle prise ${v ? 'vidéo' : 'audio'} est là. Les autres n’ont pas bougé.`);
@@ -35735,6 +35755,189 @@ function prNoms(s) {
   if (st === 'sheets' && v && v.id) try { prNoms(v); const s = sheets.find(x => x.id === v.id); if (s && s !== v) prNoms(s); if (cur && cur !== v && cur !== s && cur.id === v.id) prNoms(cur); } catch (e) { console.error(e); }
   return _p.apply(this, arguments);
 }; }
+/* ═══════ LE STUDIO, LE SON DE CHAQUE PISTE (31/12, demande de Lucas) ═══════
+   « Le truc que tout le monde utilise pour avoir une belle voix, plusieurs types, et modifier à part la guitare et la voix. »
+   Ici : le moteur (justesse + couleurs), tout dans le téléphone, rien n'est envoyé. L'écran est dans 39-…studio (outil « Son » d'une piste).
+   La justesse, en quatre temps :
+     1. la note chantée toutes les 10 ms (corrélation normalisée, puis le chemin le plus probable : pas de saut d'octave) ;
+     2. la note voulue : la plus proche dans le ton du morceau, sans clignoter entre deux notes (chemin le plus probable aussi) ;
+     3. le décalage : « Juste » déplace chaque note d'un bloc, le vibrato et les glissés restent ; « Robot » colle à la note, tout droit ;
+     4. on recolle la voix période par période (PSOLA) : la note change, pas le timbre ni la durée. Consonnes et souffles intacts.
+   Le ton : les accords de la fiche (capo compris) + ce qu'on entend dans les autres pistes, avec leur diapason (une guitare un peu basse → la voix s'accorde sur elle).
+   Le mot « Auto-Tune » est une marque : ne jamais l'écrire dans l'appli. */
+const TQV = {
+  voix: [['', 'Telle quelle'], ['juste', 'Juste'], ['studio', 'Studio'], ['robot', 'Robot'], ['double', 'Doublée'], ['choeur', 'Chœur'], ['radio', 'Radio']],
+  gtr: [['', 'Telle quelle'], ['chaude', 'Chaude'], ['brille', 'Brillante'], ['ample', 'Ample'], ['ampli', 'Ampli'], ['disque', 'Vieux disque']]};
+const TQV_D = {juste: 80, studio: 60, robot: 100, double: 55, choeur: 55, radio: 70, chaude: 60, brille: 60, ample: 55, ampli: 50, disque: 65};   // la dose de départ
+const TQV_TON = ['juste', 'studio', 'robot', 'double', 'choeur'];   // ceux qui accordent la voix
+const TQV_N = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'], TQV_G = {M: [0, 2, 4, 5, 7, 9, 11], m: [0, 2, 3, 5, 7, 8, 10]};
+
+/* ── 1. la note chantée ── */
+function tqvLow(x, sr) {   // la voix entre 60 et 1000 Hz, à 8 kHz environ : le reste ne sert pas à trouver la note
+  const K = Math.max(1, Math.round(sr / 8000)), n = Math.floor(x.length / K), o = new Float32Array(n), a = Math.exp(-2 * Math.PI * 1100 / sr), b = Math.exp(-2 * Math.PI * 55 / sr); let p = 0, q = 0, h = 0, l = 0;
+  for (let i = 0, j = 0, c = 0; i < x.length && j < n; i++) { p = x[i] * (1 - a) + p * a; q = p * (1 - a) + q * a; h = b * (h + q - l); l = q; if (++c === K) { c = 0; o[j++] = h; } }
+  return {d: o, sr: sr / K, K};
+}
+async function tqvPitch(x, sr, tick) {   // {f: Hz ou 0, c: sûreté} toutes les 10 ms
+  const L = tqvLow(x, sr), d = L.d, fs = L.sr, H = fs / 100, N = Math.max(1, Math.floor(d.length / H)), mn = Math.floor(fs / 900), mx = Math.ceil(fs / 70), W = Math.round(fs * .032), C = [], E = new Float32Array(N); let top = 0;
+  for (let k = 0; k < N; k++) { const c = Math.round(k * H); let e = 0; for (let i = Math.max(0, c - W / 2 | 0), z = Math.min(d.length, c + W / 2 | 0); i < z; i++) e += d[i] * d[i]; E[k] = Math.sqrt(e / W); } const so = Float32Array.from(E).sort(); top = so[Math.floor(N * .95)] || 0; const seuil = Math.max(.0006, top * .035);
+  const nc = new Float32Array(mx + 2);
+  for (let k = 0; k < N; k++) {
+    if (E[k] < seuil) { C.push([]); continue; } const c = Math.round(k * H);
+    for (let t = mn - 1; t <= mx + 1; t++) { let s = 0, a = 1e-9, b = 1e-9; const i0 = c - (W + t >> 1); for (let i = Math.max(0, i0), z = Math.min(d.length - t, i0 + W); i < z; i++) { const u = d[i], v = d[i + t]; s += u * v; a += u * u; b += v * v; } nc[t] = s / Math.sqrt(a * b); }
+    const p = []; for (let t = mn; t <= mx; t++) if (nc[t] > .45 && nc[t] >= nc[t - 1] && nc[t] > nc[t + 1]) { const u = nc[t - 1], v = nc[t], w = nc[t + 1], q = (u - w) / (2 * (u - 2 * v + w) || 1); p.push({f: fs / (t + q), v: v - (u - w) * q / 4}); }
+    p.sort((a, b) => b.v - a.v); C.push(p.slice(0, 5)); if (k % 400 === 399) { if (tick) tick(k / N); await tqsPause(); }
+  }
+  // le chemin : chaque note possible coûte son doute et sa longueur (à doute égal, la plus aiguë : une octave en dessous se ressemble toujours), un saut coûte sa taille
+  let P = null; const back = [], cost = []; for (let k = 0; k < N; k++) { const l = C[k].map(p => ({f: Math.log2(p.f), e: 1 - p.v - .035 * Math.log2(p.f / 70)})).concat({f: 0, e: .42}), now = [], bk = []; l.forEach((q, i) => { if (!P) { now[i] = q.e; bk[i] = -1; return; } let b = 1e9, bi = 0; P.l.forEach((r, j) => { const m = P.c[j] + (q.f && r.f ? Math.min(1.2, Math.abs(q.f - r.f) * 1.9) : q.f || r.f ? .16 : 0); if (m < b) { b = m; bi = j; } }); now[i] = b + q.e; bk[i] = bi; }); P = {l, c: now}; back.push(bk); cost.push(l); }
+  const f = new Float32Array(N), v = new Float32Array(N); let i = P.c.indexOf(Math.min(...P.c)); for (let k = N - 1; k >= 0; k--) { const q = cost[k][i]; if (q.f) { f[k] = Math.pow(2, q.f); v[k] = 1 - q.e - .035 * Math.log2(f[k] / 70); } i = back[k][i]; }
+  let ok = 0, tot = 0; for (let k = 0; k < N; k++) if (E[k] > top * .12) { tot++; ok += v[k] > .82 ? 1 : 0; }
+  return {f, v, E, H: sr / 100, seule: tot > 20 ? ok / tot : 0};   // seule : la part du temps où l'on entend une seule note claire (une voix seule : beaucoup ; une guitare avec : peu)
+}
+
+/* ── le ton du morceau ── */
+function tqvChord(n) {   // les notes d'un accord d'après son nom ; rien si ce n'en est pas un
+  const m = /^([A-G])([#b♯♭]?)(m(?!aj)|min|-)?(.*)$/.exec(String(n || '').trim()); if (!m || /[a-z]{4,}/i.test(m[4].replace(/maj|dim|aug|sus|add/g, ''))) return null; const r = ({C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11}[m[1]] + (/[#♯]/.test(m[2]) ? 1 : m[2] ? 11 : 0)) % 12, x = m[4];
+  return {r, p: [0, /sus2/.test(x) ? 2 : /sus/.test(x) ? 5 : /^5/.test(x) ? 7 : m[3] || /dim|°/.test(x) ? 3 : 4, /dim|°/.test(x) ? 6 : /aug|\+/.test(x) ? 8 : 7].map(q => (r + q) % 12)};
+}
+const tqvShift = s => ((+s.capo || 0) - (/demi-ton plus bas/i.test(s.tuning || '') ? 1 : 0) + 24) % 12;   // des accords de la fiche à ce qu'on entend
+async function tqvChroma(b, to) {   // combien chaque note sonne (12 cases) + le diapason (en demi-tons, −0,5 à 0,5)
+  const K = Math.max(1, Math.round(b.sampleRate / 11025)), sr = b.sampleRate / K, d = b.getChannelData(0), N = 4096, n = Math.min(Math.floor(d.length / K), Math.floor(sr * (to || 60))), h = new Float32Array(12); let X = 0, Y = 0; const re = new Float32Array(N), im = new Float32Array(N), pk = [];
+  for (let s = 0, k = 0; s + N < n; s += N / 2, k++) { for (let i = 0; i < N; i++) { let v = 0; for (let j = 0; j < K; j++) v += d[(s + i) * K + j]; re[i] = v / K * (.5 - .5 * Math.cos(2 * Math.PI * i / N)); im[i] = 0; } tqsFFT(re, im); const M = new Float32Array(N / 2); let mx = 0; for (let i = 1; i < N / 2; i++) { M[i] = Math.hypot(re[i], im[i]); if (i * sr / N < 1300 && M[i] > mx) mx = M[i]; }
+    if (mx > .5) for (let i = Math.ceil(75 * N / sr); i < 1300 * N / sr; i++) if (M[i] > mx * .08 && M[i] > M[i - 1] && M[i] >= M[i + 1]) { const u = Math.log(M[i - 1] + 1e-9), v = Math.log(M[i]), w = Math.log(M[i + 1] + 1e-9), f = (i + (u - w) / (2 * (u - 2 * v + w) || 1)) * sr / N, t = 69 + 12 * Math.log2(f / 440), g = Math.sqrt(M[i] / mx); if (f > 150) { X += g * Math.cos(2 * Math.PI * t); Y += g * Math.sin(2 * Math.PI * t); } pk.push(t, g * (f < 700 ? 1 : .4)); }
+    if (k % 40 === 39) await tqsPause(); }
+  const net = Math.hypot(X, Y) / (pk.reduce((a, v, i) => a + (i % 2 ? v : 0), 0) + 1e-9), tun = net > .12 ? Math.atan2(Y, X) / (2 * Math.PI) : 0; for (let i = 0; i < pk.length; i += 2) h[((Math.round(pk[i] - tun) % 12) + 12) % 12] += pk[i + 1]; return {h, tun, ok: pk.length > 60};
+}
+const TQV_KK = {M: [6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88], m: [6.33, 2.68, 3.52, 5.38, 2.6, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17]};   // Krumhansl
+function tqvKey(h) {   // le ton qui ressemble le plus
+  const co = (a, b) => { const ma = a.reduce((x, y) => x + y) / 12, mb = b.reduce((x, y) => x + y) / 12; let s = 0, u = 0, v = 0; for (let i = 0; i < 12; i++) { s += (a[i] - ma) * (b[i] - mb); u += (a[i] - ma) ** 2; v += (b[i] - mb) ** 2; } return s / Math.sqrt(u * v || 1); }; let best = null;
+  for (const m of ['M', 'm']) for (let r = 0; r < 12; r++) { const s = co(Array.from(h), Array.from({length: 12}, (_, i) => TQV_KK[m][(i - r + 12) % 12])); if (!best || s > best.s) best = {r, m, s}; } return best;
+}
+async function tqvTon(s, bufs, voix) {   // {r, m, tun, p: les notes permises et leur prix}
+  const h = new Float32Array(12), sh = tqvShift(s), ac = new Set(); let tun = 0, w = 0; const add = (a, k) => { const t = a.reduce((x, y) => x + y, 0) || 1; a.forEach((v, i) => { h[i] += v / t * k; }); };
+  const L = (s.parts || []).flatMap(p => p.chords || []).map(c => tqvChord(c && c.name)).filter(Boolean), a = new Float32Array(12); L.forEach(c => c.p.forEach((q, i) => { const n = (q + sh) % 12; a[n] += i ? 1 : 1.6; ac.add(n); })); if (L.length) { add(a, L.length > 2 ? 1.5 : .7); w += 1; }
+  for (const b of bufs) { const c = await tqvChroma(b); if (c.ok) { add(c.h, 1); if (!tun) tun = c.tun; w += 1; } }
+  if (!w && voix) { const a = new Float32Array(12); for (let i = 0; i < voix.f.length; i++) if (voix.f[i]) a[((Math.round(69 + 12 * Math.log2(voix.f[i] / 440)) % 12) + 12) % 12]++; add(a, 1); }
+  const k = tqvKey(h); return {r: k.r, m: k.m, tun, ac: [...ac]};
+}
+
+/* ── 2 et 3. la note voulue, et de combien décaler ── */
+function tqvBut(P, ton, dur) {   // la note voulue toutes les 10 ms (demi-tons), 0 si on ne chante pas
+  const N = P.f.length, G = new Set(TQV_G[ton.m].map(q => (q + ton.r) % 12)), A = new Set(ton.ac || []), px = n => G.has(((n % 12) + 12) % 12) ? 0 : A.has(((n % 12) + 12) % 12) ? (dur ? 1 : .16) : dur ? 9 : .34, out = new Float32Array(N), s = Float32Array.from(P.f, f => f ? 69 + 12 * Math.log2(f / 440) - ton.tun : 0); let k = 0;
+  while (k < N) { if (!s[k]) { k++; continue; } let z = k; while (z < N && s[z]) z++; let mn = 1e9, mx = 0; for (let i = k; i < z; i++) { mn = Math.min(mn, s[i]); mx = Math.max(mx, s[i]); } const lo = Math.floor(mn) - 2, S = Math.ceil(mx) + 2 - lo, sw = dur ? .9 : 2.6; let c = new Float32Array(S); const bk = [];
+    for (let i = k; i < z; i++) { let b = 0; for (let j = 1; j < S; j++) if (c[j] < c[b]) b = j; const n = new Float32Array(S), q = new Int16Array(S); for (let j = 0; j < S; j++) { const d = Math.abs(s[i] - lo - j), st = c[j] <= c[b] + sw; q[j] = st ? j : b; n[j] = (st ? c[j] : c[b] + sw) + Math.min(2.5, d * d * 1.4 + d * .3) + px(lo + j); } c = n; bk.push(q); }
+    let b = 0; for (let j = 1; j < S; j++) if (c[j] < c[b]) b = j; for (let i = z - 1; i >= k; i--) { out[i] = lo + b; b = bk[i - k][b]; } k = z; }
+  return {but: out, s};
+}
+function tqvDec(P, ton, o) {   // o : {am: 0 à 1, dur: collé à la note} → le décalage en demi-tons toutes les 10 ms
+  const {but, s} = tqvBut(P, ton, o.dur), N = s.length, d = new Float32Array(N); let k = 0;
+  while (k < N) { if (!but[k]) { k++; continue; } let z = k; while (z < N && but[z] === but[k]) z++;
+    if (o.dur) for (let i = k; i < z; i++) d[i] = (but[i] - s[i]) * o.am;
+    else { const v = Array.from(s.subarray(k, z)), n = v.length, c = n > 12 ? v.slice(Math.floor(n * .2), Math.ceil(n * .9)) : v, m = c.reduce((x, y) => x + y) / c.length, dr = v.map((_, i) => { let q = 0, w = 0; for (let j = Math.max(0, i - 14); j <= Math.min(n - 1, i + 14); j++) { q += v[j]; w++; } return q / w - m; });   // la note d'un bloc, et la moitié de ce qui dérive lentement ; le vibrato (5 à 7 fois par seconde) reste
+      const e = n < 7 ? .35 : 1; for (let i = 0; i < n; i++) d[k + i] = ((but[k] - m) - Math.max(-.6, Math.min(.6, dr[i])) * .55) * o.am * e; }
+    k = z; }
+  const T = o.dur ? 1 : 5, r = new Float32Array(N); for (let i = 0; i < N; i++) { if (!but[i]) continue; let q = 0, w = 0; for (let j = i - T; j <= i + T; j++) if (j >= 0 && j < N && but[j]) { const g = T + 1 - Math.abs(i - j); q += d[j] * g; w += g; } r[i] = q / w; } return {d: r, but, s};
+}
+
+/* ── 4. recoller la voix, période par période ── */
+function tqvMarks(x, sr, P) {   // une marque par période, posée là où l'onde se ressemble ; toutes les 5 ms ailleurs
+  const n = x.length, M = [], T = [], V = [], at = i => P.f[Math.min(P.f.length - 1, Math.max(0, Math.round(i / P.H)))], h = Math.round(sr * .005); let i = 0, on = false;
+  while (i < n) { const f = at(i); if (!f) { M.push(i); T.push(h); V.push(0); i += h; on = false; continue; } const t = sr / f;
+    if (!on) { let b = i, m = 0; for (let j = i; j < Math.min(n, i + t); j++) { const a = Math.abs(x[j]); if (a > m) { m = a; b = j; } } if (b > i + h) { M.push(i); T.push(h); V.push(0); } i = b; on = true; M.push(i); T.push(t); V.push(1); }
+    const p = i, w = Math.round(t * .5), a = Math.max(1, Math.round(p + t * .82)), z = Math.round(p + t * 1.18); let bs = -2, bj = Math.round(p + t);
+    if (z + w < n && p - w >= 0) for (let j = a; j <= z; j++) { let s = 0, u = 1e-9, v = 1e-9; for (let q = -w; q < w; q += 2) { const A = x[p + q], B = x[j + q]; s += A * B; u += A * A; v += B * B; } const c = s / Math.sqrt(u * v) - Math.abs(j - p - t) / t * .12; if (c > bs) { bs = c; bj = j; } }
+    i = bj; if (i < n) { const f2 = at(i); if (f2) { M.push(i); T.push(i - p); V.push(1); } else { M.push(i); T.push(h); V.push(0); i += h; on = false; } } }
+  return {M, T, V};
+}
+async function tqvColle(x, sr, P, mk, dec, un) {   // dec(k) : le décalage en demi-tons ; un : le niveau de ce qui n'est pas chanté
+  const n = x.length, y = new Float32Array(n), w = new Float32Array(n), {M, T, V} = mk; let o = 0, k = 0, c = 0;
+  while (o < n && k < M.length) { while (k + 1 < M.length && Math.abs(M[k + 1] - o) <= Math.abs(M[k] - o)) k++; const v = V[k], t = T[k], i0 = M[k], a = k ? Math.min(i0 - M[k - 1], t * 1.6) : t, b = k + 1 < M.length ? Math.min(M[k + 1] - i0, t * 1.6) : t, L = Math.max(16, Math.round(v ? t : a)), R = Math.max(16, Math.round(v ? t : b)), g = v ? 1 : un, O = Math.round(o);
+    for (let j = -L; j < R; j++) { const q = O + j, p = i0 + j; if (q < 0 || q >= n || p < 0 || p >= n) continue; const e = .5 + .5 * Math.cos(Math.PI * j / (j < 0 ? L : R)); y[q] += x[p] * e * g; w[q] += e; }
+    if (v) { const nx = k + 1 < M.length ? M[k + 1] - i0 : t; o += Math.min(nx, t * 1.6) / Math.pow(2, dec(i0) / 12); if (k + 1 < M.length && !V[k + 1] && o >= M[k + 1] - t * .3) { k++; o = M[k]; } } else { if (++k >= M.length) break; o = M[k]; } if (++c % 6000 === 0) await tqsPause(); }
+  for (let i = 0; i < n; i++) y[i] /= Math.max(.6, w[i]); return y;
+}
+/*FIN MOTEUR*/
+
+/* ── les couleurs : ce qu'on ajoute après la justesse ; d = la dose, de 0 à 1 ── */
+const TQV_COUL = {
+  juste: d => ({hp: 85, eq: [[320, 1, -2], [3500, .8, 1.5]], air: 1.5, thr: -22, ratio: 2, rev: .05, len: 1, ess: 1}),
+  studio: d => ({hp: 95, eq: [[300, 1, -2 - 3 * d], [3400, .8, 2 + 3 * d]], air: 2 + 4 * d, thr: -20 - 12 * d, ratio: 2 + 2.5 * d, rev: .06 + .16 * d, len: 1.5, ess: 1}),
+  robot: d => ({hp: 100, eq: [[300, 1, -3], [3600, .8, 3]], air: 4, thr: -28, ratio: 4, rev: .1, len: 1.3, echo: .1, ess: 1}),
+  double: d => ({hp: 95, eq: [[300, 1, -2.5], [3400, .8, 2]], air: 3, thr: -24, ratio: 2.5, rev: .1, len: 1.4, ess: 1}),
+  choeur: d => ({hp: 95, eq: [[300, 1, -2.5], [3400, .8, 1.5]], air: 2.5, thr: -24, ratio: 2.5, rev: .16 + .1 * d, len: 2, ess: 1}),
+  radio: d => ({hp: 200 + 350 * d, hp2: 1, lp: 6500 - 3600 * d, eq: [[1500, .9, 3 + 4 * d]], thr: -26, ratio: 5, drive: 1.5 + 5 * d, rev: 0}),
+  chaude: d => ({hp: 60, bas: 1 + 4 * d, eq: [[2800, .7, -1 - 2 * d]], air: -2 - 5 * d, thr: -22, ratio: 2 + d, drive: .4 + 1.1 * d, rev: .05, len: 1}),
+  brille: d => ({hp: 95, eq: [[240, .9, -1.5 - 2.5 * d], [4800, .7, 1.5 + 3 * d]], air: 2 + 5 * d, thr: -24, ratio: 2.5, rev: .07, len: 1.2}),
+  ample: d => ({hp: 80, eq: [[300, 1, -2]], air: 2, thr: -22, ratio: 2, choir: .25 + .5 * d, rev: .1 + .26 * d, len: 2.4}),
+  ampli: d => ({hp: 95, eq: [[420, .8, -2], [2300, .9, 3]], lp: 5200, thr: -26, ratio: 3, drive: 2 + 12 * d, rev: .08, len: 1}),
+  disque: d => ({hp: 120 + 200 * d, lp: 8500 - 5000 * d, eq: [[1200, .7, 1 + 2 * d]], thr: -26, ratio: 4, drive: 1 + 2 * d, wow: .3 + .9 * d, crak: .0012 + .003 * d, rev: 0})};
+function tqvEss(x, sr) {   // les « s » qui sifflent, adoucis seulement quand ils dépassent la voix
+  const a = Math.exp(-2 * Math.PI * 5200 / sr), q = Math.exp(-1 / (sr * .004)); let l = 0, m = 0, eh = 0, ea = 0; for (let i = 0; i < x.length; i++) { l = x[i] * (1 - a) + l * a; m = l * (1 - a) + m * a; const h = x[i] - m; eh = Math.max(Math.abs(h), eh * q); ea = Math.max(Math.abs(m), ea * (1 - (1 - q) / 12)); const g = eh > ea * .5 && eh > .004 ? Math.max(.35, ea * .5 / eh) : 1; x[i] = m + h * g; } return x;
+}
+async function tqvCoul(L, sr, o) {   // L : les couches [{y: un ou deux canaux, pan, g, dl}] → un son stéréo
+  const n = L[0].y[0].length, nd = o.drive ? 2 : 1, lat = Math.round(.006 * sr), ac = new OfflineAudioContext(2, n + lat, sr), G = v => { const g = ac.createGain(); g.gain.value = v; return g; }, F = (t, f, q, g) => { const b = ac.createBiquadFilter(); b.type = t; b.frequency.value = f; if (q != null) b.Q.value = q; if (g != null) b.gain.value = g; return b; }, sum = G(1); let c = sum; const suite = x => { c.connect(x); c = x; };
+  for (const l of L) { const b = ac.createBuffer(l.y.length, n, sr); l.y.forEach((y, i) => b.copyToChannel(y, i)); const s = ac.createBufferSource(), g = G(l.g), d = ac.createDelay(.2), p = ac.createStereoPanner(); s.buffer = b; d.delayTime.value = l.dl || 0; p.pan.value = l.pan || 0; g.gain.value = l.g * (l.y.length > 1 ? 1 : 1.414); s.connect(g); g.connect(d); d.connect(p); p.connect(sum); s.start(); }
+  if (o.wow) { const d = ac.createDelay(.1), w = ac.createOscillator(), g = G(o.wow * .0011); d.delayTime.value = .004; w.frequency.value = .62; w.connect(g); g.connect(d.delayTime); w.start(); suite(d); }
+  suite(F('highpass', o.hp, .7)); if (o.hp2) suite(F('highpass', o.hp, .7)); if (o.bas) suite(F('lowshelf', 170, null, o.bas));
+  if (o.drive) { const k = o.drive, w = ac.createWaveShaper(), cv = new Float32Array(1025); for (let i = 0; i < 1025; i++) { const x = i / 512 - 1; cv[i] = (Math.tanh(x * k + .12) - Math.tanh(.12)) / Math.tanh(k); } w.curve = cv; w.oversample = '2x'; const pre = G(o.pre || 1); suite(pre); suite(w); }
+  (o.eq || []).forEach(e => suite(F('peaking', e[0], e[1], e[2]))); if (o.air) suite(F('highshelf', o.air < 0 ? 4500 : 9500, null, o.air)); if (o.lp) { suite(F('lowpass', o.lp, .8)); suite(F('lowpass', o.lp * 1.15, .6)); }
+  const cp = ac.createDynamicsCompressor(); cp.threshold.value = o.thr; cp.knee.value = 10; cp.ratio.value = o.ratio; cp.attack.value = .008; cp.release.value = .2; suite(cp); const out = G(1); c.connect(out);
+  if (o.choir) [[-1, .013, .7], [1, .019, .53]].forEach(([p, t, f]) => { const d = ac.createDelay(.1), w = ac.createOscillator(), g = G(.0022), pn = ac.createStereoPanner(), v = G(o.choir); d.delayTime.value = t; w.frequency.value = f; w.connect(g); g.connect(d.delayTime); w.start(); pn.pan.value = p * .9; c.connect(d); d.connect(v); v.connect(pn); pn.connect(out); });
+  if (o.echo) { const d = ac.createDelay(1), f = G(.3), v = G(o.echo); d.delayTime.value = o.et || .33; c.connect(d); d.connect(f); f.connect(d); d.connect(v); v.connect(out); }
+  if (o.rev) { const p = ac.createDelay(.1), cv = ac.createConvolver(), v = G(o.rev); p.delayTime.value = .018; cv.buffer = lsnIR(ac, o.len); c.connect(p); p.connect(cv); cv.connect(v); v.connect(out); }
+  out.connect(ac.destination); const r = await ac.startRendering(), b = audio().createBuffer(2, n, sr); for (let i = 0; i < 2; i++) b.copyToChannel(r.getChannelData(i).subarray(lat), i);   // le compresseur retarde de 6 ms : on le rend, la piste ne bouge pas
+  if (o.crak) { const q = lsnRand(41), A = b.getChannelData(0), B = b.getChannelData(1); let z = 0; for (let i = 0; i < n; i++) { const v = q(); if (v > .99985) z = q(); z *= .86; const e = z * o.crak * 9 + v * o.crak * .35; A[i] += e; B[i] += e; } } return b;
+}
+
+/* ── un son pour une piste : fx = {k: lequel, d: la dose} ; le ton : TQS.cle (choisi) ou TQS.tonA (Médi l'a trouvé) ── */
+const TQV_OLD = new Error('périmé'), tqvFam = t => t.k === 'voix' ? 'voix' : 'gtr', tqvTonK = () => TQS.cle ? {...TQS.tonA, ...TQS.cle} : TQS.tonA;
+const tqvFxK = t => { if (!t || !t.fx) return ''; const T = TQV_TON.includes(t.fx.k) && tqvTonK(); return t.fx.k + t.fx.d + (T ? '/' + T.r + T.m + Math.round((T.tun || 0) * 50) : ''); };
+async function tqvEntend() {   // le ton du morceau, une fois par ensemble de pistes
+  if (!TQS.T.some(t => t.fx && TQV_TON.includes(t.fx.k))) return; const o = [], v = []; TQS.T.forEach(t => { const S = t.C[0] && TQS.S[t.C[0].mid]; if (S && S.buf.sampleRate > 9000) (t.k === 'voix' ? v : o).push([t.C[0].mid, S]); }); const sig = o.map(x => x[0]).join() + '|' + (o.length ? '' : v.map(x => x[0]).join()); if (TQS.tonS === sig && TQS.tonA) return;
+  const P = !o.length && v[0] ? await tqvP(v[0][1]) : null, T = await tqvTon(TQS.s || {}, o.slice(0, 3).map(x => x[1].buf), P); TQS.tonA = T; TQS.tonS = sig;
+}
+const tqvMono = b => { const x = Float32Array.from(b.getChannelData(0)); if (b.numberOfChannels > 1) { const y = b.getChannelData(1); for (let i = 0; i < x.length; i++) x[i] = (x[i] + y[i]) / 2; } return x; };
+const tqvP = (S, tick) => S.P ? Promise.resolve(S.P) : tqvPitch(tqvMono(S.buf), S.buf.sampleRate, tick).then(P => S.P = P);
+async function tqvSon(b, t, S, k0) {   // → {b, g} : le son préparé, au même volume que la prise
+  const fx = t.fx, d = fx.d / 100, sr = b.sampleRate, L0 = lsnLoud(b), av = v => { const e = tqsQ('.tqs-fxp i'); if (e) e.style.width = Math.round(v * 100) + '%'; }, tick = (a, z) => p => { if (!TQS.s || tqvFxK(t) !== k0) throw TQV_OLD; av(a + (z - a) * p); }; if (sr < 9000 || L0 < -58) return {b, g: 1};
+  let L; const o = TQV_COUL[fx.k](d);
+  if (TQV_TON.includes(fx.k)) {
+    const P = await tqvP(S, tick(0, .5)), x = tqvMono(b); tick(0, .5)(1); const mk = tqvMarks(x, sr, P); await tqsPause(); tick(0, .6)(1); const T = tqvTonK(), at = i => Math.min(P.f.length - 1, Math.round(i / P.H)), D = tqvDec(P, T, {am: {juste: d, studio: .55 + .4 * d, robot: .4 + .6 * d, double: .8, choeur: .9}[fx.k], dur: fx.k === 'robot'}), main = await tqvColle(x, sr, P, mk, i => D.d[at(i)], 1); tick(0, .75)(1); if (o.ess) tqvEss(main, sr); L = [{y: [main], g: 1}];
+    if (fx.k === 'double') for (const [s, dl, p] of [[1, .019, -.85], [-1, .031, .85]]) { const y = await tqvColle(x, sr, P, mk, i => D.d[at(i)] + s * (.09 + .05 * Math.sin(i / sr * (s > 0 ? 2.1 : 1.7))), .6); L.push({y: [y], g: .25 + .55 * d, dl, pan: p}); tick(0, .85)(1); }
+    if (fx.k === 'choeur') { const G = TQV_G[T.m].map(q => (q + T.r) % 12), pas = (n, s) => { let m = n, c = 0; while (c < Math.abs(s)) { m += Math.sign(s); if (G.includes(((m % 12) + 12) % 12)) c++; } return m; }; for (const [s, dl, p] of [[2, .016, -.7], [-3, .024, .7]]) { const y = await tqvColle(x, sr, P, mk, i => { const j = at(i), n = D.but[j]; return n ? D.d[j] + pas(n, s) - n : 0; }, .35); L.push({y: [y], g: .2 + .5 * d, dl, pan: p}); tick(0, .85)(1); } }
+    if (P.seule < TQV_SEULE && !S.dit) { S.dit = 1; toast('J’entends autre chose avec ta voix. Enregistre-la seule, avec tes écouteurs : je la rends bien plus juste.'); }
+  } else L = [{y: Array.from({length: Math.min(2, b.numberOfChannels)}, (_, i) => b.getChannelData(i)), g: 1}];
+  if (o.drive) o.pre = lsnG(lsnClamp(-14 - L0, -6, 30)); if (o.echo) o.et = tqsBt() * (tqsBt() > .7 ? .5 : .75); const r = await tqvCoul(L, sr, o); tick(0, .95)(1); return {b: r, g: lsnG(lsnClamp(L0 - lsnLoud(r), -30, 20))};
+}
+const TQV_SEULE = .6;
+
+/* ── l'écran : l'outil « Son » d'une piste. Médi (en tête de piste) porte ce qu'on lui a mis ── */
+const TQV_OB = {   // [derrière lui, sur lui]
+  juste: ['', '<path d="M176 34v-46l30-8v46" fill="none" stroke="#f6f1ea" stroke-width="9" stroke-linejoin="round"/><ellipse cx="167" cy="36" rx="12" ry="9" fill="#f6f1ea"/><ellipse cx="197" cy="28" rx="12" ry="9" fill="#f6f1ea"/>'],
+  studio: ['', '<path d="M24 74C20 -22 180 -22 176 74" fill="none" stroke="#f6f1ea" stroke-width="13" stroke-linecap="round"/><rect x="6" y="56" width="28" height="52" rx="13" fill="#f6f1ea"/><rect x="166" y="56" width="28" height="52" rx="13" fill="#f6f1ea"/>'],
+  robot: ['<path d="M100 14v-30" stroke="#f6f1ea" stroke-width="9" stroke-linecap="round"/><circle cx="100" cy="-20" r="11" fill="#f6f1ea"/>', '<rect x="44" y="54" width="114" height="50" rx="14" fill="#121014"/><rect x="62" y="68" width="24" height="22" rx="3" fill="#f6f1ea"/><rect x="116" y="68" width="24" height="22" rx="3" fill="#f6f1ea"/>'],
+  double: ['<path class="om" transform="translate(-34 0)" d="$"/>', ''], choeur: ['<path class="om" transform="translate(-32 28) scale(.88)" d="$"/><path class="om" transform="translate(56 28) scale(.88)" d="$"/>', ''],
+  radio: ['', '<path d="M186 20a44 44 0 0118 40M204 -2a74 74 0 0130 66" fill="none" stroke="#f6f1ea" stroke-width="10" stroke-linecap="round"/>'],
+  chaude: ['', '<path d="M196 58c-22 0-32-16-28-34 3-14 16-20 18-40 18 10 38 30 36 50-1 14-12 24-26 24z" fill="#f6f1ea"/>'], brille: ['', '<path d="M194 -14l9 27 27 9-27 9-9 27-9-27-27-9 27-9z" fill="#f6f1ea"/>'],
+  ample: ['<path d="M-6 40a70 70 0 000 80M206 40a70 70 0 010 80" fill="none" stroke="#f6f1ea" stroke-width="10" stroke-linecap="round"/>', ''], ampli: ['<rect x="-34" y="84" width="96" height="122" rx="12" fill="#5d5863"/><circle cx="14" cy="154" r="34" fill="#28252c"/><path d="M-16 104h60" stroke="#f6f1ea" stroke-width="8" stroke-linecap="round"/>', ''],
+  disque: ['<circle cx="164" cy="66" r="66" fill="#28252c" stroke="#5d5863" stroke-width="6"/><circle cx="164" cy="66" r="18" fill="#f6f1ea"/>', '']};
+function tqvBar(k, t) {   // [la ligne du haut, la ligne du bas]
+  const fam = tqvFam(t), fx = t.fx, T = tqvTonK();
+  if (k === 'cle') { const sh = tqvShift(TQS.s), r = T ? (T.r - sh + 12) % 12 : 0, m = T ? T.m : 'M', capo = +TQS.s.capo || 0; return [`<p class="cp md">${flrMi(30, 'mkm')}<span>${TQS.cle ? 'Ton choisi : ' : 'J’entends '}<b>${TQV_N[r]}${m === 'm' ? 'm' : ''}</b>${capo ? `, avec ton capo ${capo}` : ''}.</span></p><button type="button" class="tqs-fin" onclick="tqsPan('ton')" aria-label="Terminé">${tqsI('ok')}</button>`,
+    `${tqsSeg([['', 'Maj.', 'Majeur'], ['', 'min.', 'Mineur']], m === 'm' ? 1 : 0, 'tqvMode', 'Majeur ou mineur').replace('tqs-s"', 'tqs-s mm"')}<div class="tqs-fxs k"><button type="button" class="${TQS.cle ? '' : 'on'}" onclick="tqvCle(-1)">Médi choisit</button>${TQV_N.map((n, i) => `<button type="button" class="${TQS.cle && i === r ? 'on' : ''}" onclick="tqvCle(${i})">${n}</button>`).join('')}</div>`]; }
+  const w = TQS.fxW === t.id, tn = fx && TQV_TON.includes(fx.k) && T;
+  return [`<div class="tqs-s fk" role="group" aria-label="Ce qu’on entend sur cette piste" style="--n:2;--k:${fam === 'voix' ? 0 : 1}"><i></i><button type="button" class="${fam === 'voix' ? 'on' : ''}" aria-pressed="${fam === 'voix'}" onclick="tqvK('voix')" aria-label="Une voix">${tqsI('mic')}</button><button type="button" class="${fam === 'voix' ? '' : 'on'}" aria-pressed="${fam !== 'voix'}" onclick="tqvK('gtr')" aria-label="Une guitare">${tqsI('guit')}</button></div>`
+    + (w ? `<div class="tqs-fxp" role="status"><span>${fam === 'voix' ? 'J’accorde ta voix…' : 'Je règle le son…'}</span><em><i></i></em></div>` : fx ? tqsSl('dos', fx.d, 10, 100, 'La dose') + (tn ? `<button type="button" class="tqs-ton" onclick="tqsPan('cle')" aria-label="Le ton du morceau"><small>Ton</small><b>${TQV_N[(T.r - tqvShift(TQS.s) + 12) % 12]}${T.m === 'm' ? 'm' : ''}</b></button>` : '') : `<p class="cp">${fam === 'voix' ? 'Quelle voix tu veux ?' : 'Quel son tu veux ?'}</p>`) + TQS_OK,
+    `<div class="tqs-fxs">${TQV[fam].map(([i, n]) => `<button type="button" class="${(fx ? fx.k : '') === i ? 'on' : ''}" aria-pressed="${(fx ? fx.k : '') === i}" onclick="tqvSet('${i}')">${tqsMus('rien', t.col, i)}${n}</button>`).join('')}</div>`];
+}
+function tqvVoir() { const h = tqsQ('.tqs-fxs'); if (!h) return; const o = h.querySelector('.on'); h.scrollLeft = TQS.fxSc || 0; if (o) { const a = o.offsetLeft - h.offsetLeft; if (a < h.scrollLeft + 6 || a + o.offsetWidth > h.scrollLeft + h.clientWidth - 6) h.scrollTo({left: a - 40, behavior: TQS.fxSc == null ? 'auto' : 'smooth'}); } h.addEventListener('scroll', () => { TQS.fxSc = h.scrollLeft; }, {passive: true}); }
+const tqvT = () => TQS.sel && TQS.sel.c && tqsTof(TQS.sel.c);
+async function tqvGo(t) { const c = tqsSelO(); TQS.fxW = t.id; const k = tqvFxK(t), n = TQS.fxN = (TQS.fxN || 0) + 1; document.querySelectorAll('#tqs .tqs-t[data-i]').forEach(r => { const q = TQS.T[+r.dataset.i]; if (q === t) { const s = r.querySelector('.tqs-sv'); if (s) s.outerHTML = tqsMus(t.k, t.col, t.fx && t.fx.k); } }); tqsBar(); await tqsPause(); try { await tqsReady(); } finally { if (TQS.fxN === n) TQS.fxW = null; } if (!TQS.s || TQS.fxN !== n) return; if (c && !TQP.on && (TQP.p < c.off || TQP.p > c.off + c.len - .5)) TQP.p = c.off; await tqsCh(1); }   // on l'entend tout de suite, par-dessus les autres pistes
+function tqvSet(k) { const t = tqvT(); if (!t || (t.fx ? t.fx.k : '') === k) return; tqsMark(); t.fx = k ? {k, d: TQV_D[k]} : null; vibre('cocher'); if (k) mes('studio_voix', k); tqvGo(t); }
+function tqvK(k) { const t = tqvT(); if (!t || tqvFam(t) === k) return; tqsMark(); t.k = k; const had = t.fx; t.fx = null; TQS.fxSc = 0; TQS.tonS = null; vibre('cocher'); if (had) tqvGo(t); else tqsDraw(); }
+function tqvDose(v) { const t = tqvT(); if (!t || !t.fx || t.fx.d === v) return; t.fx = {...t.fx, d: v}; tqvGo(t); }
+function tqvCle(i) { const t = tqvT(), T = tqvTonK(); if (!t || !T) return; tqsMark(); TQS.cle = i < 0 ? null : {r: (i + tqvShift(TQS.s)) % 12, m: T.m}; vibre('cocher'); tqvGo(t); }
+function tqvMode(i) { const t = tqvT(), T = tqvTonK(); if (!t || !T) return; tqsMark(); TQS.cle = {r: T.r, m: i ? 'm' : 'M'}; tqvGo(t); }
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });
