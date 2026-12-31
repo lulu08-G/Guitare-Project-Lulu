@@ -165,7 +165,7 @@ async function prcPut(s, name, sh = PRC.sh) {
     const mediaId = uid();
     if (!await mediaPut({id: mediaId, blob: sh.file, type: sh.file.type || (sh.kind === 'audio' ? 'audio/mp4' : 'video/mp4')})) throw new Error('stockage plein');   // la fenêtre reste ouverte
     s.media = s.media || [];
-    s.media.push({id: uid(), mediaId, name: name || '', kind: sh.kind, at: Date.now(), dur: +(sh.dur || 0).toFixed(1)});
+    s.media.push({id: uid(), mediaId, name: '', auto: 1, kind: sh.kind, at: Date.now(), dur: +(sh.dur || 0).toFixed(1)}); prNoms(s);
     return mediaId;
   }
   s.links = s.links || []; s.links.unshift({id: uid(), url: sh.link, title: (sh.vt || 'Tuto').slice(0, 200)});

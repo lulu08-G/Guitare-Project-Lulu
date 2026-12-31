@@ -27,7 +27,8 @@ async function impFile(f, where) {
   const dur = await impDur(f), mediaId = uid();
   if (!await mediaPut({id: mediaId, blob: f, type: f.type || (kind === 'video' ? 'video/mp4' : 'audio/mp4')})) return;
   cur.media = cur.media || [];
-  cur.media.push({id: uid(), mediaId, name: (f.name || '').replace(/\.[^.]+$/, '').slice(0, 40) || (kind === 'video' ? 'Ma vidéo' : 'Mon audio'), kind, at: Date.now(), dur: +dur.toFixed(1)});
+  const nom = prFichier(f.name);   // un nom de fichier qui dit quelque chose reste ; sinon le titre du morceau
+  cur.media.push({id: uid(), mediaId, name: nom || prNeuf(cur, {kind}), auto: nom ? 0 : 1, kind, at: Date.now(), dur: +dur.toFixed(1)});
   if (typeof FP !== 'undefined') FP.all = false;
   if ($('fp-pop')) fpPopClose();
   await fpSave(); toast(kind === 'video' ? 'Ta vidéo est dans tes prises' : 'Ton audio est dans tes prises');

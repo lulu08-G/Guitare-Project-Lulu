@@ -3,6 +3,7 @@
   launchSplash();
   try { await DB.open(); } catch (e) { toast('Stockage indisponible', true); return; }
   sheets = await DB.all('sheets');
+  try { sheets.forEach(prNoms); prNoms(COF_BOX); } catch (e) { console.error(e); }   // les prises sans titre à toi portent celui du morceau
   const hadSheets = sheets.length > 0;
   try { const ep = await DB.get('meta', 'exo'); if (ep && ep.v) exoProg = Object.assign(exoProg, ep.v); } catch (e) {}
   const flag = await DB.get('meta', 'migrated');

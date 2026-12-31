@@ -8,7 +8,7 @@
    L'ancien S'entraîner (vue « ent ») et l'ancienne fiche « Modifier » sont dans le Labo, « Les anciennes pages ». */
 const COF = {live: false, rec: false, cur0: null, last: null, link: null};
 const COF_BOX = Object.assign({id: 'coffre', title: 'Mon coffre', artist: '', parts: [], media: [], bpm: 90, capo: 0}, (() => { try { return {media: (LS.get('gms_coffre', {}) || {}).media || []}; } catch (e) { return {}; } })());
-const cofSave = () => LS.set('gms_coffre', {media: COF_BOX.media});
+const cofSave = () => { prNoms(COF_BOX); return LS.set('gms_coffre', {media: COF_BOX.media}); };
 const cofIsBox = s => s === COF_BOX;
 const COF_TUN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="acc-arc" d="M4 17.5 A8 8 0 0 1 20 17.5"/><path class="acc-tk" d="M12 3.6v2.6"/><g class="acc-n"><path transform="translate(7.3 9.4) scale(.047)" d="${MEDI_BODY_PATH()}"/></g></svg>`;
 function MEDI_BODY_PATH() { return typeof FS_BODY !== 'undefined' ? FS_BODY : 'M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z'; }
@@ -70,17 +70,20 @@ function cofLinkClose() {
   const h = $('cof-sh'), b = $('cof-bg'); if (!h) return;
   h.classList.remove('on'); b.classList.remove('on'); setTimeout(() => { h.remove(); b.remove(); }, 220); COF.link = null;
 }
+// le nom écrit à la main dans la feuille est à toi ; pas touché, il suit le morceau choisi
+function cofNm(m) { const nm = document.querySelector('#cof-sh .cof-nm'), v = nm && nm.value.trim().slice(0, 40); if (v && v !== nm.defaultValue) { m.name = v; m.auto = 0; } }
+function cofNmVu(m) { const L = COF.link, s = L.k === 'sheet' && sheets.find(x => x.id === L.sid); return !m.auto ? m.name : prBase(s || COF_BOX, {...m, song: L.k === 'song' ? L.song : null}); }
 function cofCat() { const c = typeof CATALOG !== 'undefined' ? CATALOG : typeof CATALOG_V1 !== 'undefined' ? CATALOG_V1 : []; return c.filter(x => x && x.t); }
 function cofLinkRender() {
   const h = $('cof-sh'), L = COF.link; if (!h || !L) return;
-  const m = COF_BOX.media.find(x => x.id === L.mid); if (!m) return;
+  const m = COF_BOX.media.find(x => x.id === L.mid); if (!m) return; cofNm(m);
   const N = s => (typeof hmN === 'function' ? hmN(s) : String(s || '').toLowerCase());
   const q = N(L.q), seen = new Set();
   const res = !q ? [] : cofCat().filter(x => N(x.t + ' ' + (x.a || '')).includes(q)).filter(x => { const k = N(x.t); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 4);
   const opt = (k, ic, b, s) => `<button type="button" class="cof-opt${L.k === k ? ' on' : ''}" role="radio" aria-checked="${L.k === k}" onclick="cofLinkK('${k}')"><span class="oi">${ic}</span><span class="ot"><b>${b}</b><small>${s}</small></span><span class="rdo" aria-hidden="true"></span></button>`;
   const shs = (sheets || []).filter(s => s.title).slice(0, 12);
   h.innerHTML = `<span class="rf-grab" aria-hidden="true"></span>
-    <input class="rf-nm cof-nm" value="${esc(m.name || 'Ma prise')}" maxlength="40" aria-label="Le nom de la prise" onfocus="this.select()">
+    <input class="rf-nm cof-nm" value="${esc(cofNmVu(m))}" maxlength="40" aria-label="Le nom de la prise" onfocus="this.select()">
     <p class="cof-ll">La relier à…</p>
     ${opt('song', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>', 'Un morceau', 'sans fiche, juste le titre')}
     ${L.k === 'song' ? `<input class="cof-q" id="cof-q" value="${esc(L.q)}" placeholder="Cherche un titre" aria-label="Le titre du morceau" oninput="COF.link.q=this.value;COF.link.song=this.value.trim()?{t:this.value.trim()}:null;cofLinkRes()">
@@ -98,14 +101,14 @@ function cofLinkRes() {
   const r = $('cof-res'); if (!r) return; const L = COF.link, N = s => (typeof hmN === 'function' ? hmN(s) : String(s || '').toLowerCase()), q = N(L.q), seen = new Set();
   r.innerHTML = !q ? '' : cofResHTML(cofCat().filter(x => N(x.t + ' ' + (x.a || '')).includes(q)).filter(x => { const k = N(x.t); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 4));
 }
-function cofLinkK(k) { const nm = document.querySelector('#cof-sh .cof-nm'), m = COF_BOX.media.find(x => x.id === COF.link.mid); if (nm && m) m.name = nm.value.trim().slice(0, 40) || m.name; COF.link.k = k; cofLinkRender(); if (k === 'song') { const q = $('cof-q'); if (q) q.focus(); } }
+function cofLinkK(k) { COF.link.k = k; cofLinkRender(); if (k === 'song') { const q = $('cof-q'); if (q) q.focus(); } }
 async function cofLinkSave() {
   const L = COF.link; if (!L) return;
   const i = COF_BOX.media.findIndex(x => x.id === L.mid); if (i < 0) { cofLinkClose(); return; }
-  const m = COF_BOX.media[i], nm = document.querySelector('#cof-sh .cof-nm'); if (nm && nm.value.trim()) m.name = nm.value.trim().slice(0, 40);
+  const m = COF_BOX.media[i]; cofNm(m);
   if (L.k === 'sheet') {
     const s = sheets.find(x => x.id === L.sid); if (!s) { toast('Choisis une fiche', true); return; }
-    COF_BOX.media.splice(i, 1); delete m.song; s.media = s.media || []; s.media.push(m); s.updatedAt = Date.now();
+    COF_BOX.media.splice(i, 1); delete m.song; s.media = s.media || []; s.media.push(m); prNoms(s); s.updatedAt = Date.now();
     await DB.put('sheets', clone(s)); cofSave(); cofLinkClose(); toast('Rangée dans ' + s.title); cofRender(); return;
   }
   if (L.k === 'song' && L.song && L.song.t) m.song = L.song; else delete m.song;

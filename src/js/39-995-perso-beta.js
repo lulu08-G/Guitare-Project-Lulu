@@ -417,9 +417,9 @@ async function fpMediaPop(id, el) {
 function fpFull() { const v = $('fp-pop') && $('fp-pop').querySelector('video'); if (!v) return; try { (v.requestFullscreen || v.webkitEnterFullscreen || v.webkitRequestFullscreen).call(v); } catch (e) {} }
 async function fpMediaRename(id, v) {
   const m = (cur.media || []).find(x => x.id === id); if (!m) return;
-  if (v) { m.name = v.slice(0, 40); await fpSave(); document.querySelectorAll(`.fp-po[onclick*="'${id}'"] > b`).forEach(e => { e.textContent = m.name; }); return; }
+  if (v) { m.name = v.slice(0, 40); m.auto = 0; await fpSave(); document.querySelectorAll(`.fp-po[onclick*="'${id}'"] > b`).forEach(e => { e.textContent = m.name; }); return; }
   const n = prompt('Le nom de cette prise', m.name || ''); if (n == null || !n.trim()) return;
-  m.name = n.trim().slice(0, 40); await fpSave(); fpPopClose(); fpPerso();
+  m.name = n.trim().slice(0, 40); m.auto = 0; await fpSave(); fpPopClose(); fpPerso();
 }
 async function fpMediaDel(id) {
   const m = (cur.media || []).find(x => x.id === id); if (!m) return;
@@ -592,8 +592,7 @@ async function fpAfter(R) {
   if (v && !R.buf && !R.tried) { R.tried = true; try { R.buf = await recDecode(R.blob); } catch (e) {} if (FP.R !== R) return; }   // le son de la vidéo : pour couper les blancs
   R.D = R.buf ? R.buf.duration : (R.dur || 0);
   Object.assign(R, fpAutoTrim(R.buf, R.kind, R.D));
-  const nv = (cur.media || []).filter(m => m.kind === R.kind).length;
-  R.prop = R.name = rh ? (p.rec ? 'Prise ' + (fpTakes(p).length + 1) : 'Ma prise') : nv ? (v ? 'Ma vidéo ' : 'Mon audio ') + (nv + 1) : 'Ma version';
+  R.prop = R.name = rh ? (p.rec ? 'Prise ' + (fpTakes(p).length + 1) : 'Ma prise') : prNeuf(cur, {kind: R.kind});   // le titre du morceau, ou la date
   R.main = rh;
   const anchor = FP.anchor && FP.anchor.isConnected ? FP.anchor : (rh ? document.querySelector(`#pvb-${R.part} .fp-add, #pvb-${R.part} .fp-rh0 .fp-recm`) : $('fp-recb'));
   FP.R = null;   // l'infobulle se rouvre : la prise n'est plus en cours, mais on la garde sous la main
@@ -651,7 +650,7 @@ async function fpKeep() {
     else (p.recAlt = p.recAlt || []).push(t);
   } else {
     cur.media = cur.media || [];
-    const m = {id: uid(), mediaId, name: R.name, kind: R.kind, at: Date.now(), dur: +((R.D ? R.b - R.a : R.dur) || 0).toFixed(1)};
+    const m = {id: uid(), mediaId, name: R.name, auto: R.name === R.prop ? 1 : 0, kind: R.kind, at: Date.now(), dur: +((R.D ? R.b - R.a : R.dur) || 0).toFixed(1)};
     if (R.D) { m.a = +R.a.toFixed(2); m.b = +R.b.toFixed(2); }   // rognée : le fichier reste entier, elle joue entre a et b
     if (R.tt != null && R.tt >= R.a && R.tt <= R.b) m.tt = R.tt;
     cur.media.push(m);

@@ -87,6 +87,7 @@ async function restoreBackup(d) {
       const o = {id: m.id, mediaId: m.mediaId, name: txtCut(m.name, 40), kind: m.kind === 'video' ? 'video' : 'audio', at: +m.at || 0, dur: +m.dur || 0};
       for (const k of ['a', 'b', 'tt']) if (m[k] != null) o[k] = +m[k] || 0;
       if (m.song && m.song.t) o.song = {t: txtCut(m.song.t, 200), a: txtCut(m.song.a, 200)};
+      if (m.auto != null) o.auto = m.auto ? 1 : 0;
       COF_BOX.media.push(o);
     }
     cofSave();

@@ -9621,7 +9621,7 @@ function legacyRhythm(id, custom, invert) {
 /* ═══ 15/12 : remontée des erreurs (bugs JavaScript) vers notre Supabase, table « erreurs ».
    Rien de personnel : le message, la pile (sans les adresses complètes), l'écran, la version, « android » ou le navigateur.
    Au plus 5 envois par ouverture, une même erreur une seule fois, envoyés après le démarrage. Personne ne lit depuis l'appli. ═══ */
-const GM_VER = '5e3da0b7';
+const GM_VER = '2deacfc7';
 const ER = {vu: new Set(), n: 0, file: []};
 function erNet(s) { return String(s || '').replace(/(https?:|blob:|file:)\/\/[^\s)]*\/([^\/\s)?#]*)[^\s)]*/g, '$2').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '@'); }
 // nos essais : un serveur local, ou l'émulateur de GitHub. L'appli Android aussi s'appelle « localhost » : elle, elle envoie (22/12)
@@ -17873,6 +17873,7 @@ async function restoreBackup(d) {
       const o = {id: m.id, mediaId: m.mediaId, name: txtCut(m.name, 40), kind: m.kind === 'video' ? 'video' : 'audio', at: +m.at || 0, dur: +m.dur || 0};
       for (const k of ['a', 'b', 'tt']) if (m[k] != null) o[k] = +m[k] || 0;
       if (m.song && m.song.t) o.song = {t: txtCut(m.song.t, 200), a: txtCut(m.song.a, 200)};
+      if (m.auto != null) o.auto = m.auto ? 1 : 0;
       COF_BOX.media.push(o);
     }
     cofSave();
@@ -20228,9 +20229,9 @@ async function fpMediaPop(id, el) {
 function fpFull() { const v = $('fp-pop') && $('fp-pop').querySelector('video'); if (!v) return; try { (v.requestFullscreen || v.webkitEnterFullscreen || v.webkitRequestFullscreen).call(v); } catch (e) {} }
 async function fpMediaRename(id, v) {
   const m = (cur.media || []).find(x => x.id === id); if (!m) return;
-  if (v) { m.name = v.slice(0, 40); await fpSave(); document.querySelectorAll(`.fp-po[onclick*="'${id}'"] > b`).forEach(e => { e.textContent = m.name; }); return; }
+  if (v) { m.name = v.slice(0, 40); m.auto = 0; await fpSave(); document.querySelectorAll(`.fp-po[onclick*="'${id}'"] > b`).forEach(e => { e.textContent = m.name; }); return; }
   const n = prompt('Le nom de cette prise', m.name || ''); if (n == null || !n.trim()) return;
-  m.name = n.trim().slice(0, 40); await fpSave(); fpPopClose(); fpPerso();
+  m.name = n.trim().slice(0, 40); m.auto = 0; await fpSave(); fpPopClose(); fpPerso();
 }
 async function fpMediaDel(id) {
   const m = (cur.media || []).find(x => x.id === id); if (!m) return;
@@ -20403,8 +20404,7 @@ async function fpAfter(R) {
   if (v && !R.buf && !R.tried) { R.tried = true; try { R.buf = await recDecode(R.blob); } catch (e) {} if (FP.R !== R) return; }   // le son de la vidéo : pour couper les blancs
   R.D = R.buf ? R.buf.duration : (R.dur || 0);
   Object.assign(R, fpAutoTrim(R.buf, R.kind, R.D));
-  const nv = (cur.media || []).filter(m => m.kind === R.kind).length;
-  R.prop = R.name = rh ? (p.rec ? 'Prise ' + (fpTakes(p).length + 1) : 'Ma prise') : nv ? (v ? 'Ma vidéo ' : 'Mon audio ') + (nv + 1) : 'Ma version';
+  R.prop = R.name = rh ? (p.rec ? 'Prise ' + (fpTakes(p).length + 1) : 'Ma prise') : prNeuf(cur, {kind: R.kind});   // le titre du morceau, ou la date
   R.main = rh;
   const anchor = FP.anchor && FP.anchor.isConnected ? FP.anchor : (rh ? document.querySelector(`#pvb-${R.part} .fp-add, #pvb-${R.part} .fp-rh0 .fp-recm`) : $('fp-recb'));
   FP.R = null;   // l'infobulle se rouvre : la prise n'est plus en cours, mais on la garde sous la main
@@ -20462,7 +20462,7 @@ async function fpKeep() {
     else (p.recAlt = p.recAlt || []).push(t);
   } else {
     cur.media = cur.media || [];
-    const m = {id: uid(), mediaId, name: R.name, kind: R.kind, at: Date.now(), dur: +((R.D ? R.b - R.a : R.dur) || 0).toFixed(1)};
+    const m = {id: uid(), mediaId, name: R.name, auto: R.name === R.prop ? 1 : 0, kind: R.kind, at: Date.now(), dur: +((R.D ? R.b - R.a : R.dur) || 0).toFixed(1)};
     if (R.D) { m.a = +R.a.toFixed(2); m.b = +R.b.toFixed(2); }   // rognée : le fichier reste entier, elle joue entre a et b
     if (R.tt != null && R.tt >= R.a && R.tt <= R.b) m.tt = R.tt;
     cur.media.push(m);
@@ -25761,7 +25761,7 @@ function flrEdit() {
    L'ancien S'entraîner (vue « ent ») et l'ancienne fiche « Modifier » sont dans le Labo, « Les anciennes pages ». */
 const COF = {live: false, rec: false, cur0: null, last: null, link: null};
 const COF_BOX = Object.assign({id: 'coffre', title: 'Mon coffre', artist: '', parts: [], media: [], bpm: 90, capo: 0}, (() => { try { return {media: (LS.get('gms_coffre', {}) || {}).media || []}; } catch (e) { return {}; } })());
-const cofSave = () => LS.set('gms_coffre', {media: COF_BOX.media});
+const cofSave = () => { prNoms(COF_BOX); return LS.set('gms_coffre', {media: COF_BOX.media}); };
 const cofIsBox = s => s === COF_BOX;
 const COF_TUN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="acc-arc" d="M4 17.5 A8 8 0 0 1 20 17.5"/><path class="acc-tk" d="M12 3.6v2.6"/><g class="acc-n"><path transform="translate(7.3 9.4) scale(.047)" d="${MEDI_BODY_PATH()}"/></g></svg>`;
 function MEDI_BODY_PATH() { return typeof FS_BODY !== 'undefined' ? FS_BODY : 'M100 214 C88 214 20 128 15 78 C10 32 48 8 100 8 C152 8 190 32 185 78 C180 128 112 214 100 214 Z'; }
@@ -25823,17 +25823,20 @@ function cofLinkClose() {
   const h = $('cof-sh'), b = $('cof-bg'); if (!h) return;
   h.classList.remove('on'); b.classList.remove('on'); setTimeout(() => { h.remove(); b.remove(); }, 220); COF.link = null;
 }
+// le nom écrit à la main dans la feuille est à toi ; pas touché, il suit le morceau choisi
+function cofNm(m) { const nm = document.querySelector('#cof-sh .cof-nm'), v = nm && nm.value.trim().slice(0, 40); if (v && v !== nm.defaultValue) { m.name = v; m.auto = 0; } }
+function cofNmVu(m) { const L = COF.link, s = L.k === 'sheet' && sheets.find(x => x.id === L.sid); return !m.auto ? m.name : prBase(s || COF_BOX, {...m, song: L.k === 'song' ? L.song : null}); }
 function cofCat() { const c = typeof CATALOG !== 'undefined' ? CATALOG : typeof CATALOG_V1 !== 'undefined' ? CATALOG_V1 : []; return c.filter(x => x && x.t); }
 function cofLinkRender() {
   const h = $('cof-sh'), L = COF.link; if (!h || !L) return;
-  const m = COF_BOX.media.find(x => x.id === L.mid); if (!m) return;
+  const m = COF_BOX.media.find(x => x.id === L.mid); if (!m) return; cofNm(m);
   const N = s => (typeof hmN === 'function' ? hmN(s) : String(s || '').toLowerCase());
   const q = N(L.q), seen = new Set();
   const res = !q ? [] : cofCat().filter(x => N(x.t + ' ' + (x.a || '')).includes(q)).filter(x => { const k = N(x.t); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 4);
   const opt = (k, ic, b, s) => `<button type="button" class="cof-opt${L.k === k ? ' on' : ''}" role="radio" aria-checked="${L.k === k}" onclick="cofLinkK('${k}')"><span class="oi">${ic}</span><span class="ot"><b>${b}</b><small>${s}</small></span><span class="rdo" aria-hidden="true"></span></button>`;
   const shs = (sheets || []).filter(s => s.title).slice(0, 12);
   h.innerHTML = `<span class="rf-grab" aria-hidden="true"></span>
-    <input class="rf-nm cof-nm" value="${esc(m.name || 'Ma prise')}" maxlength="40" aria-label="Le nom de la prise" onfocus="this.select()">
+    <input class="rf-nm cof-nm" value="${esc(cofNmVu(m))}" maxlength="40" aria-label="Le nom de la prise" onfocus="this.select()">
     <p class="cof-ll">La relier à…</p>
     ${opt('song', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>', 'Un morceau', 'sans fiche, juste le titre')}
     ${L.k === 'song' ? `<input class="cof-q" id="cof-q" value="${esc(L.q)}" placeholder="Cherche un titre" aria-label="Le titre du morceau" oninput="COF.link.q=this.value;COF.link.song=this.value.trim()?{t:this.value.trim()}:null;cofLinkRes()">
@@ -25851,14 +25854,14 @@ function cofLinkRes() {
   const r = $('cof-res'); if (!r) return; const L = COF.link, N = s => (typeof hmN === 'function' ? hmN(s) : String(s || '').toLowerCase()), q = N(L.q), seen = new Set();
   r.innerHTML = !q ? '' : cofResHTML(cofCat().filter(x => N(x.t + ' ' + (x.a || '')).includes(q)).filter(x => { const k = N(x.t); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 4));
 }
-function cofLinkK(k) { const nm = document.querySelector('#cof-sh .cof-nm'), m = COF_BOX.media.find(x => x.id === COF.link.mid); if (nm && m) m.name = nm.value.trim().slice(0, 40) || m.name; COF.link.k = k; cofLinkRender(); if (k === 'song') { const q = $('cof-q'); if (q) q.focus(); } }
+function cofLinkK(k) { COF.link.k = k; cofLinkRender(); if (k === 'song') { const q = $('cof-q'); if (q) q.focus(); } }
 async function cofLinkSave() {
   const L = COF.link; if (!L) return;
   const i = COF_BOX.media.findIndex(x => x.id === L.mid); if (i < 0) { cofLinkClose(); return; }
-  const m = COF_BOX.media[i], nm = document.querySelector('#cof-sh .cof-nm'); if (nm && nm.value.trim()) m.name = nm.value.trim().slice(0, 40);
+  const m = COF_BOX.media[i]; cofNm(m);
   if (L.k === 'sheet') {
     const s = sheets.find(x => x.id === L.sid); if (!s) { toast('Choisis une fiche', true); return; }
-    COF_BOX.media.splice(i, 1); delete m.song; s.media = s.media || []; s.media.push(m); s.updatedAt = Date.now();
+    COF_BOX.media.splice(i, 1); delete m.song; s.media = s.media || []; s.media.push(m); prNoms(s); s.updatedAt = Date.now();
     await DB.put('sheets', clone(s)); cofSave(); cofLinkClose(); toast('Rangée dans ' + s.title); cofRender(); return;
   }
   if (L.k === 'song' && L.song && L.song.t) m.song = L.song; else delete m.song;
@@ -32182,7 +32185,7 @@ async function prcPut(s, name, sh = PRC.sh) {
     const mediaId = uid();
     if (!await mediaPut({id: mediaId, blob: sh.file, type: sh.file.type || (sh.kind === 'audio' ? 'audio/mp4' : 'video/mp4')})) throw new Error('stockage plein');   // la fenêtre reste ouverte
     s.media = s.media || [];
-    s.media.push({id: uid(), mediaId, name: name || '', kind: sh.kind, at: Date.now(), dur: +(sh.dur || 0).toFixed(1)});
+    s.media.push({id: uid(), mediaId, name: '', auto: 1, kind: sh.kind, at: Date.now(), dur: +(sh.dur || 0).toFixed(1)}); prNoms(s);
     return mediaId;
   }
   s.links = s.links || []; s.links.unshift({id: uid(), url: sh.link, title: (sh.vt || 'Tuto').slice(0, 200)});
@@ -32873,7 +32876,8 @@ async function impFile(f, where) {
   const dur = await impDur(f), mediaId = uid();
   if (!await mediaPut({id: mediaId, blob: f, type: f.type || (kind === 'video' ? 'video/mp4' : 'audio/mp4')})) return;
   cur.media = cur.media || [];
-  cur.media.push({id: uid(), mediaId, name: (f.name || '').replace(/\.[^.]+$/, '').slice(0, 40) || (kind === 'video' ? 'Ma vidéo' : 'Mon audio'), kind, at: Date.now(), dur: +dur.toFixed(1)});
+  const nom = prFichier(f.name);   // un nom de fichier qui dit quelque chose reste ; sinon le titre du morceau
+  cur.media.push({id: uid(), mediaId, name: nom || prNeuf(cur, {kind}), auto: nom ? 0 : 1, kind, at: Date.now(), dur: +dur.toFixed(1)});
   if (typeof FP !== 'undefined') FP.all = false;
   if ($('fp-pop')) fpPopClose();
   await fpSave(); toast(kind === 'video' ? 'Ta vidéo est dans tes prises' : 'Ton audio est dans tes prises');
@@ -35507,14 +35511,14 @@ function tqsLire(r) {
   const N = (v, d, a, b) => { v = +v; return isFinite(v) ? Math.max(a, Math.min(b, v)) : d; }, I = v => typeof v === 'string' && /^[\w-]{1,80}$/.test(v), A = v => Array.isArray(v) ? v : [], S = (v, n) => String(v == null ? '' : v).slice(0, n); if (!r || typeof r !== 'object') return null;
   const T = A(r.T).slice(0, 40).filter(t => t && t.fr).map((t, i) => ({id: I(t.id) ? t.id : tqsId(), k: Object.hasOwn(TQS_INS, t.k) ? t.k : 'autre', n: S(t.n, 60), col: TQS_COL.includes(t.col) ? t.col : TQS_COL[i % 4], mu: !!t.mu, hide: !!t.hide, fr: {z: N(t.fr.z, 1, 1, 3), x: N(t.fr.x, 0, -1, 1), y: N(t.fr.y, 0, -1, 1)},
     C: A(t.C).slice(0, 300).filter(c => c && I(c.mid) && +c.E > +c.la && +c.len > 0).map(c => ({id: I(c.id) ? c.id : tqsId(), mid: c.mid, kind: c.kind === 'video' ? 'video' : 'audio', n: S(c.n, 60), la: N(c.la, 0, 0, 36e3), E: N(c.E, 1, 0, 36e3), ph: N(c.ph, 0, 0, 36e3), off: N(c.off, 0, 0, 7200), len: N(c.len, 1, .05, 7200), rate: TQS_VIT.includes(+c.rate) ? +c.rate : 1, vol: N(c.vol, 1, 0, 2), fi: !!c.fi, fo: !!c.fo, pan: N(c.pan, 0, -1, 1)}))})).filter(t => t.C.length);
-  return {nom: S(r.nom, 60) || 'Mon montage', dose: TQS_DO.some(d => d[0] === r.dose) ? r.dose : '', net: !!r.net, fmt: Object.hasOwn(TQS_FMT, r.fmt) ? r.fmt : '', lay: S(r.lay, 8), bpm: N(r.bpm, 90, 40, 240), from: I(r.from) ? r.from : null, T, X: A(r.X).slice(0, 60).filter(Boolean).map(x => ({id: I(x.id) ? x.id : tqsId(), off: N(x.off, 0, 0, 36e3), len: N(x.len, 2, .1, 36e3), tx: S(x.tx, 80), st: TQS_TX.some(k => k[0] === x.st) ? x.st : 'grand', x: N(x.x, .5, 0, 1), y: N(x.y, .2, 0, 1)}))};
+  return {nom: S(r.nom, 60) || '', dose: TQS_DO.some(d => d[0] === r.dose) ? r.dose : '', net: !!r.net, fmt: Object.hasOwn(TQS_FMT, r.fmt) ? r.fmt : '', lay: S(r.lay, 8), bpm: N(r.bpm, 90, 40, 240), from: I(r.from) ? r.from : null, T, X: A(r.X).slice(0, 60).filter(Boolean).map(x => ({id: I(x.id) ? x.id : tqsId(), off: N(x.off, 0, 0, 36e3), len: N(x.len, 2, .1, 36e3), tx: S(x.tx, 80), st: TQS_TX.some(k => k[0] === x.st) ? x.st : 'grand', x: N(x.x, .5, 0, 1), y: N(x.y, .2, 0, 1)}))};
 }
 // rend le nombre de morceaux dont la prise n'est pas sur ce téléphone
-async function tqsPutBack(r) { let nb = 0; for (const c of r.T.flatMap(t => t.C)) if (!await tqsLoad(c.mid, c.kind)) { c.mort = 1; nb++; } if (!TQS.s) return nb; Object.assign(TQS, {nom: r.nom, dose: r.dose, net: r.net, fmt: r.fmt, lay: r.lay, bpm: r.bpm, T: r.T.map(t => ({...t, fr: {...t.fr}, C: t.C.filter(c => !c.mort).map(c => ({...c}))})).filter(t => t.C.length), X: r.X.map(x => ({...x}))}); tqsEnd(); await tqsReady(); return nb; }
+async function tqsPutBack(r) { let nb = 0; for (const c of r.T.flatMap(t => t.C)) if (!await tqsLoad(c.mid, c.kind)) { c.mort = 1; nb++; } if (!TQS.s) return nb; Object.assign(TQS, {nom: r.nom && !PR_OLD.test(r.nom) ? r.nom : TQS.nom0, dose: r.dose, net: r.net, fmt: r.fmt, lay: r.lay, bpm: r.bpm, T: r.T.map(t => ({...t, fr: {...t.fr}, C: t.C.filter(c => !c.mort).map(c => ({...c}))})).filter(t => t.C.length), X: r.X.map(x => ({...x}))}); tqsEnd(); await tqsReady(); return nb; }
 async function tqsOpen(ms) {   // ms : une prise déjà ouverte ; sinon on choisit d'abord
-  const sh = curView === 'ed' ? draft : cur; if (!sh || sh._ko || $('tqs')) return; if (!window.OfflineAudioContext) return toast('Le studio ne marche pas sur ce navigateur.', true); if ($('fp-pop')) fpPopClose(); stopPlay(); Object.assign(TQS, {s: sh, T: [], X: [], S: {}, V: new Map(), VK: new Map(), mem: new Map(), lourd: 0, sel: null, pan: '', vue: '', dose: '', net: false, fmt: '', lay: '', clic: false, aim: true, nom: 'Mon montage', from: null, dirty: false, rec: null, pk: [], hors: false, len: 2, busy: 0, z: 1, v0: 0, H: [], R: [], bpm: sh.bpm || 90, cell: null, prop: null}); TQP.p = 0; TQP.on = false;
+  const sh = curView === 'ed' ? draft : cur; if (!sh || sh._ko || $('tqs')) return; if (!window.OfflineAudioContext) return toast('Le studio ne marche pas sur ce navigateur.', true); if ($('fp-pop')) fpPopClose(); stopPlay(); Object.assign(TQS, {s: sh, T: [], X: [], S: {}, V: new Map(), VK: new Map(), mem: new Map(), lourd: 0, sel: null, pan: '', vue: '', dose: '', net: false, fmt: '', lay: '', clic: false, aim: true, nom: prNeuf(sh, {mix: 1}), nom0: prNeuf(sh, {mix: 1}), from: null, dirty: false, rec: null, pk: [], hors: false, len: 2, busy: 0, z: 1, v0: 0, H: [], R: [], bpm: sh.bpm || 90, cell: null, prop: null}); TQP.p = 0; TQP.on = false;
   const o = document.createElement('div'); o.id = 'tqs'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Studio'); o.innerHTML = '<div class="tqs-dim" onclick="tqsX()"></div><div class="tqs-box"></div>'; document.body.appendChild(o); document.body.classList.add('dp-lock'); requestAnimationFrame(() => o.classList.add('on')); mes('studio', ms ? 'prise' : 'fiche'); wakeSync();
-  if (!ms) return tqsPick(); tqsQ('.tqs-box').innerHTML = '<i class="tqs-gr"></i><p class="tqs-at">Un instant…</p>'; const m = ms[0], r = m.mix && tqsLire(m.mix); if (r && r.T.length) { const nb = await tqsPutBack(r); if (TQS.s !== sh) return; if (TQS.T.length) { TQS.from = m; TQS.nom = m.name; tqsMain(); if (nb) toast(TQS_MQ); return; } Object.assign(TQS, {X: [], dose: '', net: false, fmt: '', lay: '', nom: 'Mon montage'}); } tqsAdd(ms);
+  if (!ms) return tqsPick(); tqsQ('.tqs-box').innerHTML = '<i class="tqs-gr"></i><p class="tqs-at">Un instant…</p>'; const m = ms[0], r = m.mix && tqsLire(m.mix); if (r && r.T.length) { const nb = await tqsPutBack(r); if (TQS.s !== sh) return; if (TQS.T.length) { TQS.from = m; TQS.nom = m.name; if (m.auto) TQS.nom0 = m.name; tqsMain(); if (nb) toast(TQS_MQ); return; } Object.assign(TQS, {X: [], dose: '', net: false, fmt: '', lay: '', nom: TQS.nom0}); } tqsAdd(ms);
 }
 const TQS_MQ = 'Il manque une prise de ce montage sur ce téléphone. Le reste est là.';
 async function tqsBack() { const s = TQS.s, r = tqsLire(s.stu); tqsQ('.tqs-box').innerHTML = '<i class="tqs-gr"></i><p class="tqs-at">Un instant…</p>'; const nb = await tqsPutBack(r); if (TQS.s !== s) return; if (!TQS.T.length) { s.stu = null; tqsSaveS(); toast('Les prises de ce montage ne sont pas sur ce téléphone.', true); return tqsPick(); } TQS.from = s.media.find(m => m.id === r.from) || null; TQS.dirty = true; tqsMain(); if (nb) toast(TQS_MQ); }
@@ -35561,12 +35565,12 @@ async function tqsMk(m, off) {   // une prise → une piste
   await tqsPrep(c); return {id: tqsId(), k, n, col: TQS_COL.find(c => !TQS.T.some(x => x.col === c)) || TQS_COL[i % 4], mu: false, hide: false, fr: {z: 1, x: 0, y: 0}, C: [c]};
 }
 async function tqsAdd(ms) {
-  const s = TQS.s, had = tqsCs(), N = []; tqsLourd(ms); if (had.length) tqsMark(); else if (TQS.nom === 'Mon montage' && s.stu) { s.stu = null; tqsSaveS(); } for (const m of ms) { const t = await tqsMk(m); if (TQS.s !== s) return; if (t) { TQS.T.push(t); N.push(t.C[0]); } }
+  const s = TQS.s, had = tqsCs(), N = []; tqsLourd(ms); if (had.length) tqsMark(); else if (TQS.nom === TQS.nom0 && s.stu) { s.stu = null; tqsSaveS(); } for (const m of ms) { const t = await tqsMk(m); if (TQS.s !== s) return; if (t) { TQS.T.push(t); N.push(t.C[0]); } }
   if (!TQS.T.length) { toast('Je n’arrive pas à lire cette prise.', true); return tqsClose(); } if (N.length < ms.length) toast('Je n’ai pas réussi à lire une des prises.', true); if (had.length || ms.length > 1) TQS.dirty = true; TQS.sel = null; TQS.pan = ''; TQS.prop = null; const all = tqsCs(); let P = null;
   for (const c of N) for (const r of all) if (!P && r !== c && (had.includes(r) || N.indexOf(r) < N.indexOf(c)) && r.rate === 1 && (c.kind === 'video') !== (r.kind === 'video')) { const m = tqsMatch(c, r); if (m.ok) P = {c, m: {...m, r}}; await tqsPause(); if (TQS.s !== s) return; }   // le même morceau joué, un son sans image + une vidéo : Médi propose de remplacer le son
   if (P && Math.abs(P.m.r.off + P.m.d - P.c.off) > .03) { P.n = (P.m.r.kind === 'video' ? P.m.r : P.c).n; TQS.prop = P; TQS.pan = 'prop'; } TQP.redo(); tqsMain(); if (!TQS.pan && (ms.length > 1 || had.length)) TQP.play();
 }
-function tqsImp() { const f = document.createElement('input'); f.type = 'file'; f.accept = 'audio/*,video/*'; f.onchange = async () => { const x = f.files[0]; if (!x || !TQS.s) return; const v = x.type ? x.type.startsWith('video') : /\.(mp4|mov|webm|mkv|3gp)$/i.test(x.name), id = 'tqs' + uid(); if (tqsTrop(TQS.T.length + 1, v ? tqsNv() + 1 : 0)) return; toast('Je l’ajoute…'); tqsTiens(id); if (!await mediaPut({id, blob: x, type: x.type || (v ? 'video/mp4' : 'audio/mp4')}) || !TQS.s) return; tqsAdd([{mediaId: id, kind: v ? 'video' : 'audio', name: x.name.replace(/\.[^.]+$/, '').slice(0, 40) || 'Importée'}]); }; f.click(); }
+function tqsImp() { const f = document.createElement('input'); f.type = 'file'; f.accept = 'audio/*,video/*'; f.onchange = async () => { const x = f.files[0]; if (!x || !TQS.s) return; const v = x.type ? x.type.startsWith('video') : /\.(mp4|mov|webm|mkv|3gp)$/i.test(x.name), id = 'tqs' + uid(); if (tqsTrop(TQS.T.length + 1, v ? tqsNv() + 1 : 0)) return; toast('Je l’ajoute…'); tqsTiens(id); if (!await mediaPut({id, blob: x, type: x.type || (v ? 'video/mp4' : 'audio/mp4')}) || !TQS.s) return; tqsAdd([{mediaId: id, kind: v ? 'video' : 'audio', name: prFichier(x.name) || 'Importée'}]); }; f.click(); }
 
 /* ── s'enregistrer par-dessus, à partir de la barre orange, en s'entendant avec le reste ── */
 const TQS_AU = {echoCancellation: false, noiseSuppression: false, autoGainControl: false};
@@ -35632,7 +35636,7 @@ async function tqsKeep(w) {
   TQS.busy = 1; tqsDraw(); const v = tqsVis().length > 0, s = TQS.s, box = tqsQ('.tqs-box'), h = tqsQ('.tqs-sg'); box.classList.add('fab'); h.className = 'tqs-sg pan'; h.innerHTML = `<div class="ra"><p class="cp" role="status">${v ? 'Je fabrique ta vidéo, on la regarde ensemble' : 'Je rassemble tes pistes…'}</p></div><div class="rb2"><div class="tqs-g2"><i></i></div>${v ? '<button type="button" class="tqs-an" onclick="TQS.busy=0">Annuler</button>' : ''}</div>`; const pg = tqsQ('.tqs-g2 i'); let blob;
   try { blob = v ? await tqsFilm(p => { pg.style.width = p * 100 + '%'; }) : await tqsSon(); } catch (e) { const no = !TQS.busy; if (!no) console.warn('studio', e); TQS.busy = 0; if (!$('tqs')) return; box.classList.remove('fab'); TQP.p = 0; tqsDraw(); if (TQS.coupe) { TQS.coupe = 0; toast('Je me suis arrêté quand tu es parti. Reste avec moi le temps de la vidéo.'); } else if (!no) toast('Je n’ai pas réussi à le fabriquer. Réessaie.', true); return; }
   const id = 'tqs' + uid(); for (const [k, b] of TQS.mem) { recBuf[k] = recBuf[k] || TQS.S[k] && TQS.S[k].buf; try { await DB.put('media', {id: k, blob: b, type: b.type}); TQS.mem.delete(k); } catch (e) {} } if (!await mediaPut({id, blob, type: blob.type})) { TQS.busy = 0; box.classList.remove('fab'); tqsDraw(); return; }
-  const F = w === 1 ? TQS.from : null, m = {id: F ? F.id : uid(), kind: v ? 'video' : 'audio', name: TQS.nom.trim() || 'Mon montage', mediaId: id, at: Date.now(), a: 0, b: TQS.len, dur: TQS.len, mix: tqsRec()}; if (F && F.vis) m.vis = F.vis; if (F) { s.media[s.media.indexOf(F)] = m; tqsTiens(F.mediaId); } else { s.media.push(m); const q = PLS.rem; if (q && q.s === s.id) { PLS.rem = null; const o = s.media.find(x => x.id === q.m); if (o) { s.media.splice(s.media.indexOf(o), 1); tqsTiens(o.mediaId); } } } s.stu = null; await tqsSaveS(); mes('studio_garde', m.kind, TQS.T.length);
+  const F = w === 1 ? TQS.from : null, m = {id: F ? F.id : uid(), kind: v ? 'video' : 'audio', name: TQS.nom.trim() || TQS.nom0, auto: !TQS.nom.trim() || TQS.nom.trim() === TQS.nom0 ? 1 : 0, mediaId: id, at: Date.now(), a: 0, b: TQS.len, dur: TQS.len, mix: tqsRec()}; if (F && F.vis) m.vis = F.vis; if (F) { s.media[s.media.indexOf(F)] = m; tqsTiens(F.mediaId); } else { s.media.push(m); const q = PLS.rem; if (q && q.s === s.id) { PLS.rem = null; const o = s.media.find(x => x.id === q.m); if (o) { s.media.splice(s.media.indexOf(o), 1); tqsTiens(o.mediaId); } } } s.stu = null; await tqsSaveS(); mes('studio_garde', m.kind, TQS.T.length);
   TQS.busy = 0; TQS.dirty = false; tqsClose(); FP.f = 'all'; if (curView === 'cof') cofRender(); else if (curView === 'ed') crMpRender(); else if ($('fp-perso')) fpPerso(); try { son('garde'); } catch (e) {} const c = document.querySelector(`#fp-perso [onclick*="${m.id}"], #cr-mp [onclick*="${m.id}"], #cof-body [onclick*="${m.id}"]`); if (c) { c.classList.add('tqs-new'); c.scrollIntoView({block: 'center', behavior: 'smooth'}); } toast(F ? 'Ton montage est à jour.' : `Ta nouvelle prise ${v ? 'vidéo' : 'audio'} est là. Les autres n’ont pas bougé.`);
 }
 
@@ -35688,6 +35692,49 @@ async function tqsOpus(b) {
     return new Blob([el(0x1A45DFA3, by(0x4286, 1), by(0x42F7, 1), by(0x42F2, 4), by(0x42F3, 8), st(0x4282, 'webm'), by(0x4287, 4), by(0x4285, 2)), el(0x18538067, inf, tr, cue(q), ...C)], {type: 'audio/webm'});
   } catch (e) { console.warn('opus', e); return null; }
 }
+/* ═══ 31/12 (Lucas : « des titres digestes quand on enregistre sans mettre de titre ») : le nom d'une prise que tu n'as pas nommée.
+   Dans une fiche ou reliée à un morceau : le titre du morceau, puis « (2) », « (3) »… ; sans morceau : « Vidéo du 31 déc. ».
+   Un montage : « Montage · le titre ». m.auto = 1 : le nom suit le titre de la fiche ; dès que tu écris le tien, m.auto = 0 et on n'y touche plus.
+   Les anciens noms donnés par l'appli (« Ma version », « Mon montage »…) et les noms de fichier (Snapchat-968372442) sont repris pareil. ═══ */
+const PR_OLD = /^(ma version|(ma vid[ée]o|mon audio)( \d+)?|mon montage|prise \d+|ma prise|import[ée]e)$/i;
+const PR_GEN = /^(snap(chat)?|vid(eo)?|img|image|mov|movie|dsc|pxl|mvi|aud(io)?|rec(ording)?|voice|memo|vocal|note|new|nouvel|nouveau|enregistrement|ecran|screen(recorder|recording)?|capture|whatsapp|telegram|messenger|signal|instagram|tiktok|facebook|fb|youtube|received|inshot|capcut|lv|trim|edited?|copy|copie|de|du|at|a|wa|film|clip|file|fichier|download(er)?|ssstik|snaptik|io|net|com|mp4|mov|m4a|mp3|wav|webm|sans|titre|untitled|piste|track|project|projet|final)$/;
+// un nom de fichier qui ne dit rien (IMG_1234, Snapchat-968372442, des lettres et des chiffres au hasard) → ''
+function prFichier(n) {
+  n = String(n || '').replace(/\.[a-z0-9]{2,5}$/i, '').replace(/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/gi, ' ').replace(/[_+]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const bon = n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().split(/[^\p{L}\p{N}]+/u)
+    .filter(w => w && !/^\d+$/.test(w) && !PR_GEN.test(w.replace(/\d+$/, '')) && !(w.length > 7 && /\d/.test(w) && /\p{L}/u.test(w)) && !/^[a-z]?\d+[a-z]?$/.test(w));
+  return bon.join('').length < 3 ? '' : n.slice(0, 40).trim();
+}
+const prMach = n => PR_OLD.test(n) || (/\d{4}|\.[a-z0-9]{3,4}$/i.test(n) && !prFichier(n));   // un nom que personne n'a écrit
+// le titre du morceau, court : sans « (2) » de la fiche ni « (Remastered 2009) »
+function prTitre(t) {
+  t = String(t || '').trim(); if (/^sans titre$/i.test(t)) return '';
+  const c = t.replace(/\s*[([](\d+|[^)\]]*\b(remaster(ed)?|version|edit|mix|feat|ft|deluxe|mono|stereo)\b[^)\]]*)[)\]]\s*$/i, '').replace(/\s+-\s+[^-]*\bremaster(ed)?\b.*$/i, '').trim() || t;
+  return c.length <= 34 ? c : c.slice(0, 34).replace(/\s+\S*$/, '') + '…';
+}
+function prBase(s, m) {
+  const t = prTitre(cofIsBox(s) ? m.song && m.song.t : s.title);
+  if (t) return m.mix ? 'Montage · ' + t : t;
+  const k = m.mix ? 'Montage' : m.kind === 'video' ? 'Vidéo' : 'Audio';
+  return m.at ? `${k} du ${new Date(m.at).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}` : k;
+}
+const prLibre = (b, pris) => { let n = b, i = 2; while (pris.has(n)) n = `${b} (${i++})`; return n; };
+// le nom proposé pour une prise pas encore gardée
+const prNeuf = (s, m) => prLibre(prBase(s, {at: Date.now(), ...m}), new Set((s.media || []).map(x => x.name)));
+function prNoms(s) {
+  if (!s || s._ko || !Array.isArray(s.media)) return s;
+  const L = s.media.filter(m => m && (m.kind === 'video' || m.kind === 'audio')), pris = new Set();
+  L.forEach(m => { if (m.auto == null) m.auto = !m.name || prMach(m.name) ? 1 : 0; if (!m.auto) pris.add(m.name); });
+  const A = L.filter(m => m.auto).map(m => ({m, b: prBase(s, m)})), suit = o => String(o.m.name || '').startsWith(o.b) && /^( \(\d+\))?$/.test(o.m.name.slice(o.b.length));
+  const reste = A.filter(o => { if (!suit(o) || pris.has(o.m.name)) return true; pris.add(o.m.name); return false; });   // un nom déjà bon ne change pas de numéro
+  reste.sort((a, b) => (a.m.at || 0) - (b.m.at || 0)).forEach(o => { o.m.name = prLibre(o.b, pris); pris.add(o.m.name); });
+  return s;
+}
+// à chaque fiche gardée : la copie écrite, et celle qui est à l'écran
+{ const _p = DB.put; DB.put = function (st, v) {
+  if (st === 'sheets' && v && v.id) try { prNoms(v); const s = sheets.find(x => x.id === v.id); if (s && s !== v) prNoms(s); if (cur && cur !== v && cur !== s && cur.id === v.id) prNoms(cur); } catch (e) { console.error(e); }
+  return _p.apply(this, arguments);
+}; }
 /* ═══════ MODAL BACKDROP CLOSE ═══════ */
 ['m-chord','m-print','m-media'].forEach(id => {
   const el = $(id); if (el) el.addEventListener('click', e => { if (e.target === el) { if (id === 'm-media' && svFull) svFullStop(false); el.classList.add('hide'); } });
@@ -35701,6 +35748,7 @@ document.addEventListener('keydown', e => {
   launchSplash();
   try { await DB.open(); } catch (e) { toast('Stockage indisponible', true); return; }
   sheets = await DB.all('sheets');
+  try { sheets.forEach(prNoms); prNoms(COF_BOX); } catch (e) { console.error(e); }   // les prises sans titre à toi portent celui du morceau
   const hadSheets = sheets.length > 0;
   try { const ep = await DB.get('meta', 'exo'); if (ep && ep.v) exoProg = Object.assign(exoProg, ep.v); } catch (e) {}
   const flag = await DB.get('meta', 'migrated');
